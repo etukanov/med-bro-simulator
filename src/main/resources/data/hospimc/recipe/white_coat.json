@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "minecraft:white_wool",
+    "T": "hospimc:textbook",
+    "E": "hospimc:ects"
+  },
+  "pattern": [
+    "W W",
+    "WTW",
+    "WEW"
+  ],
+  "result": {
+    "id": "hospimc:white_coat"
+  }
+}

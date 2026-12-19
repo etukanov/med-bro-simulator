@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "minecraft:white_wool",
+    "B": "hospimc:bandage",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "WWW",
+    "PBP",
+    "PPP"
+  ],
+  "result": {
+    "id": "hospimc:reception_desk"
+  }
+}

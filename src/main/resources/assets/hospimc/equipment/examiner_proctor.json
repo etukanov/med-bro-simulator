@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hospimc:examiner_proctor"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hospimc:examiner_proctor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hospimc:examiner_proctor"
+      }
+    ]
+  }
+}

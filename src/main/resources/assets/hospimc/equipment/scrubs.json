@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hospimc:scrubs"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hospimc:scrubs"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hospimc:scrubs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:circuit_board",
+    "hospimc:circuit_board",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:copper_ingot",
+    "minecraft:copper_ingot",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:defibrillator"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "hospimc:sterile_steel",
+    "hospimc:sterile_steel",
+    "hospimc:bandage",
+    "hospimc:bandage",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "hospimc:surgical_kit"
+  }
+}

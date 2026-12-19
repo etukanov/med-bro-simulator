@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:book",
+    "minecraft:ink_sac",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:prescription_pad"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hospimc:reinforced_coat"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hospimc:reinforced_coat"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hospimc:reinforced_coat"
+      }
+    ]
+  }
+}

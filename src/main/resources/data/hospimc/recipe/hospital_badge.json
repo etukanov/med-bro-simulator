@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:paper",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "hospimc:hospital_badge",
+    "count": 8
+  }
+}

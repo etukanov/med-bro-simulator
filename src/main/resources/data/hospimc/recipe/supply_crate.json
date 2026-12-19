@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "hospimc:bandage",
+    "hospimc:bandage",
+    "hospimc:pill_strip",
+    "hospimc:ects"
+  ],
+  "result": {
+    "id": "hospimc:supply_crate"
+  }
+}

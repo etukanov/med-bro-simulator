@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/billing_counter_top",
+    "side": "hospimc:block/billing_counter_side"
+  }
+}

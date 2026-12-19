@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "minecraft:diamond",
+    "X": "hospimc:surgical_kit"
+  },
+  "pattern": [
+    "D D",
+    "DXD",
+    "DDD"
+  ],
+  "result": {
+    "id": "hospimc:surgeon_gown"
+  }
+}

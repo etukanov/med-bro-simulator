@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/medicine_cabinet_top",
+    "side": "hospimc:block/medicine_cabinet_side"
+  }
+}

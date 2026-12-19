@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "hospimc:bandage",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "hospimc:medical_fabric",
+    "count": 2
+  }
+}

@@ -1,0 +1,62 @@
+package nl.hospimc.registry;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import nl.hospimc.HospiMC;
+import nl.hospimc.block.HospitalCoreBlock;
+import nl.hospimc.block.SupplyCrateBlock;
+
+import java.util.function.Function;
+
+public final class ModBlocks {
+    public static final Block RECEPTION_DESK = register("reception_desk", HospitalCoreBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(5f, 1200f).lightLevel(s -> 10));
+    public static final Block SUPPLY_CRATE = register("supply_crate", SupplyCrateBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f).lightLevel(s -> 12));
+    public static final Block STUDY_DESK = register("study_desk", nl.hospimc.block.StudyDeskBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f));
+
+    public static final Block IV_POLE = register("iv_pole", nl.hospimc.block.IvPoleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f, 6f).noOcclusion());
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.IvPoleBlock.Entity> IV_POLE_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("iv_pole"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.IvPoleBlock.Entity::new, java.util.Set.of(IV_POLE)));
+
+    public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
+    public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
+    public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN);
+    public static final Block LAB_BENCH = room("lab_bench", nl.hospimc.world.Rooms.Room.LAB, MapColor.COLOR_GRAY);
+    public static final Block ICU_MONITOR = room("icu_monitor", nl.hospimc.world.Rooms.Room.ICU, MapColor.COLOR_BLACK);
+    public static final Block OPERATING_TABLE = room("operating_table", nl.hospimc.world.Rooms.Room.OPERATING_ROOM, MapColor.COLOR_CYAN);
+    public static final Block TRAUMA_BAY = room("trauma_bay", nl.hospimc.world.Rooms.Room.EMERGENCY, MapColor.COLOR_RED);
+    public static final Block BILLING_COUNTER = room("billing_counter", nl.hospimc.world.Rooms.Room.FACTURATIE, MapColor.COLOR_YELLOW);
+    public static final Block MRI_SCANNER = room("mri_scanner", nl.hospimc.world.Rooms.Room.RADIOLOGY, MapColor.SNOW);
+    public static final Block LECTURE_PODIUM = room("lecture_podium", nl.hospimc.world.Rooms.Room.LECTURE_HALL, MapColor.COLOR_BROWN);
+    public static final Block HELIPAD_BEACON = room("helipad_beacon", nl.hospimc.world.Rooms.Room.HELIPAD, MapColor.COLOR_GRAY);
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.RoomBlock.Entity> ROOM_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("room"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.RoomBlock.Entity::new,
+                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON)));
+
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.DeskBlockEntity> DESK_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("reception_desk"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.DeskBlockEntity::new, java.util.Set.of(RECEPTION_DESK)));
+
+    private ModBlocks() {}
+
+    private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, HospiMC.id(name));
+        return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
+    }
+
+    private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color) {
+        return register(name, p -> new nl.hospimc.block.RoomBlock(p, r), BlockBehaviour.Properties.of().mapColor(color).strength(2.5f, 6f).lightLevel(st -> 4));
+    }
+
+    public static void init() {}
+}

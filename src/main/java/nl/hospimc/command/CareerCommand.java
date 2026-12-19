@@ -1,0 +1,163 @@
+package nl.hospimc.command;
+
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.commands.arguments.IntegerArgument;
+import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import nl.hospimc.Config;
+import nl.hospimc.career.Career;
+import nl.hospimc.career.CareerData;
+import nl.hospimc.career.Rank;
+import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Claims;
+import nl.hospimc.world.SupplyDrops;
+
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * /career            info: your class and XP, your hospital and its XP
+ * /career instrument get your rank's instruments again (cooldown)
+ * /career top        leaderboard of online players
+ * /career hud        toggle the rank bar
+ (exams: Study Desk menu; upgrades, storage and vaccines: Reception Desk menu)
+ * /career admin ...  setrank / addxp / addhospitalxp / drop / pandemic / nightshift (operators)
+ */
+public final class CareerCommand {
+    private CareerCommand() {}
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("career")
+                .executes(c -> { Career.sendStatus(c.getSource().getPlayerOrException()); return 1; })
+                .then(Commands.literal("instrument").executes(CareerCommand::reissue))
+                .then(Commands.literal("top").executes(CareerCommand::top))
+                .then(Commands.literal("messages").executes(c -> {
+                    boolean on = nl.hospimc.world.Prefs.toggle(c.getSource().getPlayerOrException(), nl.hospimc.world.Prefs.AREA_MESSAGES_OFF);
+                    c.getSource().sendSuccess(() -> Component.literal("Base enter/leave messages " + (on ? "on" : "off") + "."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("border").executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    java.util.UUID owner = nl.hospimc.world.Claims.ownerAt(p.level(), p.blockPosition());
+                    if (owner == null) owner = nl.hospimc.world.Claims.hospitalOf(p);
+                    if (owner == null || nl.hospimc.world.Claims.coreOf(owner) == null) {
+                        c.getSource().sendFailure(Component.literal("You're not in a base and don't have a hospital yet."));
+                        return 0;
+                    }
+                    nl.hospimc.world.Border.show(p, owner);
+                    return 1;
+                }))
+                .then(Commands.literal("guide").executes(c -> {
+                    nl.hospimc.world.Guide.give(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> Component.literal("📖 Here is your Med-bro Simulator Encyclopedia."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("hud").executes(c -> {
+                    boolean on = nl.hospimc.world.Hud.toggle(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> Component.literal("Career HUD " + (on ? "on" : "off") + "."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("admin")
+                        .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        .then(Commands.literal("setrank")
+                                .then(setRankNode()))
+                        .then(Commands.literal("addxp")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("xp", IntegerArgument.integer())
+                                                .executes(CareerCommand::addXp))))
+                        .then(Commands.literal("addhospitalxp")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("xp", IntegerArgument.integer())
+                                                .executes(CareerCommand::addHospitalXp))))
+                        .then(Commands.literal("pandemic")
+                                .then(Commands.literal("start").executes(c -> { nl.hospimc.world.Pandemic.start(c.getSource().getServer()); return 1; }))
+                                .then(Commands.literal("stop").executes(c -> { nl.hospimc.world.Pandemic.stop(c.getSource().getServer()); return 1; })))
+                        .then(Commands.literal("nightshift")
+                                .then(Commands.literal("start").executes(c -> { nl.hospimc.world.NightShift.start(c.getSource().getServer()); return 1; }))
+                                .then(Commands.literal("end").executes(c -> { nl.hospimc.world.NightShift.end(c.getSource().getServer()); return 1; })))
+                        .then(Commands.literal("oncall")
+                                .then(Commands.literal("start").executes(c -> { nl.hospimc.world.OnCall.start(c.getSource().getServer(), null); return 1; }))
+                                .then(Commands.literal("end").executes(c -> { nl.hospimc.world.OnCall.end(c.getSource().getServer()); return 1; })))
+                        .then(Commands.literal("drop").executes(c -> {
+                            int n = SupplyDrops.drop(c.getSource().getServer(), Config.get().supplyDropCount);
+                            c.getSource().sendSuccess(() -> Component.literal(n + " supply crate(s) placed."), true);
+                            return n;
+                        }))));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> promoteNode() {
+        var node = Commands.literal("promote");
+        for (Rank r : Rank.values()) {
+            node.then(Commands.literal(r.id()).executes(c -> Career.promote(c.getSource().getPlayerOrException(), r, false) ? 1 : 0));
+        }
+        return node;
+    }
+
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, ?> setRankNode() {
+        var node = Commands.argument("player", EntityArgument.player());
+        for (Rank r : Rank.values()) {
+            node.then(Commands.literal(r.id()).executes(c -> setRank(c, r)));
+        }
+        return node;
+    }
+
+    private static int reissue(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        Career.sendInstrumentRecipes(p, Career.rank(p));
+        return 1;
+    }
+
+    private static int top(CommandContext<CommandSourceStack> c) {
+        List<ServerPlayer> players = c.getSource().getServer().getPlayerList().getPlayers().stream()
+                .sorted(Comparator.comparingInt((ServerPlayer p) -> Career.rank(p).tier).thenComparingInt(p -> Career.get(p).xp()).reversed())
+                .toList();
+        c.getSource().sendSuccess(() -> Component.literal("━━━ Leaderboard ━━━").withStyle(ChatFormatting.DARK_AQUA), false);
+        int i = 1;
+        for (ServerPlayer p : players) {
+            CareerData d = Career.get(p);
+            int place = i++;
+            c.getSource().sendSuccess(() -> Component.literal(place + ". " + p.getPlainTextName() + " ").append(Career.rankTag(d.rank()))
+                    .append(Component.literal(" " + d.xp() + " XP, " + d.kills() + " kills").withStyle(ChatFormatting.GRAY)), false);
+        }
+        return players.size();
+    }
+
+    private static int setRank(CommandContext<CommandSourceStack> c, Rank r) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        Career.promote(p, r, true);
+        Claims.rememberTier(p);
+        c.getSource().sendSuccess(() -> Component.literal(p.getPlainTextName() +  " is now " + r.displayName), true);
+        return 1;
+    }
+
+    private static int addXp(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        int xp = IntegerArgument.getInteger(c, "xp");
+        Career.set(p, Career.get(p).addXp(xp));
+        c.getSource().sendSuccess(() -> Component.literal(p.getPlainTextName() + " now has " + Career.get(p).xp() + " XP"), true);
+        return 1;
+    }
+
+    private static int addHospitalXp(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        int xp = IntegerArgument.getInteger(c, "xp");
+        java.util.UUID owner = nl.hospimc.world.Claims.hospitalOf(p);
+        if (owner == null) {
+            c.getSource().sendFailure(Component.literal(p.getPlainTextName() + " is not a member of any hospital."));
+            return 0;
+        }
+        nl.hospimc.world.Rooms.addHospitalXp(owner, xp);
+        int now = nl.hospimc.world.Rooms.hospitalXp(owner);
+        c.getSource().sendSuccess(() -> Component.literal(nl.hospimc.world.Hospital.name(owner) + " now has " + now + " hospital XP"), true);
+        return 1;
+    }
+}

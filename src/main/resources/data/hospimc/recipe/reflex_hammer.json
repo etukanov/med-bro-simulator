@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:slime_ball",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "hospimc:reflex_hammer"
+  }
+}

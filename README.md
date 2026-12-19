@@ -1,0 +1,500 @@
+# Med-bro Simulator
+
+A Fabric mod for Minecraft **26.4.1** (Fabric Loader 0.20.1+, Fabric API 0.170.0+26.4.1, Java 25).
+Everyone on the server needs the mod and Fabric API installed, since it adds new items and blocks.
+
+(Formerly HospiMC. The internal mod id and namespace stay `hospimc`, so existing worlds, items and commands keep working.)
+
+You start as a *Geneeskunde-aspirant* and work your way up to Specialist or Huisarts by gathering
+resources out in the world and bringing them home safely ("extraction"): whatever you carry is lost
+when you die, and only resources you study at a Study Desk count towards your career.
+
+Every player gets the **Med-bro Simulator Encyclopedia** (a written book) on their first join. It explains everything
+below in short pages (key words in bold), starting with a clickable table of contents; every page has a "◀ Contents" button back to it. Lost it? `/career guide` gives a new copy.
+
+## Career ladder
+
+| Tier | Class | XP needed | Also needs | Instruments unlocked | Examiner to beat |
+|---|---|---|---|---|---|
+| 0 | Geneeskunde-aspirant | — | — | Exam Pencil | — |
+| 1 | Geneeskunde student | 100 | — | Reflex Hammer, Tongue Depressor | Admission Exam Proctor |
+| 2 | Stagiair | 350 | — | Stethoscope | Professor of Anatomy |
+| 3 | Co-assistent | 900 | White Coat | Syringe | Clinical Skills Examiner |
+| 4 | ASO | 2000 | Training Position | Suture Needle | Head of Department |
+| 4 | HAIO | 2000 | Training Position | Blood Pressure Cuff | Head of Department |
+| 4 | ANIOS (special class) | 1500 | — | Pager | Head of Department |
+| 5 | Specialist Interne Geneeskunde (from ASO) | 4500 | RIZIV Number | Defibrillator, Oxygen Tank | RIZIV Board Examiner |
+| 5 | Specialist Heelkunde (from ASO) | 4500 | RIZIV Number | Scalpel, Bone Saw, Surgical Scissors | RIZIV Board Examiner |
+| 5 | Huisarts (from HAIO) | 4500 | RIZIV Number | Doctor's Bag, Prescription Pad | RIZIV Board Examiner |
+
+* XP is lifetime XP; promoting does not spend it. Training Positions and RIZIV Numbers are used up when you pass;
+  the White Coat is armor you keep (you just need to own one).
+* ANIOS is cheaper and needs no training position. An ANIOS can later still become ASO or HAIO.
+* Each tier adds +1 heart of max health and +0.5 melee damage (configurable).
+* **Exams are boss fights.** Open a Study Desk and click the exam button in its bottom row. An examiner
+  spawns next to you with a boss bar; defeat them within 5 minutes to be promoted. If you die, leave, or run out of time,
+  you fail but keep your key items.
+* **Examiners** wear their own outfits, so each one looks like who they are:
+
+| Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
+|---|---|---|---|---|---|---|
+| Student | Admission Exam Proctor (zombie) | gray cardigan, round glasses, gray mustache, clipboard | 35 | 2 | 0 | — |
+| Stagiair | Professor of Anatomy (skeleton) | lab coat, red bow tie, mortarboard and glasses on the skull, swings a bone | 55 | 4 | 2 | fast |
+| Co-assistent | Clinical Skills Examiner (zombie) | royal blue scrubs, navy cap, stethoscope | 70 | 5 | 4 | hard to knock back |
+| ASO / HAIO / ANIOS | Head of Department (zombie) | black suit, gold tie, gold glasses, slicked gray hair | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
+| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, black robe with gold chain and red bands | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
+
+  **Tuning check** (challenger with the best gear of the tier below; "real" assumes you hit about half the time):
+
+| Exam | Challenger | Your DPS | Your HP / armor | Kill time pure → real | Damage you take |
+|---|---|---|---|---|---|
+| Student | Aspirant, Exam Pencil, Hoodie + Jeans | 4 | 20 / 5 | 9 s → ~20 s | ~1.6 per hit, about 16 of 20 HP |
+| Stagiair | Student, Tongue Depressor, Scrubs | 7.8 | 22 / 12 | 7 s → ~15 s | ~2.1 per hit, about 16 of 22 HP |
+| Co-assistent | Stagiair, Stethoscope, White Coat set | 9 | 24 / 14 | 9 s → ~18 s | ~2.2 per hit, about 20 of 24 HP |
+| Tier 4 | Co-assistent, Syringe (+ self-heal 4 ♥/10 s), White Coat set | 12 | 26 / 14 | 12 s → ~22 s | ~3.1 per hit; ~15–20 of 26 HP after heals, plus the residents |
+| Tier 5 | Tier 4 class, Suture Needle (+ stitch), Reinforced Coat | 13.6 | 28 / 15 | 17 s → ~30 s | ~2.8 per hit plus wither; you need your heals, bandages or coffee |
+
+  Every exam should be won with a little health left if you fight well, and lost if you just stand still and trade hits.
+  A Lecture Hall in your base takes 25% off the examiner's health.
+* **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Study Desk
+  (the 🔄 buttons bottom right), without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; Surgeon ↔ Internist ↔
+  Huisarts costs 1 Training Position + 6 Patient Files (instead of a RIZIV Number and an exam). You still need the
+  XP of the new class (for example 2000 to go from ANIOS to ASO). You can then craft and use the new class's instruments; armor from your old class comes off.
+
+## Instruments (class weapons)
+
+Instruments are unbreakable and only work for the right classes; anyone else does no damage with them.
+**You craft every instrument yourself**; nothing is handed out on promotion (only the Exam Pencil comes in the
+starter kit, so a new player can fight from minute one). Anyone can craft any instrument, so you can prepare the
+next one before your exam or craft one for a teammate, but it only works for its class. When you are promoted, chat
+lists the recipes of your new instruments; `/career instrument` shows them again. All recipes are shapeless:
+
+| Instrument | Tier | Recipe |
+|---|---|---|
+| Exam Pencil | 0 | Stick + Coal |
+| Tongue Depressor | 1 | 2 Sticks + Planks |
+| Reflex Hammer | 1 | Iron Ingot + Slime Ball + Stick |
+| Stethoscope | 2 | 2 Iron Ingots + 2 String + Copper Ingot |
+| Syringe | 3 | Sterile Steel + Glass Bottle + Pill Strip + Blood Sample |
+| Suture Needle | 4 | 2 Sterile Steel + Diamond + String + Bandage |
+| Blood Pressure Cuff | 4 | 2 Medical Fabric + Diamond + Sterile Steel |
+| Pager | 4 | Circuit Board + Diamond + 2 Iron Ingots |
+| Defibrillator | 5 | 2 Circuit Boards + 2 Diamonds + 2 Copper Ingots + Patient File |
+| Oxygen Tank | 5 | 2 Iron Blocks + 2 Sterile Steel + 2 Diamonds + Patient File |
+| Scalpel | 5 | Surgical Kit + 2 Sterile Steel + 2 Diamonds + Patient File |
+| Bone Saw | 5 | Surgical Kit + 2 Sterile Steel + 2 Diamonds + Bone Block + Patient File |
+| Surgical Scissors ×4 | 5 | Shears + Sterile Steel + Bandage |
+| Doctor's Bag | 5 | 3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File |
+| Prescription Pad | 5 | 3 Paper + Book + Ink Sac + 2 Diamonds + Patient File |
+
+Costs climb with the tier: vanilla materials at tier 0–2, one crafted component from tier 3, a diamond plus
+components at tier 4, and 2 diamonds + components + a Patient File at tier 5 (the ultimates above that cost
+netherite and RIZIV Numbers). Instruments are dropped on death like everything else, so a death costs you a re-craft.
+
+Damage is per hit before the tier bonus; DPS = damage × attacks per second.
+
+| Instrument | Who | Damage | Speed | DPS | On hit | Right-click (cooldown) |
+|---|---|---|---|---|---|---|
+| Exam Pencil | everyone | 2 | 2.0 | 4 | — | cram session: Speed I 8s (30s) |
+| Tongue Depressor | student+ | 2.5 | 2.6 | 6.5 | — (fast jabs) | — |
+| Reflex Hammer | student+ | 5 | 1.2 | 6 | extra knockback, 30% slowness | — |
+| Stethoscope | stagiair+ | 4.5 | 1.6 | 7.2 | — | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
+| Syringe | co-assistent+ | 4 | 2.2 | 8.8 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
+| Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
+| Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| Pager | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
+| Defibrillator | Specialist Interne | 7 | 1.6 | 11.2 | spark | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
+| Oxygen Tank | Specialist Interne | 8.5 | 1.0 | 8.5 | heavy knockback, Slowness I 1.5s | **code blue**: everyone within 8 blocks is taunted (mobs attack you, players glow 6s + Slowness I 3s); you get Resistance I + Absorption I 6s (25s) |
+| Scalpel | Specialist Heelkunde | 6 | 2.0 | 12 | Bleeding 4s | **throw it**: 6 damage + bleeding, it comes straight back (4s) |
+| Bone Saw | Specialist Heelkunde | 12 | 0.7 | 8.4 | bleeding 3s, **disables shields 5s** | — |
+| Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
+| Doctor's Bag | Huisarts | 8.5 | 1.2 | 10.2 | — | house call: Speed III + invisibility for 6s (20s) |
+| Prescription Pad | Huisarts | 3 | 1.6 | 4.8 | — | throw a prescription: enemies get Weakness + Slowness II for 8s, teammates a little Speed (1.5s) |
+
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: 5 damage + nausea, crafted 4 at a time) and the
+**Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
+
+### Ultimate weapons (one per specialist)
+
+Three netherite-level weapons, **each locked to one specialist**, like the instruments. They are very
+expensive, and like everything else you drop them when you die. Each recipe (shapeless) is
+**2 Netherite Ingots + 2 RIZIV Numbers + 1 Training Position + 2 Patient Files** plus two items of its own:
+
+| Ultimate | Who | Own items | Damage | Speed | DPS | Effect |
+|---|---|---|---|---|---|---|
+| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 2.4 | 12 | +3 damage from behind; **lifesteal**: heals you 1 HP per hit (2 HP from behind) |
+| Amputation Saw | Specialist Heelkunde | Surgical Kit, Bone Block | 14 | 0.9 | 12.6 | Bleeding II 4s, disables shields 5s |
+| MRI Magnet | Specialist Interne | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (20s): pull enemies within 10 blocks to you, mobs target you, you get Resistance I + Absorption II for 6s |
+
+### Shields (anyone)
+
+| Shield | Recipe | Blocks | Durability |
+|---|---|---|---|
+| Clipboard | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 150 |
+| Lead X-ray Shield | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
+
+Both are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
+
+Teammates are players on the same vanilla scoreboard team (`/team add`, `/team join`).
+
+## Class balance overview
+
+Each tier adds +1 heart and +0.5 melee damage, so a tier 5 doctor has 15 hearts and +2.5 damage on
+every hit. Within a tier the classes are roughly equal but strong in different ways.
+
+| Tier | Class | Melee DPS | Best armor (bonus) | Strength | Weakness |
+|---|---|---|---|---|---|
+| 0 | Aspirant | 4 | Hoodie + Jeans, leather (Student Pass: Speed I) | fast, cheap | weakest at everything |
+| 1 | Student | 6–6.5 | Scrubs, chainmail (XP items fly to you) | choice of fast stick or knockback hammer | no healing |
+| 2 | Stagiair | 7.2 | White Coat set, iron (+10% study XP) | finds players and monsters within 20 blocks | low damage for the tier |
+| 3 | Co-assistent | 8.8 | White Coat set, iron (+10% study XP) | poison and heals (self and team) | short range only |
+| 4 | ASO | 10.2 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
+| 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
+| 4 | ANIOS | 9.6 (much more during the Pager burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
+| 5 | Specialist Heelkunde (damage) | 12, about 23 with tier bonus and set | Surgeon set (Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
+| 5 | Specialist Interne (tank) | 11.2, about 15 with tier bonus | Consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | 18 hearts that count as ~22, AoE shock + team heal, Oxygen Tank taunt | lowest damage of tier 5 |
+| 5 | Huisarts (thief) | 10.2, about 17 from behind | Huisarts set (Speed II, Jump Boost, no fall damage, +3 damage from behind with any weapon) | fastest, invisibility dash, Prescription Pad cripples enemies | loses a straight-up duel without the Pad |
+
+Each specialist has its own **full armor set**, its own **instruments** and its own **ultimate**:
+
+| Specialist | Instruments | Ultimate | Set |
+|---|---|---|---|
+| Surgeon (damage) | Scalpel, Bone Saw, Surgical Scissors | Amputation Saw | Surgeon set |
+| Internist (tank) | Defibrillator, Oxygen Tank | MRI Magnet | Consultant set |
+| Huisarts (thief) | Doctor's Bag, Prescription Pad | Prescription Pen | Huisarts set |
+
+The Surgeon has one more item, but the scissors are a consumable you have to keep crafting.
+
+**Tier 5 balance check** (all three at 15 hearts, set bonus on, tier bonus +2.5 per hit, rough numbers without armor):
+
+* **With instruments:** Surgeon vs Internist is a coin flip, about 2 seconds each way (the Internist's bleed immunity
+  and extra hearts cancel the Surgeon's higher damage; the shock and the scalpel throw decide it). The Huisarts loses
+  face to face (it now lasts about 2 s instead of 1.7 s, with its hearts back), but wins by opening from invisibility
+  behind the target and landing the Prescription Pad (Weakness takes 4 off every enemy hit).
+* **With ultimates:** Surgeon with the Amputation Saw does about 21 DPS plus Bleeding II. Huisarts with the Pen does
+  about 18 DPS and heals 2.4 HP/s back (about 25 DPS and 4.8 HP/s from behind). Face to face the Surgeon wins by a hair
+  (about 1.5 s vs 1.7 s); from behind the Huisarts wins. Internist with the MRI Magnet does about 11.5 DPS, but its
+  pull gives it 8 Absorption HP, so the Surgeon needs about 2.6 s, the same time the Internist needs: coin flip.
+  The Huisarts's lifesteal outlasts the Internist's low damage, so the Huisarts edges that one, especially with the Pad.
+* Result: a rock-paper-scissors triangle. The Surgeon beats the Huisarts face to face, the Huisarts outlasts the
+  Internist, and the Internist and Surgeon are even. Teams decide fights, not one class.
+
+**Balance changes in this version:** the ultimates are class-exclusive again (Pen: Huisarts, Saw: Surgeon,
+Magnet: Internist). New Internist instrument: the Oxygen Tank. The Huisarts has its 2 missing hearts back (15 hearts,
+like the others); to compensate, the Pen's lifesteal went from 1.5/2.5 to 1/2 HP. The MRI Magnet's pull now gives
+Resistance I instead of II (the Internist set already gives Resistance I, so the Absorption is what counts).
+
+**Earlier balance changes:** Scalpel 9 → 6 damage and Bleeding II 5s → Bleeding I 4s (it was
+about 50% stronger than any other tier 5 weapon; it gained the throw instead). Pager burst Strength II →
+Strength I. Suture Needle a bit slower (12 → 10.2 DPS). Defibrillator and Blood Pressure Cuff a bit
+faster, Doctor's Bag +0.5 damage, Bone Saw 13 → 12.
+
+## Crafting tree
+
+XP resources (bandages up to patient files) and the key items (Training Position, RIZIV Number) stay **loot only**,
+so nobody can farm XP at a crafting table. Equipment is crafted, and the specialised gear needs four
+crafted **components** (they have no XP value):
+
+| Component | Recipe (shapeless) | Used for |
+|---|---|---|
+| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Lead X-ray Shield, Helipad, Prescription Pen |
+| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, consultant set, Lead X-ray Shield |
+| Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
+| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | Pager, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
+
+```
+Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
+                                    ├─► Circuit Board ─► ICU, Radiology, Helipad, MRI Magnet
+                                    └─► Scissors, Lead Shield, Helipad, Prescription Pen
+White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Consultant set, Lead Shield
+```
+
+## Pacing (how long things take)
+
+Assuming about **3 hours of play per day** and an active player earning roughly 700–800 career XP per hour
+(looting, mobs, patients, night shifts; hospital bonuses included). These are estimates, not measured in play:
+
+| Goal | XP | About |
+|---|---|---|
+| Student | 100 | 10 min |
+| Stagiair | 350 | 30 min |
+| Co-assistent | 900 | 1.2 h |
+| ASO / HAIO (ANIOS 1500) | 2000 | 2.7 h, end of day 1 |
+| Specialist / Huisarts | 4500 | 6 h, end of day 2 |
+
+Hospital XP comes only from studying, about 550 per member per hour:
+
+| Hospital tier | Hospital XP | Team of 2 | Solo |
+|---|---|---|---|
+| Kliniek | 2000 | 2 h (day 1) | 3.5 h (day 2) |
+| Regionaal Ziekenhuis | 6000 | 5.5 h (day 2) | 11 h (day 4) |
+| UZ | 12000 | 11 h (day 4) | 22 h (day 7+) |
+
+On top of the XP, every room of the current tier must be built and working before the next upgrade, so a UZ
+also takes the materials for eleven rooms. Facturation department can turn spare gold and diamonds into a few hundred XP per hour at most. Key items (Training Positions, RIZIV Numbers) come from rare mobs,
+good structures and PvP, and can slow a career down further.
+
+## Resources (where to find them)
+
+| Item | XP value | Where | Right-click |
+|---|---|---|---|
+| Bandage | 2 XP | chests, mobs, supply crates, pharmacy | +2 ♥ |
+| Pill Strip | 3 XP | chests, supply crates, pharmacy | regeneration |
+| Blood Sample | 5 XP | hostile mobs (35%) | — |
+| ECTS Credit | 10 XP | chests, supply crates | — |
+| Medical Textbook | 15 XP | chests (better in temples, shipwrecks…) | — |
+| Adrenaline Shot | 20 XP | temples, outposts, supply crates | speed + strength |
+| Patient File | 25 XP | treating sick villagers; players you kill (1 + their tier) | — |
+| Training Position / RIZIV Number | key items | rarer the better the structure; supply crates | — |
+| White Coat | key item + armor | loot, or crafted (see below) | wear it |
+
+Ancient cities, end cities, bastions, mansions, trial chambers and strongholds have the best loot.
+
+**Supply crates** are crafted, not dropped from the sky: Chest + 2 Bandages + 1 Pill Strip + 1 ECTS Credit
+(shapeless). Place it and right-click to open it for a random roll of medical loot (sometimes a key item).
+Mine it instead to pick it up unopened. Operators can still scatter crates with `/career admin drop`.
+
+## Study Desk (your career XP)
+
+Crafted from 1 Book over 5 Planks (table shape: ` B ` / `PPP` / `P P`). Right-click it, put your XP items
+in the top two rows, and close the menu: the items turn into career XP, and the same amount goes to your
+hospital's XP. Other items are handed back. Bonuses: +25% with a working Lab, +10% with a Lab Technician,
++10% in a UZ, +10% with the White Coat set. The bottom row shows your class and XP, a button for each exam you can take next, and at tier 4 and 5 the buttons to switch class.
+
+## Coffee
+
+Hospital Coffee: 2 Cocoa Beans + 1 Sugar + 1 Glass Bottle (shapeless), or free from a Cafeteria.
+Drinking it gives Speed + Haste for 1:30. A third cup within 5 minutes gives you the shakes instead:
+nausea, weakness and mining fatigue.
+
+## Patients (sick villagers)
+
+Every 90 seconds, a villager near each player may fall ill: it glows and slows down, and nearby players
+get its coordinates. A Stagiair or higher right-clicks it with a **Stethoscope** to diagnose it; its name
+then shows the disease and the treatment. Anyone who right-clicks it with the right item cures it and
+gets 2 Patient Files, so rivals can steal a patient you diagnosed. Untreated villagers recover after 15 minutes.
+
+| Disease | Treatment |
+|---|---|
+| Fracture | Bandage |
+| Infection | Pill Strip |
+| Anaphylactic shock | Adrenaline Shot |
+| Anemia | Blood Sample |
+
+## Hospital-themed mobs
+
+Every hostile overworld mob gets a hospital name when it first appears (you see it when you look at it):
+zombies are *Delirious Patients*, skeletons *Bone Density Cases*, creepers *Code Red*, spiders *Lab
+Spiders*, witches *Quack Doctors*, endermen *Sleepwalkers*, phantoms *Insomniacs*, pillagers *Pharma
+Reps*, and so on. Zombies wear patient gowns, some skeletons too. Creepers, spiders and witches have new
+skins (a creeper in a gown, a spider with a red cross, a witch in a white nurse's outfit).
+
+**Rare variants (about 1 in 60):** a gold ★ name that is always visible, 30% bigger and twice the health:
+*Escaped Patient*, *Anatomy Lab Skeleton* (white coat and scrub cap), *Mass Casualty Event*, *Escaped Lab
+Specimen*, *Homeopath*, *Night-Shift Ghost*, *Big Pharma* and more. Killed by a player, they drop 1–2
+Patient Files, with a 15% chance of a Training Position and a 5% chance of a RIZIV Number. An Escaped
+Patient sometimes drops its Patient Gown (wearable, leather level).
+
+## On call
+
+Some nights (40% chance) one random online player is **on call** until dawn; chat says who.
+
+* **No sleep.** The doctor on call can't use a bed. Because they stay awake, the night can't be skipped
+  by sleeping either (with the default rule that everyone must sleep): the rest of the server stays up with them.
+* **Patients come to you.** Every 20 seconds 1–3 patients (themed zombies, skeletons, spiders, husks)
+  turn up 14–25 blocks away, and every monster within 32 blocks goes for the doctor on call. New waves
+  stop while 10 or more monsters are already around. They can be rare variants too.
+* **Rewards.** Every monster the doctor kills pays +10 XP (up to 25 kills). Surviving until dawn without
+  dying pays +75 XP, 2 coffees and a Patient File.
+
+Unlike the night shift (waves at everyone's base), on call follows one player wherever they are, so
+teammates can come and help. Operators: `/career admin oncall start|end`.
+
+## Night shift
+
+Every in-game night, delirious patients (tougher zombies) stagger towards the bases of players who are
+home, in waves every 30 seconds. At dawn everyone who fought gets 10 XP per patient (max 80), plus 30
+if they didn't die during the shift.
+
+## Your hospital
+
+Craft a **Reception Desk**: 3 White Wool on top, Planks – Bandage – Planks in the middle, 3 Planks at
+the bottom. Place it to open your hospital:
+
+* It claims a square area around the desk, full height. Other players can't break, place or open
+  anything inside, unless they're on your team (`/team`).
+* Inside your base you and teammates get regeneration; the owner also gets resistance.
+* **See the border:** click *Show base border* in the desk menu (or `/career border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/career messages` turns those off for you.
+* One desk per player. Break it to move it: you get the desk back and its storage spills out.
+
+**Name it:** rename the desk in an anvil before placing it (free). To rename later, click the hospital
+info icon (top left) in the desk menu: an anvil screen opens where you type the new name, then click the
+result to pay **100 hospital XP**. Renaming never costs XP you need for your current tier. The tier is
+always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
+
+**Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
+(click it to rename), seven rooms and the tier upgrade. The second row has four more rooms, Security,
+the staff overview and the *Show base border* button. The 36 slots below are **shared storage** that every
+member sees; everything is paid from there. Members earn **hospital XP** by studying at a Study Desk.
+
+### Hospital tiers
+
+| Tier | Hospital XP | Cost (from storage) | Base size | Staff | Unlocks |
+|---|---|---|---|---|---|
+| Praktijk | — | — | 25×25 | 1 | Pharmacy, Waiting Room |
+| Kliniek | 2000 | 12 ECTS, 4 Patient Files | 37×37 | 2 | Cafeteria, Lab, Emergency Department, Facturation department |
+| Regionaal Ziekenhuis | 6000 | 24 ECTS, 8 Textbooks, 8 Patient Files | 49×49 | 3 | ICU, Operating Room, Radiology |
+| UZ | 12000 | 1 RIZIV Number, 16 Patient Files, 32 ECTS | 65×65 | 4 | Lecture Hall, Helipad, +10% study XP for all members |
+
+**Tier rule:** you can only upgrade once **every room of your current tier is built and working** (for a Kliniek
+that means Pharmacy, Waiting Room, Cafeteria, Lab, Emergency Department and Facturation department).
+
+### Upgrades and room blocks
+
+Buying an upgrade puts its **room block** in the desk storage. Place it inside your base: the upgrade
+only works while the blocks it needs are within 5 blocks of it. Right-click a room block to see what's
+missing ("✔ 1× brewing stand (1 found)"); it re-checks every 5 seconds and tells members when a room
+starts or stops working. Lost the room block? Click the upgrade in the desk for a new one.
+
+| Upgrade | After | Tier | Cost | Room block | Needs nearby | Perk |
+|---|---|---|---|---|---|---|
+| Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 2 chests or barrels | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
+| Waiting Room | — | Praktijk | 8 Blood Samples, 2 ECTS | Waiting Room Bench | 4 stairs (seats), 1 flower pot | +4 blocks of base radius |
+| Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
+| Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
+| ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
+| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member is on call: +50% XP per kill (15) and +5 hospital XP each |
+| Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
+| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: trade gold and diamonds for XP items (see Shops) |
+| Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
+| Lecture Hall | Waiting Room | UZ | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
+| Helipad | Emergency Department | UZ | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | every 10 minutes a Supply Crate lands in the desk storage |
+
+### Shops
+
+Right-click the room block and click an offer; you pay from your own inventory.
+
+**Pharmacy (Medicine Cabinet)**: consumables, no limit. They have no XP value, so this only saves crafting.
+
+| You get | Price |
+|---|---|
+| 2 Hospital Coffee | 1 Iron Ingot |
+| 8 Hospital Badges | 2 Iron Ingots |
+| 2 Boron & Boulpaep 4th edition | 1 Gold Ingot |
+| 4 Surgical Scissors | 2 Iron Ingots + 1 Gold Ingot |
+
+**Facturation department (Billing Counter)**: XP items and loot-only items, **8 purchases per 20 minutes per hospital**.
+Prices work out to about 8–12 XP per gold ingot and 25–30 XP per diamond, so with the limit a hospital can buy
+at most a few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers are never sold.
+
+| You get | Price | XP value |
+|---|---|---|
+| 4 Bandages | 1 Gold Ingot | 8 |
+| 3 Pill Strips | 1 Gold Ingot | 9 |
+| 2 Blood Samples | 1 Gold Ingot | 10 |
+| 1 ECTS Credit | 2 Gold Ingots | 10 |
+| 1 Adrenaline Shot | 3 Gold Ingots | 20 |
+| 2 Medical Textbooks | 1 Diamond | 30 |
+| 1 Patient File | 2 Diamonds | 25 |
+| 1 Training Position | 8 Diamonds + 4 Patient Files | key item |
+
+### Staff
+
+Hire staff from their room block's menu (Security from the desk's second row), paid from the desk storage. Each
+hospital can employ one of each, up to the tier's staff limit.
+
+| Staff | Hired at | Cost | What they do |
+|---|---|---|---|
+| Nurse | Medicine Cabinet | 6 Bandages, 4 Pill Strips, 2 Patient Files | members within 6 blocks get Regeneration II |
+| Barista | Coffee Machine | 8 Cocoa Beans, 2 Patient Files | the Cafeteria makes 4 coffees instead of 2 |
+| Lab Technician | Lab Bench | 6 Blood Samples, 2 Textbooks, 2 Patient Files | +10% study XP for every member |
+| Paramedic | ER Trauma Bay | 4 Bandages, 2 Adrenaline, 2 Patient Files | Regeneration I for your member while they are on call |
+| Security Guard | Reception Desk | 8 Iron Ingots, 2 Patient Files | an iron golem (100 health) that attacks intruders in your base |
+
+Nurses, baristas and lab technicians stay at their post and can't be hurt. The Security Guard can be
+killed by raiders; you can then hire a new one.
+
+**IV drip:** a two-block-tall drip stand (it needs a free block above it; break either half to pick it up). Everyone within 3 blocks of it gets Regeneration I, friend
+or foe. Recipe: Iron – Glass Bottle – Iron / Iron Bars in the middle / Iron – Pill Strip – Iron.
+
+**Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
+on top of it) and half its materials drop for them.
+
+## Armor
+
+The armor follows the career. Only the specialist sets are locked, each to its own class; if someone else puts a
+piece on, it pops back into their inventory.
+
+| Career stage | Pieces | Level | Recipe | Set bonus |
+|---|---|---|---|---|
+| Aspirant | Hoodie (chest), Jeans (legs) | leather | Gray Wool chestplate shape; Blue Wool leggings shape | — |
+| Aspirant | Student Pass (carry it) | — | Paper + String + ECTS | Speed I while you carry it |
+| Student | Scrub Cap, Top, Pants, Shoes | chainmail | Light Blue Wool in the usual armor shapes | XP items within 6 blocks fly to you |
+| Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
+| ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | Pager clip: instruments recharge 25% faster |
+| Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: Strength I + Haste II, every melee hit makes the target bleed |
+| Specialist Interne Geneeskunde | Consultant's Glasses, Suit Jacket, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
+| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: Speed II, Jump Boost, no fall damage, +3 damage from behind |
+| Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
+
+* Each specialist set has its own look: the surgeon in a teal gown with loupes, head lamp, mask, blue gloves and a few blood stains; the internist in a navy pinstripe suit with a red tie, glasses and a stethoscope; the Huisarts in a tweed flat cap, mustard cardigan with elbow patches, corduroys and hiking boots with red laces.
+* Surgeons wear only the surgeon set, internists only the consultant set, and the Huisarts only the Huisarts set.
+* Specialist recipes use the diamond armor shapes with the set's item in the middle (helmet `DXD/D D`,
+  chest `D D/DXD/DDD`, legs `DDD/DXD/D D`, boots `D D/X X`).
+* White Coat: 6 White Wool + 1 Medical Textbook (middle) + 1 ECTS Credit (bottom middle), chestplate shape.
+  It is still the key item for Co-assistent.
+
+## Boron & Boulpaep 4th edition
+
+A throwable copy of the infamous 1,300-page physiology textbook. Right-click to throw it: 5 damage,
+nausea and a short slowness ("information overload"). Crafted from 1 Medical Textbook + 2 Books → 4 copies.
+
+## Rank HUD
+
+A bar at the top of your screen shows your class, XP, progress to the next exam, and "(ready!)"
+once you have the XP. `/career hud` turns it on or off.
+
+## PvP
+
+PvP is on. Killing a player drops their Patient Files (XP when studied) and, for tier 4+ victims,
+a 25% chance of a Training Position. Kills are announced in chat.
+
+## Pandemic finale (admin only)
+
+`/career admin pandemic start` begins the finale. One random player is patient zero. Infected players
+lose a heart every 4 seconds for 20 minutes, cough on anyone within 3 blocks (30% chance every 2s), and
+hostile mobs can infect on hit. Outside your own base you can also catch it out of nowhere.
+
+Race to the cure: right-click a working **Lab Bench** and click the vaccine button. It
+takes 3 Blood Samples, 2 Textbooks, 1 Adrenaline Shot and 4 ECTS from the shared storage and puts
+3 Vaccines in it. The first player to do it is announced and gets +300 XP.
+A Vaccine cures you and makes you immune for 20 minutes. `/career admin pandemic stop` ends it and
+cures everyone.
+
+## Commands
+
+Gameplay happens in the desk menus, so chat commands are information only:
+
+* `/career`: your class, XP and next exam; your hospital, its XP, upgrades and members online
+* `/career guide`: a new copy of the Med-bro Simulator Encyclopedia
+* `/career hud`: show or hide the rank bar
+* `/career border`: show the edge of the base you're in (or your own) with particles for 30 seconds
+* `/career messages`: turn the "Entering / Leaving <hospital>" messages on or off (just for you; saved)
+* `/career instrument`: show the recipes of your class's instruments
+* `/career top`: leaderboard
+* Operators: `/career admin setrank <player> <class>` (skips the exam), `/career admin addxp <player> <xp>` (career XP only, no hospital XP),
+  `/career admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
+  `/career admin drop` (scatter supply crates), `/career admin pandemic start|stop`, `/career admin nightshift start|end`,
+  `/career admin oncall start|end`
+
+## Config
+
+`config/hospimc.json` on the server is created on first start: admin supply-drop count/radius,
+claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill,
+stat bonus per tier and the instrument cooldown.
+
+## Building
+
+```
+./gradlew build      # needs JDK 25; jar ends up in build/libs/
+```

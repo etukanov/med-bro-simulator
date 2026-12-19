@@ -1,0 +1,88 @@
+package nl.hospimc.item;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.Level;
+import nl.hospimc.career.Career;
+import nl.hospimc.career.Rank;
+
+import java.util.Set;
+import java.util.function.Consumer;
+
+/**
+ * Base for every class instrument. Only players with an allowed rank can hit with it or use its ability;
+ * the damage check lives in {@link nl.hospimc.world.PvpRules}.
+ */
+public abstract class MedicalWeapon extends Item {
+    private final Set<Rank> allowed;
+    private final String requirement;
+    private final String hitText;
+    private final String abilityText;
+    private final int abilityCooldown;
+
+    protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, String hitText, String abilityText, int abilityCooldownTicks) {
+        super(props);
+        this.allowed = allowed;
+        this.requirement = requirement;
+        this.hitText = hitText;
+        this.abilityText = abilityText;
+        this.abilityCooldown = abilityCooldownTicks;
+    }
+
+    public boolean canUse(ServerPlayer p) {
+        return p.isCreative() || allowed.contains(Career.rank(p));
+    }
+
+    public void denyMessage(ServerPlayer p) {
+        p.sendOverlayMessage(Component.literal("You are not qualified for this instrument yet (" + requirement + ")").withStyle(ChatFormatting.RED));
+    }
+
+    /** Extra effect on a melee hit. Runs on the server only. */
+    protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {}
+
+    /** Right-click ability. Return true if it was used (starts the cooldown). Runs on the server only. */
+    protected boolean ability(ServerLevel level, ServerPlayer player, ItemStack stack) { return false; }
+
+    @Override
+    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        super.hurtEnemy(stack, target, attacker);
+        if (attacker instanceof ServerPlayer sp && target.level() instanceof ServerLevel sl && canUse(sp)) {
+            onHit(sl, sp, target);
+        }
+    }
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (abilityText == null) return InteractionResult.PASS;
+        ItemStack stack = player.getItemInHand(hand);
+        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
+            if (!canUse(sp)) {
+                denyMessage(sp);
+                return InteractionResult.FAIL;
+            }
+            if (ability(sl, sp, stack)) {
+                sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? abilityCooldown * 3 / 4 : abilityCooldown);
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.FAIL;
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
+        out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
+        if (hitText != null) out.accept(Component.literal("On hit: " + hitText).withStyle(ChatFormatting.GRAY));
+        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
+    }
+}

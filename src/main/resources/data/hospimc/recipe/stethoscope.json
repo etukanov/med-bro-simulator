@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "hospimc:stethoscope"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:sterile_steel",
+    "minecraft:glass_bottle",
+    "hospimc:pill_strip",
+    "hospimc:blood_sample"
+  ],
+  "result": {
+    "id": "hospimc:syringe"
+  }
+}

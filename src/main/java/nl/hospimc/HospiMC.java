@@ -1,0 +1,79 @@
+package nl.hospimc;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.resources.Identifier;
+import nl.hospimc.career.Career;
+import nl.hospimc.command.CareerCommand;
+import nl.hospimc.registry.ModBlocks;
+import nl.hospimc.registry.ModEffects;
+import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Burnout;
+import nl.hospimc.world.Claims;
+import nl.hospimc.world.LootHooks;
+import nl.hospimc.world.PvpRules;
+import nl.hospimc.world.SupplyDrops;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class HospiMC implements ModInitializer {
+    public static final String MOD_ID = "hospimc";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        Config.load();
+        ModEffects.init();
+        ModBlocks.init();
+        ModItems.init();
+        Career.init();
+        Claims.init();
+        LootHooks.init();
+        nl.hospimc.world.Rooms.init();
+        nl.hospimc.world.Prefs.init();
+        nl.hospimc.world.Pandemic.init();
+        nl.hospimc.world.Patients.init();
+        nl.hospimc.world.ThemedMobs.init();
+        nl.hospimc.world.OnCall.init();
+        nl.hospimc.world.Hospital.init();
+        PvpRules.init();
+
+        CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> CareerCommand.register(dispatcher));
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            Claims.setServer(server);
+            nl.hospimc.world.Rooms.setServer(server);
+            nl.hospimc.world.Hospital.setServer(server);
+            nl.hospimc.world.Pandemic.setServer(server);
+            Claims.validate(server.overworld());
+        });
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            nl.hospimc.world.Exams.clear();
+            nl.hospimc.world.OnCall.clear();
+            Claims.setServer(null);
+            nl.hospimc.world.Rooms.setServer(null);
+            nl.hospimc.world.Hospital.setServer(null);
+            nl.hospimc.world.Pandemic.setServer(null);
+        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            nl.hospimc.world.ArmorSets.tick(server);
+            Claims.tick(server);
+            Burnout.tick(server);
+            nl.hospimc.world.NightShift.tick(server);
+            nl.hospimc.world.Exams.tick(server);
+            nl.hospimc.world.Patients.tick(server);
+            nl.hospimc.world.Rooms.tick(server);
+            nl.hospimc.world.Hospital.tick(server);
+            nl.hospimc.world.OnCall.tick(server);
+            nl.hospimc.world.Pandemic.tick(server);
+            nl.hospimc.world.Hud.tick(server);
+            nl.hospimc.world.Border.tick(server);
+        });
+        LOGGER.info("Med-bro Simulator loaded: time to become a doctor.");
+    }
+}

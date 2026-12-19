@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "hospimc:block/helipad_beacon"
+    }
+  }
+}

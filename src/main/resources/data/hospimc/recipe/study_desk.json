@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:book",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    " B ",
+    "PPP",
+    "P P"
+  ],
+  "result": {
+    "id": "hospimc:study_desk"
+  }
+}

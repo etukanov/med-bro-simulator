@@ -1,0 +1,64 @@
+package nl.hospimc;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/** Server settings, stored in config/hospimc.json. Edit and restart the server to apply. */
+public class Config {
+    /** Minutes between supply drops. 0 turns supply drops off. */
+    public int supplyDropIntervalMinutes = 10;
+    /** How many crates fall per drop. */
+    public int supplyDropCount = 3;
+    /** Crates land between these distances (in blocks) from world spawn. */
+    public int supplyDropMinRadius = 150;
+    public int supplyDropMaxRadius = 1200;
+    /** Coordinates in the announcement are rounded to this many blocks, so players must search. */
+    public int supplyDropAnnounceFuzz = 40;
+
+    /** Base claim radius of a hospital reception desk; grows by claimRadiusPerTier for each career tier. */
+    public int claimBaseRadius = 12;
+    public int claimRadiusPerTier = 4;
+    /** If true, other players cannot break, place or open things inside your base. */
+    public boolean protectBases = true;
+
+    /** Turns player-vs-player damage on or off for the whole server. */
+    public boolean pvpEnabled = true;
+    /** Extra max health (in half hearts) per career tier. */
+    public double healthPerTier = 2.0;
+    /** Extra melee damage per career tier. */
+    public double damagePerTier = 0.5;
+
+    /** No longer used: instruments are crafted. Kept so old config files still load. */
+    public int reissueCooldownMinutes = 10;
+
+    /** Every in-game night, delirious patients attack occupied bases. */
+    public boolean nightShiftEnabled = true;
+    /** Seconds between chances for a villager near each player to fall ill. 0 turns patients off. */
+    public int patientIntervalSeconds = 90;
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static Config instance = new Config();
+
+    public static Config get() { return instance; }
+
+    public static void load() {
+        Path path = FabricLoader.getInstance().getConfigDir().resolve("hospimc.json");
+        try {
+            if (Files.exists(path)) {
+                try (Reader r = Files.newBufferedReader(path)) {
+                    Config c = GSON.fromJson(r, Config.class);
+                    if (c != null) instance = c;
+                }
+            }
+            try (Writer w = Files.newBufferedWriter(path)) { GSON.toJson(instance, w); }
+        } catch (Exception e) {
+            HospiMC.LOGGER.error("Could not read or write {}, using defaults", path, e);
+        }
+    }
+}
