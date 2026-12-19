@@ -1,0 +1,110 @@
+package nl.hospimc.block;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import nl.hospimc.menu.RoomMenu;
+import nl.hospimc.registry.ModBlocks;
+import nl.hospimc.world.Claims;
+import nl.hospimc.world.Rooms;
+import nl.hospimc.world.Rooms.Room;
+
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * A room block (medicine cabinet, lab bench, ...). Placed inside a hospital that bought the matching
+ * upgrade, it switches that upgrade on, as long as the blocks it needs are within 4 blocks.
+ */
+public class RoomBlock extends Block implements EntityBlock {
+    public static final int RANGE = 5;
+    public final Room room;
+
+    public RoomBlock(Properties props, Room room) {
+        super(props);
+        this.room = room;
+    }
+
+    /** How many of each requirement are near pos, in the order of room.needs(). */
+    public static int[] countNeeds(Level level, BlockPos pos, Room room) {
+        List<Rooms.Need> needs = room.needs();
+        int[] found = new int[needs.size()];
+        for (BlockPos b : BlockPos.betweenClosed(pos.offset(-RANGE, -RANGE, -RANGE), pos.offset(RANGE, RANGE, RANGE))) {
+            BlockState s = level.getBlockState(b);
+            if (s.isAir()) continue;
+            for (int i = 0; i < needs.size(); i++) if (needs.get(i).test().test(s)) found[i]++;
+        }
+        return found;
+    }
+
+    public static boolean needsMet(Level level, BlockPos pos, Room room) {
+        int[] f = countNeeds(level, pos, room);
+        List<Rooms.Need> needs = room.needs();
+        for (int i = 0; i < f.length; i++) if (f[i] < needs.get(i).count()) return false;
+        return true;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new Entity(pos, state);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide() || type != ModBlocks.ROOM_ENTITY) return null;
+        return (BlockEntityTicker<T>) (BlockEntityTicker<Entity>) RoomBlock::tick;
+    }
+
+    private static void tick(Level level, BlockPos pos, BlockState state, Entity be) {
+        if (++be.ticks % 100 != 1 || !(state.getBlock() instanceof RoomBlock rb)) return;
+        UUID owner = Claims.ownerAt(level, pos);
+        if (be.owner != null && !be.owner.equals(owner)) Rooms.setActive(be.owner, rb.room, false);
+        be.owner = owner;
+        if (owner != null && Rooms.has(owner, rb.room)) Rooms.setActive(owner, rb.room, needsMet(level, pos, rb.room));
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+        UUID owner = Claims.ownerAt(sl, pos);
+        if (owner == null) {
+            p.sendOverlayMessage(Component.literal("Place the " + room.displayName + " block inside your hospital.").withStyle(ChatFormatting.RED));
+        } else if (!Claims.isMember(p, owner)) {
+            p.sendOverlayMessage(Component.literal("This isn't your hospital.").withStyle(ChatFormatting.RED));
+        } else {
+            p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new RoomMenu(id, inv, p, owner, room, pos, this),
+                    Component.literal(room.displayName)));
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Remembers which hospital it switched on, to switch it off again when broken or moved. */
+    public static class Entity extends BlockEntity {
+        int ticks;
+        UUID owner;
+
+        public Entity(BlockPos pos, BlockState state) {
+            super(ModBlocks.ROOM_ENTITY, pos, state);
+        }
+
+        @Override
+        public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+            if (owner != null && state.getBlock() instanceof RoomBlock rb) Rooms.setActive(owner, rb.room, false);
+            super.preRemoveSideEffects(pos, state);
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:cyan_wool",
+    "B": "hospimc:bandage"
+  },
+  "pattern": [
+    "CBC",
+    "C C",
+    "C C"
+  ],
+  "result": {
+    "id": "hospimc:surgical_drapes"
+  }
+}

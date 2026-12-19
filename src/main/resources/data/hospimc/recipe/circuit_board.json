@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:redstone",
+    "minecraft:redstone",
+    "minecraft:gold_ingot",
+    "hospimc:sterile_steel"
+  ],
+  "result": {
+    "id": "hospimc:circuit_board"
+  }
+}

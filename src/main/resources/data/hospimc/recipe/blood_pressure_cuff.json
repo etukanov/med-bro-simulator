@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:medical_fabric",
+    "hospimc:medical_fabric",
+    "minecraft:diamond",
+    "hospimc:sterile_steel"
+  ],
+  "result": {
+    "id": "hospimc:blood_pressure_cuff"
+  }
+}

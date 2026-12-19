@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "hospimc",
+  "version": "${version}",
+  "name": "Med-bro Simulator",
+  "description": "Med-bro Simulator: a medical career RPG with hospitals, exams and PvP",
+  "authors": ["Eldar"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["nl.hospimc.HospiMC"] },
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": ">=26.4 <26.5", "java": ">=25", "fabric-api": "*" }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/lab_bench_top",
+    "side": "hospimc:block/lab_bench_side"
+  }
+}

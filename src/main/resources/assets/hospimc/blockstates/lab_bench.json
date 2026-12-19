@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "hospimc:block/lab_bench"
+    }
+  }
+}

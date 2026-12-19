@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:surgical_kit",
+    "hospimc:sterile_steel",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:bone_block",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:bone_saw"
+  }
+}

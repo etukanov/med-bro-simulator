@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "hospimc:block/iv_pole_lower"
+    },
+    "half=upper": {
+      "model": "hospimc:block/iv_pole_upper"
+    }
+  }
+}

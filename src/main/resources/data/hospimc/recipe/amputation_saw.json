@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot",
+    "hospimc:riziv_number",
+    "hospimc:riziv_number",
+    "hospimc:training_position",
+    "hospimc:patient_file",
+    "hospimc:patient_file",
+    "hospimc:surgical_kit",
+    "minecraft:bone_block"
+  ],
+  "result": {
+    "id": "hospimc:amputation_saw"
+  }
+}

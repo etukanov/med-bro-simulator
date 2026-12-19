@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/coffee_machine_top",
+    "side": "hospimc:block/coffee_machine_side"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/study_desk_top",
+    "side": "hospimc:block/study_desk_side"
+  }
+}

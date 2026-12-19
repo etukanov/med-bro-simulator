@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:shears",
+    "hospimc:sterile_steel",
+    "hospimc:bandage"
+  ],
+  "result": {
+    "id": "hospimc:surgical_scissors",
+    "count": 4
+  }
+}

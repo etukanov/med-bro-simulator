@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:leather",
+    "minecraft:leather",
+    "hospimc:medical_fabric",
+    "hospimc:surgical_kit",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:doctors_bag"
+  }
+}

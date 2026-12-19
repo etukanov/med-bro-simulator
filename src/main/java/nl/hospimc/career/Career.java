@@ -1,0 +1,299 @@
+package nl.hospimc.career;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.core.particles.ParticleTypes;
+import nl.hospimc.Config;
+import nl.hospimc.HospiMC;
+import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Claims;
+
+import java.util.List;
+
+/** All career logic: reading/writing player data, studying resources, promotions and rank bonuses. */
+public final class Career {
+    public static final AttachmentType<CareerData> DATA = AttachmentRegistry.create(
+            HospiMC.id("career"),
+            b -> b.persistent(CareerData.CODEC).copyOnDeath().initializer(() -> CareerData.DEFAULT));
+
+    private static final Identifier HEALTH_MOD = HospiMC.id("rank_health");
+    private static final Identifier DAMAGE_MOD = HospiMC.id("rank_damage");
+
+    private Career() {}
+
+    public static void init() { /* forces the attachment type to register */ }
+
+    public static CareerData get(ServerPlayer p) {
+        CareerData d = p.getAttached(DATA);
+        return d == null ? CareerData.DEFAULT : d;
+    }
+
+    public static void set(ServerPlayer p, CareerData d) { p.setAttached(DATA, d); }
+
+    public static Rank rank(ServerPlayer p) { return get(p).rank(); }
+
+    public static Component rankTag(Rank r) {
+        return Component.literal("[" + r.displayName + "]").withStyle(r.color);
+    }
+
+    /** Re-applies the max-health and damage bonus for the player's tier. */
+    public static void applyStats(ServerPlayer p) {
+        int tier = rank(p).tier;
+        Config c = Config.get();
+        AttributeInstance hp = p.getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) {
+            double extra = tier * c.healthPerTier;
+            hp.addOrReplacePermanentModifier(new AttributeModifier(HEALTH_MOD, extra, AttributeModifier.Operation.ADD_VALUE));
+            if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+        }
+        AttributeInstance dmg = p.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null) {
+            dmg.addOrReplacePermanentModifier(new AttributeModifier(DAMAGE_MOD, tier * c.damagePerTier, AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
+    /**
+     * Turns raw XP (from items on a study desk) into career XP, with the Lab (+25%) and
+     * White Coat set (+10%) bonuses. The same amount goes to the player's hospital. Returns XP gained.
+     */
+    public static int study(ServerPlayer p, int raw) {
+        if (raw <= 0) return 0;
+        java.util.UUID hospital = Claims.hospitalOf(p);
+        int pct = 100;
+        if (nl.hospimc.world.Rooms.active(hospital, nl.hospimc.world.Rooms.Room.LAB)) pct += 25;
+        if (nl.hospimc.world.Hospital.hasStaff(hospital, nl.hospimc.world.Hospital.Staff.LAB_TECHNICIAN)) pct += 10;
+        if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
+        if (nl.hospimc.world.ArmorSets.wearsCoatSet(p)) pct += 10;
+        int gained = raw * pct / 100;
+        set(p, get(p).addXp(gained));
+        nl.hospimc.world.Rooms.addHospitalXp(hospital, gained);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1f, 0.8f);
+        p.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 12, 0.4, 0.3, 0.4, 0);
+        return gained;
+    }
+
+    /** Why the player can't be promoted to target right now, or null if they can. */
+    public static String promotionBlocker(ServerPlayer p, Rank target) {
+        return promotionBlocker(p, target, get(p).xp());
+    }
+
+    /** Same, but with a given XP total (the study desk counts the items you are about to bank). */
+    public static String promotionBlocker(ServerPlayer p, Rank target, int xp) {
+        CareerData d = get(p);
+        if (!d.rank().next().contains(target)) return "You can't go from " + d.rank().displayName + " to " + target.displayName + ".";
+        if (xp < target.xpRequired) return "You need " + target.xpRequired + " XP (you have " + xp + ").";
+        Item key = target.keyItem();
+        if (key != null && countItem(p, key) < 1) return "You need a " + new ItemStack(key).getHoverName().getString() + ".";
+        if (nl.hospimc.world.Exams.inExam(p)) return "You are already taking an exam.";
+        return null;
+    }
+
+    // ---- Switching class within the same tier ----
+
+    /** Classes of the same tier you can switch to (tier 4 and 5 only). */
+    public static java.util.List<Rank> switchTargets(Rank from) {
+        if (from.tier < 4) return java.util.List.of();
+        java.util.List<Rank> out = new java.util.ArrayList<>();
+        for (Rank r : Rank.values()) if (r.tier == from.tier && r != from) out.add(r);
+        return out;
+    }
+
+    /** What a switch costs: tier 4 = 6 Patient Files; tier 5 = 1 Training Position + 6 Patient Files. No exam. */
+    public static String switchCostText(Rank target) {
+        return target.tier >= 5 ? "1× Training Position + 6× Patient File" : "6× Patient File";
+    }
+
+    public static String switchBlocker(ServerPlayer p, Rank target) {
+        CareerData d = get(p);
+        if (!switchTargets(d.rank()).contains(target)) return "You can only switch to another class of your own tier.";
+        if (d.xp() < target.xpRequired) return "You need " + target.xpRequired + " XP (you have " + d.xp() + ").";
+        if (countItem(p, ModItems.PATIENT_FILE) < 6) return "You need 6 Patient Files.";
+        if (target.tier >= 5 && countItem(p, ModItems.TRAINING_POSITION) < 1) return "You need a Training Position.";
+        if (nl.hospimc.world.Exams.inExam(p)) return "You are taking an exam.";
+        return null;
+    }
+
+    public static boolean switchClass(ServerPlayer p, Rank target) {
+        String why = switchBlocker(p, target);
+        if (why != null) {
+            p.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        removeItem(p, ModItems.PATIENT_FILE, 6);
+        if (target.tier >= 5) removeItem(p, ModItems.TRAINING_POSITION, 1);
+        p.sendSystemMessage(Component.literal("🔄 You retrained as " + target.displayName + ".").withStyle(ChatFormatting.AQUA));
+        applyPromotion(p, target);
+        return true;
+    }
+
+    /** Checks the requirements and, if met, starts the exam (a boss fight). force skips everything (admin). */
+    public static boolean promote(ServerPlayer p, Rank target, boolean force) {
+        if (force) {
+            applyPromotion(p, target);
+            return true;
+        }
+        String why = promotionBlocker(p, target);
+        if (why != null) {
+            p.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        return nl.hospimc.world.Exams.start(p, target);
+    }
+
+    /** Called when the examiner is defeated: uses up the key item and promotes. */
+    public static void finishPromotion(ServerPlayer p, Rank target) {
+        Item key = target.keyItem();
+        if (key != null) {
+            if (countItem(p, key) < 1) {
+                p.sendSystemMessage(Component.literal("You passed, but you no longer carry the "
+                        + new ItemStack(key).getHoverName().getString() + ". Bring it and try again.").withStyle(ChatFormatting.RED));
+                return;
+            }
+            if (target.consumesKey()) removeItem(p, key, 1);
+        }
+        applyPromotion(p, target);
+    }
+
+    private static void applyPromotion(ServerPlayer p, Rank target) {
+        set(p, get(p).withRank(target));
+        applyStats(p);
+        Claims.rememberTier(p);
+        p.heal(p.getMaxHealth());
+        sendInstrumentRecipes(p, target);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1f, 1f);
+        p.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 60, 0.5, 1, 0.5, 0.3);
+        p.level().getServer().getPlayerList().broadcastSystemMessage(
+                Component.literal("🎓 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
+                        .append(Component.literal(" is now ").withStyle(ChatFormatting.GRAY))
+                        .append(rankTag(target)), false);
+    }
+
+    /** The instruments that a rank unlocks; their recipes are shown on promotion and with /career instrument. */
+    public static List<Item> instrumentsFor(Rank r) {
+        return switch (r) {
+            case ASPIRANT -> List.of(ModItems.EXAM_PENCIL);
+            case STUDENT -> List.of(ModItems.REFLEX_HAMMER, ModItems.TONGUE_DEPRESSOR);
+            case STAGIAIR -> List.of(ModItems.STETHOSCOPE);
+            case CO_ASSISTENT -> List.of(ModItems.SYRINGE);
+            case ASO -> List.of(ModItems.SUTURE_NEEDLE);
+            case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF);
+            case ANIOS -> List.of(ModItems.PAGER);
+            case SPECIALIST_INTERNE -> List.of(ModItems.DEFIBRILLATOR, ModItems.OXYGEN_TANK);
+            case SPECIALIST_HEELKUNDE -> List.of(ModItems.SCALPEL, ModItems.BONE_SAW);
+            case HUISARTS -> List.of(ModItems.DOCTORS_BAG, ModItems.PRESCRIPTION_PAD);
+        };
+    }
+
+    /** Shapeless crafting recipe of each instrument, as shown in chat (instruments are crafted, never handed out). */
+    public static String recipeText(Item it) {
+        if (it == ModItems.EXAM_PENCIL) return "Stick + Coal";
+        if (it == ModItems.TONGUE_DEPRESSOR) return "2 Sticks + Planks";
+        if (it == ModItems.REFLEX_HAMMER) return "Iron Ingot + Slime Ball + Stick";
+        if (it == ModItems.STETHOSCOPE) return "2 Iron Ingots + 2 String + Copper Ingot";
+        if (it == ModItems.SYRINGE) return "Sterile Steel + Glass Bottle + Pill Strip + Blood Sample";
+        if (it == ModItems.SUTURE_NEEDLE) return "2 Sterile Steel + Diamond + String + Bandage";
+        if (it == ModItems.BLOOD_PRESSURE_CUFF) return "2 Medical Fabric + Diamond + Sterile Steel";
+        if (it == ModItems.PAGER) return "Circuit Board + Diamond + 2 Iron Ingots";
+        if (it == ModItems.DEFIBRILLATOR) return "2 Circuit Boards + 2 Diamonds + 2 Copper Ingots + Patient File";
+        if (it == ModItems.OXYGEN_TANK) return "2 Iron Blocks + 2 Sterile Steel + 2 Diamonds + Patient File";
+        if (it == ModItems.SCALPEL) return "Surgical Kit + 2 Sterile Steel + 2 Diamonds + Patient File";
+        if (it == ModItems.BONE_SAW) return "Surgical Kit + 2 Sterile Steel + 2 Diamonds + Bone Block + Patient File";
+        if (it == ModItems.DOCTORS_BAG) return "3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File";
+        if (it == ModItems.PRESCRIPTION_PAD) return "3 Paper + Book + Ink Sac + 2 Diamonds + Patient File";
+        return "see the encyclopedia";
+    }
+
+    /** Tells the player which instruments their rank unlocks and how to craft them. */
+    public static void sendInstrumentRecipes(ServerPlayer p, Rank r) {
+        p.sendSystemMessage(Component.literal("🔧 Instruments you can now craft and use:").withStyle(ChatFormatting.GOLD));
+        for (Item it : instrumentsFor(r)) {
+            p.sendSystemMessage(Component.literal(" • ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.translatable(it.getDescriptionId()).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD))
+                    .append(Component.literal(": " + recipeText(it)).withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
+    public static void give(ServerPlayer p, ItemStack s) {
+        if (!p.getInventory().add(s)) p.drop(s, false, net.minecraft.util.Prediction.SERVER_ONLY);
+    }
+
+    public static int countItem(ServerPlayer p, Item item) {
+        Inventory inv = p.getInventory();
+        int n = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.getItem() == item) n += s.getCount();
+        }
+        return n;
+    }
+
+    public static void removeItem(ServerPlayer p, Item item, int count) {
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize() && count > 0; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.getItem() == item) {
+                int take = Math.min(count, s.getCount());
+                inv.removeItem(i, take);
+                count -= take;
+            }
+        }
+    }
+
+    /** /career: information only. Your class and XP, and your hospital. Exams are taken at a Study Desk. */
+    public static void sendStatus(ServerPlayer p) {
+        CareerData d = get(p);
+        p.sendSystemMessage(Component.literal("━━━ Your career ━━━").withStyle(ChatFormatting.DARK_AQUA));
+        p.sendSystemMessage(Component.literal("Class: ").withStyle(ChatFormatting.GRAY).append(rankTag(d.rank())));
+        p.sendSystemMessage(Component.literal("XP: ").withStyle(ChatFormatting.GRAY)
+                .append(Component.literal(String.valueOf(d.xp())).withStyle(ChatFormatting.GREEN))
+                .append(Component.literal("   Kills: " + d.kills() + "   Deaths: " + d.deaths()).withStyle(ChatFormatting.DARK_GRAY)));
+        List<Rank> next = d.rank().next();
+        if (next.isEmpty()) {
+            p.sendSystemMessage(Component.literal("You are fully trained. Congratulations, doctor!").withStyle(ChatFormatting.GOLD));
+        } else {
+            for (Rank r : next) {
+                MutableComponent req = Component.literal(" " + r.xpRequired + " XP");
+                Item key = r.keyItem();
+                if (key != null) req.append(" + " + (r.consumesKey() ? "1× " : "own a ") + new ItemStack(key).getHoverName().getString());
+                boolean ready = promotionBlocker(p, r) == null;
+                p.sendSystemMessage(Component.literal("  Next: ").withStyle(ChatFormatting.GRAY).append(rankTag(r))
+                        .append(req.withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.literal(ready ? "  ✔ ready" : "").withStyle(ChatFormatting.GREEN)));
+            }
+            p.sendSystemMessage(Component.literal("  Study and take exams at a Study Desk.").withStyle(ChatFormatting.DARK_GRAY));
+        }
+
+        java.util.UUID h = Claims.hospitalOf(p);
+        p.sendSystemMessage(Component.literal("━━━ Your hospital ━━━").withStyle(ChatFormatting.DARK_AQUA));
+        if (h == null) {
+            p.sendSystemMessage(Component.literal("None yet. Craft a Reception Desk and place it to open a Praktijk, or join a teammate's (/team).").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        var core = Claims.coreOf(h);
+        p.sendSystemMessage(Component.literal(Claims.baseName(h) + "  (owner: " + Claims.ownerName(h) + ")").withStyle(ChatFormatting.AQUA)
+                .append(Component.literal(core == null ? "" : "  at " + core.pos().toShortString()).withStyle(ChatFormatting.DARK_GRAY)));
+        p.sendSystemMessage(Component.literal("Hospital XP: ").withStyle(ChatFormatting.GRAY)
+                .append(Component.literal(String.valueOf(nl.hospimc.world.Rooms.hospitalXp(h))).withStyle(ChatFormatting.GREEN))
+                .append(Component.literal("   Area: " + (2 * Claims.radius(h) + 1) + "×" + (2 * Claims.radius(h) + 1)).withStyle(ChatFormatting.DARK_GRAY)));
+        List<String> rooms = nl.hospimc.world.Rooms.of(h).stream().map(r -> r.displayName + (nl.hospimc.world.Rooms.active(h, r) ? "" : " (not working)")).toList();
+        p.sendSystemMessage(Component.literal("Staff: " + nl.hospimc.world.Hospital.staffText(h) + " (" + nl.hospimc.world.Hospital.staffCount(h) + "/"
+                + nl.hospimc.world.Hospital.tier(h).maxStaff + ")").withStyle(ChatFormatting.GRAY));
+        p.sendSystemMessage(Component.literal("Upgrades: " + (rooms.isEmpty() ? "none" : String.join(", ", rooms))).withStyle(ChatFormatting.GRAY));
+        List<String> online = p.level().getServer().getPlayerList().getPlayers().stream()
+                .filter(o -> Claims.isMember(o, h)).map(ServerPlayer::getPlainTextName).toList();
+        p.sendSystemMessage(Component.literal("Members online: " + String.join(", ", online)).withStyle(ChatFormatting.GRAY));
+    }
+}

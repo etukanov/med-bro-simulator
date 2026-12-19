@@ -1,0 +1,36 @@
+# Gradle / build output
+.gradle/
+build/
+out/
+bin/
+*.class
+
+# Dev server / client runs (worlds, eula, logs)
+run/
+eula.txt
+world/
+logs/
+crash-reports/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated wiki page
+wiki/index.html
+
+# Secrets
+.env
+*.key
+*.pem
+local.properties
+
+.DS_Store

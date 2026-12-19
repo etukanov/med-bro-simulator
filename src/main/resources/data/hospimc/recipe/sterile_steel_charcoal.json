@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "hospimc:pill_strip",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "hospimc:sterile_steel",
+    "count": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/mri_scanner_top",
+    "side": "hospimc:block/mri_scanner_side"
+  }
+}

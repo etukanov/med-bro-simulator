@@ -1,0 +1,278 @@
+package nl.hospimc.registry;
+
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.level.block.Block;
+import nl.hospimc.HospiMC;
+import nl.hospimc.item.KeyItem;
+import nl.hospimc.item.ResourceItem;
+import nl.hospimc.item.Weapons;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import java.util.function.Function;
+
+public final class ModItems {
+    public static final List<Item> ALL = new ArrayList<>();
+
+    // ── Resources: study them at a Study Desk for XP ──
+    public static final Item BANDAGE = register("bandage", p -> new ResourceItem(p, 2,
+            sp -> sp.heal(4f), 40, "dress your wound (+2 ♥)"), new Item.Properties().stacksTo(16));
+    public static final Item PILL_STRIP = register("pill_strip", p -> new ResourceItem(p, 3,
+            sp -> sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0)), 100, "regeneration"), new Item.Properties().stacksTo(16));
+    public static final Item BLOOD_SAMPLE = register("blood_sample", p -> new ResourceItem(p, 5), new Item.Properties());
+    public static final Item ECTS = register("ects", p -> new ResourceItem(p, 10), new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Item TEXTBOOK = register("textbook", p -> new ResourceItem(p, 15), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final Item ADRENALINE = register("adrenaline", p -> new ResourceItem(p, 20, ModItems::adrenaline, 400,
+            "speed + strength (10s)"), new Item.Properties().stacksTo(8).rarity(Rarity.RARE));
+    public static final Item PATIENT_FILE = register("patient_file", p -> new ResourceItem(p, 25), new Item.Properties().rarity(Rarity.RARE));
+
+    public static final Item VACCINE = register("vaccine", p -> new ResourceItem(p, 0, nl.hospimc.world.Pandemic::vaccinate, 20,
+            "cure the pandemic infection and become immune for 20 minutes"), new Item.Properties().stacksTo(8).rarity(Rarity.EPIC));
+
+    // ── Key items: needed for promotions ──
+    public static final Item TRAINING_POSITION = register("training_position", p -> new KeyItem(p, "Needed to become ASO or HAIO"),
+            new Item.Properties().stacksTo(4).rarity(Rarity.RARE));
+    public static final Item RIZIV_NUMBER = register("riziv_number", p -> new KeyItem(p, "Needed to become Specialist or Huisarts"),
+            new Item.Properties().stacksTo(4).rarity(Rarity.EPIC));
+
+    // ── Instruments (class weapons), in career order ──
+    public static final Item EXAM_PENCIL = weapon("exam_pencil", Weapons.ExamPencil::new, ToolMaterial.WOOD, 1f, -2.0f, Rarity.COMMON);
+    public static final Item REFLEX_HAMMER = weapon("reflex_hammer", Weapons.ReflexHammer::new, ToolMaterial.STONE, 3f, -2.8f, Rarity.COMMON);
+    public static final Item STETHOSCOPE = weapon("stethoscope", Weapons.Stethoscope::new, ToolMaterial.IRON, 1.5f, -2.4f, Rarity.UNCOMMON);
+    public static final Item SYRINGE = weapon("syringe", Weapons.Syringe::new, ToolMaterial.IRON, 1f, -1.8f, Rarity.UNCOMMON);
+    public static final Item SUTURE_NEEDLE = weapon("suture_needle", Weapons.SutureNeedle::new, ToolMaterial.DIAMOND, 2f, -2.3f, Rarity.RARE);
+    public static final Item BLOOD_PRESSURE_CUFF = weapon("blood_pressure_cuff", Weapons.BloodPressureCuff::new, ToolMaterial.DIAMOND, 2.5f, -2.5f, Rarity.RARE);
+    public static final Item PAGER = weapon("pager", Weapons.Pager::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
+    public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 2f, -2.4f, Rarity.EPIC);
+    public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 3.5f, -3.0f, Rarity.EPIC);
+    public static final Item SCALPEL = weapon("scalpel", Weapons.Scalpel::new, ToolMaterial.NETHERITE, 1f, -2.0f, Rarity.EPIC);
+    public static final Item TONGUE_DEPRESSOR = weapon("tongue_depressor", Weapons.TongueDepressor::new, ToolMaterial.WOOD, 1.5f, -1.4f, Rarity.COMMON);
+    public static final Item BONE_SAW = register("bone_saw", Weapons.BoneSaw::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 7f, -3.3f)
+            .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f))
+            .rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+    public static final Item PRESCRIPTION_PAD = weapon("prescription_pad", Weapons.PrescriptionPad::new, ToolMaterial.IRON, 0f, -2.4f, Rarity.EPIC);
+    public static final Item PRESCRIPTION_PEN = weapon("prescription_pen", Weapons.PrescriptionPen::new, ToolMaterial.NETHERITE, 0f, -1.6f, Rarity.EPIC);
+    public static final Item AMPUTATION_SAW = register("amputation_saw", Weapons.AmputationSaw::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 9f, -3.1f)
+            .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f))
+            .rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+    public static final Item MRI_MAGNET = weapon("mri_magnet", Weapons.MriMagnet::new, ToolMaterial.NETHERITE, 4f, -3.0f, Rarity.EPIC);
+    /** Only used as the thrown prescription's look. */
+    public static final Item PRESCRIPTION = hidden("prescription", p -> new nl.hospimc.item.KeyItem(p, "The note thrown by the Huisarts' Prescription Pad. It does nothing on its own."));
+    public static final Item DOCTORS_BAG = weapon("doctors_bag", Weapons.DoctorsBag::new, ToolMaterial.NETHERITE, 3.5f, -2.8f, Rarity.EPIC);
+
+    // ── Armor ──
+    public static final ArmorMaterial COAT_MATERIAL = new ArmorMaterial(12,
+            Map.of(ArmorType.HELMET, 2, ArmorType.CHESTPLATE, 6, ArmorType.LEGGINGS, 5, ArmorType.BOOTS, 2, ArmorType.BODY, 6),
+            15, SoundEvents.ARMOR_EQUIP_LEATHER, 0f, 0f, TagKey.create(Registries.ITEM, HospiMC.id("repairs_coat")),
+            ResourceKey.create(EquipmentAssets.ROOT_ID, HospiMC.id("white_coat")));
+    public static final ArmorMaterial SURGICAL_MATERIAL = new ArmorMaterial(22,
+            Map.of(ArmorType.HELMET, 2, ArmorType.CHESTPLATE, 6, ArmorType.LEGGINGS, 5, ArmorType.BOOTS, 2, ArmorType.BODY, 6),
+            12, SoundEvents.ARMOR_EQUIP_LEATHER, 0.5f, 0f, TagKey.create(Registries.ITEM, HospiMC.id("repairs_surgical")),
+            ResourceKey.create(EquipmentAssets.ROOT_ID, HospiMC.id("surgical")));
+
+    public static final ArmorMaterial CASUAL_MATERIAL = material(5, 1, 3, 2, 1, 15, 0f, "repairs_casual", "casual");
+    public static final ArmorMaterial PATIENT_MATERIAL = material(5, 1, 3, 2, 1, 15, 0f, "repairs_casual", "patient_gown");
+    public static final ArmorMaterial SCRUBS_MATERIAL = material(15, 2, 5, 4, 1, 12, 0f, "repairs_scrubs", "scrubs");
+    public static final ArmorMaterial REINFORCED_MATERIAL = material(25, 2, 7, 5, 2, 10, 1f, "repairs_coat", "reinforced_coat");
+    public static final ArmorMaterial SURGEON_MATERIAL = material(33, 3, 8, 6, 3, 10, 2f, "repairs_specialist", "surgeon");
+    public static final ArmorMaterial CONSULTANT_MATERIAL = new ArmorMaterial(33, Map.of(ArmorType.HELMET, 3, ArmorType.CHESTPLATE, 8, ArmorType.LEGGINGS, 6, ArmorType.BOOTS, 3, ArmorType.BODY, 8),
+            10, SoundEvents.ARMOR_EQUIP_LEATHER, 2f, 0.1f, TagKey.create(Registries.ITEM, HospiMC.id("repairs_specialist")),
+            ResourceKey.create(EquipmentAssets.ROOT_ID, HospiMC.id("consultant")));
+    public static final ArmorMaterial HUISARTS_MATERIAL = material(33, 3, 8, 6, 3, 10, 2f, "repairs_specialist", "huisarts");
+
+    // Aspirant: hoodie, jeans and a student pass
+    public static final Item HOODIE = armor("hoodie", CASUAL_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON, "Aspirant wear");
+    public static final Item JEANS = armor("jeans", CASUAL_MATERIAL, ArmorType.LEGGINGS, Rarity.COMMON, "Aspirant wear");
+    public static final Item STUDENT_PASS = register("student_pass", p -> new nl.hospimc.item.ArmorPiece(p, "Carry it: Speed I",
+            "Your ticket to the lecture hall"), new Item.Properties().stacksTo(1));
+    // Student: scrubs (chainmail level)
+    public static final Item SCRUB_CAP = armor("scrub_cap", SCRUBS_MATERIAL, ArmorType.HELMET, Rarity.COMMON, SCRUBS_BONUS());
+    public static final Item SCRUB_TOP = armor("scrub_top", SCRUBS_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON, SCRUBS_BONUS());
+    public static final Item SCRUB_PANTS = armor("scrub_pants", SCRUBS_MATERIAL, ArmorType.LEGGINGS, Rarity.COMMON, SCRUBS_BONUS());
+    public static final Item SCRUB_SHOES = armor("scrub_shoes", SCRUBS_MATERIAL, ArmorType.BOOTS, Rarity.COMMON, SCRUBS_BONUS());
+
+    /** Wearable, and what you need to own to become Co-assistent. Found as loot or crafted. */
+    public static final Item WHITE_COAT = register("white_coat", p -> new KeyItem(p, "Own one to become Co-assistent"),
+            new Item.Properties().humanoidArmor(COAT_MATERIAL, ArmorType.CHESTPLATE).rarity(Rarity.UNCOMMON));
+    public static final Item SURGICAL_CAP = register("surgical_cap", Item::new,
+            new Item.Properties().humanoidArmor(SURGICAL_MATERIAL, ArmorType.HELMET).rarity(Rarity.UNCOMMON));
+    public static final Item SURGICAL_GOWN = register("surgical_gown", Item::new,
+            new Item.Properties().humanoidArmor(SURGICAL_MATERIAL, ArmorType.CHESTPLATE).rarity(Rarity.UNCOMMON));
+    public static final Item SURGICAL_DRAPES = register("surgical_drapes", Item::new,
+            new Item.Properties().humanoidArmor(SURGICAL_MATERIAL, ArmorType.LEGGINGS).rarity(Rarity.UNCOMMON));
+    public static final Item SURGICAL_CLOGS = register("surgical_clogs", Item::new,
+            new Item.Properties().humanoidArmor(SURGICAL_MATERIAL, ArmorType.BOOTS).rarity(Rarity.UNCOMMON));
+
+    /** Worn by zombie patients; a joke item you can wear yourself (leather level). */
+    public static final Item PATIENT_GOWN = armor("patient_gown", PATIENT_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON,
+            "Open at the back", "Taken off an escaped patient");
+    // Stagiair / Co-assistent: name badge + white coat + hospital clogs (iron level)
+    public static final Item NAME_BADGE = armor("name_badge", COAT_MATERIAL, ArmorType.HELMET, Rarity.UNCOMMON, COAT_BONUS());
+    public static final Item HOSPITAL_CLOGS = armor("hospital_clogs", COAT_MATERIAL, ArmorType.BOOTS, Rarity.UNCOMMON, COAT_BONUS());
+    // ASO / HAIO / ANIOS: reinforced coat with pager clip
+    public static final Item REINFORCED_COAT = armor("reinforced_coat", REINFORCED_MATERIAL, ArmorType.CHESTPLATE, Rarity.RARE,
+            "Pager clip: your instruments recharge 25% faster", "Between iron and diamond; made for residents");
+
+    // Specialist sets (diamond level, class-locked)
+    public static final Item SURGEON_LOUPES = armor("surgeon_loupes", SURGEON_MATERIAL, ArmorType.HELMET, Rarity.EPIC, SURGEON_LINES());
+    public static final Item SURGEON_GOWN = armor("surgeon_gown", SURGEON_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, SURGEON_LINES());
+    public static final Item SURGEON_TROUSERS = armor("surgeon_trousers", SURGEON_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, SURGEON_LINES());
+    public static final Item SURGEON_SHOES = armor("surgeon_shoes", SURGEON_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, SURGEON_LINES());
+    public static final Item CONSULTANT_GLASSES = armor("consultant_glasses", CONSULTANT_MATERIAL, ArmorType.HELMET, Rarity.EPIC, CONSULTANT_LINES());
+    public static final Item CONSULTANT_JACKET = armor("consultant_jacket", CONSULTANT_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, CONSULTANT_LINES());
+    public static final Item CONSULTANT_TROUSERS = armor("consultant_trousers", CONSULTANT_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, CONSULTANT_LINES());
+    public static final Item CONSULTANT_SHOES = armor("consultant_shoes", CONSULTANT_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, CONSULTANT_LINES());
+    public static final Item HUISARTS_CAP = armor("huisarts_cap", HUISARTS_MATERIAL, ArmorType.HELMET, Rarity.EPIC, HUISARTS_LINES());
+    public static final Item HUISARTS_CARDIGAN = armor("huisarts_cardigan", HUISARTS_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, HUISARTS_LINES());
+    public static final Item HUISARTS_CORDUROYS = armor("huisarts_corduroys", HUISARTS_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, HUISARTS_LINES());
+    public static final Item HUISARTS_BOOTS = armor("huisarts_boots", HUISARTS_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, HUISARTS_LINES());
+
+    // ── Drinks ──
+    public static final Item COFFEE = register("coffee", nl.hospimc.item.CoffeeItem::new, new Item.Properties().stacksTo(16)
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).alwaysEdible().build(),
+                    net.minecraft.world.item.component.Consumables.DEFAULT_DRINK)
+            .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE));
+
+    // ── Throwables ──
+    /** Thrown like a shuriken by anyone; crafted 8 at a time. */
+    // Crafting components (no XP value: they are made, not studied)
+    public static final Item STERILE_STEEL = register("sterile_steel", p -> new nl.hospimc.item.KeyItem(p, "Component: scissors, surgical kits, circuit boards, rooms"), new Item.Properties());
+    public static final Item SURGICAL_KIT = register("surgical_kit", p -> new nl.hospimc.item.KeyItem(p, "Component: surgeon set, Operating Room, Amputation Saw"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final Item MEDICAL_FABRIC = register("medical_fabric", p -> new nl.hospimc.item.KeyItem(p, "Component: Reinforced Coat, consultant set"), new Item.Properties());
+    public static final Item CIRCUIT_BOARD = register("circuit_board", p -> new nl.hospimc.item.KeyItem(p, "Component: ICU, Radiology, Helipad, MRI Magnet"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    // Shields (vanilla blocking via the BLOCKS_ATTACKS component)
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> MELEE =
+            net.minecraft.tags.TagKey.create(Registries.DAMAGE_TYPE, HospiMC.id("melee"));
+    public static final Item CLIPBOARD = register("clipboard", Item::new, new Item.Properties().durability(150)
+            .repairable(net.minecraft.tags.ItemTags.WOODEN_TOOL_MATERIALS)
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> new net.minecraft.world.item.component.BlocksAttacks(0.25f, 1.5f,
+                    java.util.List.of(
+                            new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90f, java.util.Optional.of(look.getOrThrow(MELEE)), 0f, 1f),
+                            new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90f, java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)), 0f, 0.5f)),
+                    new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3f, 1f, 1f),
+                    java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
+                    java.util.Optional.of(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.BOOK_PUT)), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK))));
+    public static final Item LEAD_SHIELD = register("lead_shield", Item::new, new Item.Properties().durability(500).rarity(Rarity.UNCOMMON)
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> new net.minecraft.world.item.component.BlocksAttacks(0.2f, 0.5f,
+                    java.util.List.of(
+                            new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90f, java.util.Optional.empty(), 0f, 1f),
+                            new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(170f, java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)), 0f, 1f)),
+                    new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3f, 1f, 1f),
+                    java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
+                    java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK))));
+    public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
+    public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(16));
+
+    // ── Blocks ──
+    public static final Item RECEPTION_DESK = blockItem(ModBlocks.RECEPTION_DESK, Rarity.RARE);
+    public static final Item SUPPLY_CRATE = blockItem(ModBlocks.SUPPLY_CRATE, Rarity.UNCOMMON);
+    public static final Item STUDY_DESK = blockItem(ModBlocks.STUDY_DESK, Rarity.UNCOMMON);
+    public static final Item IV_POLE = blockItem(ModBlocks.IV_POLE, Rarity.UNCOMMON);
+    public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
+    public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
+    public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);
+    public static final Item LAB_BENCH = blockItem(ModBlocks.LAB_BENCH, Rarity.RARE);
+    public static final Item ICU_MONITOR = blockItem(ModBlocks.ICU_MONITOR, Rarity.RARE);
+    public static final Item OPERATING_TABLE = blockItem(ModBlocks.OPERATING_TABLE, Rarity.EPIC);
+    public static final Item TRAUMA_BAY = blockItem(ModBlocks.TRAUMA_BAY, Rarity.RARE);
+    public static final Item BILLING_COUNTER = blockItem(ModBlocks.BILLING_COUNTER, Rarity.RARE);
+    public static final Item MRI_SCANNER = blockItem(ModBlocks.MRI_SCANNER, Rarity.RARE);
+    public static final Item LECTURE_PODIUM = blockItem(ModBlocks.LECTURE_PODIUM, Rarity.EPIC);
+    public static final Item HELIPAD_BEACON = blockItem(ModBlocks.HELIPAD_BEACON, Rarity.EPIC);
+
+    public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HospiMC.id("main"),
+            FabricCreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.hospimc"))
+                    .icon(() -> new ItemStack(STETHOSCOPE))
+                    .displayItems((params, out) -> ALL.forEach(out::accept))
+                    .build());
+
+    /** Cosmetic outfits worn by the exam bosses (not in the creative tab, never dropped). Index: tier - 1; pieces head, chest, legs, feet. */
+    public static final Item[][] EXAMINER_OUTFITS = examinerOutfits();
+
+    private static Item[][] examinerOutfits() {
+        String[] ids = {"proctor", "anatomy", "clinical", "head", "riziv"};
+        ArmorType[] types = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
+        String[] slots = {"head", "chest", "legs", "feet"};
+        Item[][] out = new Item[ids.length][4];
+        for (int i = 0; i < ids.length; i++) {
+            ArmorMaterial m = material(100, 0, 0, 0, 0, 1, 0f, "repairs_casual", "examiner_" + ids[i]);
+            for (int j = 0; j < 4; j++) {
+                ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, HospiMC.id("examiner_" + ids[i] + "_" + slots[j]));
+                out[i][j] = Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties().humanoidArmor(m, types[j]).setId(key)));
+            }
+        }
+        return out;
+    }
+
+    /** Registers an internal item that is not shown in the creative tab (still has a name and texture). */
+    private static Item hidden(String name, Function<Item.Properties, Item> factory) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, HospiMC.id(name));
+        return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(new Item.Properties().setId(key)));
+    }
+
+    private ModItems() {}
+
+    private static void adrenaline(ServerPlayer sp) {
+        sp.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1));
+        sp.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0));
+    }
+
+    private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, HospiMC.id(name));
+        Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(props.setId(key)));
+        ALL.add(item);
+        return item;
+    }
+
+    private static String[] SCRUBS_BONUS() { return new String[]{"Full set: XP items fly to you", "Student wear"}; }
+    private static String[] COAT_BONUS() { return new String[]{"With White Coat + Name Badge + Hospital Clogs:", "+10% XP when studying"}; }
+    private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
+    private static String[] CONSULTANT_LINES() { return new String[]{"Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
+    private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
+
+    private static ArmorMaterial material(int dur, int h, int c, int l, int b, int ench, float tough, String tag, String asset) {
+        return new ArmorMaterial(dur, Map.of(ArmorType.HELMET, h, ArmorType.CHESTPLATE, c, ArmorType.LEGGINGS, l, ArmorType.BOOTS, b, ArmorType.BODY, c),
+                ench, SoundEvents.ARMOR_EQUIP_LEATHER, tough, 0f, TagKey.create(Registries.ITEM, HospiMC.id(tag)),
+                ResourceKey.create(EquipmentAssets.ROOT_ID, HospiMC.id(asset)));
+    }
+
+    private static Item armor(String name, ArmorMaterial mat, ArmorType type, Rarity rarity, String... lines) {
+        return register(name, p -> new nl.hospimc.item.ArmorPiece(p, lines), new Item.Properties().humanoidArmor(mat, type).rarity(rarity));
+    }
+
+    private static Item weapon(String name, Function<Item.Properties, Item> factory, ToolMaterial mat, float dmg, float speed, Rarity rarity) {
+        return register(name, factory, new Item.Properties().sword(mat, dmg, speed).rarity(rarity)
+                .component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+    }
+
+    private static Item blockItem(Block block, Rarity rarity) {
+        return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), p -> new BlockItem(block, p),
+                new Item.Properties().useBlockDescriptionPrefix().rarity(rarity));
+    }
+
+    public static void init() {}
+}

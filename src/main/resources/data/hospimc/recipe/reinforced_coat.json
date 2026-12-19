@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "hospimc:white_coat",
+    "W": "hospimc:medical_fabric",
+    "E": "hospimc:ects",
+    "T": "hospimc:textbook"
+  },
+  "pattern": [
+    "ICI",
+    "WEW",
+    "WTW"
+  ],
+  "result": {
+    "id": "hospimc:reinforced_coat"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:sterile_steel",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:string",
+    "hospimc:bandage"
+  ],
+  "result": {
+    "id": "hospimc:suture_needle"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "hospimc:sterile_steel",
+    "B": "minecraft:iron_block",
+    "X": "hospimc:medical_fabric"
+  },
+  "pattern": [
+    "SBS",
+    "SXS",
+    " S "
+  ],
+  "result": {
+    "id": "hospimc:lead_shield"
+  }
+}
