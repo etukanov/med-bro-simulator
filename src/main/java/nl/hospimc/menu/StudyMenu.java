@@ -64,6 +64,12 @@ public class StudyMenu extends ButtonMenu {
         icons.setItem(0, icon(Items.WRITABLE_BOOK, Component.literal("📚 Study").withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 1; i < 9; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
 
+        List<Component> phdLore = new ArrayList<>();
+        for (String l : nl.hospimc.career.Phd.statusLines(owner)) phdLore.add(line(l, ChatFormatting.GRAY));
+        boolean phdClickable = !nl.hospimc.career.Phd.isDoctor(owner) && nl.hospimc.career.Phd.mayEnroll(d.rank());
+        icons.setItem(1, icon(nl.hospimc.career.Phd.isDoctor(owner) ? Items.ENCHANTED_BOOK : Items.WRITTEN_BOOK,
+                Component.literal("🎓 PhD").withStyle(ChatFormatting.LIGHT_PURPLE), phdLore, phdClickable));
+
         examColumns.clear();
         List<Rank> next = d.rank().next();
         int[] cols = next.size() == 1 ? new int[]{4} : new int[]{3, 5, 7};
@@ -109,6 +115,11 @@ public class StudyMenu extends ButtonMenu {
 
     @Override
     protected void onButton(int column, ServerPlayer player) {
+        if (column == 1) {
+            player.closeContainer(); // banks the items first (see removed)
+            nl.hospimc.career.Phd.deskAction(player);
+            return;
+        }
         if (column >= 0 && column < 9 && switchColumns[column] != null) {
             Rank target = switchColumns[column];
             player.closeContainer();

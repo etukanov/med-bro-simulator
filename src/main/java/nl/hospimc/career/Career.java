@@ -63,6 +63,8 @@ public final class Career {
         if (dmg != null) {
             dmg.addOrReplacePermanentModifier(new AttributeModifier(DAMAGE_MOD, tier * c.damagePerTier, AttributeModifier.Operation.ADD_VALUE));
         }
+        Phd.applyStats(p);
+        Phd.updateTitle(p);
     }
 
     /**
@@ -78,6 +80,7 @@ public final class Career {
         if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
         if (nl.hospimc.world.ArmorSets.wearsCoatSet(p)) pct += 10;
         pct += hospitalStudyBonusPct(p);
+        pct += Phd.studyBonusPct(p);
         int gained = raw * pct / 100;
         set(p, get(p).addXp(gained));
         nl.hospimc.world.Rooms.addHospitalXp(hospital, gained);
@@ -146,6 +149,7 @@ public final class Career {
         CareerData d = get(p);
         if (!d.rank().next().contains(target)) return "You can't go from " + d.rank().displayName + " to " + target.displayName + ".";
         if (xp < target.xpRequired) return "You need " + target.xpRequired + " XP (you have " + xp + ").";
+        if (target.isProfessor() && !Phd.isDoctor(p)) return "You need a PhD first (Study Desk, PhD button).";
         Item key = target.keyItem();
         if (key != null && countItem(p, key) < 1) return "You need a " + new ItemStack(key).getHoverName().getString() + ".";
         if (nl.hospimc.world.Exams.inExam(p)) return "You are already taking an exam.";
@@ -324,6 +328,10 @@ public final class Career {
                 .append(Component.literal(String.valueOf(d.xp())).withStyle(ChatFormatting.GREEN))
                 .append(Component.literal("   Kills: " + d.kills() + "   Deaths: " + d.deaths()).withStyle(ChatFormatting.DARK_GRAY)));
         p.sendSystemMessage(Wallet.balanceLine(p));
+        Phd.PhdData phd = Phd.get(p);
+        p.sendSystemMessage(Component.literal("PhD: ").withStyle(ChatFormatting.GRAY).append(Component.literal(
+                phd.stage() >= 2 ? "Dr. (done)" : phd.stage() == 1 ? "enrolled, papers " + phd.papers() + "/" + Phd.PAPERS_NEEDED + " (PhD salary: trade-ins -" + Phd.SALARY_CUT_PCT + "%)"
+                        : Phd.mayEnroll(d.rank()) ? "not started (Study Desk)" : "from ASO / HAIO / ANIOS").withStyle(ChatFormatting.LIGHT_PURPLE)));
         List<Rank> next = d.rank().next();
         if (next.isEmpty()) {
             p.sendSystemMessage(Component.literal("You are a Professor. There is nothing left to learn (says you).").withStyle(ChatFormatting.GOLD));

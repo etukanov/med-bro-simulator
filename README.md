@@ -30,7 +30,7 @@ below in short pages (key words in bold), starting with a clickable table of con
 | 6 | Praktijkhouder (from Huisarts) | 9000 | — | (keeps your class's) | Accreditation Inspector |
 | 7 | Diensthoofd Interne / Diensthoofd Heelkunde | 16000 | — | (keeps your class's) | Chairman of the Board |
 | 7 | Kringvoorzitter (from Praktijkhouder) | 16000 | — | (keeps your class's) | RIZIV Controlearts |
-| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) | (keeps your class's) | The Author of the Boron & Boulpaep |
+| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | The Author of the Boron & Boulpaep |
 
 ### Endgame ranks (tier 6-8)
 
@@ -46,6 +46,26 @@ throws scalpels). Perks stack: you keep everything from the ranks below.
 | Diensthoofd (Interne / Heelkunde) | whole hospital: +10% study XP while you're online ("verplichte stafvergadering") |
 | Kringvoorzitter | whole hospital: +10% euros on trade-ins while you're online ("kringtarief") |
 | Professor | whole hospital: +15% study XP and +10% euros while you're online; a free Lecture Podium; bold [Professor] tag |
+
+**Professor also needs a PhD** (below).
+
+### PhD (optional side quest)
+
+From ASO / HAIO / ANIOS up you can enroll for a PhD with the **PhD button** on a Study Desk (top row, second slot).
+The same button then does whatever comes next:
+
+1. **Write 3 papers.** Each paper needs research data: 6 Blood Samples + 2 Patient Files (a stand-in until calls bring
+   casusverslagen and the Klinisch bioloog). 35% of papers are accepted straight away ("Reviewer 2 was on holiday");
+   otherwise **Reviewer 2** shows up: a zombie with a clipboard (60 + 25×tier HP), "Major revisions" every 15 s
+   (Slowness II 3 s) and asks for additional experiments at half health (heals 15% once). 4 minutes. The data is only
+   handed in when the paper is accepted.
+2. **Public defense.** A jury of three at once: Promotor (zombie, 80 HP), Co-promotor (skeleton, 70 HP) and the External
+   Jury Member (wither skeleton, 140 HP, Resistance I, holds a De Boron), all +15% per tier above 4. The external member asks
+   about your methods section every 20 s (Weakness I 4 s). 6 minutes; announced to the server.
+
+While enrolled you live on a **PhD salary**: trade-ins at the billing counter pay 30% less (this eats your ereloonsupplement
+first). Passing gives **"Dr."** in front of your name (chat, tab list, nametag; **"Prof. Dr."** for professors), +2 hearts and
++5% study XP for good. The title uses a scoreboard team, so a player who is already in a vanilla team keeps that one.
 
 Hospital bonuses of the same kind don't stack (the best one counts). You can still retrain within your tier at the
 Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.

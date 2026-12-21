@@ -47,9 +47,12 @@ public final class Wallet {
         return r.tier >= 6 ? pct + 5 : pct;
     }
 
-    /** The player's own ereloonsupplement plus their hospital's Kringvoorzitter bonus (kringtarief). */
+    /**
+     * The player's own ereloonsupplement plus their hospital's Kringvoorzitter bonus (kringtarief), minus the
+     * PhD salary cut while they are doing a PhD. Can be negative.
+     */
     public static int totalPct(ServerPlayer p) {
-        return ereloonsupplementPct(Career.rank(p)) + Career.hospitalEuroBonusPct(p);
+        return ereloonsupplementPct(Career.rank(p)) + Career.hospitalEuroBonusPct(p) - Phd.salaryCutPct(p);
     }
 
     /** The supplement on top of a trade-in worth base euros. */
@@ -61,7 +64,8 @@ public final class Wallet {
         int pct = totalPct(p);
         return Component.literal("Wallet: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(format(balance(p))).withStyle(ChatFormatting.GOLD))
-                .append(Component.literal(pct > 0 ? "   Ereloonsupplement: +" + pct + "%" : "   Ereloonsupplement: none (geconventioneerd)")
+                .append(Component.literal(pct > 0 ? "   Ereloonsupplement: +" + pct + "%" : pct < 0 ? "   PhD salary: " + pct + "% on trade-ins"
+                        : "   Ereloonsupplement: none (geconventioneerd)")
                         .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

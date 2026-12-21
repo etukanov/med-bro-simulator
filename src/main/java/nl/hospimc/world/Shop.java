@@ -138,7 +138,7 @@ public final class Shop {
         Wallet.add(p, base + extra);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.6f);
         p.sendOverlayMessage(Component.literal("💶 " + batches * t.count() + "× " + t.name() + " → " + Wallet.format(base)
-                + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : "")
+                + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : extra < 0 ? " - " + Wallet.format(-extra) + " (PhD salary)" : "")
                 + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
     }
 }
