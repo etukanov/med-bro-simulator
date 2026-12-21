@@ -26,6 +26,29 @@ below in short pages (key words in bold), starting with a clickable table of con
 | 5 | Specialist Interne Geneeskunde (from ASO) | 4500 | RIZIV Number | Defibrillator, Oxygen Tank | RIZIV Board Examiner |
 | 5 | Specialist Heelkunde (from ASO) | 4500 | RIZIV Number | Scalpel, Bone Saw, Surgical Scissors | RIZIV Board Examiner |
 | 5 | Huisarts (from HAIO) | 4500 | RIZIV Number | Doctor's Bag, Prescription Pad | RIZIV Board Examiner |
+| 6 | Staflid Interne / Staflid Heelkunde | 9000 | — | (keeps your class's) | Hoofdgeneesheer |
+| 6 | Praktijkhouder (from Huisarts) | 9000 | — | (keeps your class's) | Accreditation Inspector |
+| 7 | Diensthoofd Interne / Diensthoofd Heelkunde | 16000 | — | (keeps your class's) | Chairman of the Board |
+| 7 | Kringvoorzitter (from Praktijkhouder) | 16000 | — | (keeps your class's) | RIZIV Controlearts |
+| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) | (keeps your class's) | The Author of the Boron & Boulpaep |
+
+### Endgame ranks (tier 6-8)
+
+Once you are a specialist or huisarts there is still something to climb. Every branch gets three more ranks; the huisarts
+line has its own names and perks, and **Professor** is the same final rank for everyone. An endgame rank still counts as
+your tier-5 class, so your instruments, armor set and ultimate keep working (a Professor who came from Heelkunde still
+throws scalpels). Perks stack: you keep everything from the ranks below.
+
+| Rank | Perk |
+|---|---|
+| Staflid (Interne / Heelkunde) | second sub-specialty slot; ereloonsupplement +5% (30%) |
+| Praktijkhouder | second sub-specialty slot; ereloonsupplement +5% (20%) |
+| Diensthoofd (Interne / Heelkunde) | whole hospital: +10% study XP while you're online ("verplichte stafvergadering") |
+| Kringvoorzitter | whole hospital: +10% euros on trade-ins while you're online ("kringtarief") |
+| Professor | whole hospital: +15% study XP and +10% euros while you're online; a free Lecture Podium; bold [Professor] tag |
+
+Hospital bonuses of the same kind don't stack (the best one counts). You can still retrain within your tier at the
+Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 * XP is lifetime XP; promoting does not spend it. Training Positions and RIZIV Numbers are used up when you pass;
   the White Coat is armor you keep (you just need to own one).
@@ -43,6 +66,9 @@ below in short pages (key words in bold), starting with a clickable table of con
 | Co-assistent | Clinical Skills Examiner (zombie) | royal blue scrubs, navy cap, stethoscope | 70 | 5 | 4 | hard to knock back |
 | ASO / HAIO / ANIOS | Head of Department (zombie) | black suit, gold tie, gold glasses, slicked gray hair | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
 | Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, black robe with gold chain and red bands | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
+| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | Head of Department's suit | 240 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
+| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | judge's robe | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
+| Professor | The Author of the Boron & Boulpaep (wither skeleton) | consultant glasses and suit, swings a De Boron | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Multiple Choice Questions every 25 s (max 5); Speed + Strength at half health; publishes a second edition at 25% (heals 20%, once). 8 minutes, announced to the server |
 
   **Tuning check** (challenger with the best gear of the tier below; "real" assumes you hit about half the time):
 
@@ -221,6 +247,9 @@ Assuming about **3 hours of play per day** and an active player earning roughly 
 | Co-assistent | 900 | 1.2 h |
 | ASO / HAIO (ANIOS 1500) | 2000 | 2.7 h, end of day 1 |
 | Specialist / Huisarts | 4500 | 6 h, end of day 2 |
+| Staflid / Praktijkhouder | 9000 | 12 h |
+| Diensthoofd / Kringvoorzitter | 16000 | 21 h |
+| Professor | 30000 | 40 h (the long endgame) |
 
 Hospital XP comes only from studying, about 550 per member per hour:
 

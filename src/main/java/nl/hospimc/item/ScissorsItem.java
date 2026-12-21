@@ -35,7 +35,7 @@ public class ScissorsItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (player instanceof ServerPlayer sp && !sp.isCreative() && Career.rank(sp) != Rank.SPECIALIST_HEELKUNDE) {
+        if (player instanceof ServerPlayer sp && !sp.isCreative() && Career.rank(sp).branch() != Rank.SPECIALIST_HEELKUNDE) {
             sp.sendOverlayMessage(Component.literal("Only a surgeon knows how to throw these (Specialist Heelkunde)").withStyle(ChatFormatting.RED));
             return InteractionResult.FAIL;
         }

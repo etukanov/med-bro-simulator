@@ -76,7 +76,8 @@ public class StudyMenu extends ButtonMenu {
             Item key = r.keyItem();
             if (key != null) lore.add(line((r.consumesKey() ? "Uses 1× " : "Own a ") + new ItemStack(key).getHoverName().getString(),
                     Career.countItem(owner, key) > 0 ? ChatFormatting.GREEN : ChatFormatting.RED));
-            lore.add(line("The exam is a boss fight: beat the examiner in 5 minutes.", ChatFormatting.GRAY));
+            lore.add(line("The exam is a boss fight: beat the examiner in " + nl.hospimc.world.Exams.timeLimitMinutes(r) + " minutes.", ChatFormatting.GRAY));
+            for (String perk : Career.perksOf(r)) lore.add(line("⭐ " + perk, ChatFormatting.YELLOW));
             lore.add(Component.empty());
             lore.add(why == null ? line("▶ Click to take the exam", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
             icons.setItem(cols[i], icon(Items.PAPER, Component.literal("🎓 Exam: " + r.displayName).withStyle(r.color), lore, why == null));
@@ -96,12 +97,13 @@ public class StudyMenu extends ButtonMenu {
             lore.add(line("of your old class comes off.", ChatFormatting.GRAY));
             lore.add(Component.empty());
             lore.add(why == null ? line("▶ Click to switch", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
-            icons.setItem(7 + i, icon(Items.COMPASS, Component.literal("🔄 Switch to " + r.displayName).withStyle(r.color), lore, why == null));
+            icons.setItem(7 + i, icon(Items.COMPASS, Component.literal("🔄 Switch to " + r.fullName()).withStyle(r.color), lore, why == null));
             switchColumns[7 + i] = r;
         }
         if (next.isEmpty()) {
             icons.setItem(4, icon(Items.NETHER_STAR, Component.literal("Fully trained").withStyle(ChatFormatting.GOLD),
-                    List.of(line("Congratulations, doctor!", ChatFormatting.GRAY)), true));
+                    List.of(line("Congratulations, Professor!", ChatFormatting.GRAY),
+                            line("Time to write your own textbook.", ChatFormatting.DARK_GRAY)), true));
         }
     }
 
