@@ -563,6 +563,30 @@ nausea and a short slowness ("information overload"). Crafted from 1 Medical Tex
 A bar at the top of your screen shows your class, XP, progress to the next exam, and "(ready!)"
 once you have the XP. `/career hud` turns it on or off.
 
+## Map and minimap
+
+The mod has its own map, so nobody has to install a separate map mod. It needs the mod on your client too
+(it already needs to be there for the items and blocks).
+
+- **Minimap** in the top-left corner: north is up, you're the arrow in the middle. **N** cycles the zoom
+  (1, 2 or 4 blocks per pixel) and then turns it off. Below it: your coordinates and how far your call is.
+- **Big map** with **M**: drag to look around, scroll to zoom, right-click to jump back to yourself. The list on the
+  right shows everything you've discovered in this dimension; click an entry to look at it.
+- Terrain is drawn from the chunks your client has loaded (your render distance). Markers show at any distance;
+  on the minimap, anything off the edge is pinned to the edge so you can see which way to go.
+
+What shows up, and when:
+
+| Marker | When you see it |
+|---|---|
+| White tile with a red cross, green edge | Your own hospital: always |
+| White tile with a red cross, red edge | Another hospital, once you've walked within 48 blocks of its claim. Remembered forever (also after death). |
+| Blinking diamond in the triage color, with its zone | Your hospital's running call, as soon as dispatch gives the address |
+| Diamond with a black dot | Another hospital's call, once you come within 64 blocks of its zone. Gone when that call ends. Their loot drops just as well as yours. |
+| Cyan dot | A colleague of your hospital, online in the same dimension |
+
+Keys can be changed under Options → Controls → "Med-bro Simulator: map".
+
 ## PvP
 
 PvP is on. Killing a player drops their Patient Files (XP when studied) and, for tier 4+ victims,
