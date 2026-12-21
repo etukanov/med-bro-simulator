@@ -46,7 +46,7 @@ public final class Career {
     public static Rank rank(ServerPlayer p) { return get(p).rank(); }
 
     public static Component rankTag(Rank r) {
-        return Component.literal("[" + r.displayName + "]").withStyle(r.color);
+        return Component.literal("[" + r.displayName + "]").withStyle(r.isProfessor() ? new ChatFormatting[]{r.color, ChatFormatting.BOLD} : new ChatFormatting[]{r.color});
     }
 
     /** Re-applies the max-health and damage bonus for the player's tier. */
@@ -63,6 +63,8 @@ public final class Career {
         if (dmg != null) {
             dmg.addOrReplacePermanentModifier(new AttributeModifier(DAMAGE_MOD, tier * c.damagePerTier, AttributeModifier.Operation.ADD_VALUE));
         }
+        Phd.applyStats(p);
+        Phd.updateTitle(p);
     }
 
     /**
@@ -77,12 +79,64 @@ public final class Career {
         if (nl.hospimc.world.Hospital.hasStaff(hospital, nl.hospimc.world.Hospital.Staff.LAB_TECHNICIAN)) pct += 10;
         if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
         if (nl.hospimc.world.ArmorSets.wearsCoatSet(p)) pct += 10;
+        pct += hospitalStudyBonusPct(p);
+        pct += Phd.studyBonusPct(p);
         int gained = raw * pct / 100;
         set(p, get(p).addXp(gained));
         nl.hospimc.world.Rooms.addHospitalXp(hospital, gained);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1f, 0.8f);
         p.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 12, 0.4, 0.3, 0.4, 0);
         return gained;
+    }
+
+    // ---- Endgame hospital bonuses (tier 7-8). They count while the Diensthoofd / Kringvoorzitter / Professor
+    // is online and a member of your hospital: the boss has to actually show up to the staff meeting.
+
+    /** The best rank among online members of p's hospital (p included), or p's own rank if they have no hospital. */
+    private static java.util.List<Rank> hospitalRanks(ServerPlayer p) {
+        java.util.UUID h = Claims.hospitalOf(p);
+        if (h == null) return List.of(rank(p));
+        java.util.List<Rank> out = new java.util.ArrayList<>();
+        for (ServerPlayer o : p.level().getServer().getPlayerList().getPlayers()) {
+            if (o == p || o.getUUID().equals(h) || Claims.isMember(o, h)) out.add(rank(o));
+        }
+        return out;
+    }
+
+    /**
+     * Extra study XP % for everyone in the hospital: +10% with a Diensthoofd ("verplichte stafvergadering"),
+     * +15% with a Professor ("gastcollege"). The best one counts; they don't stack.
+     */
+    public static int hospitalStudyBonusPct(ServerPlayer p) {
+        int best = 0;
+        for (Rank r : hospitalRanks(p)) {
+            if (r.isProfessor()) best = Math.max(best, 15);
+            else if (r.isDiensthoofd()) best = Math.max(best, 10);
+        }
+        return best;
+    }
+
+    /**
+     * Extra euro % on trade-ins for everyone in the hospital: +10% with a Kringvoorzitter ("kringtarief")
+     * or a Professor ("expert fee"). Doesn't stack.
+     */
+    public static int hospitalEuroBonusPct(ServerPlayer p) {
+        for (Rank r : hospitalRanks(p)) if (r.isProfessor() || r == Rank.KRINGVOORZITTER) return 10;
+        return 0;
+    }
+
+    /** One line per perk that a rank adds, for the study desk and /career. */
+    public static List<String> perksOf(Rank r) {
+        return switch (r) {
+            case STAFLID_INTERNE, STAFLID_HEELKUNDE, STAFLID_ANESTHESIE, STAFLID_RADIOLOGIE -> List.of("Second sub-specialty slot", "Ereloonsupplement +5% (\"with my experience...\")");
+            case PRAKTIJKHOUDER -> List.of("Second sub-specialty slot", "Ereloonsupplement +5% (your own patients, finally)");
+            case DIENSTHOOFD_INTERNE, DIENSTHOOFD_HEELKUNDE, DIENSTHOOFD_ANESTHESIE, DIENSTHOOFD_RADIOLOGIE -> List.of("Whole hospital: +10% study XP while you're online (verplichte stafvergadering)");
+            case KRINGVOORZITTER -> List.of("Whole hospital: +10% euros on trade-ins while you're online (kringtarief)");
+            case PROFESSOR_INTERNE, PROFESSOR_HEELKUNDE, PROFESSOR_HUISARTS, PROFESSOR_ANESTHESIE, PROFESSOR_RADIOLOGIE -> List.of(
+                    "Whole hospital: +15% study XP and +10% euros on trade-ins while you're online",
+                    "A free Lecture Podium and the \"Prof.\" title", "Bragging rights for life");
+            default -> List.of();
+        };
     }
 
     /** Why the player can't be promoted to target right now, or null if they can. */
@@ -95,6 +149,7 @@ public final class Career {
         CareerData d = get(p);
         if (!d.rank().next().contains(target)) return "You can't go from " + d.rank().displayName + " to " + target.displayName + ".";
         if (xp < target.xpRequired) return "You need " + target.xpRequired + " XP (you have " + xp + ").";
+        if (target.isProfessor() && !Phd.isDoctor(p)) return "You need a PhD first (Study Desk, PhD button).";
         Item key = target.keyItem();
         if (key != null && countItem(p, key) < 1) return "You need a " + new ItemStack(key).getHoverName().getString() + ".";
         if (nl.hospimc.world.Exams.inExam(p)) return "You are already taking an exam.";
@@ -134,7 +189,7 @@ public final class Career {
         }
         removeItem(p, ModItems.PATIENT_FILE, 6);
         if (target.tier >= 5) removeItem(p, ModItems.TRAINING_POSITION, 1);
-        p.sendSystemMessage(Component.literal("🔄 You retrained as " + target.displayName + ".").withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("🔄 You retrained as " + target.fullName() + ".").withStyle(ChatFormatting.AQUA));
         applyPromotion(p, target);
         return true;
     }
@@ -172,7 +227,13 @@ public final class Career {
         applyStats(p);
         Claims.rememberTier(p);
         p.heal(p.getMaxHealth());
-        sendInstrumentRecipes(p, target);
+        if (target.isEndgame()) {
+            p.sendSystemMessage(Component.literal("⭐ New perks:").withStyle(ChatFormatting.GOLD));
+            for (String perk : perksOf(target)) p.sendSystemMessage(Component.literal(" • " + perk).withStyle(ChatFormatting.YELLOW));
+            if (target.isProfessor()) give(p, new ItemStack(nl.hospimc.registry.ModBlocks.LECTURE_PODIUM.asItem()));
+        } else {
+            sendInstrumentRecipes(p, target);
+        }
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1f, 1f);
         p.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 60, 0.5, 1, 0.5, 0.3);
         p.level().getServer().getPlayerList().broadcastSystemMessage(
@@ -191,9 +252,12 @@ public final class Career {
             case ASO -> List.of(ModItems.SUTURE_NEEDLE);
             case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF);
             case ANIOS -> List.of(ModItems.PAGER);
-            case SPECIALIST_INTERNE -> List.of(ModItems.DEFIBRILLATOR, ModItems.OXYGEN_TANK);
+            case SPECIALIST_INTERNE -> List.of(ModItems.DEFIBRILLATOR);
+            case SPECIALIST_ANESTHESIE -> List.of(ModItems.OXYGEN_TANK);
+            case SPECIALIST_RADIOLOGIE -> List.of(ModItems.MRI_MAGNET);
             case SPECIALIST_HEELKUNDE -> List.of(ModItems.SCALPEL, ModItems.BONE_SAW);
             case HUISARTS -> List.of(ModItems.DOCTORS_BAG, ModItems.PRESCRIPTION_PAD);
+            default -> List.of(); // endgame ranks keep the instruments of their branch
         };
     }
 
@@ -256,14 +320,23 @@ public final class Career {
     public static void sendStatus(ServerPlayer p) {
         CareerData d = get(p);
         p.sendSystemMessage(Component.literal("━━━ Your career ━━━").withStyle(ChatFormatting.DARK_AQUA));
-        p.sendSystemMessage(Component.literal("Class: ").withStyle(ChatFormatting.GRAY).append(rankTag(d.rank())));
+        p.sendSystemMessage(Component.literal("Class: ").withStyle(ChatFormatting.GRAY).append(rankTag(d.rank()))
+                .append(Component.literal(d.rank().isProfessor() ? "  " + d.rank().fullName() : "").withStyle(ChatFormatting.DARK_GRAY)));
+        for (Rank r : Rank.values()) {
+            if (r.isEndgame() && r.branch() == d.rank().branch() && r.tier <= d.rank().tier)
+                for (String perk : perksOf(r)) p.sendSystemMessage(Component.literal("  ⭐ " + perk).withStyle(ChatFormatting.YELLOW));
+        }
         p.sendSystemMessage(Component.literal("XP: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(String.valueOf(d.xp())).withStyle(ChatFormatting.GREEN))
                 .append(Component.literal("   Kills: " + d.kills() + "   Deaths: " + d.deaths()).withStyle(ChatFormatting.DARK_GRAY)));
         p.sendSystemMessage(Wallet.balanceLine(p));
+        Phd.PhdData phd = Phd.get(p);
+        p.sendSystemMessage(Component.literal("PhD: ").withStyle(ChatFormatting.GRAY).append(Component.literal(
+                phd.stage() >= 2 ? "Dr. (done)" : phd.stage() == 1 ? "enrolled, papers " + phd.papers() + "/" + Phd.PAPERS_NEEDED + " (PhD salary: trade-ins -" + Phd.SALARY_CUT_PCT + "%)"
+                        : Phd.mayEnroll(d.rank()) ? "not started (Study Desk)" : "from ASO / HAIO / ANIOS").withStyle(ChatFormatting.LIGHT_PURPLE)));
         List<Rank> next = d.rank().next();
         if (next.isEmpty()) {
-            p.sendSystemMessage(Component.literal("You are fully trained. Congratulations, doctor!").withStyle(ChatFormatting.GOLD));
+            p.sendSystemMessage(Component.literal("You are a Professor. There is nothing left to learn (says you).").withStyle(ChatFormatting.GOLD));
         } else {
             for (Rank r : next) {
                 MutableComponent req = Component.literal(" " + r.xpRequired + " XP");
