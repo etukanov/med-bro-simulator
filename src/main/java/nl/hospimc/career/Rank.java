@@ -34,26 +34,27 @@ public enum Rank {
     SPECIALIST_RADIOLOGIE("Radioloog", 5, 4500, ChatFormatting.DARK_AQUA, () -> ModItems.RIZIV_NUMBER),
 
     // ---- Endgame (tier 6-8). Each one remembers its branch (see branch()), so your class instruments,
-    // armor set and ultimates keep working. Perks stack: you keep the perks of every rank below you.
-    // Tier 6: second sub-specialty slot and +5% ereloonsupplement.
+    // armor set and ultimates keep working. No new weapons or gear and no buffs for tiers 6-8 (Eldar, 2026-12-21):
+    // they unlock a second sub-specialty slot and the top hospital tiers (Career.perksOf).
+    // Tier 6: second sub-specialty slot.
     STAFLID_INTERNE("Staflid Interne", 6, 9000, ChatFormatting.BLUE, null),
     STAFLID_HEELKUNDE("Staflid Heelkunde", 6, 9000, ChatFormatting.RED, null),
     STAFLID_ANESTHESIE("Staflid Anesthesie", 6, 9000, ChatFormatting.DARK_PURPLE, null),
     STAFLID_RADIOLOGIE("Staflid Radiologie", 6, 9000, ChatFormatting.DARK_AQUA, null),
     PRAKTIJKHOUDER("Praktijkhouder", 6, 9000, ChatFormatting.DARK_GREEN, null),
-    // Tier 7: a bonus for your whole hospital (Diensthoofd: +10% study XP; Kringvoorzitter: +10% euros on trade-ins).
+    // Tier 7: your hospital may become a Ziekenhuisnetwerk.
     DIENSTHOOFD_INTERNE("Diensthoofd Interne", 7, 16000, ChatFormatting.DARK_BLUE, null),
     DIENSTHOOFD_HEELKUNDE("Diensthoofd Heelkunde", 7, 16000, ChatFormatting.DARK_RED, null),
     DIENSTHOOFD_ANESTHESIE("Diensthoofd Anesthesie", 7, 16000, ChatFormatting.DARK_PURPLE, null),
     DIENSTHOOFD_RADIOLOGIE("Diensthoofd Radiologie", 7, 16000, ChatFormatting.DARK_AQUA, null),
     KRINGVOORZITTER("Kringvoorzitter", 7, 16000, ChatFormatting.DARK_GREEN, null),
-    // Tier 8: the same final rank for everyone ("Professor"); the variant only remembers your field.
+    // Tier 8: one Professor rank per branch, each with its own title and its own small buff (Career.perksOf).
     // You must own a De Boron (it is not handed in: a professor never parts with their copy).
-    PROFESSOR_INTERNE("Professor", 8, 30000, ChatFormatting.GOLD, () -> ModItems.DE_BORON),
-    PROFESSOR_HEELKUNDE("Professor", 8, 30000, ChatFormatting.GOLD, () -> ModItems.DE_BORON),
-    PROFESSOR_HUISARTS("Professor", 8, 30000, ChatFormatting.GOLD, () -> ModItems.DE_BORON),
-    PROFESSOR_ANESTHESIE("Professor", 8, 30000, ChatFormatting.GOLD, () -> ModItems.DE_BORON),
-    PROFESSOR_RADIOLOGIE("Professor", 8, 30000, ChatFormatting.GOLD, () -> ModItems.DE_BORON);
+    PROFESSOR_INTERNE("Professor Interne", 8, 30000, ChatFormatting.BLUE, () -> ModItems.DE_BORON),
+    PROFESSOR_HEELKUNDE("Professor Heelkunde", 8, 30000, ChatFormatting.RED, () -> ModItems.DE_BORON),
+    PROFESSOR_HUISARTS("Professor Huisartsgeneeskunde", 8, 30000, ChatFormatting.DARK_GREEN, () -> ModItems.DE_BORON),
+    PROFESSOR_ANESTHESIE("Professor Anesthesie", 8, 30000, ChatFormatting.DARK_PURPLE, () -> ModItems.DE_BORON),
+    PROFESSOR_RADIOLOGIE("Professor Radiologie", 8, 30000, ChatFormatting.DARK_AQUA, () -> ModItems.DE_BORON);
 
     public final String displayName;
     public final int tier;
@@ -118,17 +119,8 @@ public enum Rank {
      */
     public int subSpecialtySlots() { return tier >= 6 ? 2 : tier == 5 ? 1 : 0; }
 
-    /** Name shown in chat and on the HUD. Professors all show "Professor"; this adds their field. */
-    public String fullName() {
-        if (!isProfessor()) return displayName;
-        return switch (branch()) {
-            case SPECIALIST_INTERNE -> "Professor (Interne)";
-            case SPECIALIST_HEELKUNDE -> "Professor (Heelkunde)";
-            case SPECIALIST_ANESTHESIE -> "Professor (Anesthesie)";
-            case SPECIALIST_RADIOLOGIE -> "Professor (Radiologie)";
-            default -> "Professor (Huisartsgeneeskunde)";
-        };
-    }
+    /** Name shown in chat and on the HUD (every rank, Professors included, already names its field). */
+    public String fullName() { return displayName; }
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
 

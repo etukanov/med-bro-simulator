@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:diamond",
+    "hospimc:sterile_steel",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "hospimc:rectal_thermometer"
+  }
+}
