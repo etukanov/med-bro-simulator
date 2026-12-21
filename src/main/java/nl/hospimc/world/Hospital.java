@@ -40,36 +40,55 @@ import java.util.function.Supplier;
 /** Hospital tiers (Praktijk → UZ), hospital names and hired staff. */
 public final class Hospital {
     public enum Tier {
-        PRAKTIJK("Praktijk", 0, 0, 1),
-        KLINIEK("Kliniek", 2000, 6, 2, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
-        REGIONAAL("Regionaal Ziekenhuis", 6000, 12, 3, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
+        PRAKTIJK("Praktijk", 0, 0, 2, 0, 0),
+        KLINIEK("Kliniek", 2000, 6, 3, 500, 0, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
+        REGIONAAL("Regionaal Ziekenhuis", 6000, 12, 5, 2000, 0, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
                 new Cost(() -> ModItems.PATIENT_FILE, 8)),
-        UZ("UZ", 12000, 20, 4, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 16),
-                new Cost(() -> ModItems.ECTS, 32));
+        /** "We merged with three other hospitals and now nobody knows who's in charge." Needs a tier-7 member. */
+        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 12000, 16, 7, 5000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
+                new Cost(() -> ModItems.PATIENT_FILE, 16), new Cost(() -> ModItems.CIRCUIT_BOARD, 4)),
+        /** The top tier: only with a Professor in the house. */
+        UZ("UZ", 20000, 20, 9, 12000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
+                new Cost(() -> ModItems.ECTS, 48), new Cost(() -> ModItems.TEXTBOOK, 16));
 
         public final String prefix;
         public final int hospitalXp;
         public final int extraRadius;
         public final int maxStaff;
+        /** Euros the one who clicks "upgrade" pays. */
+        public final int euros;
+        /** Minimum career rank tier of a member (online, or the owner): 7 = Diensthoofd / Kringvoorzitter level, 8 = Professor. */
+        public final int minRankTier;
         public final Cost[] costs;
 
-        Tier(String prefix, int hospitalXp, int extraRadius, int maxStaff, Cost... costs) {
+        Tier(String prefix, int hospitalXp, int extraRadius, int maxStaff, int euros, int minRankTier, Cost... costs) {
             this.prefix = prefix;
             this.hospitalXp = hospitalXp;
             this.extraRadius = extraRadius;
             this.maxStaff = maxStaff;
+            this.euros = euros;
+            this.minRankTier = minRankTier;
             this.costs = costs;
         }
 
         public Tier next() { return ordinal() + 1 < values().length ? values()[ordinal() + 1] : null; }
 
-        public String costText() { return Rooms.costText(costs); }
+        public String costText() {
+            String items = Rooms.costText(costs);
+            return euros > 0 ? nl.hospimc.career.Wallet.format(euros) + (items.isEmpty() ? "" : ", " + items) : items;
+        }
+
+        /** Rooms of earlier tiers must be expanded before this tier: this level (0 = just working). */
+        public int roomLevelNeeded(int roomMinTier) {
+            if (this == UZ && roomMinTier == 0) return 3;
+            return ordinal() >= 2 && roomMinTier <= ordinal() - 2 ? 2 : 0;
+        }
     }
 
     public enum Staff {
         NURSE("Nurse", Room.PHARMACY, "heals members within 6 blocks", new Cost(() -> ModItems.BANDAGE, 6),
                 new Cost(() -> ModItems.PILL_STRIP, 4), new Cost(() -> ModItems.PATIENT_FILE, 2)),
-        BARISTA("Barista", Room.CAFETERIA, "the cafeteria brews 4 coffees instead of 2", new Cost(() -> Items.COCOA_BEANS, 8),
+        BARISTA("Barista", Room.CAFETERIA, "the cafeteria brews 2 extra coffees", new Cost(() -> Items.COCOA_BEANS, 8),
                 new Cost(() -> ModItems.PATIENT_FILE, 2)),
         LAB_TECHNICIAN("Lab Technician", Room.LAB, "+10% study XP for every member", new Cost(() -> ModItems.BLOOD_SAMPLE, 6),
                 new Cost(() -> ModItems.TEXTBOOK, 2), new Cost(() -> ModItems.PATIENT_FILE, 2)),
@@ -106,7 +125,10 @@ public final class Hospital {
     private static final Codec<Map<UUID, Integer>> INT_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT);
     private static final Codec<Map<UUID, String>> STR_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING);
     private static final Codec<Map<UUID, List<String>>> LIST_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING.listOf());
+    /** Before the Ziekenhuisnetwerk existed, tiers were saved as numbers (3 was UZ). Read once, then saved by name in TIER_IDS. */
     public static final AttachmentType<Map<UUID, Integer>> TIERS = AttachmentRegistry.create(HospiMC.id("hospital_tier"), b -> b.persistent(INT_MAP).initializer(Map::of));
+    public static final AttachmentType<Map<UUID, String>> TIER_IDS = AttachmentRegistry.create(HospiMC.id("hospital_tier_id"), b -> b.persistent(STR_MAP).initializer(Map::of));
+    private static final Tier[] LEGACY_TIERS = {Tier.PRAKTIJK, Tier.KLINIEK, Tier.REGIONAAL, Tier.UZ};
     public static final AttachmentType<Map<UUID, String>> NAMES = AttachmentRegistry.create(HospiMC.id("hospital_name"), b -> b.persistent(STR_MAP).initializer(Map::of));
     public static final AttachmentType<Map<UUID, List<String>>> STAFF = AttachmentRegistry.create(HospiMC.id("hospital_staff"), b -> b.persistent(LIST_MAP).initializer(Map::of));
 
@@ -144,32 +166,57 @@ public final class Hospital {
 
     public static Tier tier(UUID owner) {
         if (owner == null) return Tier.PRAKTIJK;
+        String id = get(TIER_IDS).get(owner);
+        if (id != null) for (Tier t : Tier.values()) if (t.name().equals(id)) return t;
         int t = get(TIERS).getOrDefault(owner, 0);
-        return Tier.values()[Math.max(0, Math.min(t, Tier.values().length - 1))];
+        return LEGACY_TIERS[Math.max(0, Math.min(t, LEGACY_TIERS.length - 1))];
     }
 
-    /** Why the hospital can't go up a tier, or null. */
-    public static String upgradeBlocker(UUID owner, Container storage) {
-        Tier next = tier(owner).next();
-        if (next == null) return "Already a UZ: the top tier.";
+    /** The highest career rank tier in the hospital: the payer, online members and the owner (remembered while offline). */
+    public static int topMemberTier(UUID owner, ServerPlayer payer) {
+        if (owner == null || server == null) return 0;
+        int best = Claims.tierOf(owner);
+        if (payer != null && Claims.isMember(payer, owner)) best = Math.max(best, nl.hospimc.career.Career.rank(payer).tier);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (Claims.isMember(p, owner)) best = Math.max(best, nl.hospimc.career.Career.rank(p).tier);
+        return best;
+    }
+
+    /** Why the hospital can't go up a tier, or null (no euro check). */
+    public static String upgradeBlocker(UUID owner, Container storage) { return upgradeBlocker(null, owner, storage); }
+
+    /** Why the hospital can't go up a tier, or null. p pays the euros (skipped when null). */
+    public static String upgradeBlocker(ServerPlayer p, UUID owner, Container storage) {
+        Tier cur = tier(owner), next = cur.next();
+        if (next == null) return "Already a UZ: the top tier. There is no \"UZ Plus\". Yet.";
         if (Rooms.hospitalXp(owner) < next.hospitalXp) return "Needs " + next.hospitalXp + " hospital XP (you have " + Rooms.hospitalXp(owner) + ").";
+        if (next.minRankTier > 0 && topMemberTier(owner, p) < next.minRankTier)
+            return "A " + next.prefix + " needs a member of rank tier " + next.minRankTier + (next == Tier.UZ ? " (a Professor)" : " (Diensthoofd / Kringvoorzitter level)") + ".";
         List<String> missing = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values())
-            if (r.minTier <= tier(owner).ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
+            if (r.minTier <= cur.ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
         if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing) + ".";
-        for (Cost c : next.costs) if (Rooms.count(storage, c.item().get()) < c.count()) return "Put " + next.costText() + " in the desk storage.";
+        List<String> low = new ArrayList<>();
+        for (Rooms.Room r : Rooms.Room.values()) {
+            int need = next.roomLevelNeeded(r.minTier);
+            if (need > 0 && Rooms.level(owner, r) < need) low.add(r.displayName + " " + Rooms.roman(need));
+        }
+        if (!low.isEmpty()) return "First expand: " + String.join(", ", low) + ".";
+        for (Cost c : next.costs) if (Rooms.count(storage, c.item().get()) < c.count()) return "Put " + Rooms.costText(next.costs) + " in the desk storage.";
+        if (p != null && nl.hospimc.career.Wallet.balance(p) < next.euros)
+            return "Costs " + nl.hospimc.career.Wallet.format(next.euros) + " (you have " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").";
         return null;
     }
 
     public static boolean upgrade(ServerPlayer p, UUID owner, Container storage) {
-        String why = upgradeBlocker(owner, storage);
+        String why = upgradeBlocker(p, owner, storage);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return false;
         }
         Tier next = tier(owner).next();
+        if (!nl.hospimc.career.Wallet.spend(p, next.euros)) return false;
         for (Cost c : next.costs) Rooms.remove(storage, c.item().get(), c.count());
-        put(TIERS, owner, next.ordinal());
+        put(TIER_IDS, owner, next.name());
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
         server.getPlayerList().broadcastSystemMessage(Component.literal("🏥 " + baseName(owner) + " grew into a " + next.prefix + ": " + name(owner) + "!")
                 .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), false);
@@ -282,6 +329,10 @@ public final class Hospital {
             UUID owner = Claims.ownerAt(p.level(), p.blockPosition());
             if (owner == null || Claims.isMember(p, owner) || !Rooms.active(owner, Rooms.Room.RADIOLOGY)) continue;
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0, true, false));
+            if (Rooms.level(owner, Rooms.Room.RADIOLOGY) >= 3) {
+                p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0, true, false));
+                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false));
+            }
             long now = s.getTickCount();
             Long last = RADIOLOGY_WARNED.get(p.getUUID());
             if (last != null && now - last < 1200) continue;

@@ -56,14 +56,18 @@ public class SpoedbordMenu extends ButtonMenu {
         }
         boolean er = Calls.hasSpoedarts(h);
         List<Component> doc = new ArrayList<>();
-        if (er) {
+        if (Calls.hasTraumaCenter(h)) {
             doc.add(line("On duty: all calls, with modifiers,", ChatFormatting.GREEN));
-            doc.add(line("up to Oranje and Rood (rank permitting).", ChatFormatting.GREEN));
+            doc.add(line("up to Oranje, Rood and Code Zwart (rank permitting).", ChatFormatting.GREEN));
+        } else if (er) {
+            doc.add(line("On duty: Groen and Geel calls with modifiers.", ChatFormatting.GREEN));
+            doc.add(line("Expand the " + nl.hospimc.world.Rooms.Room.EMERGENCY.displayName + " to level III", ChatFormatting.GRAY));
+            doc.add(line("for Oranje, Rood and Code Zwart calls.", ChatFormatting.GRAY));
         } else {
             doc.add(line("Nobody on duty: only routine Groen and Geel calls.", ChatFormatting.GOLD));
-            doc.add(line("Build a working " + nl.hospimc.world.Rooms.Room.EMERGENCY.displayName, ChatFormatting.GRAY));
-            doc.add(line("and a Spoedarts takes post here: specialised calls", ChatFormatting.GRAY));
-            doc.add(line("(modifiers, Oranje and Rood) unlock.", ChatFormatting.GRAY));
+            doc.add(line("Expand the " + nl.hospimc.world.Rooms.Room.EMERGENCY.displayName + " to level II", ChatFormatting.GRAY));
+            doc.add(line("and a Spoedarts takes post here: calls with modifiers;", ChatFormatting.GRAY));
+            doc.add(line("level III: Oranje, Rood and Code Zwart.", ChatFormatting.GRAY));
         }
         icons.setItem(1, icon(er ? ModItems.STETHOSCOPE : Items.BARRIER, Component.literal(er ? "🩺 Spoedarts on duty" : "🩺 No Spoedarts")
                 .withStyle(er ? ChatFormatting.GREEN : ChatFormatting.GRAY), doc, false));
@@ -110,7 +114,7 @@ public class SpoedbordMenu extends ButtonMenu {
                 + " + " + o.triage().hospitalXp + " hospital XP", ChatFormatting.GOLD));
         if (Calls.isHuisarts(viewer)) lore.add(line("🏠 Huisbezoek bonus: +" + Calls.HUISBEZOEK_EXTRACT_PCT + "% extraction bonus, +"
                 + Calls.HUISBEZOEK_NOTA_PCT + "% invoice drops", ChatFormatting.DARK_GREEN));
-        if (nl.hospimc.world.Rooms.active(Claims.hospitalOf(viewer), nl.hospimc.world.Rooms.Room.RADIOLOGY)) {
+        if (nl.hospimc.world.Rooms.working(Claims.hospitalOf(viewer), nl.hospimc.world.Rooms.Room.RADIOLOGY) >= 2) {
             lore.add(line("Mini-boss (Dienstdoende radioloog's imaging): " + o.boss().name(), ChatFormatting.LIGHT_PURPLE));
             lore.add(line("  " + o.boss().quote(), ChatFormatting.DARK_GRAY));
         } else {
