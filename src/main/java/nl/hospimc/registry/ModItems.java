@@ -185,6 +185,8 @@ public final class ModItems {
     public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
     public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(16));
+    /** Medication: replaces vanilla potions (see nl.hospimc.world.PotionBan). */
+    public static final List<Item> MEDICATION = nl.hospimc.item.Medication.registerAll(ModItems::register);
     /** Currency drop: zombies drop these, the billing counter turns them into euros. */
     public static final Item KLEVERTJE = register("klevertje", nl.hospimc.item.KlevertjeItem::new, new Item.Properties().stacksTo(64));
 

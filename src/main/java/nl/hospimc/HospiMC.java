@@ -43,6 +43,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.OnCall.init();
         nl.hospimc.world.Hospital.init();
         PvpRules.init();
+        nl.hospimc.world.PotionBan.init();
 
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> CareerCommand.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
