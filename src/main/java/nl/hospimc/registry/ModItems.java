@@ -73,11 +73,11 @@ public final class ModItems {
             .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f))
             .rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
     public static final Item PRESCRIPTION_PAD = weapon("prescription_pad", Weapons.PrescriptionPad::new, ToolMaterial.IRON, 0f, -2.4f, Rarity.EPIC);
-    public static final Item PRESCRIPTION_PEN = weapon("prescription_pen", Weapons.PrescriptionPen::new, ToolMaterial.NETHERITE, 0f, -1.6f, Rarity.EPIC);
-    public static final Item AMPUTATION_SAW = register("amputation_saw", Weapons.AmputationSaw::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 9f, -3.1f)
+    public static final Item PRESCRIPTION_PEN = nl.hospimc.item.GearTier.set(weapon("prescription_pen", Weapons.PrescriptionPen::new, ToolMaterial.NETHERITE, 0f, -1.6f, Rarity.EPIC), nl.hospimc.item.GearTier.LEGENDARY);
+    public static final Item AMPUTATION_SAW = nl.hospimc.item.GearTier.set(register("amputation_saw", Weapons.AmputationSaw::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 9f, -3.1f)
             .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f))
-            .rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
-    public static final Item MRI_MAGNET = weapon("mri_magnet", Weapons.MriMagnet::new, ToolMaterial.NETHERITE, 4f, -3.0f, Rarity.EPIC);
+            .rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
+    public static final Item MRI_MAGNET = nl.hospimc.item.GearTier.set(weapon("mri_magnet", Weapons.MriMagnet::new, ToolMaterial.NETHERITE, 4f, -3.0f, Rarity.EPIC), nl.hospimc.item.GearTier.LEGENDARY);
     /** Only used as the thrown prescription's look. */
     public static final Item PRESCRIPTION = hidden("prescription", p -> new nl.hospimc.item.KeyItem(p, "The note thrown by the Huisarts' Prescription Pad. It does nothing on its own."));
     public static final Item DOCTORS_BAG = weapon("doctors_bag", Weapons.DoctorsBag::new, ToolMaterial.NETHERITE, 3.5f, -2.8f, Rarity.EPIC);
@@ -184,7 +184,7 @@ public final class ModItems {
                     java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK))));
     public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
-    public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(16));
+    public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
     /** Currency drop: zombies drop these, the billing counter turns them into euros. */
     public static final Item KLEVERTJE = register("klevertje", nl.hospimc.item.KlevertjeItem::new, new Item.Properties().stacksTo(64));
 
@@ -220,11 +220,12 @@ public final class ModItems {
                     .displayItems((params, out) -> ALL.stream().filter(ModItems::isGear).forEach(out::accept))
                     .build());
 
-    /** Weapons (sword stats), shields (block attacks) and anything you can wear. Read lazily, after components are bound. */
+    /** Weapons (sword stats), throwables, shields (block attacks) and anything you can wear. Read lazily, after components are bound. */
     public static boolean isGear(Item item) {
         var c = item.components();
         return c.has(DataComponents.WEAPON) || c.has(DataComponents.BLOCKS_ATTACKS) || c.has(DataComponents.EQUIPPABLE)
-                || item instanceof nl.hospimc.item.ArmorPiece;
+                || item instanceof nl.hospimc.item.ArmorPiece || item instanceof nl.hospimc.item.DeBoronItem
+                || item instanceof nl.hospimc.item.BadgeItem || item instanceof nl.hospimc.item.ScissorsItem;
     }
 
     /** Cosmetic outfits worn by the exam bosses (not in the creative tab, never dropped). Index: tier - 1; pieces head, chest, legs, feet. */

@@ -55,6 +55,7 @@ public class ScissorsItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
+        out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Qualification: Specialist Heelkunde").withStyle(ChatFormatting.GOLD));
         out.accept(Component.literal("Right-click: throw a fan of 3 blades, 2.5 damage + Bleeding each (1.5s)").withStyle(ChatFormatting.AQUA));
         out.accept(Component.literal("Used up on throw").withStyle(ChatFormatting.GRAY));

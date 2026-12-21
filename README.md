@@ -111,10 +111,10 @@ Damage is per hit before the tier bonus; DPS = damage × attacks per second.
 | Doctor's Bag | Huisarts | 8.5 | 1.2 | 10.2 | — | house call: Speed III + invisibility for 6s (20s) |
 | Prescription Pad | Huisarts | 3 | 1.6 | 4.8 | — | throw a prescription: enemies get Weakness + Slowness II for 8s, teammates a little Speed (1.5s) |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: 5 damage + nausea, crafted 4 at a time) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Epic and very rare, 8 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
-### Ultimate weapons (one per specialist)
+### Ultimate weapons (one per specialist, Legendary)
 
 Three netherite-level weapons, **each locked to one specialist**, like the instruments. They are very
 expensive, and like everything else you drop them when you die. Each recipe (shapeless) is
@@ -395,7 +395,6 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 |---|---|
 | 2 Hospital Coffee | €3 |
 | 8 Hospital Badges | €6 |
-| 2 Boron & Boulpaep 4th edition | €10 |
 | 4 Surgical Scissors | €16 |
 
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in), no limit. Click hands in
@@ -474,8 +473,26 @@ piece on, it pops back into their inventory.
 
 ## Boron & Boulpaep 4th edition
 
-A throwable copy of the infamous 1,300-page physiology textbook. Right-click to throw it: 5 damage,
-nausea and a short slowness ("information overload"). Crafted from 1 Medical Textbook + 2 Books → 4 copies.
+A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
+**Epic** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
+(1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
+"information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 2s cooldown. That is strong, but still less than
+every Legendary weapon. The book doesn't vanish: it drops on the floor where it lands, so go and pick it up
+(and keep an eye on it in PvP). A used copy still sells for €1 at the billing counter.
+
+## Weapon tiers
+
+Every weapon shows its tier at the top of its tooltip:
+
+| Tier | Weapons |
+|---|---|
+| ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
+| ★★ Uncommon | Stethoscope, Syringe |
+| ★★★ Rare | Suture Needle, Blood Pressure Cuff, Pager, Surgical Scissors |
+| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad, Boron & Boulpaep |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne) |
+
+Legendary weapons have a gold name.
 
 ## Rank HUD
 

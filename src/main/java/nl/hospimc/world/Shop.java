@@ -57,7 +57,6 @@ public final class Shop {
     public static final List<Offer> PHARMACY = List.of(
             offer(() -> ModItems.COFFEE, 2, 3),
             offer(() -> ModItems.HOSPITAL_BADGE, 8, 6),
-            offer(() -> ModItems.DE_BORON, 2, 10),
             offer(() -> ModItems.SURGICAL_SCISSORS, 4, 16));
 
     public static final List<Offer> FACTURATIE = List.of(
