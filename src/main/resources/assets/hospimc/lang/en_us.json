@@ -126,5 +126,7 @@
   "item.hospimc.vervallen_dafalgan": "Vervallen Dafalgan",
   "item.hospimc.lavement": "Lavement",
   "item.hospimc.huismiddeltje": "Grootmoeders Huismiddeltje",
-  "item.hospimc.bedpan": "Volle Bedpan"
+  "item.hospimc.bedpan": "Volle Bedpan",
+  "key.hospimc.menu": "Open Het Dossier (Med-bro menu)",
+  "key.category.hospimc.main": "Med-bro Simulator"
 }

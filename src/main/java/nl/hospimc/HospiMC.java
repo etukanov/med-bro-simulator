@@ -34,6 +34,9 @@ public class HospiMC implements ModInitializer {
         ModItems.init();
         Career.init();
         nl.hospimc.career.Phd.init();
+        nl.hospimc.career.SubSpecialty.init();
+        nl.hospimc.ui.Dossier.init();
+        nl.hospimc.world.Receptionist.init();
         Claims.init();
         nl.hospimc.world.ClockIn.init();
         LootHooks.init();
@@ -80,6 +83,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.OnCall.tick(server);
             nl.hospimc.world.Pandemic.tick(server);
             nl.hospimc.world.Hud.tick(server);
+            nl.hospimc.career.SubSpecialty.tick(server);
             nl.hospimc.world.Border.tick(server);
         });
         LOGGER.info("Med-bro Simulator loaded: time to become a doctor.");
