@@ -467,6 +467,7 @@ public final class Dossier {
             case LECTURE_HALL -> Items.LECTERN;
             case HELIPAD -> Items.END_ROD;
             case FACTURATIE -> Items.GOLD_INGOT;
+            case PATHOLOGY -> Items.BONE_BLOCK;
         };
     }
 
