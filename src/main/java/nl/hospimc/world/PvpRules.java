@@ -132,12 +132,15 @@ public final class PvpRules {
                 if (source.getEntity() instanceof ServerPlayer killer && killer != victim) onPlayerKill(level, killer, victim);
                 return;
             }
-            // Hostile mobs killed by a player can drop blood samples and bandages.
+            // Hostile mobs killed by a player can drop blood samples and bandages; zombies also drop klevertjes.
             if (entity instanceof Enemy && source.getEntity() instanceof ServerPlayer) {
                 var r = level.getRandom();
                 if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
                 if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
                 if (r.nextFloat() < 0.04f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.ECTS));
+                // Zombies are escaped patients: half of them still carry a mutualiteit klevertje (or two).
+                if (entity instanceof net.minecraft.world.entity.monster.zombie.Zombie && r.nextFloat() < 0.5f)
+                    Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.KLEVERTJE, 1 + r.nextInt(2)));
             }
         });
 

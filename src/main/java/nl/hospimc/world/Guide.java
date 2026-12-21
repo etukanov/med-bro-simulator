@@ -37,12 +37,12 @@ public final class Guide {
             new Object[]{"Patients, coffee", 50},
             new Object[]{"Your hospital", 52},
             new Object[]{"Rooms and staff", 60},
-            new Object[]{"Armor", 74},
-            new Object[]{"Crafting", 80},
-            new Object[]{"Nights & on call", 85},
-            new Object[]{"Hostile mobs", 88},
-            new Object[]{"Pandemic", 90},
-            new Object[]{"PvP and commands", 92}
+            new Object[]{"Armor", 77},
+            new Object[]{"Crafting", 83},
+            new Object[]{"Nights & on call", 88},
+            new Object[]{"Hostile mobs", 91},
+            new Object[]{"Pandemic", 93},
+            new Object[]{"PvP and commands", 95}
     };
 
     private static final String[][] PAGES = {
@@ -110,10 +110,13 @@ public final class Guide {
             new String[]{"Regionaal rooms", "**ICU**: 2 beds, IV drip. Respawn in your base buffed.\n**Operating Room**: IV drip, 2 lanterns. Regeneration II at home."},
             new String[]{"Regionaal rooms (cont.)", "**Radiology**: 3 iron blocks, redstone lamp. Intruders glow, you get warned."},
             new String[]{"UZ rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health.\n**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate every 10 minutes."},
-            new String[]{"Shops", "Right-click the room block and click an offer. You pay from your own inventory.\n\n**Pharmacy** (any time):\n2 Coffee: 1 Iron\n8 Badges: 2 Iron\n2 Boron & Boulpaep: 1 Gold"},
-            new String[]{"Shops (cont.)", "4 Scissors: 2 Iron + 1 Gold"},
-            new String[]{"Facturation prices", "8 purchases per 20 min per hospital.\n4 Bandages: 1 Gold\n3 Pill Strips: 1 Gold\n2 Blood Samples: 1 Gold\n1 ECTS: 2 Gold\n1 Adrenaline: 3 Gold"},
-            new String[]{"Facturation prices (cont.)", "2 Textbooks: 1 Diamond\n1 Patient File: 2 Diamonds\n1 Training Position: 8 Diamonds + 4 Patient Files\nRIZIV Numbers are never sold."},
+            new String[]{"Euros", "XP is progress, never spent. Euros are what you spend."},
+            new String[]{"Euros (cont.)", "Zombies drop **Mutualiteit klevertjes**. Carried loot is lost when you die, so bring it home and cash it in at the Facturation department. The wallet itself is safe."},
+            new String[]{"Ereloonsupplement", "Huisartsen get **+15%** and specialists **+25%** on every trade-in. Everyone else is geconventioneerd: official tariff only."},
+            new String[]{"Shops", "Click an offer in the room block. Paid from your wallet.\n**Pharmacy** (any time):\n2 Coffee: €3\n8 Badges: €6\n2 Boron & Boulpaep: €10\n4 Scissors: €16"},
+            new String[]{"Terugbetaling", "Click: 1 batch. Shift: all.\n1 Klevertje: €3\n16 Rotten Flesh: €2\n1 Iron: €3\n1 Gold: €10\n1 Emerald: €15\n1 Diamond: €30\n1 Boron: €1 (used)"},
+            new String[]{"Facturation prices", "8 purchases per 20 min per hospital.\n4 Bandages: €10\n3 Pill Strips: €10\n2 Blood Samples: €10\n1 ECTS: €20\n1 Adrenaline: €30\n2 Textbooks: €30\n1 Patient File: €60"},
+            new String[]{"Facturation prices (cont.)", "1 Training Position: €240 + 4 Patient Files\nRIZIV Numbers are never sold."},
             new String[]{"Staff", "**Nurse** (Pharmacy): Regeneration II.\n**Barista** (Cafeteria): double coffee.\n**Lab Technician** (Lab): +10% XP.\n**Paramedic** (Emergency): regen on call."},
             new String[]{"Staff (cont.)", "**Security** (desk): a golem that fights intruders."},
             new String[]{"IV drip", "Two-block-tall drip stand (needs free space above). Everyone within 3 blocks gets **Regeneration I**, friend or foe. Several rooms need one."},

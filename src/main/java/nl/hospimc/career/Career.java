@@ -260,6 +260,7 @@ public final class Career {
         p.sendSystemMessage(Component.literal("XP: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(String.valueOf(d.xp())).withStyle(ChatFormatting.GREEN))
                 .append(Component.literal("   Kills: " + d.kills() + "   Deaths: " + d.deaths()).withStyle(ChatFormatting.DARK_GRAY)));
+        p.sendSystemMessage(Wallet.balanceLine(p));
         List<Rank> next = d.rank().next();
         if (next.isEmpty()) {
             p.sendSystemMessage(Component.literal("You are fully trained. Congratulations, doctor!").withStyle(ChatFormatting.GOLD));

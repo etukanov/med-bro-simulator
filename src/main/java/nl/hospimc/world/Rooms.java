@@ -50,7 +50,7 @@ public final class Rooms {
                 new Cost(() -> ModItems.BANDAGE, 6), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.PATIENT_FILE, 2)),
         OPERATING_ROOM("Operating Room", LAB, 2, "regeneration II instead of I for everyone in your base",
                 new Cost(() -> ModItems.ECTS, 10), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.SURGICAL_KIT, 2)),
-        FACTURATIE("Facturation department", PHARMACY, 1, "billing counter: trade gold and diamonds for XP items (8 purchases per 20 minutes)",
+        FACTURATIE("Facturation department", PHARMACY, 1, "billing counter: hand in klevertjes and ores for euros, buy XP items with euros (8 purchases per 20 minutes)",
                 new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.GOLD_INGOT, 4)),
         RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning",
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),

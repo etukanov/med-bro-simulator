@@ -16,7 +16,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Rank HUD: a bar at the top of the screen with your class, banked XP and the next exam.
+ * Rank HUD: a bar at the top of the screen with your class, banked XP, euro wallet and the next exam.
  * Drawn with a per-player boss bar, so it works without any client-side code. Toggle with /career hud.
  */
 public final class Hud {
@@ -46,13 +46,13 @@ public final class Hud {
             String text;
             float progress;
             if (next == null) {
-                text = rank.displayName + " — " + d.xp() + " XP — fully trained";
+                text = rank.displayName + " — " + d.xp() + " XP — " + nl.hospimc.career.Wallet.format(d.euros()) + " — fully trained";
                 progress = 1f;
             } else {
                 int from = rank.xpRequired;
                 progress = Math.max(0f, Math.min(1f, (d.xp() - from) / (float) Math.max(1, next.xpRequired - from)));
                 String nextName = rank.next().size() > 1 ? String.join(" / ", rank.next().stream().map(r -> r.displayName).toList()) : next.displayName;
-                text = rank.displayName + " — " + d.xp() + "/" + next.xpRequired + " XP — next exam: " + nextName
+                text = rank.displayName + " — " + d.xp() + "/" + next.xpRequired + " XP — " + nl.hospimc.career.Wallet.format(d.euros()) + " — next exam: " + nextName
                         + (d.xp() >= next.xpRequired ? " (ready!)" : "");
             }
             ServerBossEvent bar = BARS.computeIfAbsent(p.getUUID(), id -> new ServerBossEvent(UUID.randomUUID(),
