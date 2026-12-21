@@ -49,6 +49,11 @@ public final class Career {
         return Component.literal("[" + r.displayName + "]").withStyle(r.isProfessor() ? new ChatFormatting[]{r.color, ChatFormatting.BOLD} : new ChatFormatting[]{r.color});
     }
 
+    /** The name as chat shows it: "[Chirurg] name". */
+    public static Component chatName(ServerPlayer p, Component name) {
+        return Component.empty().append(rankTag(rank(p))).append(" ").append(name);
+    }
+
     /**
      * Re-applies the max-health and damage bonus for the player's tier. It only grows up to
      * Config.rankStatMaxTier (default 1): reaching a rank gives no stat buffs, sub-specialties and gear do that.
@@ -72,7 +77,7 @@ public final class Career {
 
     /**
      * Turns raw XP (from items on a study desk) into career XP, with the Lab (+25%) and
-     * White Coat set (+10%) bonuses. The same amount goes to the player's hospital. Returns XP gained.
+     * White Coat set (+10%) bonuses. Returns XP gained.
      */
     public static int study(ServerPlayer p, int raw) {
         if (raw <= 0) return 0;
@@ -199,6 +204,7 @@ public final class Career {
     }
 
     private static void applyPromotion(ServerPlayer p, Rank target) {
+        boolean wasProfessor = rank(p).isProfessor();
         set(p, get(p).withRank(target));
         applyStats(p);
         SubSpecialty.apply(p);
@@ -207,7 +213,7 @@ public final class Career {
         if (target.isEndgame()) {
             p.sendSystemMessage(Component.literal("⭐ New perks:").withStyle(ChatFormatting.GOLD));
             for (String perk : perksOf(target)) p.sendSystemMessage(Component.literal(" • " + perk).withStyle(ChatFormatting.YELLOW));
-            if (target.isProfessor()) give(p, new ItemStack(nl.hospimc.registry.ModBlocks.LECTURE_PODIUM.asItem()));
+            if (target.isProfessor() && !wasProfessor) give(p, new ItemStack(nl.hospimc.registry.ModBlocks.LECTURE_PODIUM.asItem()));
         } else {
             sendInstrumentRecipes(p, target);
         }

@@ -103,8 +103,17 @@ public final class Patients {
         return null;
     }
 
+    private static boolean isIllnessTag(String t) {
+        return t.equals(ILL) || t.equals(DIAGNOSED) || t.startsWith(DISEASE_PREFIX) || t.startsWith(SINCE_PREFIX);
+    }
+
+    /** Hospital staff (receptionist, doctors, hired staff) are villagers too, but they never call in sick. */
+    private static boolean isStaff(Villager v) {
+        return v.entityTags().stream().anyMatch(t -> t.startsWith("hospimc_") && !isIllnessTag(t));
+    }
+
     private static void cure(Villager v) {
-        for (String t : List.copyOf(v.entityTags())) if (t.startsWith("hospimc_")) v.removeTag(t);
+        for (String t : List.copyOf(v.entityTags())) if (isIllnessTag(t)) v.removeTag(t);
         v.setCustomName(null);
         v.setCustomNameVisible(false);
         v.removeEffect(MobEffects.SLOWNESS);
@@ -118,7 +127,7 @@ public final class Patients {
         var r = level.getRandom();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.level() != level) continue;
-            List<Villager> near = level.getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(48), v -> v.isAlive() && !v.entityTags().contains(Hospital.STAFF_TAG));
+            List<Villager> near = level.getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(48), v -> v.isAlive() && !isStaff(v));
             for (Villager v : near) {
                 // Sick villagers recover on their own after a while.
                 if (v.entityTags().contains(ILL)) {
@@ -128,7 +137,7 @@ public final class Patients {
                 }
             }
             if (r.nextFloat() > 0.35f) continue;
-            List<Villager> healthy = near.stream().filter(v -> !v.entityTags().contains(ILL)).toList();
+            List<Villager> healthy = near.stream().filter(v -> !v.entityTags().contains(ILL) && !v.hasCustomName()).toList();   // being ill takes over the name
             if (healthy.isEmpty()) continue;
             Villager v = healthy.get(r.nextInt(healthy.size()));
             Disease d = Disease.values()[r.nextInt(Disease.values().length)];

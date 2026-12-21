@@ -28,7 +28,10 @@ public class PanelScreen extends Screen {
             TAB_ON = 0xFF3A2E25, CLOSE = 0xFFC0392B;
     private static final int TITLE_H = 18, TAB_H = 15, HINT_H = 12, FOOT_H = 24, PAD = 5;
 
+    /** The page; null when only a question is shown (asked from a chest menu). */
     private PanelData data;
+    /** The "Are you sure?" pop-up on top of the page, or null. */
+    private PanelData question;
     private String selected;
     private double scroll;
     private int maxScroll;
@@ -42,17 +45,31 @@ public class PanelScreen extends Screen {
 
     public PanelScreen(PanelData data) {
         super(data.title());
-        this.data = data;
+        if (isQuestion(data)) this.question = data;
+        else this.data = data;
     }
 
     /** A fresh page from the server (after a click or a tab change). */
     public void accept(PanelData next) {
-        if (!next.tab().equals(data.tab())) {
+        if (isQuestion(next)) {
+            question = next;
+            return;
+        }
+        question = null;
+        if (data == null || !next.tab().equals(data.tab())) {
             scroll = 0;
             selected = null;
         }
         data = next;
         if (selected != null && next.tiles().stream().noneMatch(t -> t.action().equals(selected))) selected = null;
+    }
+
+    private static boolean isQuestion(PanelData d) { return d.tab().equals(PanelData.CONFIRM); }
+
+    /** "No": back to the page, or close when there is none. */
+    private void closeQuestion() {
+        question = null;
+        if (data == null) onClose();
     }
 
     @Override
@@ -64,7 +81,63 @@ public class PanelScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g) {
         super.extractRenderState(g);
         hits.clear();
-        int mx = g.mouseX(), my = g.mouseY();
+        if (question == null) {
+            if (data != null) drawPage(g, g.mouseX(), g.mouseY());
+            return;
+        }
+        if (data != null) {
+            drawPage(g, -1000, -1000); // no hover behind the pop-up
+            hits.clear();
+            g.nextStratum();
+            g.fill(0, 0, width, height, 0x99000000);
+        }
+        drawQuestion(g, g.mouseX(), g.mouseY());
+    }
+
+    /** The small "You sure you want to…?" box in the middle of the screen. */
+    private void drawQuestion(GuiGraphicsExtractor g, int mx, int my) {
+        PanelData.Tile q = question.tiles().get(0);
+        int w = Math.min(width - 16, 250), textW = w - 38;
+        List<FormattedCharSequence> title = font.split(q.title(), textW);
+        List<FormattedCharSequence> details = new ArrayList<>();
+        for (Component c : q.tooltip()) details.addAll(font.split(c, (int) ((w - 20) / 0.85f)));
+        int bodyH = Math.max(18, title.size() * 10) + 6 + details.size() * 9;
+        int h = TITLE_H + 2 + 8 + bodyH + 8 + 18 + 6;
+        int x0 = (width - w) / 2, y0 = Math.max(4, (height - h) / 2);
+        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + h + 2, FRAME);
+        g.fill(x0, y0, x0 + w, y0 + TITLE_H, TITLE_BG);
+        g.text(font, question.title(), x0 + 6, y0 + 5, TITLE_TEXT, true);
+        int by = y0 + TITLE_H;
+        g.fill(x0, by, x0 + w, y0 + h, PANEL);
+        g.outline(x0, by, w, h - TITLE_H, PANEL_EDGE);
+        int y = by + 6;
+        g.fill(x0 + 6, y, x0 + w - 6, y + bodyH + 8, GRID_BG);
+        g.outline(x0 + 6, y, w - 12, bodyH + 8, TILE_EDGE);
+        y += 5;
+        if (!q.icon().isEmpty()) g.item(q.icon(), x0 + 10, y);
+        for (int i = 0; i < title.size(); i++) g.text(font, title.get(i), x0 + 31, y + (title.size() == 1 ? 4 : 0) + i * 10, SELECT, true);
+        y += Math.max(18, title.size() * 10) + 4;
+        g.pose().pushMatrix();
+        g.pose().translate(x0 + 11, y);
+        g.pose().scale(0.85f, 0.85f);
+        for (int i = 0; i < details.size(); i++) g.text(font, details.get(i), 0, i * 10, DESC, true);
+        g.pose().popMatrix();
+        // No on the left, Yes on the right: a double click on the button behind can't hit Yes by accident as easily
+        int btnY = y0 + h - 21, bx = x0 + 6;
+        for (int i = 0; i < question.buttons().size(); i++) {
+            PanelData.Button b = question.buttons().get(i);
+            int bw = font.width(b.label()) + 14;
+            if (i == question.buttons().size() - 1) bx = x0 + w - 6 - bw;
+            boolean hover = mx >= bx && my >= btnY && mx < bx + bw && my < btnY + 16;
+            g.fill(bx, btnY, bx + bw, btnY + 16, hover ? BUTTON_HOVER : BUTTON);
+            g.outline(bx, btnY, bw, 16, TILE_EDGE);
+            g.text(font, b.label(), bx + 7, btnY + 4, TEXT, true);
+            hits.add(new Hit(bx, btnY, bw, 16, b.action(), b.tooltip(), b.enabled()));
+            bx += bw + 4;
+        }
+    }
+
+    private void drawPage(GuiGraphicsExtractor g, int mx, int my) {
         List<Component> tooltip = null;
 
         int cols = Math.max(1, data.cols());
@@ -203,7 +276,15 @@ public class PanelScreen extends Screen {
         for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), 0, i * 10, HINT_TEXT, false);
         g.pose().popMatrix();
 
-        if (tooltip != null && !tooltip.isEmpty()) g.setComponentTooltipForNextFrame(font, tooltip, mx, my);
+        if (tooltip != null && !tooltip.isEmpty()) {
+            // Long lines wrap: Minecraft itself lets a tooltip run off the screen.
+            List<FormattedCharSequence> tip = new ArrayList<>();
+            for (Component c : tooltip) {
+                List<FormattedCharSequence> wrapped = font.split(c, Math.min(260, width - 30));
+                if (wrapped.isEmpty()) tip.add(FormattedCharSequence.EMPTY); else tip.addAll(wrapped);
+            }
+            g.setTooltipForNextFrame(font, tip, mx, my);
+        }
     }
 
     private record FooterButton(String action, Component label, boolean enabled, List<Component> tooltip) {}
@@ -298,6 +379,10 @@ public class PanelScreen extends Screen {
             onClose();
             return;
         }
+        if (action.equals("#back")) {
+            closeQuestion();
+            return;
+        }
         if (action.startsWith("pick:")) {
             selected = action.equals(selected) ? null : action;
             return;
@@ -308,17 +393,23 @@ public class PanelScreen extends Screen {
             selected = null;
         }
         if (action.startsWith("!")) onClose();
+        else if (question != null) closeQuestion();
         if (ClientPlayNetworking.canSend(PanelData.Action.TYPE)) ClientPlayNetworking.send(new PanelData.Action(action));
     }
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        if (question != null) return true;
         scroll = Math.max(0, Math.min(maxScroll, scroll - scrollY * 16));
         return true;
     }
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        if (question != null && data != null && event.isEscape()) {
+            closeQuestion();
+            return true;
+        }
         if ((HospiMCClient.MENU_KEY != null && HospiMCClient.MENU_KEY.matches(event))
                 || (HospiMCClient.HOSPITAL_KEY != null && HospiMCClient.HOSPITAL_KEY.matches(event))) {
             onClose();

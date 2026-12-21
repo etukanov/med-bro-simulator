@@ -322,6 +322,8 @@ public final class Hospital {
     /** Every 2 seconds: nurses heal, security guards chase intruders and stay home. */
     private static final Map<UUID, Long> RADIOLOGY_WARNED = new HashMap<>();
 
+    public static void clear() { RADIOLOGY_WARNED.clear(); }
+
     /** Radiology: intruders in a base with a working MRI scanner glow, and members are warned (once a minute per intruder). */
     private static void radiology(MinecraftServer s) {
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {

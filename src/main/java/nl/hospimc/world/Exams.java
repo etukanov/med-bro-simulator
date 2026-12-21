@@ -212,7 +212,7 @@ public final class Exams {
             java.util.List<Mob> alive = new java.util.ArrayList<>();
             if (p != null) for (UUID id : exam.examiners()) {
                 if (p.level().getEntity(id) instanceof Mob m && m.isAlive()) alive.add(m);
-                else if (fail == null) fail = "The examiner left.";
+                else if (fail == null) fail = "You left the exam room.";
             }
             if (p == null || !p.isAlive()) fail = "You collapsed during the exam.";
             else if (p.level().getGameTime() > exam.deadline()) fail = "Time's up!";
@@ -228,8 +228,8 @@ public final class Exams {
             }
             if (fail != null) {
                 exam.bar().removeAllPlayers();
-                for (Mob m : alive) m.discard();
-                discardAdds(exam, p == null ? null : p.level());
+                for (UUID id : exam.examiners()) discard(server, id);
+                discardAdds(exam, server);
                 if (p != null) p.sendSystemMessage(Component.literal("❌ " + (exam.kind() == Kind.REVIEWER_2 ? "Paper rejected: " : "Exam failed: ") + fail
                         + " Your items were not used; try again.").withStyle(ChatFormatting.RED));
                 it.remove();
@@ -358,9 +358,22 @@ public final class Exams {
         }
     }
 
-    private static void discardAdds(Exam exam, ServerLevel level) {
-        if (level == null) return;
-        for (UUID id : exam.adds()) { Entity a = level.getEntity(id); if (a != null) a.discard(); }
+    private static void discardAdds(Exam exam, MinecraftServer server) {
+        for (UUID id : exam.adds()) discard(server, id);
+    }
+
+    /** Removes a mob whatever dimension it is in: the player may have left for another one. */
+    private static void discard(MinecraftServer server, UUID id) {
+        for (ServerLevel l : server.getAllLevels()) {
+            Entity a = l.getEntity(id);
+            if (a != null) a.discard();
+        }
+    }
+
+    /** True if this mob belongs to an exam that is still going on (see Leftovers). */
+    static boolean isRunning(UUID mob) {
+        for (Exam x : EXAMS.values()) if (x.examiners().contains(mob) || x.adds().contains(mob)) return true;
+        return false;
     }
 
     /** An examiner died: when it was the last one of a fight, whoever was taking it passes. */
@@ -377,7 +390,7 @@ public final class Exams {
                 continue;
             }
             exam.bar().removeAllPlayers();
-            if (dead.level() instanceof ServerLevel dl) discardAdds(exam, dl);
+            discardAdds(exam, server);
             it.remove();
             if (p != null) {
                 if (exam.kind() == Kind.RANK) p.sendSystemMessage(Component.literal("✅ Exam passed!").withStyle(ChatFormatting.GREEN));

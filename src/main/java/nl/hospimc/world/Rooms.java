@@ -381,7 +381,7 @@ public final class Rooms {
         rooms.remove(lost);
         // Upgrades that depended on it go too.
         List<Room> gone = new ArrayList<>(List.of(lost));
-        rooms.removeIf(r -> { if (r.parent == lost) { gone.add(r); return true; } return false; });
+        while (rooms.removeIf(r -> gone.contains(r.parent) && gone.add(r))) { }   // and what depended on those
         setRooms(id, rooms);
         for (Room r : gone) setLevel(id, r, 1);
         level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("🔥 " + raider.getPlainTextName() + " raided the "

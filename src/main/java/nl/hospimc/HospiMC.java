@@ -55,6 +55,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
         nl.hospimc.map.MapSync.init();
+        nl.hospimc.world.Leftovers.init();
         PvpRules.init();
         nl.hospimc.world.PotionBan.init();
 
@@ -72,6 +73,18 @@ public class HospiMC implements ModInitializer {
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             nl.hospimc.world.Exams.clear();
+            nl.hospimc.world.Leftovers.clear();
+            nl.hospimc.world.NightShift.clear();
+            nl.hospimc.world.Border.clear();
+            nl.hospimc.world.Hud.clear();
+            nl.hospimc.world.Shop.clear();
+            nl.hospimc.world.Hospital.clear();
+            Burnout.clear();
+            nl.hospimc.career.SubSpecialty.clear();
+            nl.hospimc.gear.Gear.clear();
+            nl.hospimc.item.ClassKit.clear();
+            nl.hospimc.item.CoffeeItem.clear();
+            nl.hospimc.command.HospitalCommand.clear();
             nl.hospimc.world.OnCall.clear();
             nl.hospimc.world.Calls.clear();
             nl.hospimc.map.MapSync.clear();
@@ -102,6 +115,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Hud.tick(server);
             nl.hospimc.career.SubSpecialty.tick(server);
             nl.hospimc.world.Border.tick(server);
+            nl.hospimc.world.Leftovers.tick();
         });
         LOGGER.info("Med-bro Simulator loaded: time to become a doctor.");
     }

@@ -2,6 +2,7 @@ package nl.hospimc.mixin;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import nl.hospimc.career.Phd;
 import nl.hospimc.world.Claims;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,7 +17,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EntityMixin {
     @Inject(method = "considersEntityAsAlly", at = @At("RETURN"), cancellable = true)
     private void hospimc$hospitalColleagues(Entity other, CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ() && (Object) this instanceof ServerPlayer me && other instanceof ServerPlayer them
-                && Claims.colleagues(me.getUUID(), them.getUUID())) cir.setReturnValue(true);
+        if (!((Object) this instanceof ServerPlayer me) || !(other instanceof ServerPlayer them)) return;
+        if (Claims.colleagues(me.getUUID(), them.getUUID())) cir.setReturnValue(true);
+        // Everybody with a PhD is on the "Dr." team (that's how the title gets on the nametag); that doesn't make them friends.
+        else if (cir.getReturnValueZ() && me != them && Phd.isTitleTeam(me.getTeam())) cir.setReturnValue(false);
     }
 }

@@ -198,7 +198,18 @@ public class RoomMenu extends ButtonMenu {
             refreshIcons();
             return;
         }
-        if (column == 4 && staff != null) Hospital.hire(player, owner, staff, storage, (ServerLevel) player.level(), pos.above());
+        if (column == 4 && staff != null) {
+            String why = Hospital.hireBlocker(owner, staff, storage);
+            if (why != null) {
+                player.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+                return;
+            }
+            player.closeContainer();
+            nl.hospimc.ui.Dossier.askHire(player, owner, staff, true, () -> {
+                Container now = deskStorage();
+                if (now != null && stillValid(player)) Hospital.hire(player, owner, staff, now, (ServerLevel) player.level(), pos.above());
+            });
+        }
         else if (column == 6 && room == Room.LAB) {
             if (!Rooms.active(owner, Room.LAB)) player.sendOverlayMessage(Component.literal("The Lab isn't working.").withStyle(ChatFormatting.RED));
             else Pandemic.brewFromStorage(player, owner, storage);

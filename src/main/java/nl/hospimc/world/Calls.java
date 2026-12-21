@@ -305,7 +305,7 @@ public final class Calls {
 
     /** The calls on the board for this hospital (a fresh set every Minecraft day, or when all are taken). */
     public static List<Offer> offers(UUID hospital) {
-        long day = server == null ? 0 : server.overworld().getGameTime() / 24000L;
+        long day = server == null ? 0 : DayLength.dayNumber(server.overworld());
         boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
         int erLevel = trauma ? 3 : er ? 2 : 0;
         List<Offer> list = OFFERS.get(hospital);
@@ -400,7 +400,7 @@ public final class Calls {
     /** Why p can't take this call right now, or null. */
     public static String takeBlocker(ServerPlayer p, Offer o) {
         UUID h = Claims.hospitalOf(p);
-        if (h == null || Claims.coreOf(h) == null) return "You need a hospital first: place a Reception Desk.";
+        if (h == null || Claims.coreOf(h) == null) return "You need a hospital first. Get invited to one (any tier), or open your own praktijk from tier 5 (specialist or huisarts).";
         if (!h.equals(Claims.ownerAt(p.level(), p.blockPosition()))) return "Calls are taken from a Spoedbord inside your own hospital.";
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
         if (CALLS.containsKey(h)) return "Your hospital is already on a call. Finish it (or /call abandon) first.";
@@ -534,6 +534,14 @@ public final class Calls {
         return null;
     }
 
+    /** True if this mob belongs to a call that is still going on (see Leftovers). */
+    static boolean isRunning(Mob mob) {
+        UUID h = callOf(mob);
+        Active a = h == null ? null : CALLS.get(h);
+        if (a == null) return false;
+        return !mob.entityTags().contains(BOSS_TAG) || mob.getUUID().equals(a.boss);
+    }
+
     private static void pop(ServerLevel level, Entity at, Item item, int count) {
         if (count > 0) Block.popResource(level, at.blockPosition(), new ItemStack(item, count));
     }
@@ -637,7 +645,8 @@ public final class Calls {
     private static void tickCall(ServerLevel level, Active a) {
         long now = level.getGameTime();
         List<ServerPlayer> online = partyOnline(a);
-        if (online.isEmpty()) {
+        // Nobody who still has to come home is online (whoever is already home doesn't keep the call open).
+        if (online.stream().allMatch(p -> a.extracted.contains(p.getUUID()))) {
             if (a.offlineSince < 0) a.offlineSince = now;
             else if (now - a.offlineSince > OFFLINE_LIMIT) end(a, null, null);
             return;
@@ -831,6 +840,7 @@ public final class Calls {
         boss.setTarget(near);
         a.boss = boss.getUUID();
         a.stage = Stage.BOSS;
+        if (a.bossBar != null) a.bossBar.removeAllPlayers();   // the boss was respawned
         a.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.literal("☠ " + spec.name).withStyle(a.offer.triage.color),
                 a.offer.triage.bar, BossEvent.BossBarOverlay.NOTCHED_10);
         level.playSound(null, pos, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 4f, 1f);
@@ -946,7 +956,7 @@ public final class Calls {
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
         title(p, Component.literal("EXTRACTED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                 Component.literal("+" + Wallet.format(base + extra) + " extraction bonus").withStyle(ChatFormatting.GOLD));
-        p.sendSystemMessage(Component.literal("🏥 Home safe! Extraction bonus " + Wallet.format(base) + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : "")
+        p.sendSystemMessage(Component.literal("🏥 Home safe! Extraction bonus " + Wallet.format(base) + Wallet.supplementText(extra)
                 + (notas > 0 ? ", and " + notas + " invoice" + (notas > 1 ? "s" : "") + " filed" : "")
                 + ". Study your Casusverslagen at the Study Desk.").withStyle(ChatFormatting.GREEN));
         if (lab) p.sendSystemMessage(Component.literal("🧪 Klinisch bioloog: \"The lab results came back. Fascinating case!\" (+" + labReports
@@ -968,7 +978,7 @@ public final class Calls {
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
         p.sendSystemMessage(Component.literal("🧾 Your secretary filed " + n + " Ereloonnota" + (n > 1 ? "'s" : "") + ": +" + Wallet.format(base)
-                + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : "") + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
+                + Wallet.supplementText(extra) + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.4f);
         return n;
     }
@@ -1137,7 +1147,7 @@ public final class Calls {
     /** Operator test: a call whose zone is 30 blocks away, so you can try it without the walk. */
     private static boolean testCall(ServerPlayer p, Triage t) {
         UUID h = Claims.hospitalOf(p);
-        if (h == null) { p.sendSystemMessage(Component.literal("Place a Reception Desk first.").withStyle(ChatFormatting.RED)); return false; }
+        if (h == null) { p.sendSystemMessage(Component.literal("You need a hospital first: get invited to one, or open your own.").withStyle(ChatFormatting.RED)); return false; }
         Active old = CALLS.get(h);
         if (old != null) end(old, null, null);
         RandomSource r = p.getRandom();

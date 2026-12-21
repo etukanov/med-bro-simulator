@@ -16,6 +16,8 @@ import java.util.UUID;
 public final class Burnout {
     private static final Map<UUID, Long> PENDING = new HashMap<>();
 
+    public static void clear() { PENDING.clear(); }
+
     private Burnout() {}
 
     public static void schedule(ServerPlayer p, int delayTicks) {
