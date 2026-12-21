@@ -29,7 +29,7 @@ import java.util.function.Supplier;
  * Department doctors: NPCs that come with a working department and stand next to its block.
  * <ul>
  *   <li>Spoedarts (Emergency Department), at the Spoedbord: hands out specialised calls.</li>
- *   <li>Radioloog (Radiology), at the MRI scanner: reveals each call's mini-boss; call mobs show through walls.</li>
+ *   <li>Dienstdoende radioloog (Radiology), at the MRI scanner: reveals each call's mini-boss; call mobs show through walls.</li>
  *   <li>Klinisch bioloog (Lab), at the lab bench: turns 6 Blood Samples into a Casusverslag; lab results on every extraction.</li>
  *   <li>Anatoom-patholoog (Pathology), at the autopsy table: autopsies of members who die on a call recover half their loot.</li>
  * </ul>
@@ -46,7 +46,7 @@ public final class Doctors {
                 "\"I haven't slept since Tuesday. What day is it?\"",
                 "\"Bring back the loot, not just the patient's opinion on Google.\"",
                 "\"If you die out there, I'm not doing the paperwork.\""),
-        RADIOLOOG("Radioloog", Rooms.Room.RADIOLOGY, ChatFormatting.AQUA, () -> ModItems.WHITE_COAT, null,
+        RADIOLOOG("Dienstdoende radioloog", Rooms.Room.RADIOLOGY, ChatFormatting.AQUA, () -> ModItems.WHITE_COAT, null,
                 "\"I see... something. Could be a tumour. Could be a sandwich.\"",
                 "\"Clinical correlation recommended.\"",
                 "\"No, I won't come up to the ward. That's what the phone is for.\"",

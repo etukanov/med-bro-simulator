@@ -52,7 +52,7 @@ public final class Rooms {
                 new Cost(() -> ModItems.ECTS, 10), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.SURGICAL_KIT, 2)),
         FACTURATIE("Facturation department", PHARMACY, 1, "billing counter: hand in klevertjes and ores for euros, buy XP items with euros (8 purchases per 20 minutes)",
                 new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.GOLD_INGOT, 4)),
-        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning; a Radioloog reveals each call's mini-boss on the Spoedbord, and call mobs show through walls",
+        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning; a Dienstdoende radioloog reveals each call's mini-boss on the Spoedbord, and call mobs show through walls",
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),
         LECTURE_HALL("Lecture Hall", WAITING_ROOM, 3, "exams taken in your base: the examiner starts with 25% less health",
                 new Cost(() -> ModItems.TEXTBOOK, 10), new Cost(() -> ModItems.ECTS, 16), new Cost(() -> ModItems.PATIENT_FILE, 4)),
