@@ -132,7 +132,7 @@ public class StudyMenu extends ButtonMenu {
     protected void onButton(int column, ServerPlayer player) {
         if (column == 1) {
             player.closeContainer(); // banks the items first (see removed)
-            nl.hospimc.career.Phd.deskAction(player);
+            nl.hospimc.ui.Dossier.askPhd(player, () -> stillValid(player));
             return;
         }
         if (column == 2) {
@@ -143,13 +143,13 @@ public class StudyMenu extends ButtonMenu {
         if (column >= 0 && column < 9 && switchColumns[column] != null) {
             Rank target = switchColumns[column];
             player.closeContainer();
-            Career.switchClass(player, target);
+            nl.hospimc.ui.Dossier.askSwitch(player, target, () -> stillValid(player));
             return;
         }
         Rank r = column < examColumns.size() ? examColumns.get(column) : null;
         if (r == null) return;
         player.closeContainer(); // banks the items first (see removed)
-        Career.promote(player, r, false);
+        nl.hospimc.ui.Dossier.askExam(player, r, () -> stillValid(player));
     }
 
     @Override

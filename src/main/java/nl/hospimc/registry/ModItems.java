@@ -411,11 +411,11 @@ public final class ModItems {
 
     private static String[] SCRUBS_BONUS() { return new String[]{"Full set: XP items fly to you", "Student wear"}; }
     private static String[] COAT_BONUS() { return new String[]{"With White Coat + Name Badge + Hospital Clogs:", "+10% XP when studying"}; }
-    private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
+    private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): +5 hearts, Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
     private static String[] CONSULTANT_LINES() { return new String[]{"Medicine consultant set", "Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
-    private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
+    private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
     private static String[] ANESTHESIA_LINES() { return new String[]{"Anesthesia set", "Full set (bruiser): +2 hearts, Resistance I, immune to slowness and weakness", "Only the Anesthesist can wear this"}; }
-    private static String[] RADIOLOGY_LINES() { return new String[]{"Lead apron set", "Full set (ranged): Night Vision, Speed I, X-ray beams +3 damage", "Only the Radioloog can wear this"}; }
+    private static String[] RADIOLOGY_LINES() { return new String[]{"Lead apron set", "Full set (ranged): +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +3 damage", "Only the Radioloog can wear this"}; }
 
     /** Shield stats: block delay (s), axe-stun scale, blocking angle for any damage and for projectiles (degrees). */
     private static net.minecraft.world.item.component.BlocksAttacks shield(net.minecraft.core.HolderLookup.Provider look,

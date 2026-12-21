@@ -184,7 +184,9 @@ public final class Gear {
                 if (inst == null) continue;
                 Identifier id = modifierId(t, i);
                 if (on) {
-                    if (!inst.hasModifier(id)) inst.addTransientModifier(new AttributeModifier(id, b.amount(), b.operation()));
+                    AttributeModifier cur = inst.getModifier(id);
+                    // Saved with the player, so extra hearts aren't lost by logging out.
+                    if (cur == null || cur.amount() != b.amount()) inst.addOrReplacePermanentModifier(new AttributeModifier(id, b.amount(), b.operation()));
                 } else if (inst.hasModifier(id)) {
                     inst.removeModifier(id);
                 }

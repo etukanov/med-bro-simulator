@@ -104,22 +104,34 @@ public final class Phd {
         return List.of("Papers: " + d.papers() + "/" + PAPERS_NEEDED, "Click to start your public defense:", "a jury of three, all at once.");
     }
 
+    /** What the PhD button does next. */
+    public enum Step { ENROLL, PAPER, DEFEND, DONE }
+
+    public static Step nextStep(ServerPlayer p) {
+        PhdData d = get(p);
+        return d.stage() >= 2 ? Step.DONE : d.stage() == 0 ? Step.ENROLL : d.papers() < PAPERS_NEEDED ? Step.PAPER : Step.DEFEND;
+    }
+
+    /** Why the step can't be done right now, or null. */
+    public static String blocker(ServerPlayer p, Step step) {
+        if (nl.hospimc.world.Exams.inExam(p)) return "Finish your current exam first.";
+        return switch (step) {
+            case DONE -> "You already have a PhD. Nobody calls you \"Dr.\" anyway.";
+            case ENROLL -> mayEnroll(Career.rank(p)) ? null : "You can only start a PhD as ASO, HAIO or ANIOS (or higher).";
+            case PAPER -> hasData(p) ? null : "Not enough research data. A paper needs " + costText() + ".";
+            case DEFEND -> null;
+        };
+    }
+
     /** The Study Desk's PhD button: enroll, submit a paper, or defend, whatever comes next. */
     public static void deskAction(ServerPlayer p) {
         PhdData d = get(p);
-        if (nl.hospimc.world.Exams.inExam(p)) {
-            p.sendSystemMessage(Component.literal("Finish your current exam first.").withStyle(ChatFormatting.RED));
-            return;
-        }
-        if (d.stage() >= 2) {
-            p.sendSystemMessage(Component.literal("You already have a PhD. Nobody calls you \"Dr.\" anyway.").withStyle(ChatFormatting.GRAY));
+        String why = blocker(p, nextStep(p));
+        if (why != null) {
+            p.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return;
         }
         if (d.stage() == 0) {
-            if (!mayEnroll(Career.rank(p))) {
-                p.sendSystemMessage(Component.literal("You can only start a PhD as ASO, HAIO or ANIOS (or higher).").withStyle(ChatFormatting.RED));
-                return;
-            }
             set(p, new PhdData(1, 0));
             p.sendSystemMessage(Component.literal("🎓 You signed up for a PhD. Your promotor says it will \"only take a few papers\".").withStyle(ChatFormatting.LIGHT_PURPLE));
             p.sendSystemMessage(Component.literal("   Write " + PAPERS_NEEDED + " papers (" + costText() + " each), then defend. Until then: PhD salary, trade-ins pay "
@@ -134,10 +146,6 @@ public final class Phd {
     }
 
     private static void submitPaper(ServerPlayer p) {
-        if (!hasData(p)) {
-            p.sendSystemMessage(Component.literal("Not enough research data. A paper needs " + costText() + ".").withStyle(ChatFormatting.RED));
-            return;
-        }
         if (p.getRandom().nextFloat() >= REVIEWER_2_CHANCE) {
             acceptPaper(p, "✅ Accepted with minor revisions! Reviewer 2 was on holiday.");
             return;

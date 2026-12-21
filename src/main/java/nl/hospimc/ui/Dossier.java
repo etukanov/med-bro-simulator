@@ -65,7 +65,107 @@ public final class Dossier {
             SESSIONS.remove(h.player.getUUID());
             LAST_MEDBRO.remove(h.player.getUUID());
             LAST_HOSPITAL.remove(h.player.getUUID());
+            PENDING.remove(h.player.getUUID());
         });
+        // A singleplayer game can open another world without restarting: forget everything about this one.
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            SESSIONS.clear();
+            LAST_MEDBRO.clear();
+            LAST_HOSPITAL.clear();
+            PENDING.clear();
+        });
+    }
+
+    // ───────────────────────────── "are you sure?" ─────────────────────────────
+
+    /** What "Yes" does, per player: only the last question counts. Runs on the server, so it checks everything again. */
+    private static final Map<UUID, Pending> PENDING = new HashMap<>();
+
+    private record Pending(int token, Runnable action) {}
+
+    private static int nextToken;
+
+    /**
+     * Shows the small "You sure you want to…?" pop-up on top of whatever menu is open. yes runs when they confirm;
+     * it must check its own requirements, because things may have changed in the meantime. closeAfter closes the menu on Yes
+     * (for things that happen in the world, like a boss fight). If the player's game can't show the pop-up, yes runs right away.
+     */
+    public static void ask(ServerPlayer p, Item icon, String question, List<Component> details, String yesLabel, boolean closeAfter, Runnable yes) {
+        if (!ServerPlayNetworking.canSend(p, PanelData.TYPE)) {
+            yes.run();
+            return;
+        }
+        int token = ++nextToken;
+        PENDING.put(p.getUUID(), new Pending(token, yes));
+        PanelData.Tile body = new PanelData.Tile(0, 0, stack(icon), t(question), Component.empty(), Component.empty(), YELLOW, false, false, "", details);
+        ServerPlayNetworking.send(p, new PanelData(PanelData.CONFIRM, t("Are you sure?"), Component.empty(), Component.empty(), 1, 50, List.of(), List.of(body), List.of(),
+                List.of(new PanelData.Button("#back", t("✖ No"), true, List.of()),
+                        new PanelData.Button((closeAfter ? "!" : "") + "yes:" + token, t("✔ " + yesLabel), true, List.of())), false));
+    }
+
+    /** The PhD button: enrolling, submitting and defending each get their own question. */
+    public static void askPhd(ServerPlayer p, java.util.function.BooleanSupplier stillThere) {
+        nl.hospimc.career.Phd.Step step = nl.hospimc.career.Phd.nextStep(p);
+        String why = nl.hospimc.career.Phd.blocker(p, step);
+        if (why != null) {
+            p.sendSystemMessage(t("✖ " + why, ChatFormatting.RED));
+            return;
+        }
+        Runnable yes = () -> {
+            if (stillThere.getAsBoolean() && nl.hospimc.career.Phd.nextStep(p) == step) nl.hospimc.career.Phd.deskAction(p);
+        };
+        switch (step) {
+            case ENROLL -> ask(p, ModItems.TEXTBOOK, "You sure you want to start a PhD?", List.of(
+                    t("You need " + nl.hospimc.career.Phd.PAPERS_NEEDED + " papers (" + nl.hospimc.career.Phd.costText() + " each) and a public defense."),
+                    t("Until you finish you get a PhD salary: trade-ins pay " + nl.hospimc.career.Phd.SALARY_CUT_PCT + "% less. You can't quit.", ChatFormatting.RED),
+                    t("Reward: \"Dr.\", +2 hearts, +5% study XP. Required for Professor.", ChatFormatting.GREEN)), "Yes, goodbye weekends", true, yes);
+            case PAPER -> ask(p, ModItems.PATIENT_FILE, "You sure you want to submit this paper?", List.of(
+                    t("Costs " + nl.hospimc.career.Phd.costText() + " when it gets accepted."),
+                    t("Reviewer 2 may want to fight you about it, so bring a weapon.", ChatFormatting.RED)), "Submit", true, yes);
+            case DEFEND -> ask(p, ModItems.CLIPBOARD, "You sure you want to defend your PhD now?", List.of(
+                    t("A jury of three attacks you, all at once.", ChatFormatting.RED),
+                    t("If you fail, you can try again.")), "Bring it on", true, yes);
+            default -> { }
+        }
+    }
+
+    /** Taking the exam for a rank: a boss fight right here. */
+    public static void askExam(ServerPlayer p, Rank target, java.util.function.BooleanSupplier stillThere) {
+        String why = Career.promotionBlocker(p, target);
+        if (why != null) {
+            p.sendSystemMessage(t("✖ " + why, ChatFormatting.RED));
+            return;
+        }
+        List<Component> lines = new ArrayList<>();
+        lines.add(t("This is a boss fight. You get " + nl.hospimc.world.Exams.timeLimitMinutes(target) + " minutes.", ChatFormatting.RED));
+        Item key = target.keyItem();
+        if (key != null && target.consumesKey()) lines.add(t("Uses 1× " + stack(key).getHoverName().getString() + " if you pass."));
+        lines.add(t("If you fail you lose nothing but your dignity."));
+        if (target.tier == 4 || target.tier == 5) lines.add(t("Another class of this tier? Switching later costs " + Career.switchCostText(target) + ".", ChatFormatting.GRAY));
+        ask(p, rankIcon(target), "You sure you want to take the exam for " + target.fullName() + "?", lines, "Start the exam", true,
+                () -> { if (stillThere.getAsBoolean()) Career.promote(p, target, false); });
+    }
+
+    /** Retraining to another class of the same tier. */
+    public static void askSwitch(ServerPlayer p, Rank target, java.util.function.BooleanSupplier stillThere) {
+        String why = Career.switchBlocker(p, target);
+        if (why != null) {
+            p.sendSystemMessage(t("✖ " + why, ChatFormatting.RED));
+            return;
+        }
+        ask(p, rankIcon(target), "You sure you want to switch to " + target.fullName() + "?", List.of(
+                t("Costs " + Career.switchCostText(target) + "."),
+                t("You can't use the weapons and armor of your old class any more.", ChatFormatting.RED),
+                t("Switching back costs the same again.", ChatFormatting.GRAY)), "Switch", true,
+                () -> { if (stillThere.getAsBoolean()) Career.switchClass(p, target); });
+    }
+
+    /** Hiring staff, paid from the desk storage. */
+    public static void askHire(ServerPlayer p, UUID owner, Hospital.Staff staff, boolean closeAfter, Runnable yes) {
+        ask(p, staff == Hospital.Staff.SECURITY ? Items.IRON_INGOT : Items.EMERALD, "You sure you want to hire a " + staff.displayName + "?", List.of(
+                t("Does: " + staff.perk + "."),
+                t("Costs " + staff.costText() + " from the desk storage."),
+                t("Takes 1 of your " + Hospital.tier(owner).maxStaff + " staff places.", ChatFormatting.GRAY)), "Hire", closeAfter, yes);
     }
 
     /** Opens (or refreshes) the menu for a player. Returns false if their game can't show it (old mod version). */
@@ -106,7 +206,7 @@ public final class Dossier {
         UUID mine = Claims.hospitalOf(p);
         boolean reopen = why == null && mine != null;
         List<Component> tip = List.of(t("The desk gets bound to you: only you can break and move it."),
-                t("Invite colleagues with /medbro hospital invite <player>.", ChatFormatting.GRAY));
+                t("Invite colleagues in the Members tab of the hospital menu (U).", ChatFormatting.GRAY));
         PanelData.Tile tile = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK),
                 t(reopen ? "Reopen " + Hospital.name(mine) + " here?" : "Do you want to open your own praktijk?"),
                 why != null ? t(why) : reopen ? t("Your hospital has no desk right now. This one will do: tier, rooms and staff come along.")
@@ -125,11 +225,12 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
-        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab);
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") ? "members" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
             case "members" -> membersPage(p, s);
+            case "invites" -> invitesPage(p, s);
             default -> treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
@@ -139,6 +240,13 @@ public final class Dossier {
 
     private static void handle(ServerPlayer p, String raw) {
         String action = raw.startsWith("!") ? raw.substring(1) : raw;
+        if (action.startsWith("yes:")) {
+            Pending todo = PENDING.get(p.getUUID());
+            if (todo == null || !action.equals("yes:" + todo.token)) return;
+            PENDING.remove(p.getUUID());
+            if (p.isAlive()) todo.action.run();
+            return;
+        }
         Session s = SESSIONS.get(p.getUUID());
         if (action.equals("open") || action.equals("openhospital") || s == null) {
             // "open" = the med-bro menu key, "openhospital" = the hospital menu key.
@@ -166,9 +274,9 @@ public final class Dossier {
                 }
                 Rank r = Rank.byId(arg);
                 switch (verb) {
-                    case "exam" -> { if (r != null) Career.promote(p, r, false); return; }
-                    case "switch" -> { if (r != null) Career.switchClass(p, r); return; }
-                    case "phd" -> { nl.hospimc.career.Phd.deskAction(p); return; }
+                    case "exam" -> { if (r != null) askExam(p, r, () -> atStudyDesk(p, s)); return; }
+                    case "switch" -> { if (r != null) askSwitch(p, r, () -> atStudyDesk(p, s)); return; }
+                    case "phd" -> { askPhd(p, () -> atStudyDesk(p, s)); return; }
                     case "study" -> {
                         BlockPos pos = s.pos;
                         p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new StudyMenu(id, inv, p, pos), Component.literal("Study Desk")));
@@ -213,25 +321,99 @@ public final class Dossier {
                                 Component.literal("Rename " + Hospital.name(owner))));
                         return;
                     }
-                    case "tier" -> Hospital.upgrade(p, owner, desk.storage);
-                    case "security" -> Hospital.hire(p, owner, Hospital.Staff.SECURITY, desk.storage, (ServerLevel) p.level(), s.pos.above());
+                    case "tier" -> {
+                        Hospital.Tier next = Hospital.tier(owner).next();
+                        String why = Hospital.upgradeBlocker(p, owner, desk.storage);
+                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                        ask(p, Items.NETHER_STAR, "You sure you want to grow into a " + next.prefix + "?", List.of(
+                                t("Costs " + next.costText() + "."),
+                                t("The euros come from your own wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").", ChatFormatting.RED),
+                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius, " + next.maxStaff + " staff.", ChatFormatting.GREEN)), "Upgrade", false,
+                                () -> atDeskAgain(p, s, d -> { if (Hospital.tier(owner).next() == next) Hospital.upgrade(p, owner, d.storage); }));
+                        return;
+                    }
+                    case "security" -> {
+                        String why = Hospital.hireBlocker(owner, Hospital.Staff.SECURITY, desk.storage);
+                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                        askHire(p, owner, Hospital.Staff.SECURITY, false, () -> atDeskAgain(p, s,
+                                d -> Hospital.hire(p, owner, Hospital.Staff.SECURITY, d.storage, (ServerLevel) p.level(), s.pos.above())));
+                        return;
+                    }
                     default -> {
                         Room r = roomById(arg);
                         if (r == null) break;
-                        if (Rooms.active(owner, r)) {
-                            if (Rooms.level(owner, r) < Rooms.MAX_LEVEL) Rooms.build(p, owner, r, desk.storage);
-                        } else if (Rooms.has(owner, r)) {
+                        if (Rooms.active(owner, r) && Rooms.level(owner, r) >= Rooms.MAX_LEVEL) break;
+                        if (Rooms.active(owner, r) || !Rooms.has(owner, r)) {
+                            String why = Rooms.blocker(p, owner, r, desk.storage);
+                            if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                            int lvl = Rooms.level(owner, r) + 1;
+                            ask(p, roomIcon(r), lvl == 1 ? "You sure you want to build the " + r.displayName + "?"
+                                    : "You sure you want to expand the " + r.displayName + " to level " + Rooms.roman(lvl) + "?", List.of(
+                                    t("Costs " + r.costText(lvl) + "."),
+                                    t("The euros come from your own wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").", ChatFormatting.RED),
+                                    t(r.perk(lvl), ChatFormatting.GREEN)), lvl == 1 ? "Build" : "Expand", false,
+                                    () -> atDeskAgain(p, s, d -> { if (Rooms.level(owner, r) + 1 == lvl) Rooms.build(p, owner, r, d.storage); }));
+                            return;
+                        } else {
                             if (Rooms.count(desk.storage, r.block().asItem()) == 0 && Career.countItem(p, r.block().asItem()) == 0) {
                                 Rooms.deliver(owner, new ItemStack(r.block()));
                                 p.sendOverlayMessage(Component.literal("A new room block is in the storage.").withStyle(ChatFormatting.GREEN));
-                            }
-                        } else Rooms.build(p, owner, r, desk.storage);
+                            } else p.sendOverlayMessage(t("You already have its room block, or it's in the storage. Place it in your base.", ChatFormatting.YELLOW));
+                        }
                     }
                 }
             }
+            // The invite list and the hospital's staff can be managed from anywhere, just like with /medbro hospital.
+            case "invite" -> {
+                ServerPlayer target = player(p, arg);
+                if (target == null) p.sendOverlayMessage(t("That player just went offline.", ChatFormatting.RED));
+                else nl.hospimc.command.HospitalCommand.invite(p, target);
+            }
+            case "kick" -> {
+                UUID who = uuid(arg);
+                if (who == null || !p.getUUID().equals(s.hospital) || !Claims.members(s.hospital).contains(who)) break;
+                String name = Claims.ownerName(who);
+                ask(p, ModItems.NAME_BADGE, "You sure you want to fire " + name + "?", List.of(
+                        t(name + " can't enter the storage or build in your hospital any more.", ChatFormatting.RED),
+                        t("You can invite them again later. Awkwardly.")), "Fire them", false, () -> {
+                    nl.hospimc.command.HospitalCommand.kick(p, who, name);
+                    refresh(p, s);
+                });
+                return;
+            }
+            case "leave" -> {
+                if (s.hospital == null || p.getUUID().equals(s.hospital) || !Claims.isMember(p, s.hospital)) break;
+                ask(p, ModItems.NAME_BADGE, "You sure you want to leave " + Hospital.name(s.hospital) + "?", List.of(
+                        t("You lose access to the hospital, its storage and its upgrades.", ChatFormatting.RED),
+                        t("Only " + Claims.ownerName(s.hospital) + " can invite you back.")), "Hand in my badge", true,
+                        () -> nl.hospimc.command.HospitalCommand.leave(p));
+                return;
+            }
             default -> { }
         }
+        refresh(p, s);
+    }
+
+    /** Sends the page again, if the player is still on it. */
+    private static void refresh(ServerPlayer p, Session s) {
         if (SESSIONS.get(p.getUUID()) == s) send(p, s);
+    }
+
+    /** After a "Yes": runs todo if the player is still at the Reception Desk, then refreshes the page. */
+    private static void atDeskAgain(ServerPlayer p, Session s, java.util.function.Consumer<DeskBlockEntity> todo) {
+        DeskBlockEntity desk = atReceptionDesk(p, s);
+        if (desk == null) p.sendOverlayMessage(t("🏥 Go to your Reception Desk to do that.", ChatFormatting.RED));
+        else todo.accept(desk);
+        refresh(p, s);
+    }
+
+    private static UUID uuid(String s) {
+        try { return UUID.fromString(s); } catch (IllegalArgumentException e) { return null; }
+    }
+
+    private static ServerPlayer player(ServerPlayer p, String id) {
+        UUID u = uuid(id);
+        return u == null ? null : p.level().getServer().getPlayerList().getPlayer(u);
     }
 
     private static boolean near(ServerPlayer p, BlockPos pos, Block block) {
@@ -261,7 +443,7 @@ public final class Dossier {
                 new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")));
         return List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
-                new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.equals("members")));
+                new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.equals("members") || s.tab.equals("invites")));
     }
 
     private static Component title() {
@@ -402,7 +584,7 @@ public final class Dossier {
                 if (why == null && desk) {
                     status = t("▶ Take the exam!");
                     color = YELLOW;
-                    action = "!exam:" + r.id();
+                    action = "exam:" + r.id();
                     tip.add(t("▶ Click to take the exam (a boss fight).", ChatFormatting.YELLOW));
                 } else {
                     status = t(why == null ? "Ready: go to your desk" : "Next step");
@@ -416,7 +598,7 @@ public final class Dossier {
                 tip.add(t("Retrain without an exam: " + Career.switchCostText(r) + ".", ChatFormatting.GOLD));
                 if (why != null) tip.add(t("✖ " + why, ChatFormatting.RED));
                 else if (desk) {
-                    action = "!switch:" + r.id();
+                    action = "switch:" + r.id();
                     tip.add(t("▶ Click to switch", ChatFormatting.YELLOW));
                 } else tip.add(t("Switch at your Study Desk.", ChatFormatting.YELLOW));
             } else {
@@ -440,7 +622,7 @@ public final class Dossier {
         for (String l : nl.hospimc.career.Phd.statusLines(p)) phdTip.add(t(l));
         boolean phdClick = desk && !nl.hospimc.career.Phd.isDoctor(p) && nl.hospimc.career.Phd.mayEnroll(cur);
         if (!desk) phdTip.add(t("Work on your PhD at your Study Desk.", ChatFormatting.YELLOW));
-        buttons.add(new PanelData.Button("!phd", t(nl.hospimc.career.Phd.isDoctor(p) ? "🎓 Dr. ✔" : "🎓 PhD"), phdClick, phdTip));
+        buttons.add(new PanelData.Button("phd", t(nl.hospimc.career.Phd.isDoctor(p) ? "🎓 Dr. ✔" : "🎓 PhD"), phdClick, phdTip));
         if (desk) buttons.add(new PanelData.Button("!study", t("📚 Study"), true,
                 List.of(t("Put XP items on the desk to study them."), t("Also: exams and class switches.", ChatFormatting.GRAY))));
         List<SubSpecialty> subs = SubSpecialty.active(p);
@@ -550,8 +732,11 @@ public final class Dossier {
         UUID owner = s.hospital;
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No hospital yet"),
-                    t("Place a Reception Desk and right-click it to open your praktijk. Every empire starts with one plaster."),
-                    t("Not founded"), GRAY, false, false, "", List.of(t("Craft a Reception Desk, place it and right-click it. Or get invited by a colleague.")));
+                    t("From tier 5 (specialist or huisarts) you can open your own praktijk at a Reception Desk. Or get invited, at any tier."),
+                    t("Not founded"), GRAY, false, false, "", List.of(t("Tier 5: craft a Reception Desk, place it and right-click it."),
+                            t(Career.rank(p).tier >= nl.hospimc.Config.get().minTierToOpenPraktijk ? "✔ Your rank is high enough." : "✖ You are " + Career.rank(p).displayName + " (tier " + Career.rank(p).tier + ").",
+                                    Career.rank(p).tier >= nl.hospimc.Config.get().minTierToOpenPraktijk ? ChatFormatting.GREEN : ChatFormatting.RED),
+                            t("Any tier: let an owner invite you.", ChatFormatting.GRAY)));
             return new PanelData("hospital", hospitalTitle(null), t("You don't work anywhere yet. Unemployed doctor? Rare."),
                     t("Members of a hospital can see its upgrades here."), 1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
@@ -701,7 +886,7 @@ public final class Dossier {
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No colleagues"),
                     t("You don't work in a hospital yet, so nobody steals your coffee either."), t("Alone"), GRAY, false, false, "", List.of());
-            return new PanelData("members", hospitalTitle(null), t("No hospital, no colleagues."), t("Open a praktijk at a Reception Desk, or get invited: /medbro hospital accept."),
+            return new PanelData("members", hospitalTitle(null), t("No hospital, no colleagues."), t("Get invited by an owner (any tier), or open your own praktijk from tier 5 (specialist or huisarts)."),
                     1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         net.minecraft.server.MinecraftServer server = p.level().getServer();
@@ -709,6 +894,9 @@ public final class Dossier {
         List<PanelData.Tile> tiles = new ArrayList<>();
         int cols = Math.min(3, Math.max(1, names.size()));
         int online = 0;
+        boolean boss = p.getUUID().equals(owner);
+        Map<String, UUID> ids = new HashMap<>();
+        for (UUID id : Claims.members(owner)) ids.put(Claims.ownerName(id), id);
         for (int i = 0; i < names.size(); i++) {
             String name = names.get(i);
             ServerPlayer m = server.getPlayerList().getPlayerByName(name);
@@ -740,13 +928,55 @@ public final class Dossier {
             Component status = m == null ? t("○ Offline") : onCall ? t("🚑 On a call") : t("● Online");
             int color = m == null ? GRAY : onCall ? RED : GREEN;
             ItemStack icon = stack(isOwner ? ModItems.RECEPTION_DESK : rank != null && rank.tier >= 5 ? ModItems.STETHOSCOPE : ModItems.TEXTBOOK);
+            String action = "";
+            if (boss && !isOwner) {
+                UUID id = ids.get(name);
+                if (id != null) {
+                    action = "kick:" + id;
+                    tip.add(Component.empty());
+                    tip.add(t("▶ Click to fire them", ChatFormatting.RED));
+                }
+            }
             tiles.add(new PanelData.Tile(i % cols, i / cols, icon, t((isOwner ? "★ " : "") + name), t(role + " · " + desc), status, color,
-                    m != null && m.getUUID().equals(p.getUUID()), m == null, "", tip));
+                    m != null && m.getUUID().equals(p.getUUID()), m == null, action, tip));
         }
         Component hint = t("👥 " + Hospital.name(owner), ChatFormatting.AQUA)
                 .append(t("  ·  " + names.size() + " member" + (names.size() == 1 ? "" : "s") + ", " + online + " online"));
-        Component footer = t("Owner: /medbro hospital invite <player> or kick <player>. Members: /medbro hospital leave.");
-        return new PanelData("members", hospitalTitle(owner), hint, footer, cols, 50, tabs(s), tiles, List.of(), List.of(), false);
+        Component footer = t(boss ? "Invite colleagues of any tier. Click a member to fire them." : "Only " + Claims.ownerName(owner) + " (the owner) can invite and fire people.");
+        List<PanelData.Button> buttons = boss
+                ? List.of(new PanelData.Button("tab:invites", t("📨 Invite player"), true, List.of(t("Pick an online player to work here."),
+                        t("Same as /medbro hospital invite <player>.", ChatFormatting.GRAY))))
+                : List.of(new PanelData.Button("leave", t("🚪 Leave hospital"), Claims.isMember(p, owner), List.of(t("Quit this hospital."))));
+        return new PanelData("members", hospitalTitle(owner), hint, footer, cols, 50, tabs(s), tiles, List.of(), buttons, false);
+    }
+
+    /** The owner's list of online players to invite. */
+    private static PanelData invitesPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null || !owner.equals(p.getUUID())) return membersPage(p, s.withTab("members"));
+        List<ServerPlayer> others = new ArrayList<>(p.level().getServer().getPlayerList().getPlayers());
+        others.removeIf(o -> o == p || Claims.isMember(o, owner));
+        others.sort(java.util.Comparator.comparing(ServerPlayer::getPlainTextName, String.CASE_INSENSITIVE_ORDER));
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        int cols = Math.min(3, Math.max(1, others.size()));
+        for (ServerPlayer o : others) {
+            UUID theirs = Claims.hospitalOf(o);
+            boolean invited = nl.hospimc.command.HospitalCommand.hasInvite(o.getUUID(), owner);
+            Rank rank = Career.rank(o);
+            Component status = theirs != null ? t("✖ Has a hospital") : invited ? t("✉ Invited") : t("▶ Invite");
+            List<Component> tip = List.of(t(o.getPlainTextName(), ChatFormatting.AQUA), t(rank.displayName + " · tier " + rank.tier, ChatFormatting.GRAY),
+                    theirs != null ? t("Works at " + Hospital.name(theirs) + ". They have to leave it first.", ChatFormatting.RED)
+                            : invited ? t("Waiting for an answer. Click to send it again.", ChatFormatting.YELLOW)
+                            : t("▶ Click to send an invite (valid for 5 minutes)", ChatFormatting.YELLOW));
+            int i = tiles.size();
+            tiles.add(new PanelData.Tile(i % cols, i / cols, stack(rankIcon(rank)), t(o.getPlainTextName()), t(rank.displayName), status,
+                    theirs != null ? RED : invited ? GREEN : YELLOW, invited, theirs != null, theirs != null ? "" : "invite:" + o.getUUID(), tip));
+        }
+        if (tiles.isEmpty()) tiles.add(new PanelData.Tile(0, 0, stack(ModItems.PAGER), t("Nobody to invite"),
+                t("Everyone online already works here, or you are all alone on this server."), t("Try again later"), GRAY, false, false, "", List.of()));
+        return new PanelData("invites", hospitalTitle(owner), t("📨 Who do you want to invite to " + Hospital.name(owner) + "?"),
+                t("They get an invite in chat and click [Accept]."), cols, 50, tabs(s), tiles, List.of(),
+                List.of(new PanelData.Button("tab:members", t("← Back"), true, List.of())), false);
     }
 
     /** A jokey hospital role from the career rank. */

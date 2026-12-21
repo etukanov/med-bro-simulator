@@ -21,6 +21,12 @@ public record PanelData(String tab, Component title, Component hint, Component f
 
     public static final Type<PanelData> TYPE = new Type<>(HospiMC.id("panel"));
 
+    /**
+     * The tab name of a pop-up question ("Are you sure?"), drawn small on top of the open page. Its one tile holds the
+     * question (title), icon and details (tooltip); the button "#back" closes just the pop-up.
+     */
+    public static final String CONFIRM = "confirm";
+
     /** A tab at the top. action is sent to the server when clicked. */
     public record Tab(String action, Component label, boolean selected) {}
 
