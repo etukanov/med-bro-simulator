@@ -268,7 +268,7 @@ public final class Weapons {
             p.addEffect(new MobEffectInstance(MobEffects.HASTE, 300, 1));
             Burnout.schedule(p, 300);
             level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 2f);
-            p.sendOverlayMessage(Component.literal("📟 BEEP BEEP — night shift!").withStyle(ChatFormatting.LIGHT_PURPLE));
+            p.sendOverlayMessage(Component.literal("📞 DECT rings — night shift! (Belgian hospitals don't do pagers.)").withStyle(ChatFormatting.LIGHT_PURPLE));
             return true;
         }
     }

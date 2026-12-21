@@ -12,7 +12,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
-/** The ANIOS pager's after-effect: when the night shift ends, the burn-out hits. */
+/** The ANIOS DECT's after-effect: when the night shift ends, the burn-out hits. */
 public final class Burnout {
     private static final Map<UUID, Long> PENDING = new HashMap<>();
 
