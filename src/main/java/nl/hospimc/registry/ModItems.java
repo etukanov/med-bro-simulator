@@ -160,12 +160,13 @@ public final class ModItems {
     // Crafting components (no XP value: they are made, not studied)
     public static final Item STERILE_STEEL = register("sterile_steel", p -> new nl.hospimc.item.KeyItem(p, "Component: scissors, surgical kits, circuit boards, rooms"), new Item.Properties());
     public static final Item SURGICAL_KIT = register("surgical_kit", p -> new nl.hospimc.item.KeyItem(p, "Component: surgeon set, Operating Room, Amputation Saw"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
-    public static final Item MEDICAL_FABRIC = register("medical_fabric", p -> new nl.hospimc.item.KeyItem(p, "Component: Reinforced Coat, consultant set"), new Item.Properties());
+    public static final Item MEDICAL_FABRIC = register("medical_fabric", p -> new nl.hospimc.item.KeyItem(p, "Component: Reinforced Coat, medicine consultant set"), new Item.Properties());
     public static final Item CIRCUIT_BOARD = register("circuit_board", p -> new nl.hospimc.item.KeyItem(p, "Component: ICU, Radiology, Helipad, MRI Magnet"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     // Shields (vanilla blocking via the BLOCKS_ATTACKS component)
     private static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> MELEE =
             net.minecraft.tags.TagKey.create(Registries.DAMAGE_TYPE, HospiMC.id("melee"));
-    public static final Item CLIPBOARD = register("clipboard", Item::new, new Item.Properties().durability(150)
+    public static final Item CLIPBOARD = register("clipboard", p -> new nl.hospimc.item.ShieldItem(p,
+            "Patient notes, now load-bearing.", "blocks melee fully and projectiles by half"), new Item.Properties().durability(150)
             .repairable(net.minecraft.tags.ItemTags.WOODEN_TOOL_MATERIALS)
             .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> new net.minecraft.world.item.component.BlocksAttacks(0.25f, 1.5f,
                     java.util.List.of(
@@ -174,7 +175,8 @@ public final class ModItems {
                     new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3f, 1f, 1f),
                     java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
                     java.util.Optional.of(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.BOOK_PUT)), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK))));
-    public static final Item LEAD_SHIELD = register("lead_shield", Item::new, new Item.Properties().durability(500).rarity(Rarity.UNCOMMON)
+    public static final Item LEAD_SHIELD = register("lead_shield", p -> new nl.hospimc.item.ShieldItem(p,
+            "Radiology swears it's only 2 mSv.", "blocks everything in front, projectiles from almost any side"), new Item.Properties().durability(500).rarity(Rarity.UNCOMMON)
             .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> new net.minecraft.world.item.component.BlocksAttacks(0.2f, 0.5f,
                     java.util.List.of(
                             new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90f, java.util.Optional.empty(), 0f, 1f),
@@ -182,6 +184,24 @@ public final class ModItems {
                     new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3f, 1f, 1f),
                     java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
                     java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK))));
+    // ── New shields, one per gear tier above Uncommon ──
+    public static final Item BEDPAN = register("bedpan", p -> new nl.hospimc.item.ShieldItem(p,
+            "Clean. Probably.", "blocks everything in front, raises almost instantly (CLANG)"),
+            new Item.Properties().durability(350).rarity(Rarity.RARE).repairable(net.minecraft.tags.ItemTags.IRON_TOOL_MATERIALS)
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> shield(look, 0.05f, 1f, 100f, 100f,
+                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.ANVIL_LAND))));
+    public static final Item SPOED_DOOR = register("spoed_door", p -> new nl.hospimc.item.ShieldItem(p,
+            "Ripped off the emergency department. Still says DO NOT ENTER.", "blocks everything from the front and sides; axes only stun it half as long"),
+            new Item.Properties().durability(900).rarity(Rarity.EPIC).repairable(net.minecraft.tags.ItemTags.IRON_TOOL_MATERIALS)
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> shield(look, 0.25f, 0.5f, 180f, 180f,
+                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE))));
+    public static final Item FULL_COVERAGE = nl.hospimc.item.GearTier.set(register("full_coverage", p -> new nl.hospimc.item.ShieldItem(p,
+            "Hospitalisation insurance, full coverage. Paid in klevertjes. Read the small print.", "blocks everything from every side, never breaks, axes can't stun it"),
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, look -> shield(look, 0.1f, 0f, 360f, 360f,
+                    net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN))),
+            nl.hospimc.item.GearTier.LEGENDARY);
+
     public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
     public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
@@ -269,8 +289,21 @@ public final class ModItems {
     private static String[] SCRUBS_BONUS() { return new String[]{"Full set: XP items fly to you", "Student wear"}; }
     private static String[] COAT_BONUS() { return new String[]{"With White Coat + Name Badge + Hospital Clogs:", "+10% XP when studying"}; }
     private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
-    private static String[] CONSULTANT_LINES() { return new String[]{"Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
+    private static String[] CONSULTANT_LINES() { return new String[]{"Medicine consultant set", "Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
     private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
+
+    /** Shield stats: block delay (s), axe-stun scale, blocking angle for any damage and for projectiles (degrees). */
+    private static net.minecraft.world.item.component.BlocksAttacks shield(net.minecraft.core.HolderLookup.Provider look,
+            float delay, float disableScale, float angle, float projectileAngle, net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> sound) {
+        return new net.minecraft.world.item.component.BlocksAttacks(delay, disableScale,
+                java.util.List.of(
+                        new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(angle, java.util.Optional.empty(), 0f, 1f),
+                        new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(projectileAngle,
+                                java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)), 0f, 1f)),
+                new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3f, 1f, 1f),
+                java.util.Optional.of(look.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
+                java.util.Optional.of(sound), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK));
+    }
 
     private static ArmorMaterial material(int dur, int h, int c, int l, int b, int ench, float tough, String tag, String asset) {
         return new ArmorMaterial(dur, Map.of(ArmorType.HELMET, h, ArmorType.CHESTPLATE, c, ArmorType.LEGGINGS, l, ArmorType.BOOTS, b, ArmorType.BODY, c),
