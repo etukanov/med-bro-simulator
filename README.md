@@ -23,16 +23,23 @@ below in short pages (key words in bold), starting with a clickable table of con
 | 4 | ASO | 2000 | Training Position | Suture Needle | Head of Department |
 | 4 | HAIO | 2000 | Training Position | Blood Pressure Cuff | Head of Department |
 | 4 | ANIOS (special class) | 1500 | — | Pager | Head of Department |
-| 5 | Specialist Interne Geneeskunde (from ASO) | 4500 | RIZIV Number | Defibrillator, Oxygen Tank | RIZIV Board Examiner |
-| 5 | Specialist Heelkunde (from ASO) | 4500 | RIZIV Number | Scalpel, Bone Saw, Surgical Scissors | RIZIV Board Examiner |
-| 5 | Huisarts (from HAIO) | 4500 | RIZIV Number | Doctor's Bag, Prescription Pad | RIZIV Board Examiner |
-| 6 | Staflid Interne / Staflid Heelkunde | 9000 | — | (keeps your class's) | Hoofdgeneesheer |
+| 5 | Chirurg (from ASO): melee DPS, crits and stacking bleeding | 4500 | RIZIV Number | Scalpel, Bone Saw, Surgical Scissors | RIZIV Board Examiner |
+| 5 | Anesthesist (from ASO): frontline bruiser and crowd control | 4500 | RIZIV Number | Oxygen Tank | RIZIV Board Examiner |
+| 5 | Internist (from ASO): sustain and life-steal | 4500 | RIZIV Number | Defibrillator | RIZIV Board Examiner |
+| 5 | Radioloog (from ASO): ranged DPS, sees through walls | 4500 | RIZIV Number | MRI Magnet | RIZIV Board Examiner |
+| 5 | Huisarts (from HAIO): versatile melee/ranged all-rounder | 4500 | RIZIV Number | Doctor's Bag, Prescription Pad | RIZIV Board Examiner |
+| 6 | Staflid Heelkunde / Anesthesie / Interne / Radiologie | 9000 | — | (keeps your class's) | Hoofdgeneesheer |
 | 6 | Praktijkhouder (from Huisarts) | 9000 | — | (keeps your class's) | Accreditation Inspector |
-| 7 | Diensthoofd Interne / Diensthoofd Heelkunde | 16000 | — | (keeps your class's) | Chairman of the Board |
+| 7 | Diensthoofd Heelkunde / Anesthesie / Interne / Radiologie | 16000 | — | (keeps your class's) | Chairman of the Board |
 | 7 | Kringvoorzitter (from Praktijkhouder) | 16000 | — | (keeps your class's) | RIZIV Controlearts |
 | 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | The Author of the Boron & Boulpaep |
 
 ### Endgame ranks (tier 6-8)
+
+**Final classes rework (in progress):** the tier-5 classes are now Chirurg, Anesthesist, Internist and Radioloog (all
+from ASO) and Huisarts (from HAIO). The class names, ladder and perks are in; the new class weapon mechanics (huisarts
+melee/ranged switch, chirurg crits, anesthesist slow/weaken, internist life-steal, radioloog wall-vision and piercing
+shots) still have to be built. For now the Anesthesist uses the Oxygen Tank and the Radioloog the MRI Magnet.
 
 Once you are a specialist or huisarts there is still something to climb. Every branch gets three more ranks; the huisarts
 line has its own names and perks, and **Professor** is the same final rank for everyone. An endgame rank still counts as
@@ -41,9 +48,9 @@ throws scalpels). Perks stack: you keep everything from the ranks below.
 
 | Rank | Perk |
 |---|---|
-| Staflid (Interne / Heelkunde) | second sub-specialty slot; ereloonsupplement +5% (30%) |
+| Staflid (any specialist) | second sub-specialty slot; ereloonsupplement +5% (30%) |
 | Praktijkhouder | second sub-specialty slot; ereloonsupplement +5% (20%) |
-| Diensthoofd (Interne / Heelkunde) | whole hospital: +10% study XP while you're online ("verplichte stafvergadering") |
+| Diensthoofd (any specialist) | whole hospital: +10% study XP while you're online ("verplichte stafvergadering") |
 | Kringvoorzitter | whole hospital: +10% euros on trade-ins while you're online ("kringtarief") |
 | Professor | whole hospital: +15% study XP and +10% euros while you're online; a free Lecture Podium; bold [Professor] tag |
 
