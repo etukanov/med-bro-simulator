@@ -176,6 +176,7 @@ public final class PvpRules {
             if (state.is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK) && player instanceof ServerPlayer dp && level instanceof net.minecraft.server.level.ServerLevel dl
                     && Claims.ownerOfCore(dl, pos) != null)
                 return nl.hospimc.block.HospitalCoreBlock.mayBreak(dp, dl, pos);
+            if (state.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST) && player instanceof ServerPlayer ap && !nl.hospimc.block.ArchiveBlock.mayBreak(ap, level, pos)) return false;
             if (Claims.mayEdit(player, level, pos)) return true;
             if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("This is " + Claims.ownerName(Claims.ownerAt(level, pos)) + "'s base.").withStyle(ChatFormatting.RED));
             return false;

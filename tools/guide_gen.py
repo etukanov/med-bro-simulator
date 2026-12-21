@@ -48,6 +48,8 @@ pages = [
 ("Hospital tiers", "**Praktijk**: start\n**Kliniek**: 2000 XP, €500\n**Regionaal**: 6000 XP, €2.000\n**Ziekenhuisnetwerk**: 12000 XP, €5.000, a tier-7 member\n**UZ**: 20000 XP, €12.000, RIZIV, a Professor\nPlus items from the storage."),
 ("Tier rule", "To upgrade, **every room of your current tier** must be built and working, and older rooms at **level II** (Regionaal and up).\n\nHigher tier: bigger base, more staff, more rooms."),
 ("Room levels", "Rooms go **I → II → III**: click a working room at the desk. You pay euros, the storage pays items.\n**II**: the department doctor moves in, stronger effect.\n**III**: signature feature; needs a huisarts or specialist."),
+("Storage", "The **desk storage** (📦 in the hospital menu) only takes **hospital-upgrade items**: what tiers, rooms, staff and vaccines cost, and room blocks.\n\nEverything else: an **Archiefkast** (4 Iron, 4 Chests, Patient File): 180 shared slots in 4 drawers, members only."),
+("Archiefkast", "Place it **inside your hospital**. Flip drawers with the arrows, **sort** with the hopper, shift-click fills the other drawers.\n\nBreak it to move it: everything stays packed inside the item."),
 ("Moving", "Only the **owner** can break the desk: you get a **Packed Reception Desk** with the storage inside. Place it anywhere: the same hospital reopens, everything kept."),
 ("Rooms", "Buy a room in the desk: you get its **room block**. Place it in your base. It only works with the blocks it needs **within 5 blocks**. Right-click it to see what is missing."),
 ("Praktijk rooms", "**Pharmacy**: 2 chests. Free bandages.\n**Waiting Room**: 4 stairs, flower pot. Bigger base."),

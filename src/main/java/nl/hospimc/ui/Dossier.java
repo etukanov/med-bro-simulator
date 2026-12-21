@@ -672,6 +672,7 @@ public final class Dossier {
         }
         List<PanelData.Button> buttons = new ArrayList<>();
         buttons.add(new PanelData.Button("!storage", t("📦 Storage"), desk, List.of(t("The shared desk storage. Upgrades are paid from it."),
+                t("Only hospital-upgrade items fit. The rest goes in an Archiefkast.", ChatFormatting.GRAY),
                 desk ? t("▶ Open", ChatFormatting.YELLOW) : t("Open it at the Reception Desk.", ChatFormatting.RED))));
         String secWhy = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(owner, Hospital.Staff.SECURITY, storage);
         boolean hired = Hospital.hasStaff(owner, Hospital.Staff.SECURITY);
