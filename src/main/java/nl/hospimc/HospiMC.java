@@ -47,6 +47,9 @@ public class HospiMC implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> CareerCommand.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            // Phantoms are off: the wachtdienst blocks sleeping, so they would pester everyone every night.
+            if (Config.get().disablePhantoms)
+                server.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.SPAWN_PHANTOMS, false, server);
             Claims.setServer(server);
             nl.hospimc.world.Rooms.setServer(server);
             nl.hospimc.world.Hospital.setServer(server);
