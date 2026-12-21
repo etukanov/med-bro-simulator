@@ -154,7 +154,7 @@ public final class Calls {
 
     /**
      * Structure calls ("dungeons"): endgame calls into a real structure, each with its own patients, mini-boss and theme.
-     * Always Code Zwart. They need a Spoedarts (TODO room levels: Emergency level III) and a huisarts/specialist on the team.
+     * Always Code Zwart. They need Emergency Department level III and a huisarts/specialist on the team.
      */
     public enum Dungeon {
         PRIVEKLINIEK("Privékliniek", "Woodland mansion", net.minecraft.world.level.levelgen.structure.BuiltinStructures.WOODLAND_MANSION, Level.OVERWORLD,
@@ -284,7 +284,7 @@ public final class Calls {
 
     private static final Map<UUID, List<Offer>> OFFERS = new HashMap<>();
     private static final Map<UUID, Long> OFFER_DAY = new HashMap<>();
-    private static final Map<UUID, Boolean> OFFER_ER = new HashMap<>();
+    private static final Map<UUID, Integer> OFFER_ER = new HashMap<>();
     /** Without a Spoedarts (Emergency Department) you only get routine Groen and Geel calls. */
     public static final Triage MAX_BASIC = Triage.GEEL;
     private static final Map<UUID, Active> CALLS = new HashMap<>();
@@ -307,28 +307,29 @@ public final class Calls {
     /** The calls on the board for this hospital (a fresh set every Minecraft day, or when all are taken). */
     public static List<Offer> offers(UUID hospital) {
         long day = server == null ? 0 : server.overworld().getGameTime() / 24000L;
-        boolean er = hasSpoedarts(hospital);
+        boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
+        int erLevel = trauma ? 3 : er ? 2 : 0;
         List<Offer> list = OFFERS.get(hospital);
-        if (list == null || list.isEmpty() || OFFER_DAY.getOrDefault(hospital, -1L) != day || OFFER_ER.getOrDefault(hospital, false) != er) {
+        if (list == null || list.isEmpty() || OFFER_DAY.getOrDefault(hospital, -1L) != day || OFFER_ER.getOrDefault(hospital, -1) != erLevel) {
             list = new ArrayList<>();
             RandomSource r = server.overworld().getRandom();
-            int top = er ? topTriage(hospital) : Math.min(topTriage(hospital), MAX_BASIC.ordinal());
+            int top = trauma ? topTriage(hospital) : Math.min(topTriage(hospital), MAX_BASIC.ordinal());
             for (int i = 0; i < OFFER_COUNT; i++) {
                 // Mostly calls you can take; sometimes one tier above, as a "not yet" teaser.
                 int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
-                if (!er) t = Math.min(t, MAX_BASIC.ordinal() + 1);   // the teaser shows what a Spoedarts would unlock
+                if (!trauma) t = Math.min(t, MAX_BASIC.ordinal() + 1);   // the teaser shows what Emergency III would unlock
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.values()[1 + r.nextInt(Modifier.values().length - 1)];
                 List<Boss> bosses = BOSSES.get(triage);
                 list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
             }
-            if (er && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
+            if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
                 Dungeon d = Dungeon.values()[r.nextInt(Dungeon.values().length)];
                 list.add(new Offer(Triage.ZWART, Modifier.NONE, d.boss, 0, d));
             }
             OFFERS.put(hospital, list);
             OFFER_DAY.put(hospital, day);
-            OFFER_ER.put(hospital, er);
+            OFFER_ER.put(hospital, erLevel);
         }
         return list;
     }
@@ -359,11 +360,19 @@ public final class Calls {
         return o.dungeon != null || o.modifier != Modifier.NONE || o.triage.ordinal() > MAX_BASIC.ordinal();
     }
 
-    /** The Spoedarts comes with a working Emergency Department. */
-    // TODO(room levels): once Rooms.level(owner, room) lands, the Spoedarts (and these calls) need Emergency level II,
-    // and Oranje/Rood level III. Until then a working Emergency Department unlocks them.
+    /** The Spoedarts moves in at Emergency Department level II: calls with modifiers. */
     public static boolean hasSpoedarts(UUID hospital) {
-        return hospital != null && Rooms.active(hospital, Rooms.Room.EMERGENCY);
+        return hospital != null && Rooms.working(hospital, Rooms.Room.EMERGENCY) >= 2;
+    }
+
+    /** Emergency Department level III: Oranje, Rood and Code Zwart calls. */
+    public static boolean hasTraumaCenter(UUID hospital) {
+        return hospital != null && Rooms.working(hospital, Rooms.Room.EMERGENCY) >= 3;
+    }
+
+    /** Oranje, Rood and structure calls: they need Emergency Department level III. */
+    public static boolean needsLevel3(Offer o) {
+        return o.dungeon != null || o.triage.ordinal() > MAX_BASIC.ordinal();
     }
 
     /** True while p is on a call and not home yet. */
@@ -397,8 +406,10 @@ public final class Calls {
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
         if (CALLS.containsKey(h)) return "Your hospital is already on a call. Finish it (or /call abandon) first.";
         if (o.dungeon != null && Career.rank(p).tier < DUNGEON_RANK_TIER) return "Code Zwart: only a huisarts or specialist can lead a structure call.";
-        if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Build a working "
-                + Rooms.Room.EMERGENCY.displayName + " first.";
+        if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Expand the "
+                + Rooms.Room.EMERGENCY.displayName + " to level II (and keep it working).";
+        if (needsLevel3(o) && !hasTraumaCenter(h)) return (o.dungeon != null ? "Code Zwart" : o.triage.displayName) + ": the Spoedarts won't send you without a trauma centre. Expand the "
+                + Rooms.Room.EMERGENCY.displayName + " to level III.";
         if (Career.rank(p).tier < o.triage.minRankTier) return "Too dangerous for a " + Career.rank(p).displayName + ". "
                 + o.triage.displayName + " calls need a higher rank.";
         return null;
@@ -747,7 +758,7 @@ public final class Calls {
 
     /** Dienstdoende radioloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
     private static void xray(Mob mob, Active a) {
-        if (Rooms.active(a.hospital, Rooms.Room.RADIOLOGY)) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 5, 0, false, false));
+        if (Rooms.working(a.hospital, Rooms.Room.RADIOLOGY) >= 2) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 5, 0, false, false));
     }
 
     /**
@@ -922,15 +933,17 @@ public final class Calls {
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
         Rooms.addHospitalXp(a.hospital, a.offer.triage.hospitalXp);
-        boolean lab = Rooms.active(a.hospital, Rooms.Room.LAB);
-        if (lab) Career.give(p, new ItemStack(ModItems.CASUSVERSLAG, 1 + a.offer.triage.ordinal() / 2));
+        int labLevel = Rooms.working(a.hospital, Rooms.Room.LAB);
+        boolean lab = labLevel >= 2;
+        int labReports = (1 + a.offer.triage.ordinal() / 2) * (labLevel >= 3 ? 2 : 1);
+        if (lab) Career.give(p, new ItemStack(ModItems.CASUSVERSLAG, labReports));
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
         title(p, Component.literal("EXTRACTED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                 Component.literal("+" + Wallet.format(base + extra) + " extraction bonus").withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal("🏥 Home safe! Extraction bonus " + Wallet.format(base) + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : "")
                 + ", +" + a.offer.triage.hospitalXp + " hospital XP" + (notas > 0 ? ", and " + notas + " invoice" + (notas > 1 ? "s" : "") + " filed" : "")
                 + ". Study your Casusverslagen at the Study Desk.").withStyle(ChatFormatting.GREEN));
-        if (lab) p.sendSystemMessage(Component.literal("🧪 Klinisch bioloog: \"The lab results came back. Fascinating case!\" (+" + (1 + a.offer.triage.ordinal() / 2)
+        if (lab) p.sendSystemMessage(Component.literal("🧪 Klinisch bioloog: \"The lab results came back. Fascinating case!\" (+" + labReports
                 + " Casusverslag)").withStyle(ChatFormatting.LIGHT_PURPLE));
         if (huisbezoek) p.sendSystemMessage(Component.literal("🏠 Huisbezoek bonus: +" + HUISBEZOEK_EXTRACT_PCT + "% included. House calls are what you do best.").withStyle(ChatFormatting.DARK_GREEN));
         ServerBossEvent bar = a.bars.remove(p.getUUID());

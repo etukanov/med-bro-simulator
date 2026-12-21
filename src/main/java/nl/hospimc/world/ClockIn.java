@@ -67,16 +67,19 @@ public final class ClockIn {
         p.playSound(SoundEvents.NOTE_BLOCK_CHIME.value(), 0.8f, 1.4f);
         p.sendSystemMessage(Component.literal("🕘 *beep* You clocked in at " + Claims.baseName(owner) + " (day " + (day + 1) + "). "
                 + QUIPS.get(p.getRandom().nextInt(QUIPS.size()))).withStyle(ChatFormatting.AQUA));
-        if (!Rooms.active(owner, Rooms.Room.HELIPAD)) return;
+        int heliLevel = Rooms.working(owner, Rooms.Room.HELIPAD);
+        if (heliLevel == 0) return;
         Map<UUID, Long> heli = get(ow, HELIPAD);
         Long last = heli.get(owner);
         if (last != null && last == day) return;
         heli = new HashMap<>(heli);
         heli.put(owner, day);
         ow.setAttached(HELIPAD, Map.copyOf(heli));
-        Rooms.deliver(owner, new ItemStack(nl.hospimc.registry.ModBlocks.SUPPLY_CRATE));
+        Rooms.deliver(owner, new ItemStack(nl.hospimc.registry.ModBlocks.SUPPLY_CRATE, heliLevel >= 2 ? 2 : 1));
+        if (heliLevel >= 3) nl.hospimc.career.Career.give(p, new ItemStack(nl.hospimc.registry.ModItems.ADRENALINE, 1));
         p.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 1f, 0.6f);
-        p.sendSystemMessage(Component.literal("🚁 The helicopter saw someone actually show up for work and dropped today's Supply Crate in the desk storage.")
+        p.sendSystemMessage(Component.literal("🚁 The helicopter saw someone actually show up for work and dropped today's Supply Crate" + (heliLevel >= 2 ? "s" : "")
+                + " in the desk storage." + (heliLevel >= 3 ? " The pilot also tossed you an adrenaline shot. \"For the commute.\"" : ""))
                 .withStyle(ChatFormatting.GOLD));
     }
 
