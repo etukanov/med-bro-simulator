@@ -39,7 +39,7 @@ public final class Wallet {
      */
     public static int ereloonsupplementPct(Rank r) {
         int pct = switch (r.branch()) {
-            case SPECIALIST_HEELKUNDE, SPECIALIST_INTERNE -> 25;
+            case SPECIALIST_HEELKUNDE, SPECIALIST_INTERNE, SPECIALIST_ANESTHESIE, SPECIALIST_RADIOLOGIE -> 25;
             case HUISARTS -> 15;
             default -> 0;
         };
