@@ -2,14 +2,14 @@ import os
 # Generates nl/hospimc/world/Guide.java from the page list below.
 pages = [
 ("Basics", "You are a doctor in training. Go out, gather medical resources and bring them home.\n\nWhatever you carry is **lost when you die** (extraction!). Only resources you study at a **Study Desk** count."),
-("First steps", "1. Craft a **Reception Desk**: 3 White Wool / Planks-Bandage-Planks / 3 Planks. Place it: that is your hospital.\n2. Craft a **Study Desk**: Book over 5 Planks.\n3. Loot, study, take exams."),
+("First steps", "1. Craft a **Reception Desk**: 3 White Wool / Planks-Bandage-Planks / 3 Planks. Place it and **right-click** it and say **Yes** to opening your own praktijk.\n2. Craft a **Study Desk**: Book over 5 Planks.\n3. Loot, study, take exams."),
 ("Career ladder", "**Tier 0 Aspirant**: start\n**Tier 1 Student**: 100 XP\n**Tier 2 Stagiair**: 350 XP\n**Tier 3 Co-assistent**: 900 XP + own a White Coat\n**Tier 4 ASO / HAIO**: 2000 XP + Training Position\n**Tier 4 ANIOS**: 1500 XP"),
 ("Career ladder 2", "**Tier 5** (4500 XP + RIZIV Number):\n- From ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\n- From HAIO: **Huisarts**\n\nANIOS can still become ASO or HAIO later."),
 ("Endgame ranks", "**Tier 6** (9000 XP): **Staflid** (specialists) or **Praktijkhouder** (huisarts): 2nd sub-specialty slot, +5% ereloonsupplement.\n**Tier 7** (16000 XP): **Diensthoofd**: hospital +10% study XP. **Kringvoorzitter**: hospital +10% euros.\n**Tier 8** (30000 XP + own a De Boron + PhD): **Professor**, for everyone."),
 ("PhD", "From **ASO / HAIO / ANIOS**: the **PhD** button on a Study Desk.\n1. Write **3 papers** (6 Blood Samples + 2 Patient Files each). Often **Reviewer 2** shows up: beat them.\n2. **Defense**: beat a jury of 3 at once.\nWhile enrolled: PhD salary, **-30%** euros."),
 ("PhD 2", "Reward: **Dr.** before your name, **+2 hearts**, **+5% study XP**.\n\n**Professor needs a PhD.**"),
 ("Professor", "The final exam: **The Author of the Boron & Boulpaep**. 450 HP, pop quizzes, multiple choice questions, and a second edition at 25%.\n\nPass: hospital +15% XP and +10% euros, a Lecture Podium, and eternal glory.\nYou keep your class's instruments and armor."),
-("Het Dossier", "Press **H** (or `/career menu`) for **Het Dossier**: class tree, sub-specialties, hospital, members.\n\nYou can look anywhere, but you **unlock** things at a desk: exams and perks at your **Study Desk**, hospital upgrades at your **Reception Desk**."),
+("Het Dossier", "Press **Y** (or `/medbro menu`) for **Het Dossier**: class tree and sub-specialties.\nPress **U** (or `/medbro hospital`) for the **hospital menu**: upgrades and members.\n\nLook anywhere, but **unlock** at a desk: exams and perks at your **Study Desk**, hospital upgrades at your **Reception Desk**."),
 ("Sub-specialties", "As a **specialist** or **Huisarts**, claim **one** sub-specialty in the Dossier's 🩺 tab (at your Study Desk). Staflid/Praktijkhouder get a **2nd slot**.\n\nE.g. **NKO**: monsters glow. **Cardiologie**: +2 hearts. **Stagemeester**: +20% study XP."),
 ("Exams", "Open a Study Desk and click an exam button in the bottom row.\n\nAn **examiner** spawns: beat them within **5 minutes**. Die, leave or run out of time and you fail, but you keep your key items."),
 ("Examiners", "**Proctor** (Student): 35 HP.\n**Professor of Anatomy** (Stagiair): a fast skeleton, 55 HP.\n**Clinical Skills Examiner** (Co-assistent): 70 HP.\n**Head of Department** (tier 4): 110 HP, calls junior residents on the DECT.\n**RIZIV Board Examiner** (tier 5): 170 HP, wither, speeds up at half health."),
@@ -20,7 +20,7 @@ pages = [
 ("Surgeon", "**Specialist Heelkunde = DAMAGE.**\n**Scalpel**: throw it, it comes back.\n**Bone Saw**: breaks shields.\n**Surgical Scissors**: throw a fan of 3 blades (Shears + Sterile Steel + Bandage = 4).\n**Set**: Strength I, Haste II, every hit makes the target bleed. 15 hearts."),
 ("Internist", "**Specialist Interne = TANK.**\n**Defibrillator**: shock everyone around you, heals your team.\n**Oxygen Tank**: heavy club. Right-click: code blue taunts everyone nearby onto you.\n**Set**: +3 hearts, Resistance I, immune to poison, bleeding and infection, hard to knock back."),
 ("Huisarts", "**Huisarts = THIEF.**\n**Doctor's Bag**: invisible speed dash.\n**Prescription Pad**: enemies get Weakness and Slowness.\n**Set**: Speed II, Jump Boost, no fall damage, +3 damage from behind."),
-("Instruments", "You **craft** every instrument (only the Exam Pencil is in the starter kit). Each has a tier: Common, Uncommon, Rare, Epic or Legendary (the ultimates). They are unbreakable and only work for their class.\n\n**Left-click**: hit (some have an on-hit effect).\n**Right-click**: ability with a cooldown.\nThe tooltip tells you everything.\n\nRecipes: **/career instrument**"),
+("Instruments", "You **craft** every instrument (only the Exam Pencil is in the starter kit). Each has a tier: Common, Uncommon, Rare, Epic or Legendary (the ultimates). They are unbreakable and only work for their class.\n\n**Left-click**: hit (some have an on-hit effect).\n**Right-click**: ability with a cooldown.\nThe tooltip tells you everything.\n\nRecipes: **/medbro instrument**"),
 ("Recipes 1", "All shapeless.\n**Exam Pencil**: Stick, Coal\n**Tongue Depressor**: 2 Sticks, Planks\n**Reflex Hammer**: Iron Ingot, Slime Ball, Stick\n**Stethoscope**: 2 Iron, 2 String, Copper Ingot\n**Syringe**: Sterile Steel, Glass Bottle, Pill Strip, Blood Sample"),
 ("Recipes 2", "**Suture Needle**: 2 Sterile Steel, Diamond, String, Bandage\n**BP Cuff**: 2 Medical Fabric, Diamond, Sterile Steel\n**DECT**: Circuit Board, Diamond, 2 Iron"),
 ("Recipes 3", "Tier 5: each needs **2 Diamonds + a Patient File** plus:\n**Defibrillator**: 2 Circuit Boards, 2 Copper\n**Oxygen Tank**: 2 Iron Blocks, 2 Sterile Steel\n**Scalpel**: Surgical Kit, 2 Sterile Steel\n**Bone Saw**: same + Bone Block"),
@@ -40,14 +40,15 @@ pages = [
 ("Where to loot", "Chests in structures (temples, ancient cities, end cities, bastions, trial chambers...), hostile mobs, patients and supply crates.\n\n**Supply Crate**: Chest + 2 Bandages + Pill Strip + ECTS. Place and open it."),
 ("Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."),
 ("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste.\nA third cup within 5 minutes gives you **the shakes**."),
-("Your hospital", "The Reception Desk claims an area. Only you and your team (**/team**) can build or open things there. Members get regeneration inside.\n\n**Right-click the desk**: info, rooms, tier, staff and 36 slots of shared storage."),
-("Base border", "Click **Show base border** in the desk menu (or type **/career border**) to see your base edge as particles for 30 seconds.\nWalking in or out of a base shows a short message; **/career messages** turns that off."),
+("Your hospital", "Right-click a new Reception Desk to open your praktijk: it is **bound to you** and claims an area. Only you and your members can build there; members get regeneration inside.\n\n**Right-click the desk**: the hospital menu."),
+("Colleagues", "**/medbro hospital invite <player>**: invite (owner).\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>** (owner)\n**/medbro hospital leave**\n**/medbro hospital info**: who works here."),
+("Base border", "Click **Show base border** in the desk menu (or type **/medbro border**) to see your base edge as particles for 30 seconds.\nWalking in or out of a base shows a short message; **/medbro messages** turns that off."),
 ("Hospital XP", "Every member who studies also adds that XP to the **hospital XP**. It unlocks hospital tiers."),
 ("Hospital name", "Rename the desk in an anvil before placing it (free), or click the **info icon** in the desk menu (100 hospital XP). The tier is the prefix: Kliniek X, UZ X."),
 ("Hospital tiers", "**Praktijk**: start\n**Kliniek**: 2000 XP, €500\n**Regionaal**: 6000 XP, €2.000\n**Ziekenhuisnetwerk**: 12000 XP, €5.000, a tier-7 member\n**UZ**: 20000 XP, €12.000, RIZIV, a Professor\nPlus items from the storage."),
 ("Tier rule", "To upgrade, **every room of your current tier** must be built and working, and older rooms at **level II** (Regionaal and up).\n\nHigher tier: bigger base, more staff, more rooms."),
 ("Room levels", "Rooms go **I → II → III**: click a working room at the desk. You pay euros, the storage pays items.\n**II**: the department doctor moves in, stronger effect.\n**III**: signature feature; needs a huisarts or specialist."),
-("Moving", "Break the desk as a member: you get a **Packed Reception Desk** with the storage inside. Place it anywhere: the same hospital reopens, everything kept."),
+("Moving", "Only the **owner** can break the desk: you get a **Packed Reception Desk** with the storage inside. Place it anywhere: the same hospital reopens, everything kept."),
 ("Rooms", "Buy a room in the desk: you get its **room block**. Place it in your base. It only works with the blocks it needs **within 5 blocks**. Right-click it to see what is missing."),
 ("Praktijk rooms", "**Pharmacy**: 2 chests. Free bandages.\n**Waiting Room**: 4 stairs, flower pot. Bigger base."),
 ("Kliniek rooms", "**Cafeteria**: smoker, 2 stairs. Free coffee.\n**Lab**: brewing stand, cauldron. +25% XP, vaccines.\n**Emergency**: bed, IV drip, bell. More XP on wachtdienst. II: Spoedarts, III: Oranje/Rood/Code Zwart.\n**Facturation department**: barrel, cartography table. Billing counter (see Shops)."),
@@ -74,7 +75,7 @@ pages = [
 ("Hostile mobs", "Every monster has a hospital name: Delirious Patient, Code Red, Quack Doctor...\n\n**Rare variants** (gold star, bigger) drop Patient Files and sometimes a Training Position or RIZIV Number."),
 ("Pandemic", "An admin can start the **pandemic** finale. Infected players lose hearts and cough on others.\n\nCure: click the vaccine button on a working **Lab Bench**. First to do it gets +300 XP."),
 ("PvP", "PvP is on. A kill drops the victim's **Patient Files**; tier 4+ victims may drop a Training Position.\n\nKill an enemy in their own base and you **wreck one of their rooms**."),
-("Commands", "**/career**: your status\n**/career guide**: this book\n**/career hud**: toggle the bar\n**/career border**: show the base edge\n**/career messages**: base enter/leave messages on/off\n**/career instrument**: instrument recipes\n**/career top**: leaderboard\n\nGood luck, doctor!"),
+("Commands", "**/medbro**: your status\n**/medbro guide**: this book\n**/medbro hud**: toggle the bar\n**/medbro border**: show the base edge\n**/medbro messages**: base enter/leave messages on/off\n**/medbro instrument**: instrument recipes\n**/medbro top**: leaderboard\n\nGood luck, doctor!"),
 ]
 import textwrap
 W, H = 20, 14   # about 20 characters per line, 14 lines per page
@@ -137,7 +138,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The in-game encyclopedia: a written book everyone gets on first join and with /career guide.
+ * The in-game encyclopedia: a written book everyone gets on first join and with /medbro guide.
  * Clickable table of contents up front; every page has a button back to it. Generated by tools/guide_gen.py.
  */
 public final class Guide {{
@@ -166,7 +167,7 @@ public final class Guide {{
                         .withHoverEvent(new HoverEvent.ShowText(Component.literal("Go to page " + target)))));
             }}
             if (start + TOC_PER_PAGE >= TOC.length)
-                page.append(Component.literal("\\n\\nClick a chapter. Lost the book? /career guide").withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_GRAY)));
+                page.append(Component.literal("\\n\\nClick a chapter. Lost the book? /medbro guide").withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_GRAY)));
             pages.add(Filterable.passThrough(page));
         }}
         for (String[] p : PAGES) {{

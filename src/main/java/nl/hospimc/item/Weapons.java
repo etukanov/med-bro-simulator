@@ -40,7 +40,7 @@ public final class Weapons {
                 e -> e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof Player pl && (pl.isSpectator() || pl.isCreative())));
     }
 
-    /** The player plus teammates nearby (vanilla /team). */
+    /** The player plus teammates nearby (hospital colleagues or vanilla /team). */
     static List<Player> alliesNear(ServerLevel level, ServerPlayer p, double radius) {
         return level.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(radius),
                 e -> e == p || (e.isAlive() && e.isAlliedTo(p)));

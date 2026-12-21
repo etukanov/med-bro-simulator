@@ -57,6 +57,8 @@ public final class Receptionist {
             var random = sl.getRandom();
             if (!Claims.isMember(sp, owner)) {
                 sp.sendOverlayMessage(Component.literal("\"" + STRANGER_LINES[random.nextInt(STRANGER_LINES.length)] + "\"").withStyle(ChatFormatting.RED));
+                sp.sendSystemMessage(Component.literal("🚫 You are not part of " + Claims.baseName(owner) + ". Ask " + Claims.ownerName(owner)
+                        + " for an invite (/medbro hospital invite " + sp.getPlainTextName() + ").").withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
             sl.playSound(null, entity.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1.1f);
