@@ -167,5 +167,6 @@
   "item.hospimc.orgaankoelbox": "Orgaankoelbox",
   "item.hospimc.mug_rugzak": "MUG-rugzak",
   "key.hospimc.backpack": "Open backpack",
-  "key.category.hospimc.gear": "Med-bro Simulator"
+  "key.category.hospimc.gear": "Med-bro Simulator",
+  "block.hospimc.archiefkast": "Archiefkast"
 }
