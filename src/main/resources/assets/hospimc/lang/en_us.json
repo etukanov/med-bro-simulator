@@ -114,5 +114,17 @@
   "tag.item.hospimc.repairs_casual": "Repairs casual wear",
   "tag.item.hospimc.repairs_coat": "Repairs white coats",
   "tag.damage_type.hospimc.melee": "Melee",
-  "item.hospimc.klevertje": "Mutualiteit Klevertje"
+  "item.hospimc.klevertje": "Mutualiteit Klevertje",
+  "item.hospimc.laryngoscope": "Laryngoscope",
+  "item.hospimc.xray_gun": "Portable X-ray Gun",
+  "item.hospimc.propofol_pump": "Propofol Pump",
+  "item.hospimc.transfusion_bag": "Transfusion Bag (O-negative)",
+  "item.hospimc.anesthesia_cap": "Anesthesia Bouffant Cap",
+  "item.hospimc.anesthesia_top": "Anesthesia Scrub Top",
+  "item.hospimc.anesthesia_trousers": "Anesthesia Scrub Trousers",
+  "item.hospimc.anesthesia_crocs": "Comfy Crocs",
+  "item.hospimc.lead_glasses": "Lead Glasses",
+  "item.hospimc.lead_apron": "Lead Apron",
+  "item.hospimc.lead_skirt": "Lead Skirt",
+  "item.hospimc.darkroom_slippers": "Darkroom Slippers"
 }

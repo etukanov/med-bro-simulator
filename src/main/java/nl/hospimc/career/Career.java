@@ -253,8 +253,8 @@ public final class Career {
             case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF);
             case ANIOS -> List.of(ModItems.PAGER);
             case SPECIALIST_INTERNE -> List.of(ModItems.DEFIBRILLATOR);
-            case SPECIALIST_ANESTHESIE -> List.of(ModItems.OXYGEN_TANK);
-            case SPECIALIST_RADIOLOGIE -> List.of(ModItems.MRI_MAGNET);
+            case SPECIALIST_ANESTHESIE -> List.of(ModItems.OXYGEN_TANK, ModItems.LARYNGOSCOPE);
+            case SPECIALIST_RADIOLOGIE -> List.of(ModItems.XRAY_GUN);
             case SPECIALIST_HEELKUNDE -> List.of(ModItems.SCALPEL, ModItems.BONE_SAW);
             case HUISARTS -> List.of(ModItems.DOCTORS_BAG, ModItems.PRESCRIPTION_PAD);
             default -> List.of(); // endgame ranks keep the instruments of their branch
@@ -273,6 +273,8 @@ public final class Career {
         if (it == ModItems.PAGER) return "Circuit Board + Diamond + 2 Iron Ingots";
         if (it == ModItems.DEFIBRILLATOR) return "2 Circuit Boards + 2 Diamonds + 2 Copper Ingots + Patient File";
         if (it == ModItems.OXYGEN_TANK) return "2 Iron Blocks + 2 Sterile Steel + 2 Diamonds + Patient File";
+        if (it == ModItems.LARYNGOSCOPE) return "2 Sterile Steel + 2 Diamonds + Glowstone Dust + Iron Ingot + Patient File";
+        if (it == ModItems.XRAY_GUN) return "Circuit Board + 2 Sterile Steel + 2 Diamonds + Glass + Patient File";
         if (it == ModItems.SCALPEL) return "Surgical Kit + 2 Sterile Steel + 2 Diamonds + Patient File";
         if (it == ModItems.BONE_SAW) return "Surgical Kit + 2 Sterile Steel + 2 Diamonds + Bone Block + Patient File";
         if (it == ModItems.DOCTORS_BAG) return "3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File";
