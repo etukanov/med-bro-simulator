@@ -35,15 +35,15 @@ pages = [
 ("Tier rule", "To upgrade, **every room of your current tier** must be built and working.\n\nHigher tier: bigger base, more staff, more rooms."),
 ("Rooms", "Buy a room in the desk: you get its **room block**. Place it in your base. It only works with the blocks it needs **within 5 blocks**. Right-click it to see what is missing."),
 ("Praktijk rooms", "**Pharmacy**: 2 chests. Free bandages.\n**Waiting Room**: 4 stairs, flower pot. Bigger base."),
-("Kliniek rooms", "**Cafeteria**: smoker, 2 stairs. Free coffee.\n**Lab**: brewing stand, cauldron. +25% XP, vaccines.\n**Emergency**: bed, IV drip, bell. More XP on call.\n**Facturation department**: barrel, cartography table. Billing counter (see Shops)."),
+("Kliniek rooms", "**Cafeteria**: smoker, 2 stairs. Free coffee.\n**Lab**: brewing stand, cauldron. +25% XP, vaccines.\n**Emergency**: bed, IV drip, bell. More XP on wachtdienst.\n**Facturation department**: barrel, cartography table. Billing counter (see Shops)."),
 ("Regionaal rooms", "**ICU**: 2 beds, IV drip. Respawn in your base buffed.\n**Operating Room**: IV drip, 2 lanterns. Regeneration II at home.\n**Radiology**: 3 iron blocks, redstone lamp. Intruders glow, you get warned."),
 ("UZ rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health.\n**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate every 10 minutes."),
 ("Euros", "XP is progress, never spent. Euros are what you spend.\nZombies drop **Mutualiteit klevertjes**. Carried loot is lost when you die, so bring it home and cash it in at the Facturation department. The wallet itself is safe."),
 ("Ereloonsupplement", "Huisartsen get **+15%** and specialists **+25%** on every trade-in. Everyone else is geconventioneerd: official tariff only."),
 ("Shops", "Click an offer in the room block. Paid from your wallet.\n**Pharmacy** (any time):\n2 Coffee: €3\n8 Badges: €6\n2 Boron & Boulpaep: €10\n4 Scissors: €16"),
 ("Terugbetaling", "Click: 1 batch. Shift: all.\n1 Klevertje: €3\n16 Rotten Flesh: €2\n1 Iron: €3\n1 Gold: €10\n1 Emerald: €15\n1 Diamond: €30\n1 Boron: €1 (used)"),
-("Facturation prices", "8 purchases per 20 min per hospital.\n4 Bandages: €10\n3 Pill Strips: €10\n2 Blood Samples: €10\n1 ECTS: €20\n1 Adrenaline: €30\n2 Textbooks: €30\n1 Patient File: €60\n1 Training Position: €240 + 4 Patient Files\nRIZIV Numbers are never sold."),
-("Staff", "**Nurse** (Pharmacy): Regeneration II.\n**Barista** (Cafeteria): double coffee.\n**Lab Technician** (Lab): +10% XP.\n**Paramedic** (Emergency): regen on call.\n**Security** (desk): a golem that fights intruders."),
+("Facturation prices", "8 purchases per in-game day per hospital.\n4 Bandages: €10\n3 Pill Strips: €10\n2 Blood Samples: €10\n1 ECTS: €20\n1 Adrenaline: €30\n2 Textbooks: €30\n1 Patient File: €60\n1 Training Position: €240 + 4 Patient Files\nRIZIV Numbers are never sold."),
+("Staff", "**Nurse** (Pharmacy): Regeneration II.\n**Barista** (Cafeteria): double coffee.\n**Lab Technician** (Lab): +10% XP.\n**Paramedic** (Emergency): regen on wachtdienst.\n**Security** (desk): a golem that fights intruders."),
 ("IV drip", "Two-block-tall drip stand (needs free space above). Everyone within 3 blocks gets **Regeneration I**, friend or foe. Several rooms need one."),
 ("Armor ladder", "**Aspirant**: Hoodie, Jeans, Student Pass (Speed I).\n**Student**: Scrubs (XP items fly to you).\n**Stagiair+**: Name Badge, White Coat, Clogs (+10% XP).\n**Tier 4**: Reinforced Coat (faster cooldowns)."),
 ("Specialist sets", "Each set is locked to its own class:\n**Surgeon set**: Heelkunde.\n**Consultant set**: Interne.\n**Huisarts set**: Huisarts.\n\nRecipes: diamond armor shapes with a **Surgical Kit**, **Medical Fabric** or **Textbook** in the middle."),
@@ -52,7 +52,7 @@ pages = [
 ("Crafting tree 2", "**Surgical Kit**: surgeon set, Operating Room, Amputation Saw\n**Medical Fabric**: Reinforced Coat, consultant set, Lead Shield\n**Circuit Board**: ICU, Radiology, Helipad, MRI Magnet\n**Sterile Steel**: scissors, Lead Shield, Helipad, Prescription Pen"),
 ("Loot only", "XP resources and key items (**Training Position**, **RIZIV Number**) can't be crafted, so nobody can farm XP at a crafting table."),
 ("Night shift", "Every night, delirious patients march on the bases of players who are home, in waves.\n\nAt dawn: **10 XP** per patient you killed (max 80), **+30** if you didn't die."),
-("On call", "Some nights one player is **on call**: no sleeping, so the night can't be skipped. Monsters come for them in waves.\n\n**+10 XP** per kill, **+75 XP**, 2 coffees and a Patient File for surviving until dawn. Friends can help!"),
+("Wachtdienst", "Some nights one player has **wachtdienst**: no sleeping, so the night can't be skipped. Extra monsters come for them in waves. A red bar and a beeping pager remind them.\n\n**+10 XP** per kill, **+75 XP**, 2 coffees and a Patient File for surviving until dawn. Friends can help!"),
 ("Hostile mobs", "Every monster has a hospital name: Delirious Patient, Code Red, Quack Doctor...\n\n**Rare variants** (gold star, bigger) drop Patient Files and sometimes a Training Position or RIZIV Number."),
 ("Pandemic", "An admin can start the **pandemic** finale. Infected players lose hearts and cough on others.\n\nCure: click the vaccine button on a working **Lab Bench**. First to do it gets +300 XP."),
 ("PvP", "PvP is on. A kill drops the victim's **Patient Files**; tier 4+ victims may drop a Training Position.\n\nKill an enemy in their own base and you **wreck one of their rooms**."),
@@ -64,7 +64,7 @@ HW = 15
 CH = [("Basics","Basics"),("Career ladder","Career ladder"),("Exams","Exams and XP"),("Switching class","Switching class"),
       ("Classes: tier 1-3","Classes"),("Instruments","Instruments"),("Ultimates","Ultimate weapons"),("Resources","Resources & loot"),
       ("Patients","Patients, coffee"),("Your hospital","Your hospital"),("Rooms","Rooms and staff"),("Armor ladder","Armor"),("Crafting tree","Crafting"),
-      ("Night shift","Nights & on call"),("Hostile mobs","Hostile mobs"),("Pandemic","Pandemic"),("PvP","PvP and commands")]
+      ("Night shift","Nights & wacht"),("Hostile mobs","Hostile mobs"),("Pandemic","Pandemic"),("PvP","PvP and commands")]
 def est(paras): return sum(max(1, len(textwrap.wrap(p.replace('**', ''), W))) for p in paras)
 def room(head): return H - len(textwrap.wrap(head, HW)) - 1 - 2   # header, blank, body, blank, back button
 flowed = []
