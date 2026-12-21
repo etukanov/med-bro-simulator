@@ -42,6 +42,11 @@ public class Config {
     /** Seconds between chances for a villager near each player to fall ill. 0 turns patients off. */
     public int patientIntervalSeconds = 90;
 
+    /** Real minutes of daylight (sunrise to sunset). Vanilla is 10; longer days leave time for a call. */
+    public double dayLengthMinutes = 15;
+    /** Real minutes of night (sunset to sunrise, including dusk and dawn). Vanilla is 10. */
+    public double nightLengthMinutes = 10;
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Config instance = new Config();
 
