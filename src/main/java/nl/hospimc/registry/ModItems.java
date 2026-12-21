@@ -190,10 +190,18 @@ public final class ModItems {
     /** Currency drop: zombies drop these, the billing counter turns them into euros. */
     public static final Item KLEVERTJE = register("klevertje", nl.hospimc.item.KlevertjeItem::new, new Item.Properties().stacksTo(64));
 
+    /** Call loot: unpaid invoices (euros once you're home) and case reports (XP at the Study Desk). */
+    public static final Item ERELOONNOTA = register("ereloonnota", nl.hospimc.item.EreloonnotaItem::new, new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
+    public static final Item CASUSVERSLAG = register("casusverslag", p -> new ResourceItem(p, 40), new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    /** Teleport home: a 10 s wait for the ambulance, blocked on calls, 10 min cooldown. */
+    public static final Item AMBULANCE_PRESCRIPTION = register("ambulance_prescription", nl.hospimc.item.AmbulancePrescriptionItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
     // ── Blocks ──
     public static final Item RECEPTION_DESK = blockItem(ModBlocks.RECEPTION_DESK, Rarity.RARE);
     public static final Item SUPPLY_CRATE = blockItem(ModBlocks.SUPPLY_CRATE, Rarity.UNCOMMON);
     public static final Item STUDY_DESK = blockItem(ModBlocks.STUDY_DESK, Rarity.UNCOMMON);
+    public static final Item SPOEDBORD = blockItem(ModBlocks.SPOEDBORD, Rarity.UNCOMMON);
+    public static final Item AUTOPSY_TABLE = blockItem(ModBlocks.AUTOPSY_TABLE, Rarity.RARE);
     public static final Item IV_POLE = blockItem(ModBlocks.IV_POLE, Rarity.UNCOMMON);
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);

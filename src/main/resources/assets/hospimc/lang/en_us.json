@@ -128,5 +128,10 @@
   "item.hospimc.huismiddeltje": "Grootmoeders Huismiddeltje",
   "item.hospimc.bedpan": "Volle Bedpan",
   "key.hospimc.menu": "Open Het Dossier (Med-bro menu)",
-  "key.category.hospimc.main": "Med-bro Simulator"
+  "key.category.hospimc.main": "Med-bro Simulator",
+  "block.hospimc.spoedbord": "Spoedbord",
+  "item.hospimc.ereloonnota": "Ereloonnota",
+  "item.hospimc.ambulance_prescription": "Voorschrift Liggend Vervoer",
+  "item.hospimc.casusverslag": "Casusverslag",
+  "block.hospimc.autopsy_table": "Autopsy Table (Pathology)"
 }
