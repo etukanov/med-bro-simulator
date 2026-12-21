@@ -80,7 +80,7 @@ public final class Calls {
     private static final String OF_TAG = "hospimc_callof_";
     public static final String BOSS_TAG = "hospimc_callboss";
     public static final String CHASER_TAG = "hospimc_chaser";
-    public static final int ZONE_RADIUS = 40;
+    public static final int ZONE_RADIUS = 40, DUNGEON_RADIUS = 64;
     private static final int FIGHT_TIME_LIMIT = 20 * 60 * 20;       // 20 minutes once the fight starts
     private static final int OFFLINE_LIMIT = 20 * 60 * 5;           // everybody gone for 5 minutes = call over
     private static final int OFFER_COUNT = 3;
@@ -93,7 +93,9 @@ public final class Calls {
         GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.2, 1.2, 2, 2, 2, 1, 25, 10),
         GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 1.6, 1.5, 5, 3, 4, 2, 60, 25),
         ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 2.4, 2.0, 8, 3, 7, 3, 120, 50),
-        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 3.5, 2.6, 12, 4, 12, 5, 250, 100);
+        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 3.5, 2.6, 12, 4, 12, 5, 250, 100),
+        /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
+        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 4.5, 3.2, 16, 4, 20, 8, 600, 200);
 
         public final String displayName, meaning;
         public final ChatFormatting color;
@@ -150,6 +152,60 @@ public final class Calls {
         }
     }
 
+    /**
+     * Structure calls ("dungeons"): endgame calls into a real structure, each with its own patients, mini-boss and theme.
+     * Always Code Zwart. They need a Spoedarts (TODO room levels: Emergency level III) and a huisarts/specialist on the team.
+     */
+    public enum Dungeon {
+        PRIVEKLINIEK("Privékliniek", "Woodland mansion", net.minecraft.world.level.levelgen.structure.BuiltinStructures.WOODLAND_MANSION, Level.OVERWORLD,
+                "Rich patients, rich invoices. Triple ereloonsupplement energy.", 100,
+                () -> List.of(EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.WITCH, EntityTypes.ZOMBIE_VILLAGER),
+                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 450, 14, 16, () -> Items.EMERALD, 1)),
+        BRANDWONDENCENTRUM("Brandwondencentrum", "Nether fortress", net.minecraft.world.level.levelgen.structure.BuiltinStructures.FORTRESS, Level.NETHER,
+                "The burns unit. Everything is on fire, including the paperwork.", 60,
+                () -> List.of(EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.MAGMA_CUBE, EntityTypes.PIGLIN_BRUTE),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 500, 15, 16, () -> Items.BLAZE_ROD, 1)),
+        PSYCHIATRIE("Psychiatrie", "Ancient city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY, Level.OVERWORLD,
+                "The closed ward. Keep your voice down, or the head nurse comes.", 80,
+                () -> List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER),
+                new Boss(() -> EntityTypes.WARDEN, "The Head Nurse of the Closed Ward", "\"SHHHHH. Visiting hours are OVER.\"", 600, 30, 10, null, 0)),
+        HYPERBARE_GENEESKUNDE("Hyperbare geneeskunde", "Ocean monument", net.minecraft.world.level.levelgen.structure.BuiltinStructures.OCEAN_MONUMENT, Level.OVERWORLD,
+                "Diving medicine. Bring water breathing and a sense of humour.", 70,
+                () -> List.of(EntityTypes.DROWNED, EntityTypes.DROWNED, EntityTypes.GUARDIAN),
+                new Boss(() -> EntityTypes.ELDER_GUARDIAN, "The Decompression Chamber", "\"Ascend slowly. Or don't. I'm not your mother.\"", 450, 12, 14, null, 0)),
+        FARMALOBBY("Farmalobby", "Pillager outpost", net.minecraft.world.level.levelgen.structure.BuiltinStructures.PILLAGER_OUTPOST, Level.OVERWORLD,
+                "Pharma reps with free pens, free lunches and a crossbow.", 60,
+                () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
+                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 450, 16, 14, null, 0)),
+        PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
+                "The ultimate call. Comfort care for the end of the world.", 150,
+                () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "Magere Hein", "\"Don't worry. I've already filled in the death certificate.\"", 700, 16, 18, () -> Items.NETHERITE_HOE, 3));
+
+        public final String displayName, where, description;
+        public final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure;
+        public final net.minecraft.resources.ResourceKey<Level> dimension;
+        public final int rewardPct;
+        final Supplier<List<EntityType<? extends Mob>>> pool;
+        public final Boss boss;
+
+        Dungeon(String displayName, String where, net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure,
+                net.minecraft.resources.ResourceKey<Level> dimension, String description, int rewardPct, Supplier<List<EntityType<? extends Mob>>> pool, Boss boss) {
+            this.displayName = displayName;
+            this.where = where;
+            this.structure = structure;
+            this.dimension = dimension;
+            this.description = description;
+            this.rewardPct = rewardPct;
+            this.pool = pool;
+            this.boss = boss;
+        }
+
+        public String dimensionName() {
+            return dimension == Level.NETHER ? "the Nether" : dimension == Level.END ? "the End" : "the overworld";
+        }
+    }
+
     /** A call's mini-boss. power: 0 = none, 1 = summons interns at half health, 2 = throws de Boron, 3 = both. */
     public record Boss(Supplier<EntityType<? extends Mob>> type, String name, String quote, double hp, double damage, double armor,
                        Supplier<Item> held, int power) {}
@@ -171,7 +227,15 @@ public final class Calls {
     private static final Boss EXAM_WEEK_BOSS = new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boron", "\"This will be on the exam.\"", 0, 0, 0, () -> ModItems.DE_BORON, 2);
 
     /** One call on the board. The exact zone is rolled when somebody takes it. */
-    public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing) {}
+    public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon) {
+        Offer(Triage triage, Modifier modifier, Boss boss, int bearing) { this(triage, modifier, boss, bearing, null); }
+
+        public String title() { return dungeon == null ? triage.label() : "☠ " + dungeon.displayName.toUpperCase(java.util.Locale.ROOT) + " (Code Zwart)"; }
+
+        public String twist() { return dungeon == null ? modifier.displayName : dungeon.displayName + " (" + dungeon.where + ")"; }
+
+        public int rewardPct() { return modifier.rewardPct + (dungeon == null ? 0 : dungeon.rewardPct); }
+    }
 
     public enum Stage { TRAVEL, FIGHT, BOSS, EXTRACT }
 
@@ -180,6 +244,7 @@ public final class Calls {
         final UUID hospital;
         final Offer offer;
         final BlockPos zone;
+        final net.minecraft.resources.ResourceKey<Level> dim;
         final Set<UUID> party = new LinkedHashSet<>();
         final Set<UUID> extracted = new HashSet<>();
         final Map<UUID, ServerBossEvent> bars = new HashMap<>();
@@ -192,17 +257,23 @@ public final class Calls {
         long nextChaser;
         ServerBossEvent bossBar;
 
-        Active(UUID hospital, Offer offer, BlockPos zone) {
+        Active(UUID hospital, Offer offer, BlockPos zone, net.minecraft.resources.ResourceKey<Level> dim) {
             this.hospital = hospital;
             this.offer = offer;
             this.zone = zone;
+            this.dim = dim;
         }
+
+        int radius() { return offer.dungeon == null ? ZONE_RADIUS : DUNGEON_RADIUS; }
+
+        int timeLimit() { return offer.dungeon == null ? FIGHT_TIME_LIMIT : FIGHT_TIME_LIMIT * 3 / 2; }
 
         int killsNeeded() {
             return offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? offer.triage.kills * 3 / 2 : offer.triage.kills;
         }
 
         Boss bossSpec() {
+            if (offer.dungeon != null) return offer.dungeon.boss;
             if (offer.modifier == Modifier.EXAM_WEEK && offer.boss.power < 2) {
                 Boss b = offer.boss;
                 return new Boss(b.type, b.name, b.quote, b.hp, b.damage, b.armor, b.held, b.power | 2);
@@ -244,12 +315,16 @@ public final class Calls {
             int top = er ? topTriage(hospital) : Math.min(topTriage(hospital), MAX_BASIC.ordinal());
             for (int i = 0; i < OFFER_COUNT; i++) {
                 // Mostly calls you can take; sometimes one tier above, as a "not yet" teaser.
-                int t = Math.max(0, Math.min(Triage.values().length - 1, r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
+                int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
                 if (!er) t = Math.min(t, MAX_BASIC.ordinal() + 1);   // the teaser shows what a Spoedarts would unlock
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.values()[1 + r.nextInt(Modifier.values().length - 1)];
                 List<Boss> bosses = BOSSES.get(triage);
                 list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
+            }
+            if (er && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
+                Dungeon d = Dungeon.values()[r.nextInt(Dungeon.values().length)];
+                list.add(new Offer(Triage.ZWART, Modifier.NONE, d.boss, 0, d));
             }
             OFFERS.put(hospital, list);
             OFFER_DAY.put(hospital, day);
@@ -260,19 +335,28 @@ public final class Calls {
 
     public static void rerollOffers(UUID hospital) { OFFERS.remove(hospital); }
 
+    /** Structure calls need a huisarts or specialist (rank tier 5) on the team. */
+    public static final int DUNGEON_RANK_TIER = 5;
+
+    private static int topRankTier(UUID hospital) {
+        int best = 0;
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (Claims.isMember(p, hospital)) best = Math.max(best, Career.rank(p).tier);
+        return best;
+    }
+
     /** The best triage any online member of this hospital may take. */
     private static int topTriage(UUID hospital) {
         int best = 0;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (!Claims.isMember(p, hospital)) continue;
-            for (Triage t : Triage.values()) if (Career.rank(p).tier >= t.minRankTier) best = Math.max(best, t.ordinal());
+            for (Triage t : Triage.values()) if (t != Triage.ZWART && Career.rank(p).tier >= t.minRankTier) best = Math.max(best, t.ordinal());
         }
         return best;
     }
 
     /** Calls with a modifier, or Oranje and Rood: they need a Spoedarts. */
     public static boolean isSpecialised(Offer o) {
-        return o.modifier != Modifier.NONE || o.triage.ordinal() > MAX_BASIC.ordinal();
+        return o.dungeon != null || o.modifier != Modifier.NONE || o.triage.ordinal() > MAX_BASIC.ordinal();
     }
 
     /** The Spoedarts comes with a working Emergency Department. */
@@ -297,6 +381,7 @@ public final class Calls {
         if (!h.equals(Claims.ownerAt(p.level(), p.blockPosition()))) return "Calls are taken from a Spoedbord inside your own hospital.";
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
         if (CALLS.containsKey(h)) return "Your hospital is already on a call. Finish it (or /call abandon) first.";
+        if (o.dungeon != null && Career.rank(p).tier < DUNGEON_RANK_TIER) return "Code Zwart: only a huisarts or specialist can lead a structure call.";
         if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Build a working "
                 + Rooms.Room.EMERGENCY.displayName + " first.";
         if (Career.rank(p).tier < o.triage.minRankTier) return "Too dangerous for a " + Career.rank(p).displayName + ". "
@@ -314,29 +399,48 @@ public final class Calls {
         UUID h = Claims.hospitalOf(p);
         ServerLevel level = server.overworld();
         BlockPos core = Claims.coreOf(h).pos();
-        BlockPos zone = pickZone(level, core, o);
+        BlockPos zone = o.dungeon == null ? pickZone(level, core, o) : findDungeon(core, o.dungeon);
         if (zone == null) {
-            p.sendOverlayMessage(Component.literal("Dispatch couldn't find the address (only ocean out there?). Try another call.").withStyle(ChatFormatting.RED));
+            p.sendOverlayMessage(Component.literal(o.dungeon == null ? "Dispatch couldn't find the address (only ocean out there?). Try another call."
+                    : "Dispatch couldn't find a " + o.dungeon.where + " anywhere near. Try another call.").withStyle(ChatFormatting.RED));
             return false;
         }
-        Active a = new Active(h, o, zone);
+        Active a = new Active(h, o, zone, o.dungeon == null ? Level.OVERWORLD : o.dungeon.dimension);
         a.party.add(p.getUUID());
         for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
         CALLS.put(h, a);
         OFFERS.getOrDefault(h, new ArrayList<>()).remove(o);
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
         for (ServerPlayer m : partyOnline(a)) {
-            m.sendSystemMessage(Component.literal("━━━ " + o.triage.label() + " ━━━").withStyle(o.triage.color, ChatFormatting.BOLD));
-            m.sendSystemMessage(Component.literal("📟 " + o.modifier.displayName + ": " + o.modifier.description).withStyle(ChatFormatting.GRAY));
-            m.sendSystemMessage(Component.literal("📍 Address: X " + zone.getX() + ", Z " + zone.getZ() + " (" + distanceText(m, zone) + "). Follow the smoke.")
+            m.sendSystemMessage(Component.literal("━━━ " + o.title() + " ━━━").withStyle(o.triage.color, ChatFormatting.BOLD));
+            m.sendSystemMessage(Component.literal("📟 " + o.twist() + ": " + (o.dungeon == null ? o.modifier.description : o.dungeon.description)).withStyle(ChatFormatting.GRAY));
+            m.sendSystemMessage(Component.literal("📍 Address: X " + zone.getX() + ", Z " + zone.getZ()
+                    + (a.dim == Level.OVERWORLD ? " (" + distanceText(m, zone) + "). Follow the smoke." : " in " + o.dungeon.dimensionName() + ". Follow the smoke once you're there."))
                     .withStyle(ChatFormatting.AQUA));
             m.sendSystemMessage(Component.literal("Everything you earn out there is loot you must carry home. Die, and it's on the floor for whoever finds it.")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-            title(m, Component.literal("🚑 " + o.triage.displayName.toUpperCase(java.util.Locale.ROOT) + " CALL").withStyle(o.triage.color),
-                    Component.literal(o.modifier.displayName).withStyle(ChatFormatting.GRAY));
+            title(m, Component.literal(o.dungeon == null ? "🚑 " + o.triage.displayName.toUpperCase(java.util.Locale.ROOT) + " CALL" : "☠ CODE ZWART").withStyle(o.triage.color),
+                    Component.literal(o.twist()).withStyle(ChatFormatting.GRAY));
         }
         HospiMC.LOGGER.info("{} took a {} call ({}) at {}", p.getPlainTextName(), o.triage, o.modifier, zone);
         return true;
+    }
+
+    /** The nearest structure of this dungeon's kind, in its dimension (Nether: measured from your hospital / 8; End: from the main island). */
+    private static BlockPos findDungeon(BlockPos core, Dungeon d) {
+        ServerLevel level = server.getLevel(d.dimension);
+        if (level == null) return null;
+        BlockPos from = d.dimension == Level.NETHER ? new BlockPos(core.getX() / 8, 64, core.getZ() / 8)
+                : d.dimension == Level.END ? new BlockPos(0, 64, 0) : core;
+        var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(d.structure);
+        if (holder.isEmpty()) return null;
+        BlockPos found = level.findNearestMapStructure(net.minecraft.core.HolderSet.direct(holder.get()), from, 100, false);
+        if (found == null) return null;
+        // Structure starts are given at y 0: use the surface for the smoke (ancient cities: deep down, so take the player's floor later).
+        if (d == Dungeon.PSYCHIATRIE) return new BlockPos(found.getX(), -40, found.getZ());
+        if (d.dimension == Level.NETHER) return new BlockPos(found.getX(), 70, found.getZ());
+        level.getChunk(found.getX() >> 4, found.getZ() >> 4);
+        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, found);
     }
 
     private static BlockPos pickZone(ServerLevel level, BlockPos core, Offer o) {
@@ -383,7 +487,8 @@ public final class Calls {
             }
             if (!byPlayer) return;
             if (entity.entityTags().contains(CHASER_TAG)) { chaserLoot(level, entity); return; }
-            callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, (ServerPlayer) source.getEntity());
+            callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, (ServerPlayer) source.getEntity(),
+                    a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct);
             if (a != null && a.stage == Stage.FIGHT) a.kills++;
         });
 
@@ -414,8 +519,8 @@ public final class Calls {
     }
 
     /** A patient treated on a call: much better loot than a random mob in the wild. */
-    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer) {
-        float bonus = 1f + mod.rewardPct / 100f;
+    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int dungeonPct) {
+        float bonus = 1f + (mod.rewardPct + dungeonPct) / 100f;
         float notaChance = 0.30f * bonus * (isHuisarts(killer) ? 1f + HUISBEZOEK_NOTA_PCT / 100f : 1f);
         chance(level, e, notaChance, ModItems.ERELOONNOTA, 1, notaChance > 1f ? 2 : 1);
         chance(level, e, 0.12f * bonus, ModItems.CASUSVERSLAG, 1, 1);
@@ -438,20 +543,28 @@ public final class Calls {
             level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("💀 " + boss.getName().getString() + " met an unfortunate accident.").withStyle(ChatFormatting.GRAY), false);
         }
         Triage t = a.offer.triage;
-        float bonus = 1f + a.offer.modifier.rewardPct / 100f;
+        float bonus = 1f + a.offer.rewardPct() / 100f;
         RandomSource r = level.getRandom();
         pop(level, boss, ModItems.ERELOONNOTA, Math.round(t.bossNotas * bonus));
         pop(level, boss, ModItems.CASUSVERSLAG, t.bossReports);
         pop(level, boss, ModItems.PATIENT_FILE, 1 + t.ordinal());
-        if (t.ordinal() >= Triage.ORANJE.ordinal() && r.nextFloat() < 0.35f) pop(level, boss, ModItems.TRAINING_POSITION, 1);
+        if (t.ordinal() >= Triage.ORANJE.ordinal() && t != Triage.ZWART && r.nextFloat() < 0.35f) pop(level, boss, ModItems.TRAINING_POSITION, 1);
         if (t == Triage.ROOD && r.nextFloat() < 0.20f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
         if (a.bossSpec().power >= 2) pop(level, boss, ModItems.DE_BORON, 2);
+        if (a.offer.dungeon != null) {
+            // The best loot in the game: ultimate weapons (each still only usable by its own class) and key items.
+            List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.DOCTORS_BAG);
+            if (r.nextFloat() < 0.15f) pop(level, boss, ultimates.get(r.nextInt(ultimates.size())), 1);
+            if (r.nextFloat() < 0.40f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
+            pop(level, boss, ModItems.TRAINING_POSITION, 1);
+            pop(level, boss, ModItems.ADRENALINE, 2 + r.nextInt(3));
+        }
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, boss.getX(), boss.getY() + 1, boss.getZ(), 40, 0.6, 1, 0.6, 0.3);
 
         a.stage = Stage.EXTRACT;
-        a.nextChaser = level.getGameTime() + 20 * 25;
+        a.nextChaser = server.overworld().getGameTime() + 20 * 25;
         for (ServerPlayer m : partyOnline(a)) {
-            title(m, Component.literal("CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
+            title(m, Component.literal(a.offer.dungeon != null ? "CODE ZWART CLEARED" : "CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                     Component.literal("Grab the loot and get home alive").withStyle(ChatFormatting.YELLOW));
             m.sendSystemMessage(Component.literal("✔ " + a.bossSpec().name + " is down. Pick up the loot and bring it to " + Hospital.name(a.hospital)
                     + ". Nothing counts until you're home.").withStyle(ChatFormatting.GREEN));
@@ -460,7 +573,7 @@ public final class Calls {
         int fuzz = 64;
         int ax = Math.round(a.zone.getX() / (float) fuzz) * fuzz, az = Math.round(a.zone.getZ() / (float) fuzz) * fuzz;
         level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("📡 Police scanner: a team from " + Hospital.name(a.hospital)
-                + " just cleared a " + t.displayName + " call near X " + ax + ", Z " + az + " and is carrying the loot home...").withStyle(ChatFormatting.GOLD), false);
+                + " just cleared a " + (a.offer.dungeon != null ? a.offer.dungeon.displayName + " call (Code Zwart!)" : t.displayName + " call") + " near X " + ax + ", Z " + az + " and is carrying the loot home...").withStyle(ChatFormatting.GOLD), false);
     }
 
     private static void onPartyDeath(ServerPlayer p) {
@@ -482,8 +595,10 @@ public final class Calls {
 
     public static void tick(MinecraftServer s) {
         if (CALLS.isEmpty() || s.getTickCount() % 20 != 0) return;
-        ServerLevel level = s.overworld();
-        for (Active a : List.copyOf(CALLS.values())) tickCall(level, a);
+        for (Active a : List.copyOf(CALLS.values())) {
+            ServerLevel level = s.getLevel(a.dim);
+            if (level != null) tickCall(level, a);
+        }
     }
 
     private static void tickCall(ServerLevel level, Active a) {
@@ -509,7 +624,8 @@ public final class Calls {
 
         // Smoke signal over the address, so you can find it.
         if (a.stage != Stage.EXTRACT && level.isLoaded(a.zone)) {
-            level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, a.zone.getX() + 0.5, a.zone.getY() + 1, a.zone.getZ() + 0.5, 4, 0.3, 2, 0.3, 0.02);
+            if (a.dim != Level.OVERWORLD || a.offer.dungeon != Dungeon.PSYCHIATRIE)
+                level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, a.zone.getX() + 0.5, a.zone.getY() + 1, a.zone.getZ() + 0.5, 4, 0.3, 2, 0.3, 0.02);
         }
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
@@ -525,28 +641,30 @@ public final class Calls {
                 zoneEffects(a, inZone);
                 if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.isEmpty() ? online.getFirst() : inZone.getFirst());
                 else if (!inZone.isEmpty()) waves(level, a, inZone);
-                if (now - a.fightStart > FIGHT_TIME_LIMIT) end(a, "📟 Call timed out. The patients went to the hospital across the street.", ChatFormatting.RED);
+                if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The patients went to the hospital across the street.", ChatFormatting.RED);
             }
             case BOSS -> {
                 zoneEffects(a, inZone);
                 tickBoss(level, a, online);
-                if (now - a.fightStart > FIGHT_TIME_LIMIT) end(a, "📟 Call timed out. The mini-boss filed a complaint and left.", ChatFormatting.RED);
+                if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The mini-boss filed a complaint and left.", ChatFormatting.RED);
             }
             case EXTRACT -> {
                 for (ServerPlayer p : online) {
                     if (a.extracted.contains(p.getUUID())) continue;
                     if (isHome(p, a.hospital)) extract(p, a);
                 }
-                chasers(level, a, online);
+                chasers(a, online);
                 if (a.party.stream().allMatch(a.extracted::contains)) end(a, null, null);
             }
         }
         if (CALLS.get(a.hospital) == a) updateBars(a);
     }
 
+    /** Within the zone's radius, horizontally (structures are tall, ancient cities deep), in the zone's dimension. */
     private static boolean inZone(ServerPlayer p, Active a) {
-        return p.level().dimension() == Level.OVERWORLD && !p.isSpectator()
-                && p.distanceToSqr(a.zone.getX() + 0.5, a.zone.getY(), a.zone.getZ() + 0.5) < ZONE_RADIUS * ZONE_RADIUS;
+        if (p.level().dimension() != a.dim || p.isSpectator()) return false;
+        double dx = p.getX() - a.zone.getX() - 0.5, dz = p.getZ() - a.zone.getZ() - 0.5;
+        return dx * dx + dz * dz < a.radius() * a.radius();
     }
 
     public static boolean isHome(ServerPlayer p, UUID hospital) {
@@ -555,6 +673,8 @@ public final class Calls {
 
     private static void zoneEffects(Active a, List<ServerPlayer> inZone) {
         for (ServerPlayer p : inZone) {
+            if (a.offer.dungeon == Dungeon.PSYCHIATRIE) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false));
+            if (a.offer.dungeon == Dungeon.BRANDWONDENCENTRUM && p.getRandom().nextFloat() < 0.15f && !p.hasEffect(MobEffects.FIRE_RESISTANCE)) p.igniteForSeconds(3);
             switch (a.offer.modifier) {
                 case STRIKE_DAY -> p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, true));
                 case POWER_OUTAGE -> p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false));
@@ -564,6 +684,7 @@ public final class Calls {
     }
 
     private static List<EntityType<? extends Mob>> pool(Active a) {
+        if (a.offer.dungeon != null) return a.offer.dungeon.pool.get();
         if (a.offer.modifier == Modifier.PEDIATRIC_OUTBREAK) return List.of(EntityTypes.ZOMBIE);
         List<EntityType<? extends Mob>> l = new ArrayList<>(List.of(EntityTypes.ZOMBIE, EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.HUSK));
         if (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION) l.addAll(List.of(EntityTypes.SILVERFISH, EntityTypes.SILVERFISH));
@@ -577,7 +698,7 @@ public final class Calls {
         int every = a.offer.modifier == Modifier.FULL_MOON ? 3 : 6;
         if ((level.getGameTime() / 20) % every != 0) return;
         int cap = 5 + a.offer.triage.ordinal() * 2 + (a.offer.modifier == Modifier.FULL_MOON ? 4 : 0);
-        int alive = level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(ZONE_RADIUS + 24),
+        int alive = level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 24, 256, a.radius() + 24),
                 m -> m.isAlive() && m.entityTags().contains(OF_TAG + a.hospital)).size();
         if (alive >= cap) return;
         RandomSource r = level.getRandom();
@@ -585,7 +706,7 @@ public final class Calls {
         List<EntityType<? extends Mob>> pool = pool(a);
         for (int i = 0; i < n; i++) {
             ServerPlayer target = inZone.get(r.nextInt(inZone.size()));
-            BlockPos pos = Spawning.surfaceNear(level, target.blockPosition(), 10, 20);
+            BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, target.blockPosition(), 10, 20) : spotNear(level, target.blockPosition(), 8, 16);
             if (pos == null) continue;
             Mob mob = pool.get(r.nextInt(pool.size())).create(level, EntitySpawnReason.EVENT);
             if (mob == null) continue;
@@ -614,6 +735,30 @@ public final class Calls {
         if (Rooms.active(a.hospital, Rooms.Room.RADIOLOGY)) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 5, 0, false, false));
     }
 
+    /**
+     * A spawn spot near center at about the same height: on a solid floor or in water, with room above.
+     * For structure calls (caves, Nether, underwater), where the surface is the wrong place.
+     */
+    static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) {
+        RandomSource r = level.getRandom();
+        for (int i = 0; i < 16; i++) {
+            double ang = r.nextDouble() * Math.PI * 2;
+            int d = min + r.nextInt(Math.max(1, max - min + 1));
+            int x = center.getX() + (int) Math.round(Math.cos(ang) * d), z = center.getZ() + (int) Math.round(Math.sin(ang) * d);
+            for (int dy = 4; dy >= -6; dy--) {
+                BlockPos pos = new BlockPos(x, center.getY() + dy, z);
+                if (!level.isLoaded(pos)) break;
+                var at = level.getBlockState(pos);
+                var above = level.getBlockState(pos.above());
+                boolean free = (at.isAir() || at.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && at.getCollisionShape(level, pos).isEmpty())
+                        && (above.isAir() || above.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && above.getCollisionShape(level, pos.above()).isEmpty());
+                boolean floor = level.getBlockState(pos.below()).isSolidRender() || at.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
+                if (free && floor && at.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) == false) return pos;
+            }
+        }
+        return null;
+    }
+
     private static void scale(Mob mob, Holder<Attribute> attr, double factor) {
         AttributeInstance a = mob.getAttribute(attr);
         if (a != null) a.setBaseValue(a.getBaseValue() * factor);
@@ -631,7 +776,7 @@ public final class Calls {
 
     private static void spawnBoss(ServerLevel level, Active a, ServerPlayer near) {
         Boss spec = a.bossSpec();
-        BlockPos pos = Spawning.surfaceNear(level, near.blockPosition(), 6, 12);
+        BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : spotNear(level, near.blockPosition(), 5, 10);
         if (pos == null) pos = near.blockPosition();
         double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (1 + 0.25 * Math.max(0, partyOnline(a).size() - 1));
         Mob boss = Spawning.spawn(level, spec.type.get(), pos, spec.name, hp, TAG);
@@ -688,7 +833,7 @@ public final class Calls {
             a.bossEnraged = true;
             boss.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 60, 0));
             for (int i = 0; i < 2 + a.offer.triage.ordinal() / 2; i++) {
-                BlockPos pos = Spawning.surfaceNear(level, boss.blockPosition(), 2, 5);
+                BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, boss.blockPosition(), 2, 5) : spotNear(level, boss.blockPosition(), 2, 5);
                 if (pos == null) continue;
                 Mob intern = Spawning.spawn(level, EntityTypes.ZOMBIE, pos, "Overworked Intern", 16 * a.offer.triage.hpMult, TAG);
                 if (intern == null) continue;
@@ -713,20 +858,21 @@ public final class Calls {
     }
 
     /** On the way home, ambulance chasers come for the loot. */
-    private static void chasers(ServerLevel level, Active a, List<ServerPlayer> online) {
-        long now = level.getGameTime();
+    private static void chasers(Active a, List<ServerPlayer> online) {
+        long now = server.overworld().getGameTime();
         if (now < a.nextChaser) return;
         boolean lawyers = a.offer.modifier == Modifier.LAWYERS_ON_SITE;
-        RandomSource r = level.getRandom();
+        RandomSource r = server.overworld().getRandom();
         a.nextChaser = now + 20L * ((lawyers ? 25 : 45) + r.nextInt(20));
         String[] names = {"Ambulance Chaser", "Malpractice Lawyer", "Rival Hospital Intern", "Debt Collector", "Insurance Fraud Investigator"};
         for (ServerPlayer p : online) {
-            if (a.extracted.contains(p.getUUID()) || isHome(p, a.hospital) || p.isCreative() || p.isSpectator() || p.level() != level) continue;
+            if (a.extracted.contains(p.getUUID()) || isHome(p, a.hospital) || p.isCreative() || p.isSpectator()) continue;
+            ServerLevel level = p.level();
             int n = 1 + a.offer.triage.ordinal() / 2 + (lawyers ? 1 : 0);
             for (int i = 0; i < n; i++) {
-                BlockPos pos = Spawning.surfaceNear(level, p.blockPosition(), 12, 20);
+                BlockPos pos = level.dimension() == Level.OVERWORLD ? Spawning.surfaceNear(level, p.blockPosition(), 12, 20) : spotNear(level, p.blockPosition(), 10, 18);
                 if (pos == null) continue;
-                EntityType<? extends Mob> type = a.offer.triage == Triage.ROOD && r.nextBoolean() ? EntityTypes.VINDICATOR : EntityTypes.PILLAGER;
+                EntityType<? extends Mob> type = a.offer.triage.ordinal() >= Triage.ROOD.ordinal() && r.nextBoolean() ? EntityTypes.VINDICATOR : EntityTypes.PILLAGER;
                 Mob m = Spawning.spawn(level, type, pos, names[r.nextInt(names.length)], 24 * a.offer.triage.hpMult, CHASER_TAG);
                 if (m == null) continue;
                 add(m, Attributes.ARMOR, a.offer.triage.armorBonus);
@@ -755,7 +901,7 @@ public final class Calls {
     private static void extract(ServerPlayer p, Active a) {
         a.extracted.add(p.getUUID());
         int notas = cashNotas(p);
-        int base = a.offer.triage.extractEuros * (100 + a.offer.modifier.rewardPct) / 100;
+        int base = a.offer.triage.extractEuros * (100 + a.offer.rewardPct()) / 100;
         boolean huisbezoek = isHuisarts(p);
         if (huisbezoek) base = base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100;
         int extra = Wallet.supplement(p, base);
@@ -808,8 +954,9 @@ public final class Calls {
         removeBars(a);
         if (msg != null) for (ServerPlayer p : partyOnline(a)) p.sendSystemMessage(Component.literal(msg).withStyle(color));
         // Leftover patients go home; the boss storms off.
-        ServerLevel level = server.overworld();
-        for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(ZONE_RADIUS + 64),
+        ServerLevel level = server.getLevel(a.dim);
+        if (level == null) return;
+        for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 64, 256, a.radius() + 64),
                 m -> m.entityTags().contains(OF_TAG + a.hospital) && !m.entityTags().contains(CHASER_TAG))) m.discard();
     }
 
@@ -841,20 +988,20 @@ public final class Calls {
             float progress;
             switch (a.stage) {
                 case TRAVEL -> {
-                    text = "🚑 " + a.offer.triage.displayName + " call: " + a.offer.modifier.displayName + " — " + distanceText(p, a.zone);
+                    text = (a.offer.dungeon != null ? "☠ Code Zwart: " : "🚑 " + a.offer.triage.displayName + " call: ") + a.offer.twist() + " — " + zoneText(p, a);
                     progress = 1f;
                 }
                 case FIGHT -> {
-                    text = "🚨 Patients treated: " + a.kills + "/" + a.killsNeeded() + (inZone(p, a) ? "" : " — get back to the zone! " + distanceText(p, a.zone));
+                    text = "🚨 Patients treated: " + a.kills + "/" + a.killsNeeded() + (inZone(p, a) ? "" : " — get back to the zone! " + zoneText(p, a));
                     progress = Math.min(1f, a.kills / (float) a.killsNeeded());
                 }
                 case BOSS -> {
-                    text = "☠ Mini-boss: " + a.bossSpec().name + (inZone(p, a) ? "" : " — " + distanceText(p, a.zone));
+                    text = "☠ Mini-boss: " + a.bossSpec().name + (inZone(p, a) ? "" : " — " + zoneText(p, a));
                     progress = 1f;
                 }
                 default -> {
                     GlobalPos core = Claims.coreOf(a.hospital);
-                    text = "🏥 Bring the loot home! " + (core == null ? "" : distanceText(p, core.pos()));
+                    text = "🏥 Bring the loot home! " + (core == null ? "" : p.level().dimension() != core.dimension() ? "(back to the overworld first)" : distanceText(p, core.pos()));
                     double total = core == null ? 1 : Math.max(1, Math.sqrt(a.zone.distSqr(core.pos())));
                     double left = core == null ? 0 : Math.sqrt(p.blockPosition().distSqr(core.pos()));
                     progress = (float) Math.max(0, Math.min(1, 1 - left / total));
@@ -864,6 +1011,11 @@ public final class Calls {
             bar.setProgress(progress);
             if (!bar.getPlayers().contains(p)) bar.addPlayer(p);
         }
+    }
+
+    private static String zoneText(ServerPlayer p, Active a) {
+        if (p.level().dimension() != a.dim) return "in " + (a.offer.dungeon != null ? a.offer.dungeon.dimensionName() : "the overworld");
+        return distanceText(p, a.zone);
     }
 
     /** "230 m NE". Minecraft's north is -Z. */
@@ -898,12 +1050,12 @@ public final class Calls {
         Active a = h == null ? null : CALLS.get(h);
         if (a == null) return null;
         String where = switch (a.stage) {
-            case TRAVEL -> "on the way, " + distanceText(p, a.zone);
+            case TRAVEL -> "on the way, " + zoneText(p, a);
             case FIGHT -> a.kills + "/" + a.killsNeeded() + " patients treated";
             case BOSS -> "fighting " + a.bossSpec().name;
             case EXTRACT -> a.extracted.contains(p.getUUID()) ? "you're home; waiting for the rest" : "bring the loot home";
         };
-        return a.offer.triage.displayName + " call, " + a.offer.modifier.displayName + ": " + where;
+        return (a.offer.dungeon != null ? "Code Zwart" : a.offer.triage.displayName + " call") + ", " + a.offer.twist() + ": " + where;
     }
 
     private static void registerCommand(CommandDispatcher<CommandSourceStack> d) {
@@ -956,14 +1108,20 @@ public final class Calls {
         if (old != null) end(old, null, null);
         RandomSource r = p.getRandom();
         Modifier mod = Modifier.values()[r.nextInt(Modifier.values().length)];
-        List<Boss> bosses = BOSSES.get(t);
-        Offer o = new Offer(t, mod, bosses.get(r.nextInt(bosses.size())), 0);
+        Offer o;
+        if (t == Triage.ZWART) {
+            Dungeon d = Dungeon.values()[r.nextInt(Dungeon.values().length)];
+            o = new Offer(t, Modifier.NONE, d.boss, 0, d);
+        } else {
+            List<Boss> bosses = BOSSES.get(t);
+            o = new Offer(t, mod, bosses.get(r.nextInt(bosses.size())), 0);
+        }
         BlockPos zone = Spawning.surfaceNear(p.level(), p.blockPosition(), 30, 34);
         if (zone == null) zone = p.blockPosition();
-        Active a = new Active(h, o, zone);
+        Active a = new Active(h, o, zone, p.level().dimension());
         a.party.add(p.getUUID());
         CALLS.put(h, a);
-        p.sendSystemMessage(Component.literal("Test call: " + t.displayName + ", " + mod.displayName + ", boss " + o.boss.name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("Test call: " + t.displayName + ", " + o.twist() + ", boss " + o.boss.name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
         return true;
     }
 }

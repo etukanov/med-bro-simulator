@@ -356,6 +356,23 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 calls (no modifiers). With a working Emergency Department a **Spoedarts** takes post at the Spoedbord and
 hands out every call, up to Rood (your rank still decides what you may take).
 
+**Structure calls (Code Zwart).** The endgame: once a working Emergency Department has a Spoedarts and a
+huisarts or specialist is online, the board adds a fourth call each day that sends you into the nearest real
+structure of its kind. Code Zwart patients have ×4.5 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
+knockback resistance; mini-bosses have 450–700 health, armor toughness and Resistance I. The zone is 64 blocks
+around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
+Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
+In the Nether and the End you also have to get the loot back through a portal before you can extract.
+
+| Call | Structure | Theme | Mini-boss | Bonus |
+|---|---|---|---|---|
+| Privékliniek | Woodland mansion | rich patients: vindicators, pillagers, witches | The CEO of the Private Clinic (evoker) | +100% |
+| Brandwondencentrum | Nether fortress | you catch fire now and then; blazes, wither skeletons, brutes | The Head of the Burns Unit | +60% |
+| Psychiatrie | Ancient city | Darkness the whole time | The Head Nurse of the Closed Ward (a Warden) | +80% |
+| Hyperbare geneeskunde | Ocean monument | drowned and guardians | The Decompression Chamber (elder guardian) | +70% |
+| Farmalobby | Pillager outpost | pharma reps with crossbows | The Big Pharma CEO (ravager) | +60% |
+| Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
+
 **Department doctors.** NPCs that come free with a working department (one of each per hospital, so four at
 most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radioloog** (Radiology:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
@@ -370,8 +387,8 @@ Ereloonnota's from patients they kill on a call, to make up for the smaller erel
 on top of their usual drops.
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
-Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood>` (a test
-call 30 blocks away), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
+call 30 blocks away; zwart picks a random structure theme, without the structure), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 ## Night shift
 

@@ -23,7 +23,7 @@ import java.util.UUID;
 
 /** Spoedbord menu (one row): how calls work, today's calls, and the running call (click to abandon). */
 public class SpoedbordMenu extends ButtonMenu {
-    private static final int[] OFFER_COLS = {2, 4, 6};
+    private static final int[] OFFER_COLS = {2, 4, 6, 7};
     private final ServerPlayer viewer;
     private boolean confirmAbandon;
 
@@ -85,20 +85,28 @@ public class SpoedbordMenu extends ButtonMenu {
             case GEEL -> Items.GLOWSTONE_DUST;
             case ORANJE -> Items.BLAZE_POWDER;
             case ROOD -> Items.REDSTONE;
+            case ZWART -> Items.WITHER_SKELETON_SKULL;
         };
     }
 
     private ItemStack offerIcon(Calls.Offer o) {
         String why = Calls.takeBlocker(viewer, o);
         List<Component> lore = new ArrayList<>();
-        lore.add(line(o.modifier().displayName, ChatFormatting.WHITE));
-        lore.add(line(o.modifier().description, ChatFormatting.GRAY));
-        if (o.modifier().rewardPct > 0) lore.add(line("+" + o.modifier().rewardPct + "% on invoices and the extraction bonus", ChatFormatting.GOLD));
+        if (o.dungeon() != null) {
+            lore.add(line(o.dungeon().displayName + " (" + o.dungeon().where + ")", ChatFormatting.WHITE));
+            lore.add(line(o.dungeon().description, ChatFormatting.GRAY));
+            lore.add(line("Structure call: the nearest " + o.dungeon().where.toLowerCase(java.util.Locale.ROOT) + " in " + o.dungeon().dimensionName(), ChatFormatting.AQUA));
+            lore.add(line("Needs a huisarts or specialist to lead it", ChatFormatting.DARK_PURPLE));
+        } else {
+            lore.add(line(o.modifier().displayName, ChatFormatting.WHITE));
+            lore.add(line(o.modifier().description, ChatFormatting.GRAY));
+            lore.add(line("Where: " + o.triage().minDist + "-" + o.triage().maxDist + " blocks " + Calls.bearingText(o.bearing()), ChatFormatting.AQUA));
+        }
+        if (o.rewardPct() > 0) lore.add(line("+" + o.rewardPct() + "% on invoices and the extraction bonus", ChatFormatting.GOLD));
         lore.add(Component.empty());
-        lore.add(line("Where: " + o.triage().minDist + "-" + o.triage().maxDist + " blocks " + Calls.bearingText(o.bearing()), ChatFormatting.AQUA));
         lore.add(line("Patients to treat: " + o.triage().kills + ", then a mini-boss", ChatFormatting.GRAY));
         lore.add(line("Patients are " + Math.round(o.triage().hpMult * 100) + "% tough, hit " + Math.round(o.triage().dmgMult * 100) + "% as hard", ChatFormatting.GRAY));
-        lore.add(line("Extraction bonus: " + Wallet.format(o.triage().extractEuros * (100 + o.modifier().rewardPct) / 100)
+        lore.add(line("Extraction bonus: " + Wallet.format(o.triage().extractEuros * (100 + o.rewardPct()) / 100)
                 + " + " + o.triage().hospitalXp + " hospital XP", ChatFormatting.GOLD));
         if (Calls.isHuisarts(viewer)) lore.add(line("🏠 Huisbezoek bonus: +" + Calls.HUISBEZOEK_EXTRACT_PCT + "% extraction bonus, +"
                 + Calls.HUISBEZOEK_NOTA_PCT + "% invoice drops", ChatFormatting.DARK_GREEN));
@@ -111,7 +119,8 @@ public class SpoedbordMenu extends ButtonMenu {
         lore.add(line("Mini-boss loot: ~" + o.triage().bossNotas + " Ereloonnota's, " + o.triage().bossReports + " Casusverslagen", ChatFormatting.GOLD));
         lore.add(Component.empty());
         lore.add(why == null ? line("▶ Click to take the call (members within 16 blocks come along)", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
-        return icon(iconFor(o.triage()), Component.literal(o.triage().label()).withStyle(why == null ? o.triage().color : ChatFormatting.GRAY), lore, why == null);
+        if (o.dungeon() != null) lore.add(line("Loot: chance at an ultimate weapon and a RIZIV Number", ChatFormatting.LIGHT_PURPLE));
+        return icon(iconFor(o.triage()), Component.literal(o.title()).withStyle(why == null ? o.triage().color : ChatFormatting.GRAY), lore, why == null);
     }
 
     @Override
