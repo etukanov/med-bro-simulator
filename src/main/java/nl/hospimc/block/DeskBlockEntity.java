@@ -27,6 +27,9 @@ public class DeskBlockEntity extends BlockEntity {
         }
     };
 
+    /** Name from a renamed desk item, used when the praktijk is opened on this (still unbound) desk. */
+    public String pendingName;
+
     public DeskBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.DESK_ENTITY, pos, state);
     }
@@ -36,12 +39,15 @@ public class DeskBlockEntity extends BlockEntity {
         super.loadAdditional(in);
         storage.getItems().clear();
         ContainerHelper.loadAllItems(in, storage.getItems());
+        pendingName = in.getStringOr("pending_name", "");
+        if (pendingName.isEmpty()) pendingName = null;
     }
 
     @Override
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         ContainerHelper.saveAllItems(out, storage.getItems());
+        if (pendingName != null) out.putString("pending_name", pendingName);
     }
 
     @Override

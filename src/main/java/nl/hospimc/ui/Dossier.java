@@ -35,9 +35,10 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * "Het Dossier": the mod menu. Opens with the menu key (default H) anywhere, from a Study Desk, or from a Reception Desk.
- * Tabs: class tree, sub-specialties and hospital upgrades. Anyone can look anywhere, but things are only
- * unlocked at the right desk: exams, class switches and sub-specialties at your Study Desk, hospital upgrades
+ * The mod's two menus, both drawn by PanelScreen:
+ * "Het Dossier" (the med-bro menu: key Y, or a Study Desk) with the class tree and sub-specialty tabs, and the
+ * hospital menu (key U, or the Reception Desk / Receptionist) with the hospital upgrades and members tabs.
+ * Anyone can look anywhere, but things are only unlocked at the right desk: exams, class switches and sub-specialties at your Study Desk, hospital upgrades
  * at your Reception Desk. The server builds every page; the client (PanelScreen) only draws it.
  */
 public final class Dossier {
@@ -60,7 +61,11 @@ public final class Dossier {
         PayloadTypeRegistry.clientboundPlay().register(PanelData.TYPE, PanelData.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(PanelData.Action.TYPE, PanelData.Action.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(PanelData.Action.TYPE, (payload, ctx) -> handle(ctx.player(), payload.action()));
-        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> SESSIONS.remove(h.player.getUUID()));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> {
+            SESSIONS.remove(h.player.getUUID());
+            LAST_MEDBRO.remove(h.player.getUUID());
+            LAST_HOSPITAL.remove(h.player.getUUID());
+        });
     }
 
     /** Opens (or refreshes) the menu for a player. Returns false if their game can't show it (old mod version). */
@@ -72,7 +77,55 @@ public final class Dossier {
         return true;
     }
 
+    /** Tabs of the med-bro menu (Het Dossier); every other tab belongs to the hospital menu. */
+    private static boolean medbroTab(String tab) { return tab.equals("tree") || tab.equals("perks"); }
+
+    /** Last tab of each menu, so the keys reopen where you were. */
+    private static final Map<UUID, String> LAST_MEDBRO = new HashMap<>(), LAST_HOSPITAL = new HashMap<>();
+
+    /** Opens the hospital menu from anywhere (U key, /medbro hospital). False if the game can't show it. */
+    public static boolean openHospital(ServerPlayer p) {
+        return open(p, Source.POCKET, null, Claims.hospitalOf(p), LAST_HOSPITAL.getOrDefault(p.getUUID(), "hospital"));
+    }
+
+    /** Opens the med-bro menu (Het Dossier) from anywhere (Y key, /medbro menu). */
+    public static boolean openMedbro(ServerPlayer p) {
+        return open(p, Source.POCKET, null, Claims.hospitalOf(p), LAST_MEDBRO.getOrDefault(p.getUUID(), "tree"));
+    }
+
+    /**
+     * A fresh, unbound Reception Desk was right-clicked: ask "Do you want to open your own praktijk?".
+     * Returns false if the player's game can't show the menu.
+     */
+    public static boolean askFound(ServerPlayer p, BlockPos pos) {
+        return open(p, Source.RECEPTION_DESK, pos, null, "found");
+    }
+
+    private static PanelData foundPage(ServerPlayer p, Session s) {
+        String why = s.pos == null ? "No desk." : nl.hospimc.block.HospitalCoreBlock.foundBlocker(p, (ServerLevel) p.level(), s.pos);
+        UUID mine = Claims.hospitalOf(p);
+        boolean reopen = why == null && mine != null;
+        List<Component> tip = List.of(t("The desk gets bound to you: only you can break and move it."),
+                t("Invite colleagues with /medbro hospital invite <player>.", ChatFormatting.GRAY));
+        PanelData.Tile tile = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK),
+                t(reopen ? "Reopen " + Hospital.name(mine) + " here?" : "Do you want to open your own praktijk?"),
+                why != null ? t(why) : reopen ? t("Your hospital has no desk right now. This one will do: tier, rooms, staff and XP come along.")
+                        : t("Start with one plaster and a coffee machine that's broken. The rest is up to you, dokter."),
+                why == null ? t("Unbound desk") : t("✖ Can't open here"), why == null ? YELLOW : RED, why == null, false, "", tip);
+        List<PanelData.Button> buttons = List.of(
+                new PanelData.Button("#close", t("✖ No"), true, List.of(t("Maybe later."))),
+                new PanelData.Button("found", t(reopen ? "✔ Yes, reopen it" : "✔ Yes, open my praktijk"), why == null,
+                        why == null ? List.of(t("▶ Bind this desk to you", ChatFormatting.YELLOW)) : List.of(t("✖ " + why, ChatFormatting.RED))));
+        return new PanelData("found", t("🛎 Reception Desk"), t("This reception desk doesn't belong to anyone yet."),
+                t("Opening a praktijk claims the area around the desk."), 1, 58, List.of(), List.of(tile), List.of(), buttons, false);
+    }
+
     private static void send(ServerPlayer p, Session s) {
+        if (s.tab.equals("found")) {
+            ServerPlayNetworking.send(p, foundPage(p, s));
+            return;
+        }
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
@@ -87,9 +140,11 @@ public final class Dossier {
     private static void handle(ServerPlayer p, String raw) {
         String action = raw.startsWith("!") ? raw.substring(1) : raw;
         Session s = SESSIONS.get(p.getUUID());
-        if (action.equals("open") || s == null) {
-            Session old = SESSIONS.get(p.getUUID());
-            open(p, Source.POCKET, null, Claims.hospitalOf(p), old == null ? "tree" : old.tab);
+        if (action.equals("open") || action.equals("openhospital") || s == null) {
+            // "open" = the med-bro menu key, "openhospital" = the hospital menu key.
+            boolean hospital = action.equals("openhospital");
+            String tab = (hospital ? LAST_HOSPITAL : LAST_MEDBRO).getOrDefault(p.getUUID(), hospital ? "hospital" : "tree");
+            open(p, Source.POCKET, null, Claims.hospitalOf(p), tab);
             return;
         }
         int colon = action.indexOf(':');
@@ -97,6 +152,8 @@ public final class Dossier {
         String arg = colon < 0 ? "" : action.substring(colon + 1);
         switch (verb) {
             case "tab" -> {
+                // Tabs only switch within the same menu.
+                if (s.tab.equals("found") || medbroTab(arg) != medbroTab(s.tab)) return;
                 Session n = s.withTab(arg);
                 SESSIONS.put(p.getUUID(), n);
                 send(p, n);
@@ -122,6 +179,15 @@ public final class Dossier {
                         if (sub != null) SubSpecialty.claim(p, sub);
                     }
                 }
+            }
+            case "found" -> {
+                if (s.pos == null || s.source != Source.RECEPTION_DESK || !near(p, s.pos, ModBlocks.RECEPTION_DESK)) {
+                    p.sendOverlayMessage(Component.literal("🛎 Stand at the desk to do that.").withStyle(ChatFormatting.RED));
+                    return;
+                }
+                if (nl.hospimc.block.HospitalCoreBlock.found(p, (ServerLevel) p.level(), s.pos)) open(p, Source.RECEPTION_DESK, s.pos, p.getUUID(), "hospital");
+                else send(p, s);
+                return;
             }
             case "border" -> {
                 if (s.hospital == null) break;
@@ -190,15 +256,20 @@ public final class Dossier {
     // ───────────────────────────── shared bits ─────────────────────────────
 
     private static List<PanelData.Tab> tabs(Session s) {
-        return List.of(
+        if (medbroTab(s.tab)) return List.of(
                 new PanelData.Tab("tab:tree", Component.literal("🌳 Class tree"), s.tab.equals("tree")),
-                new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")),
+                new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")));
+        return List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
                 new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.equals("members")));
     }
 
     private static Component title() {
         return Component.literal("Het Dossier");
+    }
+
+    private static Component hospitalTitle(UUID owner) {
+        return Component.literal(owner == null ? "🏥 Hospital" : "🏥 " + Hospital.name(owner));
     }
 
     private static net.minecraft.network.chat.MutableComponent t(String s) { return Component.literal(s); }
@@ -479,9 +550,9 @@ public final class Dossier {
         UUID owner = s.hospital;
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No hospital yet"),
-                    t("Place a Reception Desk to found your first-aid post. Every empire starts with one plaster."),
-                    t("Not founded"), GRAY, false, false, "", List.of(t("Craft a Reception Desk and place it.")));
-            return new PanelData("hospital", title(), t("You don't work anywhere yet. Unemployed doctor? Rare."),
+                    t("Place a Reception Desk and right-click it to open your praktijk. Every empire starts with one plaster."),
+                    t("Not founded"), GRAY, false, false, "", List.of(t("Craft a Reception Desk, place it and right-click it. Or get invited by a colleague.")));
+            return new PanelData("hospital", hospitalTitle(null), t("You don't work anywhere yet. Unemployed doctor? Rare."),
                     t("Members of a hospital can see its upgrades here."), 1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         DeskBlockEntity atDesk = atReceptionDesk(p, s);
@@ -619,7 +690,7 @@ public final class Dossier {
                         + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
         Component footer = desk ? t("Euros come from your wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "), items from the desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");
-        return new PanelData("hospital", title(), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
+        return new PanelData("hospital", hospitalTitle(owner), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
     }
 
     // ───────────────────────────── members ─────────────────────────────
@@ -629,7 +700,7 @@ public final class Dossier {
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No colleagues"),
                     t("You don't work in a hospital yet, so nobody steals your coffee either."), t("Alone"), GRAY, false, false, "", List.of());
-            return new PanelData("members", title(), t("No hospital, no colleagues."), t("Place a Reception Desk, then /team add your friends."),
+            return new PanelData("members", hospitalTitle(null), t("No hospital, no colleagues."), t("Open a praktijk at a Reception Desk, or get invited: /medbro hospital accept."),
                     1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         net.minecraft.server.MinecraftServer server = p.level().getServer();
@@ -673,8 +744,8 @@ public final class Dossier {
         }
         Component hint = t("👥 " + Hospital.name(owner), ChatFormatting.AQUA)
                 .append(t("  ·  " + names.size() + " member" + (names.size() == 1 ? "" : "s") + ", " + online + " online"));
-        Component footer = t("Members are the owner's /team. Add colleagues with /team join <team> <player>.");
-        return new PanelData("members", title(), hint, footer, cols, 50, tabs(s), tiles, List.of(), List.of(), false);
+        Component footer = t("Owner: /medbro hospital invite <player> or kick <player>. Members: /medbro hospital leave.");
+        return new PanelData("members", hospitalTitle(owner), hint, footer, cols, 50, tabs(s), tiles, List.of(), List.of(), false);
     }
 
     /** A jokey hospital role from the career rank. */

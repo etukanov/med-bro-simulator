@@ -21,7 +21,7 @@ import nl.hospimc.registry.ModEffects;
 import nl.hospimc.registry.ModItems;
 
 /**
- * The finale, started and stopped by an admin (/career admin pandemic start|stop).
+ * The finale, started and stopped by an admin (/medbro admin pandemic start|stop).
  * An infection spreads between players and from hostile mobs. Everyone races to make the vaccine at a desk with a Lab;
  * the first to do it is announced and gets a big XP bonus.
  */

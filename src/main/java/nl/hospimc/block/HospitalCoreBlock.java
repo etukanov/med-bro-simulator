@@ -32,8 +32,10 @@ import java.util.UUID;
 
 /**
  * The reception desk: the heart of your hospital, clinic or practice.
- * Placing it claims the area around it; right-clicking opens the shared storage and the upgrade tree.
- * A member who breaks it "packs up" the hospital: the desk item keeps the storage and remembers the owner, and the
+ * A fresh desk belongs to nobody: the first right-click asks "Do you want to open your own praktijk?" and binds the
+ * desk to that player's hospital, which claims the area around it. After that only the owner (or an operator, if the
+ * config allows) can break it; right-clicking opens the hospital menu for members only.
+ * The owner who breaks it "packs up" the hospital: the desk item keeps the storage and remembers the owner, and the
  * hospital's tier, rooms, levels, staff and XP stay saved (they belong to the owner, not the block). Placing the packed
  * desk again reopens the same hospital at the new spot.
  */
@@ -53,9 +55,14 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (!(level instanceof ServerLevel sl) || !(placer instanceof ServerPlayer p)) return;
 
         UUID owner = packedOwner(stack);
-        if (owner == null) owner = p.getUUID();
-        else if (!owner.equals(p.getUUID()) && !Claims.isMember(p, owner)) {
-            refuse(sl, pos, p, stack, "This desk belongs to " + Claims.ownerName(owner) + "'s hospital. Only its members can unpack it.");
+        if (owner == null) {
+            // A fresh desk belongs to nobody until someone right-clicks it and opens their praktijk.
+            if (stack.get(DataComponents.CUSTOM_NAME) != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity d) d.pendingName = stack.get(DataComponents.CUSTOM_NAME).getString();
+            p.sendSystemMessage(Component.literal("🛎 Reception Desk placed. Right-click it to open your own praktijk.").withStyle(ChatFormatting.GREEN));
+            return;
+        }
+        if (!owner.equals(p.getUUID()) && !Claims.isMember(p, owner) && !mayOverride(p)) {
+            refuse(sl, pos, p, stack, "This desk belongs to " + Claims.ownerName(owner) + "'s hospital. Only its owner can unpack it.");
             return;
         }
         GlobalPos existing = Claims.coreOf(owner);
@@ -73,29 +80,77 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
             return;
         }
         Claims.add(owner, GlobalPos.of(sl.dimension(), pos));
+        Claims.found(owner);
         if (owner.equals(p.getUUID())) Claims.rememberTier(p);
-        net.minecraft.network.chat.Component custom = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
-        if (custom != null) nl.hospimc.world.Hospital.rename(owner, custom.getString());
         ItemContainerContents packed = stack.get(DataComponents.CONTAINER);
         if (packed != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
             packed.copyInto(desk.storage.getItems());
             desk.storage.setChanged();
         }
         int r = Claims.radius(owner);
-        if (packedOwner(stack) != null) {
-            sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
-            nl.hospimc.world.Receptionist.ensure(sl, pos);
-            Component msg = Component.literal("🚚 " + p.getPlainTextName() + " moved " + nl.hospimc.world.Hospital.name(owner) + " to " + pos.toShortString()
-                    + ". Everything came along: tier, rooms, staff, XP and storage. Move your room blocks inside the new border ("
-                    + (2 * r + 1) + "×" + (2 * r + 1) + ").").withStyle(ChatFormatting.GREEN);
-            for (ServerPlayer o : sl.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
-            return;
-        }
-        p.sendSystemMessage(Component.literal("🏥 " + Claims.baseName(owner) + " is open! Area: " + (2 * r + 1) + "×" + (2 * r + 1)
-                + " blocks around the desk (grows with the hospital tier).").withStyle(ChatFormatting.GREEN));
-        p.sendSystemMessage(Component.literal("Right-click the desk or its Receptionist for the hospital upgrades and shared storage. Teammates (/team) can use it too.").withStyle(ChatFormatting.GRAY));
         sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
         nl.hospimc.world.Receptionist.ensure(sl, pos);
+        Component msg = Component.literal("🚚 " + p.getPlainTextName() + " moved " + nl.hospimc.world.Hospital.name(owner) + " to " + pos.toShortString()
+                + ". Everything came along: tier, rooms, staff, XP and storage. Move your room blocks inside the new border ("
+                + (2 * r + 1) + "×" + (2 * r + 1) + ").").withStyle(ChatFormatting.GREEN);
+        for (ServerPlayer o : sl.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
+    }
+
+    /** Operators may break or unpack any desk, unless the config says otherwise. */
+    public static boolean mayOverride(ServerPlayer p) {
+        return nl.hospimc.Config.get().operatorsCanBreakDesks
+                && p.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
+    }
+
+    /** Why p can't open a praktijk at this desk, or null if they can. */
+    public static String foundBlocker(ServerPlayer p, ServerLevel sl, BlockPos pos) {
+        if (!sl.getBlockState(pos).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK)) return "The desk is gone.";
+        if (Claims.ownerOfCore(sl, pos) != null) return "This desk already belongs to " + Claims.baseName(Claims.ownerOfCore(sl, pos)) + ".";
+        UUID mine = Claims.hospitalOf(p);
+        if (mine != null && !mine.equals(p.getUUID()))
+            return "You work at " + Claims.baseName(mine) + ". Leave it first: /medbro hospital leave";
+        if (mine != null) {
+            GlobalPos existing = Claims.coreOf(mine);
+            if (existing != null) {
+                ServerLevel otherLevel = sl.getServer().getLevel(existing.dimension());
+                if (otherLevel != null && otherLevel.getBlockState(existing.pos()).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK))
+                    return "Your praktijk already has a desk at " + existing.pos().toShortString() + ".";
+            }
+        }
+        UUID clash = Claims.overlaps(sl, pos, Claims.radius(p.getUUID()), p.getUUID());
+        if (clash != null) return "Too close to " + Claims.baseName(clash) + ".";
+        return null;
+    }
+
+    /** "Yes, open my praktijk": binds this desk to p's hospital (a new one, or their existing one without a desk). */
+    public static boolean found(ServerPlayer p, ServerLevel sl, BlockPos pos) {
+        String why = foundBlocker(p, sl, pos);
+        if (why != null) {
+            p.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        UUID owner = p.getUUID();
+        boolean reopened = Claims.ownsHospital(owner);
+        Claims.add(owner, GlobalPos.of(sl.dimension(), pos));
+        Claims.found(owner);
+        Claims.rememberTier(p);
+        if (sl.getBlockEntity(pos) instanceof DeskBlockEntity d && d.pendingName != null) {
+            nl.hospimc.world.Hospital.rename(owner, d.pendingName);
+            d.pendingName = null;
+        }
+        int r = Claims.radius(owner);
+        sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
+        nl.hospimc.world.Receptionist.ensure(sl, pos);
+        if (reopened) {
+            p.sendSystemMessage(Component.literal("🏥 " + Claims.baseName(owner) + " reopened at " + pos.toShortString()
+                    + ". Tier, rooms, staff and XP are still yours.").withStyle(ChatFormatting.GREEN));
+        } else {
+            p.sendSystemMessage(Component.literal("🏥 " + Claims.baseName(owner) + " is open! Area: " + (2 * r + 1) + "×" + (2 * r + 1)
+                    + " blocks around the desk (grows with the hospital tier).").withStyle(ChatFormatting.GREEN));
+            p.sendSystemMessage(Component.literal("This desk is now bound to you: only you can break (and move) it. "
+                    + "Invite colleagues with /medbro hospital invite <player>.").withStyle(ChatFormatting.GRAY));
+        }
+        return true;
     }
 
     private void refuse(ServerLevel level, BlockPos pos, ServerPlayer p, ItemStack placed, String msg) {
@@ -112,22 +167,31 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         UUID owner = Claims.ownerOfCore(sl, pos);
         if (owner == null) {
-            // Desk placed before claims existed or with commands: let the clicker claim it.
-            Claims.add(p.getUUID(), GlobalPos.of(sl.dimension(), pos));
-            owner = p.getUUID();
+            // Nobody's desk yet: "Do you want to open your own praktijk?"
+            if (!nl.hospimc.ui.Dossier.askFound(p, pos)) found(p, sl, pos);
+            return InteractionResult.SUCCESS;
         }
         if (Claims.isMember(p, owner) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
             if (owner.equals(p.getUUID())) Claims.rememberTier(p);
             nl.hospimc.world.Receptionist.ensure(sl, pos); // desks from before the receptionist get one too
             UUID o = owner;
-            // The hospital upgrade screen; old clients without the menu get the chest layout.
+            // The hospital menu; old clients without the menu get the chest layout.
             if (!nl.hospimc.ui.Dossier.open(p, nl.hospimc.ui.Dossier.Source.RECEPTION_DESK, pos, o, "hospital"))
                 p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.DeskMenu(id, inv, desk, o),
                         Component.literal(Claims.baseName(owner))));
         } else {
-            p.sendSystemMessage(Component.literal("This is " + Claims.baseName(owner) + " (" + Claims.ownerName(owner) + "). No entry.").withStyle(ChatFormatting.RED));
+            p.sendSystemMessage(Component.literal("🚫 You are not part of " + Claims.baseName(owner) + ". Ask " + Claims.ownerName(owner)
+                    + " for an invite (/medbro hospital invite " + p.getPlainTextName() + ").").withStyle(ChatFormatting.RED));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Only the bound owner (or an operator, see the config) may break a hospital's desk. Called before the break. */
+    public static boolean mayBreak(ServerPlayer p, ServerLevel sl, BlockPos pos) {
+        UUID owner = Claims.ownerOfCore(sl, pos);
+        if (owner == null || owner.equals(p.getUUID()) || mayOverride(p)) return true;
+        p.sendOverlayMessage(Component.literal("🔒 This desk is bound to " + Claims.ownerName(owner) + ". Only they can move it.").withStyle(ChatFormatting.RED));
+        return false;
     }
 
     private static final String OWNER_KEY = "hospimc_hospital";
@@ -147,8 +211,8 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level instanceof ServerLevel sl) {
             UUID owner = Claims.ownerOfCore(sl, pos);
-            if (owner != null && player instanceof ServerPlayer sp && Claims.isMember(sp, owner) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
-                // A member moves the hospital: pack the storage into the desk item and hand it to them.
+            if (owner != null && player instanceof ServerPlayer sp && (owner.equals(sp.getUUID()) || mayOverride(sp)) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
+                // The owner moves the hospital: pack the storage into the desk item and hand it to them.
                 ItemStack packed = new ItemStack(ModItems.RECEPTION_DESK);
                 List<ItemStack> items = new ArrayList<>();
                 int n = 0;

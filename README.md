@@ -10,7 +10,7 @@ resources out in the world and bringing them home safely ("extraction"): whateve
 when you die, and only resources you study at a Study Desk count towards your career.
 
 Every player gets the **Med-bro Simulator Encyclopedia** (a written book) on their first join. It explains everything
-below in short pages (key words in bold), starting with a clickable table of contents; every page has a "◀ Contents" button back to it. Lost it? `/career guide` gives a new copy.
+below in short pages (key words in bold), starting with a clickable table of contents; every page has a "◀ Contents" button back to it. Lost it? `/medbro guide` gives a new copy.
 
 ## Career ladder
 
@@ -116,11 +116,11 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 ## Instruments (class weapons)
 
-Instruments are unbreakable and only work for the right classes; anyone else does no damage with them.
+Instruments are unbreakable and only work for the right classes: without the qualification, neither the hit (left click) nor the ability (right click, either hand) works, in creative mode too (`creativeIgnoresQualification` in the config turns that back on for creative).
 **You craft every instrument yourself**; nothing is handed out on promotion (only the Exam Pencil comes in the
 starter kit, so a new player can fight from minute one). Anyone can craft any instrument, so you can prepare the
 next one before your exam or craft one for a teammate, but it only works for its class. When you are promoted, chat
-lists the recipes of your new instruments; `/career instrument` shows them again. All recipes are shapeless:
+lists the recipes of your new instruments; `/medbro instrument` shows them again. All recipes are shapeless:
 
 | Instrument | Tier | Recipe |
 |---|---|---|
@@ -205,7 +205,7 @@ expensive, and like everything else you drop them when you die. Each recipe (sha
 
 All are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
 
-Teammates are players on the same vanilla scoreboard team (`/team add`, `/team join`).
+Teammates are your hospital colleagues (the owner and the members they invited with `/medbro hospital invite`); players on the same vanilla scoreboard team count too.
 
 ## Class balance overview
 
@@ -327,13 +327,17 @@ Ancient cities, end cities, bastions, mansions, trial chambers and strongholds h
 
 **Supply crates** are crafted, not dropped from the sky: Chest + 2 Bandages + 1 Pill Strip + 1 ECTS Credit
 (shapeless). Place it and right-click to open it for a random roll of medical loot (sometimes a key item).
-Mine it instead to pick it up unopened. Operators can still scatter crates with `/career admin drop`.
+Mine it instead to pick it up unopened. Operators can still scatter crates with `/medbro admin drop`.
 
-## Het Dossier (the mod menu)
+## Het Dossier and the hospital menu
 
-Press **H** (rebindable under Controls → Med-bro Simulator) or type `/career menu` to open **Het Dossier**, a
-custom screen in the style of a perk menu: a framed panel with dark tiles that show *Claimed*, *Unclaimed* or *Locked*.
-It has four tabs:
+The mod has two menus, custom screens in the style of a perk menu: a framed panel with dark tiles that show
+*Claimed*, *Unclaimed* or *Locked*. Both keys can be rebound under Controls → Med-bro Simulator.
+
+* **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty.
+* **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital and 👥 Members.
+
+The tabs:
 
 * **🌳 Class tree**: every class from Aspirant to Professor as a top-down tree (built from the rank list, so new ranks
   appear by themselves), with your place, passed classes, the next exam and class switches. Hover a tile for its XP,
@@ -341,12 +345,12 @@ It has four tabs:
 * **🩺 Sub-specialty**: the perk grid (see below).
 * **🏥 Hospital**: the hospital upgrades as an upgrade screen, one column per hospital tier, with the tier upgrade on
   top and its rooms below (with their level I/II/III), plus buttons for the shared storage, Security, the border and renaming.
-* **👥 Members**: everyone in your hospital (the owner and their `/team`), with their rank, a (jokey) hospital role,
+* **👥 Members**: everyone in your hospital (the owner and the members they invited), with their rank, a (jokey) hospital role,
   sub-specialty, and whether they are online, on a call or on wachtdienst. Offline colleagues show their last known rank.
 
 You can **look** from anywhere, but you **unlock** at a desk: exams, class switches, the PhD and sub-specialties at your
 **Study Desk** (right-clicking it opens the Dossier; the 📚 Study button opens the old study slots), and hospital
-upgrades at your **Reception Desk** (right-clicking it opens the Hospital tab; 📦 Storage opens the shared storage).
+upgrades at your **Reception Desk** (right-clicking it opens the hospital menu; 📦 Storage opens the shared storage).
 Players with an older version of the mod still get the old chest menus.
 
 **The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands next to every Reception Desk. Right-click
@@ -438,7 +442,7 @@ Some nights (40% chance) one random online player has **wachtdienst** (is on cal
   dying pays +75 XP, 2 coffees and a Patient File.
 
 Unlike the night shift (waves at everyone's base), the wachtdienst follows one player wherever they are, so
-teammates can come and help. Operators: `/career admin wachtdienst start|end`.
+teammates can come and help. Operators: `/medbro admin wachtdienst start|end`.
 
 ## Day length
 
@@ -549,17 +553,25 @@ if they didn't die during the shift.
 ## Your hospital
 
 Craft a **Reception Desk**: 3 White Wool on top, Planks – Bandage – Planks in the middle, 3 Planks at
-the bottom. Place it to open your hospital:
+the bottom. Place it and **right-click** it: *"Do you want to open your own praktijk?"* Say yes and the desk is
+**bound to you** and your hospital opens:
 
 * It claims a square area around the desk, full height. Other players can't break, place or open
-  anything inside, unless they're on your team (`/team`).
+  anything inside, unless they're members of your hospital.
+* **Members:** the owner invites colleagues with `/medbro hospital invite <player>` (online; valid 5 minutes); they
+  answer with `/medbro hospital accept` or `decline` (clickable in chat). `/medbro hospital kick <player>` (owner),
+  `/medbro hospital leave` (members) and `/medbro hospital info` (who works here). One hospital per player.
+  Colleagues count as teammates for heals, buffs and area attacks. Old worlds: the owner's vanilla `/team` mates
+  became members automatically.
+* A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
+* **Only the owner can break the desk** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
-* **See the border:** click *Show base border* in the desk menu (or `/career border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/career messages` turns those off for you.
-* One desk per hospital. **Moving:** when a member breaks the desk, you get a *Packed Reception Desk* with the
+* **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
+* One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
   whole storage inside. Place it somewhere else and the same hospital reopens there: tier, rooms and their levels,
   staff, hospital XP, name and storage all come along. (Move your room blocks inside the new border afterwards.)
-  The hospital data belongs to the owner, not the block, so even a desk that is blown up or broken by an
-  intruder (its storage spills out then) never deletes the hospital: place a new desk to reopen it.
+  The hospital data belongs to the owner, not the block, so even a lost desk never deletes the hospital: the owner
+  right-clicks any new desk and chooses to reopen it there.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, click the hospital
 info icon (top left) in the desk menu: an anvil screen opens where you type the new name, then click the
@@ -641,7 +653,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 ### Euros, klevertjes and the ereloonsupplement
 
 XP is progress only: you bank it at the Study Desk and it is never spent. **Euros (€)** are what you spend. Your
-wallet is a bank account: it is kept on death and shown in the HUD and in `/career`.
+wallet is a bank account: it is kept on death and shown in the HUD and in `/medbro`.
 
 You earn euros like a hunter brings loot back to the guild: by carrying it home and handing it in at your
 hospital's **Facturation department**. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
@@ -651,7 +663,7 @@ something once you get them back to base.
 **Ereloonsupplement**: huisartsen get **+15%** and specialists (Interne, Heelkunde) **+25%** on top of every
 trade-in. Everyone else is "geconventioneerd" and gets the official tariff.
 
-Admins: `/career admin addeuros <player> <amount>`.
+Admins: `/medbro admin addeuros <player> <amount>`.
 
 ### Medication (no more potions)
 
@@ -812,7 +824,7 @@ Legendary weapons have a gold name.
 ## Rank HUD
 
 A bar at the top of your screen shows your class, XP, progress to the next exam, and "(ready!)"
-once you have the XP. `/career hud` turns it on or off.
+once you have the XP. `/medbro hud` turns it on or off.
 
 ## Map and minimap
 
@@ -845,39 +857,42 @@ a 25% chance of a Training Position. Kills are announced in chat.
 
 ## Pandemic finale (admin only)
 
-`/career admin pandemic start` begins the finale. One random player is patient zero. Infected players
+`/medbro admin pandemic start` begins the finale. One random player is patient zero. Infected players
 lose a heart every 4 seconds for 20 minutes, cough on anyone within 3 blocks (30% chance every 2s), and
 hostile mobs can infect on hit. Outside your own base you can also catch it out of nowhere.
 
 Race to the cure: right-click a working **Lab Bench** and click the vaccine button. It
 takes 3 Blood Samples, 2 Textbooks, 1 Adrenaline Shot and 4 ECTS from the shared storage and puts
 3 Vaccines in it. The first player to do it is announced and gets +300 XP.
-A Vaccine cures you and makes you immune for 20 minutes. `/career admin pandemic stop` ends it and
+A Vaccine cures you and makes you immune for 20 minutes. `/medbro admin pandemic stop` ends it and
 cures everyone.
 
 ## Commands
 
 Gameplay happens in the desk menus, so chat commands are information only:
 
-* `/career`: your class, XP and next exam; your hospital, its XP, upgrades and members online
-* `/career guide`: a new copy of the Med-bro Simulator Encyclopedia
-* `/career hud`: show or hide the rank bar
-* `/career border`: show the edge of the base you're in (or your own) with particles for 30 seconds
-* `/career messages`: turn the "Entering / Leaving <hospital>" messages on or off (just for you; saved)
-* `/career instrument`: show the recipes of your class's instruments
-* `/career top`: leaderboard
-* `/career menu`: open Het Dossier (same as the H key)
-* Operators: `/career admin setrank <player> <class>` (skips the exam), `/career admin addxp <player> <xp>` (career XP only, no hospital XP),
-  `/career admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
-  `/career admin drop` (scatter supply crates), `/career admin pandemic start|stop`, `/career admin nightshift start|end`,
-  `/career admin wachtdienst start|end`, `/career admin resetsubspecialty <player>` (forget their sub-specialties)
+* `/medbro`: your class, XP and next exam; your hospital, its XP, upgrades and members online
+* `/medbro guide`: a new copy of the Med-bro Simulator Encyclopedia
+* `/medbro hud`: show or hide the rank bar
+* `/medbro border`: show the edge of the base you're in (or your own) with particles for 30 seconds
+* `/medbro messages`: turn the "Entering / Leaving <hospital>" messages on or off (just for you; saved)
+* `/medbro instrument`: show the recipes of your class's instruments
+* `/medbro top`: leaderboard
+* `/medbro menu`: open Het Dossier (same as the Y key)
+* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `leave`, `info`: see Your hospital
+* Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>` (career XP only, no hospital XP),
+  `/medbro admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
+  `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
+  `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties)
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
 
 ## Config
 
 `config/hospimc.json` on the server is created on first start: admin supply-drop count/radius,
 claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill, day and night length,
-stat bonus per tier and the instrument cooldown.
+stat bonus per tier and the instrument cooldown, whether creative players skip instrument qualifications
+(`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
+(`operatorsCanBreakDesks`, default true).
 
 ## Building
 

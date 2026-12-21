@@ -26,38 +26,38 @@ import java.util.function.Function;
  */
 public enum Medication {
     // ── Taken (pills, syrups, infusions) ──
-    DAFALGAN("dafalgan", Kind.PILL, 0xE04848, "Voor hoofdpijn, rugpijn en liefdesverdriet.",
+    DAFALGAN("dafalgan", Kind.PILL, 0xE04848, "For headaches, back pain and heartbreak.",
             MobEffects.REGENERATION, 900, 0),
-    PERFUSIE("perfusie", Kind.DRINK, 0xD8F0FF, "NaCl 0,9%. Fysiologisch. Lost alles op.",
+    PERFUSIE("perfusie", Kind.DRINK, 0xD8F0FF, "NaCl 0.9%. Physiological. Dissolves all your problems.",
             MobEffects.INSTANT_HEALTH, 1, 1),
-    RILATINE("rilatine", Kind.PILL, 0xF0C030, "Blokweek-essential. Niet delen met je kotgenoten.",
+    RILATINE("rilatine", Kind.PILL, 0xF0C030, "Exam-week essential. Do not share with your roommates.",
             MobEffects.SPEED, 3600, 1),
-    TESTOSTERON("testosteron", Kind.PILL, 0x8040C0, "Van een gym-bro. Strikt \"medisch\" gebruik.",
+    TESTOSTERON("testosteron", Kind.PILL, 0x8040C0, "From a gym bro. Strictly \"medical\" use.",
             MobEffects.STRENGTH, 3600, 0),
-    IMODIUM("imodium", Kind.PILL, 0x40A060, "Houdt alles binnen. Ook de vlammen.",
+    IMODIUM("imodium", Kind.PILL, 0x40A060, "Keeps everything inside. Including the flames.",
             MobEffects.FIRE_RESISTANCE, 3600, 0),
-    VENTOLIN("ventolin", Kind.DRINK, 0x4080E0, "Twee puffs en je ademt onder water.",
+    VENTOLIN("ventolin", Kind.DRINK, 0x4080E0, "Two puffs and you breathe underwater.",
             MobEffects.WATER_BREATHING, 3600, 0),
-    OOGDRUPPELS("oogdruppels", Kind.DRINK, 0x60D0D0, "Voor de nachtdienst, als de TL-lampen weer kapot zijn.",
+    OOGDRUPPELS("oogdruppels", Kind.DRINK, 0x60D0D0, "For the night shift, when the hallway lights are broken again.",
             MobEffects.NIGHT_VISION, 3600, 0),
-    PLACEBO("placebo", Kind.PILL, 0xF0F0F0, "Werkt niet. Maar je ziet het ook niet.",
+    PLACEBO("placebo", Kind.PILL, 0xF0F0F0, "Doesn't work. But you can't see that either.",
             MobEffects.INVISIBILITY, 3600, 0),
-    CAFEINE("cafeine", Kind.PILL, 0x704020, "Je stuitert van de muren. Letterlijk.",
+    CAFEINE("cafeine", Kind.PILL, 0x704020, "You bounce off the walls. Literally.",
             MobEffects.JUMP_BOOST, 3600, 1),
-    VALIUM("valium", Kind.PILL, 0xA0C0F0, "Alles gaat wat trager. Ook vallen.",
+    VALIUM("valium", Kind.PILL, 0xA0C0F0, "Everything slows down a bit. Falling too.",
             MobEffects.SLOW_FALLING, 1800, 0),
     // ── Thrown (the nasty ones) ──
-    XANAX("xanax", Kind.THROWN, 0x8090A0, "Rustig aan. RUSTIG AAN.",
+    XANAX("xanax", Kind.THROWN, 0x8090A0, "Calm down. CALM. DOWN.",
             MobEffects.SLOWNESS, 600, 1),
-    STATINES("statines", Kind.THROWN, 0xC0A060, "Bijwerking: spierpijn. Veel spierpijn.",
+    STATINES("statines", Kind.THROWN, 0xC0A060, "Side effect: muscle pain. A lot of muscle pain.",
             MobEffects.WEAKNESS, 1200, 0),
-    VERVALLEN_DAFALGAN("vervallen_dafalgan", Kind.THROWN, 0x608030, "Vervallen in 2019. Werkt nog, maar anders.",
+    VERVALLEN_DAFALGAN("vervallen_dafalgan", Kind.THROWN, 0x608030, "Expired in 2019. Still works, just differently.",
             MobEffects.POISON, 600, 0),
-    LAVEMENT("lavement", Kind.THROWN, 0x904020, "Spoed. Echt spoed.",
+    LAVEMENT("lavement", Kind.THROWN, 0x904020, "Urgent. Really urgent.",
             MobEffects.INSTANT_DAMAGE, 1, 0),
     // ── What vanilla potions without a match turn into ──
-    HUISMIDDELTJE("huismiddeltje", Kind.DRINK, 0x80A040, "Grootmoeders recept. Niemand weet wat erin zit.", null, 0, 0),
-    BEDPAN("volle_bedpan", Kind.THROWN, 0xC0B040, "Inhoud onbekend. Liever niet weten.", null, 0, 0);
+    HUISMIDDELTJE("huismiddeltje", Kind.DRINK, 0x80A040, "Grandma's recipe. Nobody knows what's in it.", null, 0, 0),
+    BEDPAN("volle_bedpan", Kind.THROWN, 0xC0B040, "Contents unknown. Better not to ask.", null, 0, 0);
 
     public enum Kind { PILL, DRINK, THROWN }
 

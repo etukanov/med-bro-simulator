@@ -115,7 +115,7 @@ public final class Gear {
             }
         });
 
-        // Reanimatie-Annie: cheats death once every 5 minutes. Registered before every other death hook so the
+        // Bob sleutelhanger: cheats death once every 5 minutes. Registered before every other death hook so the
         // pathologist's autopsy doesn't empty your pockets for a death that didn't happen.
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
             if (!(entity instanceof ServerPlayer p) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
@@ -131,7 +131,7 @@ public final class Gear {
             ServerLevel level = (ServerLevel) p.level();
             level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1f, 1.3f);
             level.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1, p.getZ(), 20, 0.5, 0.8, 0.5, 0.1);
-            p.sendSystemMessage(Component.literal("💓 Reanimatie-Annie did 30:2 on you. You live! (She needs 5 minutes to recover.)")
+            p.sendSystemMessage(Component.literal("💓 Bob did 30:2 on you. You live! (Bob needs 5 minutes to recover.)")
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
             return false;
         });
