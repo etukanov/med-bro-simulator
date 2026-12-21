@@ -1,0 +1,144 @@
+package nl.hospimc.world;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import nl.hospimc.career.Career;
+import nl.hospimc.career.Wallet;
+import nl.hospimc.registry.ModItems;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+/**
+ * Everything costs euros (€) now; XP is only progress.
+ *
+ * Facturation department (billing counter), two rows:
+ *  - Terugbetaling (trade-in): hand in Mutualiteit klevertjes, ores and junk for euros. Huisartsen and specialists
+ *    get their ereloonsupplement (+15% / +25%) on top. No limit.
+ *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
+ *    can make {@link #DAILY_LIMIT} purchases per 20 minutes (one Minecraft day), so buying can speed a career up but
+ *    never replace looting. RIZIV Numbers are never sold.
+ * Pharmacy: consumables (no XP value) for euros, without a limit.
+ */
+public final class Shop {
+    public static final int DAILY_LIMIT = 8;
+
+    /** An extra item that must be handed in on top of the euro price (e.g. Patient Files for a Training Position). */
+    public record Price(Supplier<Item> item, int count) {
+        String text() { return count + "× " + new ItemStack(item.get()).getHoverName().getString(); }
+    }
+
+    /** Buy count× item for euros (+ extra items). */
+    public record Offer(Supplier<Item> item, int count, int euros, List<Price> extras) {
+        public ItemStack result() { return new ItemStack(item.get(), count); }
+        public String priceText() {
+            StringBuilder b = new StringBuilder(Wallet.format(euros));
+            for (Price p : extras) b.append(" + ").append(p.text());
+            return b.toString();
+        }
+    }
+
+    /** Hand in count× item for euros (before the ereloonsupplement). joke is shown in the tooltip. */
+    public record TradeIn(Supplier<Item> item, int count, int euros, String joke) {
+        public String name() { return new ItemStack(item.get()).getHoverName().getString(); }
+    }
+
+    private static Offer offer(Supplier<Item> item, int count, int euros) { return new Offer(item, count, euros, List.of()); }
+
+    public static final List<Offer> PHARMACY = List.of(
+            offer(() -> ModItems.COFFEE, 2, 3),
+            offer(() -> ModItems.HOSPITAL_BADGE, 8, 6),
+            offer(() -> ModItems.DE_BORON, 2, 10),
+            offer(() -> ModItems.SURGICAL_SCISSORS, 4, 16));
+
+    public static final List<Offer> FACTURATIE = List.of(
+            offer(() -> ModItems.BANDAGE, 4, 10),
+            offer(() -> ModItems.PILL_STRIP, 3, 10),
+            offer(() -> ModItems.BLOOD_SAMPLE, 2, 10),
+            offer(() -> ModItems.ECTS, 1, 20),
+            offer(() -> ModItems.ADRENALINE, 1, 30),
+            offer(() -> ModItems.TEXTBOOK, 2, 30),
+            offer(() -> ModItems.PATIENT_FILE, 1, 60),
+            new Offer(() -> ModItems.TRAINING_POSITION, 1, 240, List.of(new Price(() -> ModItems.PATIENT_FILE, 4))));
+
+    public static final List<TradeIn> TRADE_INS = List.of(
+            new TradeIn(() -> ModItems.KLEVERTJE, 1, 3, "The mutualiteit pays you back. Eventually."),
+            new TradeIn(() -> Items.ROTTEN_FLESH, 16, 2, "Sold to the anatomy lab as \"donor material\"."),
+            new TradeIn(() -> Items.IRON_INGOT, 1, 3, "Scrap value of one old bedpan."),
+            new TradeIn(() -> Items.GOLD_INGOT, 1, 10, "Melted-down retirement watch."),
+            new TradeIn(() -> Items.EMERALD, 1, 15, "A grateful villager's \"envelope\"."),
+            new TradeIn(() -> Items.DIAMOND, 1, 30, "Don't ask where it came from."),
+            new TradeIn(() -> ModItems.DE_BORON, 1, 1, "Second-hand, every line highlighted in four colours."));
+
+    private static final Map<UUID, long[]> USED = new HashMap<>();   // owner -> {day, purchases}
+
+    private Shop() {}
+
+    public static int left(ServerPlayer p, UUID owner) {
+        long day = p.level().getGameTime() / 24000L;
+        long[] u = USED.get(owner);
+        return u == null || u[0] != day ? DAILY_LIMIT : (int) (DAILY_LIMIT - u[1]);
+    }
+
+    public static String blocker(ServerPlayer p, UUID owner, Rooms.Room room, Offer o) {
+        if (!Rooms.active(owner, room)) return "The " + room.displayName + " isn't working.";
+        if (room == Rooms.Room.FACTURATIE && left(p, owner) <= 0) return "No purchases left for now (" + DAILY_LIMIT + " per 20 minutes per hospital).";
+        if (Wallet.balance(p) < o.euros()) return "You need " + Wallet.format(o.euros()) + " (you have " + Wallet.format(Wallet.balance(p)) + ").";
+        for (Price pr : o.extras()) if (Career.countItem(p, pr.item().get()) < pr.count()) return "You also need " + pr.text() + " in your inventory.";
+        return null;
+    }
+
+    public static void buy(ServerPlayer p, UUID owner, Rooms.Room room, Offer o) {
+        String why = blocker(p, owner, room, o);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return;
+        }
+        Wallet.spend(p, o.euros());
+        for (Price pr : o.extras()) Career.removeItem(p, pr.item().get(), pr.count());
+        if (room == Rooms.Room.FACTURATIE) {
+            long day = p.level().getGameTime() / 24000L;
+            long[] u = USED.computeIfAbsent(owner, k -> new long[]{day, 0});
+            if (u[0] != day) { u[0] = day; u[1] = 0; }
+            u[1]++;
+        }
+        Career.give(p, o.result());
+        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
+        p.sendOverlayMessage(Component.literal("🛒 Bought " + o.result().getCount() + "× " + o.result().getHoverName().getString()
+                + " for " + Wallet.format(o.euros()) + " (" + Wallet.format(Wallet.balance(p)) + " left"
+                + (room == Rooms.Room.FACTURATIE ? ", " + left(p, owner) + " purchases left for now" : "") + ")").withStyle(ChatFormatting.GREEN));
+    }
+
+    public static String tradeInBlocker(ServerPlayer p, UUID owner, TradeIn t) {
+        if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
+        if (Career.countItem(p, t.item().get()) < t.count()) return "You need " + t.count() + "× " + t.name() + " in your inventory.";
+        return null;
+    }
+
+    /** Hands in one batch, or (all) every full batch in the inventory. */
+    public static void tradeIn(ServerPlayer p, UUID owner, TradeIn t, boolean all) {
+        String why = tradeInBlocker(p, owner, t);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return;
+        }
+        int batches = all ? Career.countItem(p, t.item().get()) / t.count() : 1;
+        Career.removeItem(p, t.item().get(), batches * t.count());
+        int base = batches * t.euros();
+        int extra = Wallet.supplement(p, base);
+        Wallet.add(p, base + extra);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.6f);
+        p.sendOverlayMessage(Component.literal("💶 " + batches * t.count() + "× " + t.name() + " → " + Wallet.format(base)
+                + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : "")
+                + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
+    }
+}
