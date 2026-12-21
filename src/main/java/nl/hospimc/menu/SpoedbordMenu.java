@@ -110,8 +110,7 @@ public class SpoedbordMenu extends ButtonMenu {
         lore.add(Component.empty());
         lore.add(line("Patients to treat: " + o.triage().kills + ", then a mini-boss", ChatFormatting.GRAY));
         lore.add(line("Patients are " + Math.round(o.triage().hpMult * 100) + "% tough, hit " + Math.round(o.triage().dmgMult * 100) + "% as hard", ChatFormatting.GRAY));
-        lore.add(line("Extraction bonus: " + Wallet.format(o.triage().extractEuros * (100 + o.rewardPct()) / 100)
-                + " + " + o.triage().hospitalXp + " hospital XP", ChatFormatting.GOLD));
+        lore.add(line("Extraction bonus: " + Wallet.format(o.triage().extractEuros * (100 + o.rewardPct()) / 100), ChatFormatting.GOLD));
         if (Calls.isHuisarts(viewer)) lore.add(line("🏠 Huisbezoek bonus: +" + Calls.HUISBEZOEK_EXTRACT_PCT + "% extraction bonus, +"
                 + Calls.HUISBEZOEK_NOTA_PCT + "% invoice drops", ChatFormatting.DARK_GREEN));
         if (nl.hospimc.world.Rooms.working(Claims.hospitalOf(viewer), nl.hospimc.world.Rooms.Room.RADIOLOGY) >= 2) {
