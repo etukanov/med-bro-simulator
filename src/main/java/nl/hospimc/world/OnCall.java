@@ -69,8 +69,7 @@ public final class OnCall {
             boolean ed = Rooms.active(h, Rooms.Room.EMERGENCY);
             int xp = ed ? KILL_XP * 3 / 2 : KILL_XP;
             Career.set(killer, Career.get(killer).addXp(xp));
-            if (ed) Rooms.addHospitalXp(h, 5);
-            killer.sendOverlayMessage(Component.literal("📞 Patient treated: +" + xp + " XP" + (ed ? " (+5 hospital XP)" : "") + "  [" + Math.min(kills, MAX_PAID_KILLS) + "/" + MAX_PAID_KILLS + "]")
+            killer.sendOverlayMessage(Component.literal("📞 Patient treated: +" + xp + " XP" + (ed ? " (ED bonus)" : "") + "  [" + Math.min(kills, MAX_PAID_KILLS) + "/" + MAX_PAID_KILLS + "]")
                     .withStyle(ChatFormatting.GREEN));
         });
     }

@@ -87,7 +87,6 @@ public final class Career {
         pct += SubSpecialty.studyBonus(p);
         int gained = raw * pct / 100;
         set(p, get(p).addXp(gained));
-        nl.hospimc.world.Rooms.addHospitalXp(hospital, gained);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1f, 0.8f);
         p.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 12, 0.4, 0.3, 0.4, 0);
         return gained;
@@ -349,14 +348,13 @@ public final class Career {
         java.util.UUID h = Claims.hospitalOf(p);
         p.sendSystemMessage(Component.literal("━━━ Your hospital ━━━").withStyle(ChatFormatting.DARK_AQUA));
         if (h == null) {
-            p.sendSystemMessage(Component.literal("None yet. Place a Reception Desk and right-click it to open a Praktijk, or get invited (/medbro hospital accept).").withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(Component.literal("None yet. At tier 5 (specialist or huisarts), place a Reception Desk and right-click it to open a Praktijk. Any tier can get invited (/medbro hospital accept).").withStyle(ChatFormatting.GRAY));
             return;
         }
         var core = Claims.coreOf(h);
         p.sendSystemMessage(Component.literal(Claims.baseName(h) + "  (owner: " + Claims.ownerName(h) + ")").withStyle(ChatFormatting.AQUA)
                 .append(Component.literal(core == null ? "" : "  at " + core.pos().toShortString()).withStyle(ChatFormatting.DARK_GRAY)));
-        p.sendSystemMessage(Component.literal("Hospital XP: ").withStyle(ChatFormatting.GRAY)
-                .append(Component.literal(String.valueOf(nl.hospimc.world.Rooms.hospitalXp(h))).withStyle(ChatFormatting.GREEN))
+        p.sendSystemMessage(Component.literal("Tier: " + nl.hospimc.world.Hospital.tier(h).prefix).withStyle(ChatFormatting.GRAY)
                 .append(Component.literal("   Area: " + (2 * Claims.radius(h) + 1) + "×" + (2 * Claims.radius(h) + 1)).withStyle(ChatFormatting.DARK_GRAY)));
         List<String> rooms = nl.hospimc.world.Rooms.of(h).stream().map(r -> r.displayName + (nl.hospimc.world.Rooms.active(h, r) ? "" : " (not working)")).toList();
         p.sendSystemMessage(Component.literal("Staff: " + nl.hospimc.world.Hospital.staffText(h) + " (" + nl.hospimc.world.Hospital.staffCount(h) + "/"

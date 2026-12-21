@@ -26,7 +26,7 @@ import java.util.UUID;
 
 /**
  * Renaming the hospital: the vanilla anvil screen (so you can type), opened from the desk menu.
- * Type the new name and click the result to pay hospital XP. The paper never leaves the menu.
+ * Type the new name and click the result to pay euros. The paper never leaves the menu.
  */
 public class RenameMenu extends AnvilMenu {
     private final UUID owner;
@@ -56,9 +56,9 @@ public class RenameMenu extends AnvilMenu {
         }
         ItemStack out = new ItemStack(Items.NAME_TAG);
         out.set(DataComponents.CUSTOM_NAME, Component.literal(Hospital.tier(owner).prefix + " " + name).withStyle(s -> s.withItalic(false)));
-        String why = Hospital.renameBlocker(owner);
+        String why = Hospital.renameBlocker(viewer, owner);
         out.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.literal("Cost: " + Hospital.RENAME_COST + " hospital XP").withStyle(s -> s.withColor(ChatFormatting.GRAY).withItalic(false)),
+                Component.literal("Cost: " + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + " from your wallet").withStyle(s -> s.withColor(ChatFormatting.GRAY).withItalic(false)),
                 (why == null ? Component.literal("Click to rename").withStyle(ChatFormatting.YELLOW) : Component.literal(why).withStyle(ChatFormatting.RED))
                         .copy().withStyle(s -> s.withItalic(false)))));
         resultSlots.setItem(0, out);

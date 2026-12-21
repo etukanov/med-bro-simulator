@@ -36,7 +36,7 @@ import java.util.UUID;
  * desk to that player's hospital, which claims the area around it. After that only the owner (or an operator, if the
  * config allows) can break it; right-clicking opens the hospital menu for members only.
  * The owner who breaks it "packs up" the hospital: the desk item keeps the storage and remembers the owner, and the
- * hospital's tier, rooms, levels, staff and XP stay saved (they belong to the owner, not the block). Placing the packed
+ * hospital's tier, rooms, levels and staff stay saved (they belong to the owner, not the block). Placing the packed
  * desk again reopens the same hospital at the new spot.
  */
 public class HospitalCoreBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
@@ -91,7 +91,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
         nl.hospimc.world.Receptionist.ensure(sl, pos);
         Component msg = Component.literal("🚚 " + p.getPlainTextName() + " moved " + nl.hospimc.world.Hospital.name(owner) + " to " + pos.toShortString()
-                + ". Everything came along: tier, rooms, staff, XP and storage. Move your room blocks inside the new border ("
+                + ". Everything came along: tier, rooms, staff and storage. Move your room blocks inside the new border ("
                 + (2 * r + 1) + "×" + (2 * r + 1) + ").").withStyle(ChatFormatting.GREEN);
         for (ServerPlayer o : sl.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
     }
@@ -107,6 +107,11 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (!sl.getBlockState(pos).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK)) return "The desk is gone.";
         if (Claims.ownerOfCore(sl, pos) != null) return "This desk already belongs to " + Claims.baseName(Claims.ownerOfCore(sl, pos)) + ".";
         UUID mine = Claims.hospitalOf(p);
+        int need = nl.hospimc.Config.get().minTierToOpenPraktijk;
+        boolean adminTest = p.isCreative() && p.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
+        if (!Claims.ownsHospital(p.getUUID()) && Career.rank(p).tier < need && !adminTest)
+            return "Only tier " + need + " doctors (specialist or huisarts) can open their own praktijk. The RIZIV checked. "
+                    + "Until then, ask a hospital owner for an invite: /medbro hospital invite " + p.getPlainTextName();
         if (mine != null && !mine.equals(p.getUUID()))
             return "You work at " + Claims.baseName(mine) + ". Leave it first: /medbro hospital leave";
         if (mine != null) {
@@ -143,7 +148,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         nl.hospimc.world.Receptionist.ensure(sl, pos);
         if (reopened) {
             p.sendSystemMessage(Component.literal("🏥 " + Claims.baseName(owner) + " reopened at " + pos.toShortString()
-                    + ". Tier, rooms, staff and XP are still yours.").withStyle(ChatFormatting.GREEN));
+                    + ". Tier, rooms and staff are still yours.").withStyle(ChatFormatting.GREEN));
         } else {
             p.sendSystemMessage(Component.literal("🏥 " + Claims.baseName(owner) + " is open! Area: " + (2 * r + 1) + "×" + (2 * r + 1)
                     + " blocks around the desk (grows with the hospital tier).").withStyle(ChatFormatting.GREEN));
@@ -224,7 +229,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
                 packed.set(DataComponents.ITEM_NAME, Component.literal("Packed Reception Desk: " + nl.hospimc.world.Hospital.name(owner)));
                 packed.set(DataComponents.LORE, new ItemLore(List.of(
                         Component.literal("Moving house! Place it to reopen the hospital.").withStyle(ChatFormatting.GREEN),
-                        Component.literal("Tier, rooms, staff and XP are kept.").withStyle(ChatFormatting.GRAY),
+                        Component.literal("Tier, rooms and staff are kept.").withStyle(ChatFormatting.GRAY),
                         Component.literal(n + " stacks of desk storage packed inside.").withStyle(ChatFormatting.GRAY),
                         Component.literal("(The patients in the waiting room were not informed.)").withStyle(ChatFormatting.DARK_GRAY))));
                 packed.set(DataComponents.MAX_STACK_SIZE, 1);
@@ -247,9 +252,9 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (owner != null) {
             Claims.removeAt(GlobalPos.of(level.dimension(), pos));
             Component msg = packed
-                    ? Component.literal("📦 " + nl.hospimc.world.Hospital.name(owner) + " is packed up for a move. Tier, rooms, staff, XP and storage are safe; "
+                    ? Component.literal("📦 " + nl.hospimc.world.Hospital.name(owner) + " is packed up for a move. Tier, rooms, staff and storage are safe; "
                             + "place the packed desk again to reopen. Until then the base isn't protected.").withStyle(ChatFormatting.GOLD)
-                    : Component.literal("⚠ Your reception desk is gone: the base is no longer protected! The hospital itself (tier, rooms, staff, XP) is kept; "
+                    : Component.literal("⚠ Your reception desk is gone: the base is no longer protected! The hospital itself (tier, rooms, staff) is kept; "
                             + "place a new Reception Desk to reopen it.").withStyle(ChatFormatting.RED);
             for (ServerPlayer o : level.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
         }
