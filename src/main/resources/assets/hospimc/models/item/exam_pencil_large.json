@@ -1,0 +1,73 @@
+{
+  "parent": "hospimc:item/exam_pencil",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        235
+      ],
+      "translation": [
+        0.0,
+        13.77,
+        -1.22
+      ],
+      "scale": [
+        2.125,
+        2.125,
+        2.125
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -235
+      ],
+      "translation": [
+        0.0,
+        13.77,
+        -1.22
+      ],
+      "scale": [
+        2.125,
+        2.125,
+        2.125
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        205
+      ],
+      "translation": [
+        1.13,
+        6.18,
+        2.22
+      ],
+      "scale": [
+        1.088,
+        1.088,
+        1.088
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -205
+      ],
+      "translation": [
+        1.13,
+        6.18,
+        2.22
+      ],
+      "scale": [
+        1.088,
+        1.088,
+        1.088
+      ]
+    }
+  }
+}

@@ -209,8 +209,23 @@ public final class ModItems {
             FabricCreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.hospimc"))
                     .icon(() -> new ItemStack(STETHOSCOPE))
-                    .displayItems((params, out) -> ALL.forEach(out::accept))
+                    .displayItems((params, out) -> ALL.stream().filter(i -> !isGear(i)).forEach(out::accept))
                     .build());
+
+    /** "Gear" tab: every instrument (weapon), shield and wearable, so the main tab keeps the loot, blocks and key items. */
+    public static final CreativeModeTab GEAR_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HospiMC.id("gear"),
+            FabricCreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.hospimc.gear"))
+                    .icon(() -> new ItemStack(SCALPEL))
+                    .displayItems((params, out) -> ALL.stream().filter(ModItems::isGear).forEach(out::accept))
+                    .build());
+
+    /** Weapons (sword stats), shields (block attacks) and anything you can wear. Read lazily, after components are bound. */
+    public static boolean isGear(Item item) {
+        var c = item.components();
+        return c.has(DataComponents.WEAPON) || c.has(DataComponents.BLOCKS_ATTACKS) || c.has(DataComponents.EQUIPPABLE)
+                || item instanceof nl.hospimc.item.ArmorPiece;
+    }
 
     /** Cosmetic outfits worn by the exam bosses (not in the creative tab, never dropped). Index: tier - 1; pieces head, chest, legs, feet. */
     public static final Item[][] EXAMINER_OUTFITS = examinerOutfits();
