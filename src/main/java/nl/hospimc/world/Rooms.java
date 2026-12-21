@@ -56,7 +56,7 @@ public final class Rooms {
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),
         LECTURE_HALL("Lecture Hall", WAITING_ROOM, 3, "exams taken in your base: the examiner starts with 25% less health",
                 new Cost(() -> ModItems.TEXTBOOK, 10), new Cost(() -> ModItems.ECTS, 16), new Cost(() -> ModItems.PATIENT_FILE, 4)),
-        HELIPAD("Helipad", EMERGENCY, 3, "every 10 minutes a Supply Crate lands in the desk storage",
+        HELIPAD("Helipad", EMERGENCY, 3, "once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage",
                 new Cost(() -> ModItems.ADRENALINE, 8), new Cost(() -> ModItems.STERILE_STEEL, 8), new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.PATIENT_FILE, 6));
 
         public final String displayName;
@@ -293,7 +293,6 @@ public final class Rooms {
                 deliver(owner, new ItemStack(ModItems.PILL_STRIP, 1));
             }
             if (active(owner, Room.CAFETERIA)) deliver(owner, new ItemStack(ModItems.COFFEE, Hospital.hasStaff(owner, Hospital.Staff.BARISTA) ? 4 : 2));
-            if (active(owner, Room.HELIPAD) && s.getTickCount() % (20 * 60 * 10) == 0) deliver(owner, new ItemStack(nl.hospimc.registry.ModBlocks.SUPPLY_CRATE));
         }
     }
 }

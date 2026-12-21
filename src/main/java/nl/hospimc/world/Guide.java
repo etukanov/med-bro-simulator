@@ -37,12 +37,12 @@ public final class Guide {
             new Object[]{"Patients, coffee", 50},
             new Object[]{"Your hospital", 52},
             new Object[]{"Rooms and staff", 60},
-            new Object[]{"Armor", 77},
-            new Object[]{"Crafting", 83},
-            new Object[]{"Nights & wacht", 88},
-            new Object[]{"Hostile mobs", 91},
-            new Object[]{"Pandemic", 93},
-            new Object[]{"PvP and commands", 95}
+            new Object[]{"Armor", 78},
+            new Object[]{"Crafting", 84},
+            new Object[]{"Nights & wacht", 89},
+            new Object[]{"Hostile mobs", 92},
+            new Object[]{"Pandemic", 94},
+            new Object[]{"PvP and commands", 96}
     };
 
     private static final String[][] PAGES = {
@@ -109,7 +109,8 @@ public final class Guide {
             new String[]{"Kliniek rooms (cont.)", "**Facturation department**: barrel, cartography table. Billing counter (see Shops)."},
             new String[]{"Regionaal rooms", "**ICU**: 2 beds, IV drip. Respawn in your base buffed.\n**Operating Room**: IV drip, 2 lanterns. Regeneration II at home."},
             new String[]{"Regionaal rooms (cont.)", "**Radiology**: 3 iron blocks, redstone lamp. Intruders glow, you get warned."},
-            new String[]{"UZ rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health.\n**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate every 10 minutes."},
+            new String[]{"UZ rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health."},
+            new String[]{"UZ rooms (cont.)", "**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate once a day, when the first member clocks in (walks into the hospital)."},
             new String[]{"Euros", "XP is progress, never spent. Euros are what you spend."},
             new String[]{"Euros (cont.)", "Zombies drop **Mutualiteit klevertjes**. Carried loot is lost when you die, so bring it home and cash it in at the Facturation department. The wallet itself is safe."},
             new String[]{"Ereloonsupplement", "Huisartsen get **+15%** and specialists **+25%** on every trade-in. Everyone else is geconventioneerd: official tariff only."},
