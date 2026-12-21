@@ -27,6 +27,11 @@ public class Config {
     /** If true, other players cannot break, place or open things inside your base. */
     public boolean protectBases = true;
 
+    /** If true, players in creative mode may use every instrument without the qualification (handy for admins). */
+    public boolean creativeIgnoresQualification = false;
+    /** If true, operators may break any hospital's reception desk; otherwise only its owner can. */
+    public boolean operatorsCanBreakDesks = true;
+
     /** Turns player-vs-player damage on or off for the whole server. */
     public boolean pvpEnabled = true;
     /** Extra max health (in half hearts) per career tier. */

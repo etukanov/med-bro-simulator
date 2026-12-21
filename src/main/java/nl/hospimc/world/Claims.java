@@ -67,23 +67,99 @@ public final class Claims {
         return server.overworld().getAttachedOrElse(KNOWN_RANKS, Map.of()).get(name.toLowerCase(java.util.Locale.ROOT));
     }
 
-    /** Names of the hospital's members: the owner first, then the owner's /team mates (online or not). */
+    /**
+     * Hospital membership: owner → the members they invited (/medbro hospital invite). The owner is not in the list.
+     * An entry exists from the moment the praktijk is opened, so a packed-up hospital keeps its staff.
+     */
+    private static final Codec<Map<UUID, java.util.List<UUID>>> MEMBER_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, UUIDUtil.STRING_CODEC.listOf());
+    public static final AttachmentType<Map<UUID, java.util.List<UUID>>> MEMBERS = AttachmentRegistry.create(
+            HospiMC.id("hospital_members"), b -> b.persistent(MEMBER_CODEC).initializer(Map::of));
+
+    private static Map<UUID, java.util.List<UUID>> memberMap() {
+        if (server == null) return Map.of();
+        return server.overworld().getAttachedOrElse(MEMBERS, Map.of());
+    }
+
+    private static void saveMembers(Map<UUID, java.util.List<UUID>> m) {
+        Map<UUID, java.util.List<UUID>> copy = new HashMap<>();
+        m.forEach((k, v) -> copy.put(k, java.util.List.copyOf(v)));
+        server.overworld().setAttached(MEMBERS, Map.copyOf(copy));
+    }
+
+    /** True if this player founded a hospital (desk placed or packed up). */
+    public static boolean ownsHospital(UUID player) {
+        return memberMap().containsKey(player) || all().containsKey(player);
+    }
+
+    /** The invited members of a hospital (owner excluded). */
+    public static java.util.List<UUID> members(UUID owner) {
+        return memberMap().getOrDefault(owner, java.util.List.of());
+    }
+
+    /** Registers a new hospital owner (no members yet). */
+    public static void found(UUID owner) {
+        if (memberMap().containsKey(owner)) return;
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
+        m.put(owner, java.util.List.of());
+        saveMembers(m);
+    }
+
+    /** Adds a member to owner's hospital. */
+    public static void addMember(UUID owner, UUID member) {
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
+        java.util.List<UUID> l = new java.util.ArrayList<>(m.getOrDefault(owner, java.util.List.of()));
+        if (!l.contains(member)) l.add(member);
+        m.put(owner, l);
+        saveMembers(m);
+    }
+
+    /** Removes a member from owner's hospital. Returns false if they weren't one. */
+    public static boolean removeMember(UUID owner, UUID member) {
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
+        java.util.List<UUID> l = new java.util.ArrayList<>(m.getOrDefault(owner, java.util.List.of()));
+        if (!l.remove(member)) return false;
+        m.put(owner, l);
+        saveMembers(m);
+        return true;
+    }
+
+    /** Names of the hospital's members: the owner first, then the invited members (online or not), A-Z. */
     public static java.util.List<String> memberNames(UUID owner) {
         java.util.List<String> out = new java.util.ArrayList<>();
         if (server == null || owner == null) return out;
-        String ownerName = ownerName(owner);
-        out.add(ownerName);
-        var team = server.getScoreboard().getPlayersTeam(ownerName);
-        if (team != null) {
-            java.util.List<String> rest = new java.util.ArrayList<>(team.getPlayers());
-            rest.removeIf(n -> n.equalsIgnoreCase(ownerName));
-            rest.sort(String.CASE_INSENSITIVE_ORDER);
-            out.addAll(rest);
-        }
+        out.add(ownerName(owner));
+        java.util.List<String> rest = new java.util.ArrayList<>();
+        for (UUID m : members(owner)) rest.add(ownerName(m));
+        rest.sort(String.CASE_INSENSITIVE_ORDER);
+        out.addAll(rest);
         return out;
     }
 
-    public static void setServer(MinecraftServer s) { server = s; }
+    /**
+     * One-time upgrade for worlds from before invites: hospitals without a member list get the owner's vanilla
+     * /team mates as members, so nobody is locked out of their own hospital.
+     */
+    private static void migrateTeams() {
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
+        boolean changed = false;
+        for (UUID owner : all().keySet()) {
+            if (m.containsKey(owner)) continue;
+            java.util.List<UUID> list = new java.util.ArrayList<>();
+            var team = server.getScoreboard().getPlayersTeam(ownerName(owner));
+            if (team != null) for (String name : team.getPlayers()) {
+                var prof = server.services().nameToIdCache().get(name);
+                if (prof.isPresent() && !prof.get().id().equals(owner)) list.add(prof.get().id());
+            }
+            m.put(owner, list);
+            changed = true;
+        }
+        if (changed) saveMembers(m);
+    }
+
+    public static void setServer(MinecraftServer s) {
+        server = s;
+        if (s != null) try { migrateTeams(); } catch (RuntimeException e) { HospiMC.LOGGER.warn("Couldn't migrate hospital teams", e); }
+    }
 
     private static Map<UUID, GlobalPos> all() {
         if (server == null) return Map.of();
@@ -122,11 +198,22 @@ public final class Claims {
                 + 4 * Rooms.working(owner, Rooms.Room.WAITING_ROOM);
     }
 
-    /** The hospital a player belongs to: their own, else the first teammate's. Null if none. */
+    /** The hospital a player belongs to: their own, else the one that invited them. Null if none. */
     public static UUID hospitalOf(ServerPlayer p) {
-        if (all().containsKey(p.getUUID())) return p.getUUID();
-        for (UUID owner : all().keySet()) if (isMember(p, owner)) return owner;
+        return hospitalOf(p.getUUID());
+    }
+
+    public static UUID hospitalOf(UUID player) {
+        if (ownsHospital(player)) return player;
+        for (Map.Entry<UUID, java.util.List<UUID>> e : memberMap().entrySet()) if (e.getValue().contains(player)) return e.getKey();
         return null;
+    }
+
+    /** Both players work in the same hospital (used to make colleagues allies for heals, buffs and friendly fire). */
+    public static boolean colleagues(UUID a, UUID b) {
+        if (server == null || a.equals(b)) return false;
+        UUID h = hospitalOf(a);
+        return h != null && h.equals(hospitalOf(b));
     }
 
     public static int radiusForTier(int tier) {
@@ -174,16 +261,10 @@ public final class Claims {
         return null;
     }
 
-    /** Owner, or a teammate of the owner (vanilla /team), counts as a member of the base. */
+    /** The owner, or a member they invited (/medbro hospital invite), counts as a member of the base. */
     public static boolean isMember(ServerPlayer p, UUID owner) {
-        if (p.getUUID().equals(owner)) return true;
-        ServerPlayer o = server.getPlayerList().getPlayer(owner);
-        if (o != null) return o.isAlliedTo(p);
-        // Owner offline: fall back to the scoreboard team by name.
-        var team = p.getTeam();
-        if (team == null) return false;
-        var profile = server.services().nameToIdCache().get(owner);
-        return profile.isPresent() && team.getPlayers().contains(profile.get().name());
+        if (owner == null) return false;
+        return p.getUUID().equals(owner) || members(owner).contains(p.getUUID());
     }
 
     /** True if a player may build/break/use blocks at pos. */

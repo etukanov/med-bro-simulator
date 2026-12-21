@@ -37,7 +37,7 @@ public final class Border {
             if (!before.equals(Optional.ofNullable(now))) {
                 INSIDE.put(p.getUUID(), Optional.ofNullable(now));
                 if (Prefs.off(p, Prefs.AREA_MESSAGES_OFF)) {
-                    // the player turned these off with /career messages
+                    // the player turned these off with /medbro messages
                 } else if (now != null) {
                     boolean mine = Claims.isMember(p, now);
                     p.sendOverlayMessage(Component.literal((mine ? "🏥 Home: " : "⚠ Entering ") + Hospital.name(now))

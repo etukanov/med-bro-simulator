@@ -20,8 +20,8 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /**
- * Base for every class instrument. Only players with an allowed rank can hit with it or use its ability;
- * the damage check lives in {@link nl.hospimc.world.PvpRules}.
+ * Base for every class instrument. Only players with an allowed rank can hit with it (left click) or use its
+ * ability (right click), in either hand and in creative mode too; the damage check lives in {@link nl.hospimc.world.PvpRules}.
  */
 public abstract class MedicalWeapon extends Item {
     private final Set<Rank> allowed;
@@ -40,7 +40,8 @@ public abstract class MedicalWeapon extends Item {
     }
 
     public boolean canUse(ServerPlayer p) {
-        return p.isCreative() || allowed.contains(Career.rank(p)) || allowed.contains(Career.rank(p).branch());
+        if (p.isCreative() && nl.hospimc.Config.get().creativeIgnoresQualification) return true;
+        return allowed.contains(Career.rank(p)) || allowed.contains(Career.rank(p).branch());
     }
 
     public void denyMessage(ServerPlayer p) {

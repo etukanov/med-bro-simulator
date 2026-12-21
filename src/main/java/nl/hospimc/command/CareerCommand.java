@@ -25,18 +25,19 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * /career            info: your class and XP, your hospital and its XP
- * /career instrument get your rank's instruments again (cooldown)
- * /career top        leaderboard of online players
- * /career hud        toggle the rank bar
+ * /medbro            info: your class and XP, your hospital and its XP
+ * /medbro instrument get your rank's instruments again (cooldown)
+ * /medbro top        leaderboard of online players
+ * /medbro hud        toggle the rank bar
+ * /medbro menu       Het Dossier (Y key); /medbro hospital ... the hospital menu (U key), invites and members
  (exams: Study Desk menu; upgrades, storage and vaccines: Reception Desk menu)
- * /career admin ...  setrank / addxp / addhospitalxp / drop / pandemic / nightshift (operators)
+ * /medbro admin ...  setrank / addxp / addhospitalxp / drop / pandemic / nightshift (operators)
  */
 public final class CareerCommand {
     private CareerCommand() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(Commands.literal("career")
+        d.register(Commands.literal("medbro")
                 .executes(c -> { Career.sendStatus(c.getSource().getPlayerOrException()); return 1; })
                 .then(Commands.literal("instrument").executes(CareerCommand::reissue))
                 .then(Commands.literal("top").executes(CareerCommand::top))
@@ -58,10 +59,11 @@ public final class CareerCommand {
                 }))
                 .then(Commands.literal("menu").executes(c -> {
                     var p = c.getSource().getPlayerOrException();
-                    if (!nl.hospimc.ui.Dossier.open(p, nl.hospimc.ui.Dossier.Source.POCKET, null, nl.hospimc.world.Claims.hospitalOf(p), "tree"))
+                    if (!nl.hospimc.ui.Dossier.openMedbro(p))
                         c.getSource().sendFailure(Component.literal("Your game doesn't have the menu yet: update the mod."));
                     return 1;
                 }))
+                .then(HospitalCommand.node())
                 .then(Commands.literal("guide").executes(c -> {
                     nl.hospimc.world.Guide.give(c.getSource().getPlayerOrException());
                     c.getSource().sendSuccess(() -> Component.literal("📖 Here is your Med-bro Simulator Encyclopedia."), false);

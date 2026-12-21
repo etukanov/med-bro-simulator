@@ -90,7 +90,7 @@ public class DeskMenu extends ButtonMenu {
         icons.setItem(15, icon(Items.SPYGLASS, Component.literal("📏 Show base border").withStyle(ChatFormatting.AQUA),
                 List.of(line("Base: " + (2 * r + 1) + "×" + (2 * r + 1) + " blocks (radius " + r + ")", ChatFormatting.GRAY),
                         line("Draws the border with particles for 30 seconds.", ChatFormatting.GRAY),
-                        line("Also: /career border", ChatFormatting.DARK_GRAY), Component.empty(),
+                        line("Also: /medbro border", ChatFormatting.DARK_GRAY), Component.empty(),
                         line("▶ Click to show", ChatFormatting.YELLOW)), false));
         for (int col = 17; col < 18; col++) icons.setItem(col, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
     }

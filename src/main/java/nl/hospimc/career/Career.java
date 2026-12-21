@@ -127,7 +127,7 @@ public final class Career {
         return 0;
     }
 
-    /** One line per perk that a rank adds, for the study desk and /career. */
+    /** One line per perk that a rank adds, for the study desk and /medbro. */
     public static List<String> perksOf(Rank r) {
         return switch (r) {
             case STAFLID_INTERNE, STAFLID_HEELKUNDE, STAFLID_ANESTHESIE, STAFLID_RADIOLOGIE -> List.of("Second sub-specialty slot", "Ereloonsupplement +5% (\"with my experience...\")");
@@ -245,7 +245,7 @@ public final class Career {
                         .append(rankTag(target)), false);
     }
 
-    /** The instruments that a rank unlocks; their recipes are shown on promotion and with /career instrument. */
+    /** The instruments that a rank unlocks; their recipes are shown on promotion and with /medbro instrument. */
     public static List<Item> instrumentsFor(Rank r) {
         return switch (r) {
             case ASPIRANT -> List.of(ModItems.EXAM_PENCIL);
@@ -322,7 +322,7 @@ public final class Career {
         if (count > 0) nl.hospimc.gear.Gear.removeFromBackpack(p, item, count);
     }
 
-    /** /career: information only. Your class and XP, and your hospital. Exams are taken at a Study Desk. */
+    /** /medbro: information only. Your class and XP, and your hospital. Exams are taken at a Study Desk. */
     public static void sendStatus(ServerPlayer p) {
         CareerData d = get(p);
         p.sendSystemMessage(Component.literal("━━━ Your career ━━━").withStyle(ChatFormatting.DARK_AQUA));
@@ -359,7 +359,7 @@ public final class Career {
         java.util.UUID h = Claims.hospitalOf(p);
         p.sendSystemMessage(Component.literal("━━━ Your hospital ━━━").withStyle(ChatFormatting.DARK_AQUA));
         if (h == null) {
-            p.sendSystemMessage(Component.literal("None yet. Craft a Reception Desk and place it to open a Praktijk, or join a teammate's (/team).").withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(Component.literal("None yet. Place a Reception Desk and right-click it to open a Praktijk, or get invited (/medbro hospital accept).").withStyle(ChatFormatting.GRAY));
             return;
         }
         var core = Claims.coreOf(h);

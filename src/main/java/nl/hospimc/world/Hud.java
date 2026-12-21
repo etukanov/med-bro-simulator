@@ -17,7 +17,7 @@ import java.util.UUID;
 
 /**
  * Rank HUD: a bar at the top of the screen with your class, banked XP, euro wallet and the next exam.
- * Drawn with a per-player boss bar, so it works without any client-side code. Toggle with /career hud.
+ * Drawn with a per-player boss bar, so it works without any client-side code. Toggle with /medbro hud.
  */
 public final class Hud {
     private static final Map<UUID, ServerBossEvent> BARS = new HashMap<>();

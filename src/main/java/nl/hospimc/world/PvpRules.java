@@ -161,7 +161,7 @@ public final class PvpRules {
                 p.sendSystemMessage(Component.literal("━━━ Welcome to Med-bro Simulator ━━━").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
                 p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Craft a Reception Desk (wool, bandage, planks) and place it: that is your hospital.").withStyle(ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal("Gather resources in the world (chests, mobs, patients, supply crates) and study them at a Study Desk (book + planks) for XP.").withStyle(ChatFormatting.GRAY));
-                p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Read the Med-bro Simulator Encyclopedia in your inventory (lost it? /career guide).").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Read the Med-bro Simulator Encyclopedia in your inventory (lost it? /medbro guide).").withStyle(ChatFormatting.GRAY));
             }
             Career.applyStats(p);
         });
@@ -172,6 +172,10 @@ public final class PvpRules {
         ServerPlayerEvents.LEAVE.register(p -> { Hud.remove(p); Border.forget(p); });
 
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
+            // A bound reception desk: only its owner (or an operator, per the config) may break it, members included.
+            if (state.is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK) && player instanceof ServerPlayer dp && level instanceof net.minecraft.server.level.ServerLevel dl
+                    && Claims.ownerOfCore(dl, pos) != null)
+                return nl.hospimc.block.HospitalCoreBlock.mayBreak(dp, dl, pos);
             if (Claims.mayEdit(player, level, pos)) return true;
             if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("This is " + Claims.ownerName(Claims.ownerAt(level, pos)) + "'s base.").withStyle(ChatFormatting.RED));
             return false;
