@@ -24,6 +24,8 @@ public class CoffeeItem extends Item {
     private static final long WINDOW = 20 * 60 * 5;
     private static final Map<UUID, Deque<Long>> CUPS = new HashMap<>();
 
+    public static void clear() { CUPS.clear(); }
+
     public CoffeeItem(Properties props) {
         super(props);
     }

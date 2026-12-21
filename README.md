@@ -260,7 +260,7 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 4 | ASO | 10.2 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
 | 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
 | 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
-| 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+5 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
+| 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
 | 5 | Anesthesist (bruiser, control) | 7–12 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
 | 5 | Radioloog (ranged) | 6.7–9.3 at range, piercing | Lead apron set (Night Vision, Speed I, beams +3 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
@@ -401,9 +401,8 @@ sleeps until you switch back.
 ## Study Desk (your career XP)
 
 Crafted from 1 Book over 5 Planks (table shape: ` B ` / `PPP` / `P P`). Right-click it, put your XP items
-in the top two rows, and close the menu: the items turn into career XP, and the same amount goes to your
-hospital's XP. Other items are handed back. Bonuses: +25% with a working Lab, +10% with a Lab Technician,
-+10% in a UZ, +10% with the White Coat set. The bottom row shows your class and XP, a button for each exam you can take next, and at tier 4 and 5 the buttons to switch class.
+in the top two rows, and close the menu: the items turn into career XP. Other items are handed back. Bonuses: +25% with a working Lab, +10% with a Lab Technician,
++5% in a Ziekenhuisnetwerk, +10% in a UZ, +10% with the White Coat set. The bottom row shows your class and XP, a button for each exam you can take next, and at tier 4 and 5 the buttons to switch class.
 
 ## Coffee
 
@@ -811,7 +810,7 @@ piece on, it pops back into their inventory.
 | Student | Scrub Cap, Top, Pants, Shoes | chainmail | Light Blue Wool in the usual armor shapes | XP items within 6 blocks fly to you |
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
-| Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +5 hearts, Strength I + Haste II, every melee hit makes the target bleed |
+| Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
 | Specialist Interne Geneeskunde | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
 | Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +2 hearts, Resistance I; immune to slowness and weakness |

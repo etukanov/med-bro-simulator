@@ -1,5 +1,6 @@
 package nl.hospimc.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -14,10 +15,12 @@ public class HospiMCClient implements ClientModInitializer {
     public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(HospiMC.id("main"));
     public static KeyMapping MENU_KEY, HOSPITAL_KEY;
 
+    // Always InputConstants.KEY_*: 26.4 numbers keys like SDL, so GLFW codes land on the wrong key. The ids changed with
+    // that fix, because options.txt had saved the wrong keys under the old ids.
     @Override
     public void onInitializeClient() {
-        MENU_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.menu", 89 /* GLFW_KEY_Y */, CATEGORY));
-        HOSPITAL_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.hospital", 85 /* GLFW_KEY_U */, CATEGORY));
+        MENU_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.open_menu", InputConstants.KEY_Y, CATEGORY));
+        HOSPITAL_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.open_hospital", InputConstants.KEY_U, CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (MENU_KEY.consumeClick()) send(mc, "open");
             while (HOSPITAL_KEY.consumeClick()) send(mc, "openhospital");

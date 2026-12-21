@@ -65,6 +65,8 @@ public final class Gear {
 
     private static final Map<UUID, Long> LAST_REVIVE = new HashMap<>();
 
+    public static void clear() { LAST_REVIVE.clear(); }
+
     private Gear() {}
 
     public static SimpleContainer of(Player p) {
