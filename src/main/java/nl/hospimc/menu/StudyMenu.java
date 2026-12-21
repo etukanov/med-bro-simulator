@@ -72,7 +72,13 @@ public class StudyMenu extends ButtonMenu {
 
         examColumns.clear();
         List<Rank> next = d.rank().next();
-        int[] cols = next.size() == 1 ? new int[]{4} : new int[]{3, 5, 7};
+        // Slot 0 is info and slot 1 the PhD button; exams sit in the middle, class switches fill the free slots from the right.
+        int[] cols = switch (next.size()) {
+            case 1 -> new int[]{4};
+            case 2 -> new int[]{3, 5};
+            case 3 -> new int[]{3, 4, 5};
+            default -> new int[]{2, 3, 4, 5};
+        };
         for (int i = 0; i < next.size() && i < cols.length; i++) {
             Rank r = next.get(i);
             int projected = d.xp() + v;
@@ -92,8 +98,14 @@ public class StudyMenu extends ButtonMenu {
         }
         java.util.Arrays.fill(switchColumns, null);
         List<Rank> sw = Career.switchTargets(d.rank());
-        for (int i = 0; i < sw.size() && i < 2; i++) {
+        List<Integer> free = new ArrayList<>();
+        for (int slot = 8; slot >= 2; slot--) {
+            final int s0 = slot;
+            if (java.util.Arrays.stream(cols).limit(next.size()).noneMatch(c -> c == s0) && !(next.isEmpty() && slot == 4)) free.add(slot);
+        }
+        for (int i = 0; i < sw.size() && i < free.size(); i++) {
             Rank r = sw.get(i);
+            int slot = free.get(i);
             String why = Career.switchBlocker(owner, r);
             List<Component> lore = new ArrayList<>();
             lore.add(line("Retrain to another class of your tier.", ChatFormatting.GRAY));
@@ -103,8 +115,8 @@ public class StudyMenu extends ButtonMenu {
             lore.add(line("of your old class comes off.", ChatFormatting.GRAY));
             lore.add(Component.empty());
             lore.add(why == null ? line("▶ Click to switch", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
-            icons.setItem(7 + i, icon(Items.COMPASS, Component.literal("🔄 Switch to " + r.fullName()).withStyle(r.color), lore, why == null));
-            switchColumns[7 + i] = r;
+            icons.setItem(slot, icon(Items.COMPASS, Component.literal("🔄 Switch to " + r.fullName()).withStyle(r.color), lore, why == null));
+            switchColumns[slot] = r;
         }
         if (next.isEmpty()) {
             icons.setItem(4, icon(Items.NETHER_STAR, Component.literal("Fully trained").withStyle(ChatFormatting.GOLD),

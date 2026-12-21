@@ -111,7 +111,7 @@ public final class Career {
         int best = 0;
         for (Rank r : hospitalRanks(p)) {
             if (r.isProfessor()) best = Math.max(best, 15);
-            else if (r == Rank.DIENSTHOOFD_INTERNE || r == Rank.DIENSTHOOFD_HEELKUNDE) best = Math.max(best, 10);
+            else if (r.isDiensthoofd()) best = Math.max(best, 10);
         }
         return best;
     }
@@ -128,11 +128,11 @@ public final class Career {
     /** One line per perk that a rank adds, for the study desk and /career. */
     public static List<String> perksOf(Rank r) {
         return switch (r) {
-            case STAFLID_INTERNE, STAFLID_HEELKUNDE -> List.of("Second sub-specialty slot", "Ereloonsupplement +5% (\"with my experience...\")");
+            case STAFLID_INTERNE, STAFLID_HEELKUNDE, STAFLID_ANESTHESIE, STAFLID_RADIOLOGIE -> List.of("Second sub-specialty slot", "Ereloonsupplement +5% (\"with my experience...\")");
             case PRAKTIJKHOUDER -> List.of("Second sub-specialty slot", "Ereloonsupplement +5% (your own patients, finally)");
-            case DIENSTHOOFD_INTERNE, DIENSTHOOFD_HEELKUNDE -> List.of("Whole hospital: +10% study XP while you're online (verplichte stafvergadering)");
+            case DIENSTHOOFD_INTERNE, DIENSTHOOFD_HEELKUNDE, DIENSTHOOFD_ANESTHESIE, DIENSTHOOFD_RADIOLOGIE -> List.of("Whole hospital: +10% study XP while you're online (verplichte stafvergadering)");
             case KRINGVOORZITTER -> List.of("Whole hospital: +10% euros on trade-ins while you're online (kringtarief)");
-            case PROFESSOR_INTERNE, PROFESSOR_HEELKUNDE, PROFESSOR_HUISARTS -> List.of(
+            case PROFESSOR_INTERNE, PROFESSOR_HEELKUNDE, PROFESSOR_HUISARTS, PROFESSOR_ANESTHESIE, PROFESSOR_RADIOLOGIE -> List.of(
                     "Whole hospital: +15% study XP and +10% euros on trade-ins while you're online",
                     "A free Lecture Podium and the \"Prof.\" title", "Bragging rights for life");
             default -> List.of();
@@ -252,7 +252,9 @@ public final class Career {
             case ASO -> List.of(ModItems.SUTURE_NEEDLE);
             case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF);
             case ANIOS -> List.of(ModItems.PAGER);
-            case SPECIALIST_INTERNE -> List.of(ModItems.DEFIBRILLATOR, ModItems.OXYGEN_TANK);
+            case SPECIALIST_INTERNE -> List.of(ModItems.DEFIBRILLATOR);
+            case SPECIALIST_ANESTHESIE -> List.of(ModItems.OXYGEN_TANK);
+            case SPECIALIST_RADIOLOGIE -> List.of(ModItems.MRI_MAGNET);
             case SPECIALIST_HEELKUNDE -> List.of(ModItems.SCALPEL, ModItems.BONE_SAW);
             case HUISARTS -> List.of(ModItems.DOCTORS_BAG, ModItems.PRESCRIPTION_PAD);
             default -> List.of(); // endgame ranks keep the instruments of their branch

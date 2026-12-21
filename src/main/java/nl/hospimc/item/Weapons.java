@@ -129,7 +129,7 @@ public final class Weapons {
     // ── ASO (and both specialists) ───────────────────────────────────────
     public static class SutureNeedle extends MedicalWeapon {
         public SutureNeedle(Properties props) {
-            super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE),
+            super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_RADIOLOGIE),
                     "ASO or Specialist", "stitches the target up (slowness + weakness)", "stitch yourself: +6 ♥ and absorption", 400);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -147,7 +147,7 @@ public final class Weapons {
     // ── Specialist Interne Geneeskunde ───────────────────────────────────
     public static class Defibrillator extends MedicalWeapon {
         public Defibrillator(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Specialist Interne Geneeskunde",
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist",
                     "electric spark", "shock: 7 damage to enemies within 5 blocks, teammates +6 ♥", 300);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -172,7 +172,7 @@ public final class Weapons {
     /** Internist tank weapon: a steel oxygen cylinder swung like a club, which taunts everyone nearby. */
     public static class OxygenTank extends MedicalWeapon {
         public OxygenTank(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Specialist Interne Geneeskunde",
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist",
                     "heavy knockback, Slowness I 1.5s",
                     "code blue: enemies within 8 blocks are taunted (mobs attack you, players glow 6s + Slowness I 3s); you get Resistance I + Absorption I for 6s", 500);
         }
@@ -202,7 +202,7 @@ public final class Weapons {
     // ── Specialist Heelkunde ─────────────────────────────────────────────
     public static class Scalpel extends MedicalWeapon {
         public Scalpel(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Specialist Heelkunde", "bleeding",
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", "bleeding",
                     "throw it: 6 damage + bleeding, and it comes straight back to your hand", 80);
         }
         public static final String TAG = "hospimc_scalpel";
@@ -283,7 +283,7 @@ public final class Weapons {
     // ── Specialist Heelkunde: heavy, slow, breaks shields ──
     public static class BoneSaw extends MedicalWeapon {
         public BoneSaw(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Specialist Heelkunde", "huge damage, disables shields for 5s, bleeding", null, 0);
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", "huge damage, disables shields for 5s, bleeding", null, 0);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 60, 0), attacker);
@@ -346,7 +346,7 @@ public final class Weapons {
 
     public static class AmputationSaw extends MedicalWeapon {
         public AmputationSaw(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Specialist Heelkunde (ultimate)",
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg (ultimate)",
                     "massive damage, Bleeding II, disables shields for 5s", null, 0);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -358,7 +358,7 @@ public final class Weapons {
     // ── Specialist Interne Geneeskunde ultimate: the MRI magnet (tank) ──
     public static class MriMagnet extends MedicalWeapon {
         public MriMagnet(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Specialist Interne (ultimate)", "heavy hits, slowness",
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "heavy hits, slowness",
                     "magnetise: pull enemies within 10 blocks to you, they target you; you get Resistance I + Absorption II for 6s", 400);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
