@@ -303,6 +303,46 @@ Ancient cities, end cities, bastions, mansions, trial chambers and strongholds h
 (shapeless). Place it and right-click to open it for a random roll of medical loot (sometimes a key item).
 Mine it instead to pick it up unopened. Operators can still scatter crates with `/career admin drop`.
 
+## Het Dossier (the mod menu)
+
+Press **H** (rebindable under Controls → Med-bro Simulator) or type `/career menu` to open **Het Dossier**, a
+custom screen in the style of a perk menu: a framed panel with dark tiles that show *Claimed*, *Unclaimed* or *Locked*.
+It has three tabs:
+
+* **🌳 Class tree**: every class from Aspirant to Professor as a top-down tree (built from the rank list, so new ranks
+  appear by themselves), with your place, passed classes, the next exam and class switches. Hover a tile for its XP,
+  key item, instruments and perks.
+* **🩺 Sub-specialty**: the perk grid (see below).
+* **🏥 Hospital**: the hospital upgrades as an upgrade screen, one column per hospital tier, with the tier upgrade on
+  top and its rooms below, plus buttons for the shared storage, Security, the border and renaming.
+
+You can **look** from anywhere, but you **unlock** at a desk: exams, class switches, the PhD and sub-specialties at your
+**Study Desk** (right-clicking it opens the Dossier; the 📚 Study button opens the old study slots), and hospital
+upgrades at your **Reception Desk** (right-clicking it opens the Hospital tab; 📦 Storage opens the shared storage).
+Players with an older version of the mod still get the old chest menus.
+
+### Sub-specialties
+
+On reaching **Chirurg** (Specialist Heelkunde), **Internist** (Specialist Interne Geneeskunde) or **Huisarts** you
+claim **one** sub-specialty from that class's own list: click it, then *Confirm Selection*, at your Study Desk.
+Staflid / Praktijkhouder and up get a **second slot**. Choices stay with that class: if you retrain, your old pick
+sleeps until you switch back.
+
+| Class | Sub-specialty | Motto | Effect |
+|---|---|---|---|
+| Chirurg | Algemene heelkunde | "Als je alleen een scalpel hebt…" | +15% melee damage |
+| Chirurg | NKO | "WAT ZEGT U? IK HOOR U NIET!" | monsters within 20 blocks glow |
+| Chirurg | Oftalmologie | "Leest u de onderste regel eens voor?" | permanent night vision |
+| Chirurg | Orthopedie | "Hamer, beitel, klaar." | +1 attack knockback, 40% knockback resistance |
+| Internist | Cardiologie | "Een hart van goud (en een reserve)." | +2 hearts |
+| Internist | Gastro-enterologie | "Scopie van boven of van onder?" | immune to Hunger and Nausea |
+| Internist | Nefrologie | "Het filter van de dienst." | immune to Wither |
+| Internist | Pneumologie | "Diep inademen… en weer uit." | permanent water breathing |
+| Huisarts | Sportgeneeskunde | "Even rekken voor we beginnen." | +15% movement speed |
+| Huisarts | Tropische geneeskunde | "Malariapil niet vergeten!" | immune to Poison, permanent fire resistance |
+| Huisarts | Stagemeester | "Doe jij het maar eens." | +20% study XP |
+| Huisarts | Huisbezoek | "De koffie staat al klaar, dokter." | heal half a heart every 8 seconds |
+
 ## Study Desk (your career XP)
 
 Crafted from 1 Book over 5 Planks (table shape: ` B ` / `PPP` / `P P`). Right-click it, put your XP items
@@ -559,10 +599,11 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/career messages`: turn the "Entering / Leaving <hospital>" messages on or off (just for you; saved)
 * `/career instrument`: show the recipes of your class's instruments
 * `/career top`: leaderboard
+* `/career menu`: open Het Dossier (same as the H key)
 * Operators: `/career admin setrank <player> <class>` (skips the exam), `/career admin addxp <player> <xp>` (career XP only, no hospital XP),
   `/career admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
   `/career admin drop` (scatter supply crates), `/career admin pandemic start|stop`, `/career admin nightshift start|end`,
-  `/career admin oncall start|end`
+  `/career admin oncall start|end`, `/career admin resetsubspecialty <player>` (forget their sub-specialties)
 
 ## Config
 

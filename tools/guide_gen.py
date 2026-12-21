@@ -9,6 +9,8 @@ pages = [
 ("PhD", "From **ASO / HAIO / ANIOS**: the **PhD** button on a Study Desk.\n1. Write **3 papers** (6 Blood Samples + 2 Patient Files each). Often **Reviewer 2** shows up: beat them.\n2. **Defense**: beat a jury of 3 at once.\nWhile enrolled: PhD salary, **-30%** euros."),
 ("PhD 2", "Reward: **Dr.** before your name, **+2 hearts**, **+5% study XP**.\n\n**Professor needs a PhD.**"),
 ("Professor", "The final exam: **The Author of the Boron & Boulpaep**. 450 HP, pop quizzes, multiple choice questions, and a second edition at 25%.\n\nPass: hospital +15% XP and +10% euros, a Lecture Podium, and eternal glory.\nYou keep your class's instruments and armor."),
+("Het Dossier", "Press **H** (or `/career menu`) for **Het Dossier**: class tree, sub-specialties, hospital.\n\nYou can look anywhere, but you **unlock** things at a desk: exams and perks at your **Study Desk**, hospital upgrades at your **Reception Desk**."),
+("Sub-specialties", "As **Chirurg**, **Internist** or **Huisarts**, claim **one** sub-specialty in the Dossier's 🩺 tab (at your Study Desk). Staflid/Praktijkhouder get a **2nd slot**.\n\nE.g. **NKO**: monsters glow. **Cardiologie**: +2 hearts. **Stagemeester**: +20% study XP."),
 ("Exams", "Open a Study Desk and click an exam button in the bottom row.\n\nAn **examiner** spawns: beat them within **5 minutes**. Die, leave or run out of time and you fail, but you keep your key items."),
 ("Examiners", "**Proctor** (Student): 35 HP.\n**Professor of Anatomy** (Stagiair): a fast skeleton, 55 HP.\n**Clinical Skills Examiner** (Co-assistent): 70 HP.\n**Head of Department** (tier 4): 110 HP, pages junior residents.\n**RIZIV Board Examiner** (tier 5): 170 HP, wither, speeds up at half health."),
 ("XP", "XP is lifetime: promoting never spends it.\n\nStudy bonuses: **+25%** working Lab, **+10%** Lab Technician, **+10%** UZ hospital, **+10%** White Coat set.\n\nEvery tier: **+1 heart** and **+0.5** melee damage."),
@@ -65,7 +67,7 @@ pages = [
 import textwrap
 W, H = 20, 14   # about 20 characters per line, 14 lines per page
 HW = 15
-CH = [("Basics","Basics"),("Career ladder","Career ladder"),("Exams","Exams and XP"),("Switching class","Switching class"),
+CH = [("Basics","Basics"),("Het Dossier","Het Dossier (menu)"),("Career ladder","Career ladder"),("Exams","Exams and XP"),("Switching class","Switching class"),
       ("Classes: tier 1-3","Classes"),("Instruments","Instruments"),("Ultimates","Ultimate weapons"),("Resources","Resources & loot"),
       ("Patients","Patients, coffee"),("Your hospital","Your hospital"),("Rooms","Rooms and staff"),("Armor ladder","Armor"),("Crafting tree","Crafting"),
       ("Night shift","Nights & on call"),("Hostile mobs","Hostile mobs"),("Pandemic","Pandemic"),("PvP","PvP and commands")]
