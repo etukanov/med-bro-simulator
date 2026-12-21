@@ -110,5 +110,7 @@
   "tag.item.hospimc.repairs_casual": "Repairs casual wear",
   "tag.item.hospimc.repairs_coat": "Repairs white coats",
   "tag.damage_type.hospimc.melee": "Melee",
-  "item.hospimc.klevertje": "Mutualiteit Klevertje"
+  "item.hospimc.klevertje": "Mutualiteit Klevertje",
+  "key.hospimc.menu": "Open Het Dossier (Med-bro menu)",
+  "key.category.hospimc.main": "Med-bro Simulator"
 }

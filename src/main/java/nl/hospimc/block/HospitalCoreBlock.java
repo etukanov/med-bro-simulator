@@ -85,8 +85,10 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (Claims.isMember(p, owner) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
             if (owner.equals(p.getUUID())) Claims.rememberTier(p);
             UUID o = owner;
-            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.DeskMenu(id, inv, desk, o),
-                    Component.literal(Claims.baseName(owner))));
+            // The hospital upgrade screen; old clients without the menu get the chest layout.
+            if (!nl.hospimc.ui.Dossier.open(p, nl.hospimc.ui.Dossier.Source.RECEPTION_DESK, pos, o, "hospital"))
+                p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.DeskMenu(id, inv, desk, o),
+                        Component.literal(Claims.baseName(owner))));
         } else {
             p.sendSystemMessage(Component.literal("This is " + Claims.baseName(owner) + " (" + Claims.ownerName(owner) + "). No entry.").withStyle(ChatFormatting.RED));
         }

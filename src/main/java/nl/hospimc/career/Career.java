@@ -81,6 +81,7 @@ public final class Career {
         if (nl.hospimc.world.ArmorSets.wearsCoatSet(p)) pct += 10;
         pct += hospitalStudyBonusPct(p);
         pct += Phd.studyBonusPct(p);
+        pct += SubSpecialty.studyBonus(p);
         int gained = raw * pct / 100;
         set(p, get(p).addXp(gained));
         nl.hospimc.world.Rooms.addHospitalXp(hospital, gained);
@@ -225,6 +226,7 @@ public final class Career {
     private static void applyPromotion(ServerPlayer p, Rank target) {
         set(p, get(p).withRank(target));
         applyStats(p);
+        SubSpecialty.apply(p);
         Claims.rememberTier(p);
         p.heal(p.getMaxHealth());
         if (target.isEndgame()) {

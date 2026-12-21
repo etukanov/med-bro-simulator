@@ -63,6 +63,9 @@ public class StudyMenu extends ButtonMenu {
         info.add(line("Other items are given back.", ChatFormatting.DARK_AQUA));
         icons.setItem(0, icon(Items.WRITABLE_BOOK, Component.literal("📚 Study").withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 1; i < 9; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
+        icons.setItem(2, icon(Items.BOOK, Component.literal("◀ Het Dossier").withStyle(ChatFormatting.YELLOW),
+                List.of(line("Class tree, exams and sub-specialties.", ChatFormatting.GRAY),
+                        line("Items on the desk are studied first.", ChatFormatting.DARK_GRAY)), false));
 
         List<Component> phdLore = new ArrayList<>();
         for (String l : nl.hospimc.career.Phd.statusLines(owner)) phdLore.add(line(l, ChatFormatting.GRAY));
@@ -118,6 +121,11 @@ public class StudyMenu extends ButtonMenu {
         if (column == 1) {
             player.closeContainer(); // banks the items first (see removed)
             nl.hospimc.career.Phd.deskAction(player);
+            return;
+        }
+        if (column == 2) {
+            player.closeContainer(); // banks the items first (see removed)
+            nl.hospimc.ui.Dossier.open(player, nl.hospimc.ui.Dossier.Source.STUDY_DESK, pos, nl.hospimc.world.Claims.hospitalOf(player), "tree");
             return;
         }
         if (column >= 0 && column < 9 && switchColumns[column] != null) {
