@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_block",
+    "minecraft:iron_block",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:gunpowder",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:nitrous_tank"
+  }
+}

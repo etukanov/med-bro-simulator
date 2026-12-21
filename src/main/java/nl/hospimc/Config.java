@@ -40,6 +40,11 @@ public class Config {
     public double healthPerTier = 2.0;
     /** Extra melee damage per career tier. */
     public double damagePerTier = 0.5;
+    /**
+     * The health and damage bonus above only grows up to this tier. Default 1: reaching a higher rank gives no
+     * stat buffs, you get stronger through gear, armor sets and sub-specialties (Eldar, 2026-12-21).
+     */
+    public int rankStatMaxTier = 1;
 
     /** No longer used: instruments are crafted. Kept so old config files still load. */
     public int reissueCooldownMinutes = 10;

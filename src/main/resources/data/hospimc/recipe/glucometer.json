@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:circuit_board",
+    "minecraft:diamond",
+    "minecraft:sugar",
+    "hospimc:blood_sample"
+  ],
+  "result": {
+    "id": "hospimc:glucometer"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:glass_bottle",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "hospimc:contrast_injector"
+  }
+}
