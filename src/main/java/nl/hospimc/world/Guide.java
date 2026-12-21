@@ -37,12 +37,12 @@ public final class Guide {
             new Object[]{"Patients, coffee", 50},
             new Object[]{"Your hospital", 52},
             new Object[]{"Rooms and staff", 60},
-            new Object[]{"Armor", 78},
-            new Object[]{"Crafting", 84},
-            new Object[]{"Nights & wacht", 89},
-            new Object[]{"Hostile mobs", 92},
-            new Object[]{"Pandemic", 94},
-            new Object[]{"PvP and commands", 96}
+            new Object[]{"Armor", 82},
+            new Object[]{"Crafting", 88},
+            new Object[]{"Nights & wacht", 93},
+            new Object[]{"Hostile mobs", 96},
+            new Object[]{"Pandemic", 98},
+            new Object[]{"PvP and commands", 100}
     };
 
     private static final String[][] PAGES = {
@@ -114,6 +114,10 @@ public final class Guide {
             new String[]{"Euros", "XP is progress, never spent. Euros are what you spend."},
             new String[]{"Euros (cont.)", "Zombies drop **Mutualiteit klevertjes**. Carried loot is lost when you die, so bring it home and cash it in at the Facturation department. The wallet itself is safe."},
             new String[]{"Ereloonsupplement", "Huisartsen get **+15%** and specialists **+25%** on every trade-in. Everyone else is geconventioneerd: official tariff only."},
+            new String[]{"Medication", "No potions here: brewing stands are closed. Buy medication at the Pharmacy. Found potions turn into medication."},
+            new String[]{"Taken medication", "Dafalgan: regen\nBaxter: heal\nRilatine: speed\nTestosterongel: strength\nImodium: fire res.\nVentolin: water breathing"},
+            new String[]{"Taken medication (cont.)", "Oogdruppels: night vision\nPlacebo: invisible\nCafeïne: jump\nValium: slow fall"},
+            new String[]{"Thrown medication", "Throw these at someone.\nXanax: slowness\nStatines: weakness\nLavement: damage\nVervallen Dafalgan: poison (witches only)"},
             new String[]{"Shops", "Click an offer in the room block. Paid from your wallet.\n**Pharmacy** (any time):\n2 Coffee: €3\n8 Badges: €6\n2 Boron & Boulpaep: €10\n4 Scissors: €16"},
             new String[]{"Terugbetaling", "Click: 1 batch. Shift: all.\n1 Klevertje: €3\n16 Rotten Flesh: €2\n1 Iron: €3\n1 Gold: €10\n1 Emerald: €15\n1 Diamond: €30\n1 Boron: €1 (used)"},
             new String[]{"Facturation prices", "8 purchases per in-game day per hospital.\n4 Bandages: €10\n3 Pill Strips: €10\n2 Blood Samples: €10\n1 ECTS: €20\n1 Adrenaline: €30\n2 Textbooks: €30"},

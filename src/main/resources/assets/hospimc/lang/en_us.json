@@ -110,5 +110,21 @@
   "tag.item.hospimc.repairs_casual": "Repairs casual wear",
   "tag.item.hospimc.repairs_coat": "Repairs white coats",
   "tag.damage_type.hospimc.melee": "Melee",
-  "item.hospimc.klevertje": "Mutualiteit Klevertje"
+  "item.hospimc.klevertje": "Mutualiteit Klevertje",
+  "item.hospimc.dafalgan": "Dafalgan Forte",
+  "item.hospimc.perfusie": "Baxter NaCl 0,9%",
+  "item.hospimc.rilatine": "Rilatine",
+  "item.hospimc.testosteron": "Testosterongel",
+  "item.hospimc.imodium": "Imodium",
+  "item.hospimc.ventolin": "Ventolin-puffer",
+  "item.hospimc.oogdruppels": "Oogdruppels",
+  "item.hospimc.placebo": "Placebo",
+  "item.hospimc.cafeine": "Cafeïnetabletten",
+  "item.hospimc.valium": "Valium",
+  "item.hospimc.xanax": "Xanax",
+  "item.hospimc.statines": "Statines",
+  "item.hospimc.vervallen_dafalgan": "Vervallen Dafalgan",
+  "item.hospimc.lavement": "Lavement",
+  "item.hospimc.huismiddeltje": "Grootmoeders Huismiddeltje",
+  "item.hospimc.bedpan": "Volle Bedpan"
 }
