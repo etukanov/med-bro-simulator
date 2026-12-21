@@ -42,6 +42,9 @@ public class Config {
     /** Seconds between chances for a villager near each player to fall ill. 0 turns patients off. */
     public int patientIntervalSeconds = 90;
 
+    /** No phantoms: the wachtdienst keeps people awake, so they would spawn far too often. */
+    public boolean disablePhantoms = true;
+
     /** Real minutes of daylight (sunrise to sunset). Vanilla is 10; longer days leave time for a call. */
     public double dayLengthMinutes = 15;
     /** Real minutes of night (sunset to sunrise, including dusk and dawn). Vanilla is 10. */

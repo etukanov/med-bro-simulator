@@ -131,9 +131,9 @@ public final class ModItems {
     // Stagiair / Co-assistent: name badge + white coat + hospital clogs (iron level)
     public static final Item NAME_BADGE = armor("name_badge", COAT_MATERIAL, ArmorType.HELMET, Rarity.UNCOMMON, COAT_BONUS());
     public static final Item HOSPITAL_CLOGS = armor("hospital_clogs", COAT_MATERIAL, ArmorType.BOOTS, Rarity.UNCOMMON, COAT_BONUS());
-    // ASO / HAIO / ANIOS: reinforced coat with pager clip
+    // ASO / HAIO / ANIOS: reinforced coat with DECT clip
     public static final Item REINFORCED_COAT = armor("reinforced_coat", REINFORCED_MATERIAL, ArmorType.CHESTPLATE, Rarity.RARE,
-            "Pager clip: your instruments recharge 25% faster", "Between iron and diamond; made for residents");
+            "DECT clip: your instruments recharge 25% faster", "Between iron and diamond; made for residents");
 
     // Specialist sets (diamond level, class-locked)
     public static final Item SURGEON_LOUPES = armor("surgeon_loupes", SURGEON_MATERIAL, ArmorType.HELMET, Rarity.EPIC, SURGEON_LINES());

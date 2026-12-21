@@ -22,7 +22,7 @@ below in short pages (key words in bold), starting with a clickable table of con
 | 3 | Co-assistent | 900 | White Coat | Syringe | Clinical Skills Examiner |
 | 4 | ASO | 2000 | Training Position | Suture Needle | Head of Department |
 | 4 | HAIO | 2000 | Training Position | Blood Pressure Cuff | Head of Department |
-| 4 | ANIOS (special class) | 1500 | — | Pager | Head of Department |
+| 4 | ANIOS (special class) | 1500 | — | DECT | Head of Department |
 | 5 | Specialist Interne Geneeskunde (from ASO) | 4500 | RIZIV Number | Defibrillator, Oxygen Tank | RIZIV Board Examiner |
 | 5 | Specialist Heelkunde (from ASO) | 4500 | RIZIV Number | Scalpel, Bone Saw, Surgical Scissors | RIZIV Board Examiner |
 | 5 | Huisarts (from HAIO) | 4500 | RIZIV Number | Doctor's Bag, Prescription Pad | RIZIV Board Examiner |
@@ -78,7 +78,7 @@ lists the recipes of your new instruments; `/career instrument` shows them again
 | Syringe | 3 | Sterile Steel + Glass Bottle + Pill Strip + Blood Sample |
 | Suture Needle | 4 | 2 Sterile Steel + Diamond + String + Bandage |
 | Blood Pressure Cuff | 4 | 2 Medical Fabric + Diamond + Sterile Steel |
-| Pager | 4 | Circuit Board + Diamond + 2 Iron Ingots |
+| DECT | 4 | Circuit Board + Diamond + 2 Iron Ingots |
 | Defibrillator | 5 | 2 Circuit Boards + 2 Diamonds + 2 Copper Ingots + Patient File |
 | Oxygen Tank | 5 | 2 Iron Blocks + 2 Sterile Steel + 2 Diamonds + Patient File |
 | Scalpel | 5 | Surgical Kit + 2 Sterile Steel + 2 Diamonds + Patient File |
@@ -102,7 +102,7 @@ Damage is per hit before the tier bonus; DPS = damage × attacks per second.
 | Syringe | co-assistent+ | 4 | 2.2 | 8.8 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
 | Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
 | Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
-| Pager | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
+| DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Defibrillator | Specialist Interne | 7 | 1.6 | 11.2 | spark | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
 | Oxygen Tank | Specialist Interne | 8.5 | 1.0 | 8.5 | heavy knockback, Slowness I 1.5s | **code blue**: everyone within 8 blocks is taunted (mobs attack you, players glow 6s + Slowness I 3s); you get Resistance I + Absorption I 6s (25s) |
 | Scalpel | Specialist Heelkunde | 6 | 2.0 | 12 | Bleeding 4s | **throw it**: 6 damage + bleeding, it comes straight back (4s) |
@@ -150,7 +150,7 @@ every hit. Within a tier the classes are roughly equal but strong in different w
 | 3 | Co-assistent | 8.8 | White Coat set, iron (+10% study XP) | poison and heals (self and team) | short range only |
 | 4 | ASO | 10.2 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
 | 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
-| 4 | ANIOS | 9.6 (much more during the Pager burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
+| 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Specialist Heelkunde (damage) | 12, about 23 with tier bonus and set | Surgeon set (Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Specialist Interne (tank) | 11.2, about 15 with tier bonus | Consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | 18 hearts that count as ~22, AoE shock + team heal, Oxygen Tank taunt | lowest damage of tier 5 |
 | 5 | Huisarts (thief) | 10.2, about 17 from behind | Huisarts set (Speed II, Jump Boost, no fall damage, +3 damage from behind with any weapon) | fastest, invisibility dash, Prescription Pad cripples enemies | loses a straight-up duel without the Pad |
@@ -185,7 +185,7 @@ like the others); to compensate, the Pen's lifesteal went from 1.5/2.5 to 1/2 HP
 Resistance I instead of II (the Internist set already gives Resistance I, so the Absorption is what counts).
 
 **Earlier balance changes:** Scalpel 9 → 6 damage and Bleeding II 5s → Bleeding I 4s (it was
-about 50% stronger than any other tier 5 weapon; it gained the throw instead). Pager burst Strength II →
+about 50% stronger than any other tier 5 weapon; it gained the throw instead). DECT burst Strength II →
 Strength I. Suture Needle a bit slower (12 → 10.2 DPS). Defibrillator and Blood Pressure Cuff a bit
 faster, Doctor's Bag +0.5 damage, Bone Saw 13 → 12.
 
@@ -200,7 +200,7 @@ crafted **components** (they have no XP value):
 | Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Lead X-ray Shield, Helipad, Prescription Pen |
 | Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, consultant set, Lead X-ray Shield |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
-| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | Pager, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
+| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
 
 ```
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
@@ -304,9 +304,9 @@ Some nights (40% chance) one random online player has **wachtdienst** (is on cal
 * **Patients come to you.** Every 20 seconds 1–3 patients (themed zombies, skeletons, spiders, husks)
   turn up 14–25 blocks away, and every monster within 32 blocks goes for the doctor on wachtdienst. New waves
   stop while 10 or more monsters are already around. They can be rare variants too.
-* **You can't forget it.** While on duty the doctor has a red `📟 WACHTDIENST: no sleep, extra monsters` bar at
-  the top of the screen that counts down to dawn, a pager that keeps beeping music notes above their head (so
-  teammates can find them) and, every 30 seconds, a page from a nurse who "just wants to check something".
+* **You can't forget it.** While on duty the doctor has a red `📞 WACHTDIENST: no sleep, extra monsters` bar at
+  the top of the screen that counts down to dawn, a DECT that keeps ringing (music notes above their head, so
+  teammates can find them) and, every 30 seconds, a DECT call from a nurse who "just wants to check something".
 * **Rewards.** Every monster the doctor kills pays +10 XP (up to 25 kills). Surviving until dawn without
   dying pays +75 XP, 2 coffees and a Patient File.
 
@@ -476,7 +476,7 @@ piece on, it pops back into their inventory.
 | Aspirant | Student Pass (carry it) | — | Paper + String + ECTS | Speed I while you carry it |
 | Student | Scrub Cap, Top, Pants, Shoes | chainmail | Light Blue Wool in the usual armor shapes | XP items within 6 blocks fly to you |
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
-| ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | Pager clip: instruments recharge 25% faster |
+| ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
 | Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: Strength I + Haste II, every melee hit makes the target bleed |
 | Specialist Interne Geneeskunde | Consultant's Glasses, Suit Jacket, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: Speed II, Jump Boost, no fall damage, +3 damage from behind |

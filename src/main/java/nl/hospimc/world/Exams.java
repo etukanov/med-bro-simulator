@@ -150,7 +150,7 @@ public final class Exams {
                 add.setTarget(p);
                 exam.adds().add(add.getUUID());
             }
-            p.sendSystemMessage(Component.literal("📟 The Head of Department pages two junior residents!").withStyle(ChatFormatting.GOLD));
+            p.sendSystemMessage(Component.literal("📞 The Head of Department calls two junior residents on their DECT!").withStyle(ChatFormatting.GOLD));
         }
         if (exam.target().tier >= 5 && !exam.enraged()[0] && boss.getHealth() < boss.getMaxHealth() / 2) {
             exam.enraged()[0] = true;
