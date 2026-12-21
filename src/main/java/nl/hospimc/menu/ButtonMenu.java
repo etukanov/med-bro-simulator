@@ -58,7 +58,9 @@ public abstract class ButtonMenu extends AbstractContainerMenu {
             for (int col = 0; col < 9; col++) {
                 int x = 8 + col * 18, y = 18 + row * 18;
                 if (row >= buttonRow && row < buttonRow + buttonRows) addSlot(new IconSlot(icons, (row - buttonRow) * 9 + col, x, y));
-                else addSlot(new Slot(storage, s++, x, y, Slot.Section.CONTAINER));
+                else addSlot(new Slot(storage, s++, x, y, Slot.Section.CONTAINER) {
+                    @Override public boolean mayPlace(ItemStack stack) { return mayStore(stack); }
+                });
             }
         }
         addStandardInventorySlots(inv, 8, 18 + rows * 18 + 13);
@@ -67,6 +69,12 @@ public abstract class ButtonMenu extends AbstractContainerMenu {
     protected boolean isButton(int slot) {
         return slot >= buttonRow * 9 && slot < (buttonRow + buttonRows) * 9;
     }
+
+    /** Whether a player may put this stack in the storage slots. Everything, unless a menu says otherwise. */
+    protected boolean mayStore(ItemStack stack) { return true; }
+
+    /** Told when a player tried to put a stack in the storage that mayStore refuses. */
+    protected void refused(ServerPlayer player, ItemStack stack) {}
 
     /** Called when an icon is clicked; column counts across the button rows (0..9*rows-1). */
     protected abstract void onButton(int column, ServerPlayer player);
@@ -83,6 +91,13 @@ public abstract class ButtonMenu extends AbstractContainerMenu {
             }
             if (player.containerMenu == this) sendAllDataToRemote();
             return;
+        }
+        if (player instanceof ServerPlayer sp) {
+            ItemStack tried = ItemStack.EMPTY;
+            if (slot >= 0 && slot < topSize && (input == ContainerInput.PICKUP || input == ContainerInput.QUICK_CRAFT)) tried = getCarried();
+            else if (slot >= topSize && slot < slots.size() && input == ContainerInput.QUICK_MOVE) tried = slots.get(slot).getItem();
+            else if (slot >= 0 && slot < topSize && input == ContainerInput.SWAP && button >= 0 && button < 9) tried = sp.getInventory().getItem(button);
+            if (!tried.isEmpty() && !mayStore(tried)) refused(sp, tried);
         }
         super.clicked(slot, button, input, player);
     }

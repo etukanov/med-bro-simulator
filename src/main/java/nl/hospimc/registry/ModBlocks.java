@@ -25,6 +25,13 @@ public final class ModBlocks {
     public static final Block SPOEDBORD = register("spoedbord", nl.hospimc.block.SpoedbordBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f, 6f).lightLevel(s -> 7));
 
+    /** Centraal Archief: big shared storage (180 slots) for a hospital's members. */
+    public static final Block ARCHIEFKAST = register("archiefkast", nl.hospimc.block.ArchiveBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3f, 1200f));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.ArchiveBlock.Entity> ARCHIVE_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("archiefkast"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.ArchiveBlock.Entity::new, java.util.Set.of(ARCHIEFKAST)));
+
     public static final Block IV_POLE = register("iv_pole", nl.hospimc.block.IvPoleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f, 6f).noOcclusion());
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.IvPoleBlock.Entity> IV_POLE_ENTITY = Registry.register(

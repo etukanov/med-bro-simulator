@@ -41,6 +41,9 @@ public class DeskMenu extends ButtonMenu {
     }
 
     @Override
+    protected boolean mayStore(net.minecraft.world.item.ItemStack stack) { return StorageMenu.isUpgradeItem(stack); }
+
+    @Override
     protected void refreshIcons() {
         Hospital.Tier tier = Hospital.tier(owner);
         List<Component> info = new ArrayList<>();
