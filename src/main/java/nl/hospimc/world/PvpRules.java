@@ -211,9 +211,11 @@ public final class PvpRules {
             if (p.level().getBlockState(b).getBlock() instanceof net.minecraft.world.level.block.BedBlock) { bed = true; break; }
         }
         if (!bed) return;
-        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 600, 1));
-        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, 1200, 1));
-        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 600, 0));
+        int lvl = Rooms.level(owner, Rooms.Room.ICU), mult = lvl >= 2 ? 2 : 1;
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 600 * mult, lvl >= 3 ? 2 : 1));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, 1200 * mult, lvl >= 3 ? 3 : 1));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 600 * mult, lvl >= 3 ? 1 : 0));
+        if (lvl >= 3) p.setHealth(p.getMaxHealth());
         p.sendSystemMessage(Component.literal("🛏 You wake up in the ICU, patched up and ready to go.").withStyle(ChatFormatting.AQUA));
     }
 }

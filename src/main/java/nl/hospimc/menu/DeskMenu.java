@@ -29,10 +29,14 @@ public class DeskMenu extends ButtonMenu {
     private static final int[] SLOT = {1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 16};
     private final UUID owner;
     private int ticks;
+    private ServerPlayer viewer;
+
+    private ServerPlayer viewer() { return viewer; }
 
     public DeskMenu(int id, Inventory inv, DeskBlockEntity desk, UUID owner) {
         super(MenuType.GENERIC_9x6, id, inv, desk.storage, 6, 0, 2, desk.getBlockPos(), ModBlocks.RECEPTION_DESK);
         this.owner = owner;
+        this.viewer = inv.player instanceof ServerPlayer sp ? sp : null;
         refreshIcons();
     }
 
@@ -60,9 +64,12 @@ public class DeskMenu extends ButtonMenu {
             up.add(line("Your hospital is a UZ: the top tier.", ChatFormatting.GOLD));
         } else {
             String why = Hospital.upgradeBlocker(owner, storage);
+            if (why == null) why = Hospital.upgradeBlocker(viewer(), owner, storage);
             up.add(line("Next: " + next.prefix + " " + Hospital.baseName(owner), ChatFormatting.GRAY));
             up.add(line("+" + (next.extraRadius - tier.extraRadius) + " blocks base radius, " + next.maxStaff + " staff"
-                    + (next == Hospital.Tier.UZ ? ", +10% study XP, Lecture Hall and Helipad" : ", unlocks new upgrades"), ChatFormatting.GRAY));
+                    + (next == Hospital.Tier.UZ ? ", +10% study XP" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP, Lecture Hall and Helipad"
+                    : ", unlocks new upgrades and room levels"), ChatFormatting.GRAY));
+            if (next.minRankTier > 0) up.add(line("Needs a member of rank tier " + next.minRankTier, Hospital.topMemberTier(owner, null) >= next.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             up.add(line("Hospital XP: " + next.hospitalXp, Rooms.hospitalXp(owner) >= next.hospitalXp ? ChatFormatting.GREEN : ChatFormatting.RED));
             up.add(line("Cost: " + next.costText(), ChatFormatting.GRAY));
             up.add(Component.empty());
@@ -91,24 +98,27 @@ public class DeskMenu extends ButtonMenu {
     private net.minecraft.world.item.ItemStack roomIcon(Room r) {
         boolean built = Rooms.has(owner, r);
         boolean active = Rooms.active(owner, r);
-        String why = built ? null : Rooms.blocker(owner, r, storage);
+        int lvl = Rooms.level(owner, r);
+        String why = lvl >= Rooms.MAX_LEVEL || (built && !active) ? null : Rooms.blocker(viewer(), owner, r, storage);
         List<Component> lore = new ArrayList<>();
-        lore.add(line(r.perk, ChatFormatting.GRAY));
+        for (int l = 1; l <= Rooms.MAX_LEVEL; l++)
+            lore.add(line((l <= lvl ? "✔ " : "○ ") + Rooms.roman(l) + ": " + r.perk(l), l <= lvl ? ChatFormatting.GREEN : ChatFormatting.GRAY));
         lore.add(Component.empty());
         if (r.parent != null) lore.add(line("Requires: " + r.parent.displayName, Rooms.has(owner, r.parent) ? ChatFormatting.GREEN : ChatFormatting.RED));
         lore.add(line("Hospital tier: " + Hospital.Tier.values()[r.minTier].prefix, Hospital.tier(owner).ordinal() >= r.minTier ? ChatFormatting.GREEN : ChatFormatting.RED));
-        lore.add(line("Cost: " + r.costText(), ChatFormatting.GRAY));
+        if (lvl < Rooms.MAX_LEVEL) lore.add(line((lvl == 0 ? "Cost: " : "Level " + Rooms.roman(lvl + 1) + " cost: ") + r.costText(lvl + 1), ChatFormatting.GRAY));
         lore.add(line("You get a " + new net.minecraft.world.item.ItemStack(r.block()).getHoverName().getString() + " to place in the base.", ChatFormatting.DARK_AQUA));
         StringBuilder needs = new StringBuilder("It needs nearby: ");
         for (int i = 0; i < r.needs().size(); i++) needs.append(i > 0 ? ", " : "").append(r.needs().get(i).count()).append("× ").append(r.needs().get(i).label());
         lore.add(line(needs.toString(), ChatFormatting.DARK_AQUA));
         lore.add(Component.empty());
-        if (active) lore.add(line("● Built and working", ChatFormatting.GREEN));
+        if (active && lvl < Rooms.MAX_LEVEL) lore.add(why == null ? line("▶ Click to expand to level " + Rooms.roman(lvl + 1), ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+        else if (active) lore.add(line("● Level III and working", ChatFormatting.GREEN));
         else if (built) lore.add(line("○ Bought, not working yet. Click for a new room block if you lost it.", ChatFormatting.GOLD));
         else if (why == null) lore.add(line("▶ Click to buy", ChatFormatting.YELLOW));
         else lore.add(line("✖ " + why, ChatFormatting.RED));
         ChatFormatting color = active ? ChatFormatting.GREEN : built ? ChatFormatting.GOLD : why == null ? ChatFormatting.YELLOW : ChatFormatting.GRAY;
-        return icon(iconItem(r), Component.literal(r.displayName).withStyle(color), lore, active);
+        return icon(iconItem(r), Component.literal(r.displayName + (lvl > 0 ? " " + Rooms.roman(lvl) : "")).withStyle(color), lore, active);
     }
 
     private static Item iconItem(Room r) {
@@ -141,8 +151,10 @@ public class DeskMenu extends ButtonMenu {
                     Component.literal("Rename " + Hospital.name(owner))));
         } else if (roomAt(column) != null) {
             Room r = roomAt(column);
-            if (Rooms.has(owner, r)) {
-                if (!Rooms.active(owner, r) && Rooms.count(storage, r.block().asItem()) == 0 && Career.countItem(player, r.block().asItem()) == 0) {
+            if (Rooms.active(owner, r)) {
+                if (Rooms.level(owner, r) < Rooms.MAX_LEVEL) Rooms.build(player, owner, r, storage);
+            } else if (Rooms.has(owner, r)) {
+                if (Rooms.count(storage, r.block().asItem()) == 0 && Career.countItem(player, r.block().asItem()) == 0) {
                     Rooms.deliver(owner, new net.minecraft.world.item.ItemStack(r.block()));
                     player.sendOverlayMessage(Component.literal("A new room block is in the storage.").withStyle(ChatFormatting.GREEN));
                 }

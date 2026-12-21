@@ -37,11 +37,51 @@ public final class Claims {
     public static final AttachmentType<Map<UUID, Integer>> TIERS = AttachmentRegistry.create(
             HospiMC.id("claim_tiers"), b -> b.persistent(TIER_CODEC).initializer(Map::of));
 
+    /** Last known career rank (Rank id) by lower-case player name, so the Members tab can show offline colleagues too. */
+    private static final Codec<Map<String, String>> RANK_CODEC = Codec.unboundedMap(Codec.STRING, Codec.STRING);
+    public static final AttachmentType<Map<String, String>> KNOWN_RANKS = AttachmentRegistry.create(
+            HospiMC.id("known_ranks"), b -> b.persistent(RANK_CODEC).initializer(Map::of));
+
     private static MinecraftServer server;
 
     private Claims() {}
 
-    public static void init() {}
+    public static void init() {
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.JOIN.register(Claims::rememberRank);
+    }
+
+    /** Saves p's current rank for the Members tab (only writes when it changed). */
+    public static void rememberRank(ServerPlayer p) {
+        if (server == null) return;
+        String key = p.getPlainTextName().toLowerCase(java.util.Locale.ROOT), rank = Career.rank(p).name();
+        Map<String, String> m = server.overworld().getAttachedOrElse(KNOWN_RANKS, Map.of());
+        if (rank.equals(m.get(key))) return;
+        Map<String, String> n = new HashMap<>(m);
+        n.put(key, rank);
+        server.overworld().setAttached(KNOWN_RANKS, Map.copyOf(n));
+    }
+
+    /** Last known rank id of a player by name, or null. */
+    public static String knownRank(String name) {
+        if (server == null) return null;
+        return server.overworld().getAttachedOrElse(KNOWN_RANKS, Map.of()).get(name.toLowerCase(java.util.Locale.ROOT));
+    }
+
+    /** Names of the hospital's members: the owner first, then the owner's /team mates (online or not). */
+    public static java.util.List<String> memberNames(UUID owner) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (server == null || owner == null) return out;
+        String ownerName = ownerName(owner);
+        out.add(ownerName);
+        var team = server.getScoreboard().getPlayersTeam(ownerName);
+        if (team != null) {
+            java.util.List<String> rest = new java.util.ArrayList<>(team.getPlayers());
+            rest.removeIf(n -> n.equalsIgnoreCase(ownerName));
+            rest.sort(String.CASE_INSENSITIVE_ORDER);
+            out.addAll(rest);
+        }
+        return out;
+    }
 
     public static void setServer(MinecraftServer s) { server = s; }
 
@@ -79,7 +119,7 @@ public final class Claims {
 
     public static int radius(UUID owner) {
         return Config.get().claimBaseRadius + Hospital.tier(owner).extraRadius
-                + (Rooms.active(owner, Rooms.Room.WAITING_ROOM) ? 4 : 0);
+                + 4 * Rooms.working(owner, Rooms.Room.WAITING_ROOM);
     }
 
     /** The hospital a player belongs to: their own, else the first teammate's. Null if none. */
@@ -165,9 +205,10 @@ public final class Claims {
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             UUID owner = ownerAt(p.level(), p.blockPosition());
             if (owner == null || !isMember(p, owner)) continue;
-            int regen = Rooms.active(owner, Rooms.Room.OPERATING_ROOM) ? 1 : 0;
+            int or = Rooms.working(owner, Rooms.Room.OPERATING_ROOM);
+            int regen = Math.min(2, or);
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, regen, true, false, true));
-            if (owner.equals(p.getUUID())) p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, true));
+            if (owner.equals(p.getUUID()) || or >= 2) p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, true));
         }
     }
 
