@@ -36,6 +36,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.career.Phd.init();
         nl.hospimc.career.SubSpecialty.init();
         nl.hospimc.ui.Dossier.init();
+        nl.hospimc.world.Receptionist.init();
         Claims.init();
         LootHooks.init();
         nl.hospimc.world.Rooms.init();

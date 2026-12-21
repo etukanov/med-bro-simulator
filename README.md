@@ -321,6 +321,10 @@ You can **look** from anywhere, but you **unlock** at a desk: exams, class switc
 upgrades at your **Reception Desk** (right-clicking it opens the Hospital tab; 📦 Storage opens the shared storage).
 Players with an older version of the mod still get the old chest menus.
 
+**The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands next to every Reception Desk. Right-click
+her for the same hospital screen as the desk. She can't be hurt and goes home when the desk is broken; strangers
+get told to take a number.
+
 ### Sub-specialties
 
 On reaching **Chirurg** (Specialist Heelkunde), **Internist** (Specialist Interne Geneeskunde) or **Huisarts** you
