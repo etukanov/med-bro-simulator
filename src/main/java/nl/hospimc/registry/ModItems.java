@@ -312,7 +312,8 @@ public final class ModItems {
         var c = item.components();
         return c.has(DataComponents.WEAPON) || c.has(DataComponents.BLOCKS_ATTACKS) || c.has(DataComponents.EQUIPPABLE)
                 || item instanceof nl.hospimc.item.ArmorPiece || item instanceof nl.hospimc.item.DeBoronItem
-                || item instanceof nl.hospimc.item.BadgeItem || item instanceof nl.hospimc.item.ScissorsItem;
+                || item instanceof nl.hospimc.item.BadgeItem || item instanceof nl.hospimc.item.ScissorsItem
+                || item instanceof nl.hospimc.item.TrinketItem || item instanceof nl.hospimc.item.BackpackItem;
     }
 
     /** Cosmetic outfits worn by the exam bosses (not in the creative tab, never dropped). Index: tier - 1; pieces head, chest, legs, feet. */
