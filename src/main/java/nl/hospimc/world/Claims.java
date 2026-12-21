@@ -57,6 +57,9 @@ public final class Claims {
 
     public static GlobalPos coreOf(UUID owner) { return all().get(owner); }
 
+    /** Every hospital's reception desk, by owner (read-only). Used by the minimap. */
+    public static Map<UUID, GlobalPos> cores() { return all(); }
+
     public static int tierOf(UUID owner) {
         if (server != null) {
             ServerPlayer p = server.getPlayerList().getPlayer(owner);

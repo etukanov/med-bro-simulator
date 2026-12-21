@@ -1,4 +1,7 @@
 {
+  "key.hospimc.map": "Open the map (Kaart van de zorgregio)",
+  "key.hospimc.minimap": "Minimap zoom / off",
+  "key.category.hospimc.map": "Med-bro Simulator: map",
   "item.hospimc.bandage": "Bandage",
   "item.hospimc.pill_strip": "Pill Strip",
   "item.hospimc.blood_sample": "Blood Sample",
