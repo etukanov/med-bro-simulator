@@ -40,19 +40,18 @@ import java.util.function.Supplier;
 /** Hospital tiers (Praktijk → UZ), hospital names and hired staff. */
 public final class Hospital {
     public enum Tier {
-        PRAKTIJK("Praktijk", 0, 0, 2, 0, 0),
-        KLINIEK("Kliniek", 2000, 6, 3, 500, 0, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
-        REGIONAAL("Regionaal Ziekenhuis", 6000, 12, 5, 2000, 0, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
+        PRAKTIJK("Praktijk", 0, 2, 0, 0),
+        KLINIEK("Kliniek", 6, 3, 1000, 0, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
+        REGIONAAL("Regionaal Ziekenhuis", 12, 5, 4000, 0, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
                 new Cost(() -> ModItems.PATIENT_FILE, 8)),
         /** "We merged with three other hospitals and now nobody knows who's in charge." Needs a tier-7 member. */
-        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 12000, 16, 7, 5000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
+        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 16, 7, 9000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
                 new Cost(() -> ModItems.PATIENT_FILE, 16), new Cost(() -> ModItems.CIRCUIT_BOARD, 4)),
         /** The top tier: only with a Professor in the house. */
-        UZ("UZ", 20000, 20, 9, 12000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
+        UZ("UZ", 20, 9, 20000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
                 new Cost(() -> ModItems.ECTS, 48), new Cost(() -> ModItems.TEXTBOOK, 16));
 
         public final String prefix;
-        public final int hospitalXp;
         public final int extraRadius;
         public final int maxStaff;
         /** Euros the one who clicks "upgrade" pays. */
@@ -61,9 +60,9 @@ public final class Hospital {
         public final int minRankTier;
         public final Cost[] costs;
 
-        Tier(String prefix, int hospitalXp, int extraRadius, int maxStaff, int euros, int minRankTier, Cost... costs) {
+        /** Everything is paid in euros (+ items from the desk storage); there is no hospital XP. */
+        Tier(String prefix, int extraRadius, int maxStaff, int euros, int minRankTier, Cost... costs) {
             this.prefix = prefix;
-            this.hospitalXp = hospitalXp;
             this.extraRadius = extraRadius;
             this.maxStaff = maxStaff;
             this.euros = euros;
@@ -188,7 +187,6 @@ public final class Hospital {
     public static String upgradeBlocker(ServerPlayer p, UUID owner, Container storage) {
         Tier cur = tier(owner), next = cur.next();
         if (next == null) return "Already a UZ: the top tier. There is no \"UZ Plus\". Yet.";
-        if (Rooms.hospitalXp(owner) < next.hospitalXp) return "Needs " + next.hospitalXp + " hospital XP (you have " + Rooms.hospitalXp(owner) + ").";
         if (next.minRankTier > 0 && topMemberTier(owner, p) < next.minRankTier)
             return "A " + next.prefix + " needs a member of rank tier " + next.minRankTier + (next == Tier.UZ ? " (a Professor)" : " (Diensthoofd / Kringvoorzitter level)") + ".";
         List<String> missing = new ArrayList<>();
@@ -234,25 +232,27 @@ public final class Hospital {
         return tier(owner).prefix + " " + baseName(owner);
     }
 
-    public static final int RENAME_COST = 100;
+    /** Euros for a new hospital name (new signs, new letterhead, new website nobody visits). */
+    public static final int RENAME_COST = 150;
 
-    /** Why the hospital can't pay for a new name, or null. Spending never drops below the current tier's XP. */
-    public static String renameBlocker(UUID owner) {
-        int floor = tier(owner).hospitalXp;
-        int xp = Rooms.hospitalXp(owner);
-        if (xp - RENAME_COST < floor) return "Needs " + RENAME_COST + " spare hospital XP above the " + tier(owner).prefix + " level (" + floor + "); you have " + xp + ".";
+    /** Why p can't pay for a new name, or null (no euro check when p is null). */
+    public static String renameBlocker(UUID owner) { return renameBlocker(null, owner); }
+
+    public static String renameBlocker(ServerPlayer p, UUID owner) {
+        if (p != null && nl.hospimc.career.Wallet.balance(p) < RENAME_COST)
+            return "A new name costs " + nl.hospimc.career.Wallet.format(RENAME_COST) + " (you have " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "). Signs aren't free.";
         return null;
     }
 
     public static boolean renamePaid(ServerPlayer p, UUID owner, String name) {
-        String why = renameBlocker(owner);
+        String why = renameBlocker(p, owner);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return false;
         }
-        Rooms.addHospitalXp(owner, -RENAME_COST);
+        if (!nl.hospimc.career.Wallet.spend(p, RENAME_COST)) return false;
         rename(owner, name);
-        Component msg = Component.literal("🏥 " + p.getPlainTextName() + " renamed the hospital to " + name(owner) + " (-" + RENAME_COST + " hospital XP).").withStyle(ChatFormatting.GREEN);
+        Component msg = Component.literal("🏥 " + p.getPlainTextName() + " renamed the hospital to " + name(owner) + " (-" + nl.hospimc.career.Wallet.format(RENAME_COST) + ").").withStyle(ChatFormatting.GREEN);
         for (ServerPlayer o : server.getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
         return true;
     }
