@@ -31,7 +31,7 @@ import java.util.List;
  * /medbro hud        toggle the rank bar
  * /medbro menu       Het Dossier (Y key); /medbro hospital ... the hospital menu (U key), invites and members
  (exams: Study Desk menu; upgrades, storage and vaccines: Reception Desk menu)
- * /medbro admin ...  setrank / addxp / addhospitalxp / drop / pandemic / nightshift (operators)
+ * /medbro admin ...  setrank / addxp / drop / pandemic / nightshift (operators)
  */
 public final class CareerCommand {
     private CareerCommand() {}
@@ -94,10 +94,6 @@ public final class CareerCommand {
                                             c.getSource().sendSuccess(() -> Component.literal("Sub-specialties of " + target.getPlainTextName() + " forgotten."), true);
                                             return 1;
                                         })))
-                        .then(Commands.literal("addhospitalxp")
-                                .then(Commands.argument("player", EntityArgument.player())
-                                        .then(Commands.argument("xp", IntegerArgument.integer())
-                                                .executes(CareerCommand::addHospitalXp))))
                         .then(Commands.literal("pandemic")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.Pandemic.start(c.getSource().getServer()); return 1; }))
                                 .then(Commands.literal("stop").executes(c -> { nl.hospimc.world.Pandemic.stop(c.getSource().getServer()); return 1; })))
@@ -176,17 +172,4 @@ public final class CareerCommand {
         return 1;
     }
 
-    private static int addHospitalXp(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = EntityArgument.getPlayer(c, "player");
-        int xp = IntegerArgument.getInteger(c, "xp");
-        java.util.UUID owner = nl.hospimc.world.Claims.hospitalOf(p);
-        if (owner == null) {
-            c.getSource().sendFailure(Component.literal(p.getPlainTextName() + " is not a member of any hospital."));
-            return 0;
-        }
-        nl.hospimc.world.Rooms.addHospitalXp(owner, xp);
-        int now = nl.hospimc.world.Rooms.hospitalXp(owner);
-        c.getSource().sendSuccess(() -> Component.literal(nl.hospimc.world.Hospital.name(owner) + " now has " + now + " hospital XP"), true);
-        return 1;
-    }
 }

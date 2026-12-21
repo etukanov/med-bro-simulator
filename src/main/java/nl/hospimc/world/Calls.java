@@ -90,12 +90,12 @@ public final class Calls {
 
     /** Difficulty, as on an emergency department's triage board. */
     public enum Triage {
-        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.2, 1.2, 2, 2, 2, 1, 25, 10),
-        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 1.6, 1.5, 5, 3, 4, 2, 60, 25),
-        ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 2.4, 2.0, 8, 3, 7, 3, 120, 50),
-        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 3.5, 2.6, 12, 4, 12, 5, 250, 100),
+        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.2, 1.2, 2, 2, 2, 1, 25),
+        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 1.6, 1.5, 5, 3, 4, 2, 60),
+        ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 2.4, 2.0, 8, 3, 7, 3, 120),
+        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 3.5, 2.6, 12, 4, 12, 5, 250),
         /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
-        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 4.5, 3.2, 16, 4, 20, 8, 600, 200);
+        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 4.5, 3.2, 16, 4, 20, 8, 600);
 
         public final String displayName, meaning;
         public final ChatFormatting color;
@@ -104,10 +104,10 @@ public final class Calls {
         public final double hpMult, dmgMult;
         /** Extra armor points on every call mob (a diamond chestplate is 8). */
         public final int armorBonus;
-        public final int waveSize, bossNotas, bossReports, extractEuros, hospitalXp;
+        public final int waveSize, bossNotas, bossReports, extractEuros;
 
         Triage(String displayName, String meaning, ChatFormatting color, BossEvent.BossBarColor bar, int minRankTier, int minDist, int maxDist,
-               int kills, double hpMult, double dmgMult, int armorBonus, int waveSize, int bossNotas, int bossReports, int extractEuros, int hospitalXp) {
+               int kills, double hpMult, double dmgMult, int armorBonus, int waveSize, int bossNotas, int bossReports, int extractEuros) {
             this.displayName = displayName;
             this.meaning = meaning;
             this.color = color;
@@ -123,7 +123,6 @@ public final class Calls {
             this.bossNotas = bossNotas;
             this.bossReports = bossReports;
             this.extractEuros = extractEuros;
-            this.hospitalXp = hospitalXp;
         }
 
         public String label() { return "🚑 " + displayName.toUpperCase(java.util.Locale.ROOT) + " (" + meaning + ")"; }
@@ -940,7 +939,6 @@ public final class Calls {
         if (huisbezoek) base = base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100;
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
-        Rooms.addHospitalXp(a.hospital, a.offer.triage.hospitalXp);
         int labLevel = Rooms.working(a.hospital, Rooms.Room.LAB);
         boolean lab = labLevel >= 2;
         int labReports = (1 + a.offer.triage.ordinal() / 2) * (labLevel >= 3 ? 2 : 1);
@@ -949,7 +947,7 @@ public final class Calls {
         title(p, Component.literal("EXTRACTED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                 Component.literal("+" + Wallet.format(base + extra) + " extraction bonus").withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal("🏥 Home safe! Extraction bonus " + Wallet.format(base) + (extra > 0 ? " + " + Wallet.format(extra) + " ereloonsupplement" : "")
-                + ", +" + a.offer.triage.hospitalXp + " hospital XP" + (notas > 0 ? ", and " + notas + " invoice" + (notas > 1 ? "s" : "") + " filed" : "")
+                + (notas > 0 ? ", and " + notas + " invoice" + (notas > 1 ? "s" : "") + " filed" : "")
                 + ". Study your Casusverslagen at the Study Desk.").withStyle(ChatFormatting.GREEN));
         if (lab) p.sendSystemMessage(Component.literal("🧪 Klinisch bioloog: \"The lab results came back. Fascinating case!\" (+" + labReports
                 + " Casusverslag)").withStyle(ChatFormatting.LIGHT_PURPLE));
