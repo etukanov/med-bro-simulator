@@ -1,0 +1,209 @@
+package nl.hospimc.world;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import nl.hospimc.Config;
+import nl.hospimc.career.Career;
+import nl.hospimc.career.CareerData;
+import nl.hospimc.career.Rank;
+import nl.hospimc.item.MedicalWeapon;
+import nl.hospimc.registry.ModItems;
+
+/** Combat and base rules: weapon licences, PvP toggle, kill rewards, mob drops and base protection. */
+public final class PvpRules {
+    private static final ThreadLocal<Boolean> BORON_HIT = ThreadLocal.withInitial(() -> false);
+
+    private PvpRules() {}
+
+    public static void init() {
+        // Specialist set bonuses that work with any melee weapon.
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
+            if (blocked || taken <= 0 || BORON_HIT.get()) return;
+            if (!(source.getEntity() instanceof ServerPlayer atk) || source.getDirectEntity() != atk) return;
+            if (!source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) || !(victim.level() instanceof ServerLevel sl)) return;
+            if (ArmorSets.surgeonSet(atk)) {
+                var cur = victim.getEffect(nl.hospimc.registry.ModEffects.BLEEDING);
+                if (cur == null || cur.getAmplifier() == 0)
+                    victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(nl.hospimc.registry.ModEffects.BLEEDING, 60, 0), atk);
+            }
+            if (ArmorSets.huisartsSet(atk)) {
+                var look = victim.getViewVector(1f);
+                var toAtk = atk.position().subtract(victim.position()).normalize();
+                if (look.dot(toAtk) < -0.3) {
+                    BORON_HIT.set(true);
+                    try {
+                        victim.setInvulnerableTime(0);
+                        victim.hurtServer(sl, sl.damageSources().playerAttack(atk), 3f);
+                    } finally {
+                        BORON_HIT.set(false);
+                    }
+                    sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, victim.getX(), victim.getY() + 1, victim.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
+                }
+            }
+        });
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
+            // de Boron: swap the snowball's empty hit for a proper textbook to the head.
+            if (source.getDirectEntity() != null && source.getDirectEntity().entityTags().contains(nl.hospimc.item.DeBoronItem.TAG)
+                    && victim.level() instanceof ServerLevel bl && !BORON_HIT.get()) {
+                var book = source.getDirectEntity();
+                book.removeTag(nl.hospimc.item.DeBoronItem.TAG);
+                if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
+                BORON_HIT.set(true);
+                try {
+                    victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), 5f);
+                } finally {
+                    BORON_HIT.set(false);
+                }
+                victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 100, 0));
+                victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 40, 1));
+                if (victim instanceof ServerPlayer vp) vp.sendOverlayMessage(Component.literal("📕 Hit by Boron & Boulpaep (4th edition). Information overload!").withStyle(ChatFormatting.DARK_RED));
+                bl.playSound(null, victim.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 0.7f);
+                return false;
+            }
+            if (victim instanceof ServerPlayer fp && source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) && ArmorSets.noFallDamage(fp)) return false;
+            // Hospital badge and thrown scalpel: real damage instead of the snowball's empty hit.
+            if (source.getDirectEntity() != null && victim.level() instanceof ServerLevel tl && !BORON_HIT.get()) {
+                var proj = source.getDirectEntity();
+                boolean badge = proj.entityTags().contains(nl.hospimc.item.BadgeItem.TAG);
+                boolean blade = proj.entityTags().contains(nl.hospimc.item.Weapons.Scalpel.TAG);
+                boolean scissors = proj.entityTags().contains(nl.hospimc.item.ScissorsItem.TAG);
+                if (scissors) {
+                    proj.removeTag(nl.hospimc.item.ScissorsItem.TAG);
+                    if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
+                    BORON_HIT.set(true);
+                    try {
+                        victim.setInvulnerableTime(0);   // all three blades of a fan can land
+                        victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), nl.hospimc.item.ScissorsItem.DAMAGE);
+                    } finally {
+                        BORON_HIT.set(false);
+                    }
+                    victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(nl.hospimc.registry.ModEffects.BLEEDING, 40, 0));
+                    return false;
+                }
+                if (badge || blade) {
+                    proj.removeTag(badge ? nl.hospimc.item.BadgeItem.TAG : nl.hospimc.item.Weapons.Scalpel.TAG);
+                    if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
+                    BORON_HIT.set(true);
+                    try {
+                        victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), badge ? 3f : 6f);
+                    } finally {
+                        BORON_HIT.set(false);
+                    }
+                    if (blade) victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(nl.hospimc.registry.ModEffects.BLEEDING, 80, 0));
+                    return false;
+                }
+            }
+            // Prescription pad: no damage, just the prescription.
+            if (source.getDirectEntity() != null && source.getDirectEntity().entityTags().contains(nl.hospimc.item.Weapons.PrescriptionPad.TAG)
+                    && victim.level() instanceof ServerLevel rl && source.getEntity() instanceof ServerPlayer doc) {
+                source.getDirectEntity().removeTag(nl.hospimc.item.Weapons.PrescriptionPad.TAG);
+                nl.hospimc.item.Weapons.PrescriptionPad.prescribe(rl, doc, victim);
+                return false;
+            }
+            if (!(source.getEntity() instanceof ServerPlayer attacker) || source.getDirectEntity() != attacker) return true;
+            ItemStack held = attacker.getMainHandItem();
+            if (held.getItem() instanceof MedicalWeapon w && !w.canUse(attacker)) {
+                w.denyMessage(attacker);
+                return false;
+            }
+            if (victim instanceof ServerPlayer && victim != attacker && !Config.get().pvpEnabled) return false;
+            return true;
+        });
+
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> Pandemic.onDamage(entity, source));
+
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (!(entity.level() instanceof ServerLevel level)) return;
+            ServerPlayer killerPlayer = source.getEntity() instanceof ServerPlayer kp ? kp : null;
+            NightShift.onDeath(entity, killerPlayer);
+            Exams.onDeath(entity, level.getServer());
+            if (entity instanceof ServerPlayer victim) {
+                Career.set(victim, Career.get(victim).addDeath());
+                if (source.getEntity() instanceof ServerPlayer killer && killer != victim) onPlayerKill(level, killer, victim);
+                return;
+            }
+            // Hostile mobs killed by a player can drop blood samples and bandages.
+            if (entity instanceof Enemy && source.getEntity() instanceof ServerPlayer) {
+                var r = level.getRandom();
+                if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
+                if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
+                if (r.nextFloat() < 0.04f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.ECTS));
+            }
+        });
+
+        ServerPlayerEvents.JOIN.register(p -> {
+            CareerData d = Career.get(p);
+            if (!d.starterGiven()) {
+                Career.set(p, d.withStarterGiven());
+                Career.give(p, new ItemStack(ModItems.EXAM_PENCIL));
+                Career.give(p, new ItemStack(ModItems.BANDAGE, 4));
+                Guide.give(p);
+                p.sendSystemMessage(Component.literal("━━━ Welcome to Med-bro Simulator ━━━").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
+                p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Craft a Reception Desk (wool, bandage, planks) and place it: that is your hospital.").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("Gather resources in the world (chests, mobs, patients, supply crates) and study them at a Study Desk (book + planks) for XP.").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Read the Med-bro Simulator Encyclopedia in your inventory (lost it? /career guide).").withStyle(ChatFormatting.GRAY));
+            }
+            Career.applyStats(p);
+        });
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldP, newP, alive) -> {
+            Career.applyStats(newP);
+            if (!alive) icuRespawn(newP);
+        });
+        ServerPlayerEvents.LEAVE.register(p -> { Hud.remove(p); Border.forget(p); });
+
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
+            if (Claims.mayEdit(player, level, pos)) return true;
+            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("This is " + Claims.ownerName(Claims.ownerAt(level, pos)) + "'s base.").withStyle(ChatFormatting.RED));
+            return false;
+        });
+        UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            if (level.isClientSide()) return InteractionResult.PASS;
+            // Anyone may click a desk (it tells you whose base it is).
+            if (level.getBlockState(hit.getBlockPos()).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK)) return InteractionResult.PASS;
+            if (Claims.mayEdit(player, level, hit.getBlockPos()) && Claims.mayEdit(player, level, hit.getBlockPos().relative(hit.getDirection()))) return InteractionResult.PASS;
+            if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("No entry: this is someone else's base.").withStyle(ChatFormatting.RED));
+            return InteractionResult.FAIL;
+        });
+    }
+
+    /** Killing another doctor: you take their patient files (worth XP) and sometimes their registration. */
+    private static void onPlayerKill(ServerLevel level, ServerPlayer killer, ServerPlayer victim) {
+        Career.set(killer, Career.get(killer).addKill());
+        if (Claims.isInOwnClaim(victim) && !Claims.isMember(killer, victim.getUUID())) Rooms.raid(level, victim, killer);
+        Rank vr = Career.rank(victim);
+        Block.popResource(level, victim.blockPosition(), new ItemStack(ModItems.PATIENT_FILE, 1 + vr.tier));
+        if (vr.tier >= 4 && level.getRandom().nextFloat() < 0.25f) {
+            Block.popResource(level, victim.blockPosition(), new ItemStack(ModItems.TRAINING_POSITION));
+        }
+        level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("⚔ ")
+                .append(Career.rankTag(Career.rank(killer))).append(" " + killer.getPlainTextName())
+                .append(Component.literal(" took down ").withStyle(ChatFormatting.GRAY))
+                .append(Career.rankTag(vr)).append(" " + victim.getPlainTextName())
+                .append(Component.literal("!").withStyle(ChatFormatting.GRAY)), false);
+    }
+
+    /** Respawning at a bed inside a hospital with an ICU (as a member): wake up patched up. */
+    private static void icuRespawn(ServerPlayer p) {
+        java.util.UUID owner = Claims.ownerAt(p.level(), p.blockPosition());
+        if (owner == null || !Claims.isMember(p, owner) || !Rooms.active(owner, Rooms.Room.ICU)) return;
+        boolean bed = false;
+        for (net.minecraft.core.BlockPos b : net.minecraft.core.BlockPos.betweenClosed(p.blockPosition().offset(-2, -1, -2), p.blockPosition().offset(2, 1, 2))) {
+            if (p.level().getBlockState(b).getBlock() instanceof net.minecraft.world.level.block.BedBlock) { bed = true; break; }
+        }
+        if (!bed) return;
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 600, 1));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.ABSORPTION, 1200, 1));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 600, 0));
+        p.sendSystemMessage(Component.literal("🛏 You wake up in the ICU, patched up and ready to go.").withStyle(ChatFormatting.AQUA));
+    }
+}

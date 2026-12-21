@@ -8,7 +8,7 @@ bin/
 # Dev server / client runs (worlds, eula, logs)
 run/
 eula.txt
-world/
+/world/
 logs/
 crash-reports/
 
