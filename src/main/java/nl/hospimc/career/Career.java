@@ -305,7 +305,7 @@ public final class Career {
             ItemStack s = inv.getItem(i);
             if (s.getItem() == item) n += s.getCount();
         }
-        return n;
+        return n + nl.hospimc.gear.Gear.countInBackpack(p, item);   // the backpack counts as carried
     }
 
     public static void removeItem(ServerPlayer p, Item item, int count) {
@@ -318,6 +318,7 @@ public final class Career {
                 count -= take;
             }
         }
+        if (count > 0) nl.hospimc.gear.Gear.removeFromBackpack(p, item, count);
     }
 
     /** /career: information only. Your class and XP, and your hospital. Exams are taken at a Study Desk. */
