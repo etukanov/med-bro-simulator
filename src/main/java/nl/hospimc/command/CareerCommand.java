@@ -88,7 +88,7 @@ public final class CareerCommand {
                         .then(Commands.literal("nightshift")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.NightShift.start(c.getSource().getServer()); return 1; }))
                                 .then(Commands.literal("end").executes(c -> { nl.hospimc.world.NightShift.end(c.getSource().getServer()); return 1; })))
-                        .then(Commands.literal("oncall")
+                        .then(Commands.literal("wachtdienst")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.OnCall.start(c.getSource().getServer(), null); return 1; }))
                                 .then(Commands.literal("end").executes(c -> { nl.hospimc.world.OnCall.end(c.getSource().getServer()); return 1; })))
                         .then(Commands.literal("drop").executes(c -> {

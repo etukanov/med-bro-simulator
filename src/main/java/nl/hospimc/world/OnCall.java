@@ -3,11 +3,14 @@ package nl.hospimc.world;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -24,9 +27,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * On call: some nights (not every night) one random player is on call until dawn. Patients (themed
+ * Wachtdienst (on call): some nights (not every night) one random player is on call until dawn. Patients (themed
  * hostile mobs) keep turning up around them and every monster nearby comes for them. Each kill pays XP;
  * making it to dawn without dying pays a bonus. Unlike the night shift, it follows one player wherever they go.
+ * While on duty the doctor gets a red "WACHTDIENST" boss bar that counts down to dawn, and a pager that keeps
+ * beeping above their head (note particles), so everyone around can see who drew the short straw.
  */
 public final class OnCall {
     public static final String TAG = "hospimc_oncall";
@@ -41,6 +46,7 @@ public final class OnCall {
     private static Boolean wasDark;
     private static int kills;
     private static boolean died;
+    private static ServerBossEvent bar;
 
     private OnCall() {}
 
@@ -49,7 +55,7 @@ public final class OnCall {
         // must sleep) the night can't be skipped either: the rest of the server has to stay up with them.
         net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.ALLOW_SLEEPING.register((player, pos) ->
                 player.getUUID().equals(doctor)
-                        ? new net.minecraft.world.entity.player.Player.BedSleepingProblem(Component.literal("📟 You're on call. No sleep tonight!"))
+                        ? new net.minecraft.world.entity.player.Player.BedSleepingProblem(Component.literal("📟 You have wachtdienst. No sleep tonight!"))
                         : null);
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (doctor == null) return;
@@ -83,6 +89,7 @@ public final class OnCall {
 
         ServerPlayer p = s.getPlayerList().getPlayer(doctor);
         if (p == null) { end(s); return; }
+        remind(s, p);
         if (!(p.level() instanceof ServerLevel pl) || pl != level || p.isSpectator() || p.isCreative()) return;
 
         UUID h = Claims.hospitalOf(p);
@@ -122,6 +129,38 @@ public final class OnCall {
         }
     }
 
+    /** The ongoing on-duty reminder: a countdown boss bar for the doctor and a beeping pager over their head. */
+    private static void remind(MinecraftServer s, ServerPlayer p) {
+        if (bar == null) bar = new ServerBossEvent(UUID.randomUUID(), Component.empty(),
+                BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_20);
+        long left = DayLength.ticksUntilDawn(s.overworld());
+        int min = (int) Math.ceil(left / 1200.0);
+        String eta = left == 0 ? "dawn any moment now..." : "±" + min + " min until dawn";
+        bar.setName(Component.literal("📟 WACHTDIENST: no sleep, extra monsters — " + eta)
+                .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        bar.setProgress(Math.max(0.02f, Math.min(1f, left / (float) DayLength.nightTicks())));
+        if (!bar.getPlayers().contains(p)) {
+            bar.removeAllPlayers();
+            bar.addPlayer(p);
+        }
+        // The pager never stops: a little note pops out above their head every second, visible to everyone.
+        if (p.level() instanceof ServerLevel pl && !p.isSpectator())
+            pl.sendParticles(ParticleTypes.NOTE, p.getX(), p.getY() + p.getBbHeight() + 0.6, p.getZ(), 1, 0.2, 0.1, 0.2, 1.0);
+        // And every 30 seconds the pager beeps in their face, in case they "forgot".
+        if (s.getTickCount() % (20 * 30) == 0) {
+            p.playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 0.6f, 1.8f);
+            p.sendOverlayMessage(Component.literal(PAGES.get(p.getRandom().nextInt(PAGES.size()))).withStyle(ChatFormatting.GOLD));
+        }
+    }
+
+    private static final List<String> PAGES = List.of(
+            "📟 Reminder: you have wachtdienst. Bed is not an option.",
+            "📟 Nurse: \"Dokter, kamer 12 vraagt naar u.\"",
+            "📟 Nurse: \"Sorry to wake you... oh wait, you weren't allowed to sleep.\"",
+            "📟 Nurse: \"Patient wants a second opinion. Yours.\"",
+            "📟 Nurse: \"Paracetamol for bed 4? Just confirming. Again.\"",
+            "📟 Still on wachtdienst. Coffee is a food group now.");
+
     /** Puts someone on call (random online player if p is null). */
     public static void start(MinecraftServer s, ServerPlayer p) {
         end(s);
@@ -134,9 +173,9 @@ public final class OnCall {
         kills = 0;
         died = false;
         p.playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 1f, 1.5f);
-        p.sendSystemMessage(Component.literal("📟 You are ON CALL tonight: no sleep, and patients and monsters will come looking for you until dawn. Survive and treat them!")
+        p.sendSystemMessage(Component.literal("📟 You have WACHTDIENST tonight: no sleep, and patients and monsters will come looking for you until dawn. Survive and treat them!")
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
-        s.getPlayerList().broadcastSystemMessage(Component.literal("📟 " + p.getPlainTextName() + " is on call tonight. Stay close to help, or keep your distance...")
+        s.getPlayerList().broadcastSystemMessage(Component.literal("📟 " + p.getPlainTextName() + " has wachtdienst tonight (look for the beeping pager). Stay close to help, or keep your distance...")
                 .withStyle(ChatFormatting.GOLD), false);
     }
 
@@ -148,17 +187,24 @@ public final class OnCall {
                 Career.set(p, Career.get(p).addXp(75));
                 Career.give(p, new ItemStack(ModItems.COFFEE, 2));
                 Career.give(p, new ItemStack(ModItems.PATIENT_FILE));
-                p.sendSystemMessage(Component.literal("☀ You survived your on-call night (" + kills + " patients treated). Bonus: +75 XP, 2 coffees and a Patient File.")
+                p.sendSystemMessage(Component.literal("☀ You survived your wachtdienst (" + kills + " patients treated). Bonus: +75 XP, 2 coffees and a Patient File.")
                         .withStyle(ChatFormatting.GREEN));
             } else {
-                p.sendSystemMessage(Component.literal("☀ Your on-call night is over (" + kills + " patients treated). You died during the night, so no survival bonus.")
+                p.sendSystemMessage(Component.literal("☀ Your wachtdienst is over (" + kills + " patients treated). You died during the night, so no survival bonus.")
                         .withStyle(ChatFormatting.GRAY));
             }
         }
         doctor = null;
+        hideBar();
+    }
+
+    private static void hideBar() {
+        if (bar != null) bar.removeAllPlayers();
     }
 
     public static void clear() {
+        hideBar();
+        bar = null;
         doctor = null;
         wasDark = null;
     }

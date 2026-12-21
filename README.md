@@ -295,20 +295,31 @@ Specimen*, *Homeopath*, *Night-Shift Ghost*, *Big Pharma* and more. Killed by a 
 Patient Files, with a 15% chance of a Training Position and a 5% chance of a RIZIV Number. An Escaped
 Patient sometimes drops its Patient Gown (wearable, leather level).
 
-## On call
+## Wachtdienst
 
-Some nights (40% chance) one random online player is **on call** until dawn; chat says who.
+Some nights (40% chance) one random online player has **wachtdienst** (is on call) until dawn; chat says who.
 
-* **No sleep.** The doctor on call can't use a bed. Because they stay awake, the night can't be skipped
+* **No sleep.** The doctor on wachtdienst can't use a bed. Because they stay awake, the night can't be skipped
   by sleeping either (with the default rule that everyone must sleep): the rest of the server stays up with them.
 * **Patients come to you.** Every 20 seconds 1–3 patients (themed zombies, skeletons, spiders, husks)
-  turn up 14–25 blocks away, and every monster within 32 blocks goes for the doctor on call. New waves
+  turn up 14–25 blocks away, and every monster within 32 blocks goes for the doctor on wachtdienst. New waves
   stop while 10 or more monsters are already around. They can be rare variants too.
+* **You can't forget it.** While on duty the doctor has a red `📟 WACHTDIENST: no sleep, extra monsters` bar at
+  the top of the screen that counts down to dawn, a pager that keeps beeping music notes above their head (so
+  teammates can find them) and, every 30 seconds, a page from a nurse who "just wants to check something".
 * **Rewards.** Every monster the doctor kills pays +10 XP (up to 25 kills). Surviving until dawn without
   dying pays +75 XP, 2 coffees and a Patient File.
 
-Unlike the night shift (waves at everyone's base), on call follows one player wherever they are, so
-teammates can come and help. Operators: `/career admin oncall start|end`.
+Unlike the night shift (waves at everyone's base), the wachtdienst follows one player wherever they are, so
+teammates can come and help. Operators: `/career admin wachtdienst start|end`.
+
+## Day length
+
+Days are longer than in vanilla so there is time to go out on a call and get home: by default daylight
+(sunrise to sunset) lasts **15 minutes** and the night (sunset to sunrise) **10 minutes**, as in vanilla.
+Change `dayLengthMinutes` and `nightLengthMinutes` in `config/hospimc.json` (0 means vanilla). The mod sets
+the overworld clock's speed for this, so `/time rate` is overridden. The billing counter's purchase limit
+resets every in-game day (at sunrise, or when the night is slept through).
 
 ## Night shift
 
@@ -363,7 +374,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
 | Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
-| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member is on call: +50% XP per kill (15) and +5 hospital XP each |
+| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member has wachtdienst: +50% XP per kill (15) and +5 hospital XP each |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
@@ -411,7 +422,7 @@ one batch, shift-click hands in everything you carry. The ereloonsupplement is a
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
 
-**Facturation department**, bottom row: XP items and loot-only items, **8 purchases per 20 minutes per hospital**.
+**Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
 Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
 few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers are never sold.
 
@@ -436,7 +447,7 @@ hospital can employ one of each, up to the tier's staff limit.
 | Nurse | Medicine Cabinet | 6 Bandages, 4 Pill Strips, 2 Patient Files | members within 6 blocks get Regeneration II |
 | Barista | Coffee Machine | 8 Cocoa Beans, 2 Patient Files | the Cafeteria makes 4 coffees instead of 2 |
 | Lab Technician | Lab Bench | 6 Blood Samples, 2 Textbooks, 2 Patient Files | +10% study XP for every member |
-| Paramedic | ER Trauma Bay | 4 Bandages, 2 Adrenaline, 2 Patient Files | Regeneration I for your member while they are on call |
+| Paramedic | ER Trauma Bay | 4 Bandages, 2 Adrenaline, 2 Patient Files | Regeneration I for your member while they have wachtdienst |
 | Security Guard | Reception Desk | 8 Iron Ingots, 2 Patient Files | an iron golem (100 health) that attacks intruders in your base |
 
 Nurses, baristas and lab technicians stay at their post and can't be hurt. The Security Guard can be
@@ -513,12 +524,12 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * Operators: `/career admin setrank <player> <class>` (skips the exam), `/career admin addxp <player> <xp>` (career XP only, no hospital XP),
   `/career admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
   `/career admin drop` (scatter supply crates), `/career admin pandemic start|stop`, `/career admin nightshift start|end`,
-  `/career admin oncall start|end`
+  `/career admin wachtdienst start|end`
 
 ## Config
 
 `config/hospimc.json` on the server is created on first start: admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill,
+claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill, day and night length,
 stat bonus per tier and the instrument cooldown.
 
 ## Building
