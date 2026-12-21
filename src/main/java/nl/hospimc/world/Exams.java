@@ -86,7 +86,7 @@ public final class Exams {
     public static boolean inExam(ServerPlayer p) { return EXAMS.containsKey(p.getUUID()); }
 
     /** Spawns one examiner in its outfit. The Lecture Hall makes it start at 75% health. */
-    private static Mob spawnBoss(ServerPlayer p, ServerLevel level, BlockPos pos, Boss spec, net.minecraft.world.item.Item[] outfit, boolean tired) {
+    private static Mob spawnBoss(ServerPlayer p, ServerLevel level, BlockPos pos, Boss spec, net.minecraft.world.item.Item[] outfit, int tired) {
         Mob boss = Spawning.spawn(level, spec.type(), pos, spec.name(), spec.hp(), TAG);
         if (boss == null) return null;
         if (boss instanceof net.minecraft.world.entity.monster.zombie.Zombie z) z.setBaby(false);
@@ -102,20 +102,28 @@ public final class Exams {
         boss.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
         for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values()) boss.setDropChance(s, 0f);
         if (spec.resistance()) boss.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, -1, 0));
-        boss.setHealth(boss.getMaxHealth() * (tired ? 0.75f : 1f));
+        boss.setHealth(boss.getMaxHealth() * (1f - lectureHallPct(tired) / 100f));
         boss.setPersistenceRequired();
         boss.setTarget(p);
         return boss;
     }
 
     /** True (and tells the player) when they fight in their own hospital and its Lecture Hall works. */
-    private static boolean lectureHall(ServerPlayer p, ServerLevel level) {
+    /** Health the examiner loses at Lecture Hall level 0-3. */
+    public static int lectureHallPct(int level) {
+        return switch (level) { case 1 -> 25; case 2 -> 35; case 3 -> 45; default -> 0; };
+    }
+
+    /** The Lecture Hall's working level (0 if none) when they fight in their own hospital, and tells the player. */
+    private static int lectureHall(ServerPlayer p, ServerLevel level) {
         UUID home = Claims.ownerAt(level, p.blockPosition());
-        if (home != null && Claims.isMember(p, home) && Rooms.active(home, Rooms.Room.LECTURE_HALL)) {
-            p.sendSystemMessage(Component.literal("🎓 Lecture Hall: the examiners are a bit tired today (25% less health).").withStyle(ChatFormatting.AQUA));
-            return true;
+        int lvl = home != null && Claims.isMember(p, home) ? Rooms.working(home, Rooms.Room.LECTURE_HALL) : 0;
+        if (lvl > 0) {
+            p.sendSystemMessage(Component.literal("🎓 Lecture Hall " + Rooms.roman(lvl) + ": the examiners are " + (lvl >= 3 ? "exhausted" : lvl == 2 ? "quite tired" : "a bit tired")
+                    + " today (" + lectureHallPct(lvl) + "% less health).").withStyle(ChatFormatting.AQUA));
+            return lvl;
         }
-        return false;
+        return 0;
     }
 
     /**
@@ -129,7 +137,7 @@ public final class Exams {
             return false;
         }
         ServerLevel level = p.level();
-        boolean tired = lectureHall(p, level);
+        int tired = lectureHall(p, level);
         java.util.List<UUID> ids = new java.util.ArrayList<>();
         BlockPos first = null;
         for (int i = 0; i < specs.size(); i++) {

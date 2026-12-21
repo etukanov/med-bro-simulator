@@ -42,23 +42,23 @@ public final class Rooms {
                 new Cost(() -> ModItems.BLOOD_SAMPLE, 8), new Cost(() -> ModItems.ECTS, 2)),
         CAFETERIA("Cafeteria", PHARMACY, 1, "every 5 minutes: 2 coffees in the desk storage",
                 new Cost(() -> Items.COCOA_BEANS, 16), new Cost(() -> ModItems.ECTS, 4)),
-        LAB("Lab", PHARMACY, 1, "+25% XP when studying; brew the vaccine during a pandemic; a Klinisch bioloog analyses blood samples into Casusverslagen and adds lab results to every extracted call",
+        LAB("Lab", PHARMACY, 1, "+25% XP when studying; brew the vaccine during a pandemic",
                 new Cost(() -> ModItems.BLOOD_SAMPLE, 12), new Cost(() -> ModItems.TEXTBOOK, 4)),
         ICU("ICU", PHARMACY, 2, "respawn in a bed in your base with regeneration II, absorption and resistance",
                 new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.BLOOD_SAMPLE, 10), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> ModItems.CIRCUIT_BOARD, 1)),
-        EMERGENCY("Emergency Department", PHARMACY, 1, "a Spoedarts takes post at your Spoedbord: specialised calls (modifiers, Oranje and Rood); wachtdienst: +50% XP per kill and +5 hospital XP each",
+        EMERGENCY("Emergency Department", PHARMACY, 1, "wachtdienst: +50% XP per kill and +5 hospital XP each (the Spoedarts moves in at level II)",
                 new Cost(() -> ModItems.BANDAGE, 6), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.PATIENT_FILE, 2)),
         OPERATING_ROOM("Operating Room", LAB, 2, "regeneration II instead of I for everyone in your base",
                 new Cost(() -> ModItems.ECTS, 10), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.SURGICAL_KIT, 2)),
         FACTURATIE("Facturation department", PHARMACY, 1, "billing counter: hand in klevertjes and ores for euros, buy XP items with euros (8 purchases per in-game day)",
                 new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.GOLD_INGOT, 4)),
-        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning; a Dienstdoende radioloog reveals each call's mini-boss on the Spoedbord, and call mobs show through walls",
+        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning",
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),
         LECTURE_HALL("Lecture Hall", WAITING_ROOM, 3, "exams taken in your base: the examiner starts with 25% less health",
                 new Cost(() -> ModItems.TEXTBOOK, 10), new Cost(() -> ModItems.ECTS, 16), new Cost(() -> ModItems.PATIENT_FILE, 4)),
         HELIPAD("Helipad", EMERGENCY, 3, "once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage",
                 new Cost(() -> ModItems.ADRENALINE, 8), new Cost(() -> ModItems.STERILE_STEEL, 8), new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.PATIENT_FILE, 6)),
-        PATHOLOGY("Pathology (Morgue)", LAB, 2, "an Anatoom-patholoog: when a member dies on a call, the autopsy recovers half their Ereloonnota's and Casusverslagen into the desk storage",
+        PATHOLOGY("Pathology (Morgue)", LAB, 2, "when a member dies on a call, an intern does the autopsy and recovers a quarter of their Ereloonnota's and Casusverslagen into the desk storage",
                 new Cost(() -> ModItems.PATIENT_FILE, 4), new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> Items.BONE_BLOCK, 4));
 
         public final String displayName;
@@ -78,6 +78,52 @@ public final class Rooms {
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
         public String costText() { return Rooms.costText(costs); }
+
+        /** What the room does at a level (1 = what it does when first built). */
+        public String perk(int level) {
+            if (level <= 1) return perk;
+            boolean three = level >= 3;
+            return switch (this) {
+                case PHARMACY -> three ? "every 5 minutes: 4 bandages, 2 pill strips and an adrenaline shot (the pharmacist found the good cabinet)"
+                        : "every 5 minutes: 4 bandages + 2 pill strips";
+                case WAITING_ROOM -> three ? "+12 blocks of base radius (a waiting room so big people forget why they came)" : "+8 blocks of base radius";
+                case CAFETERIA -> three ? "every 5 minutes: 6 coffees, and the coffee is actually hot" : "every 5 minutes: 4 coffees";
+                case LAB -> three ? "+60% XP when studying; the Klinisch bioloog adds double lab results to every extracted call"
+                        : "+40% XP when studying; a Klinisch bioloog moves in: blood samples into Casusverslagen, lab results on every extracted call";
+                case ICU -> three ? "ICU respawn with regeneration III, full absorption and resistance II: you wake up better than before"
+                        : "ICU respawn lasts twice as long";
+                case EMERGENCY -> three ? "Spoedarts hands out Oranje and Rood calls and Code Zwart structure calls"
+                        : "a Spoedarts takes post at your Spoedbord: calls with modifiers (Oranje, Rood and Code Zwart need level III)";
+                case OPERATING_ROOM -> three ? "regeneration III for everyone in your base (the surgeons finally washed their hands)"
+                        : "regeneration II and resistance I for everyone in your base";
+                case FACTURATIE -> three ? "16 purchases per in-game day (the accountant discovered overtime)" : "12 purchases per in-game day";
+                case RADIOLOGY -> three ? "intruders also get slowness and weakness (radiation is good for you, trust me)"
+                        : "a Dienstdoende radioloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
+                case LECTURE_HALL -> three ? "exams in your base: the examiner starts with 45% less health" : "exams in your base: the examiner starts with 35% less health";
+                case HELIPAD -> three ? "the daily delivery is 2 Supply Crates and an adrenaline shot for whoever clocks in" : "the daily delivery is 2 Supply Crates";
+                case PATHOLOGY -> three ? "the autopsy recovers ALL Ereloonnota's and Casusverslagen of a member who dies on a call"
+                        : "an Anatoom-patholoog moves in: the autopsy recovers half the call loot";
+            };
+        }
+
+        /** Euros for this level (the one who clicks pays), on top of the items. */
+        public int euros(int level) {
+            int base = switch (level) { case 1 -> 150; case 2 -> 400; default -> 1000; };
+            return base * (minTier + 1);
+        }
+
+        /** The hospital tier (ordinal) a level needs. */
+        public int tierFor(int level) {
+            return Math.min(minTier + level - 1, Hospital.Tier.values().length - 1);
+        }
+
+        /** Level cost text: items × level, plus euros. */
+        public String costText(int level) {
+            List<String> parts = new ArrayList<>();
+            parts.add(nl.hospimc.career.Wallet.format(euros(level)));
+            for (Cost c : costs) parts.add(c.count * level + "× " + new ItemStack(c.item.get()).getHoverName().getString());
+            return String.join(", ", parts);
+        }
 
         /** The placeable room block for this upgrade. */
         public net.minecraft.world.level.block.Block block() {
@@ -154,6 +200,15 @@ public final class Rooms {
     public static final AttachmentType<Map<UUID, List<String>>> ACTIVE = AttachmentRegistry.create(
             HospiMC.id("rooms_active"), b -> b.persistent(CODEC).initializer(Map::of));
 
+    /** Room levels (I-III) per hospital: room id → level. A built room without an entry is level I. */
+    private static final Codec<Map<UUID, Map<String, Integer>>> LEVEL_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.unboundedMap(Codec.STRING, Codec.INT));
+    public static final AttachmentType<Map<UUID, Map<String, Integer>>> LEVELS = AttachmentRegistry.create(
+            HospiMC.id("room_levels"), b -> b.persistent(LEVEL_CODEC).initializer(Map::of));
+
+    public static final int MAX_LEVEL = 3;
+    /** Level III needs a huisarts or specialist (rank tier 5) in the hospital. */
+    public static final int LEVEL3_RANK_TIER = 5;
+
     private static MinecraftServer server;
 
     private Rooms() {}
@@ -182,6 +237,31 @@ public final class Rooms {
     public static boolean active(UUID owner, Room room) {
         if (!has(owner, room) || server == null) return false;
         return server.overworld().getAttachedOrElse(ACTIVE, Map.of()).getOrDefault(owner, List.of()).contains(room.id());
+    }
+
+    /** 0 if not built, else the room's level (1-3). */
+    public static int level(UUID owner, Room room) {
+        if (!has(owner, room)) return 0;
+        Map<String, Integer> m = server.overworld().getAttachedOrElse(LEVELS, Map.of()).getOrDefault(owner, Map.of());
+        return Math.max(1, Math.min(MAX_LEVEL, m.getOrDefault(room.id(), 1)));
+    }
+
+    /** The level that counts for effects: 0 unless the room block is placed and working. */
+    public static int working(UUID owner, Room room) {
+        return active(owner, room) ? level(owner, room) : 0;
+    }
+
+    private static void setLevel(UUID owner, Room room, int level) {
+        Map<UUID, Map<String, Integer>> all = new HashMap<>(server.overworld().getAttachedOrElse(LEVELS, Map.of()));
+        Map<String, Integer> m = new HashMap<>(all.getOrDefault(owner, Map.of()));
+        if (level <= 1) m.remove(room.id());
+        else m.put(room.id(), level);
+        all.put(owner, Map.copyOf(m));
+        server.overworld().setAttached(LEVELS, Map.copyOf(all));
+    }
+
+    public static String roman(int level) {
+        return switch (level) { case 1 -> "I"; case 2 -> "II"; case 3 -> "III"; default -> "-"; };
     }
 
     public static void setActive(UUID owner, Room room, boolean on) {
@@ -245,43 +325,79 @@ public final class Rooms {
         if (!rest.isEmpty() && desk.getLevel() instanceof ServerLevel sl) Block.popResource(sl, desk.getBlockPos().above(), rest);
     }
 
-    /** Why this upgrade can't be built yet, or null if it can (cost checked against the storage). */
-    public static String blocker(UUID owner, Room room, Container storage) {
-        if (has(owner, room)) return "Already built.";
-        if (room.parent != null && !has(owner, room.parent)) return "Build the " + room.parent.displayName + " first.";
-        if (Hospital.tier(owner).ordinal() < room.minTier) return "Your hospital must be a " + Hospital.Tier.values()[room.minTier].prefix + " first.";
+    /** Why this upgrade can't be built yet, or null if it can (items checked against the storage, no euro check). */
+    public static String blocker(UUID owner, Room room, Container storage) { return blocker(null, owner, room, storage); }
+
+    /**
+     * Why the next level of this room (level I = building it) can't be bought, or null if it can.
+     * Items come from the desk storage; euros from the wallet of p, who pays (skipped when p is null).
+     */
+    public static String blocker(ServerPlayer p, UUID owner, Room room, Container storage) {
+        int cur = level(owner, room), next = cur + 1;
+        if (cur >= MAX_LEVEL) return "Already level III. It doesn't go to IV, we checked.";
+        if (cur == 0 && room.parent != null && !has(owner, room.parent)) return "Build the " + room.parent.displayName + " first.";
+        if (cur > 0 && !active(owner, room)) return "Place its room block and get it working before you expand it.";
+        int needTier = room.tierFor(next);
+        if (Hospital.tier(owner).ordinal() < needTier) return (cur == 0 ? "" : "Level " + roman(next) + ": ") + "your hospital must be a "
+                + Hospital.Tier.values()[needTier].prefix + " first.";
+        if (next == MAX_LEVEL && Hospital.topMemberTier(owner, p) < LEVEL3_RANK_TIER)
+            return "Level III needs a huisarts or specialist in the hospital (online, or the owner).";
         for (Cost c : room.costs) {
-            if (count(storage, c.item.get()) < c.count) return "Put " + room.costText() + " in the desk storage.";
+            if (count(storage, c.item.get()) < c.count * next) return "Put " + room.costText(next).replaceFirst("^€[0-9.]+, ", "") + " in the desk storage.";
         }
+        if (p != null && nl.hospimc.career.Wallet.balance(p) < room.euros(next))
+            return "Costs " + nl.hospimc.career.Wallet.format(room.euros(next)) + " (you have " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").";
         return null;
     }
 
+    /** Builds the room (level I) or buys its next level. */
     public static boolean build(ServerPlayer p, UUID owner, Room room, Container storage) {
-        String why = blocker(owner, room, storage);
+        String why = blocker(p, owner, room, storage);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return false;
         }
-        for (Cost c : room.costs) remove(storage, c.item.get(), c.count);
-        List<Room> rooms = new ArrayList<>(of(owner));
-        rooms.add(room);
-        setRooms(owner, rooms);
-        deliver(owner, new ItemStack(room.block()));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1f, 1.2f);
-        Component msg = Component.literal("🏗 " + p.getPlainTextName() + " bought the " + room.displayName + ". Its room block is in the desk storage: place it in the base to open it.").withStyle(ChatFormatting.GREEN);
+        int next = level(owner, room) + 1;
+        if (!nl.hospimc.career.Wallet.spend(p, room.euros(next))) return false;
+        for (Cost c : room.costs) remove(storage, c.item.get(), c.count * next);
+        Component msg;
+        if (next == 1) {
+            List<Room> rooms = new ArrayList<>(of(owner));
+            rooms.add(room);
+            setRooms(owner, rooms);
+            deliver(owner, new ItemStack(room.block()));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1f, 1.2f);
+            msg = Component.literal("🏗 " + p.getPlainTextName() + " bought the " + room.displayName + ". Its room block is in the desk storage: place it in the base to open it.").withStyle(ChatFormatting.GREEN);
+        } else {
+            setLevel(owner, room, next);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1.3f);
+            msg = Component.literal("🏗 " + p.getPlainTextName() + " expanded the " + room.displayName + " to level " + roman(next) + ": " + room.perk(next) + ".").withStyle(ChatFormatting.GREEN);
+        }
         for (ServerPlayer o : server.getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
         return true;
     }
 
     /** Owner killed by an enemy inside their own base: one upgrade is raided. */
     public static void raid(ServerLevel level, ServerPlayer owner, ServerPlayer raider) {
-        List<Room> rooms = new ArrayList<>(of(owner.getUUID()));
+        UUID id = owner.getUUID();
+        List<Room> rooms = new ArrayList<>(of(id));
         if (rooms.isEmpty()) return;
-        Room lost = rooms.remove(level.getRandom().nextInt(rooms.size()));
+        Room lost = rooms.get(level.getRandom().nextInt(rooms.size()));
+        int lvl = level(id, lost);
+        for (Cost c : lost.costs) Block.popResource(level, owner.blockPosition(), new ItemStack(c.item.get(), Math.max(1, c.count * lvl / 2)));
+        if (lvl > 1) {
+            // An expanded room loses a level instead of the whole department.
+            setLevel(id, lost, lvl - 1);
+            level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("🔥 " + raider.getPlainTextName() + " raided the "
+                    + lost.displayName + " of " + owner.getPlainTextName() + ": it drops to level " + roman(lvl - 1) + "!").withStyle(ChatFormatting.RED), false);
+            return;
+        }
+        rooms.remove(lost);
         // Upgrades that depended on it go too.
-        rooms.removeIf(r -> r.parent == lost);
-        setRooms(owner.getUUID(), rooms);
-        for (Cost c : lost.costs) Block.popResource(level, owner.blockPosition(), new ItemStack(c.item.get(), Math.max(1, c.count / 2)));
+        List<Room> gone = new ArrayList<>(List.of(lost));
+        rooms.removeIf(r -> { if (r.parent == lost) { gone.add(r); return true; } return false; });
+        setRooms(id, rooms);
+        for (Room r : gone) setLevel(id, r, 1);
         level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("🔥 " + raider.getPlainTextName() + " raided the "
                 + lost.displayName + " of " + owner.getPlainTextName() + "!").withStyle(ChatFormatting.RED), false);
     }
@@ -293,11 +409,14 @@ public final class Rooms {
             UUID owner = e.getKey();
             GlobalPos core = Claims.coreOf(owner);
             if (core == null) continue;
-            if (active(owner, Room.PHARMACY)) {
-                deliver(owner, new ItemStack(ModItems.BANDAGE, 2));
-                deliver(owner, new ItemStack(ModItems.PILL_STRIP, 1));
+            int ph = working(owner, Room.PHARMACY);
+            if (ph > 0) {
+                deliver(owner, new ItemStack(ModItems.BANDAGE, ph >= 2 ? 4 : 2));
+                deliver(owner, new ItemStack(ModItems.PILL_STRIP, ph >= 2 ? 2 : 1));
+                if (ph >= 3) deliver(owner, new ItemStack(ModItems.ADRENALINE, 1));
             }
-            if (active(owner, Room.CAFETERIA)) deliver(owner, new ItemStack(ModItems.COFFEE, Hospital.hasStaff(owner, Hospital.Staff.BARISTA) ? 4 : 2));
+            int caf = working(owner, Room.CAFETERIA);
+            if (caf > 0) deliver(owner, new ItemStack(ModItems.COFFEE, 2 * caf + (Hospital.hasStaff(owner, Hospital.Staff.BARISTA) ? 2 : 0)));
         }
     }
 }

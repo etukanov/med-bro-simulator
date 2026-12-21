@@ -33,6 +33,11 @@ import java.util.function.Supplier;
 public final class Shop {
     public static final int DAILY_LIMIT = 8;
 
+    /** Purchases per in-game day: 8 / 12 / 16 at Facturation level I / II / III. */
+    public static int dailyLimit(UUID owner) {
+        return DAILY_LIMIT + 4 * Math.max(0, Rooms.level(owner, Rooms.Room.FACTURATIE) - 1);
+    }
+
     /** An extra item that must be handed in on top of the euro price (e.g. Patient Files for a Training Position). */
     public record Price(Supplier<Item> item, int count) {
         String text() { return count + "× " + new ItemStack(item.get()).getHoverName().getString(); }
@@ -102,12 +107,12 @@ public final class Shop {
     public static int left(ServerPlayer p, UUID owner) {
         long day = DayLength.dayNumber((net.minecraft.server.level.ServerLevel) p.level());
         long[] u = USED.get(owner);
-        return u == null || u[0] != day ? DAILY_LIMIT : (int) (DAILY_LIMIT - u[1]);
+        return u == null || u[0] != day ? dailyLimit(owner) : (int) Math.max(0, dailyLimit(owner) - u[1]);
     }
 
     public static String blocker(ServerPlayer p, UUID owner, Rooms.Room room, Offer o) {
         if (!Rooms.active(owner, room)) return "The " + room.displayName + " isn't working.";
-        if (room == Rooms.Room.FACTURATIE && left(p, owner) <= 0) return "No purchases left for now (" + DAILY_LIMIT + " per in-game day per hospital).";
+        if (room == Rooms.Room.FACTURATIE && left(p, owner) <= 0) return "No purchases left for now (" + dailyLimit(owner) + " per in-game day per hospital).";
         if (Wallet.balance(p) < o.euros()) return "You need " + Wallet.format(o.euros()) + " (you have " + Wallet.format(Wallet.balance(p)) + ").";
         for (Price pr : o.extras()) if (Career.countItem(p, pr.item().get()) < pr.count()) return "You also need " + pr.text() + " in your inventory.";
         return null;

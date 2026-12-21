@@ -36,7 +36,7 @@ import java.util.function.Supplier;
  * They don't move, can't be hurt, and leave when their department stops working or their block is broken.
  * A hospital has at most one of each (so at most four), however many room blocks or boards it places.
  * They are free with the department and don't count against the hospital's staff cap.
- * TODO(room levels): once Rooms.level(owner, room) lands, doctors should appear at room level II instead of "active".
+ * They move in when their department reaches level II (and its room block works).
  */
 public final class Doctors {
     public enum Role {
@@ -120,7 +120,7 @@ public final class Doctors {
     public static void atRoom(ServerLevel level, BlockPos pos, Rooms.Room room, UUID owner) {
         Role role = Role.forRoom(room);
         if (role == null) return;
-        boolean on = owner != null && Rooms.active(owner, room);
+        boolean on = owner != null && Rooms.working(owner, room) >= 2;
         ensure(level, pos, role, on, null);
     }
 
@@ -228,15 +228,18 @@ public final class Doctors {
     private static void autopsy(ServerPlayer p) {
         if (p.isSpectator() || p.isCreative()) return;
         UUID h = Claims.hospitalOf(p);
-        if (h == null || !Rooms.active(h, Rooms.Room.PATHOLOGY) || !Calls.onCall(p)) return;
-        int notas = nl.hospimc.career.Career.countItem(p, ModItems.ERELOONNOTA) / 2;
-        int reports = nl.hospimc.career.Career.countItem(p, ModItems.CASUSVERSLAG) / 2;
+        int lvl = h == null ? 0 : Rooms.working(h, Rooms.Room.PATHOLOGY);
+        if (lvl == 0 || !Calls.onCall(p)) return;
+        // Level I: an intern (a quarter); II: the Anatoom-patholoog (half); III: everything.
+        int pct = switch (lvl) { case 1 -> 25; case 2 -> 50; default -> 100; };
+        int notas = nl.hospimc.career.Career.countItem(p, ModItems.ERELOONNOTA) * pct / 100;
+        int reports = nl.hospimc.career.Career.countItem(p, ModItems.CASUSVERSLAG) * pct / 100;
         if (notas + reports == 0) return;
         nl.hospimc.career.Career.removeItem(p, ModItems.ERELOONNOTA, notas);
         nl.hospimc.career.Career.removeItem(p, ModItems.CASUSVERSLAG, reports);
         if (notas > 0) Rooms.deliver(h, new ItemStack(ModItems.ERELOONNOTA, notas));
         if (reports > 0) Rooms.deliver(h, new ItemStack(ModItems.CASUSVERSLAG, reports));
-        p.sendSystemMessage(Component.literal("⚰ Anatoom-patholoog: \"Autopsy done. Cause of death: greed. I recovered " + notas + " Ereloonnota's and "
-                + reports + " Casusverslagen from your pockets; they're in the desk storage. The rest is still out there.\"").withStyle(ChatFormatting.DARK_GRAY));
+        p.sendSystemMessage(Component.literal((lvl == 1 ? "⚰ Intern pathology: \"Uh, autopsy done? I think?" : "⚰ Anatoom-patholoog: \"Autopsy done.") + " Cause of death: greed. I recovered " + notas + " Ereloonnota's and "
+                + reports + " Casusverslagen from your pockets; they're in the desk storage." + (pct < 100 ? " The rest is still out there." : "") + "\"").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

@@ -75,9 +75,10 @@ public final class Career {
         if (raw <= 0) return 0;
         java.util.UUID hospital = Claims.hospitalOf(p);
         int pct = 100;
-        if (nl.hospimc.world.Rooms.active(hospital, nl.hospimc.world.Rooms.Room.LAB)) pct += 25;
+        pct += switch (nl.hospimc.world.Rooms.working(hospital, nl.hospimc.world.Rooms.Room.LAB)) { case 1 -> 25; case 2 -> 40; case 3 -> 60; default -> 0; };
         if (nl.hospimc.world.Hospital.hasStaff(hospital, nl.hospimc.world.Hospital.Staff.LAB_TECHNICIAN)) pct += 10;
         if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
+        else if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.ZIEKENHUISNETWERK) pct += 5;
         if (nl.hospimc.world.ArmorSets.wearsCoatSet(p)) pct += 10;
         pct += hospitalStudyBonusPct(p);
         pct += Phd.studyBonusPct(p);
