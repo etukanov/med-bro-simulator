@@ -35,6 +35,7 @@ public class HospiMC implements ModInitializer {
         Career.init();
         Claims.init();
         LootHooks.init();
+        nl.hospimc.item.DeBoronItem.init();
         nl.hospimc.world.Rooms.init();
         nl.hospimc.world.Prefs.init();
         nl.hospimc.world.Pandemic.init();
