@@ -402,11 +402,43 @@ trade-in. Everyone else is "geconventioneerd" and gets the official tariff.
 
 Admins: `/career admin addeuros <player> <amount>`.
 
+### Medication (no more potions)
+
+HospiMC replaces vanilla potions with **medication**. It works exactly like potions (same effects), but every
+item is a pill box, infusion or puffer with a joke on the label. With `disableVanillaPotions` on (the default, in
+`config/hospimc.json`):
+
+- **Brewing stands are closed** ("Brewing without a pharmacist's licence? The FAGG says no."). Buy medication at the Pharmacy.
+- **Potions in loot** (chests, mob drops, fishing) come out as medication.
+- **A potion you still have** (creative, villagers, old worlds) is relabelled as medication when you try to use it.
+- **Witches throw medication** (Xanax, Statines, Lavement, Vervallen Dafalgan) instead of splash potions.
+- Water bottles stay water bottles.
+
+| Medication | Effect | How |
+|---|---|---|
+| Dafalgan Forte | Regeneration I, 45 s | swallow |
+| Baxter NaCl 0,9% | Instant Health II | drink |
+| Rilatine | Speed II, 3 min | swallow |
+| Testosterongel | Strength I, 3 min | swallow |
+| Imodium | Fire Resistance, 3 min | swallow |
+| Ventolin-puffer | Water Breathing, 3 min | puff |
+| Oogdruppels | Night Vision, 3 min | drip |
+| Placebo | Invisibility, 3 min ("Werkt niet. Maar je ziet het ook niet.") | swallow |
+| Cafeïnetabletten | Jump Boost II, 3 min | swallow |
+| Valium | Slow Falling, 90 s | swallow |
+| Xanax | Slowness II, 30 s | throw |
+| Statines | Weakness, 60 s | throw |
+| Lavement | Instant Damage | throw |
+| Vervallen Dafalgan | Poison, 30 s (witches only, never sold) | throw |
+| Grootmoeders Huismiddeltje / Volle Bedpan | whatever the potion was | converted potions with no match |
+
+Set `disableVanillaPotions` to `false` to allow potions again; medication keeps working either way.
+
 ### Shops
 
 Right-click the room block and click an offer. Purchases are paid from your euro wallet.
 
-**Pharmacy (Medicine Cabinet)**: consumables, no limit. They have no XP value, so this only saves crafting.
+**Pharmacy (Medicine Cabinet)**: consumables and medication, no limit. They have no XP value.
 
 | You get | Price |
 |---|---|
@@ -414,6 +446,19 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 | 8 Hospital Badges | €6 |
 | 2 Boron & Boulpaep 4th edition | €10 |
 | 4 Surgical Scissors | €16 |
+| 2 Dafalgan Forte | €8 |
+| 1 Baxter NaCl 0,9% | €12 |
+| 1 Rilatine | €10 |
+| 1 Testosterongel | €14 |
+| 1 Imodium | €10 |
+| 1 Ventolin-puffer | €8 |
+| 1 Oogdruppels | €6 |
+| 1 Placebo | €15 |
+| 1 Cafeïnetabletten | €8 |
+| 1 Valium | €8 |
+| 2 Xanax | €12 |
+| 2 Statines | €12 |
+| 1 Lavement | €15 |
 
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in), no limit. Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top.

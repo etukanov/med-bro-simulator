@@ -26,7 +26,7 @@ import java.util.UUID;
 
 /**
  * Room block menu: status and requirements, hire this room's staff, and (Lab) brew vaccines.
- * Shop rooms get extra rows: the Pharmacy a "Kopen" row, the Facturation department a "Terugbetaling" (trade-in)
+ * Shop rooms get extra rows: the Pharmacy two "Kopen" rows (consumables and medication), the Facturation department a "Terugbetaling" (trade-in)
  * row and a "Kopen" row. Everything is paid from your euro wallet.
  */
 public class RoomMenu extends ButtonMenu {
@@ -45,7 +45,7 @@ public class RoomMenu extends ButtonMenu {
     }
 
     private static int rows(Room room) {
-        return room == Room.FACTURATIE ? 3 : room == Room.PHARMACY ? 2 : 1;
+        return room == Room.FACTURATIE || room == Room.PHARMACY ? 3 : 1;
     }
 
     private static MenuType<?> menuType(Room room) {
@@ -58,7 +58,7 @@ public class RoomMenu extends ButtonMenu {
 
     /** Slot of the first trade-in (Facturation row 2) and of the first offer (last row), after the row's label. */
     private static final int TRADE_IN_START = 10;
-    private int offerStart() { return rows(room) == 3 ? 19 : 10; }
+    private int offerStart() { return room == Room.FACTURATIE ? 19 : 10; }   // Pharmacy: offers fill rows 2 and 3
 
     private Container deskStorage() {
         DeskBlockEntity d = DeskBlockEntity.of(viewer.level().getServer(), owner);

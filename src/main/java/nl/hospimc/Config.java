@@ -50,6 +50,12 @@ public class Config {
     /** Real minutes of night (sunset to sunrise, including dusk and dawn). Vanilla is 10. */
     public double nightLengthMinutes = 10;
 
+    /**
+     * Vanilla potions are replaced by medication: brewing stands are closed, potions in loot become medication,
+     * a potion you try to use is relabelled as medication, and witches throw medication. Set to false to allow potions.
+     */
+    public boolean disableVanillaPotions = true;
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Config instance = new Config();
 
