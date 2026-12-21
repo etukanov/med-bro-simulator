@@ -42,22 +42,24 @@ public final class Rooms {
                 new Cost(() -> ModItems.BLOOD_SAMPLE, 8), new Cost(() -> ModItems.ECTS, 2)),
         CAFETERIA("Cafeteria", PHARMACY, 1, "every 5 minutes: 2 coffees in the desk storage",
                 new Cost(() -> Items.COCOA_BEANS, 16), new Cost(() -> ModItems.ECTS, 4)),
-        LAB("Lab", PHARMACY, 1, "+25% XP when studying; brew the vaccine during a pandemic",
+        LAB("Lab", PHARMACY, 1, "+25% XP when studying; brew the vaccine during a pandemic; a Klinisch bioloog analyses blood samples into Casusverslagen and adds lab results to every extracted call",
                 new Cost(() -> ModItems.BLOOD_SAMPLE, 12), new Cost(() -> ModItems.TEXTBOOK, 4)),
         ICU("ICU", PHARMACY, 2, "respawn in a bed in your base with regeneration II, absorption and resistance",
                 new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.BLOOD_SAMPLE, 10), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> ModItems.CIRCUIT_BOARD, 1)),
-        EMERGENCY("Emergency Department", PHARMACY, 1, "on call: +50% XP per kill and +5 hospital XP each",
+        EMERGENCY("Emergency Department", PHARMACY, 1, "a Spoedarts takes post at your Spoedbord: specialised calls (modifiers, Oranje and Rood); on call: +50% XP per kill and +5 hospital XP each",
                 new Cost(() -> ModItems.BANDAGE, 6), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.PATIENT_FILE, 2)),
         OPERATING_ROOM("Operating Room", LAB, 2, "regeneration II instead of I for everyone in your base",
                 new Cost(() -> ModItems.ECTS, 10), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.SURGICAL_KIT, 2)),
         FACTURATIE("Facturation department", PHARMACY, 1, "billing counter: hand in klevertjes and ores for euros, buy XP items with euros (8 purchases per 20 minutes)",
                 new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.GOLD_INGOT, 4)),
-        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning",
+        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning; a Radioloog reveals each call's mini-boss on the Spoedbord, and call mobs show through walls",
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),
         LECTURE_HALL("Lecture Hall", WAITING_ROOM, 3, "exams taken in your base: the examiner starts with 25% less health",
                 new Cost(() -> ModItems.TEXTBOOK, 10), new Cost(() -> ModItems.ECTS, 16), new Cost(() -> ModItems.PATIENT_FILE, 4)),
         HELIPAD("Helipad", EMERGENCY, 3, "every 10 minutes a Supply Crate lands in the desk storage",
-                new Cost(() -> ModItems.ADRENALINE, 8), new Cost(() -> ModItems.STERILE_STEEL, 8), new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.PATIENT_FILE, 6));
+                new Cost(() -> ModItems.ADRENALINE, 8), new Cost(() -> ModItems.STERILE_STEEL, 8), new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.PATIENT_FILE, 6)),
+        PATHOLOGY("Pathology (Morgue)", LAB, 2, "an Anatoom-patholoog: when a member dies on a call, the autopsy recovers half their Ereloonnota's and Casusverslagen into the desk storage",
+                new Cost(() -> ModItems.PATIENT_FILE, 4), new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> Items.BONE_BLOCK, 4));
 
         public final String displayName;
         public final Room parent;
@@ -91,6 +93,7 @@ public final class Rooms {
                 case FACTURATIE -> nl.hospimc.registry.ModBlocks.BILLING_COUNTER;
                 case LECTURE_HALL -> nl.hospimc.registry.ModBlocks.LECTURE_PODIUM;
                 case HELIPAD -> nl.hospimc.registry.ModBlocks.HELIPAD_BEACON;
+                case PATHOLOGY -> nl.hospimc.registry.ModBlocks.AUTOPSY_TABLE;
             };
         }
 
@@ -123,6 +126,8 @@ public final class Rooms {
                         new Need("lectern", 1, s -> s.is(net.minecraft.world.level.block.Blocks.LECTERN)));
                 case HELIPAD -> List.of(new Need("smooth stone slab", 8, s -> s.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)),
                         new Need("lightning rod", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock));
+                case PATHOLOGY -> List.of(new Need("bone block (specimen collection)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BONE_BLOCK)),
+                        new Need("soul lantern (it's a morgue)", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN)));
             };
         }
     }

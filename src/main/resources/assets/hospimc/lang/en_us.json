@@ -110,5 +110,9 @@
   "tag.item.hospimc.repairs_casual": "Repairs casual wear",
   "tag.item.hospimc.repairs_coat": "Repairs white coats",
   "tag.damage_type.hospimc.melee": "Melee",
-  "item.hospimc.klevertje": "Mutualiteit Klevertje"
+  "item.hospimc.klevertje": "Mutualiteit Klevertje",
+  "block.hospimc.spoedbord": "Spoedbord",
+  "item.hospimc.ereloonnota": "Ereloonnota",
+  "item.hospimc.casusverslag": "Casusverslag",
+  "block.hospimc.autopsy_table": "Autopsy Table (Pathology)"
 }

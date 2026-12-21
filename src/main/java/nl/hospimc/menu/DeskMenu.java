@@ -24,9 +24,9 @@ import java.util.UUID;
 
 /** Reception desk menu: top row = hospital info, upgrade tree, tier upgrade and security; the 5 rows below = shared storage. */
 public class DeskMenu extends ButtonMenu {
-    private static final Room[] ORDER = {Room.PHARMACY, Room.WAITING_ROOM, Room.CAFETERIA, Room.LAB, Room.EMERGENCY, Room.ICU, Room.OPERATING_ROOM, Room.RADIOLOGY, Room.LECTURE_HALL, Room.HELIPAD, Room.FACTURATIE};
+    private static final Room[] ORDER = {Room.PHARMACY, Room.WAITING_ROOM, Room.CAFETERIA, Room.LAB, Room.EMERGENCY, Room.ICU, Room.OPERATING_ROOM, Room.RADIOLOGY, Room.LECTURE_HALL, Room.HELIPAD, Room.FACTURATIE, Room.PATHOLOGY};
     /** Menu slot of each room in ORDER: 1-7 in the top row, 9-12 in the second row. */
-    private static final int[] SLOT = {1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12};
+    private static final int[] SLOT = {1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 16};
     private final UUID owner;
     private int ticks;
 
@@ -85,7 +85,7 @@ public class DeskMenu extends ButtonMenu {
                         line("Draws the border with particles for 30 seconds.", ChatFormatting.GRAY),
                         line("Also: /career border", ChatFormatting.DARK_GRAY), Component.empty(),
                         line("▶ Click to show", ChatFormatting.YELLOW)), false));
-        for (int col = 16; col < 18; col++) icons.setItem(col, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
+        for (int col = 17; col < 18; col++) icons.setItem(col, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
     }
 
     private net.minecraft.world.item.ItemStack roomIcon(Room r) {
@@ -124,6 +124,7 @@ public class DeskMenu extends ButtonMenu {
             case LECTURE_HALL -> Items.LECTERN;
             case HELIPAD -> Items.END_ROD;
             case FACTURATIE -> Items.GOLD_INGOT;
+            case PATHOLOGY -> Items.BONE_BLOCK;
         };
     }
 
