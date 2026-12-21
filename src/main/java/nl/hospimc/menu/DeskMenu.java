@@ -49,15 +49,14 @@ public class DeskMenu extends ButtonMenu {
         List<Component> info = new ArrayList<>();
         info.add(line("Owner: " + Claims.ownerName(owner), ChatFormatting.GRAY));
         info.add(line("Tier: " + tier.prefix + " (" + (tier.ordinal() + 1) + "/" + Hospital.Tier.values().length + ")", ChatFormatting.GRAY));
-        info.add(line("Hospital XP: " + Rooms.hospitalXp(owner), ChatFormatting.GREEN));
         info.add(line("Upgrades: " + Rooms.of(owner).size() + "/" + ORDER.length + "   Staff: " + Hospital.staffCount(owner) + "/" + tier.maxStaff, ChatFormatting.GRAY));
         info.add(line("Base area: " + (2 * Claims.radius(owner) + 1) + "×" + (2 * Claims.radius(owner) + 1), ChatFormatting.GRAY));
         info.add(Component.empty());
         info.add(line("The rows below are shared storage for every member.", ChatFormatting.DARK_AQUA));
         info.add(line("Upgrades and staff are paid from that storage.", ChatFormatting.DARK_AQUA));
-        info.add(line("Members earn hospital XP by studying at a Study Desk.", ChatFormatting.DARK_AQUA));
+        info.add(line("Everything else is paid in euros, from your wallet.", ChatFormatting.DARK_AQUA));
         info.add(Component.empty());
-        info.add(line("▶ Click to rename the hospital (" + Hospital.RENAME_COST + " hospital XP)", ChatFormatting.YELLOW));
+        info.add(line("▶ Click to rename the hospital (" + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + ")", ChatFormatting.YELLOW));
         icons.setItem(0, icon(Items.BOOK, Component.literal("🏥 " + Hospital.name(owner)).withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 0; i < ORDER.length; i++) icons.setItem(SLOT[i], roomIcon(ORDER[i]));
 
@@ -73,7 +72,6 @@ public class DeskMenu extends ButtonMenu {
                     + (next == Hospital.Tier.UZ ? ", +10% study XP" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP, Lecture Hall and Helipad"
                     : ", unlocks new upgrades and room levels"), ChatFormatting.GRAY));
             if (next.minRankTier > 0) up.add(line("Needs a member of rank tier " + next.minRankTier, Hospital.topMemberTier(owner, null) >= next.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
-            up.add(line("Hospital XP: " + next.hospitalXp, Rooms.hospitalXp(owner) >= next.hospitalXp ? ChatFormatting.GREEN : ChatFormatting.RED));
             up.add(line("Cost: " + next.costText(), ChatFormatting.GRAY));
             up.add(Component.empty());
             up.add(why == null ? line("▶ Click to upgrade", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));

@@ -31,8 +31,7 @@ import java.util.function.Supplier;
 
 /**
  * Hospital upgrades, bought from the reception desk menu with items from the shared storage.
- * They form a small tree (each may need a parent upgrade) and need enough hospital XP, which members
- * earn by studying. If the owner is killed by an enemy inside their own base, one upgrade is raided.
+ * They form a small tree (each may need a parent upgrade) and cost euros plus items (there is no hospital XP). If the owner is killed by an enemy inside their own base, one upgrade is raided.
  */
 public final class Rooms {
     public enum Room {
@@ -46,7 +45,7 @@ public final class Rooms {
                 new Cost(() -> ModItems.BLOOD_SAMPLE, 12), new Cost(() -> ModItems.TEXTBOOK, 4)),
         ICU("ICU", PHARMACY, 2, "respawn in a bed in your base with regeneration II, absorption and resistance",
                 new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.BLOOD_SAMPLE, 10), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> ModItems.CIRCUIT_BOARD, 1)),
-        EMERGENCY("Emergency Department", PHARMACY, 1, "wachtdienst: +50% XP per kill and +5 hospital XP each (the Spoedarts moves in at level II)",
+        EMERGENCY("Emergency Department", PHARMACY, 1, "wachtdienst: +50% XP per kill (the Spoedarts moves in at level II)",
                 new Cost(() -> ModItems.BANDAGE, 6), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.PATIENT_FILE, 2)),
         OPERATING_ROOM("Operating Room", LAB, 2, "regeneration II instead of I for everyone in your base",
                 new Cost(() -> ModItems.ECTS, 10), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.SURGICAL_KIT, 2)),
@@ -192,6 +191,7 @@ public final class Rooms {
     private static final Codec<Map<UUID, List<String>>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING.listOf());
     public static final AttachmentType<Map<UUID, List<String>>> DATA = AttachmentRegistry.create(
             HospiMC.id("rooms"), b -> b.persistent(CODEC).initializer(Map::of));
+    /** Unused: hospital XP was removed (everything costs euros). Still registered so old saves load without warnings. */
     private static final Codec<Map<UUID, Integer>> XP_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT);
     public static final AttachmentType<Map<UUID, Integer>> HOSPITAL_XP = AttachmentRegistry.create(
             HospiMC.id("hospital_xp"), b -> b.persistent(XP_CODEC).initializer(Map::of));
@@ -281,20 +281,6 @@ public final class Rooms {
         Map<UUID, List<String>> m = new HashMap<>(all());
         m.put(owner, rooms.stream().map(Room::id).toList());
         server.overworld().setAttached(DATA, Map.copyOf(m));
-    }
-
-    // ── Hospital XP ──
-
-    public static int hospitalXp(UUID owner) {
-        if (server == null || owner == null) return 0;
-        return server.overworld().getAttachedOrElse(HOSPITAL_XP, Map.of()).getOrDefault(owner, 0);
-    }
-
-    public static void addHospitalXp(UUID owner, int xp) {
-        if (server == null || owner == null || xp == 0) return;
-        Map<UUID, Integer> m = new HashMap<>(server.overworld().getAttachedOrElse(HOSPITAL_XP, Map.of()));
-        m.put(owner, Math.max(0, m.getOrDefault(owner, 0) + xp));
-        server.overworld().setAttached(HOSPITAL_XP, Map.copyOf(m));
     }
 
     // ── Container helpers ──
