@@ -109,5 +109,6 @@
   "tag.item.hospimc.repairs_surgical": "Repairs surgical wear",
   "tag.item.hospimc.repairs_casual": "Repairs casual wear",
   "tag.item.hospimc.repairs_coat": "Repairs white coats",
-  "tag.damage_type.hospimc.melee": "Melee"
+  "tag.damage_type.hospimc.melee": "Melee",
+  "item.hospimc.klevertje": "Mutualiteit Klevertje"
 }

@@ -231,7 +231,7 @@ Hospital XP comes only from studying, about 550 per member per hour:
 | UZ | 12000 | 11 h (day 4) | 22 h (day 7+) |
 
 On top of the XP, every room of the current tier must be built and working before the next upgrade, so a UZ
-also takes the materials for eleven rooms. Facturation department can turn spare gold and diamonds into a few hundred XP per hour at most. Key items (Training Positions, RIZIV Numbers) come from rare mobs,
+also takes the materials for eleven rooms. Facturation department can turn euros (from klevertjes and spare ores) into a few hundred XP per hour at most. Key items (Training Positions, RIZIV Numbers) come from rare mobs,
 good structures and PvP, and can slow a career down further.
 
 ## Resources (where to find them)
@@ -365,38 +365,66 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
 | Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member is on call: +50% XP per kill (15) and +5 hospital XP each |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
-| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: trade gold and diamonds for XP items (see Shops) |
+| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
 | Lecture Hall | Waiting Room | UZ | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
 | Helipad | Emergency Department | UZ | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | every 10 minutes a Supply Crate lands in the desk storage |
 
+### Euros, klevertjes and the ereloonsupplement
+
+XP is progress only: you bank it at the Study Desk and it is never spent. **Euros (€)** are what you spend. Your
+wallet is a bank account: it is kept on death and shown in the HUD and in `/career`.
+
+You earn euros like a hunter brings loot back to the guild: by carrying it home and handing it in at your
+hospital's **Facturation department**. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
+when a player kills them). Like everything you carry, klevertjes are lost when you die, so they are only worth
+something once you get them back to base.
+
+**Ereloonsupplement**: huisartsen get **+15%** and specialists (Interne, Heelkunde) **+25%** on top of every
+trade-in. Everyone else is "geconventioneerd" and gets the official tariff.
+
+Admins: `/career admin addeuros <player> <amount>`.
+
 ### Shops
 
-Right-click the room block and click an offer; you pay from your own inventory.
+Right-click the room block and click an offer. Purchases are paid from your euro wallet.
 
 **Pharmacy (Medicine Cabinet)**: consumables, no limit. They have no XP value, so this only saves crafting.
 
 | You get | Price |
 |---|---|
-| 2 Hospital Coffee | 1 Iron Ingot |
-| 8 Hospital Badges | 2 Iron Ingots |
-| 2 Boron & Boulpaep 4th edition | 1 Gold Ingot |
-| 4 Surgical Scissors | 2 Iron Ingots + 1 Gold Ingot |
+| 2 Hospital Coffee | €3 |
+| 8 Hospital Badges | €6 |
+| 2 Boron & Boulpaep 4th edition | €10 |
+| 4 Surgical Scissors | €16 |
 
-**Facturation department (Billing Counter)**: XP items and loot-only items, **8 purchases per 20 minutes per hospital**.
-Prices work out to about 8–12 XP per gold ingot and 25–30 XP per diamond, so with the limit a hospital can buy
-at most a few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers are never sold.
+**Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in), no limit. Click hands in
+one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top.
+
+| You hand in | You get |
+|---|---|
+| 1 Mutualiteit Klevertje | €3 |
+| 16 Rotten Flesh | €2 |
+| 1 Iron Ingot | €3 |
+| 1 Gold Ingot | €10 |
+| 1 Emerald | €15 |
+| 1 Diamond | €30 |
+| 1 Boron & Boulpaep (used) | €1 |
+
+**Facturation department**, bottom row: XP items and loot-only items, **8 purchases per 20 minutes per hospital**.
+Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
+few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers are never sold.
 
 | You get | Price | XP value |
 |---|---|---|
-| 4 Bandages | 1 Gold Ingot | 8 |
-| 3 Pill Strips | 1 Gold Ingot | 9 |
-| 2 Blood Samples | 1 Gold Ingot | 10 |
-| 1 ECTS Credit | 2 Gold Ingots | 10 |
-| 1 Adrenaline Shot | 3 Gold Ingots | 20 |
-| 2 Medical Textbooks | 1 Diamond | 30 |
-| 1 Patient File | 2 Diamonds | 25 |
-| 1 Training Position | 8 Diamonds + 4 Patient Files | key item |
+| 4 Bandages | €10 | 8 |
+| 3 Pill Strips | €10 | 9 |
+| 2 Blood Samples | €10 | 10 |
+| 1 ECTS Credit | €20 | 10 |
+| 1 Adrenaline Shot | €30 | 20 |
+| 2 Medical Textbooks | €30 | 30 |
+| 1 Patient File | €60 | 25 |
+| 1 Training Position | €240 + 4 Patient Files | key item |
 
 ### Staff
 

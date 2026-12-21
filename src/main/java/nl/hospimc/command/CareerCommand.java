@@ -74,6 +74,10 @@ public final class CareerCommand {
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("xp", IntegerArgument.integer())
                                                 .executes(CareerCommand::addXp))))
+                        .then(Commands.literal("addeuros")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("euros", IntegerArgument.integer())
+                                                .executes(CareerCommand::addEuros))))
                         .then(Commands.literal("addhospitalxp")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("xp", IntegerArgument.integer())
@@ -144,6 +148,15 @@ public final class CareerCommand {
         int xp = IntegerArgument.getInteger(c, "xp");
         Career.set(p, Career.get(p).addXp(xp));
         c.getSource().sendSuccess(() -> Component.literal(p.getPlainTextName() + " now has " + Career.get(p).xp() + " XP"), true);
+        return 1;
+    }
+
+    private static int addEuros(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        int euros = IntegerArgument.getInteger(c, "euros");
+        nl.hospimc.career.Wallet.add(p, euros);
+        c.getSource().sendSuccess(() -> Component.literal(p.getPlainTextName() + " now has " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p))
+                + " (the RIZIV will want to know where that came from)"), true);
         return 1;
     }
 
