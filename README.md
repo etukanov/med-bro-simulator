@@ -374,7 +374,7 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
 
 **Department doctors.** NPCs that come free with a working department (one of each per hospital, so four at
-most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radioloog** (Radiology:
+most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Dienstdoende radioloog** (Radiology:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
@@ -389,6 +389,12 @@ on top of their usual drops.
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
 call 30 blocks away; zwart picks a random structure theme, without the structure), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+
+**Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
+it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at
+your hospital's reception desk and uses up one prescription. It can't skip the extraction risk: not usable on a call,
+not while you carry Ereloonnota's or Casusverslagen, overworld only, and one ride per 10 minutes (kept through
+relogs and death).
 
 ## Night shift
 
@@ -446,7 +452,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | a Spoedarts at your Spoedbord: specialised calls (modifiers, Oranje, Rood); when a member is on call: +50% XP per kill (15) and +5 hospital XP each |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
-| Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning; a Radioloog reveals call mini-bosses and makes call mobs glow |
+| Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning; a Dienstdoende radioloog reveals call mini-bosses and makes call mobs glow |
 | Lecture Hall | Waiting Room | UZ | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
 | Helipad | Emergency Department | UZ | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | every 10 minutes a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an Anatoom-patholoog: autopsies recover half the call loot of members who die on a call |

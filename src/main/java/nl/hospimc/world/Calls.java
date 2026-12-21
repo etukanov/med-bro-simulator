@@ -745,7 +745,7 @@ public final class Calls {
         if (n > 0) for (ServerPlayer p : inZone) p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 1.8f);
     }
 
-    /** Radioloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
+    /** Dienstdoende radioloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
     private static void xray(Mob mob, Active a) {
         if (Rooms.active(a.hospital, Rooms.Room.RADIOLOGY)) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 5, 0, false, false));
     }

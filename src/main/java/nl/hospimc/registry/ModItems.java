@@ -191,6 +191,8 @@ public final class ModItems {
     /** Call loot: unpaid invoices (euros once you're home) and case reports (XP at the Study Desk). */
     public static final Item ERELOONNOTA = register("ereloonnota", nl.hospimc.item.EreloonnotaItem::new, new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
     public static final Item CASUSVERSLAG = register("casusverslag", p -> new ResourceItem(p, 40), new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    /** Teleport home: a 10 s wait for the ambulance, blocked on calls, 10 min cooldown. */
+    public static final Item AMBULANCE_PRESCRIPTION = register("ambulance_prescription", nl.hospimc.item.AmbulancePrescriptionItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
     // ── Blocks ──
     public static final Item RECEPTION_DESK = blockItem(ModBlocks.RECEPTION_DESK, Rarity.RARE);

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "hospimc:klevertje",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "hospimc:ambulance_prescription",
+    "count": 2
+  }
+}
