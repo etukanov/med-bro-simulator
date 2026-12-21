@@ -34,16 +34,17 @@ public final class Guide {
             new Object[]{"Classes", 31},
             new Object[]{"Instruments", 40},
             new Object[]{"Ultimate weapons", 56},
-            new Object[]{"Resources & loot", 71},
-            new Object[]{"Patients, coffee", 75},
-            new Object[]{"Your hospital", 77},
-            new Object[]{"Rooms and staff", 90},
-            new Object[]{"Armor", 113},
-            new Object[]{"Crafting", 119},
-            new Object[]{"Nights & wacht", 124},
-            new Object[]{"Hostile mobs", 127},
-            new Object[]{"Pandemic", 129},
-            new Object[]{"PvP and commands", 131}
+            new Object[]{"Trinkets, backpacks", 71},
+            new Object[]{"Resources & loot", 75},
+            new Object[]{"Patients, coffee", 79},
+            new Object[]{"Your hospital", 81},
+            new Object[]{"Rooms and staff", 94},
+            new Object[]{"Armor", 117},
+            new Object[]{"Crafting", 123},
+            new Object[]{"Nights & wacht", 128},
+            new Object[]{"Hostile mobs", 131},
+            new Object[]{"Pandemic", 133},
+            new Object[]{"PvP and commands", 135}
     };
 
     private static final String[][] PAGES = {
@@ -115,6 +116,10 @@ public final class Guide {
             new String[]{"Ultimates 3 (cont.)", "The **MRI Magnet** is now the Radioloog's: a piercing pulse that yanks enemies to you."},
             new String[]{"New sets", "**Anesthesia set** (Anesthesist, Diamonds + Pill Strips): +2 hearts, Resistance I, immune to slowness and weakness."},
             new String[]{"New sets (cont.)", "**Lead apron set** (Radioloog, Diamonds + Iron Blocks): Night Vision, Speed I, beams +3 damage."},
+            new String[]{"Trinkets", "Two **trinket slots** and a **backpack slot** sit right next to your character in the inventory."},
+            new String[]{"Trinkets (cont.)", "Trinkets give a small bonus (Common to Legendary). Patients on calls sometimes drop one; bosses almost always do. Legendary only on Code Zwart."},
+            new String[]{"Backpacks", "Wear a backpack, open it with **B** or **/rugzak**.\n**Eastpak** (9 slots): Pharmacy €40 or craft it.\n**Orgaankoelbox** (18) and **MUG-rugzak** (27): call bosses."},
+            new String[]{"Backpacks (cont.)", "You die, the full bag drops. Invoices inside still get filed at home."},
             new String[]{"Resources", "**Bandage**: 2 XP\n**Pill Strip**: 3\n**Blood Sample**: 5 (mobs)\n**ECTS**: 10\n**Textbook**: 15\n**Adrenaline**: 20\n**Patient File**: 25 (patients, player kills, rare mobs)"},
             new String[]{"Resources (cont.)", "Key items: **Training Position**, **RIZIV Number**, **White Coat**."},
             new String[]{"Where to loot", "Chests in structures (temples, ancient cities, end cities, bastions, trial chambers...), hostile mobs, patients and supply crates."},
