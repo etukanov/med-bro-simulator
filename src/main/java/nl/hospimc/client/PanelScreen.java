@@ -281,7 +281,7 @@ public class PanelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+        if (event.isLeftMouse()) { // 26.4 numbers buttons like SDL (left = 1), not GLFW (left = 0)
             for (Hit h : hits) {
                 if (!h.contains(event.x(), event.y())) continue;
                 if (!h.enabled()) return true;
