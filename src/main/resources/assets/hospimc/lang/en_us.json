@@ -167,5 +167,16 @@
   "item.hospimc.orgaankoelbox": "Orgaankoelbox",
   "item.hospimc.mug_rugzak": "MUG-rugzak",
   "key.hospimc.backpack": "Open backpack",
-  "key.category.hospimc.gear": "Med-bro Simulator"
+  "key.category.hospimc.gear": "Med-bro Simulator",
+  "item.hospimc.skin_stapler": "Skin Stapler",
+  "item.hospimc.cautery_pen": "Diathermy Pen",
+  "item.hospimc.glucometer": "Glucometer",
+  "item.hospimc.endoscope": "Gastroscope",
+  "item.hospimc.ambu_bag": "Ambu Bag",
+  "item.hospimc.nitrous_tank": "Laughing Gas Cylinder",
+  "item.hospimc.contrast_injector": "Contrast Injector",
+  "item.hospimc.ultrasound_probe": "Ultrasound Probe",
+  "item.hospimc.pacs_mouse": "PACS Mouse",
+  "item.hospimc.rectal_thermometer": "Rectal Thermometer",
+  "item.hospimc.coffee_thermos": "House-call Coffee Thermos"
 }

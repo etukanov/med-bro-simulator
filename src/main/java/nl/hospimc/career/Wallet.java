@@ -43,16 +43,15 @@ public final class Wallet {
             case HUISARTS -> 15;
             default -> 0;
         };
-        // Staflid / Praktijkhouder and up: "you know, with my experience..." +5%.
-        return r.tier >= 6 ? pct + 5 : pct;
+        return pct;   // no extra % for the endgame ranks: ranks give no buffs
     }
 
     /**
-     * The player's own ereloonsupplement plus their hospital's Kringvoorzitter bonus (kringtarief), minus the
+     * The player's own ereloonsupplement, minus the
      * PhD salary cut while they are doing a PhD. Can be negative.
      */
     public static int totalPct(ServerPlayer p) {
-        return ereloonsupplementPct(Career.rank(p)) + Career.hospitalEuroBonusPct(p) - Phd.salaryCutPct(p);
+        return ereloonsupplementPct(Career.rank(p)) - Phd.salaryCutPct(p);
     }
 
     /** The supplement on top of a trade-in worth base euros. */

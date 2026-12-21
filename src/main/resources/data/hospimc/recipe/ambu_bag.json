@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:medical_fabric",
+    "hospimc:medical_fabric",
+    "minecraft:diamond",
+    "minecraft:leather",
+    "hospimc:sterile_steel"
+  ],
+  "result": {
+    "id": "hospimc:ambu_bag"
+  }
+}

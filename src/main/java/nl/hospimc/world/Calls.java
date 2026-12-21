@@ -587,7 +587,7 @@ public final class Calls {
         if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) pop(level, boss, ModItems.MUG_RUGZAK, 1);
         if (a.offer.dungeon != null) {
             // The best loot in the game: ultimate weapons (each still only usable by its own class) and key items.
-            List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.DOCTORS_BAG);
+            List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.PRESCRIPTION_PEN, ModItems.PROPOFOL_PUMP, ModItems.TRANSFUSION_BAG);
             if (r.nextFloat() < 0.15f) pop(level, boss, ultimates.get(r.nextInt(ultimates.size())), 1);
             if (r.nextFloat() < 0.40f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
             pop(level, boss, ModItems.TRAINING_POSITION, 1);

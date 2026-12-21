@@ -69,7 +69,7 @@ public final class ClassKit {
             if (!(source.getEntity() instanceof ServerPlayer shooter) || !mayHurt(shooter, victim)) return false;
             float dmg = Float.parseFloat(tag.substring(DART_TAG.length() + 1));
             bonusDamage(sl, shooter, victim, dmg);
-            if (proj instanceof Snowball sb && sb.getItem().getItem() instanceof Weapons.PrescriptionPen) shooter.heal(1f);
+            if (proj instanceof Snowball sb && sb.getItem().getItem() instanceof MedicalWeapon w) w.onDartHit(sl, shooter, victim);
             sl.sendParticles(ParticleTypes.CRIT, victim.getX(), victim.getY() + 1, victim.getZ(), 6, 0.2, 0.3, 0.2, 0.1);
             return false;
         });

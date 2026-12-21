@@ -51,6 +51,9 @@ public abstract class MedicalWeapon extends Item {
     /** Extra effect on a melee hit. Runs on the server only. */
     protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {}
 
+    /** Extra effect when a dart thrown with this weapon (ClassKit.dart showing this item) hits. Server only. */
+    public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) {}
+
     /** Right-click ability. Return true if it was used (starts the cooldown). Runs on the server only. */
     protected boolean ability(ServerLevel level, ServerPlayer player, ItemStack stack) { return false; }
 
