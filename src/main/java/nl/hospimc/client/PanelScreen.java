@@ -319,7 +319,8 @@ public class PanelScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (HospiMCClient.MENU_KEY != null && HospiMCClient.MENU_KEY.matches(event)) {
+        if ((HospiMCClient.MENU_KEY != null && HospiMCClient.MENU_KEY.matches(event))
+                || (HospiMCClient.HOSPITAL_KEY != null && HospiMCClient.HOSPITAL_KEY.matches(event))) {
             onClose();
             return true;
         }
