@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "minecraft:paper",
+    "R": "minecraft:red_dye",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "PRP",
+    "WWW",
+    "W W"
+  ],
+  "result": {
+    "id": "hospimc:spoedbord"
+  }
+}

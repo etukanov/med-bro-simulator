@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/spoedbord_top",
+    "side": "hospimc:block/spoedbord_side"
+  }
+}

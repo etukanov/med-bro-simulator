@@ -310,6 +310,69 @@ Some nights (40% chance) one random online player is **on call** until dawn; cha
 Unlike the night shift (waves at everyone's base), on call follows one player wherever they are, so
 teammates can come and help. Operators: `/career admin oncall start|end`.
 
+## Calls (raids): the extraction loop
+
+The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbord** (paper, red dye, paper over
+3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**.
+
+1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
+   come along; members who walk into the zone later join too. One call per hospital at a time.
+2. **Drive to the smoke.** The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
+   the top of the screen gives distance and direction.
+3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
+   enough, then the **mini-boss** turns up.
+4. **Bring it home.** Everything a call pays is loot on the floor that you have to carry. Die and it lies where you
+   fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
+   chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
+   until you're back. Step inside your own hospital to **extract**.
+
+**Loot.** *Ereloonnota* (unpaid invoice, €15 + ereloonsupplement): your secretary files them automatically
+whenever you stand inside your own hospital, stolen ones included. *Casusverslag* (case report): study it for
+40 XP. Call patients drop Ereloonnota's (30%), Casusverslagen (12%), klevertjes, bandages and ECTS; the
+mini-boss drops a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
+RIZIV Number. Extracting pays an **extraction bonus** in euros and hospital XP.
+
+| Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
+|---|---|---|---|---|---|---|---|
+| Groen (non-urgent) | any | 150–300 | 8 | ×1.2 / ×1.2 | +2 | 2 notas, 1 verslag | €25, 10 hospital XP |
+| Geel (urgent) | Student | 250–450 | 12 | ×1.6 / ×1.5 | +5 | 4 notas, 2 verslagen | €60, 25 hospital XP |
+| Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×2.4 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120, 50 hospital XP |
+| Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×3.5 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250, 100 hospital XP |
+
+Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra team
+member, armor toughness, and from Oranje up permanent Resistance I.
+
+**Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
+Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
+Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron, +20%),
+RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
+Lawyers on Site (more chasers, +75%).
+
+**Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
+Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Director, Professor Boulpaep
+(throws de Boron). From Geel up they call in their Overworked Interns at half health.
+
+**Specialised calls need the Emergency Department.** Without it the board only has routine Groen and Geel
+calls (no modifiers). With a working Emergency Department a **Spoedarts** takes post at the Spoedbord and
+hands out every call, up to Rood (your rank still decides what you may take).
+
+**Department doctors.** NPCs that come free with a working department (one of each per hospital, so four at
+most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radioloog** (Radiology:
+the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
+(Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
++2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
+half their Ereloonnota's and Casusverslagen into the desk storage).
+
+**Huisbezoek bonus.** House calls are what a huisarts does: +30% extraction bonus and +50% chance on
+Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
+
+**Ordinary mobs** in the wild pay a little: +1 XP each (+5 for a rare ★ one) and a 3% chance on an Ereloonnota,
+on top of their usual drops.
+
+Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
+Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood>` (a test
+call 30 blocks away), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+
 ## Night shift
 
 Every in-game night, delirious patients (tougher zombies) stagger towards the bases of players who are
@@ -361,14 +424,15 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 2 chests or barrels | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
 | Waiting Room | — | Praktijk | 8 Blood Samples, 2 ECTS | Waiting Room Bench | 4 stairs (seats), 1 flower pot | +4 blocks of base radius |
 | Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
-| Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
+| Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing; a Klinisch bioloog (blood samples → Casusverslagen, lab results on extraction) |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
-| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member is on call: +50% XP per kill (15) and +5 hospital XP each |
+| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | a Spoedarts at your Spoedbord: specialised calls (modifiers, Oranje, Rood); when a member is on call: +50% XP per kill (15) and +5 hospital XP each |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
-| Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
+| Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning; a Radioloog reveals call mini-bosses and makes call mobs glow |
 | Lecture Hall | Waiting Room | UZ | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
 | Helipad | Emergency Department | UZ | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | every 10 minutes a Supply Crate lands in the desk storage |
+| Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an Anatoom-patholoog: autopsies recover half the call loot of members who die on a call |
 
 ### Euros, klevertjes and the ereloonsupplement
 
@@ -514,6 +578,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
   `/career admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
   `/career admin drop` (scatter supply crates), `/career admin pandemic start|stop`, `/career admin nightshift start|end`,
   `/career admin oncall start|end`
+* `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
 
 ## Config
 
