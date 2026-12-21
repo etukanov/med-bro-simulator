@@ -53,6 +53,7 @@ public final class LootHooks {
             chance(out, r, 0.6f, ModItems.ECTS, 2, 5);
             chance(out, r, 0.25f, ModItems.TRAINING_POSITION, 1, 1);
             chance(out, r, 0.12f, ModItems.RIZIV_NUMBER, 1, 1);
+            chance(out, r, 0.03f, ModItems.DE_BORON, 1, 1);   // very rare: the only copy in the stronghold library
         }
     }
 
@@ -67,6 +68,7 @@ public final class LootHooks {
         chance(out, r, 0.25f, ModItems.WHITE_COAT, 1, 1);
         chance(out, r, 0.20f, ModItems.TRAINING_POSITION, 1, 1);
         chance(out, r, 0.07f, ModItems.RIZIV_NUMBER, 1, 1);
+        chance(out, r, 0.04f, ModItems.DE_BORON, 1, 1);
         return out;
     }
 }

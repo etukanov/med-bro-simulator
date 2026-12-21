@@ -60,12 +60,13 @@ public final class PvpRules {
                 if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
                 BORON_HIT.set(true);
                 try {
-                    victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), 5f);
+                    victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), nl.hospimc.item.DeBoronItem.DAMAGE);
                 } finally {
                     BORON_HIT.set(false);
                 }
                 victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 100, 0));
                 victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 40, 1));
+                victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
                 if (victim instanceof ServerPlayer vp) vp.sendOverlayMessage(Component.literal("📕 Hit by Boron & Boulpaep (4th edition). Information overload!").withStyle(ChatFormatting.DARK_RED));
                 bl.playSound(null, victim.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 0.7f);
                 return false;
@@ -138,6 +139,12 @@ public final class PvpRules {
                 if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
                 if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
                 if (r.nextFloat() < 0.04f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.ECTS));
+                // Boron & Boulpaep: very rare, only found (never crafted or bought). 1 in 400 hostile kills.
+                if (r.nextFloat() < 0.0025f) {
+                    Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.DE_BORON));
+                    ServerPlayer finder = (ServerPlayer) source.getEntity();
+                    finder.sendSystemMessage(Component.literal("📕 The mob dropped a Boron & Boulpaep! Someone never returned it to the library.").withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
                 // Zombies are escaped patients: half of them still carry a mutualiteit klevertje (or two).
                 if (entity instanceof net.minecraft.world.entity.monster.zombie.Zombie && r.nextFloat() < 0.5f)
                     Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.KLEVERTJE, 1 + r.nextInt(2)));

@@ -42,6 +42,7 @@ public class BadgeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
+        out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Right-click: throw it like a shuriken (3 damage)").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -72,7 +72,7 @@ STYLE = {
     'valium': (blister, 0xA0C0F0), 'perfusie': (bag, 0xB8DCF8), 'ventolin': (puffer, 0x4080E0),
     'oogdruppels': (dropper, 0x60D0D0), 'xanax': (box, 0x8090A0), 'statines': (blister, 0xC0A060),
     'vervallen_dafalgan': (box, 0x608030), 'lavement': (bulb, 0xC06040), 'huismiddeltje': (jar, 0x80A040),
-    'bedpan': (bedpan, 0xC0B040),
+    'volle_bedpan': (bedpan, 0xC0B040),
 }
 
 for name, (fn, c) in STYLE.items():

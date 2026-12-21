@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "K": "hospimc:klevertje",
+    "P": "hospimc:patient_file",
+    "N": "minecraft:netherite_ingot"
+  },
+  "pattern": [
+    "KPK",
+    "PNP",
+    "KPK"
+  ],
+  "result": {
+    "id": "hospimc:full_coverage"
+  }
+}

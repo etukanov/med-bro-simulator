@@ -57,7 +57,7 @@ public enum Medication {
             MobEffects.INSTANT_DAMAGE, 1, 0),
     // ── What vanilla potions without a match turn into ──
     HUISMIDDELTJE("huismiddeltje", Kind.DRINK, 0x80A040, "Grootmoeders recept. Niemand weet wat erin zit.", null, 0, 0),
-    BEDPAN("bedpan", Kind.THROWN, 0xC0B040, "Inhoud onbekend. Liever niet weten.", null, 0, 0);
+    BEDPAN("volle_bedpan", Kind.THROWN, 0xC0B040, "Inhoud onbekend. Liever niet weten.", null, 0, 0);
 
     public enum Kind { PILL, DRINK, THROWN }
 
