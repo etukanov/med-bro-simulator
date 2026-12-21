@@ -907,9 +907,9 @@ public final class Calls {
      */
     public static final int HUISBEZOEK_EXTRACT_PCT = 30, HUISBEZOEK_NOTA_PCT = 50;
 
-    // TODO(PR 4 endgame ranks): switch to the huisarts-line check (Praktijkhouder, Kringvoorzitter count too) once it is merged.
+    /** Huisarts and the ranks that grew out of it (Praktijkhouder, Kringvoorzitter, Professor huisartsgeneeskunde); not the HAIO. */
     public static boolean isHuisarts(ServerPlayer p) {
-        return p != null && Career.rank(p) == nl.hospimc.career.Rank.HUISARTS;
+        return p != null && Career.rank(p).branch() == nl.hospimc.career.Rank.HUISARTS;
     }
 
     /** Home safe: the loot counts now. */
