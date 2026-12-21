@@ -72,7 +72,7 @@ public class PanelScreen extends Screen {
         for (PanelData.Tile t : data.tiles()) rows = Math.max(rows, t.gy() + 1);
         boolean tree = !data.links().isEmpty();
         int gapX = tree ? 8 : 4, gapY = tree ? 10 : 4;
-        int pw = Math.min(width - 12, cols >= 4 ? 420 : 390);
+        int pw = Math.min(width - 12, cols >= 5 ? 480 : cols >= 4 ? 420 : 390);
         int gridW = pw - 2 * PAD;
         int tileW = (gridW - (cols + 1) * gapX) / cols;
         int tileH = data.tileHeight();

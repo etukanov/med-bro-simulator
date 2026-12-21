@@ -241,7 +241,7 @@ public final class Dossier {
         return switch (r) {
             case ASPIRANT -> "Aspirant";
             case STUDENT -> "Student";
-            case SPECIALIST_INTERNE, SPECIALIST_HEELKUNDE -> SubSpecialty.shortName(r);
+            case SPECIALIST_INTERNE, SPECIALIST_HEELKUNDE, SPECIALIST_ANESTHESIE, SPECIALIST_RADIOLOGIE -> SubSpecialty.shortName(r);
             default -> r.displayName;
         };
     }
@@ -258,6 +258,8 @@ public final class Dossier {
             case ANIOS -> ModItems.PAGER;
             case SPECIALIST_INTERNE -> ModItems.DEFIBRILLATOR;
             case SPECIALIST_HEELKUNDE -> ModItems.SCALPEL;
+            case SPECIALIST_ANESTHESIE -> ModItems.OXYGEN_TANK;
+            case SPECIALIST_RADIOLOGIE -> ModItems.MRI_MAGNET;
             case HUISARTS -> ModItems.DOCTORS_BAG;
             default -> {
                 List<Item> inst = Career.instrumentsFor(r.branch());
@@ -446,8 +448,8 @@ public final class Dossier {
         }
         Component hint = t("Claim a sub-specialty for your class: 1 slot as specialist/huisarts, 2 from Staflid. No fellowship hopping.");
         Component footer = desk ? t("Click a sub-specialty to select it, then Confirm Selection.")
-                : t("Reach Chirurg, Internist or Huisarts, then claim at your Study Desk.");
-        return new PanelData("perks", title(), hint, footer, 3, 50, tabs(s), tiles, List.of(), List.of(), anyPickable);
+                : t("Become a specialist or huisarts, then claim at your Study Desk.");
+        return new PanelData("perks", title(), hint, footer, SubSpecialty.CLASSES.size(), 58, tabs(s), tiles, List.of(), List.of(), anyPickable);
     }
 
     // ───────────────────────────── hospital ─────────────────────────────

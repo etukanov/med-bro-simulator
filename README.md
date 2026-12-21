@@ -334,7 +334,7 @@ get told to take a number.
 
 ### Sub-specialties
 
-On reaching **Chirurg** (Specialist Heelkunde), **Internist** (Specialist Interne Geneeskunde) or **Huisarts** you
+On reaching **Chirurg**, **Anesthesist**, **Internist**, **Radioloog** or **Huisarts** you
 claim **one** sub-specialty from that class's own list: click it, then *Confirm Selection*, at your Study Desk.
 Staflid / Praktijkhouder and up get a **second slot**. Choices stay with that class: if you retrain, your old pick
 sleeps until you switch back.
@@ -345,10 +345,16 @@ sleeps until you switch back.
 | Chirurg | NKO | "WAT ZEGT U? IK HOOR U NIET!" | monsters within 20 blocks glow |
 | Chirurg | Oftalmologie | "Leest u de onderste regel eens voor?" | permanent night vision |
 | Chirurg | Orthopedie | "Hamer, beitel, klaar." | +1 attack knockback, 40% knockback resistance |
+| Anesthesist | Intensieve zorg | "Alles onder controle. Behalve de monitor." | below 4 hearts: Regeneration II for 5 s (once a minute) |
+| Anesthesist | Pijnkliniek | "Op een schaal van 1 tot 10?" | +3 armor |
+| Anesthesist | Kinderanesthesie | "Tel maar tot tien… één… twee…" | monsters within 5 blocks get Slowness |
 | Internist | Cardiologie | "Een hart van goud (en een reserve)." | +2 hearts |
 | Internist | Gastro-enterologie | "Scopie van boven of van onder?" | immune to Hunger and Nausea |
 | Internist | Nefrologie | "Het filter van de dienst." | immune to Wither |
 | Internist | Pneumologie | "Diep inademen… en weer uit." | permanent water breathing |
+| Radioloog | Interventionele radiologie | "Even een klein prikje in de lies." | +15% attack speed |
+| Radioloog | Neuroradiologie | "Ik zie iets… maar het is waarschijnlijk niets." | other players within 24 blocks glow |
+| Radioloog | Echografie | "Even koud gelletje, sorry." | immune to Slowness and Mining Fatigue |
 | Huisarts | Sportgeneeskunde | "Even rekken voor we beginnen." | +15% movement speed |
 | Huisarts | Tropische geneeskunde | "Malariapil niet vergeten!" | immune to Poison, permanent fire resistance |
 | Huisarts | Stagemeester | "Doe jij het maar eens." | +20% study XP |

@@ -58,6 +58,20 @@ public enum SubSpecialty {
             "Immune to Wither. Your kidneys filter it out (eGFR: excellent).", () -> ModItems.BLOOD_SAMPLE),
     PNEUMOLOGIE(Rank.SPECIALIST_INTERNE, "Pneumologie", "Diep inademen… en weer uit.",
             "Permanent water breathing. Spirometry: off the charts.", () -> ModItems.OXYGEN_TANK),
+    // ── Anesthesist ──
+    INTENSIEVE_ZORG(Rank.SPECIALIST_ANESTHESIE, "Intensieve zorg", "Alles onder controle. Behalve de monitor.",
+            "Below 4 hearts you get Regeneration II for 5 seconds (once a minute). The alarms are just background music.", () -> ModItems.ICU_MONITOR),
+    PIJNKLINIEK(Rank.SPECIALIST_ANESTHESIE, "Pijnkliniek", "Op een schaal van 1 tot 10?",
+            "+3 armor. Pain is just a number, and you decide the number.", () -> ModItems.PILL_STRIP),
+    KINDERANESTHESIE(Rank.SPECIALIST_ANESTHESIE, "Kinderanesthesie", "Tel maar tot tien… één… twee…",
+            "Monsters within 5 blocks get sleepy (Slowness). Nobody makes it to three.", () -> ModItems.SYRINGE),
+    // ── Radioloog ──
+    INTERVENTIONELE_RADIOLOGIE(Rank.SPECIALIST_RADIOLOGIE, "Interventionele radiologie", "Even een klein prikje in de lies.",
+            "+15% attack speed. In and out through the groin before they notice.", () -> ModItems.SUTURE_NEEDLE),
+    NEURORADIOLOGIE(Rank.SPECIALIST_RADIOLOGIE, "Neuroradiologie", "Ik zie iets… maar het is waarschijnlijk niets.",
+            "Other players within 24 blocks glow. Incidentaloma everywhere.", () -> ModItems.MRI_MAGNET),
+    ECHOGRAFIE(Rank.SPECIALIST_RADIOLOGIE, "Echografie", "Even koud gelletje, sorry.",
+            "Immune to Slowness and Mining Fatigue: with this much gel, everything slides.", () -> Items.SLIME_BALL),
     // ── Huisarts ──
     SPORTGENEESKUNDE(Rank.HUISARTS, "Sportgeneeskunde", "Even rekken voor we beginnen.",
             "+15% movement speed. You actually do the exercises you prescribe.", () -> ModItems.HOSPITAL_CLOGS),
@@ -92,13 +106,15 @@ public enum SubSpecialty {
     }
 
     /** The classes that get to pick a sub-specialty, in the order the menu shows them. */
-    public static final List<Rank> CLASSES = List.of(Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_INTERNE, Rank.HUISARTS);
+    public static final List<Rank> CLASSES = List.of(Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_RADIOLOGIE, Rank.HUISARTS);
 
     /** Short, everyday name of a class with sub-specialties. */
     public static String shortName(Rank r) {
         return switch (r) {
             case SPECIALIST_HEELKUNDE -> "Chirurg";
             case SPECIALIST_INTERNE -> "Internist";
+            case SPECIALIST_ANESTHESIE -> "Anesthesist";
+            case SPECIALIST_RADIOLOGIE -> "Radioloog";
             case HUISARTS -> "Huisarts";
             default -> r.displayName;
         };
@@ -192,6 +208,9 @@ public enum SubSpecialty {
     private static final Identifier SPEED = HospiMC.id("sub_speed");
     private static final Identifier KNOCKBACK = HospiMC.id("sub_knockback");
     private static final Identifier KB_RESIST = HospiMC.id("sub_kb_resist");
+    private static final Identifier ARMOR = HospiMC.id("sub_armor");
+    private static final Identifier ATTACK_SPEED = HospiMC.id("sub_attack_speed");
+    private static final Map<java.util.UUID, Integer> ICU_COOLDOWN = new HashMap<>();
 
     /** Puts the attribute bonuses of the active sub-specialty on (and takes the others off). */
     public static void apply(ServerPlayer p) {
@@ -201,6 +220,8 @@ public enum SubSpecialty {
         attr(p, Attributes.MOVEMENT_SPEED, SPEED, s.contains(SPORTGENEESKUNDE) ? 0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         attr(p, Attributes.ATTACK_KNOCKBACK, KNOCKBACK, s.contains(ORTHOPEDIE) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         attr(p, Attributes.KNOCKBACK_RESISTANCE, KB_RESIST, s.contains(ORTHOPEDIE) ? 0.4 : 0, AttributeModifier.Operation.ADD_VALUE);
+        attr(p, Attributes.ARMOR, ARMOR, s.contains(PIJNKLINIEK) ? 3 : 0, AttributeModifier.Operation.ADD_VALUE);
+        attr(p, Attributes.ATTACK_SPEED, ATTACK_SPEED, s.contains(INTERVENTIONELE_RADIOLOGIE) ? 0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     }
 
@@ -237,6 +258,24 @@ public enum SubSpecialty {
                 case NKO -> {
                     if (t % 40 == 7) for (Monster m : p.level().getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(20)))
                         m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
+                }
+                case INTENSIEVE_ZORG -> {
+                    if (p.getHealth() < 8f && t >= ICU_COOLDOWN.getOrDefault(p.getUUID(), 0)) {
+                        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, true, true));
+                        ICU_COOLDOWN.put(p.getUUID(), t + 1200);
+                    }
+                }
+                case KINDERANESTHESIE -> {
+                    if (t % 40 == 7) for (Monster m : p.level().getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(5)))
+                        m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 0, true, true));
+                }
+                case NEURORADIOLOGIE -> {
+                    if (t % 40 == 7) for (ServerPlayer o : p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(24), o -> o != p))
+                        o.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
+                }
+                case ECHOGRAFIE -> {
+                    p.removeEffect(MobEffects.SLOWNESS);
+                    p.removeEffect(MobEffects.MINING_FATIGUE);
                 }
                 case HUISBEZOEK -> {
                     if (t % 160 == 7 && p.getHealth() < p.getMaxHealth()) p.heal(1f);
