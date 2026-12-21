@@ -56,6 +56,12 @@ public final class CareerCommand {
                     nl.hospimc.world.Border.show(p, owner);
                     return 1;
                 }))
+                .then(Commands.literal("menu").executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    if (!nl.hospimc.ui.Dossier.open(p, nl.hospimc.ui.Dossier.Source.POCKET, null, nl.hospimc.world.Claims.hospitalOf(p), "tree"))
+                        c.getSource().sendFailure(Component.literal("Your game doesn't have the menu yet: update the mod."));
+                    return 1;
+                }))
                 .then(Commands.literal("guide").executes(c -> {
                     nl.hospimc.world.Guide.give(c.getSource().getPlayerOrException());
                     c.getSource().sendSuccess(() -> Component.literal("📖 Here is your Med-bro Simulator Encyclopedia."), false);
@@ -78,6 +84,14 @@ public final class CareerCommand {
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("euros", IntegerArgument.integer())
                                                 .executes(CareerCommand::addEuros))))
+                        .then(Commands.literal("resetsubspecialty")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(c -> {
+                                            var target = EntityArgument.getPlayer(c, "player");
+                                            nl.hospimc.career.SubSpecialty.reset(target);
+                                            c.getSource().sendSuccess(() -> Component.literal("Sub-specialties of " + target.getPlainTextName() + " forgotten."), true);
+                                            return 1;
+                                        })))
                         .then(Commands.literal("addhospitalxp")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("xp", IntegerArgument.integer())

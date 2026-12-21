@@ -63,8 +63,9 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         int r = Claims.radius(p.getUUID());
         p.sendSystemMessage(Component.literal("🏥 " + Claims.baseName(p.getUUID()) + " is open! Area: " + (2 * r + 1) + "×" + (2 * r + 1)
                 + " blocks around the desk (grows with the hospital tier).").withStyle(ChatFormatting.GREEN));
-        p.sendSystemMessage(Component.literal("Right-click the desk for the shared storage and hospital upgrades. Teammates (/team) can use it too.").withStyle(ChatFormatting.GRAY));
+        p.sendSystemMessage(Component.literal("Right-click the desk or its Receptionist for the hospital upgrades and shared storage. Teammates (/team) can use it too.").withStyle(ChatFormatting.GRAY));
         sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
+        nl.hospimc.world.Receptionist.ensure(sl, pos);
     }
 
     private void refuse(ServerLevel level, BlockPos pos, ServerPlayer p, String msg) {
@@ -84,9 +85,12 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         }
         if (Claims.isMember(p, owner) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
             if (owner.equals(p.getUUID())) Claims.rememberTier(p);
+            nl.hospimc.world.Receptionist.ensure(sl, pos); // desks from before the receptionist get one too
             UUID o = owner;
-            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.DeskMenu(id, inv, desk, o),
-                    Component.literal(Claims.baseName(owner))));
+            // The hospital upgrade screen; old clients without the menu get the chest layout.
+            if (!nl.hospimc.ui.Dossier.open(p, nl.hospimc.ui.Dossier.Source.RECEPTION_DESK, pos, o, "hospital"))
+                p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.DeskMenu(id, inv, desk, o),
+                        Component.literal(Claims.baseName(owner))));
         } else {
             p.sendSystemMessage(Component.literal("This is " + Claims.baseName(owner) + " (" + Claims.ownerName(owner) + "). No entry.").withStyle(ChatFormatting.RED));
         }
@@ -104,6 +108,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
     @Override
     protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        nl.hospimc.world.Receptionist.remove(level, pos);
         UUID owner = Claims.ownerOfCore(level, pos);
         if (owner != null) {
             Claims.removeAt(GlobalPos.of(level.dimension(), pos));
