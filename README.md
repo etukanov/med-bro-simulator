@@ -128,12 +128,15 @@ expensive, and like everything else you drop them when you die. Each recipe (sha
 
 ### Shields (anyone)
 
-| Shield | Recipe | Blocks | Durability |
-|---|---|---|---|
-| Clipboard | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 150 |
-| Lead X-ray Shield | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
+| Shield | Tier | Recipe | Blocks | Durability |
+|---|---|---|---|---|
+| Clipboard | ★ Common | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 150 |
+| Lead X-ray Shield | ★★ Uncommon | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
+| Bedpan Buckler | ★★★ Rare | Iron–_–Iron / Iron–Bandage–Iron / _–Iron–_ | everything in front; raises almost instantly, with a loud CLANG | 350 |
+| Spoed Swing Door | ★★★★ Epic | Sterile Steel–Iron Door–Sterile Steel / Iron Door–Circuit Board–Iron Door / Sterile Steel–Iron Door–Sterile Steel | everything from the front and the sides; axes stun it only half as long | 900 |
+| Hospitalisation Insurance (Full Coverage) | ★★★★★ Legendary | Klevertje–Patient File–Klevertje / Patient File–Netherite Ingot–Patient File / Klevertje–Patient File–Klevertje | everything from every side; unbreakable, and axes can't stun it | ∞ |
 
-Both are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
+All are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
 
 Teammates are players on the same vanilla scoreboard team (`/team add`, `/team join`).
 
@@ -152,7 +155,7 @@ every hit. Within a tier the classes are roughly equal but strong in different w
 | 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
 | 4 | ANIOS | 9.6 (much more during the Pager burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Specialist Heelkunde (damage) | 12, about 23 with tier bonus and set | Surgeon set (Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
-| 5 | Specialist Interne (tank) | 11.2, about 15 with tier bonus | Consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | 18 hearts that count as ~22, AoE shock + team heal, Oxygen Tank taunt | lowest damage of tier 5 |
+| 5 | Specialist Interne (tank) | 11.2, about 15 with tier bonus | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | 18 hearts that count as ~22, AoE shock + team heal, Oxygen Tank taunt | lowest damage of tier 5 |
 | 5 | Huisarts (thief) | 10.2, about 17 from behind | Huisarts set (Speed II, Jump Boost, no fall damage, +3 damage from behind with any weapon) | fastest, invisibility dash, Prescription Pad cripples enemies | loses a straight-up duel without the Pad |
 
 Each specialist has its own **full armor set**, its own **instruments** and its own **ultimate**:
@@ -160,7 +163,7 @@ Each specialist has its own **full armor set**, its own **instruments** and its 
 | Specialist | Instruments | Ultimate | Set |
 |---|---|---|---|
 | Surgeon (damage) | Scalpel, Bone Saw, Surgical Scissors | Amputation Saw | Surgeon set |
-| Internist (tank) | Defibrillator, Oxygen Tank | MRI Magnet | Consultant set |
+| Internist (tank) | Defibrillator, Oxygen Tank | MRI Magnet | Medicine consultant set |
 | Huisarts (thief) | Doctor's Bag, Prescription Pad | Prescription Pen | Huisarts set |
 
 The Surgeon has one more item, but the scissors are a consumable you have to keep crafting.
@@ -198,7 +201,7 @@ crafted **components** (they have no XP value):
 | Component | Recipe (shapeless) | Used for |
 |---|---|---|
 | Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Lead X-ray Shield, Helipad, Prescription Pen |
-| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, consultant set, Lead X-ray Shield |
+| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set, Lead X-ray Shield |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | Pager, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
 
@@ -206,7 +209,7 @@ crafted **components** (they have no XP value):
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
                                     ├─► Circuit Board ─► ICU, Radiology, Helipad, MRI Magnet
                                     └─► Scissors, Lead Shield, Helipad, Prescription Pen
-White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Consultant set, Lead Shield
+White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Medicine consultant set, Lead Shield
 ```
 
 ## Pacing (how long things take)
@@ -460,12 +463,12 @@ piece on, it pops back into their inventory.
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | Pager clip: instruments recharge 25% faster |
 | Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: Strength I + Haste II, every melee hit makes the target bleed |
-| Specialist Interne Geneeskunde | Consultant's Glasses, Suit Jacket, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
+| Specialist Interne Geneeskunde | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: Speed II, Jump Boost, no fall damage, +3 damage from behind |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
 * Each specialist set has its own look: the surgeon in a teal gown with loupes, head lamp, mask, blue gloves and a few blood stains; the internist in a navy pinstripe suit with a red tie, glasses and a stethoscope; the Huisarts in a tweed flat cap, mustard cardigan with elbow patches, corduroys and hiking boots with red laces.
-* Surgeons wear only the surgeon set, internists only the consultant set, and the Huisarts only the Huisarts set.
+* Surgeons wear only the surgeon set, internists only the medicine consultant set, and the Huisarts only the Huisarts set.
 * Specialist recipes use the diamond armor shapes with the set's item in the middle (helmet `DXD/D D`,
   chest `D D/DXD/DDD`, legs `DDD/DXD/D D`, boots `D D/X X`).
 * White Coat: 6 White Wool + 1 Medical Textbook (middle) + 1 ECTS Credit (bottom middle), chestplate shape.
