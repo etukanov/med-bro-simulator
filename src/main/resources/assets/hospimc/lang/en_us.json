@@ -24,6 +24,7 @@
   "block.hospimc.supply_crate": "Medical Supply Crate",
   "effect.hospimc.bleeding": "Bleeding",
   "itemGroup.hospimc": "Med-bro Simulator",
+  "itemGroup.hospimc.gear": "Med-bro Gear: Scrubs & Scalpels",
   "item.hospimc.vaccine": "Vaccine",
   "effect.hospimc.infection": "Infection",
   "effect.hospimc.immunity": "Immunity",
