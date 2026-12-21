@@ -93,7 +93,7 @@ public class RoomMenu extends ButtonMenu {
             icons.setItem(8, walletIcon());
             List<Component> buyLore = new ArrayList<>();
             buyLore.add(line("Paid from your euro wallet.", ChatFormatting.GRAY));
-            if (room == Room.FACTURATIE) buyLore.add(line(nl.hospimc.world.Shop.DAILY_LIMIT + " purchases per 20 minutes per hospital.", ChatFormatting.GRAY));
+            if (room == Room.FACTURATIE) buyLore.add(line(nl.hospimc.world.Shop.DAILY_LIMIT + " purchases per in-game day per hospital.", ChatFormatting.GRAY));
             icons.setItem(offerStart() - 1, icon(Items.EMERALD, Component.literal("🛒 Kopen →").withStyle(ChatFormatting.GREEN), buyLore, false));
             for (int i = 0; i < offers.size(); i++) icons.setItem(offerStart() + i, offerIcon(offers.get(i)));
         }
@@ -155,7 +155,7 @@ public class RoomMenu extends ButtonMenu {
         List<Component> lore = new ArrayList<>();
         lore.add(line("Price: " + o.priceText(), ChatFormatting.GOLD));
         lore.add(line("Wallet: " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(viewer)), ChatFormatting.GRAY));
-        if (room == Room.FACTURATIE) lore.add(line("Purchases left for this hospital: " + nl.hospimc.world.Shop.left(viewer, owner) + "/" + nl.hospimc.world.Shop.DAILY_LIMIT + " per 20 min", ChatFormatting.GRAY));
+        if (room == Room.FACTURATIE) lore.add(line("Purchases left for this hospital: " + nl.hospimc.world.Shop.left(viewer, owner) + "/" + nl.hospimc.world.Shop.DAILY_LIMIT + " per in-game day", ChatFormatting.GRAY));
         lore.add(Component.empty());
         lore.add(why == null ? line("▶ Click to buy", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         net.minecraft.world.item.ItemStack st = icon(o.item().get(), Component.literal("🛒 " + o.count() + "× " + o.result().getHoverName().getString())

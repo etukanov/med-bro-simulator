@@ -73,7 +73,7 @@ public final class Hospital {
                 new Cost(() -> ModItems.PATIENT_FILE, 2)),
         LAB_TECHNICIAN("Lab Technician", Room.LAB, "+10% study XP for every member", new Cost(() -> ModItems.BLOOD_SAMPLE, 6),
                 new Cost(() -> ModItems.TEXTBOOK, 2), new Cost(() -> ModItems.PATIENT_FILE, 2)),
-        PARAMEDIC("Paramedic", Room.EMERGENCY, "Regeneration I for your member while they are on call",
+        PARAMEDIC("Paramedic", Room.EMERGENCY, "Regeneration I for your member while they have wachtdienst",
                 new Cost(() -> ModItems.BANDAGE, 4), new Cost(() -> ModItems.ADRENALINE, 2), new Cost(() -> ModItems.PATIENT_FILE, 2)),
         SECURITY("Security Guard", null, "an iron golem that attacks intruders in your base", new Cost(() -> Items.IRON_INGOT, 8),
                 new Cost(() -> ModItems.PATIENT_FILE, 2));

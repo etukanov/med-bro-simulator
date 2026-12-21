@@ -61,6 +61,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Pandemic.setServer(null);
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            nl.hospimc.world.DayLength.tick(server);
             nl.hospimc.world.ArmorSets.tick(server);
             Claims.tick(server);
             Burnout.tick(server);

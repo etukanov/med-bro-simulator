@@ -25,7 +25,7 @@ import java.util.function.Supplier;
  *  - Terugbetaling (trade-in): hand in Mutualiteit klevertjes, ores and junk for euros. Huisartsen and specialists
  *    get their ereloonsupplement (+15% / +25%) on top. No limit.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
- *    can make {@link #DAILY_LIMIT} purchases per 20 minutes (one Minecraft day), so buying can speed a career up but
+ *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
  * Pharmacy: consumables (no XP value) for euros, without a limit.
  */
@@ -84,14 +84,14 @@ public final class Shop {
     private Shop() {}
 
     public static int left(ServerPlayer p, UUID owner) {
-        long day = p.level().getGameTime() / 24000L;
+        long day = DayLength.dayNumber((net.minecraft.server.level.ServerLevel) p.level());
         long[] u = USED.get(owner);
         return u == null || u[0] != day ? DAILY_LIMIT : (int) (DAILY_LIMIT - u[1]);
     }
 
     public static String blocker(ServerPlayer p, UUID owner, Rooms.Room room, Offer o) {
         if (!Rooms.active(owner, room)) return "The " + room.displayName + " isn't working.";
-        if (room == Rooms.Room.FACTURATIE && left(p, owner) <= 0) return "No purchases left for now (" + DAILY_LIMIT + " per 20 minutes per hospital).";
+        if (room == Rooms.Room.FACTURATIE && left(p, owner) <= 0) return "No purchases left for now (" + DAILY_LIMIT + " per in-game day per hospital).";
         if (Wallet.balance(p) < o.euros()) return "You need " + Wallet.format(o.euros()) + " (you have " + Wallet.format(Wallet.balance(p)) + ").";
         for (Price pr : o.extras()) if (Career.countItem(p, pr.item().get()) < pr.count()) return "You also need " + pr.text() + " in your inventory.";
         return null;
@@ -106,7 +106,7 @@ public final class Shop {
         Wallet.spend(p, o.euros());
         for (Price pr : o.extras()) Career.removeItem(p, pr.item().get(), pr.count());
         if (room == Rooms.Room.FACTURATIE) {
-            long day = p.level().getGameTime() / 24000L;
+            long day = DayLength.dayNumber((net.minecraft.server.level.ServerLevel) p.level());
             long[] u = USED.computeIfAbsent(owner, k -> new long[]{day, 0});
             if (u[0] != day) { u[0] = day; u[1] = 0; }
             u[1]++;
