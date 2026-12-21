@@ -54,8 +54,9 @@ public final class Hud {
             } else {
                 int from = rank.xpRequired;
                 progress = Math.max(0f, Math.min(1f, (d.xp() - from) / (float) Math.max(1, next.xpRequired - from)));
-                String nextName = rank.next().size() > 1 ? String.join(" / ", rank.next().stream().map(r -> r.displayName).toList()) : next.displayName;
-                text = rank.displayName + " — " + d.xp() + "/" + next.xpRequired + " XP — " + nl.hospimc.career.Wallet.format(d.euros()) + " — next exam: " + nextName
+                // Kept short: the bar has to fit between the minimap and the edge of a small screen.
+                String nextName = rank.next().size() > 1 && next.tier == 5 ? "specialist" : rank.next().size() > 1 ? String.join(" / ", rank.next().stream().map(r -> r.displayName).toList()) : next.displayName;
+                text = rank.displayName + " — " + d.xp() + "/" + next.xpRequired + " XP — " + nl.hospimc.career.Wallet.format(d.euros()) + " — next: " + nextName
                         + (d.xp() >= next.xpRequired ? " (ready!)" : "");
             }
             ServerBossEvent bar = BARS.computeIfAbsent(p.getUUID(), id -> new ServerBossEvent(UUID.randomUUID(),
