@@ -276,7 +276,15 @@ public class PanelScreen extends Screen {
         for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), 0, i * 10, HINT_TEXT, false);
         g.pose().popMatrix();
 
-        if (tooltip != null && !tooltip.isEmpty()) g.setComponentTooltipForNextFrame(font, tooltip, mx, my);
+        if (tooltip != null && !tooltip.isEmpty()) {
+            // Long lines wrap: Minecraft itself lets a tooltip run off the screen.
+            List<FormattedCharSequence> tip = new ArrayList<>();
+            for (Component c : tooltip) {
+                List<FormattedCharSequence> wrapped = font.split(c, Math.min(260, width - 30));
+                if (wrapped.isEmpty()) tip.add(FormattedCharSequence.EMPTY); else tip.addAll(wrapped);
+            }
+            g.setTooltipForNextFrame(font, tip, mx, my);
+        }
     }
 
     private record FooterButton(String action, Component label, boolean enabled, List<Component> tooltip) {}

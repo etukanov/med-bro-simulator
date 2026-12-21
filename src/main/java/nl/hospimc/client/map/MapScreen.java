@@ -87,7 +87,9 @@ public class MapScreen extends Screen {
         g.fill(x0 - 3, PAD - 3, width - PAD + 3, y1 + 3, 0xFF1C1A18);
         g.text(font, getTitle(), x0 + 2, PAD + 3, 0xFFF0C24B, true);
         String zoomText = "1 px = " + zoom + (zoom == 1 ? " block" : " blocks") + "   scroll: zoom   drag: move   right-click: me";
-        g.text(font, zoomText, x1 - font.width(zoomText), PAD + 3, 0xFF9A8E80, false);
+        int hintRight = width - PAD, hintRoom = hintRight - (x0 + 2 + font.width(getTitle()) + 10);
+        if (font.width(zoomText) > hintRoom) zoomText = "scroll: zoom   drag: move";   // small windows
+        if (font.width(zoomText) <= hintRoom) g.text(font, zoomText, hintRight - font.width(zoomText), PAD + 3, 0xFF9A8E80, false);
 
         g.fill(x0, y0, x1, y1, MapDraw.BACKGROUND);
         g.enableScissor(x0, y0, x1, y1);

@@ -63,7 +63,7 @@ public final class ArmorSets {
      * and Huisarts got the most health because their armor and damage alone lost every fight against the two tanky sets.
      */
     private enum ClassSet {
-        SURGEON("surgeon_set_health", 10, false, ArmorSets::surgeon),
+        SURGEON("surgeon_set_health", 12, false, ArmorSets::surgeon),
         CONSULTANT("consultant_set_health", 6, true, ArmorSets::consultant),
         ANESTHESIA("anesthesia_set_health", 4, true, ArmorSets::anesthesia),
         RADIOLOGY("radiology_set_health", 12, true, ArmorSets::radiology),

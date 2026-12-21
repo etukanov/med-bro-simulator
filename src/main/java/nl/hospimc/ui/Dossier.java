@@ -124,7 +124,7 @@ public final class Dossier {
                     t("Reviewer 2 may want to fight you about it, so bring a weapon.", ChatFormatting.RED)), "Submit", true, yes);
             case DEFEND -> ask(p, ModItems.CLIPBOARD, "You sure you want to defend your PhD now?", List.of(
                     t("A jury of three attacks you, all at once.", ChatFormatting.RED),
-                    t("If you fail, you can try again.")), "Bring it on", true, yes);
+                    t("Fail and you can try again, but if you die you still drop what you carry.")), "Bring it on", true, yes);
             default -> { }
         }
     }
@@ -140,7 +140,7 @@ public final class Dossier {
         lines.add(t("This is a boss fight. You get " + nl.hospimc.world.Exams.timeLimitMinutes(target) + " minutes.", ChatFormatting.RED));
         Item key = target.keyItem();
         if (key != null && target.consumesKey()) lines.add(t("Uses 1× " + stack(key).getHoverName().getString() + " if you pass."));
-        lines.add(t("If you fail you lose nothing but your dignity."));
+        lines.add(t("Fail and you can try again, but if you die you still drop what you carry."));
         if (target.tier == 4 || target.tier == 5) lines.add(t("Another class of this tier? Switching later costs " + Career.switchCostText(target) + ".", ChatFormatting.GRAY));
         ask(p, rankIcon(target), "You sure you want to take the exam for " + target.fullName() + "?", lines, "Start the exam", true,
                 () -> { if (stillThere.getAsBoolean()) Career.promote(p, target, false); });
