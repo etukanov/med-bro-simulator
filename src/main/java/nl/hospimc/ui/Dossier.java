@@ -1,0 +1,592 @@
+package nl.hospimc.ui;
+
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import nl.hospimc.block.DeskBlockEntity;
+import nl.hospimc.career.Career;
+import nl.hospimc.career.CareerData;
+import nl.hospimc.career.Rank;
+import nl.hospimc.career.SubSpecialty;
+import nl.hospimc.menu.RenameMenu;
+import nl.hospimc.menu.StorageMenu;
+import nl.hospimc.menu.StudyMenu;
+import nl.hospimc.registry.ModBlocks;
+import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Claims;
+import nl.hospimc.world.Hospital;
+import nl.hospimc.world.Rooms;
+import nl.hospimc.world.Rooms.Room;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * "Het Dossier": the mod menu. Opens with the menu key (default H) anywhere, from a Study Desk, or from a Reception Desk.
+ * Tabs: class tree, sub-specialties and hospital upgrades. Anyone can look anywhere, but things are only
+ * unlocked at the right desk: exams, class switches and sub-specialties at your Study Desk, hospital upgrades
+ * at your Reception Desk. The server builds every page; the client (PanelScreen) only draws it.
+ */
+public final class Dossier {
+    private Dossier() {}
+
+    /** Where the menu was opened from: that decides what may be unlocked. */
+    public enum Source { POCKET, STUDY_DESK, RECEPTION_DESK }
+
+    private record Session(Source source, BlockPos pos, UUID hospital, String tab) {
+        Session withTab(String t) { return new Session(source, pos, hospital, t); }
+    }
+
+    private static final Map<UUID, Session> SESSIONS = new HashMap<>();
+
+    // colors (ARGB)
+    static final int GREEN = 0xFF5BD55B, RED = 0xFFE04848, YELLOW = 0xFFFFE066, GOLD = 0xFFFFB531, WHITE = 0xFFF2F2F2,
+            GRAY = 0xFFA0A0A0, AQUA = 0xFF6FD6F0;
+
+    public static void init() {
+        PayloadTypeRegistry.clientboundPlay().register(PanelData.TYPE, PanelData.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(PanelData.Action.TYPE, PanelData.Action.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(PanelData.Action.TYPE, (payload, ctx) -> handle(ctx.player(), payload.action()));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> SESSIONS.remove(h.player.getUUID()));
+    }
+
+    /** Opens (or refreshes) the menu for a player. Returns false if their game can't show it (old mod version). */
+    public static boolean open(ServerPlayer p, Source source, BlockPos pos, UUID hospital, String tab) {
+        if (!ServerPlayNetworking.canSend(p, PanelData.TYPE)) return false;
+        Session s = new Session(source, pos, hospital, tab);
+        SESSIONS.put(p.getUUID(), s);
+        send(p, s);
+        return true;
+    }
+
+    private static void send(ServerPlayer p, Session s) {
+        PanelData data = switch (s.tab) {
+            case "perks" -> perksPage(p, s);
+            case "hospital" -> hospitalPage(p, s);
+            default -> treePage(p, s);
+        };
+        ServerPlayNetworking.send(p, data);
+    }
+
+    // ───────────────────────────── actions ─────────────────────────────
+
+    private static void handle(ServerPlayer p, String raw) {
+        String action = raw.startsWith("!") ? raw.substring(1) : raw;
+        Session s = SESSIONS.get(p.getUUID());
+        if (action.equals("open") || s == null) {
+            Session old = SESSIONS.get(p.getUUID());
+            open(p, Source.POCKET, null, Claims.hospitalOf(p), old == null ? "tree" : old.tab);
+            return;
+        }
+        int colon = action.indexOf(':');
+        String verb = colon < 0 ? action : action.substring(0, colon);
+        String arg = colon < 0 ? "" : action.substring(colon + 1);
+        switch (verb) {
+            case "tab" -> {
+                Session n = s.withTab(arg);
+                SESSIONS.put(p.getUUID(), n);
+                send(p, n);
+                return;
+            }
+            case "exam", "switch", "claim", "study", "phd" -> {
+                if (!atStudyDesk(p, s)) {
+                    p.sendOverlayMessage(Component.literal("📚 Go to your Study Desk to do that.").withStyle(ChatFormatting.RED));
+                    break;
+                }
+                Rank r = Rank.byId(arg);
+                switch (verb) {
+                    case "exam" -> { if (r != null) Career.promote(p, r, false); return; }
+                    case "switch" -> { if (r != null) Career.switchClass(p, r); return; }
+                    case "phd" -> { nl.hospimc.career.Phd.deskAction(p); return; }
+                    case "study" -> {
+                        BlockPos pos = s.pos;
+                        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new StudyMenu(id, inv, p, pos), Component.literal("Study Desk")));
+                        return;
+                    }
+                    default -> {
+                        SubSpecialty sub = SubSpecialty.byId(arg);
+                        if (sub != null) SubSpecialty.claim(p, sub);
+                    }
+                }
+            }
+            case "border" -> {
+                if (s.hospital == null) break;
+                nl.hospimc.world.Border.show(p, s.hospital);
+                return;
+            }
+            case "room", "tier", "security", "storage", "rename" -> {
+                DeskBlockEntity desk = atReceptionDesk(p, s);
+                if (desk == null) {
+                    p.sendOverlayMessage(Component.literal("🏥 Go to your Reception Desk to do that.").withStyle(ChatFormatting.RED));
+                    break;
+                }
+                UUID owner = s.hospital;
+                switch (verb) {
+                    case "storage" -> {
+                        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new StorageMenu(id, inv, desk, owner),
+                                Component.literal("📦 " + Hospital.name(owner) + ": storage")));
+                        return;
+                    }
+                    case "rename" -> {
+                        BlockPos pos = s.pos;
+                        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new RenameMenu(id, inv, p, owner, pos),
+                                Component.literal("Rename " + Hospital.name(owner))));
+                        return;
+                    }
+                    case "tier" -> Hospital.upgrade(p, owner, desk.storage);
+                    case "security" -> Hospital.hire(p, owner, Hospital.Staff.SECURITY, desk.storage, (ServerLevel) p.level(), s.pos.above());
+                    default -> {
+                        Room r = roomById(arg);
+                        if (r == null) break;
+                        if (Rooms.has(owner, r)) {
+                            if (!Rooms.active(owner, r) && Rooms.count(desk.storage, r.block().asItem()) == 0 && Career.countItem(p, r.block().asItem()) == 0) {
+                                Rooms.deliver(owner, new ItemStack(r.block()));
+                                p.sendOverlayMessage(Component.literal("A new room block is in the storage.").withStyle(ChatFormatting.GREEN));
+                            }
+                        } else Rooms.build(p, owner, r, desk.storage);
+                    }
+                }
+            }
+            default -> { }
+        }
+        if (SESSIONS.get(p.getUUID()) == s) send(p, s);
+    }
+
+    private static boolean near(ServerPlayer p, BlockPos pos, Block block) {
+        return pos != null && p.level().getBlockState(pos).is(block)
+                && p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64;
+    }
+
+    private static boolean atStudyDesk(ServerPlayer p, Session s) {
+        return s.source == Source.STUDY_DESK && near(p, s.pos, ModBlocks.STUDY_DESK);
+    }
+
+    private static DeskBlockEntity atReceptionDesk(ServerPlayer p, Session s) {
+        if (s.source != Source.RECEPTION_DESK || s.hospital == null || !near(p, s.pos, ModBlocks.RECEPTION_DESK) || !Claims.isMember(p, s.hospital)) return null;
+        return p.level().getBlockEntity(s.pos) instanceof DeskBlockEntity d ? d : null;
+    }
+
+    private static Room roomById(String id) {
+        for (Room r : Room.values()) if (r.name().equalsIgnoreCase(id)) return r;
+        return null;
+    }
+
+    // ───────────────────────────── shared bits ─────────────────────────────
+
+    private static List<PanelData.Tab> tabs(Session s) {
+        return List.of(
+                new PanelData.Tab("tab:tree", Component.literal("🌳 Class tree"), s.tab.equals("tree")),
+                new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")),
+                new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")));
+    }
+
+    private static Component title() {
+        return Component.literal("Het Dossier");
+    }
+
+    private static net.minecraft.network.chat.MutableComponent t(String s) { return Component.literal(s); }
+
+    private static net.minecraft.network.chat.MutableComponent t(String s, ChatFormatting c) { return Component.literal(s).withStyle(c); }
+
+    private static ItemStack stack(Item item) { return new ItemStack(item); }
+
+    // ───────────────────────────── class tree ─────────────────────────────
+
+    /**
+     * Lays the ranks out as a top-down tree, built from Rank.values() and next() so new ranks show up by themselves:
+     * one row per tier, and within a tier each rank sits under the rank it comes from.
+     */
+    private static Map<Rank, int[]> treeLayout() {
+        Map<Rank, int[]> pos = new HashMap<>();
+        int maxTier = 0;
+        for (Rank r : Rank.values()) maxTier = Math.max(maxTier, r.tier);
+        int width = 1;
+        for (int t = 0; t <= maxTier; t++) {
+            int n = 0;
+            for (Rank r : Rank.values()) if (r.tier == t) n++;
+            width = Math.max(width, n);
+        }
+        for (int t = 0; t <= maxTier; t++) {
+            List<Rank> row = new ArrayList<>();
+            for (Rank r : Rank.values()) if (r.tier == t) row.add(r);
+            Map<Rank, Integer> want = new HashMap<>();
+            for (Rank r : row) {
+                int w = width / 2;
+                for (Rank from : Rank.values())
+                    if (from.tier < t && from.next().contains(r) && pos.containsKey(from)) { w = pos.get(from)[0]; break; }
+                want.put(r, w);
+            }
+            row.sort((x, y) -> want.get(x) != want.get(y).intValue() ? Integer.compare(want.get(x), want.get(y)) : Integer.compare(x.ordinal(), y.ordinal()));
+            int start = row.size() == 1 ? want.get(row.get(0)) : Math.max(0, (width - row.size()) / 2);
+            for (int i = 0; i < row.size(); i++) pos.put(row.get(i), new int[]{start + i, t});
+        }
+        return pos;
+    }
+
+    private static String shortName(Rank r) {
+        if (r.isProfessor()) return r.fullName();
+        return switch (r) {
+            case ASPIRANT -> "Aspirant";
+            case STUDENT -> "Student";
+            case SPECIALIST_INTERNE, SPECIALIST_HEELKUNDE, SPECIALIST_ANESTHESIE, SPECIALIST_RADIOLOGIE -> SubSpecialty.shortName(r);
+            default -> r.displayName;
+        };
+    }
+
+    private static Item rankIcon(Rank r) {
+        if (r.isProfessor()) return ModItems.DE_BORON;
+        return switch (r) {
+            case ASPIRANT -> ModItems.EXAM_PENCIL;
+            case STUDENT -> ModItems.REFLEX_HAMMER;
+            case STAGIAIR -> ModItems.STETHOSCOPE;
+            case CO_ASSISTENT -> ModItems.WHITE_COAT;
+            case ASO -> ModItems.SUTURE_NEEDLE;
+            case HAIO -> ModItems.BLOOD_PRESSURE_CUFF;
+            case ANIOS -> ModItems.PAGER;
+            case SPECIALIST_INTERNE -> ModItems.DEFIBRILLATOR;
+            case SPECIALIST_HEELKUNDE -> ModItems.SCALPEL;
+            case SPECIALIST_ANESTHESIE -> ModItems.OXYGEN_TANK;
+            case SPECIALIST_RADIOLOGIE -> ModItems.MRI_MAGNET;
+            case HUISARTS -> ModItems.DOCTORS_BAG;
+            default -> {
+                List<Item> inst = Career.instrumentsFor(r.branch());
+                yield inst.isEmpty() ? Items.BOOK : inst.get(inst.size() - 1);
+            }
+        };
+    }
+
+    /** True if the current rank can be reached from r (so r is most likely behind the player). */
+    private static boolean passed(Rank cur, Rank r) {
+        if (r.tier >= cur.tier || r == Rank.ANIOS) return false;
+        List<Rank> todo = new ArrayList<>(r.next());
+        while (!todo.isEmpty()) {
+            Rank n = todo.remove(todo.size() - 1);
+            if (n == cur) return true;
+            if (n.tier < cur.tier) todo.addAll(n.next());
+        }
+        return false;
+    }
+
+    private static PanelData treePage(ServerPlayer p, Session s) {
+        CareerData d = Career.get(p);
+        Rank cur = d.rank();
+        boolean desk = atStudyDesk(p, s);
+        Map<Rank, int[]> layout = treeLayout();
+        List<Rank> order = List.of(Rank.values());
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        List<Rank> switchable = Career.switchTargets(cur);
+        int cols = 1;
+        for (int[] xy : layout.values()) cols = Math.max(cols, xy[0] + 1);
+        for (Rank r : order) {
+            int[] pos = layout.get(r);
+            List<Component> tip = new ArrayList<>();
+            tip.add(t(r.fullName(), r.color));
+            tip.add(t("Tier " + r.tier + (r.xpRequired > 0 ? " · needs " + r.xpRequired + " XP" : ""), ChatFormatting.GRAY));
+            Item key = r.keyItem();
+            if (key != null) tip.add(t((r.consumesKey() ? "Uses 1× " : "Own a ") + stack(key).getHoverName().getString(), ChatFormatting.GRAY));
+            StringBuilder inst = new StringBuilder();
+            for (Item it : Career.instrumentsFor(r)) inst.append(inst.isEmpty() ? "" : ", ").append(stack(it).getHoverName().getString());
+            if (!inst.isEmpty()) tip.add(t("Instruments: " + inst, ChatFormatting.DARK_AQUA));
+            for (String perk : Career.perksOf(r)) tip.add(t("⭐ " + perk, ChatFormatting.YELLOW));
+            if (!r.next().isEmpty()) {
+                StringBuilder nx = new StringBuilder();
+                for (Rank n : r.next()) nx.append(nx.isEmpty() ? "" : ", ").append(n.fullName());
+                tip.add(t("Leads to: " + nx, ChatFormatting.DARK_AQUA));
+            }
+            if (r.subSpecialtySlots() > 0) tip.add(t("Sub-specialty slots: " + r.subSpecialtySlots() + " (🩺 tab)", ChatFormatting.LIGHT_PURPLE));
+            tip.add(Component.empty());
+
+            Component status;
+            int color;
+            boolean hl = false, dim = false;
+            String action = "";
+            if (r == cur) {
+                status = t("★ You are here");
+                color = GOLD;
+                hl = true;
+                tip.add(t("You are here. Hi, " + p.getPlainTextName() + "!", ChatFormatting.GOLD));
+            } else if (passed(cur, r)) {
+                status = t("✔ Passed");
+                color = GREEN;
+                tip.add(t("✔ Been there, survived that.", ChatFormatting.GREEN));
+            } else if (cur.next().contains(r)) {
+                String why = Career.promotionBlocker(p, r);
+                if (why == null && desk) {
+                    status = t("▶ Take the exam!");
+                    color = YELLOW;
+                    action = "!exam:" + r.id();
+                    tip.add(t("▶ Click to take the exam (a boss fight).", ChatFormatting.YELLOW));
+                } else {
+                    status = t(why == null ? "Ready: go to your desk" : "Next step");
+                    color = why == null ? YELLOW : AQUA;
+                    tip.add(why == null ? t("Ready! Take the exam at your Study Desk.", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
+                }
+            } else if (switchable.contains(r)) {
+                String why = Career.switchBlocker(p, r);
+                status = t("🔄 Switch");
+                color = why == null ? YELLOW : GRAY;
+                tip.add(t("Retrain without an exam: " + Career.switchCostText(r) + ".", ChatFormatting.GOLD));
+                if (why != null) tip.add(t("✖ " + why, ChatFormatting.RED));
+                else if (desk) {
+                    action = "!switch:" + r.id();
+                    tip.add(t("▶ Click to switch", ChatFormatting.YELLOW));
+                } else tip.add(t("Switch at your Study Desk.", ChatFormatting.YELLOW));
+            } else {
+                status = t("✖ Locked");
+                color = RED;
+                dim = true;
+            }
+            Component desc = t("Tier " + r.tier + (r.xpRequired > 0 ? " · " + r.xpRequired + " XP" : ""));
+            tiles.add(new PanelData.Tile(pos[0], pos[1], stack(rankIcon(r)), t(shortName(r)), desc, status, color, hl, dim, action, tip));
+        }
+        List<PanelData.Link> links = new ArrayList<>();
+        for (Rank r : order) {
+            for (Rank n : r.next()) {
+                if (n.tier <= r.tier) continue; // ANIOS → ASO/HAIO is in the tooltip
+                boolean done = (passed(cur, r) || r == cur) && (passed(cur, n) || n == cur);
+                links.add(new PanelData.Link(r.ordinal(), n.ordinal(), done ? GREEN : 0xFF8A7A66));
+            }
+        }
+        List<PanelData.Button> buttons = new ArrayList<>();
+        List<Component> phdTip = new ArrayList<>();
+        for (String l : nl.hospimc.career.Phd.statusLines(p)) phdTip.add(t(l));
+        boolean phdClick = desk && !nl.hospimc.career.Phd.isDoctor(p) && nl.hospimc.career.Phd.mayEnroll(cur);
+        if (!desk) phdTip.add(t("Work on your PhD at your Study Desk.", ChatFormatting.YELLOW));
+        buttons.add(new PanelData.Button("!phd", t(nl.hospimc.career.Phd.isDoctor(p) ? "🎓 Dr. ✔" : "🎓 PhD"), phdClick, phdTip));
+        if (desk) buttons.add(new PanelData.Button("!study", t("📚 Study"), true,
+                List.of(t("Put XP items on the desk to study them."), t("Also: exams and class switches.", ChatFormatting.GRAY))));
+        List<SubSpecialty> subs = SubSpecialty.active(p);
+        StringBuilder subText = new StringBuilder();
+        for (SubSpecialty sub : subs) subText.append(subText.isEmpty() ? "" : ", ").append(sub.displayName);
+        Component hint = t("Class: ").append(t(cur.fullName(), cur.color))
+                .append(t("  ·  XP " + d.xp() + "  ·  " + d.kills() + " kills, " + d.deaths() + " deaths"))
+                .append(subs.isEmpty() ? Component.empty() : t("  ·  " + subText, ChatFormatting.LIGHT_PURPLE));
+        Component footer = desk ? t("Study Desk: click a yellow class to take its exam. Scroll for the endgame.")
+                : t("Just looking? Exams, switches and the PhD happen at your Study Desk.");
+        return new PanelData("tree", title(), hint, footer, cols, 40, tabs(s), tiles, links, buttons, false);
+    }
+
+    // ───────────────────────────── sub-specialties ─────────────────────────────
+
+    private static PanelData perksPage(ServerPlayer p, Session s) {
+        Rank cur = Career.rank(p);
+        Rank branch = cur.branch();
+        int slots = cur.subSpecialtySlots();
+        boolean desk = atStudyDesk(p, s);
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        boolean anyPickable = false;
+        for (int col = 0; col < SubSpecialty.CLASSES.size(); col++) {
+            Rank r = SubSpecialty.CLASSES.get(col);
+            List<SubSpecialty> chosen = SubSpecialty.chosen(p, r);
+            boolean mine = r == branch && slots > 0;
+            Component hStatus;
+            int hColor;
+            if (mine) {
+                hStatus = t(chosen.size() + "/" + slots + " claimed");
+                hColor = chosen.size() >= slots ? GREEN : YELLOW;
+            } else if (!chosen.isEmpty()) {
+                hStatus = t("✔ " + chosen.size() + " (asleep)");
+                hColor = GREEN;
+            } else {
+                hStatus = t(cur.tier < 5 ? "Not yet" : "Other class");
+                hColor = GRAY;
+            }
+            List<Component> hTip = new ArrayList<>();
+            hTip.add(t(r.displayName, r.color));
+            hTip.add(t(mine ? "This is your class: " + slots + " slot" + (slots == 1 ? "" : "s") + "." : "Become a " + SubSpecialty.shortName(r) + " to choose from this list.", ChatFormatting.GRAY));
+            hTip.add(t("1 slot as " + SubSpecialty.shortName(r) + ", a 2nd from Staflid / Praktijkhouder.", ChatFormatting.DARK_AQUA));
+            tiles.add(new PanelData.Tile(col, 0, stack(rankIcon(r)), t(SubSpecialty.shortName(r)),
+                    t("Your slots grow with your rank.", ChatFormatting.GRAY), hStatus, hColor, mine, !mine, "", hTip));
+            List<SubSpecialty> list = SubSpecialty.of(r);
+            for (int i = 0; i < list.size(); i++) {
+                SubSpecialty sub = list.get(i);
+                List<Component> tip = new ArrayList<>();
+                tip.add(t(sub.displayName, ChatFormatting.LIGHT_PURPLE));
+                tip.add(t("\"" + sub.motto + "\"", ChatFormatting.ITALIC));
+                tip.add(t(sub.effect, ChatFormatting.GRAY));
+                tip.add(Component.empty());
+                Component status;
+                int color;
+                boolean hl = false, dim = false;
+                String action = "";
+                String why = SubSpecialty.blocker(p, sub);
+                if (chosen.contains(sub)) {
+                    boolean on = SubSpecialty.has(p, sub);
+                    status = t(on ? "✔ Claimed" : "✔ Claimed (asleep)");
+                    color = GREEN;
+                    hl = on;
+                    tip.add(t(on ? "Active." : "Works again when you are a " + SubSpecialty.shortName(r) + ".", ChatFormatting.GREEN));
+                } else if (why == null) {
+                    status = t("Unclaimed");
+                    color = WHITE;
+                    if (desk) {
+                        action = "pick:" + sub.id();
+                        anyPickable = true;
+                        tip.add(t("▶ Click to select, then Confirm. This is forever!", ChatFormatting.YELLOW));
+                    } else tip.add(t("Claim it at your Study Desk.", ChatFormatting.YELLOW));
+                } else {
+                    status = t("✖ Locked");
+                    color = RED;
+                    dim = true;
+                    tip.add(t("✖ " + why, ChatFormatting.RED));
+                }
+                tiles.add(new PanelData.Tile(col, i + 1, stack(sub.icon()), t(sub.displayName), t(sub.effect), status, color, hl, dim, action, tip));
+            }
+        }
+        Component hint = t("Claim a sub-specialty for your class: 1 slot as specialist/huisarts, 2 from Staflid. No fellowship hopping.");
+        Component footer = desk ? t("Click a sub-specialty to select it, then Confirm Selection.")
+                : t("Become a specialist or huisarts, then claim at your Study Desk.");
+        return new PanelData("perks", title(), hint, footer, SubSpecialty.CLASSES.size(), 58, tabs(s), tiles, List.of(), List.of(), anyPickable);
+    }
+
+    // ───────────────────────────── hospital ─────────────────────────────
+
+    private static Item roomIcon(Room r) {
+        return switch (r) {
+            case PHARMACY -> ModItems.PILL_STRIP;
+            case WAITING_ROOM -> Items.OAK_STAIRS;
+            case CAFETERIA -> ModItems.COFFEE;
+            case LAB -> Items.BREWING_STAND;
+            case ICU -> Items.BED.red();
+            case OPERATING_ROOM -> ModItems.SCALPEL;
+            case EMERGENCY -> Items.BELL;
+            case RADIOLOGY -> Items.IRON_BLOCK;
+            case LECTURE_HALL -> Items.LECTERN;
+            case HELIPAD -> Items.END_ROD;
+            case FACTURATIE -> Items.GOLD_INGOT;
+            case PATHOLOGY -> Items.BONE_BLOCK;
+        };
+    }
+
+    private static PanelData hospitalPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null) {
+            PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No hospital yet"),
+                    t("Place a Reception Desk to found your first-aid post. Every empire starts with one plaster."),
+                    t("Not founded"), GRAY, false, false, "", List.of(t("Craft a Reception Desk and place it.")));
+            return new PanelData("hospital", title(), t("You don't work anywhere yet. Unemployed doctor? Rare."),
+                    t("Members of a hospital can see its upgrades here."), 1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
+        }
+        DeskBlockEntity atDesk = atReceptionDesk(p, s);
+        DeskBlockEntity deskBe = atDesk != null ? atDesk : DeskBlockEntity.of(p.level().getServer(), owner);
+        Container storage = deskBe == null ? null : deskBe.storage;
+        boolean desk = atDesk != null;
+        Hospital.Tier tier = Hospital.tier(owner);
+        Hospital.Tier[] tiers = Hospital.Tier.values();
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        int[] rowOf = new int[tiers.length];
+        for (Hospital.Tier tt : tiers) {
+            List<Component> tip = new ArrayList<>();
+            tip.add(t(tt.prefix, ChatFormatting.LIGHT_PURPLE));
+            tip.add(t("Hospital XP: " + tt.hospitalXp + " · staff " + tt.maxStaff, ChatFormatting.GRAY));
+            if (tt.ordinal() > 0) tip.add(t("Cost: " + tt.costText(), ChatFormatting.GRAY));
+            tip.add(Component.empty());
+            Component status;
+            int color;
+            boolean hl = false, dim = false;
+            String action = "";
+            if (tt == tier) {
+                status = t("★ Current");
+                color = GOLD;
+                hl = true;
+            } else if (tt.ordinal() < tier.ordinal()) {
+                status = t("✔ Done");
+                color = GREEN;
+            } else if (tt == tier.next()) {
+                String why = storage == null ? "The Reception Desk isn't loaded." : Hospital.upgradeBlocker(owner, storage);
+                if (why == null && desk) {
+                    status = t("▶ Upgrade");
+                    color = YELLOW;
+                    action = "tier";
+                    tip.add(t("▶ Click to upgrade", ChatFormatting.YELLOW));
+                } else {
+                    status = t(why == null ? "Ready" : "Next");
+                    color = why == null ? YELLOW : AQUA;
+                    tip.add(why == null ? t("Ready! Upgrade at your Reception Desk.", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
+                }
+            } else {
+                status = t("✖ Locked");
+                color = RED;
+                dim = true;
+            }
+            tiles.add(new PanelData.Tile(tt.ordinal(), 0, stack(tt.ordinal() == 0 ? ModItems.RECEPTION_DESK : Items.NETHER_STAR),
+                    t("⬆ " + tt.prefix), Component.empty(), status, color, hl, dim, action, tip));
+            rowOf[tt.ordinal()] = 1;
+        }
+        for (Room r : Room.values()) {
+            boolean built = Rooms.has(owner, r), active = Rooms.active(owner, r);
+            String why = built || storage == null ? null : Rooms.blocker(owner, r, storage);
+            List<Component> tip = new ArrayList<>();
+            tip.add(t(r.displayName, ChatFormatting.AQUA));
+            tip.add(t(r.perk, ChatFormatting.GRAY));
+            if (r.parent != null) tip.add(t("Requires: " + r.parent.displayName, Rooms.has(owner, r.parent) ? ChatFormatting.GREEN : ChatFormatting.RED));
+            tip.add(t("Hospital tier: " + tiers[r.minTier].prefix, tier.ordinal() >= r.minTier ? ChatFormatting.GREEN : ChatFormatting.RED));
+            tip.add(t("Cost: " + r.costText(), ChatFormatting.GRAY));
+            StringBuilder needs = new StringBuilder("It needs nearby: ");
+            for (int i = 0; i < r.needs().size(); i++) needs.append(i > 0 ? ", " : "").append(r.needs().get(i).count()).append("× ").append(r.needs().get(i).label());
+            tip.add(t(needs.toString(), ChatFormatting.DARK_AQUA));
+            tip.add(Component.empty());
+            Component status;
+            int color;
+            boolean hl = false, dim = false;
+            String action = "";
+            if (active) {
+                status = t("✔ Working");
+                color = GREEN;
+                hl = true;
+            } else if (built) {
+                status = t("○ Not placed");
+                color = GOLD;
+                tip.add(t("Bought, but its room block isn't placed and working yet.", ChatFormatting.GOLD));
+                if (desk) {
+                    action = "room:" + r.name();
+                    tip.add(t("▶ Click for a new room block if you lost it.", ChatFormatting.YELLOW));
+                }
+            } else if (why == null && storage != null) {
+                status = t(desk ? "▶ Buy" : "Affordable");
+                color = YELLOW;
+                if (desk) action = "room:" + r.name();
+                tip.add(desk ? t("▶ Click to buy (paid from the desk storage)", ChatFormatting.YELLOW) : t("Buy it at your Reception Desk.", ChatFormatting.YELLOW));
+            } else {
+                status = t("✖ Locked");
+                color = RED;
+                dim = tier.ordinal() < r.minTier || (r.parent != null && !Rooms.has(owner, r.parent));
+                tip.add(t("✖ " + (why == null ? "The Reception Desk isn't loaded." : why), ChatFormatting.RED));
+            }
+            tiles.add(new PanelData.Tile(r.minTier, rowOf[r.minTier]++, stack(roomIcon(r)), t(r.displayName), t(r.perk), status, color, hl, dim, action, tip));
+        }
+        List<PanelData.Button> buttons = new ArrayList<>();
+        buttons.add(new PanelData.Button("!storage", t("📦 Storage"), desk, List.of(t("The shared desk storage. Upgrades are paid from it."),
+                desk ? t("▶ Open", ChatFormatting.YELLOW) : t("Open it at the Reception Desk.", ChatFormatting.RED))));
+        String secWhy = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(owner, Hospital.Staff.SECURITY, storage);
+        boolean hired = Hospital.hasStaff(owner, Hospital.Staff.SECURITY);
+        buttons.add(new PanelData.Button("security", t(hired ? "👮 Security ✔" : "👮 Security"), desk && !hired && secWhy == null,
+                List.of(t(Hospital.Staff.SECURITY.perk), t("Cost: " + Hospital.Staff.SECURITY.costText(), ChatFormatting.GRAY),
+                        hired ? t("✔ Hired", ChatFormatting.GREEN) : secWhy != null ? t("✖ " + secWhy, ChatFormatting.RED)
+                                : desk ? t("▶ Click to hire", ChatFormatting.YELLOW) : t("Hire at the Reception Desk.", ChatFormatting.YELLOW))));
+        buttons.add(new PanelData.Button("!border", t("📏 Border"), true, List.of(t("Shows the base border with particles for 30 seconds."))));
+        String renWhy = Hospital.renameBlocker(owner);
+        buttons.add(new PanelData.Button("!rename", t("✏ Rename"), desk && renWhy == null,
+                List.of(t("Costs " + Hospital.RENAME_COST + " hospital XP."), renWhy != null ? t("✖ " + renWhy, ChatFormatting.RED)
+                        : desk ? t("▶ Click to rename", ChatFormatting.YELLOW) : t("Rename at the Reception Desk.", ChatFormatting.YELLOW))));
+        int r = Claims.radius(owner);
+        Component hint = t("🏥 " + Hospital.name(owner), ChatFormatting.AQUA)
+                .append(t("  ·  " + Rooms.hospitalXp(owner) + " hospital XP  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
+                        + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
+        Component footer = desk ? t("Upgrades are paid from the desk storage.") : t("Just looking? Buy upgrades at your Reception Desk.");
+        return new PanelData("hospital", title(), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
+    }
+}

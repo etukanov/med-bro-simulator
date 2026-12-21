@@ -35,8 +35,8 @@ public class ScissorsItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (player instanceof ServerPlayer sp && !sp.isCreative() && Career.rank(sp) != Rank.SPECIALIST_HEELKUNDE) {
-            sp.sendOverlayMessage(Component.literal("Only a surgeon knows how to throw these (Specialist Heelkunde)").withStyle(ChatFormatting.RED));
+        if (player instanceof ServerPlayer sp && !sp.isCreative() && Career.rank(sp).branch() != Rank.SPECIALIST_HEELKUNDE) {
+            sp.sendOverlayMessage(Component.literal("Only a surgeon knows how to throw these (Chirurg)").withStyle(ChatFormatting.RED));
             return InteractionResult.FAIL;
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.8f, 1.6f);
@@ -55,6 +55,7 @@ public class ScissorsItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
+        out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Qualification: Specialist Heelkunde").withStyle(ChatFormatting.GOLD));
         out.accept(Component.literal("Right-click: throw a fan of 3 blades, 2.5 damage + Bleeding each (1.5s)").withStyle(ChatFormatting.AQUA));
         out.accept(Component.literal("Used up on throw").withStyle(ChatFormatting.GRAY));

@@ -33,8 +33,15 @@ public class HospiMC implements ModInitializer {
         ModBlocks.init();
         ModItems.init();
         Career.init();
+        nl.hospimc.career.Phd.init();
+        nl.hospimc.career.SubSpecialty.init();
+        nl.hospimc.ui.Dossier.init();
+        nl.hospimc.world.Receptionist.init();
         Claims.init();
+        nl.hospimc.world.ClockIn.init();
         LootHooks.init();
+        nl.hospimc.item.DeBoronItem.init();
+        nl.hospimc.item.ClassKit.init();
         nl.hospimc.world.Rooms.init();
         nl.hospimc.world.Prefs.init();
         nl.hospimc.world.Pandemic.init();
@@ -42,27 +49,43 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.ThemedMobs.init();
         nl.hospimc.world.OnCall.init();
         nl.hospimc.world.Hospital.init();
+        nl.hospimc.world.Calls.init();
+        nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
+        nl.hospimc.world.MobRewards.init();
+        nl.hospimc.world.Doctors.init();
+        nl.hospimc.map.MapSync.init();
         PvpRules.init();
+        nl.hospimc.world.PotionBan.init();
 
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> CareerCommand.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            // Phantoms are off: the wachtdienst blocks sleeping, so they would pester everyone every night.
+            if (Config.get().disablePhantoms)
+                server.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.SPAWN_PHANTOMS, false, server);
             Claims.setServer(server);
             nl.hospimc.world.Rooms.setServer(server);
             nl.hospimc.world.Hospital.setServer(server);
+            nl.hospimc.world.Calls.setServer(server);
             nl.hospimc.world.Pandemic.setServer(server);
             Claims.validate(server.overworld());
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             nl.hospimc.world.Exams.clear();
             nl.hospimc.world.OnCall.clear();
+            nl.hospimc.world.Calls.clear();
+            nl.hospimc.map.MapSync.clear();
+            nl.hospimc.world.Ambulance.clear();
+            nl.hospimc.world.Calls.setServer(null);
             Claims.setServer(null);
             nl.hospimc.world.Rooms.setServer(null);
             nl.hospimc.world.Hospital.setServer(null);
             nl.hospimc.world.Pandemic.setServer(null);
         });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            nl.hospimc.world.DayLength.tick(server);
             nl.hospimc.world.ArmorSets.tick(server);
             Claims.tick(server);
+            nl.hospimc.world.ClockIn.tick(server);
             Burnout.tick(server);
             nl.hospimc.world.NightShift.tick(server);
             nl.hospimc.world.Exams.tick(server);
@@ -70,8 +93,13 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Rooms.tick(server);
             nl.hospimc.world.Hospital.tick(server);
             nl.hospimc.world.OnCall.tick(server);
+            nl.hospimc.world.Calls.tick(server);
+            nl.hospimc.world.Calls.tickHome(server);
+            nl.hospimc.map.MapSync.tick(server);
+            nl.hospimc.world.Ambulance.tick(server);
             nl.hospimc.world.Pandemic.tick(server);
             nl.hospimc.world.Hud.tick(server);
+            nl.hospimc.career.SubSpecialty.tick(server);
             nl.hospimc.world.Border.tick(server);
         });
         LOGGER.info("Med-bro Simulator loaded: time to become a doctor.");

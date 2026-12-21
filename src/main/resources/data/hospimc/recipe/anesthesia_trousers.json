@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "minecraft:diamond",
+    "X": "hospimc:pill_strip"
+  },
+  "pattern": [
+    "DDD",
+    "DXD",
+    "D D"
+  ],
+  "result": {
+    "id": "hospimc:anesthesia_trousers"
+  }
+}

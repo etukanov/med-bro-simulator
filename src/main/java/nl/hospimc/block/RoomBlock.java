@@ -75,6 +75,7 @@ public class RoomBlock extends Block implements EntityBlock {
         if (be.owner != null && !be.owner.equals(owner)) Rooms.setActive(be.owner, rb.room, false);
         be.owner = owner;
         if (owner != null && Rooms.has(owner, rb.room)) Rooms.setActive(owner, rb.room, needsMet(level, pos, rb.room));
+        if (level instanceof ServerLevel sl) nl.hospimc.world.Doctors.atRoom(sl, pos, rb.room, owner);
     }
 
     @Override
@@ -104,6 +105,7 @@ public class RoomBlock extends Block implements EntityBlock {
         @Override
         public void preRemoveSideEffects(BlockPos pos, BlockState state) {
             if (owner != null && state.getBlock() instanceof RoomBlock rb) Rooms.setActive(owner, rb.room, false);
+            if (level instanceof ServerLevel sl) nl.hospimc.world.Doctors.removeAt(sl, pos);
             super.preRemoveSideEffects(pos, state);
         }
     }
