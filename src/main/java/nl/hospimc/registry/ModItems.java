@@ -310,16 +310,43 @@ public final class ModItems {
             FabricCreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.hospimc"))
                     .icon(() -> new ItemStack(STETHOSCOPE))
-                    .displayItems((params, out) -> ALL.stream().filter(i -> !isGear(i)).forEach(out::accept))
+                    .displayItems((params, out) -> ALL.stream().filter(i -> !isGear(i))
+                            .sorted(java.util.Comparator.comparingInt(ModItems::mainOrder).thenComparing(nl.hospimc.item.GearTier::of)).forEach(out::accept))
                     .build());
 
-    /** "Gear" tab: every instrument (weapon), shield and wearable, so the main tab keeps the loot, blocks and key items. */
-    public static final CreativeModeTab GEAR_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HospiMC.id("gear"),
+    /**
+     * "Gear" tab: every instrument (weapon), shield and wearable, so the main tab keeps the loot, blocks and key items.
+     * Fabric puts mod tabs in alphabetical order of their id, so this id has to sort after "main".
+     */
+    public static final CreativeModeTab GEAR_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HospiMC.id("main_gear"),
             FabricCreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.hospimc.gear"))
                     .icon(() -> new ItemStack(SCALPEL))
-                    .displayItems((params, out) -> ALL.stream().filter(ModItems::isGear).forEach(out::accept))
+                    .displayItems((params, out) -> ALL.stream().filter(ModItems::isGear)
+                            .sorted(java.util.Comparator.comparing(ModItems::gearType).thenComparing(nl.hospimc.item.GearTier::of)).forEach(out::accept))
                     .build());
+
+    /** Sections of the gear tab, in display order. Within a section items go from Common to Legendary. */
+    public enum GearType { ARMOR, WEAPON, SHIELD, THROWABLE, TRINKET, BACKPACK }
+
+    public static GearType gearType(Item item) {
+        if (item instanceof nl.hospimc.item.TrinketItem) return GearType.TRINKET;
+        if (item instanceof nl.hospimc.item.BackpackItem) return GearType.BACKPACK;
+        if (item instanceof nl.hospimc.item.DeBoronItem || item instanceof nl.hospimc.item.BadgeItem
+                || item instanceof nl.hospimc.item.ScissorsItem) return GearType.THROWABLE;
+        if (item.components().has(DataComponents.BLOCKS_ATTACKS)) return GearType.SHIELD;
+        if (item instanceof nl.hospimc.item.MedicalWeapon || item.components().has(DataComponents.WEAPON)) return GearType.WEAPON;
+        return GearType.ARMOR;
+    }
+
+    /** Sections of the main tab: hospital blocks, key items and components, study items, medication, money and the rest. */
+    private static int mainOrder(Item item) {
+        if (item instanceof BlockItem) return 0;
+        if (item instanceof KeyItem) return 1;
+        if (item instanceof ResourceItem) return 2;
+        if (MEDICATION.contains(item)) return 3;
+        return 4;
+    }
 
     /** Weapons (sword stats), throwables, shields (block attacks) and anything you can wear. Read lazily, after components are bound. */
     public static boolean isGear(Item item) {

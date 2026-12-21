@@ -49,6 +49,11 @@ public final class Career {
         return Component.literal("[" + r.displayName + "]").withStyle(r.isProfessor() ? new ChatFormatting[]{r.color, ChatFormatting.BOLD} : new ChatFormatting[]{r.color});
     }
 
+    /** The name as chat shows it: "[Chirurg] name". */
+    public static Component chatName(ServerPlayer p, Component name) {
+        return Component.empty().append(rankTag(rank(p))).append(" ").append(name);
+    }
+
     /**
      * Re-applies the max-health and damage bonus for the player's tier. It only grows up to
      * Config.rankStatMaxTier (default 1): reaching a rank gives no stat buffs, sub-specialties and gear do that.
