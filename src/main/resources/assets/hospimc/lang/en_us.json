@@ -152,5 +152,19 @@
   "item.hospimc.lead_glasses": "Lead Glasses",
   "item.hospimc.lead_apron": "Lead Apron",
   "item.hospimc.lead_skirt": "Lead Skirt",
-  "item.hospimc.darkroom_slippers": "Darkroom Slippers"
+  "item.hospimc.darkroom_slippers": "Darkroom Slippers",
+  "item.hospimc.klikpen": "Klikpen",
+  "item.hospimc.penlampje": "Penlampje",
+  "item.hospimc.farmalobby_lanyard": "Farmalobby-lanyard",
+  "item.hospimc.badeendje": "Badeendje van de Spoed",
+  "item.hospimc.koffiekaart": "Koffiekaart (10 beurten)",
+  "item.hospimc.pocket_harrison": "Pocket-Harrison",
+  "item.hospimc.gelukspieper": "Gelukspieper",
+  "item.hospimc.reanimatie_annie": "Reanimatie-Annie sleutelhanger",
+  "item.hospimc.decaansring": "Zegelring van de Decaan",
+  "item.hospimc.eastpak": "Eastpak van de eerstejaars",
+  "item.hospimc.orgaankoelbox": "Orgaankoelbox",
+  "item.hospimc.mug_rugzak": "MUG-rugzak",
+  "key.hospimc.backpack": "Open backpack",
+  "key.category.hospimc.gear": "Med-bro Simulator"
 }

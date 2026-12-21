@@ -34,6 +34,8 @@ pages = [
 ("Class mechanics 2", "**Internist**: life-steal on every hit, team buffs.\n**Radioloog**: X-ray beams pierce every enemy in a line. Sneak + right-click: fluoroscopy, enemies glow through walls for 10s.\n\nNew: **Laryngoscope** (Anesthesist), **Portable X-ray Gun** (Radioloog)."),
 ("Ultimates 3", "Also Legendary:\n**Anesthesist: Propofol Pump** (+Circuit Board, Milk Bucket): heavy hits put people under; induction slows everyone around you.\n**Internist: Transfusion Bag** (+Blood Sample, Medical Fabric): drains HP from everyone near you.\nThe **MRI Magnet** is now the Radioloog's: a piercing pulse that yanks enemies to you."),
 ("New sets", "**Anesthesia set** (Anesthesist, Diamonds + Pill Strips): +2 hearts, Resistance I, immune to slowness and weakness.\n**Lead apron set** (Radioloog, Diamonds + Iron Blocks): Night Vision, Speed I, beams +3 damage."),
+("Trinkets", "Two **trinket slots** and a **backpack slot** sit right next to your character in the inventory.\n\nTrinkets give a small bonus (Common to Legendary). Patients on calls sometimes drop one; bosses almost always do. Legendary only on Code Zwart."),
+("Backpacks", "Wear a backpack, open it with **B** or **/rugzak**.\n**Eastpak** (9 slots): Pharmacy €40 or craft it.\n**Orgaankoelbox** (18) and **MUG-rugzak** (27): call bosses.\nYou die, the full bag drops. Invoices inside still get filed at home."),
 ("Resources", "**Bandage**: 2 XP\n**Pill Strip**: 3\n**Blood Sample**: 5 (mobs)\n**ECTS**: 10\n**Textbook**: 15\n**Adrenaline**: 20\n**Patient File**: 25 (patients, player kills, rare mobs)\n\nKey items: **Training Position**, **RIZIV Number**, **White Coat**."),
 ("Where to loot", "Chests in structures (temples, ancient cities, end cities, bastions, trial chambers...), hostile mobs, patients and supply crates.\n\n**Supply Crate**: Chest + 2 Bandages + Pill Strip + ECTS. Place and open it."),
 ("Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."),
@@ -78,7 +80,7 @@ import textwrap
 W, H = 20, 14   # about 20 characters per line, 14 lines per page
 HW = 15
 CH = [("Basics","Basics"),("Het Dossier","Het Dossier (menu)"),("Career ladder","Career ladder"),("Exams","Exams and XP"),("Switching class","Switching class"),
-      ("Classes: tier 1-3","Classes"),("Instruments","Instruments"),("Ultimates","Ultimate weapons"),("Resources","Resources & loot"),
+      ("Classes: tier 1-3","Classes"),("Instruments","Instruments"),("Ultimates","Ultimate weapons"),("Trinkets","Trinkets, backpacks"),("Resources","Resources & loot"),
       ("Patients","Patients, coffee"),("Your hospital","Your hospital"),("Rooms","Rooms and staff"),("Armor ladder","Armor"),("Crafting tree","Crafting"),
       ("Night shift","Nights & wacht"),("Hostile mobs","Hostile mobs"),("Pandemic","Pandemic"),("PvP","PvP and commands")]
 def est(paras): return sum(max(1, len(textwrap.wrap(p.replace('**', ''), W))) for p in paras)

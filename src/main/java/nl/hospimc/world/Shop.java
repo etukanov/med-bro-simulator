@@ -78,7 +78,8 @@ public final class Shop {
             med(Medication.VALIUM, 1, 8),
             med(Medication.XANAX, 2, 12),
             med(Medication.STATINES, 2, 12),
-            med(Medication.LAVEMENT, 1, 15));
+            med(Medication.LAVEMENT, 1, 15),
+            offer(() -> ModItems.EASTPAK, 1, 40));
 
     public static final List<Offer> FACTURATIE = List.of(
             offer(() -> ModItems.BANDAGE, 4, 10),
