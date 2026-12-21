@@ -36,7 +36,7 @@ public class ScissorsItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp && !sp.isCreative() && Career.rank(sp).branch() != Rank.SPECIALIST_HEELKUNDE) {
-            sp.sendOverlayMessage(Component.literal("Only a surgeon knows how to throw these (Specialist Heelkunde)").withStyle(ChatFormatting.RED));
+            sp.sendOverlayMessage(Component.literal("Only a surgeon knows how to throw these (Chirurg)").withStyle(ChatFormatting.RED));
             return InteractionResult.FAIL;
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.8f, 1.6f);

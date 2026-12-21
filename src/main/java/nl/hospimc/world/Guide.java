@@ -52,7 +52,7 @@ public final class Guide {
             new String[]{"First steps (cont.)", "3. Loot, study, take exams."},
             new String[]{"Career ladder", "**Tier 0 Aspirant**: start\n**Tier 1 Student**: 100 XP\n**Tier 2 Stagiair**: 350 XP\n**Tier 3 Co-assistent**: 900 XP + own a White Coat"},
             new String[]{"Career ladder (cont.)", "**Tier 4 ASO / HAIO**: 2000 XP + Training Position\n**Tier 4 ANIOS**: 1500 XP"},
-            new String[]{"Career ladder 2", "**Tier 5** (4500 XP + RIZIV Number):\n- **Specialist Heelkunde** (from ASO)\n- **Specialist Interne** (from ASO)\n- **Huisarts** (from HAIO)"},
+            new String[]{"Career ladder 2", "**Tier 5** (4500 XP + RIZIV Number):\n- From ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\n- From HAIO: **Huisarts**"},
             new String[]{"Career ladder 2 (cont.)", "ANIOS can still become ASO or HAIO later."},
             new String[]{"Endgame ranks", "**Tier 6** (9000 XP): **Staflid** (specialists) or **Praktijkhouder** (huisarts): 2nd sub-specialty slot, +5% ereloonsupplement."},
             new String[]{"Endgame ranks (cont.)", "**Tier 7** (16000 XP): **Diensthoofd**: hospital +10% study XP. **Kringvoorzitter**: hospital +10% euros.\n**Tier 8** (30000 XP + own a De Boron + PhD): **Professor**, for everyone."},
