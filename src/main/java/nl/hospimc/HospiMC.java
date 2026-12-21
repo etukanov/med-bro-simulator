@@ -32,6 +32,7 @@ public class HospiMC implements ModInitializer {
         ModEffects.init();
         ModBlocks.init();
         ModItems.init();
+        nl.hospimc.gear.Gear.init();   // before Doctors: Reanimatie-Annie must get the first say on a death
         Career.init();
         nl.hospimc.career.Phd.init();
         nl.hospimc.career.SubSpecialty.init();
