@@ -64,9 +64,21 @@ public class StudyMenu extends ButtonMenu {
         icons.setItem(0, icon(Items.WRITABLE_BOOK, Component.literal("📚 Study").withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 1; i < 9; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
 
+        List<Component> phdLore = new ArrayList<>();
+        for (String l : nl.hospimc.career.Phd.statusLines(owner)) phdLore.add(line(l, ChatFormatting.GRAY));
+        boolean phdClickable = !nl.hospimc.career.Phd.isDoctor(owner) && nl.hospimc.career.Phd.mayEnroll(d.rank());
+        icons.setItem(1, icon(nl.hospimc.career.Phd.isDoctor(owner) ? Items.ENCHANTED_BOOK : Items.WRITTEN_BOOK,
+                Component.literal("🎓 PhD").withStyle(ChatFormatting.LIGHT_PURPLE), phdLore, phdClickable));
+
         examColumns.clear();
         List<Rank> next = d.rank().next();
-        int[] cols = next.size() == 1 ? new int[]{4} : new int[]{3, 5, 7};
+        // Slot 0 is info and slot 1 the PhD button; exams sit in the middle, class switches fill the free slots from the right.
+        int[] cols = switch (next.size()) {
+            case 1 -> new int[]{4};
+            case 2 -> new int[]{3, 5};
+            case 3 -> new int[]{3, 4, 5};
+            default -> new int[]{2, 3, 4, 5};
+        };
         for (int i = 0; i < next.size() && i < cols.length; i++) {
             Rank r = next.get(i);
             int projected = d.xp() + v;
@@ -76,7 +88,8 @@ public class StudyMenu extends ButtonMenu {
             Item key = r.keyItem();
             if (key != null) lore.add(line((r.consumesKey() ? "Uses 1× " : "Own a ") + new ItemStack(key).getHoverName().getString(),
                     Career.countItem(owner, key) > 0 ? ChatFormatting.GREEN : ChatFormatting.RED));
-            lore.add(line("The exam is a boss fight: beat the examiner in 5 minutes.", ChatFormatting.GRAY));
+            lore.add(line("The exam is a boss fight: beat the examiner in " + nl.hospimc.world.Exams.timeLimitMinutes(r) + " minutes.", ChatFormatting.GRAY));
+            for (String perk : Career.perksOf(r)) lore.add(line("⭐ " + perk, ChatFormatting.YELLOW));
             lore.add(Component.empty());
             lore.add(why == null ? line("▶ Click to take the exam", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
             icons.setItem(cols[i], icon(Items.PAPER, Component.literal("🎓 Exam: " + r.displayName).withStyle(r.color), lore, why == null));
@@ -85,8 +98,14 @@ public class StudyMenu extends ButtonMenu {
         }
         java.util.Arrays.fill(switchColumns, null);
         List<Rank> sw = Career.switchTargets(d.rank());
-        for (int i = 0; i < sw.size() && i < 2; i++) {
+        List<Integer> free = new ArrayList<>();
+        for (int slot = 8; slot >= 2; slot--) {
+            final int s0 = slot;
+            if (java.util.Arrays.stream(cols).limit(next.size()).noneMatch(c -> c == s0) && !(next.isEmpty() && slot == 4)) free.add(slot);
+        }
+        for (int i = 0; i < sw.size() && i < free.size(); i++) {
             Rank r = sw.get(i);
+            int slot = free.get(i);
             String why = Career.switchBlocker(owner, r);
             List<Component> lore = new ArrayList<>();
             lore.add(line("Retrain to another class of your tier.", ChatFormatting.GRAY));
@@ -96,17 +115,23 @@ public class StudyMenu extends ButtonMenu {
             lore.add(line("of your old class comes off.", ChatFormatting.GRAY));
             lore.add(Component.empty());
             lore.add(why == null ? line("▶ Click to switch", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
-            icons.setItem(7 + i, icon(Items.COMPASS, Component.literal("🔄 Switch to " + r.displayName).withStyle(r.color), lore, why == null));
-            switchColumns[7 + i] = r;
+            icons.setItem(slot, icon(Items.COMPASS, Component.literal("🔄 Switch to " + r.fullName()).withStyle(r.color), lore, why == null));
+            switchColumns[slot] = r;
         }
         if (next.isEmpty()) {
             icons.setItem(4, icon(Items.NETHER_STAR, Component.literal("Fully trained").withStyle(ChatFormatting.GOLD),
-                    List.of(line("Congratulations, doctor!", ChatFormatting.GRAY)), true));
+                    List.of(line("Congratulations, Professor!", ChatFormatting.GRAY),
+                            line("Time to write your own textbook.", ChatFormatting.DARK_GRAY)), true));
         }
     }
 
     @Override
     protected void onButton(int column, ServerPlayer player) {
+        if (column == 1) {
+            player.closeContainer(); // banks the items first (see removed)
+            nl.hospimc.career.Phd.deskAction(player);
+            return;
+        }
         if (column >= 0 && column < 9 && switchColumns[column] != null) {
             Rank target = switchColumns[column];
             player.closeContainer();

@@ -38,23 +38,34 @@ public final class Wallet {
      * still "geconventioneerd" and gets the official tariff.
      */
     public static int ereloonsupplementPct(Rank r) {
-        return switch (r) {
-            case SPECIALIST_HEELKUNDE, SPECIALIST_INTERNE -> 25;
+        int pct = switch (r.branch()) {
+            case SPECIALIST_HEELKUNDE, SPECIALIST_INTERNE, SPECIALIST_ANESTHESIE, SPECIALIST_RADIOLOGIE -> 25;
             case HUISARTS -> 15;
             default -> 0;
         };
+        // Staflid / Praktijkhouder and up: "you know, with my experience..." +5%.
+        return r.tier >= 6 ? pct + 5 : pct;
+    }
+
+    /**
+     * The player's own ereloonsupplement plus their hospital's Kringvoorzitter bonus (kringtarief), minus the
+     * PhD salary cut while they are doing a PhD. Can be negative.
+     */
+    public static int totalPct(ServerPlayer p) {
+        return ereloonsupplementPct(Career.rank(p)) + Career.hospitalEuroBonusPct(p) - Phd.salaryCutPct(p);
     }
 
     /** The supplement on top of a trade-in worth base euros. */
     public static int supplement(ServerPlayer p, int base) {
-        return base * ereloonsupplementPct(Career.rank(p)) / 100;
+        return base * totalPct(p) / 100;
     }
 
     public static Component balanceLine(ServerPlayer p) {
-        int pct = ereloonsupplementPct(Career.rank(p));
+        int pct = totalPct(p);
         return Component.literal("Wallet: ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(format(balance(p))).withStyle(ChatFormatting.GOLD))
-                .append(Component.literal(pct > 0 ? "   Ereloonsupplement: +" + pct + "%" : "   Ereloonsupplement: none (geconventioneerd)")
+                .append(Component.literal(pct > 0 ? "   Ereloonsupplement: +" + pct + "%" : pct < 0 ? "   PhD salary: " + pct + "% on trade-ins"
+                        : "   Ereloonsupplement: none (geconventioneerd)")
                         .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

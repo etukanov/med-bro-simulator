@@ -40,7 +40,7 @@ public abstract class MedicalWeapon extends Item {
     }
 
     public boolean canUse(ServerPlayer p) {
-        return p.isCreative() || allowed.contains(Career.rank(p));
+        return p.isCreative() || allowed.contains(Career.rank(p)) || allowed.contains(Career.rank(p).branch());
     }
 
     public void denyMessage(ServerPlayer p) {
