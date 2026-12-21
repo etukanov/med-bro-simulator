@@ -64,7 +64,7 @@ public final class Guide {
             new String[]{"Professor (cont.)", "Pass: hospital +15% XP and +10% euros, a Lecture Podium, and eternal glory.\nYou keep your class's instruments and armor."},
             new String[]{"Het Dossier", "Press **H** (or `/career menu`) for **Het Dossier**: class tree, sub-specialties, hospital."},
             new String[]{"Het Dossier (cont.)", "You can look anywhere, but you **unlock** things at a desk: exams and perks at your **Study Desk**, hospital upgrades at your **Reception Desk**."},
-            new String[]{"Sub-specialties", "As **Chirurg**, **Internist** or **Huisarts**, claim **one** sub-specialty in the Dossier's 🩺 tab (at your Study Desk). Staflid/Praktijkhouder get a **2nd slot**."},
+            new String[]{"Sub-specialties", "As a **specialist** or **Huisarts**, claim **one** sub-specialty in the Dossier's 🩺 tab (at your Study Desk). Staflid/Praktijkhouder get a **2nd slot**."},
             new String[]{"Sub-specialties (cont.)", "E.g. **NKO**: monsters glow. **Cardiologie**: +2 hearts. **Stagemeester**: +20% study XP."},
             new String[]{"Exams", "Open a Study Desk and click an exam button in the bottom row."},
             new String[]{"Exams (cont.)", "An **examiner** spawns: beat them within **5 minutes**. Die, leave or run out of time and you fail, but you keep your key items."},
