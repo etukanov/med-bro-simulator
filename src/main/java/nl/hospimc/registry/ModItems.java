@@ -35,6 +35,8 @@ import java.util.function.Function;
 
 public final class ModItems {
     public static final List<Item> ALL = new ArrayList<>();
+    /** Every trinket, in tier order (see nl.hospimc.gear.Gear). */
+    public static final List<nl.hospimc.item.TrinketItem> TRINKETS = new ArrayList<>();
 
     // ── Resources: study them at a Study Desk for XP ──
     public static final Item BANDAGE = register("bandage", p -> new ResourceItem(p, 2,
@@ -231,6 +233,46 @@ public final class ModItems {
     /** Teleport home: a 10 s wait for the ambulance, blocked on calls, 10 min cooldown. */
     public static final Item AMBULANCE_PRESCRIPTION = register("ambulance_prescription", nl.hospimc.item.AmbulancePrescriptionItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
+    // ── Trinkets: two trinket slots next to your character. Common to Legendary, mostly from calls ──
+    public static final Item KLIKPEN = trinket("klikpen", Rarity.COMMON, null, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, 0.10, true, "+10% attack speed")),
+            nl.hospimc.item.TrinketItem.Perk.NONE, null, "Click. Click. Click. The whole ward knows you're nervous.");
+    public static final Item PENLAMPJE = trinket("penlampje", Rarity.COMMON, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.NIGHT_VISION, "Night vision", "Pupils equal, round, reactive to light. Yours too, now.");
+    public static final Item FARMALOBBY_LANYARD = trinket("farmalobby_lanyard", Rarity.UNCOMMON, null, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10, true, "+10% speed")),
+            nl.hospimc.item.TrinketItem.Perk.NONE, null, "Free with every lunch symposium. The sandwiches were worth it.");
+    public static final Item BADEENDJE = trinket("badeendje", Rarity.UNCOMMON, null, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 2, false, "+1 ♥ max health")),
+            nl.hospimc.item.TrinketItem.Perk.NONE, null, "The emergency department's rubber duck. Explain your diagnosis to it first.");
+    public static final Item KOFFIEKAART = trinket("koffiekaart", Rarity.RARE, null, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_BREAK_SPEED, 0.25, true, "+25% mining speed"),
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.05, true, "+5% speed")),
+            nl.hospimc.item.TrinketItem.Perk.NONE, null, "10-beurtenkaart from the cafetaria. Nine stamps. The machine is broken.");
+    public static final Item POCKET_HARRISON = trinket("pocket_harrison", Rarity.RARE, null, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2, false, "+2 armor"),
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 1, false, "+1 armor toughness")),
+            nl.hospimc.item.TrinketItem.Perk.NONE, null, "The pocket edition. Still doesn't fit in any pocket.");
+    public static final Item GELUKSPIEPER = trinket("gelukspieper", Rarity.EPIC, null, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.LUCK, 1, false, "+1 luck")),
+            nl.hospimc.item.TrinketItem.Perk.CALL_LOOT, "+25% loot chance from patients on calls", "It has never once gone off during a quiet night shift.");
+    public static final Item REANIMATIE_ANNIE = trinket("reanimatie_annie", Rarity.EPIC, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.CHEAT_DEATH, "Cheat death: survive a killing blow with 3 ♥ (once per 5 minutes)", "Keychain of the CPR doll. 30 compressions, 2 breaths, 0 complaints.");
+    public static final Item DECAANSRING = trinket("decaansring", Rarity.EPIC, nl.hospimc.item.GearTier.LEGENDARY, List.of(
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 3, false, "+3 attack damage"),
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 4, false, "+2 ♥ max health"),
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10, true, "+10% speed"),
+            bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2, false, "+2 armor")),
+            nl.hospimc.item.TrinketItem.Perk.NONE, null, "The Dean's signet ring. Only drops from Code Zwart calls. Nobody asks how you got it.");
+
+    // ── Backpacks: worn in the backpack slot, opened with B. Drop (full) when you die ──
+    public static final Item EASTPAK = register("eastpak", p -> new nl.hospimc.item.BackpackItem(p, 1,
+            "Every first-year's Eastpak. Signed by the whole class, smells like the anatomy lab."), new Item.Properties().stacksTo(1));
+    public static final Item ORGAANKOELBOX = register("orgaankoelbox", p -> new nl.hospimc.item.BackpackItem(p, 2,
+            "Organ transport cooler. Currently holds two sandwiches and a kidney (not yours)."), new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    public static final Item MUG_RUGZAK = register("mug_rugzak", p -> new nl.hospimc.item.BackpackItem(p, 3,
+            "The MUG team's backpack: everything for a resuscitation in a ditch, plus snacks."), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+
     // ── Blocks ──
     public static final Item RECEPTION_DESK = blockItem(ModBlocks.RECEPTION_DESK, Rarity.RARE);
     public static final Item SUPPLY_CRATE = blockItem(ModBlocks.SUPPLY_CRATE, Rarity.UNCOMMON);
@@ -270,7 +312,8 @@ public final class ModItems {
         var c = item.components();
         return c.has(DataComponents.WEAPON) || c.has(DataComponents.BLOCKS_ATTACKS) || c.has(DataComponents.EQUIPPABLE)
                 || item instanceof nl.hospimc.item.ArmorPiece || item instanceof nl.hospimc.item.DeBoronItem
-                || item instanceof nl.hospimc.item.BadgeItem || item instanceof nl.hospimc.item.ScissorsItem;
+                || item instanceof nl.hospimc.item.BadgeItem || item instanceof nl.hospimc.item.ScissorsItem
+                || item instanceof nl.hospimc.item.TrinketItem || item instanceof nl.hospimc.item.BackpackItem;
     }
 
     /** Cosmetic outfits worn by the exam bosses (not in the creative tab, never dropped). Index: tier - 1; pieces head, chest, legs, feet. */
@@ -302,6 +345,20 @@ public final class ModItems {
     private static void adrenaline(ServerPlayer sp) {
         sp.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1));
         sp.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0));
+    }
+
+    private static Item trinket(String name, Rarity rarity, nl.hospimc.item.GearTier override, List<nl.hospimc.item.TrinketItem.Bonus> bonuses,
+                                nl.hospimc.item.TrinketItem.Perk perk, String perkText, String flavour) {
+        Item item = register(name, p -> new nl.hospimc.item.TrinketItem(p, bonuses, perk, perkText, flavour), new Item.Properties().stacksTo(1).rarity(rarity));
+        if (override != null) nl.hospimc.item.GearTier.set(item, override);
+        TRINKETS.add((nl.hospimc.item.TrinketItem) item);
+        return item;
+    }
+
+    private static nl.hospimc.item.TrinketItem.Bonus bonus(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double amount, boolean percent, String text) {
+        return new nl.hospimc.item.TrinketItem.Bonus(attribute, amount, percent
+                ? net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                : net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE, text);
     }
 
     private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties props) {

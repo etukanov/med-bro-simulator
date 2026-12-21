@@ -503,7 +503,7 @@ public final class Calls {
             if (!byPlayer) return;
             if (entity.entityTags().contains(CHASER_TAG)) { chaserLoot(level, entity); return; }
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, (ServerPlayer) source.getEntity(),
-                    a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct);
+                    a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
             if (a != null && a.stage == Stage.FIGHT) a.kills++;
         });
 
@@ -534,8 +534,10 @@ public final class Calls {
     }
 
     /** A patient treated on a call: much better loot than a random mob in the wild. */
-    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int dungeonPct) {
-        float bonus = 1f + (mod.rewardPct + dungeonPct) / 100f;
+    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int dungeonPct, int triageLevel) {
+        float bonus = 1f + (mod.rewardPct + dungeonPct) / 100f + nl.hospimc.gear.Gear.callLootBonus(killer);
+        // A rare trinket a patient "forgot" (better ones on harder calls).
+        if (level.getRandom().nextFloat() < 0.02f * bonus) pop(level, e, nl.hospimc.gear.Gear.rollTrinket(level.getRandom(), Math.min(3, triageLevel)), 1);
         float notaChance = 0.30f * bonus * (isHuisarts(killer) ? 1f + HUISBEZOEK_NOTA_PCT / 100f : 1f);
         chance(level, e, notaChance, ModItems.ERELOONNOTA, 1, notaChance > 1f ? 2 : 1);
         chance(level, e, 0.12f * bonus, ModItems.CASUSVERSLAG, 1, 1);
@@ -566,6 +568,12 @@ public final class Calls {
         if (t.ordinal() >= Triage.ORANJE.ordinal() && t != Triage.ZWART && r.nextFloat() < 0.35f) pop(level, boss, ModItems.TRAINING_POSITION, 1);
         if (t == Triage.ROOD && r.nextFloat() < 0.20f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
         if (a.bossSpec().power >= 2) pop(level, boss, ModItems.DE_BORON, 2);
+        // Trinkets and backpacks: the boss always has something in its pockets on the harder calls.
+        float[] trinketChance = {0.5f, 0.7f, 0.9f, 1f, 1f};
+        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
+        if (t == Triage.ZWART) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, 4), 1);
+        if (t.ordinal() >= Triage.GEEL.ordinal() && r.nextFloat() < 0.15f) pop(level, boss, ModItems.ORGAANKOELBOX, 1);
+        if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) pop(level, boss, ModItems.MUG_RUGZAK, 1);
         if (a.offer.dungeon != null) {
             // The best loot in the game: ultimate weapons (each still only usable by its own class) and key items.
             List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.DOCTORS_BAG);
