@@ -314,16 +314,10 @@ Assuming about **3 hours of play per day** and an active player earning roughly 
 | Diensthoofd / Kringvoorzitter | 16000 | 21 h |
 | Professor | 30000 | 40 h (the long endgame) |
 
-Hospital XP comes only from studying, about 550 per member per hour:
+There is no hospital XP: hospital tiers, rooms, room levels and renaming cost **euros** (from the wallet of
+whoever clicks) plus items from the desk storage.
 
-| Hospital tier | Hospital XP | Team of 2 | Solo |
-|---|---|---|---|
-| Kliniek | 2000 | 2 h (day 1) | 3.5 h (day 2) |
-| Regionaal Ziekenhuis | 6000 | 5.5 h (day 2) | 11 h (day 4) |
-| Ziekenhuisnetwerk | 12000 | 11 h (day 4) | 22 h (day 7+) |
-| UZ | 20000 | 18 h (day 6) | 36 h (day 10+) |
-
-On top of the XP, every room of the current tier must be built and working before the next upgrade, rooms of
+Every room of the current tier must be built and working before the next upgrade, rooms of
 older tiers must be expanded to level II (the Praktijk rooms to level III for a UZ), each tier costs euros, and
 the last two tiers need a high-ranked member, so a UZ takes a long time. Facturation department can turn euros (from klevertjes and spare ores) into a few hundred XP per hour at most. Key items (Training Positions, RIZIV Numbers) come from rare mobs,
 good structures and PvP, and can slow a career down further.
@@ -497,14 +491,14 @@ The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbor
 whenever you stand inside your own hospital, stolen ones included. *Casusverslag* (case report): study it for
 40 XP. Call patients drop Ereloonnota's (30%), Casusverslagen (12%), klevertjes, bandages and ECTS; the
 mini-boss drops a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
-RIZIV Number. Extracting pays an **extraction bonus** in euros and hospital XP.
+RIZIV Number. Extracting pays an **extraction bonus** in euros.
 
 | Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
 |---|---|---|---|---|---|---|---|
-| Groen (non-urgent) | any | 150–300 | 8 | ×1.2 / ×1.2 | +2 | 2 notas, 1 verslag | €25, 10 hospital XP |
-| Geel (urgent) | Student | 250–450 | 12 | ×1.6 / ×1.5 | +5 | 4 notas, 2 verslagen | €60, 25 hospital XP |
-| Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×2.4 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120, 50 hospital XP |
-| Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×3.5 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250, 100 hospital XP |
+| Groen (non-urgent) | any | 150–300 | 8 | ×1.2 / ×1.2 | +2 | 2 notas, 1 verslag | €25 |
+| Geel (urgent) | Student | 250–450 | 12 | ×1.6 / ×1.5 | +5 | 4 notas, 2 verslagen | €60 |
+| Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×2.4 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
+| Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×3.5 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
 
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra team
 member, armor toughness, and from Oranje up permanent Resistance I.
@@ -571,6 +565,9 @@ if they didn't die during the shift.
 
 ## Your hospital
 
+Opening your own praktijk is for **tier 5** doctors (specialist or huisarts; config `minTierToOpenPraktijk`).
+Every tier can work in a hospital after an invite from its owner (see Members below).
+
 Craft a **Reception Desk**: 3 White Wool on top, Planks – Bandage – Planks in the middle, 3 Planks at
 the bottom. Place it and **right-click** it: *"Do you want to open your own praktijk?"* Say yes and the desk is
 **bound to you** and your hospital opens:
@@ -588,29 +585,40 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
   whole storage inside. Place it somewhere else and the same hospital reopens there: tier, rooms and their levels,
-  staff, hospital XP, name and storage all come along. (Move your room blocks inside the new border afterwards.)
+  staff, name and storage all come along. (Move your room blocks inside the new border afterwards.)
   The hospital data belongs to the owner, not the block, so even a lost desk never deletes the hospital: the owner
   right-clicks any new desk and chooses to reopen it there.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, click the hospital
 info icon (top left) in the desk menu: an anvil screen opens where you type the new name, then click the
-result to pay **100 hospital XP**. Renaming never costs XP you need for your current tier. The tier is
+result to pay **€150** from your wallet. The tier is
 always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 
 **Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
 (click it to rename), seven rooms and the tier upgrade. The second row has four more rooms, Security,
 the staff overview and the *Show base border* button. The 36 slots below are **shared storage** that every
-member sees; everything is paid from there. Members earn **hospital XP** by studying at a Study Desk.
+member sees; everything is paid from there. It only takes **hospital-upgrade items** (whatever a tier, room, room
+level, staff member or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
+loot still land there, but you can't put other stuff back. For everything else, build an **Archiefkast**.
+
+### Archiefkast (Centraal Archief)
+
+Big shared storage for the hospital: **180 slots** in 4 drawers of 45 (more than three double chests).
+Recipe: Iron Ingot, Chest, Iron / Chest, Patient File, Chest / Iron, Chest, Iron. Place it inside your hospital; it is
+bound to that hospital and only members (and operators, per the config) can open or break it. The bottom row flips
+between the drawers ("1987–1994" up to "Nog in te scannen"), and the hopper button merges and sorts everything.
+Shift-clicking fills the other drawers once the open one is full. Breaking it packs all contents into the item,
+shulker-box style, so you can move it. Archives don't go inside archives, shulker boxes or bundles.
 
 ### Hospital tiers
 
-| Tier | Hospital XP | Cost (euros from the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
-|---|---|---|---|---|---|---|
-| Praktijk | — | — | — | 25×25 | 2 | Pharmacy, Waiting Room |
-| Kliniek | 2000 | €500, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department; level II of Praktijk rooms |
-| Regionaal Ziekenhuis | 6000 | €2.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology, Pathology |
-| Ziekenhuisnetwerk | 12000 | €5.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 7 | Lecture Hall, Helipad, +5% study XP |
-| UZ | 20000 | €12.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 9 | +10% study XP for all members; the top tier |
+| Tier | Cost (euros from the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
+|---|---|---|---|---|---|
+| Praktijk | — | — | 25×25 | 2 | Pharmacy, Waiting Room |
+| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department; level II of Praktijk rooms |
+| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology, Pathology |
+| Ziekenhuisnetwerk | €9.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 7 | Lecture Hall, Helipad, +5% study XP |
+| UZ | €20.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 9 | +10% study XP for all members; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 
@@ -661,7 +669,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
 | Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
-| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member has wachtdienst: +50% XP per kill (15) and +5 hospital XP each (Spoedarts at level II) |
+| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member has wachtdienst: +50% XP per kill (15) (Spoedarts at level II) |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
@@ -899,8 +907,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/medbro top`: leaderboard
 * `/medbro menu`: open Het Dossier (same as the Y key)
 * `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `leave`, `info`: see Your hospital
-* Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>` (career XP only, no hospital XP),
-  `/medbro admin addhospitalxp <player> <xp>` (adds hospital XP to the hospital that player owns or belongs to; negative removes),
+* Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties)
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls

@@ -178,5 +178,6 @@
   "item.hospimc.ultrasound_probe": "Ultrasound Probe",
   "item.hospimc.pacs_mouse": "PACS Mouse",
   "item.hospimc.rectal_thermometer": "Rectal Thermometer",
-  "item.hospimc.coffee_thermos": "House-call Coffee Thermos"
+  "item.hospimc.coffee_thermos": "House-call Coffee Thermos",
+  "block.hospimc.archiefkast": "Archiefkast"
 }

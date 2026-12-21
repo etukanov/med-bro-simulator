@@ -109,7 +109,7 @@ public final class Dossier {
                 t("Invite colleagues with /medbro hospital invite <player>.", ChatFormatting.GRAY));
         PanelData.Tile tile = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK),
                 t(reopen ? "Reopen " + Hospital.name(mine) + " here?" : "Do you want to open your own praktijk?"),
-                why != null ? t(why) : reopen ? t("Your hospital has no desk right now. This one will do: tier, rooms, staff and XP come along.")
+                why != null ? t(why) : reopen ? t("Your hospital has no desk right now. This one will do: tier, rooms and staff come along.")
                         : t("Start with one plaster and a coffee machine that's broken. The rest is up to you, dokter."),
                 why == null ? t("Unbound desk") : t("✖ Can't open here"), why == null ? YELLOW : RED, why == null, false, "", tip);
         List<PanelData.Button> buttons = List.of(
@@ -566,7 +566,7 @@ public final class Dossier {
         for (Hospital.Tier tt : tiers) {
             List<Component> tip = new ArrayList<>();
             tip.add(t(tt.prefix, ChatFormatting.LIGHT_PURPLE));
-            tip.add(t("Hospital XP: " + tt.hospitalXp + " · staff " + tt.maxStaff + " · +" + tt.extraRadius + " base radius", ChatFormatting.GRAY));
+            tip.add(t((tt.euros > 0 ? nl.hospimc.career.Wallet.format(tt.euros) + " · " : "") + "staff " + tt.maxStaff + " · +" + tt.extraRadius + " base radius", ChatFormatting.GRAY));
             if (tt.minRankTier > 0) tip.add(t("Needs a member of rank tier " + tt.minRankTier + (tt == Hospital.Tier.UZ ? " (Professor)" : " (Diensthoofd / Kringvoorzitter)"),
                     Hospital.topMemberTier(owner, p) >= tt.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             for (Room rr : Room.values()) {
@@ -672,6 +672,7 @@ public final class Dossier {
         }
         List<PanelData.Button> buttons = new ArrayList<>();
         buttons.add(new PanelData.Button("!storage", t("📦 Storage"), desk, List.of(t("The shared desk storage. Upgrades are paid from it."),
+                t("Only hospital-upgrade items fit. The rest goes in an Archiefkast.", ChatFormatting.GRAY),
                 desk ? t("▶ Open", ChatFormatting.YELLOW) : t("Open it at the Reception Desk.", ChatFormatting.RED))));
         String secWhy = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(owner, Hospital.Staff.SECURITY, storage);
         boolean hired = Hospital.hasStaff(owner, Hospital.Staff.SECURITY);
@@ -680,13 +681,13 @@ public final class Dossier {
                         hired ? t("✔ Hired", ChatFormatting.GREEN) : secWhy != null ? t("✖ " + secWhy, ChatFormatting.RED)
                                 : desk ? t("▶ Click to hire", ChatFormatting.YELLOW) : t("Hire at the Reception Desk.", ChatFormatting.YELLOW))));
         buttons.add(new PanelData.Button("!border", t("📏 Border"), true, List.of(t("Shows the base border with particles for 30 seconds."))));
-        String renWhy = Hospital.renameBlocker(owner);
+        String renWhy = Hospital.renameBlocker(p, owner);
         buttons.add(new PanelData.Button("!rename", t("✏ Rename"), desk && renWhy == null,
-                List.of(t("Costs " + Hospital.RENAME_COST + " hospital XP."), renWhy != null ? t("✖ " + renWhy, ChatFormatting.RED)
+                List.of(t("Costs " + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + " from your wallet."), renWhy != null ? t("✖ " + renWhy, ChatFormatting.RED)
                         : desk ? t("▶ Click to rename", ChatFormatting.YELLOW) : t("Rename at the Reception Desk.", ChatFormatting.YELLOW))));
         int r = Claims.radius(owner);
         Component hint = t("🏥 " + Hospital.name(owner), ChatFormatting.AQUA)
-                .append(t("  ·  " + Rooms.hospitalXp(owner) + " hospital XP  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
+                .append(t("  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
                         + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
         Component footer = desk ? t("Euros come from your wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "), items from the desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");

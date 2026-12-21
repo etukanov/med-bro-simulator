@@ -292,6 +292,8 @@ public final class ModItems {
     public static final Item SPOEDBORD = blockItem(ModBlocks.SPOEDBORD, Rarity.UNCOMMON);
     public static final Item AUTOPSY_TABLE = blockItem(ModBlocks.AUTOPSY_TABLE, Rarity.RARE);
     public static final Item IV_POLE = blockItem(ModBlocks.IV_POLE, Rarity.UNCOMMON);
+    public static final Item ARCHIEFKAST = register("archiefkast", p -> new nl.hospimc.item.ArchiveItem(ModBlocks.ARCHIEFKAST, p),
+            new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.RARE).stacksTo(1));
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);
