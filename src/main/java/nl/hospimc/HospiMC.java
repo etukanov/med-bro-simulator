@@ -51,6 +51,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
+        nl.hospimc.map.MapSync.init();
         PvpRules.init();
         nl.hospimc.world.PotionBan.init();
 
@@ -70,6 +71,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Exams.clear();
             nl.hospimc.world.OnCall.clear();
             nl.hospimc.world.Calls.clear();
+            nl.hospimc.map.MapSync.clear();
             nl.hospimc.world.Ambulance.clear();
             nl.hospimc.world.Calls.setServer(null);
             Claims.setServer(null);
@@ -91,6 +93,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.OnCall.tick(server);
             nl.hospimc.world.Calls.tick(server);
             nl.hospimc.world.Calls.tickHome(server);
+            nl.hospimc.map.MapSync.tick(server);
             nl.hospimc.world.Ambulance.tick(server);
             nl.hospimc.world.Pandemic.tick(server);
             nl.hospimc.world.Hud.tick(server);

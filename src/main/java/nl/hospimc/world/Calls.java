@@ -374,6 +374,21 @@ public final class Calls {
 
     public static boolean hasCall(UUID hospital) { return CALLS.containsKey(hospital); }
 
+    /** A running call as the minimap sees it: where the zone is, how big, and who is on it. */
+    public record MapCall(UUID hospital, String label, BlockPos zone, net.minecraft.resources.ResourceKey<Level> dim, int radius,
+                          int color, Stage stage, Set<UUID> party) {}
+
+    /** Every running call, for the minimap. */
+    public static List<MapCall> mapCalls() {
+        List<MapCall> out = new ArrayList<>();
+        for (Active a : CALLS.values()) {
+            net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
+            String label = a.offer.dungeon != null ? a.offer.dungeon.displayName + " (Code Zwart)" : a.offer.triage.displayName + " call: " + a.offer.modifier.displayName;
+            out.add(new MapCall(a.hospital, label, a.zone, a.dim, a.radius(), rgb == null ? 0xFFFFFF : rgb.getValue(), a.stage, Set.copyOf(a.party)));
+        }
+        return out;
+    }
+
     /** Why p can't take this call right now, or null. */
     public static String takeBlocker(ServerPlayer p, Offer o) {
         UUID h = Claims.hospitalOf(p);
