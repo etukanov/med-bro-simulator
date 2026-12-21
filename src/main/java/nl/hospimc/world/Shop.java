@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.item.Medication;
 import nl.hospimc.registry.ModItems;
 
 import java.util.HashMap;
@@ -27,7 +28,7 @@ import java.util.function.Supplier;
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per 20 minutes (one Minecraft day), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
- * Pharmacy: consumables (no XP value) for euros, without a limit.
+ * Pharmacy: consumables and medication (no XP value) for euros, without a limit.
  */
 public final class Shop {
     public static final int DAILY_LIMIT = 8;
@@ -53,12 +54,27 @@ public final class Shop {
     }
 
     private static Offer offer(Supplier<Item> item, int count, int euros) { return new Offer(item, count, euros, List.of()); }
+    private static Offer med(Medication m, int count, int euros) { return offer(m::item, count, euros); }
 
     public static final List<Offer> PHARMACY = List.of(
             offer(() -> ModItems.COFFEE, 2, 3),
             offer(() -> ModItems.HOSPITAL_BADGE, 8, 6),
             offer(() -> ModItems.DE_BORON, 2, 10),
-            offer(() -> ModItems.SURGICAL_SCISSORS, 4, 16));
+            offer(() -> ModItems.SURGICAL_SCISSORS, 4, 16),
+            // Medication (replaces potions). Vervallen Dafalgan is never sold: only witches still have it.
+            med(Medication.DAFALGAN, 2, 8),
+            med(Medication.PERFUSIE, 1, 12),
+            med(Medication.RILATINE, 1, 10),
+            med(Medication.TESTOSTERON, 1, 14),
+            med(Medication.IMODIUM, 1, 10),
+            med(Medication.VENTOLIN, 1, 8),
+            med(Medication.OOGDRUPPELS, 1, 6),
+            med(Medication.PLACEBO, 1, 15),
+            med(Medication.CAFEINE, 1, 8),
+            med(Medication.VALIUM, 1, 8),
+            med(Medication.XANAX, 2, 12),
+            med(Medication.STATINES, 2, 12),
+            med(Medication.LAVEMENT, 1, 15));
 
     public static final List<Offer> FACTURATIE = List.of(
             offer(() -> ModItems.BANDAGE, 4, 10),
