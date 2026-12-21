@@ -25,12 +25,12 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * /medbro            info: your class and XP, your hospital and its XP
+ * /medbro            info: your class and XP, and your hospital
  * /medbro instrument get your rank's instruments again (cooldown)
  * /medbro top        leaderboard of online players
  * /medbro hud        toggle the rank bar
  * /medbro menu       Het Dossier (Y key); /medbro hospital ... the hospital menu (U key), invites and members
- (exams: Study Desk menu; upgrades, storage and vaccines: Reception Desk menu)
+ (exams: Study Desk menu; upgrades, storage: Reception Desk menu; vaccines: Lab Bench)
  * /medbro admin ...  setrank / addxp / drop / pandemic / nightshift (operators)
  */
 public final class CareerCommand {

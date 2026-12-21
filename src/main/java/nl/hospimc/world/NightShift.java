@@ -33,14 +33,15 @@ public final class NightShift {
 
     private NightShift() {}
 
+    public static void clear() { active = false; wasDark = null; KILLS.clear(); DIED.clear(); }
+
     public static boolean isActive() { return active; }
 
     public static void tick(MinecraftServer server) {
-        if (!Config.get().nightShiftEnabled) return;
         ServerLevel level = server.overworld();
         boolean dark = level.isDarkOutside();
         if (wasDark == null) wasDark = dark;
-        if (dark && !wasDark) start(server);
+        if (dark && !wasDark && !active && Config.get().nightShiftEnabled) start(server);
         if (!dark && wasDark) end(server);
         wasDark = dark;
         if (active && server.getTickCount() % (20 * 30) == 0) spawnWave(server);
@@ -74,12 +75,13 @@ public final class NightShift {
     private static void spawnWave(MinecraftServer server) {
         ServerLevel level = server.overworld();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            GlobalPos core = Claims.coreOf(p.getUUID());
+            UUID hospital = Claims.hospitalOf(p);
+            GlobalPos core = hospital == null ? null : Claims.coreOf(hospital);
             if (core == null || !core.dimension().equals(level.dimension()) || p.level() != level) continue;
             if (p.blockPosition().distSqr(core.pos()) > 64 * 64 || p.isSpectator()) continue;
             int existing = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48), m -> m.entityTags().contains(TAG)).size();
             int tier = Career.rank(p).tier;
-            int r = Claims.radius(p.getUUID());
+            int r = Claims.radius(hospital);
             for (int i = existing; i < Math.min(8, existing + 2 + tier / 2); i++) {
                 BlockPos pos = Spawning.surfaceNear(level, core.pos(), r + 4, r + 14);
                 if (pos == null) continue;

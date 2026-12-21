@@ -34,10 +34,10 @@ public final class Weapons {
         return s;
     }
 
-    /** Living entities near the player that are not the player and not on the player's team. */
+    /** Living entities near the player that they may hurt: no teammates, and no players at all while PvP is off. */
     static List<LivingEntity> enemiesNear(ServerLevel level, ServerPlayer p, double radius) {
         return level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(radius),
-                e -> e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof Player pl && (pl.isSpectator() || pl.isCreative())));
+                e -> e.isAlive() && ClassKit.mayHurt(p, e) && !(e instanceof Player pl && (pl.isSpectator() || pl.isCreative())));
     }
 
     /** The player plus teammates nearby (hospital colleagues or vanilla /team). */
@@ -411,8 +411,8 @@ public final class Weapons {
                 target.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 0), doctor);
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1, target.getZ(), 8, 0.3, 0.5, 0.3, 0);
                 if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("📝 Dr. " + doctor.getPlainTextName() + " prescribed you a brisk walk.").withStyle(ChatFormatting.GREEN));
-            } else {
-                if (ClassKit.mayHurt(doctor, target)) ClassKit.bonusDamage(level, doctor, target, 2f);
+            } else if (ClassKit.mayHurt(doctor, target)) {
+                ClassKit.bonusDamage(level, doctor, target, 2f);
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0), doctor);
                 target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 160, 1), doctor);
                 level.sendParticles(ParticleTypes.ANGRY_VILLAGER, target.getX(), target.getY() + 1, target.getZ(), 4, 0.3, 0.5, 0.3, 0);

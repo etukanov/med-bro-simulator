@@ -59,7 +59,7 @@ public class StudyMenu extends ButtonMenu {
         info.add(Component.empty());
         info.add(line("Put XP items in the slots above.", ChatFormatting.DARK_AQUA));
         info.add(line("When you close this menu they are", ChatFormatting.DARK_AQUA));
-        info.add(line("added to your XP and your hospital's XP.", ChatFormatting.DARK_AQUA));
+        info.add(line("added to your XP.", ChatFormatting.DARK_AQUA));
         info.add(line("Other items are given back.", ChatFormatting.DARK_AQUA));
         icons.setItem(0, icon(Items.WRITABLE_BOOK, Component.literal("📚 Study").withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 1; i < 9; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));

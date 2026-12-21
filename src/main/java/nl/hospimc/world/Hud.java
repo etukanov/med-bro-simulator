@@ -31,6 +31,9 @@ public final class Hud {
         return on;
     }
 
+    /** Server stopped: forget everything that belonged to that world. */
+    public static void clear() { BARS.values().forEach(ServerBossEvent::removeAllPlayers); BARS.clear(); HIDDEN.clear(); }
+
     public static void remove(ServerPlayer p) {
         ServerBossEvent bar = BARS.remove(p.getUUID());
         if (bar != null) bar.removeAllPlayers();

@@ -192,6 +192,11 @@ public final class Phd {
      * "Dr." (and "Prof. Dr." for professors) in front of the player's name in chat, the tab list and above their head,
      * through a scoreboard team. Players in another (vanilla) team keep that one.
      */
+    /** The "Dr." and "Prof. Dr." nametag teams: titles only, their members are not allies. */
+    public static boolean isTitleTeam(net.minecraft.world.scores.Team team) {
+        return team != null && (team.getName().equals(TEAM_DR) || team.getName().equals(TEAM_PROF));
+    }
+
     public static void updateTitle(ServerPlayer p) {
         MinecraftServer server = p.level().getServer();
         Scoreboard sb = server.getScoreboard();

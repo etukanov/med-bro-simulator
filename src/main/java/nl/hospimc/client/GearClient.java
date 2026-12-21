@@ -1,5 +1,6 @@
 package nl.hospimc.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -15,7 +16,7 @@ public class GearClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        BACKPACK_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.backpack", 66 /* GLFW_KEY_B */, CATEGORY));
+        BACKPACK_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.open_backpack", InputConstants.KEY_B, CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (BACKPACK_KEY.consumeClick()) {
                 if (mc.player != null && mc.gui.screen() == null && ClientPlayNetworking.canSend(Gear.OpenBackpack.TYPE)) {

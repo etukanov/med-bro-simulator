@@ -57,7 +57,7 @@ public final class PvpRules {
                     && victim.level() instanceof ServerLevel bl && !BORON_HIT.get()) {
                 var book = source.getDirectEntity();
                 book.removeTag(nl.hospimc.item.DeBoronItem.TAG);
-                if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
+                if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
                 BORON_HIT.set(true);
                 try {
                     victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), nl.hospimc.item.DeBoronItem.DAMAGE);
@@ -80,7 +80,7 @@ public final class PvpRules {
                 boolean scissors = proj.entityTags().contains(nl.hospimc.item.ScissorsItem.TAG);
                 if (scissors) {
                     proj.removeTag(nl.hospimc.item.ScissorsItem.TAG);
-                    if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
+                    if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
                     BORON_HIT.set(true);
                     try {
                         victim.setInvulnerableTime(0);   // all three blades of a fan can land
@@ -93,7 +93,7 @@ public final class PvpRules {
                 }
                 if (badge || blade) {
                     proj.removeTag(badge ? nl.hospimc.item.BadgeItem.TAG : nl.hospimc.item.Weapons.Scalpel.TAG);
-                    if (victim instanceof ServerPlayer && source.getEntity() instanceof ServerPlayer && victim != source.getEntity() && !Config.get().pvpEnabled) return false;
+                    if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
                     BORON_HIT.set(true);
                     try {
                         victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), badge ? 3f : 6f);
@@ -159,7 +159,7 @@ public final class PvpRules {
                 Career.give(p, new ItemStack(ModItems.BANDAGE, 4));
                 Guide.give(p);
                 p.sendSystemMessage(Component.literal("━━━ Welcome to Med-bro Simulator ━━━").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
-                p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Craft a Reception Desk (wool, bandage, planks) and place it: that is your hospital.").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Any tier can join a hospital: ask its owner for an invite. From tier 5 (specialist or huisarts) you can open your own praktijk at a Reception Desk.").withStyle(ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal("Gather resources in the world (chests, mobs, patients, supply crates) and study them at a Study Desk (book + planks) for XP.").withStyle(ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Read the Med-bro Simulator Encyclopedia in your inventory (lost it? /medbro guide).").withStyle(ChatFormatting.GRAY));
             }
