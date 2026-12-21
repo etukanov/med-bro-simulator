@@ -53,6 +53,9 @@ public abstract class MedicalWeapon extends Item {
     /** Right-click ability. Return true if it was used (starts the cooldown). Runs on the server only. */
     protected boolean ability(ServerLevel level, ServerPlayer player, ItemStack stack) { return false; }
 
+    /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
+    protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
+
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         super.hurtEnemy(stack, target, attacker);
@@ -70,8 +73,10 @@ public abstract class MedicalWeapon extends Item {
                 denyMessage(sp);
                 return InteractionResult.FAIL;
             }
+            boolean sneaking = sp.isShiftKeyDown();
             if (ability(sl, sp, stack)) {
-                sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? abilityCooldown * 3 / 4 : abilityCooldown);
+                int cd = cooldownTicks(sp, stack, sneaking);
+                if (cd > 0) sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? cd * 3 / 4 : cd);
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.FAIL;

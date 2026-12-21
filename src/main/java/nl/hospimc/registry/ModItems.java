@@ -80,6 +80,11 @@ public final class ModItems {
     public static final Item MRI_MAGNET = nl.hospimc.item.GearTier.set(weapon("mri_magnet", Weapons.MriMagnet::new, ToolMaterial.NETHERITE, 4f, -3.0f, Rarity.EPIC), nl.hospimc.item.GearTier.LEGENDARY);
     /** Only used as the thrown prescription's look. */
     public static final Item PRESCRIPTION = hidden("prescription", p -> new nl.hospimc.item.KeyItem(p, "The note thrown by the Huisarts' Prescription Pad. It does nothing on its own."));
+    // ── Final-class additions: Anesthesist, Internist and Radioloog ──
+    public static final Item LARYNGOSCOPE = weapon("laryngoscope", Weapons.Laryngoscope::new, ToolMaterial.DIAMOND, 3f, -2.6f, Rarity.EPIC);
+    public static final Item XRAY_GUN = weapon("xray_gun", Weapons.XrayGun::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.EPIC);
+    public static final Item PROPOFOL_PUMP = nl.hospimc.item.GearTier.set(weapon("propofol_pump", Weapons.PropofolPump::new, ToolMaterial.NETHERITE, 5f, -2.9f, Rarity.EPIC), nl.hospimc.item.GearTier.LEGENDARY);
+    public static final Item TRANSFUSION_BAG = nl.hospimc.item.GearTier.set(weapon("transfusion_bag", Weapons.TransfusionBag::new, ToolMaterial.NETHERITE, 3f, -2.4f, Rarity.EPIC), nl.hospimc.item.GearTier.LEGENDARY);
     public static final Item DOCTORS_BAG = weapon("doctors_bag", Weapons.DoctorsBag::new, ToolMaterial.NETHERITE, 3.5f, -2.8f, Rarity.EPIC);
 
     // ── Armor ──
@@ -101,6 +106,8 @@ public final class ModItems {
             10, SoundEvents.ARMOR_EQUIP_LEATHER, 2f, 0.1f, TagKey.create(Registries.ITEM, HospiMC.id("repairs_specialist")),
             ResourceKey.create(EquipmentAssets.ROOT_ID, HospiMC.id("consultant")));
     public static final ArmorMaterial HUISARTS_MATERIAL = material(33, 3, 8, 6, 3, 10, 2f, "repairs_specialist", "huisarts");
+    public static final ArmorMaterial ANESTHESIA_MATERIAL = material(33, 3, 8, 6, 3, 10, 2f, "repairs_specialist", "anesthesia");
+    public static final ArmorMaterial RADIOLOGY_MATERIAL = material(33, 3, 8, 6, 3, 10, 2f, "repairs_specialist", "radiology");
 
     // Aspirant: hoodie, jeans and a student pass
     public static final Item HOODIE = armor("hoodie", CASUAL_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON, "Aspirant wear");
@@ -148,6 +155,14 @@ public final class ModItems {
     public static final Item HUISARTS_CARDIGAN = armor("huisarts_cardigan", HUISARTS_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, HUISARTS_LINES());
     public static final Item HUISARTS_CORDUROYS = armor("huisarts_corduroys", HUISARTS_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, HUISARTS_LINES());
     public static final Item HUISARTS_BOOTS = armor("huisarts_boots", HUISARTS_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, HUISARTS_LINES());
+    public static final Item ANESTHESIA_CAP = armor("anesthesia_cap", ANESTHESIA_MATERIAL, ArmorType.HELMET, Rarity.EPIC, ANESTHESIA_LINES());
+    public static final Item ANESTHESIA_TOP = armor("anesthesia_top", ANESTHESIA_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, ANESTHESIA_LINES());
+    public static final Item ANESTHESIA_TROUSERS = armor("anesthesia_trousers", ANESTHESIA_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, ANESTHESIA_LINES());
+    public static final Item ANESTHESIA_CROCS = armor("anesthesia_crocs", ANESTHESIA_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, ANESTHESIA_LINES());
+    public static final Item LEAD_GLASSES = armor("lead_glasses", RADIOLOGY_MATERIAL, ArmorType.HELMET, Rarity.EPIC, RADIOLOGY_LINES());
+    public static final Item LEAD_APRON = armor("lead_apron", RADIOLOGY_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, RADIOLOGY_LINES());
+    public static final Item LEAD_SKIRT = armor("lead_skirt", RADIOLOGY_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, RADIOLOGY_LINES());
+    public static final Item DARKROOM_SLIPPERS = armor("darkroom_slippers", RADIOLOGY_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, RADIOLOGY_LINES());
 
     // ── Drinks ──
     public static final Item COFFEE = register("coffee", nl.hospimc.item.CoffeeItem::new, new Item.Properties().stacksTo(16)
@@ -291,6 +306,8 @@ public final class ModItems {
     private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
     private static String[] CONSULTANT_LINES() { return new String[]{"Medicine consultant set", "Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
     private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
+    private static String[] ANESTHESIA_LINES() { return new String[]{"Anesthesia set", "Full set (bruiser): +2 hearts, Resistance I, immune to slowness and weakness", "Only the Anesthesist can wear this"}; }
+    private static String[] RADIOLOGY_LINES() { return new String[]{"Lead apron set", "Full set (ranged): Night Vision, Speed I, X-ray beams +3 damage", "Only the Radioloog can wear this"}; }
 
     /** Shield stats: block delay (s), axe-stun scale, blocking angle for any damage and for projectiles (degrees). */
     private static net.minecraft.world.item.component.BlocksAttacks shield(net.minecraft.core.HolderLookup.Provider look,

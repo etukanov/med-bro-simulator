@@ -29,6 +29,8 @@ public final class ArmorSets {
     private static List<Item> surgeon() { return List.of(ModItems.SURGEON_LOUPES, ModItems.SURGEON_GOWN, ModItems.SURGEON_TROUSERS, ModItems.SURGEON_SHOES); }
     private static List<Item> consultant() { return List.of(ModItems.CONSULTANT_GLASSES, ModItems.CONSULTANT_JACKET, ModItems.CONSULTANT_TROUSERS, ModItems.CONSULTANT_SHOES); }
     private static List<Item> huisarts() { return List.of(ModItems.HUISARTS_CAP, ModItems.HUISARTS_CARDIGAN, ModItems.HUISARTS_CORDUROYS, ModItems.HUISARTS_BOOTS); }
+    private static List<Item> anesthesia() { return List.of(ModItems.ANESTHESIA_CAP, ModItems.ANESTHESIA_TOP, ModItems.ANESTHESIA_TROUSERS, ModItems.ANESTHESIA_CROCS); }
+    private static List<Item> radiology() { return List.of(ModItems.LEAD_GLASSES, ModItems.LEAD_APRON, ModItems.LEAD_SKIRT, ModItems.DARKROOM_SLIPPERS); }
     private static List<Item> scrubs() { return List.of(ModItems.SCRUB_CAP, ModItems.SCRUB_TOP, ModItems.SCRUB_PANTS, ModItems.SCRUB_SHOES); }
 
     /** Which ranks may wear an item; null = anyone. */
@@ -36,6 +38,8 @@ public final class ArmorSets {
         if (surgeon().contains(item)) return Set.of(Rank.SPECIALIST_HEELKUNDE);
         if (consultant().contains(item)) return Set.of(Rank.SPECIALIST_INTERNE);
         if (huisarts().contains(item)) return Set.of(Rank.HUISARTS);
+        if (anesthesia().contains(item)) return Set.of(Rank.SPECIALIST_ANESTHESIE);
+        if (radiology().contains(item)) return Set.of(Rank.SPECIALIST_RADIOLOGIE);
         return null;
     }
 
@@ -51,6 +55,10 @@ public final class ArmorSets {
     /** Huisarts set: +3 damage when hitting from behind. */
     public static boolean huisartsSet(ServerPlayer p) { return wearsAll(p, huisarts()); }
 
+    /** Lead apron set: X-ray beams +3 damage. */
+    public static boolean radioloogSet(ServerPlayer p) { return wearsAll(p, radiology()); }
+
+    private static final net.minecraft.resources.Identifier ANESTHESIA_HP = nl.hospimc.HospiMC.id("anesthesia_set_health");
     private static final net.minecraft.resources.Identifier CONSULTANT_HP = nl.hospimc.HospiMC.id("consultant_set_health");
 
     /** Badge + White Coat + Hospital Clogs: +10% study XP. */
@@ -87,6 +95,21 @@ public final class ArmorSets {
             if (wearsAll(p, huisarts())) {
                 buff(p, MobEffects.SPEED, 1);
                 buff(p, MobEffects.JUMP_BOOST, 0);
+            }
+            if (wearsAll(p, anesthesia())) {
+                if (hp != null) hp.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ANESTHESIA_HP, 4.0,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+                buff(p, MobEffects.RESISTANCE, 0);
+                p.removeEffect(MobEffects.SLOWNESS);
+                p.removeEffect(MobEffects.WEAKNESS);
+            }
+            else if (hp != null && hp.getModifier(ANESTHESIA_HP) != null) {
+                hp.removeModifier(ANESTHESIA_HP);
+                if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+            }
+            if (wearsAll(p, radiology())) {
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));
+                buff(p, MobEffects.SPEED, 0);
             }
         }
     }
