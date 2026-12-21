@@ -310,16 +310,43 @@ public final class ModItems {
             FabricCreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.hospimc"))
                     .icon(() -> new ItemStack(STETHOSCOPE))
-                    .displayItems((params, out) -> ALL.stream().filter(i -> !isGear(i)).forEach(out::accept))
+                    .displayItems((params, out) -> ALL.stream().filter(i -> !isGear(i))
+                            .sorted(java.util.Comparator.comparingInt(ModItems::mainOrder).thenComparing(nl.hospimc.item.GearTier::of)).forEach(out::accept))
                     .build());
 
-    /** "Gear" tab: every instrument (weapon), shield and wearable, so the main tab keeps the loot, blocks and key items. */
-    public static final CreativeModeTab GEAR_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HospiMC.id("gear"),
+    /**
+     * "Gear" tab: every instrument (weapon), shield and wearable, so the main tab keeps the loot, blocks and key items.
+     * Fabric puts mod tabs in alphabetical order of their id, so this id has to sort after "main".
+     */
+    public static final CreativeModeTab GEAR_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HospiMC.id("main_gear"),
             FabricCreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.hospimc.gear"))
                     .icon(() -> new ItemStack(SCALPEL))
-                    .displayItems((params, out) -> ALL.stream().filter(ModItems::isGear).forEach(out::accept))
+                    .displayItems((params, out) -> ALL.stream().filter(ModItems::isGear)
+                            .sorted(java.util.Comparator.comparing(ModItems::gearType).thenComparing(nl.hospimc.item.GearTier::of)).forEach(out::accept))
                     .build());
+
+    /** Sections of the gear tab, in display order. Within a section items go from Common to Legendary. */
+    public enum GearType { ARMOR, WEAPON, SHIELD, THROWABLE, TRINKET, BACKPACK }
+
+    public static GearType gearType(Item item) {
+        if (item instanceof nl.hospimc.item.TrinketItem) return GearType.TRINKET;
+        if (item instanceof nl.hospimc.item.BackpackItem) return GearType.BACKPACK;
+        if (item instanceof nl.hospimc.item.DeBoronItem || item instanceof nl.hospimc.item.BadgeItem
+                || item instanceof nl.hospimc.item.ScissorsItem) return GearType.THROWABLE;
+        if (item.components().has(DataComponents.BLOCKS_ATTACKS)) return GearType.SHIELD;
+        if (item instanceof nl.hospimc.item.MedicalWeapon || item.components().has(DataComponents.WEAPON)) return GearType.WEAPON;
+        return GearType.ARMOR;
+    }
+
+    /** Sections of the main tab: hospital blocks, key items and components, study items, medication, money and the rest. */
+    private static int mainOrder(Item item) {
+        if (item instanceof BlockItem) return 0;
+        if (item instanceof KeyItem) return 1;
+        if (item instanceof ResourceItem) return 2;
+        if (MEDICATION.contains(item)) return 3;
+        return 4;
+    }
 
     /** Weapons (sword stats), throwables, shields (block attacks) and anything you can wear. Read lazily, after components are bound. */
     public static boolean isGear(Item item) {
@@ -384,11 +411,11 @@ public final class ModItems {
 
     private static String[] SCRUBS_BONUS() { return new String[]{"Full set: XP items fly to you", "Student wear"}; }
     private static String[] COAT_BONUS() { return new String[]{"With White Coat + Name Badge + Hospital Clogs:", "+10% XP when studying"}; }
-    private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
+    private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): +6 hearts, Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
     private static String[] CONSULTANT_LINES() { return new String[]{"Medicine consultant set", "Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
-    private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
+    private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
     private static String[] ANESTHESIA_LINES() { return new String[]{"Anesthesia set", "Full set (bruiser): +2 hearts, Resistance I, immune to slowness and weakness", "Only the Anesthesist can wear this"}; }
-    private static String[] RADIOLOGY_LINES() { return new String[]{"Lead apron set", "Full set (ranged): Night Vision, Speed I, X-ray beams +3 damage", "Only the Radioloog can wear this"}; }
+    private static String[] RADIOLOGY_LINES() { return new String[]{"Lead apron set", "Full set (ranged): +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +3 damage", "Only the Radioloog can wear this"}; }
 
     /** Shield stats: block delay (s), axe-stun scale, blocking angle for any damage and for projectiles (degrees). */
     private static net.minecraft.world.item.component.BlocksAttacks shield(net.minecraft.core.HolderLookup.Provider look,

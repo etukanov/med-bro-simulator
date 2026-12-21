@@ -58,8 +58,50 @@ public final class ArmorSets {
     /** Lead apron set: X-ray beams +3 damage. */
     public static boolean radioloogSet(ServerPlayer p) { return wearsAll(p, radiology()); }
 
-    private static final net.minecraft.resources.Identifier ANESTHESIA_HP = nl.hospimc.HospiMC.id("anesthesia_set_health");
-    private static final net.minecraft.resources.Identifier CONSULTANT_HP = nl.hospimc.HospiMC.id("consultant_set_health");
+    /**
+     * The tier 5 sets, with the extra max health and Resistance that keep them about equal in a duel. The Chirurg, Radioloog
+     * and Huisarts got the most health because their armor and damage alone lost every fight against the two tanky sets.
+     */
+    private enum ClassSet {
+        SURGEON("surgeon_set_health", 12, false, ArmorSets::surgeon),
+        CONSULTANT("consultant_set_health", 6, true, ArmorSets::consultant),
+        ANESTHESIA("anesthesia_set_health", 4, true, ArmorSets::anesthesia),
+        RADIOLOGY("radiology_set_health", 12, true, ArmorSets::radiology),
+        HUISARTS("huisarts_set_health", 16, true, ArmorSets::huisarts);
+
+        final net.minecraft.resources.Identifier id;
+        final double health;
+        final boolean resistance;
+        final java.util.function.Supplier<List<Item>> items;
+
+        ClassSet(String id, double health, boolean resistance, java.util.function.Supplier<List<Item>> items) {
+            this.id = nl.hospimc.HospiMC.id(id);
+            this.health = health;
+            this.resistance = resistance;
+            this.items = items;
+        }
+    }
+
+    /**
+     * Puts the health and Resistance of the worn set on, and takes the others off. The modifier is saved with the player:
+     * otherwise you would log back in with your extra hearts empty.
+     */
+    private static void setStats(ServerPlayer p) {
+        var hp = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        for (ClassSet set : ClassSet.values()) {
+            boolean worn = wearsAll(p, set.items.get());
+            if (worn && set.resistance) buff(p, MobEffects.RESISTANCE, 0);
+            if (hp == null) continue;
+            var cur = hp.getModifier(set.id);
+            if (worn && (cur == null || cur.amount() != set.health)) {
+                hp.addOrReplacePermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(set.id, set.health,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            } else if (!worn && cur != null) {
+                hp.removeModifier(set.id);
+                if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+            }
+        }
+    }
 
     /** Badge + White Coat + Hospital Clogs: +10% study XP. */
     public static boolean wearsCoatSet(ServerPlayer p) {
@@ -79,33 +121,19 @@ public final class ArmorSets {
                 buff(p, MobEffects.STRENGTH, 0);
                 buff(p, MobEffects.HASTE, 1);
             }
-            var hp = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            setStats(p);
             if (wearsAll(p, consultant())) {
-                if (hp != null) hp.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(CONSULTANT_HP, 6.0,
-                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
-                buff(p, MobEffects.RESISTANCE, 0);
                 p.removeEffect(MobEffects.POISON);
                 p.removeEffect(ModEffects.BLEEDING);
                 p.removeEffect(ModEffects.INFECTION);
-            }
-            else if (hp != null && hp.getModifier(CONSULTANT_HP) != null) {
-                hp.removeModifier(CONSULTANT_HP);
-                if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
             }
             if (wearsAll(p, huisarts())) {
                 buff(p, MobEffects.SPEED, 1);
                 buff(p, MobEffects.JUMP_BOOST, 0);
             }
             if (wearsAll(p, anesthesia())) {
-                if (hp != null) hp.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ANESTHESIA_HP, 4.0,
-                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
-                buff(p, MobEffects.RESISTANCE, 0);
                 p.removeEffect(MobEffects.SLOWNESS);
                 p.removeEffect(MobEffects.WEAKNESS);
-            }
-            else if (hp != null && hp.getModifier(ANESTHESIA_HP) != null) {
-                hp.removeModifier(ANESTHESIA_HP);
-                if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
             }
             if (wearsAll(p, radiology())) {
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false, true));

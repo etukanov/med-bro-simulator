@@ -59,7 +59,7 @@ public class StudyMenu extends ButtonMenu {
         info.add(Component.empty());
         info.add(line("Put XP items in the slots above.", ChatFormatting.DARK_AQUA));
         info.add(line("When you close this menu they are", ChatFormatting.DARK_AQUA));
-        info.add(line("added to your XP and your hospital's XP.", ChatFormatting.DARK_AQUA));
+        info.add(line("added to your XP.", ChatFormatting.DARK_AQUA));
         info.add(line("Other items are given back.", ChatFormatting.DARK_AQUA));
         icons.setItem(0, icon(Items.WRITABLE_BOOK, Component.literal("📚 Study").withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 1; i < 9; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
@@ -132,7 +132,7 @@ public class StudyMenu extends ButtonMenu {
     protected void onButton(int column, ServerPlayer player) {
         if (column == 1) {
             player.closeContainer(); // banks the items first (see removed)
-            nl.hospimc.career.Phd.deskAction(player);
+            nl.hospimc.ui.Dossier.askPhd(player, () -> stillValid(player));
             return;
         }
         if (column == 2) {
@@ -143,13 +143,13 @@ public class StudyMenu extends ButtonMenu {
         if (column >= 0 && column < 9 && switchColumns[column] != null) {
             Rank target = switchColumns[column];
             player.closeContainer();
-            Career.switchClass(player, target);
+            nl.hospimc.ui.Dossier.askSwitch(player, target, () -> stillValid(player));
             return;
         }
         Rank r = column < examColumns.size() ? examColumns.get(column) : null;
         if (r == null) return;
         player.closeContainer(); // banks the items first (see removed)
-        Career.promote(player, r, false);
+        nl.hospimc.ui.Dossier.askExam(player, r, () -> stillValid(player));
     }
 
     @Override

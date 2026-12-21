@@ -50,6 +50,7 @@ public final class SupplyDrops {
                 BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
                 BlockState below = level.getBlockState(top.below());
                 if (!below.getFluidState().isEmpty() || top.getY() <= level.getMinY() + 1) continue; // no crates in the ocean
+                if (Claims.ownerAt(level, top) != null) continue; // or in somebody's base, where nobody else may open it
                 level.setBlockAndUpdate(top, ModBlocks.SUPPLY_CRATE.defaultBlockState());
                 int fuzz = Math.max(1, c.supplyDropAnnounceFuzz);
                 int ax = Math.round((float) x / fuzz) * fuzz;

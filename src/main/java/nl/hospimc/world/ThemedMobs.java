@@ -71,7 +71,6 @@ public final class ThemedMobs {
                 scale(mob, Attributes.SCALE, 1.3);
                 scale(mob, Attributes.MAX_HEALTH, 2.0);
                 mob.setHealth(mob.getMaxHealth());
-                mob.setPersistenceRequired();
             } else {
                 mob.setCustomName(Component.literal(names[0]));
                 mob.setCustomNameVisible(false);
@@ -98,7 +97,7 @@ public final class ThemedMobs {
     /** Patients wear gowns; rare ones are dressed as (fake) staff. Clothes never drop, except the rare gown. */
     private static void dress(Mob mob, boolean rare) {
         if (mob instanceof Zombie) {
-            wear(mob, EquipmentSlot.CHEST, rare ? ModItems.PATIENT_GOWN : ModItems.PATIENT_GOWN, rare ? 0.25f : 0f);
+            wear(mob, EquipmentSlot.CHEST, ModItems.PATIENT_GOWN, rare ? 0.25f : 0f);
             if (rare) wear(mob, EquipmentSlot.HEAD, ModItems.SURGICAL_CAP, 0f);
         } else if (mob instanceof AbstractSkeleton) {
             if (rare) {

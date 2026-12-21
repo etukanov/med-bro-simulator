@@ -75,8 +75,11 @@ public final class ClassKit {
         });
     }
 
+    /** Server stopped: forget everything that belonged to that world. */
+    public static void clear() { LAST_CHARGE.clear(); SCAN_READY.clear(); }
+
     /** PvP toggle and teams: may this player hurt that entity? */
-    static boolean mayHurt(ServerPlayer p, LivingEntity target) {
+    public static boolean mayHurt(ServerPlayer p, LivingEntity target) {
         if (target == p || target.isAlliedTo(p)) return false;
         return !(target instanceof Player) || Config.get().pvpEnabled;
     }

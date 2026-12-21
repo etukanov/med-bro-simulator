@@ -73,6 +73,9 @@ public final class Border {
         level.sendParticles(p, ParticleTypes.END_ROD, true, false, x, y + 1.5, z, 1, 0, 0.6, 0, 0);
     }
 
+    /** Server stopped: forget everything that belonged to that world. */
+    public static void clear() { SHOWING.clear(); INSIDE.clear(); }
+
     public static void forget(ServerPlayer p) {
         SHOWING.remove(p.getUUID());
         INSIDE.remove(p.getUUID());

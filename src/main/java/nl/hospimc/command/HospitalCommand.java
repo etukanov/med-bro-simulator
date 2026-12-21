@@ -66,7 +66,7 @@ public final class HospitalCommand {
     private static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         UUID h = Claims.hospitalOf(p);
-        if (h == null) return fail(c, "You don't work in a hospital. Right-click a free Reception Desk to open your praktijk, or ask a colleague for an invite.");
+        if (h == null) return fail(c, "You don't work in a hospital. Ask an owner for an invite (any tier), or open your own praktijk at a Reception Desk from tier 5 (specialist or huisarts).");
         List<String> names = Claims.memberNames(h);
         c.getSource().sendSuccess(() -> Component.literal("🏥 " + Hospital.name(h)).withStyle(ChatFormatting.AQUA)
                 .append(Component.literal("  owner: " + names.get(0)).withStyle(ChatFormatting.GOLD)), false);
@@ -76,15 +76,32 @@ public final class HospitalCommand {
     }
 
     private static int invite(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
-        ServerPlayer target = EntityArgument.getPlayer(c, "player");
+        return invite(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")) ? 1 : 0;
+    }
+
+    private static boolean no(ServerPlayer p, String msg) {
+        p.sendSystemMessage(Component.literal(msg).withStyle(ChatFormatting.RED));
+        return false;
+    }
+
+    /** True if target has an open invite from this hospital. */
+    public static boolean hasInvite(UUID target, UUID owner) {
+        Invite inv = INVITES.get(target);
+        return inv != null && inv.owner.equals(owner) && inv.expires >= System.currentTimeMillis();
+    }
+
+    /** Invites belong to one world: forget them when the server stops. */
+    public static void clear() { INVITES.clear(); }
+
+    /** Sends an invite with Accept/Decline buttons (the command and the Members tab). Tells p what went wrong if it can't. */
+    public static boolean invite(ServerPlayer p, ServerPlayer target) {
         UUID h = Claims.hospitalOf(p);
-        if (h == null) return fail(c, "You don't have a hospital yet. Right-click a Reception Desk to open your praktijk first.");
-        if (!h.equals(p.getUUID())) return fail(c, "Only " + Claims.ownerName(h) + " (the owner) can invite people.");
-        if (target == p) return fail(c, "You already work here. Every day. Even weekends.");
+        if (h == null) return no(p, "You don't have a hospital yet. From tier 5 (specialist or huisarts), right-click a Reception Desk to open your praktijk.");
+        if (!h.equals(p.getUUID())) return no(p, "Only " + Claims.ownerName(h) + " (the owner) can invite people.");
+        if (target == p) return no(p, "You already work here. Every day. Even weekends.");
         UUID theirs = Claims.hospitalOf(target);
-        if (h.equals(theirs)) return fail(c, target.getPlainTextName() + " already works here.");
-        if (theirs != null) return fail(c, target.getPlainTextName() + " works at " + Hospital.name(theirs) + ". They have to /medbro hospital leave first.");
+        if (h.equals(theirs)) return no(p, target.getPlainTextName() + " already works here.");
+        if (theirs != null) return no(p, target.getPlainTextName() + " works at " + Hospital.name(theirs) + ". They have to /medbro hospital leave first.");
         INVITES.put(target.getUUID(), new Invite(h, System.currentTimeMillis() + INVITE_MS));
         String name = Hospital.name(h);
         target.sendSystemMessage(Component.literal("📨 " + p.getPlainTextName() + " invites you to work at " + name + ". ").withStyle(ChatFormatting.AQUA)
@@ -92,8 +109,8 @@ public final class HospitalCommand {
                 .append(Component.literal(" "))
                 .append(button("[Decline]", "/medbro hospital decline", ChatFormatting.RED, "Politely refuse (they will be crushed)")));
         target.sendSystemMessage(Component.literal("(The invite is valid for 5 minutes. Contract terms: unpaid overtime.)").withStyle(ChatFormatting.DARK_GRAY));
-        c.getSource().sendSuccess(() -> Component.literal("📨 Invite sent to " + target.getPlainTextName() + ".").withStyle(ChatFormatting.GREEN), false);
-        return 1;
+        p.sendSystemMessage(Component.literal("📨 Invite sent to " + target.getPlainTextName() + ".").withStyle(ChatFormatting.GREEN));
+        return true;
     }
 
     private static Component button(String label, String command, ChatFormatting color, String hover) {
@@ -139,26 +156,33 @@ public final class HospitalCommand {
         if (h == null || !h.equals(p.getUUID())) return fail(c, "Only a hospital owner can kick members.");
         Collection<NameAndId> targets = GameProfileArgument.getGameProfiles(c, "player");
         int n = 0;
-        for (NameAndId t : targets) {
-            if (t.id().equals(p.getUUID())) { fail(c, "You can't kick yourself out of your own praktijk."); continue; }
-            if (!Claims.removeMember(h, t.id())) { fail(c, t.name() + " doesn't work here."); continue; }
-            n++;
-            c.getSource().sendSuccess(() -> Component.literal("👋 " + t.name() + " no longer works at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD), false);
-            ServerPlayer kicked = c.getSource().getServer().getPlayerList().getPlayer(t.id());
-            if (kicked != null) kicked.sendSystemMessage(Component.literal("📄 " + Hospital.name(h) + " has let you go. Your locker has been emptied into the hallway.").withStyle(ChatFormatting.RED));
-        }
+        for (NameAndId t : targets) if (kick(p, t.id(), t.name())) n++;
         return n;
     }
 
+    /** Removes a member from p's own hospital and tells both of them. */
+    public static boolean kick(ServerPlayer p, UUID who, String name) {
+        UUID h = p.getUUID();
+        if (who.equals(h)) return no(p, "You can't kick yourself out of your own praktijk.");
+        if (!Claims.removeMember(h, who)) return no(p, name + " doesn't work here.");
+        p.sendSystemMessage(Component.literal("👋 " + name + " no longer works at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD));
+        ServerPlayer kicked = p.level().getServer().getPlayerList().getPlayer(who);
+        if (kicked != null) kicked.sendSystemMessage(Component.literal("📄 " + Hospital.name(h) + " has let you go. Your locker has been emptied into the hallway.").withStyle(ChatFormatting.RED));
+        return true;
+    }
+
     private static int leave(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
+        return leave(c.getSource().getPlayerOrException()) ? 1 : 0;
+    }
+
+    /** p quits the hospital they were invited to. */
+    public static boolean leave(ServerPlayer p) {
         UUID h = Claims.hospitalOf(p);
-        if (h == null) return fail(c, "You don't work in a hospital.");
-        if (h.equals(p.getUUID())) return fail(c, "You own " + Hospital.name(h) + ". A captain doesn't leave the ship (break the desk to move it instead).");
+        if (h == null) return no(p, "You don't work in a hospital.");
+        if (h.equals(p.getUUID())) return no(p, "You own " + Hospital.name(h) + ". A captain doesn't leave the ship (break the desk to move it instead).");
         Claims.removeMember(h, p.getUUID());
         Component msg = Component.literal("🚪 " + p.getPlainTextName() + " handed in their badge at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD);
-        for (ServerPlayer o : c.getSource().getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, h)) o.sendSystemMessage(msg);
-        c.getSource().sendSuccess(() -> msg, false);
-        return 1;
+        for (ServerPlayer o : p.level().getServer().getPlayerList().getPlayers()) if (o == p || Claims.isMember(o, h)) o.sendSystemMessage(msg);
+        return true;
     }
 }

@@ -59,6 +59,11 @@ public final class Wallet {
         return base * totalPct(p) / 100;
     }
 
+    /** " + €5 ereloonsupplement", " - €6 (PhD salary)" or nothing: what supplement() did to the amount. */
+    public static String supplementText(int extra) {
+        return extra > 0 ? " + " + format(extra) + " ereloonsupplement" : extra < 0 ? " - " + format(-extra) + " (PhD salary)" : "";
+    }
+
     public static Component balanceLine(ServerPlayer p) {
         int pct = totalPct(p);
         return Component.literal("Wallet: ").withStyle(ChatFormatting.GRAY)

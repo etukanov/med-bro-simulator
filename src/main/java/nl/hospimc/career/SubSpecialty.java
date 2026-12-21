@@ -212,6 +212,9 @@ public enum SubSpecialty {
     private static final Identifier ATTACK_SPEED = HospiMC.id("sub_attack_speed");
     private static final Map<java.util.UUID, Integer> ICU_COOLDOWN = new HashMap<>();
 
+    /** Server stopped: forget everything that belonged to that world. */
+    public static void clear() { ICU_COOLDOWN.clear(); }
+
     /** Puts the attribute bonuses of the active sub-specialty on (and takes the others off). */
     public static void apply(ServerPlayer p) {
         List<SubSpecialty> s = active(p);

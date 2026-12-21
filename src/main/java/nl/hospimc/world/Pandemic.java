@@ -47,7 +47,7 @@ public final class Pandemic {
     public static void start(MinecraftServer s) {
         s.overworld().setAttached(STATE, 1);
         s.getPlayerList().broadcastSystemMessage(Component.literal("☣ PANDEMIC! A new infection is spreading across the land.").withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD), false);
-        s.getPlayerList().broadcastSystemMessage(Component.literal("Keep your distance, avoid the infected and race to develop the vaccine: Reception Desk menu of a hospital with a Lab.").withStyle(ChatFormatting.GREEN), false);
+        s.getPlayerList().broadcastSystemMessage(Component.literal("Keep your distance, avoid the infected and race to develop the vaccine: right-click the Lab Bench of a hospital with a working Lab.").withStyle(ChatFormatting.GREEN), false);
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             p.level().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 1f, 0.5f);
         }
@@ -98,7 +98,7 @@ public final class Pandemic {
     /** Desk menu: brew vaccines from the hospital's shared storage (needs a Lab). Vaccines go into the storage. */
     public static boolean brewFromStorage(ServerPlayer p, java.util.UUID owner, net.minecraft.world.Container storage) {
         if (!active()) return fail(p, "There is no pandemic right now.");
-        if (!Rooms.has(owner, Rooms.Room.LAB)) return fail(p, "This hospital needs a Lab to develop the vaccine.");
+        if (Rooms.working(owner, Rooms.Room.LAB) < 1) return fail(p, "This hospital needs a working Lab to develop the vaccine.");
         if (Rooms.count(storage, ModItems.BLOOD_SAMPLE) < 3 || Rooms.count(storage, ModItems.TEXTBOOK) < 2
                 || Rooms.count(storage, ModItems.ADRENALINE) < 1 || Rooms.count(storage, ModItems.ECTS) < 4) {
             return fail(p, "Put 3× Blood Sample, 2× Medical Textbook, 1× Adrenaline Shot and 4× ECTS Credit in the storage.");

@@ -1,5 +1,6 @@
 package nl.hospimc.client.map;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -26,8 +27,8 @@ public class MapClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         MapState.load();
-        MAP_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.map", 77 /* GLFW_KEY_M */, CATEGORY));
-        MINIMAP_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.minimap", 78 /* GLFW_KEY_N */, CATEGORY));
+        MAP_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.open_map", InputConstants.KEY_M, CATEGORY));
+        MINIMAP_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.minimap_zoom", InputConstants.KEY_N, CATEGORY));
         HudElementRegistry.addLast(HospiMC.id("minimap"), new MinimapHud());
 
         ClientPlayNetworking.registerGlobalReceiver(MapMarkers.TYPE, (payload, ctx) -> MapState.markers = payload.markers());
