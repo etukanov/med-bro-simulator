@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import nl.hospimc.menu.StudyMenu;
 
-/** Personal study desk: turn XP items into career XP and take your exams. */
+/** Personal study desk: opens Het Dossier, where you take exams, claim your sub-specialty and study XP items. */
 public class StudyDeskBlock extends Block {
     public StudyDeskBlock(Properties props) {
         super(props);
@@ -21,7 +21,9 @@ public class StudyDeskBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer p) {
-            p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new StudyMenu(id, inv, p, pos), Component.literal("Study Desk")));
+            // Het Dossier (class tree, exams, sub-specialties); old clients without the menu get the study chest directly.
+            if (!nl.hospimc.ui.Dossier.open(p, nl.hospimc.ui.Dossier.Source.STUDY_DESK, pos, nl.hospimc.world.Claims.hospitalOf(p), "tree"))
+                p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new StudyMenu(id, inv, p, pos), Component.literal("Study Desk")));
         }
         return InteractionResult.SUCCESS;
     }

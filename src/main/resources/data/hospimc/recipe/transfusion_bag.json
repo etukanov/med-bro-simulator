@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_ingot",
+    "hospimc:riziv_number",
+    "hospimc:riziv_number",
+    "hospimc:training_position",
+    "hospimc:patient_file",
+    "hospimc:patient_file",
+    "hospimc:blood_sample",
+    "hospimc:medical_fabric"
+  ],
+  "result": {
+    "id": "hospimc:transfusion_bag"
+  }
+}

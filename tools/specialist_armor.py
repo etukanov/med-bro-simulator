@@ -106,7 +106,7 @@ def cons_head(face, x, y, w, h):
     if face in ('right', 'left') and y == 4:
         return K if (face == 'right' and x >= 2) or (face == 'left' and x <= 5) else None
     return None
-def cons_body(face, x, y, w, h):
+def suit_body(face, x, y, w, h):
     if face == 'top': return ST if y == 0 or x in (0, 7) else N
     if face == 'bottom': return Nd
     if face == 'front':
@@ -129,18 +129,53 @@ def cons_body(face, x, y, w, h):
         return pin(x, y)
     if y == 0: return ST
     return sh(pin(x, y), .9)
-def cons_arm(face, x, y, w, h):
+def suit_arm(face, x, y, w, h):
     if face == 'top': return N
     if face == 'bottom': return None
     if y == 11: return None
     if y == 10: return GOLD if face == 'right' and x == 1 else W
     if y == 9: return Nd
     return pin(x, y) if face != 'left' else sh(pin(x, y), .9)
-def cons_legs(face, x, y, w, h):
+def suit_legs(face, x, y, w, h):
     if face == 'top': return None
     if face == 'bottom': return Nd
     if face == 'front' and x == 1: return Np                 # crease
     return pin(x, y) if face in ('front', 'back') else sh(pin(x, y), .9)
+# Medicine consultant: the navy suit above with a short-sleeved white coat over it (open at the front).
+# The suit is always painted first so the random noise sequence (and the other sets) stays the same.
+CW=(236,238,242); CWd=(200,204,212); PEN=(40,90,190)
+def coat(x, y):
+    return CWd if (x + 2*y) % 11 == 0 else CW
+def cons_body(face, x, y, w, h):
+    suit = suit_body(face, x, y, w, h)
+    if face == 'top': return CWd if x in (0, 7) else (CW if x in (1, 2, 5, 6) else suit)
+    if face == 'bottom': return suit
+    if face == 'front':
+        if x in (0, 1, 6, 7):                         # coat panels
+            if x == 1 and 1 <= y <= 5: return suit    # stethoscope stays on top
+            if (x, y) == (6, 2): return PEN           # pen in the breast pocket
+            if x == 6 and y == 3: return CWd          # breast pocket
+            if x in (0, 7) and y == 8: return CWd     # side pockets
+            if x in (1, 6): return CWd if y == 0 else CW   # coat edge
+            return coat(x, y)
+        return suit
+    if face == 'back':
+        if y >= 9 and x in (3, 4): return CWd          # coat vent
+        return coat(x, y)
+    return sh(coat(x, y), .93)
+def cons_arm(face, x, y, w, h):
+    suit = suit_arm(face, x, y, w, h)
+    if face == 'top': return CW
+    if suit is None: return None
+    if y <= 4: return coat(x, y) if face != 'left' else sh(coat(x, y), .93)   # short coat sleeve
+    if y == 5: return CWd                                                       # sleeve hem
+    return suit
+def cons_legs(face, x, y, w, h):
+    suit = suit_legs(face, x, y, w, h)
+    if suit is None or face == 'bottom': return suit
+    if y <= 3 and (face in ('back', 'left', 'right') or x in (0, 3)):   # coat tails over the thighs
+        return CWd if y == 3 else (coat(x, y) if face != 'left' else sh(coat(x, y), .93))
+    return suit
 def cons_waist(face, x, y, w, h):
     if face in ('top', 'bottom') or y < 7: return None
     if y == 7:
@@ -242,7 +277,7 @@ for name, (hd, bd, ar, bo, lg, wa) in SETS.items():
 PAL = {'.': None, 'k': K, 'K': (20, 20, 24), 'g': G, 'G': Gd, 'l': Gl, 'm': M, 'M': Md, 'L': L, 'y': LAMP, 'b': GLOVE, 'r': B, 'w': W,
        'n': N, 'N': Nd, 'p': Np, 't': T, 'T': Td, 'o': GOLD, 's': ST, 'S': SIL, 'u': BR, 'U': BRd, 'h': BRl, 'e': LACE,
        'a': TW, 'A': TWd, 'z': TWl, 'q': MU, 'Q': MUd, 'Z': MUl, 'd': WOOD, 'c': SH, 'v': SUEDE, 'x': CO, 'X': COd,
-       'f': BOOT, 'F': BOOTd, 'i': SOLE, 'R': RED, 'j': SOCK, '1': (60, 60, 66)}
+       'W': (236,238,242), 'C': (200,204,212), 'B': (40,90,190), 'f': BOOT, 'F': BOOTd, 'i': SOLE, 'R': RED, 'j': SOCK, '1': (60, 60, 66)}
 ICONS = {
 'surgeon_loupes': """
 ................
@@ -331,19 +366,19 @@ k..............k
 ................""",
 'consultant_jacket': """
 ................
-...nnNw..wNnn...
-..nnnNwttwNnnn..
-.nnpnnNttNnpnnn.
-.npn.nNttNwpnpn.
-.nnp.snttN.pnnn.
-.npn.Sntnn.pnpn.
-.nnp.nnNNnn.nnp.
-.npn.nnonnn.pnn.
-.nnp.Nnnnnn.nnp.
-.www.nnonnn.www.
-.....nnnnnn.....
-.....nnNNnn.....
-.....NNNNNN.....
+...WWWw..wWWW...
+..WWWWNttNWWWW..
+.WWWWWNttNWWWWW.
+.WWWW.NttNWBWWW.
+.CCCC.sNtN.WWWW.
+.npn.WSnnN.WWWW.
+.nnp.WnNNnW.nnp.
+.npn.WnonnW.pnn.
+.www.WnnnnW.www.
+.....WnonnW.....
+.....WnnnnW.....
+.....WWnnWW.....
+.....CCCCCC.....
 ................
 ................""",
 'consultant_trousers': """
