@@ -520,7 +520,7 @@ the board shows each call's mini-boss, and call mobs and chasers glow through wa
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
 half their Ereloonnota's and Casusverslagen into the desk storage).
 
-**Huisbezoek bonus.** House calls are what a huisarts does: +30% extraction bonus and +50% chance on
+**Huisbezoek bonus.** House calls are what a huisarts does (Praktijkhouder, Kringvoorzitter and Professor huisartsgeneeskunde too): +30% extraction bonus and +50% chance on
 Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
 
 **Ordinary mobs** in the wild pay a little: +1 XP each (+5 for a rare ★ one) and a 3% chance on an Ereloonnota,
