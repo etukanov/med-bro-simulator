@@ -156,37 +156,54 @@ Damage is per hit before the tier bonus; DPS = damage × attacks per second.
 | Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
 | Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
-| Defibrillator | Specialist Interne | 7 | 1.6 | 11.2 | spark | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
-| Oxygen Tank | Specialist Interne | 8.5 | 1.0 | 8.5 | heavy knockback, Slowness I 1.5s | **code blue**: everyone within 8 blocks is taunted (mobs attack you, players glow 6s + Slowness I 3s); you get Resistance I + Absorption I 6s (25s) |
-| Scalpel | Specialist Heelkunde | 6 | 2.0 | 12 | Bleeding 4s | **throw it**: 6 damage + bleeding, it comes straight back (4s) |
-| Bone Saw | Specialist Heelkunde | 12 | 0.7 | 8.4 | bleeding 3s, **disables shields 5s** | — |
+| Defibrillator | Internist | 7 | 1.6 | 11.2 | spark, **life-steal 2 HP** | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
+| Oxygen Tank | Anesthesist | 8.5 | 1.0 | 8.5 | heavy knockback; **heavy hit**: Slowness II + Weakness I 3s | **code blue**: everyone within 8 blocks is taunted (mobs attack you, players glow 6s + Slowness I 3s); you get Resistance I + Absorption I 6s (25s) |
+| Laryngoscope | Anesthesist | 7 | 1.4 | 9.8 | **heavy hit**: Slowness I + Weakness I + nausea 3s | **intubate**: the enemy in front of you (4 blocks) is frozen and can't fight back for 2s (15s) |
+| Scalpel | Chirurg | 6 | 2.0 | 12 | **stacking** bleeding (up to II), **precision cut** +4 | **throw it**: 6 damage + bleeding, it comes straight back (4s) |
+| Bone Saw | Chirurg | 12 | 0.7 | 8.4 | **stacking** bleeding (up to II), **precision cut** +6, **disables shields 5s** | — |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
-| Doctor's Bag | Huisarts | 8.5 | 1.2 | 10.2 | — | house call: Speed III + invisibility for 6s (20s) |
+| Doctor's Bag | Huisarts | 8.5 | 1.2 | 10.2 | — | melee stance: house call, Speed III + invisibility for 6s (20s); ranged stance: throw a pill, 4 damage + nausea (0.75s). Sneak + right-click switches stance |
+| Portable X-ray Gun | Radioloog | 4 | 1.6 | 6.4 | — | **X-ray beam**: pierces every enemy in a line within 32 blocks, 7 damage each (1.25s). Sneak + right-click: **fluoroscopy** (30s) |
 | Prescription Pad | Huisarts | 3 | 1.6 | 4.8 | — | throw a prescription: enemies get Weakness + Slowness II for 8s, teammates a little Speed (1.5s) |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: 5 damage + nausea, crafted 4 at a time) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Epic and very rare, 8 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
-### Ultimate weapons (one per specialist)
+### Final classes: what makes each one different
 
-Three netherite-level weapons, **each locked to one specialist**, like the instruments. They are very
+| Class | Role | Class mechanic |
+|---|---|---|
+| Huisarts | all-rounder | Doctor's Bag and Prescription Pen have a **melee and a ranged stance**: sneak + right-click switches (the weapon glints while ranged); in ranged stance right-click throws |
+| Chirurg | melee DPS | **Precision cuts**: a jump crit, or 25% of hits, deal bonus damage. **Bleeding stacks**: every hit adds a level (Scalpel and Bone Saw up to II, Amputation Saw up to III) |
+| Anesthesist | bruiser, crowd control | **Heavy hits**: a fully charged swing slows and weakens (Oxygen Tank, Laryngoscope, Propofol Pump) |
+| Internist | sustain | **Life-steal** on every hit (Defibrillator, Transfusion Bag) and team buffs |
+| Radioloog | ranged DPS | **X-ray beams pierce** every enemy in a line (X-ray Gun, MRI Magnet). Sneak + right-click with either: **fluoroscopy**, every hostile mob and player within 40 blocks glows through walls for 10s (30s) |
+
+### Ultimate weapons (one per final class, Legendary)
+
+Five netherite-level weapons, **each locked to one final class**, like the instruments. They are very
 expensive, and like everything else you drop them when you die. Each recipe (shapeless) is
 **2 Netherite Ingots + 2 RIZIV Numbers + 1 Training Position + 2 Patient Files** plus two items of its own:
 
 | Ultimate | Who | Own items | Damage | Speed | DPS | Effect |
 |---|---|---|---|---|---|---|
-| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 2.4 | 12 | +3 damage from behind; **lifesteal**: heals you 1 HP per hit (2 HP from behind) |
-| Amputation Saw | Specialist Heelkunde | Surgical Kit, Bone Block | 14 | 0.9 | 12.6 | Bleeding II 4s, disables shields 5s |
-| MRI Magnet | Specialist Interne | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (20s): pull enemies within 10 blocks to you, mobs target you, you get Resistance I + Absorption II for 6s |
+| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 2.4 | 12 | +3 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 6 damage + 1 HP lifesteal (0.6s) |
+| Amputation Saw | Chirurg | Surgical Kit, Bone Block | 14 | 0.9 | 12.6 | **stacking** bleeding (up to III), **precision cut** +8, disables shields 5s |
+| MRI Magnet | Radioloog | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (4s): **gradient pulse**, a beam that pierces every enemy in a line (12 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
+| Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 10 | 1.1 | 11 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
+| Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 8 | 1.6 | 12.8 | **life-steal** 3 HP + Regeneration I per hit. Right-click (20s): **transfusion**, drain 4 HP from every enemy within 6 blocks into you; you and teammates get Regeneration II + Strength I for 8s |
 
 ### Shields (anyone)
 
-| Shield | Recipe | Blocks | Durability |
-|---|---|---|---|
-| Clipboard | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 150 |
-| Lead X-ray Shield | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
+| Shield | Tier | Recipe | Blocks | Durability |
+|---|---|---|---|---|
+| Clipboard | ★ Common | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 150 |
+| Lead X-ray Shield | ★★ Uncommon | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
+| Bedpan Buckler | ★★★ Rare | Iron–_–Iron / Iron–Bandage–Iron / _–Iron–_ | everything in front; raises almost instantly, with a loud CLANG | 350 |
+| Spoed Swing Door | ★★★★ Epic | Sterile Steel–Iron Door–Sterile Steel / Iron Door–Circuit Board–Iron Door / Sterile Steel–Iron Door–Sterile Steel | everything from the front and the sides; axes stun it only half as long | 900 |
+| Hospitalisation Insurance (Full Coverage) | ★★★★★ Legendary | Klevertje–Patient File–Klevertje / Patient File–Netherite Ingot–Patient File / Klevertje–Patient File–Klevertje | everything from every side; unbreakable, and axes can't stun it | ∞ |
 
-Both are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
+All are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
 
 Teammates are players on the same vanilla scoreboard team (`/team add`, `/team join`).
 
@@ -205,7 +222,7 @@ every hit. Within a tier the classes are roughly equal but strong in different w
 | 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
 | 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Specialist Heelkunde (damage) | 12, about 23 with tier bonus and set | Surgeon set (Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
-| 5 | Specialist Interne (tank) | 11.2, about 15 with tier bonus | Consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | 18 hearts that count as ~22, AoE shock + team heal, Oxygen Tank taunt | lowest damage of tier 5 |
+| 5 | Specialist Interne (tank) | 11.2, about 15 with tier bonus | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | 18 hearts that count as ~22, AoE shock + team heal, Oxygen Tank taunt | lowest damage of tier 5 |
 | 5 | Huisarts (thief) | 10.2, about 17 from behind | Huisarts set (Speed II, Jump Boost, no fall damage, +3 damage from behind with any weapon) | fastest, invisibility dash, Prescription Pad cripples enemies | loses a straight-up duel without the Pad |
 
 Each specialist has its own **full armor set**, its own **instruments** and its own **ultimate**:
@@ -213,7 +230,7 @@ Each specialist has its own **full armor set**, its own **instruments** and its 
 | Specialist | Instruments | Ultimate | Set |
 |---|---|---|---|
 | Surgeon (damage) | Scalpel, Bone Saw, Surgical Scissors | Amputation Saw | Surgeon set |
-| Internist (tank) | Defibrillator, Oxygen Tank | MRI Magnet | Consultant set |
+| Internist (tank) | Defibrillator, Oxygen Tank | MRI Magnet | Medicine consultant set |
 | Huisarts (thief) | Doctor's Bag, Prescription Pad | Prescription Pen | Huisarts set |
 
 The Surgeon has one more item, but the scissors are a consumable you have to keep crafting.
@@ -251,7 +268,7 @@ crafted **components** (they have no XP value):
 | Component | Recipe (shapeless) | Used for |
 |---|---|---|
 | Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Lead X-ray Shield, Helipad, Prescription Pen |
-| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, consultant set, Lead X-ray Shield |
+| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set, Lead X-ray Shield |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
 
@@ -259,7 +276,7 @@ crafted **components** (they have no XP value):
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
                                     ├─► Circuit Board ─► ICU, Radiology, Helipad, MRI Magnet
                                     └─► Scissors, Lead Shield, Helipad, Prescription Pen
-White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Consultant set, Lead Shield
+White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Medicine consultant set, Lead Shield
 ```
 
 ## Pacing (how long things take)
@@ -637,7 +654,6 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 |---|---|
 | 2 Hospital Coffee | €3 |
 | 8 Hospital Badges | €6 |
-| 2 Boron & Boulpaep 4th edition | €10 |
 | 4 Surgical Scissors | €16 |
 | 2 Dafalgan Forte | €8 |
 | 1 Baxter NaCl 0,9% | €12 |
@@ -716,12 +732,14 @@ piece on, it pops back into their inventory.
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
 | Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: Strength I + Haste II, every melee hit makes the target bleed |
-| Specialist Interne Geneeskunde | Consultant's Glasses, Suit Jacket, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
+| Specialist Interne Geneeskunde | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: Speed II, Jump Boost, no fall damage, +3 damage from behind |
+| Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +2 hearts, Resistance I; immune to slowness and weakness |
+| Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: Night Vision, Speed I, X-ray beams +3 damage |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
 * Each specialist set has its own look: the surgeon in a teal gown with loupes, head lamp, mask, blue gloves and a few blood stains; the internist in a navy pinstripe suit with a red tie, glasses and a stethoscope; the Huisarts in a tweed flat cap, mustard cardigan with elbow patches, corduroys and hiking boots with red laces.
-* Surgeons wear only the surgeon set, internists only the consultant set, and the Huisarts only the Huisarts set.
+* Each class wears only its own set: Chirurg the surgeon set, Internist the medicine consultant set, Huisarts the Huisarts set, Anesthesist the anesthesia set (ceil-blue scrubs, a loud purple bouffant cap, a mask and lime crocs) and Radioloog the lead apron set (with a radiation sign, lead glasses and fluffy darkroom slippers).
 * Specialist recipes use the diamond armor shapes with the set's item in the middle (helmet `DXD/D D`,
   chest `D D/DXD/DDD`, legs `DDD/DXD/D D`, boots `D D/X X`).
 * White Coat: 6 White Wool + 1 Medical Textbook (middle) + 1 ECTS Credit (bottom middle), chestplate shape.
@@ -729,8 +747,26 @@ piece on, it pops back into their inventory.
 
 ## Boron & Boulpaep 4th edition
 
-A throwable copy of the infamous 1,300-page physiology textbook. Right-click to throw it: 5 damage,
-nausea and a short slowness ("information overload"). Crafted from 1 Medical Textbook + 2 Books → 4 copies.
+A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
+**Epic** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
+(1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
+"information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 2s cooldown. That is strong, but still less than
+every Legendary weapon. The book doesn't vanish: it drops on the floor where it lands, so go and pick it up
+(and keep an eye on it in PvP). A used copy still sells for €1 at the billing counter.
+
+## Weapon tiers
+
+Every weapon shows its tier at the top of its tooltip:
+
+| Tier | Weapons |
+|---|---|
+| ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
+| ★★ Uncommon | Stethoscope, Syringe |
+| ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors |
+| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad, Boron & Boulpaep |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne) |
+
+Legendary weapons have a gold name.
 
 ## Rank HUD
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:sterile_steel",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:glowstone_dust",
+    "minecraft:iron_ingot",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:laryngoscope"
+  }
+}

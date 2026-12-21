@@ -1,0 +1,215 @@
+package nl.hospimc.item;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import nl.hospimc.Config;
+import nl.hospimc.registry.ModEffects;
+
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * The mechanics behind the five final classes, shared by their weapons:
+ * <ul>
+ *   <li>Chirurg: surgical crits and stacking bleeding</li>
+ *   <li>Anesthesist: heavy (fully charged) hits that slow and weaken</li>
+ *   <li>Internist: life-steal</li>
+ *   <li>Radioloog: piercing X-ray beams and fluoroscopy (enemies glow through walls)</li>
+ *   <li>Huisarts: melee/ranged stance on the weapon, ranged darts</li>
+ * </ul>
+ */
+public final class ClassKit {
+    private ClassKit() {}
+
+    /** Attack charge (0-1) of each player's last melee swing, read before vanilla resets it. */
+    private static final Map<UUID, Float> LAST_CHARGE = new HashMap<>();
+    /** Game time when each radioloog may use fluoroscopy again. */
+    private static final Map<UUID, Long> SCAN_READY = new HashMap<>();
+    private static final ThreadLocal<Boolean> BONUS_HIT = ThreadLocal.withInitial(() -> false);
+
+    public static final String DART_TAG = "hospimc_dart";
+
+    public static void init() {
+        AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+            if (!level.isClientSide()) LAST_CHARGE.put(player.getUUID(), player.getAttackStrengthScale(0.5f));
+            return InteractionResult.PASS;
+        });
+        // Huisarts darts: a tagged snowball that shows the weapon; the tag carries the damage.
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
+            Entity proj = source.getDirectEntity();
+            if (proj == null || BONUS_HIT.get() || !(victim.level() instanceof ServerLevel sl)) return true;
+            String tag = proj.entityTags().stream().filter(t -> t.startsWith(DART_TAG + ":")).findFirst().orElse(null);
+            if (tag == null) return true;
+            proj.removeTag(tag);
+            if (!(source.getEntity() instanceof ServerPlayer shooter) || !mayHurt(shooter, victim)) return false;
+            float dmg = Float.parseFloat(tag.substring(DART_TAG.length() + 1));
+            bonusDamage(sl, shooter, victim, dmg);
+            if (proj instanceof Snowball sb && sb.getItem().getItem() instanceof Weapons.PrescriptionPen) shooter.heal(1f);
+            sl.sendParticles(ParticleTypes.CRIT, victim.getX(), victim.getY() + 1, victim.getZ(), 6, 0.2, 0.3, 0.2, 0.1);
+            return false;
+        });
+    }
+
+    /** PvP toggle and teams: may this player hurt that entity? */
+    static boolean mayHurt(ServerPlayer p, LivingEntity target) {
+        if (target == p || target.isAlliedTo(p)) return false;
+        return !(target instanceof Player) || Config.get().pvpEnabled;
+    }
+
+    /** Extra damage on top of a hit, attributed to the player, ignoring the hurt cooldown once. */
+    static void bonusDamage(ServerLevel level, ServerPlayer p, LivingEntity target, float amount) {
+        BONUS_HIT.set(true);
+        try {
+            target.setInvulnerableTime(0);
+            target.hurtServer(level, level.damageSources().playerAttack(p), amount);
+        } finally {
+            BONUS_HIT.set(false);
+        }
+    }
+
+    public static boolean isBonusHit() { return BONUS_HIT.get(); }
+
+    // ── Anesthesist ─────────────────────────────────────────────────────
+    /** True if the player's last melee swing was (almost) fully charged. */
+    static boolean heavy(ServerPlayer p) {
+        return LAST_CHARGE.getOrDefault(p.getUUID(), 1f) >= 0.9f;
+    }
+
+    static void sedate(ServerLevel level, ServerPlayer p, LivingEntity target, int ticks, int slowAmp, int weakAmp) {
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, slowAmp), p);
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, weakAmp), p);
+        level.sendParticles(ParticleTypes.SNEEZE, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 6, 0.3, 0.2, 0.3, 0.02);
+    }
+
+    // ── Chirurg ─────────────────────────────────────────────────────────
+    /**
+     * Surgical crit: a jump crit always counts, otherwise a 25% chance. Adds {@code bonus} damage.
+     * Returns true when it crit.
+     */
+    static boolean surgicalCrit(ServerLevel level, ServerPlayer p, LivingEntity target, float bonus) {
+        boolean jumpCrit = p.fallDistance > 0 && !p.onGround() && !p.isInWater() && !p.onClimbable();
+        if (!jumpCrit && p.getRandom().nextFloat() >= 0.25f) return false;
+        bonusDamage(level, p, target, bonus);
+        level.sendParticles(ParticleTypes.ENCHANTED_HIT, target.getX(), target.getY() + 1, target.getZ(), 14, 0.3, 0.4, 0.3, 0.3);
+        level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1f, 1.3f);
+        p.sendOverlayMessage(Component.literal("✂ Precision cut! +" + (int) bonus).withStyle(ChatFormatting.RED));
+        return true;
+    }
+
+    /** Adds one level of bleeding (up to maxLevel, 1 = Bleeding I) and refreshes it. */
+    static void stackBleed(ServerPlayer p, LivingEntity target, int ticks, int maxLevel) {
+        var cur = target.getEffect(ModEffects.BLEEDING);
+        int amp = cur == null ? 0 : Math.min(maxLevel - 1, cur.getAmplifier() + 1);
+        target.addEffect(new MobEffectInstance(ModEffects.BLEEDING, ticks, amp), p);
+    }
+
+    // ── Internist ───────────────────────────────────────────────────────
+    static void drain(ServerLevel level, ServerPlayer p, LivingEntity from, float heal) {
+        p.heal(heal);
+        Vec3 a = from.position().add(0, from.getBbHeight() * 0.6, 0), b = p.position().add(0, 1.2, 0);
+        for (int i = 0; i <= 6; i++) {
+            Vec3 v = a.lerp(b, i / 6.0);
+            level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    // ── Radioloog ───────────────────────────────────────────────────────
+    /**
+     * Fires a straight X-ray beam that passes through every enemy in its path (stops at walls).
+     * Returns the entities it hit, nearest first.
+     */
+    static List<LivingEntity> beam(ServerLevel level, ServerPlayer p, double range, float damage, ParticleOptions particle) {
+        Vec3 from = p.getEyePosition();
+        Vec3 dir = p.getViewVector(1f);
+        Vec3 to = from.add(dir.scale(range));
+        HitResult wall = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        if (wall.getType() != HitResult.Type.MISS) to = wall.getLocation();
+        final Vec3 end = to;
+        List<LivingEntity> hit = level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1),
+                        e -> e != p && e.isAlive() && mayHurt(p, e) && e.getBoundingBox().inflate(0.3).clip(from, end).isPresent());
+        hit.sort(Comparator.comparingDouble(e -> e.distanceToSqr(p)));
+        if (nl.hospimc.world.ArmorSets.radioloogSet(p)) damage += 3f;
+        for (LivingEntity e : hit) {
+            bonusDamage(level, p, e, damage);
+            level.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 1, e.getZ(), 6, 0.2, 0.4, 0.2, 0.05);
+        }
+        double len = from.distanceTo(end);
+        for (double d = 1; d < len; d += 0.6) {
+            Vec3 v = from.add(dir.scale(d));
+            level.sendParticles(particle, v.x, v.y - 0.2, v.z, 1, 0, 0, 0, 0);
+        }
+        level.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6f, 2f);
+        return hit;
+    }
+
+    /** Sneak + right-click with any radioloog weapon: every enemy within 40 blocks glows (visible through walls) for 10s. */
+    static boolean fluoroscopy(ServerLevel level, ServerPlayer p) {
+        long now = level.getGameTime();
+        long ready = SCAN_READY.getOrDefault(p.getUUID(), 0L);
+        if (now < ready) {
+            p.sendOverlayMessage(Component.literal("Fluoroscopy is warming up: " + ((ready - now) / 20 + 1) + "s").withStyle(ChatFormatting.GRAY));
+            return false;
+        }
+        SCAN_READY.put(p.getUUID(), now + 30 * 20);
+        int n = 0;
+        for (LivingEntity e : Weapons.enemiesNear(level, p, 40)) {
+            if (!(e instanceof net.minecraft.world.entity.monster.Enemy) && !(e instanceof Player)) continue;
+            e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0), p);
+            n++;
+        }
+        level.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1f, 1.8f);
+        p.sendOverlayMessage(Component.literal("☢ Fluoroscopy: " + n + " enemies light up through the walls (10s)").withStyle(ChatFormatting.DARK_AQUA));
+        return true;
+    }
+
+    // ── Huisarts ────────────────────────────────────────────────────────
+    public static boolean ranged(ItemStack stack) {
+        CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+        return d != null && d.copyTag().getBooleanOr("hospimc_ranged", false);
+    }
+
+    /** Sneak + right-click: flip between melee and ranged stance. The weapon glints while ranged. */
+    static void switchStance(ServerPlayer p, ItemStack stack) {
+        boolean nowRanged = !ranged(stack);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putBoolean("hospimc_ranged", nowRanged));
+        if (nowRanged) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        else stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
+        p.sendOverlayMessage(Component.literal(nowRanged ? "🎯 Ranged stance: right-click to throw" : "⚔ Melee stance")
+                .withStyle(nowRanged ? ChatFormatting.AQUA : ChatFormatting.GOLD));
+    }
+
+    /** Throws a dart that shows {@code look} and deals {@code damage} on impact. */
+    static void dart(ServerLevel level, ServerPlayer p, ItemStack look, float damage, float speed) {
+        Snowball dart = new Snowball(level, p, look.copyWithCount(1));
+        dart.addTag(DART_TAG + ":" + damage);
+        dart.shootFromRotation(p, p.getXRot(), p.getYRot(), 0f, speed, 0.5f);
+        level.addFreshEntity(dart);
+        level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.6f, 1.8f);
+    }
+}
