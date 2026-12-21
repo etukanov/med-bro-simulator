@@ -47,6 +47,10 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.ThemedMobs.init();
         nl.hospimc.world.OnCall.init();
         nl.hospimc.world.Hospital.init();
+        nl.hospimc.world.Calls.init();
+        nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
+        nl.hospimc.world.MobRewards.init();
+        nl.hospimc.world.Doctors.init();
         PvpRules.init();
         nl.hospimc.world.PotionBan.init();
 
@@ -58,12 +62,16 @@ public class HospiMC implements ModInitializer {
             Claims.setServer(server);
             nl.hospimc.world.Rooms.setServer(server);
             nl.hospimc.world.Hospital.setServer(server);
+            nl.hospimc.world.Calls.setServer(server);
             nl.hospimc.world.Pandemic.setServer(server);
             Claims.validate(server.overworld());
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             nl.hospimc.world.Exams.clear();
             nl.hospimc.world.OnCall.clear();
+            nl.hospimc.world.Calls.clear();
+            nl.hospimc.world.Ambulance.clear();
+            nl.hospimc.world.Calls.setServer(null);
             Claims.setServer(null);
             nl.hospimc.world.Rooms.setServer(null);
             nl.hospimc.world.Hospital.setServer(null);
@@ -81,6 +89,9 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Rooms.tick(server);
             nl.hospimc.world.Hospital.tick(server);
             nl.hospimc.world.OnCall.tick(server);
+            nl.hospimc.world.Calls.tick(server);
+            nl.hospimc.world.Calls.tickHome(server);
+            nl.hospimc.world.Ambulance.tick(server);
             nl.hospimc.world.Pandemic.tick(server);
             nl.hospimc.world.Hud.tick(server);
             nl.hospimc.career.SubSpecialty.tick(server);
