@@ -34,6 +34,7 @@ public class HospiMC implements ModInitializer {
         ModItems.init();
         Career.init();
         Claims.init();
+        nl.hospimc.world.ClockIn.init();
         LootHooks.init();
         nl.hospimc.world.Rooms.init();
         nl.hospimc.world.Prefs.init();
@@ -64,6 +65,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.DayLength.tick(server);
             nl.hospimc.world.ArmorSets.tick(server);
             Claims.tick(server);
+            nl.hospimc.world.ClockIn.tick(server);
             Burnout.tick(server);
             nl.hospimc.world.NightShift.tick(server);
             nl.hospimc.world.Exams.tick(server);

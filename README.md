@@ -321,6 +321,12 @@ Change `dayLengthMinutes` and `nightLengthMinutes` in `config/hospimc.json` (0 m
 the overworld clock's speed for this, so `/time rate` is overridden. The billing counter's purchase limit
 resets every in-game day (at sunrise, or when the night is slept through).
 
+## Clocking in
+
+The first time each in-game day you walk into your own hospital (as owner or member), you **clock in**:
+a beep, a chat line and a complaint about your locker. If the hospital has a **Helipad**, the first clock-in
+of the day also brings in that day's Supply Crate (into the desk storage). Nobody shows up, no helicopter.
+
 ## Night shift
 
 Every in-game night, delirious patients (tougher zombies) stagger towards the bases of players who are
@@ -379,7 +385,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
 | Lecture Hall | Waiting Room | UZ | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
-| Helipad | Emergency Department | UZ | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | every 10 minutes a Supply Crate lands in the desk storage |
+| Helipad | Emergency Department | UZ | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 
 ### Euros, klevertjes and the ereloonsupplement
 
