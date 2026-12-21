@@ -1,0 +1,334 @@
+package nl.hospimc.world;
+
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import nl.hospimc.HospiMC;
+import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Rooms.Cost;
+import nl.hospimc.world.Rooms.Room;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+/** Hospital tiers (Praktijk → UZ), hospital names and hired staff. */
+public final class Hospital {
+    public enum Tier {
+        PRAKTIJK("Praktijk", 0, 0, 1),
+        KLINIEK("Kliniek", 2000, 6, 2, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
+        REGIONAAL("Regionaal Ziekenhuis", 6000, 12, 3, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
+                new Cost(() -> ModItems.PATIENT_FILE, 8)),
+        UZ("UZ", 12000, 20, 4, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 16),
+                new Cost(() -> ModItems.ECTS, 32));
+
+        public final String prefix;
+        public final int hospitalXp;
+        public final int extraRadius;
+        public final int maxStaff;
+        public final Cost[] costs;
+
+        Tier(String prefix, int hospitalXp, int extraRadius, int maxStaff, Cost... costs) {
+            this.prefix = prefix;
+            this.hospitalXp = hospitalXp;
+            this.extraRadius = extraRadius;
+            this.maxStaff = maxStaff;
+            this.costs = costs;
+        }
+
+        public Tier next() { return ordinal() + 1 < values().length ? values()[ordinal() + 1] : null; }
+
+        public String costText() { return Rooms.costText(costs); }
+    }
+
+    public enum Staff {
+        NURSE("Nurse", Room.PHARMACY, "heals members within 6 blocks", new Cost(() -> ModItems.BANDAGE, 6),
+                new Cost(() -> ModItems.PILL_STRIP, 4), new Cost(() -> ModItems.PATIENT_FILE, 2)),
+        BARISTA("Barista", Room.CAFETERIA, "the cafeteria brews 4 coffees instead of 2", new Cost(() -> Items.COCOA_BEANS, 8),
+                new Cost(() -> ModItems.PATIENT_FILE, 2)),
+        LAB_TECHNICIAN("Lab Technician", Room.LAB, "+10% study XP for every member", new Cost(() -> ModItems.BLOOD_SAMPLE, 6),
+                new Cost(() -> ModItems.TEXTBOOK, 2), new Cost(() -> ModItems.PATIENT_FILE, 2)),
+        PARAMEDIC("Paramedic", Room.EMERGENCY, "Regeneration I for your member while they are on call",
+                new Cost(() -> ModItems.BANDAGE, 4), new Cost(() -> ModItems.ADRENALINE, 2), new Cost(() -> ModItems.PATIENT_FILE, 2)),
+        SECURITY("Security Guard", null, "an iron golem that attacks intruders in your base", new Cost(() -> Items.IRON_INGOT, 8),
+                new Cost(() -> ModItems.PATIENT_FILE, 2));
+
+        public final String displayName;
+        public final Room room;
+        public final String perk;
+        public final Cost[] costs;
+
+        Staff(String displayName, Room room, String perk, Cost... costs) {
+            this.displayName = displayName;
+            this.room = room;
+            this.perk = perk;
+            this.costs = costs;
+        }
+
+        public String id() { return name().toLowerCase(Locale.ROOT); }
+
+        public String costText() { return Rooms.costText(costs); }
+
+        public static Staff at(Room room) {
+            for (Staff s : values()) if (s.room == room) return s;
+            return null;
+        }
+    }
+
+    public static final String STAFF_TAG = "hospimc_staff";
+    private static final String OWNER_TAG = "hospimc_owner_";
+
+    private static final Codec<Map<UUID, Integer>> INT_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT);
+    private static final Codec<Map<UUID, String>> STR_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING);
+    private static final Codec<Map<UUID, List<String>>> LIST_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING.listOf());
+    public static final AttachmentType<Map<UUID, Integer>> TIERS = AttachmentRegistry.create(HospiMC.id("hospital_tier"), b -> b.persistent(INT_MAP).initializer(Map::of));
+    public static final AttachmentType<Map<UUID, String>> NAMES = AttachmentRegistry.create(HospiMC.id("hospital_name"), b -> b.persistent(STR_MAP).initializer(Map::of));
+    public static final AttachmentType<Map<UUID, List<String>>> STAFF = AttachmentRegistry.create(HospiMC.id("hospital_staff"), b -> b.persistent(LIST_MAP).initializer(Map::of));
+
+    private static MinecraftServer server;
+
+    private Hospital() {}
+
+    public static void setServer(MinecraftServer s) { server = s; }
+
+    public static void init() {
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (!entity.entityTags().contains(STAFF_TAG)) return;
+            UUID owner = ownerTag(entity);
+            Staff type = typeTag(entity);
+            if (owner == null || type == null) return;
+            List<String> list = new ArrayList<>(staffIds(owner));
+            if (list.remove(type.id())) put(STAFF, owner, List.copyOf(list));
+            Component msg = Component.literal("☠ Your " + type.displayName + " was killed.").withStyle(ChatFormatting.RED);
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
+        });
+    }
+
+    private static <T> Map<UUID, T> get(AttachmentType<Map<UUID, T>> type) {
+        if (server == null) return Map.of();
+        return server.overworld().getAttachedOrElse(type, Map.of());
+    }
+
+    private static <T> void put(AttachmentType<Map<UUID, T>> type, UUID owner, T value) {
+        Map<UUID, T> m = new HashMap<>(get(type));
+        m.put(owner, value);
+        server.overworld().setAttached(type, Map.copyOf(m));
+    }
+
+    // ── tiers and names ──
+
+    public static Tier tier(UUID owner) {
+        if (owner == null) return Tier.PRAKTIJK;
+        int t = get(TIERS).getOrDefault(owner, 0);
+        return Tier.values()[Math.max(0, Math.min(t, Tier.values().length - 1))];
+    }
+
+    /** Why the hospital can't go up a tier, or null. */
+    public static String upgradeBlocker(UUID owner, Container storage) {
+        Tier next = tier(owner).next();
+        if (next == null) return "Already a UZ: the top tier.";
+        if (Rooms.hospitalXp(owner) < next.hospitalXp) return "Needs " + next.hospitalXp + " hospital XP (you have " + Rooms.hospitalXp(owner) + ").";
+        List<String> missing = new ArrayList<>();
+        for (Rooms.Room r : Rooms.Room.values())
+            if (r.minTier <= tier(owner).ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
+        if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing) + ".";
+        for (Cost c : next.costs) if (Rooms.count(storage, c.item().get()) < c.count()) return "Put " + next.costText() + " in the desk storage.";
+        return null;
+    }
+
+    public static boolean upgrade(ServerPlayer p, UUID owner, Container storage) {
+        String why = upgradeBlocker(owner, storage);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        Tier next = tier(owner).next();
+        for (Cost c : next.costs) Rooms.remove(storage, c.item().get(), c.count());
+        put(TIERS, owner, next.ordinal());
+        p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("🏥 " + baseName(owner) + " grew into a " + next.prefix + ": " + name(owner) + "!")
+                .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), false);
+        return true;
+    }
+
+    /** The name without the tier prefix: what the players chose, or the owner's name. */
+    public static String baseName(UUID owner) {
+        String n = get(NAMES).get(owner);
+        return n != null ? n : Claims.ownerName(owner);
+    }
+
+    /** Full name with the tier as prefix, e.g. "Kliniek Sint-Jan". */
+    public static String name(UUID owner) {
+        return tier(owner).prefix + " " + baseName(owner);
+    }
+
+    public static final int RENAME_COST = 100;
+
+    /** Why the hospital can't pay for a new name, or null. Spending never drops below the current tier's XP. */
+    public static String renameBlocker(UUID owner) {
+        int floor = tier(owner).hospitalXp;
+        int xp = Rooms.hospitalXp(owner);
+        if (xp - RENAME_COST < floor) return "Needs " + RENAME_COST + " spare hospital XP above the " + tier(owner).prefix + " level (" + floor + "); you have " + xp + ".";
+        return null;
+    }
+
+    public static boolean renamePaid(ServerPlayer p, UUID owner, String name) {
+        String why = renameBlocker(owner);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        Rooms.addHospitalXp(owner, -RENAME_COST);
+        rename(owner, name);
+        Component msg = Component.literal("🏥 " + p.getPlainTextName() + " renamed the hospital to " + name(owner) + " (-" + RENAME_COST + " hospital XP).").withStyle(ChatFormatting.GREEN);
+        for (ServerPlayer o : server.getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
+        return true;
+    }
+
+    public static void rename(UUID owner, String name) {
+        String clean = name.strip();
+        if (clean.length() > 32) clean = clean.substring(0, 32);
+        if (!clean.isEmpty()) put(NAMES, owner, clean);
+    }
+
+    // ── staff ──
+
+    private static List<String> staffIds(UUID owner) { return get(STAFF).getOrDefault(owner, List.of()); }
+
+    public static boolean hasStaff(UUID owner, Staff s) { return owner != null && staffIds(owner).contains(s.id()); }
+
+    public static int staffCount(UUID owner) { return staffIds(owner).size(); }
+
+    public static String hireBlocker(UUID owner, Staff s, Container storage) {
+        if (hasStaff(owner, s)) return "You already employ a " + s.displayName + ".";
+        if (s.room != null && !Rooms.active(owner, s.room)) return "The " + s.room.displayName + " must be built and working.";
+        if (staffCount(owner) >= tier(owner).maxStaff) return "A " + tier(owner).prefix + " can employ " + tier(owner).maxStaff + " staff. Upgrade the hospital tier.";
+        for (Cost c : s.costs) if (Rooms.count(storage, c.item().get()) < c.count()) return "Put " + s.costText() + " in the desk storage.";
+        return null;
+    }
+
+    /** Hires staff, paid from the desk storage, and spawns them at pos. */
+    public static boolean hire(ServerPlayer p, UUID owner, Staff s, Container storage, ServerLevel level, BlockPos pos) {
+        String why = hireBlocker(owner, s, storage);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        Mob mob = s == Staff.SECURITY
+                ? Spawning.spawn(level, EntityTypes.IRON_GOLEM, pos, s.displayName, 100, STAFF_TAG)
+                : Spawning.spawn(level, EntityTypes.VILLAGER, pos, s.displayName, 20, STAFF_TAG);
+        if (mob == null) return false;
+        for (Cost c : s.costs) Rooms.remove(storage, c.item().get(), c.count());
+        mob.addTag("hospimc_stafftype_" + s.id());
+        mob.addTag(OWNER_TAG + owner);
+        mob.setPersistenceRequired();
+        if (mob instanceof IronGolem g) g.setPlayerCreated(true);
+        else {
+            mob.setNoAi(true);
+            mob.setPermanentlyInvulnerable(true);
+        }
+        List<String> list = new ArrayList<>(staffIds(owner));
+        list.add(s.id());
+        put(STAFF, owner, List.copyOf(list));
+        level.playSound(null, pos, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
+        p.sendSystemMessage(Component.literal("👩‍⚕️ You hired a " + s.displayName + ": " + s.perk + ".").withStyle(ChatFormatting.GREEN));
+        return true;
+    }
+
+    private static UUID ownerTag(Entity e) {
+        for (String t : e.entityTags()) if (t.startsWith(OWNER_TAG)) {
+            try { return UUID.fromString(t.substring(OWNER_TAG.length())); } catch (IllegalArgumentException ex) { return null; }
+        }
+        return null;
+    }
+
+    private static Staff typeTag(Entity e) {
+        for (Staff s : Staff.values()) if (e.entityTags().contains("hospimc_stafftype_" + s.id())) return s;
+        return null;
+    }
+
+    /** Every 2 seconds: nurses heal, security guards chase intruders and stay home. */
+    private static final Map<UUID, Long> RADIOLOGY_WARNED = new HashMap<>();
+
+    /** Radiology: intruders in a base with a working MRI scanner glow, and members are warned (once a minute per intruder). */
+    private static void radiology(MinecraftServer s) {
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            if (p.isCreative() || p.isSpectator()) continue;
+            UUID owner = Claims.ownerAt(p.level(), p.blockPosition());
+            if (owner == null || Claims.isMember(p, owner) || !Rooms.active(owner, Rooms.Room.RADIOLOGY)) continue;
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0, true, false));
+            long now = s.getTickCount();
+            Long last = RADIOLOGY_WARNED.get(p.getUUID());
+            if (last != null && now - last < 1200) continue;
+            RADIOLOGY_WARNED.put(p.getUUID(), now);
+            Component msg = Component.literal("☢ Radiology: " + p.getName().getString() + " is inside " + name(owner) + "!").withStyle(ChatFormatting.RED);
+            for (ServerPlayer o : s.getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
+        }
+    }
+
+    public static void tick(MinecraftServer s) {
+        if (s.getTickCount() % 40 != 0) return;
+        radiology(s);
+        for (ServerLevel level : s.getAllLevels()) {
+            List<Mob> staff = new ArrayList<>();
+            for (Entity e : level.getAllEntities()) if (e instanceof Mob m && e.entityTags().contains(STAFF_TAG)) staff.add(m);
+            for (Mob m : staff) {
+                UUID owner = ownerTag(m);
+                Staff type = typeTag(m);
+                if (owner == null || type == null) continue;
+                if (type == Staff.NURSE) {
+                    for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, m.getBoundingBox().inflate(6), p -> Claims.isMember(p, owner))) {
+                        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1, true, true, true));
+                    }
+                } else if (type == Staff.SECURITY) {
+                    GlobalPos core = Claims.coreOf(owner);
+                    if (core != null && core.dimension().equals(level.dimension()) && m.distanceToSqr(core.pos().getX() + 0.5, core.pos().getY(), core.pos().getZ() + 0.5) > 24 * 24) {
+                        m.teleportTo(core.pos().getX() + 0.5, core.pos().getY() + 1, core.pos().getZ() + 1.5);
+                    }
+                    ServerPlayer target = null;
+                    double best = 16 * 16;
+                    for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, m.getBoundingBox().inflate(16))) {
+                        if (p.isCreative() || p.isSpectator() || Claims.isMember(p, owner)) continue;
+                        if (!owner.equals(Claims.ownerAt(level, p.blockPosition()))) continue;
+                        double d = m.distanceToSqr(p);
+                        if (d < best) { best = d; target = p; }
+                    }
+                    if (target != null) m.setTarget(target);
+                }
+            }
+        }
+    }
+
+    /** Lists staff for the info pages. */
+    public static String staffText(UUID owner) {
+        List<String> names = new ArrayList<>();
+        for (Staff st : Staff.values()) if (hasStaff(owner, st)) names.add(st.displayName);
+        return names.isEmpty() ? "none" : String.join(", ", names);
+    }
+
+}
