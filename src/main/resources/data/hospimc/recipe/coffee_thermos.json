@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:sterile_steel",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "hospimc:coffee",
+    "hospimc:coffee",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:coffee_thermos"
+  }
+}

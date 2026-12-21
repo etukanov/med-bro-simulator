@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:circuit_board",
+    "hospimc:sterile_steel",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:string",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:endoscope"
+  }
+}
