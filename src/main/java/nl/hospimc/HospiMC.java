@@ -33,6 +33,7 @@ public class HospiMC implements ModInitializer {
         ModBlocks.init();
         ModItems.init();
         Career.init();
+        nl.hospimc.career.Phd.init();
         Claims.init();
         LootHooks.init();
         nl.hospimc.world.Rooms.init();
