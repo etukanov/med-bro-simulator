@@ -38,13 +38,13 @@ public final class Guide {
             new Object[]{"Resources & loot", 75},
             new Object[]{"Patients, coffee", 79},
             new Object[]{"Your hospital", 81},
-            new Object[]{"Rooms and staff", 96},
-            new Object[]{"Armor", 119},
-            new Object[]{"Crafting", 125},
-            new Object[]{"Nights & wacht", 130},
-            new Object[]{"Hostile mobs", 133},
-            new Object[]{"Pandemic", 135},
-            new Object[]{"PvP and commands", 137}
+            new Object[]{"Rooms and staff", 100},
+            new Object[]{"Armor", 123},
+            new Object[]{"Crafting", 129},
+            new Object[]{"Nights & wacht", 134},
+            new Object[]{"Hostile mobs", 137},
+            new Object[]{"Pandemic", 139},
+            new Object[]{"PvP and commands", 141}
     };
 
     private static final String[][] PAGES = {
@@ -140,6 +140,10 @@ public final class Guide {
             new String[]{"Tier rule (cont.)", "Higher tier: bigger base, more staff, more rooms."},
             new String[]{"Room levels", "Rooms go **I → II → III**: click a working room at the desk. You pay euros, the storage pays items.\n**II**: the department doctor moves in, stronger effect."},
             new String[]{"Room levels (cont.)", "**III**: signature feature; needs a huisarts or specialist."},
+            new String[]{"Storage", "The **desk storage** (📦 in the hospital menu) only takes **hospital-upgrade items**: what tiers, rooms, staff and vaccines cost, and room blocks."},
+            new String[]{"Storage (cont.)", "Everything else: an **Archiefkast** (4 Iron, 4 Chests, Patient File): 180 shared slots in 4 drawers, members only."},
+            new String[]{"Archiefkast", "Place it **inside your hospital**. Flip drawers with the arrows, **sort** with the hopper, shift-click fills the other drawers."},
+            new String[]{"Archiefkast (cont.)", "Break it to move it: everything stays packed inside the item."},
             new String[]{"Moving", "Only the **owner** can break the desk: you get a **Packed Reception Desk** with the storage inside. Place it anywhere: the same hospital reopens, everything kept."},
             new String[]{"Rooms", "Buy a room in the desk: you get its **room block**. Place it in your base. It only works with the blocks it needs **within 5 blocks**. Right-click it to see what is missing."},
             new String[]{"Praktijk rooms", "**Pharmacy**: 2 chests. Free bandages.\n**Waiting Room**: 4 stairs, flower pot. Bigger base."},

@@ -581,7 +581,18 @@ always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 **Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
 (click it to rename), seven rooms and the tier upgrade. The second row has four more rooms, Security,
 the staff overview and the *Show base border* button. The 36 slots below are **shared storage** that every
-member sees; everything is paid from there. Members earn **hospital XP** by studying at a Study Desk.
+member sees; everything is paid from there. It only takes **hospital-upgrade items** (whatever a tier, room, room
+level, staff member or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
+loot still land there, but you can't put other stuff back. For everything else, build an **Archiefkast**. Members earn **hospital XP** by studying at a Study Desk.
+
+### Archiefkast (Centraal Archief)
+
+Big shared storage for the hospital: **180 slots** in 4 drawers of 45 (more than three double chests).
+Recipe: Iron Ingot, Chest, Iron / Chest, Patient File, Chest / Iron, Chest, Iron. Place it inside your hospital; it is
+bound to that hospital and only members (and operators, per the config) can open or break it. The bottom row flips
+between the drawers ("1987–1994" up to "Nog in te scannen"), and the hopper button merges and sorts everything.
+Shift-clicking fills the other drawers once the open one is full. Breaking it packs all contents into the item,
+shulker-box style, so you can move it. Archives don't go inside archives, shulker boxes or bundles.
 
 ### Hospital tiers
 
