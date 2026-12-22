@@ -202,9 +202,9 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Gastroscope | Internist | Epic | 6.5 | 1.4 | 9.1 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
 | Transfusion Bag | Internist | Legendary | 7 | 1.6 | 11.2 | life-steal 3 HP | transfusion: drain 4 HP from every enemy within 6 blocks; team Regeneration II + Strength I 8s (20s) |
 | Ambu Bag | Anesthesist | Rare | 6 | 1.2 | 7.2 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
-| Oxygen Tank | Anesthesist | Epic | 8.5 | 1.1 | 9.4 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
-| Laryngoscope | Anesthesist | Epic | 6.5 | 1.4 | 9.1 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
-| Laughing Gas Cylinder | Anesthesist | Epic | 7.5 | 1.2 | 9.0 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
+| Oxygen Tank | Anesthesist | Epic | 11.5 | 1.1 | 12.7 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
+| Laryngoscope | Anesthesist | Epic | 9.5 | 1.4 | 13.3 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
+| Laughing Gas Cylinder | Anesthesist | Epic | 10.5 | 1.2 | 12.6 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
 | Propofol Pump | Anesthesist | Legendary | 11 | 1.1 | 12.1 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
 | Contrast Injector | Radioloog | Rare | 3.5 | 1.6 | 5.6 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
 | Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 7 damage (1s) → **7 ranged DPS** |
@@ -247,7 +247,7 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
-| 5 | Anesthesist (bruiser, control) | 7–12 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
+| 5 | Anesthesist (bruiser, control) | 7–13 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
 | 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
 | 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength II, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
@@ -266,6 +266,9 @@ of them the Epic Doctor's Bag).
 **1.1.1**, after simulated duels in full sets: the Huisarts set also gives Strength II and the Prescription Pen throws for
 8 (was 6) but swings at 1.6 attacks/s (was 2.0). The Lead apron set adds 1 damage per beam (was 3), all radioloog weapons
 share one recharge, X-ray Gun 8 → 7, Ultrasound Probe 7 → 5, PACS Mouse 11 → 9, MRI Magnet pulse 14 → 15.
+
+**1.1.2**: the Anesthesist's Epic weapons (Oxygen Tank, Laryngoscope, Nitrous Tank) hit for 3 more damage, because without
+the Propofol Pump they lost nearly every simulated duel.
 
 ## Crafting tree
 
