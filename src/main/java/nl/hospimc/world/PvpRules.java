@@ -139,8 +139,8 @@ public final class PvpRules {
                 if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
                 if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
                 if (r.nextFloat() < 0.04f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.ECTS));
-                // Boron & Boulpaep: very rare, only found (never crafted or bought). 1 in 400 hostile kills.
-                if (r.nextFloat() < 0.0025f) {
+                // Boron & Boulpaep: very rare, only found (never crafted or bought). 1 in 2000 hostile kills.
+                if (r.nextFloat() < 0.0005f) {
                     Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.DE_BORON));
                     ServerPlayer finder = (ServerPlayer) source.getEntity();
                     finder.sendSystemMessage(Component.literal("📕 The mob dropped a Boron & Boulpaep! Someone never returned it to the library.").withStyle(ChatFormatting.LIGHT_PURPLE));
