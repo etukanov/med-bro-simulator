@@ -50,7 +50,7 @@ Training Positions and RIZIV Numbers are rare loot (good structures, rare ★ mo
 | **Anesthesist** | tank, crowd control | heavy swings slow and weaken | +2 hearts, Resistance, immune to slowness and weakness |
 | **Internist** | sustain | life-steal on every hit, team heals | +3 hearts, Resistance, immune to poison, bleeding, infection |
 | **Radioloog** | ranged damage | piercing X-ray beams; sneak + right-click to see enemies through walls | +6 hearts, Resistance, Night Vision, Speed, stronger beams |
-| **Huisarts** | all-rounder | sneak + right-click switches melee/ranged stance | +8 hearts, Resistance, Speed II, no fall damage, +3 from behind |
+| **Huisarts** | all-rounder | sneak + right-click switches melee/ranged stance | +8 hearts, Resistance, Strength II, Speed II, no fall damage, +3 from behind |
 
 {{fig:sets}}
 
