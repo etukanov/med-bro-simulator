@@ -25,7 +25,6 @@ import nl.hospimc.Config;
 import nl.hospimc.HospiMC;
 import nl.hospimc.block.PaazCouchBlock;
 import nl.hospimc.career.Wallet;
-import nl.hospimc.registry.ModItems;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -46,7 +45,7 @@ public final class Paaz {
     public enum Diagnosis {
         WERKVERSLAVING("Werkverslaving", "Workaholic: Haste I", "You answered your DECT during the session. Twice.", () -> MobEffects.HASTE, () -> Items.CLOCK),
         VLUCHTGEDRAG("Vluchtgedrag", "Avoidance: Speed I", "You're always gone when the paperwork arrives.", () -> MobEffects.SPEED, () -> Items.FEATHER),
-        SLAAPTEKORT("Chronisch slaaptekort", "Sleep deprivation: Night Vision", "Your pupils haven't closed since your first wachtdienst.", () -> MobEffects.NIGHT_VISION, () -> ModItems.COFFEE),
+        SLAAPTEKORT("Chronisch slaaptekort", "Sleep deprivation: Night Vision", "Your pupils haven't closed since your first wachtdienst.", () -> MobEffects.NIGHT_VISION, () -> Items.ENDER_EYE),
         OLIFANTENHUID("Olifantenhuid", "Thick skin: 2 extra hearts, until they're gone", "No Google review can hurt you any more.", () -> MobEffects.ABSORPTION, () -> Items.LEATHER),
         HOOGMOED("Hoogmoedswaanzin", "Delusions of grandeur: Jump Boost I", "You feel above everyone. Mostly the interns.", () -> MobEffects.JUMP_BOOST, () -> Items.RABBIT_FOOT);
 
