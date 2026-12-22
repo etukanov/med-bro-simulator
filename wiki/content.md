@@ -166,6 +166,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 * `/medbro border`: show your base's edge
 * `/call`, `/call abandon`: your current call
 * `/medbro top`: leaderboard
+* Operators: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first.
 
 ## Items and recipes
 
