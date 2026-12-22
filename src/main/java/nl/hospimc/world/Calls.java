@@ -634,6 +634,15 @@ public final class Calls {
         chance(level, e, 0.15f, ModItems.CASUSVERSLAG, 1, 1);
     }
 
+    /** Chance that a boss who throws the Boron & Boulpaep also drops it. Very rare on purpose, and never on the easy calls. */
+    static float boronChance(Triage t) {
+        return switch (t) {
+            case GROEN, GEEL -> 0f;
+            case ORANJE -> 0.05f;
+            case ROOD, ZWART -> 0.10f;
+        };
+    }
+
     private static void onBossDeath(ServerLevel level, Active a, LivingEntity boss, boolean byPlayer) {
         if (a.bossBar != null) a.bossBar.removeAllPlayers();
         a.bossBar = null;
@@ -648,7 +657,7 @@ public final class Calls {
         pop(level, boss, ModItems.PATIENT_FILE, 1 + t.ordinal());
         if (t.ordinal() >= Triage.ORANJE.ordinal() && t != Triage.ZWART && r.nextFloat() < 0.35f) pop(level, boss, ModItems.TRAINING_POSITION, 1);
         if (t == Triage.ROOD && r.nextFloat() < 0.20f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
-        if (a.bossSpec().power >= 2) pop(level, boss, ModItems.DE_BORON, 2);
+        if (a.bossSpec().power >= 2 && r.nextFloat() < boronChance(t)) pop(level, boss, ModItems.DE_BORON, 1);
         // Trinkets and backpacks: the boss always has something in its pockets on the harder calls.
         float[] trinketChance = {0.5f, 0.7f, 0.9f, 1f, 1f};
         if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
