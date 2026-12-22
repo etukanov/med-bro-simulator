@@ -75,7 +75,7 @@ public final class ModItems {
     public static final Item BONE_SAW = register("bone_saw", Weapons.BoneSaw::new, breakable(new Item.Properties().sword(ToolMaterial.NETHERITE, 7f, -3.1f), Rarity.EPIC)
             .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f)));
     public static final Item PRESCRIPTION_PAD = weapon("prescription_pad", Weapons.PrescriptionPad::new, ToolMaterial.IRON, 1.5f, -2.4f, Rarity.EPIC);
-    public static final Item PRESCRIPTION_PEN = ultimate("prescription_pen", Weapons.PrescriptionPen::new, ToolMaterial.NETHERITE, 0f, -2.0f);
+    public static final Item PRESCRIPTION_PEN = ultimate("prescription_pen", Weapons.PrescriptionPen::new, ToolMaterial.NETHERITE, 0f, -2.4f);
     public static final Item AMPUTATION_SAW = nl.hospimc.item.GearTier.set(register("amputation_saw", Weapons.AmputationSaw::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 8f, -3.0f)
             .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f))
             .rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
@@ -390,9 +390,9 @@ public final class ModItems {
     private static ArmorPiece.Text COAT_BONUS() { return ArmorPiece.Text.of("Stagiair and Co-assistent wear", "Full White Coat set (badge, coat, clogs):", "+10% XP when studying"); }
     private static ArmorPiece.Text SURGEON_LINES() { return classSet("Surgeon set", "+6 hearts, Strength I, Haste II", "Every melee hit makes the target bleed", "Chirurg"); }
     private static ArmorPiece.Text CONSULTANT_LINES() { return classSet("Medicine consultant set", "+3 hearts, Resistance I, hard to knock back", "Immune to poison, bleeding and infection", "Internist"); }
-    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set", "+8 hearts, Resistance I, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
+    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set", "+8 hearts, Resistance I, Strength II, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
     private static ArmorPiece.Text ANESTHESIA_LINES() { return classSet("Anesthesia set", "+2 hearts, Resistance I", "Immune to slowness and weakness", "Anesthesist"); }
-    private static ArmorPiece.Text RADIOLOGY_LINES() { return classSet("Lead apron set", "+6 hearts, Resistance I, Night Vision, Speed I", "X-ray beams +3 damage", "Radioloog"); }
+    private static ArmorPiece.Text RADIOLOGY_LINES() { return classSet("Lead apron set", "+6 hearts, Resistance I, Night Vision, Speed I", "X-ray beams +1 damage", "Radioloog"); }
 
     private static ArmorPiece.Text classSet(String set, String stats, String special, String wearer) {
         return ArmorPiece.Text.of("Only the " + wearer + " can wear this", "Full " + set + ":", stats, special);
@@ -449,6 +449,9 @@ public final class ModItems {
         return nl.hospimc.item.GearTier.set(register(name, factory, new Item.Properties().sword(mat, dmg, speed).rarity(Rarity.EPIC)
                 .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
     }
+
+    /** The five radioloog weapons, which share one recharge. */
+    public static java.util.List<Item> radiologyWeapons() { return java.util.List.of(CONTRAST_INJECTOR, XRAY_GUN, ULTRASOUND_PROBE, PACS_MOUSE, MRI_MAGNET); }
 
     private static TagKey<Item> repairs(String tag) { return TagKey.create(Registries.ITEM, HospiMC.id(tag)); }
 
