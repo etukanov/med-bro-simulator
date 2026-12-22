@@ -162,7 +162,14 @@ public final class Doctors {
         UUID owner0 = Claims.ownerAt(level, pos);
         if (owner0 == null) return;
         String ofTag = OWNER_TAG + owner0;
-        for (Entity e : level.getAllEntities()) if (e.entityTags().contains(role.tag()) && e.entityTags().contains(ofTag) && e.isAlive()) return;
+        List<Entity> left = new java.util.ArrayList<>();
+        for (Entity e : level.getAllEntities()) {
+            if (!e.entityTags().contains(role.tag()) || !e.entityTags().contains(ofTag) || !e.isAlive()) continue;
+            BlockPos at = anchorOf(e);
+            if (at != null && owner0.equals(Claims.ownerAt(level, at))) return;
+            left.add(e);   // still at the old address after the hospital moved
+        }
+        left.forEach(Entity::discard);
         BlockPos spot = Spawning.surfaceNear(level, pos, 1, 2);
         if (spot == null) spot = pos.above();
         Mob doc = Spawning.spawn(level, EntityTypes.VILLAGER, spot, role.displayName, 20, TAG);
@@ -212,7 +219,12 @@ public final class Doctors {
     private static void talk(ServerPlayer p, Entity doc, Role role) {
         BlockPos anchor = anchorOf(doc);
         UUID owner = anchor == null ? null : Claims.ownerAt(p.level(), anchor);
-        if (owner == null || !Claims.isMember(p, owner)) {
+        if (owner == null) {   // the hospital moved away or closed
+            say(p, role, "\"Wait, they moved? Nobody tells me anything.\"");
+            doc.discard();
+            return;
+        }
+        if (!Claims.isMember(p, owner)) {
             say(p, role, "\"Are you even employed here?\"");
             return;
         }

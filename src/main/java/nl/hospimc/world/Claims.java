@@ -166,6 +166,7 @@ public final class Claims {
 
     /** The hospital is gone for good: its desk is nobody's, the area is unprotected and everyone is out of a job. */
     static void forget(UUID owner) {
+        for (UUID id : everyone(owner)) nl.hospimc.helper.Helpers.leftHospital(id);
         Map<UUID, GlobalPos> cores = new HashMap<>(all());
         if (cores.remove(owner) != null) save(cores);
         Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());

@@ -209,6 +209,7 @@ public final class HospitalCommand {
         if (why != null) return no(p, why);
         UUID h = Claims.hospitalOf(p);
         Claims.removeMember(h, who);
+        nl.hospimc.helper.Helpers.leftHospital(who);
         p.sendSystemMessage(Component.literal("👋 " + name + " no longer works at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD));
         ServerPlayer kicked = p.level().getServer().getPlayerList().getPlayer(who);
         if (kicked != null) kicked.sendSystemMessage(Component.literal("📄 " + Hospital.name(h) + " has let you go. Your locker has been emptied into the hallway.").withStyle(ChatFormatting.RED));
@@ -346,6 +347,7 @@ public final class HospitalCommand {
         if (h == null) return no(p, "You don't work in a hospital.");
         if (Claims.ownerOf(h).equals(p.getUUID())) return no(p, "You own " + Hospital.name(h) + ". A captain doesn't leave the ship. Hand it over first: /medbro hospital handover <player> (or break the desk to move it).");
         Claims.removeMember(h, p.getUUID());
+        nl.hospimc.helper.Helpers.leftHospital(p.getUUID());
         Component msg = Component.literal("🚪 " + p.getPlainTextName() + " handed in their badge at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD);
         for (ServerPlayer o : p.level().getServer().getPlayerList().getPlayers()) if (o == p || Claims.isMember(o, h)) o.sendSystemMessage(msg);
         return true;

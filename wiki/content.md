@@ -99,6 +99,8 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |
 | UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day |
 
+**Coming from 1.2.0?** The Pharmacy, Emergency and Facturation stop until you place an Archiefkast or Spoedbord next to them. Their levels are kept.
+
 **Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
 
 | Room | What it does |
@@ -107,8 +109,8 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Waiting Room | bigger base; at II intruders are slowed |
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
-| Emergency Department | needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
-| Facturation department | hand in loot for euros (ores, emeralds and rotten flesh: at most €100 a day each player); buy XP items (limited per day) |
+| Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
+| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds and rotten flesh: at most €100 a day each player); buy XP items (limited per day) |
 | Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |
@@ -159,7 +161,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 | Key | Does |
 |---|---|
 | Y | Het Dossier: class tree, sub-specialties and the **Settings** button (minimap, buffs, call tracker) |
-| U | hospital menu: upgrades, members and settings |
+| U | hospital menu: upgrades, members, kas and settings |
 | M | big map |
 | N | minimap zoom / off |
 | B | open your backpack |
