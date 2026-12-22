@@ -120,18 +120,61 @@ public final class Claims {
         if (!l.remove(member)) return false;
         m.put(owner, l);
         saveMembers(m);
+        setManager(owner, member, false);   // whoever comes back later starts as Arts again
         return true;
     }
 
-    /** Names of the hospital's members: the owner first, then the invited members (online or not), A-Z. */
-    public static java.util.List<String> memberNames(UUID owner) {
-        java.util.List<String> out = new java.util.ArrayList<>();
+    // ── roles ──
+
+    /** Owner → the members who are Ziekenhuismanager. The owner is Hoofdgeneesheer and everyone else is Arts, so those aren't saved. */
+    public static final AttachmentType<Map<UUID, java.util.List<UUID>>> MANAGERS = AttachmentRegistry.create(
+            HospiMC.id("hospital_managers"), b -> b.persistent(MEMBER_CODEC).initializer(Map::of));
+
+    /** This player's role in owner's hospital, or null if they don't work there. */
+    public static Role role(UUID owner, UUID player) {
+        if (owner == null || player == null || server == null) return null;
+        if (owner.equals(player)) return Role.HOOFDGENEESHEER;
+        if (!members(owner).contains(player)) return null;
+        return server.overworld().getAttachedOrElse(MANAGERS, Map.of()).getOrDefault(owner, java.util.List.of()).contains(player)
+                ? Role.ZIEKENHUISMANAGER : Role.ARTS;
+    }
+
+    /** May this player buy upgrades, hire staff and invite people for owner's hospital? */
+    public static boolean manages(UUID owner, UUID player) {
+        Role r = role(owner, player);
+        return r != null && r.manages();
+    }
+
+    /** Makes a member Ziekenhuismanager, or Arts again. */
+    public static void setManager(UUID owner, UUID member, boolean manager) {
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(server.overworld().getAttachedOrElse(MANAGERS, Map.of()));
+        java.util.List<UUID> l = new java.util.ArrayList<>(m.getOrDefault(owner, java.util.List.of()));
+        if (manager == l.contains(member)) return;
+        if (manager) l.add(member);
+        else l.remove(member);
+        if (l.isEmpty()) m.remove(owner);
+        else m.put(owner, java.util.List.copyOf(l));
+        server.overworld().setAttached(MANAGERS, Map.copyOf(m));
+    }
+
+    /** Why p may not do something that takes a Ziekenhuismanager, or null if they may. what: "buy upgrades". */
+    public static String managerBlocker(ServerPlayer p, UUID owner, String what) {
+        return manages(owner, p.getUUID()) ? null : "You need to be Ziekenhuismanager or Hoofdgeneesheer to " + what + ". Ask " + ownerName(owner) + " for the role.";
+    }
+
+    /** Why p may not do something only the owner may, or null if they may. */
+    public static String ownerBlocker(ServerPlayer p, UUID owner, String what) {
+        return p.getUUID().equals(owner) ? null : "Only the Hoofdgeneesheer (" + ownerName(owner) + ") can " + what + ".";
+    }
+
+    /** Everyone in the hospital, online or not: the owner first, then the managers, then the Artsen, each A-Z. */
+    public static java.util.List<UUID> everyone(UUID owner) {
+        java.util.List<UUID> out = new java.util.ArrayList<>();
         if (server == null || owner == null) return out;
-        out.add(ownerName(owner));
-        java.util.List<String> rest = new java.util.ArrayList<>();
-        for (UUID m : members(owner)) rest.add(ownerName(m));
-        rest.sort(String.CASE_INSENSITIVE_ORDER);
-        out.addAll(rest);
+        out.addAll(members(owner));
+        out.sort(java.util.Comparator.comparing((UUID m) -> role(owner, m)).reversed()
+                .thenComparing(Claims::ownerName, String.CASE_INSENSITIVE_ORDER));
+        out.addFirst(owner);
         return out;
     }
 
