@@ -197,7 +197,7 @@ EXTRA = {
     'eastpak': 'Backpack (open with B). Sold at the Pharmacy.',
     'orgaankoelbox': 'Bigger backpack (open with B). Mini-bosses of Geel calls and up (15%).',
     'mug_rugzak': 'Biggest backpack (open with B). Rood (10%) and Code Zwart (30%) mini-bosses.',
-    'de_boron': 'Very rare loot only: player-killed monsters (1 in 400), the best structure chests, supply crates. Stays in your hand when thrown.',
+    'de_boron': 'Very rare loot only: bosses who throw it on Oranje calls and up (5 to 10%), the best structure chests and supply crates (1%), player-killed monsters (1 in 2000). Stays in your hand when thrown.',
     'huismiddeltje': 'What an old potion turns into when it has no medication match.',
     'volle_bedpan': 'What an old thrown potion turns into when it has no medication match.',
     'vervallen_dafalgan': 'Thrown by witches only, never sold.',
