@@ -160,7 +160,7 @@ public final class ClassKit {
         List<LivingEntity> hit = level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1),
                         e -> e != p && e.isAlive() && mayHurt(p, e) && e.getBoundingBox().inflate(0.3).clip(from, end).isPresent());
         hit.sort(Comparator.comparingDouble(e -> e.distanceToSqr(p)));
-        if (nl.hospimc.world.ArmorSets.radioloogSet(p)) damage += 3f;
+        if (nl.hospimc.world.ArmorSets.radioloogSet(p)) damage += 1f;
         for (LivingEntity e : hit) {
             bonusDamage(level, p, e, damage);
             level.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 1, e.getZ(), 6, 0.2, 0.4, 0.2, 0.05);
