@@ -284,11 +284,11 @@ crafted **components** (they have no XP value):
 | Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen |
 | Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
-| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
+| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, MRI Magnet |
 
 ```
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
-                                    ├─► Circuit Board ─► ICU, Radiology, Helipad, MRI Magnet
+                                    ├─► Circuit Board ─► ICU, Radiology Dept., Helipad, MRI Magnet
                                     └─► Scissors, Helipad, Prescription Pen
 White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Medicine consultant set
 ```
@@ -309,7 +309,7 @@ Assuming about **3 hours of play per day** and an active player earning roughly 
 | Diensthoofd / Kringvoorzitter | 16000 | 21 h |
 | Professor | 30000 | 40 h (the long endgame) |
 
-There is no hospital XP: hospital tiers, rooms, room levels and renaming cost **euros** (from the wallet of
+There is no hospital XP: hospital tiers, rooms, room levels and renaming cost **euros** (from the hospital kas or the wallet of
 whoever clicks) plus items from the desk storage.
 
 Every room of the current tier must be built and working before the next upgrade, rooms of
@@ -343,7 +343,7 @@ The mod has two menus, custom screens in the style of a perk menu: a framed pane
 *Claimed*, *Unclaimed* or *Locked*. Both keys can be rebound under Controls → Med-bro Simulator.
 
 * **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty. The **Settings** button at the top right opens the HUD settings.
-* **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital, 👥 Members and ⚙ Settings.
+* **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital, 👥 Members, 💶 Kas and ⚙ Settings.
 
 The tabs:
 
@@ -525,10 +525,10 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 
 **Specialised calls need the Emergency Department.** Without level II the board only has routine Groen and Geel
 calls (no modifiers). At **Emergency level II** a **Spoedarts** takes post at the Spoedbord and hands out calls
-with modifiers; at **level III** also Oranje, Rood and Code Zwart (your rank still decides what you may take).
+with modifiers; and Oranje calls; at **level III** also Rood and Code Zwart (your rank still decides what you may take).
 
 **Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
-huisarts or specialist is online, the board adds a fourth call each day that sends you into the nearest real
+huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
 structure of its kind. Code Zwart patients have ×4.5 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
 knockback resistance; mini-bosses have 450–700 health, armor toughness and Resistance I. The zone is 64 blocks
 around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
@@ -545,7 +545,7 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
 
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so five at
-most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology:
+most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
@@ -644,7 +644,8 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Hitting colleagues** | not allowed | whether hits, arrows and other normal damage hurt colleagues. Weapon abilities and thrown mod items never do. `pvpEnabled: false` in the config still wins |
 | **Archiefkast** | everyone | or only managers and the Hoofdgeneesheer: an Arts can then neither open nor break it. The desk storage stays open to everyone |
 | **Taking calls** | everyone | or only managers and the Hoofdgeneesheer. An Arts can still come along |
-| **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology warns you anyway |
+| **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
+| **Radiology effects** | slow and weaken | whether a level III Radiology Dept. gives visitors Slowness and Weakness, or only makes them glow. The glow and the warning always stay |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
@@ -671,15 +672,20 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 
 ### Hospital tiers
 
-| Tier | Cost (euros from the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
+| Tier | Cost (euros from the kas, then the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
 |---|---|---|---|---|---|
 | Praktijk | — | — | 25×25 | 2 | Pharmacy, Waiting Room |
 | Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ, Lecture Hall; level II of Praktijk rooms |
-| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology, Pathology |
-| Ziekenhuisnetwerk | €9.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 7 | Helipad, +5% study XP |
-| UZ | €20.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 9 | +10% study XP for all members; the top tier |
+| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology Dept., Pathology |
+| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 5 | Helipad, +5% study XP |
+| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 5 | +10% study XP for all members, a second Code Zwart call every day; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
+
+**Hospital kas** (Kas tab of the hospital menu, or `/medbro hospital pay <euros>`): everyone who works here can pay in, from
+anywhere. Tiers, rooms and room levels are paid from the kas first and from the buyer's own wallet for the rest. Nobody can take
+euros out. The kas belongs to the hospital: it stays when someone leaves and when the hospital changes hands. Renaming,
+shops and courses are still paid from your own wallet.
 
 **Tier rules:** you can only upgrade once **every room of your current tier is built and working**. From the
 Regionaal Ziekenhuis on, rooms of older tiers must also be at **level II** (Regionaal: the Praktijk rooms;
@@ -689,7 +695,7 @@ Hospitals from before the Ziekenhuisnetwerk existed keep their tier (an old UZ s
 ### Room levels
 
 Every room goes **I → II → III**. Click a working room in the hospital menu at the Reception Desk to expand it.
-The one who clicks pays the **euros**; the items (the room's build cost ×2 for II, ×3 for III) come from the desk storage.
+The **euros** come from the hospital kas, then from the wallet of the one who clicks; the items (the room's build cost ×2 for II, ×3 for III) come from the desk storage.
 
 * **Level I**: what the room does when you build it. Costs €150 × (room tier + 1) plus the items.
 * **Level II**: the department doctor moves in, the effect gets stronger. €400 × (room tier + 1); the hospital
@@ -704,10 +710,10 @@ The one who clicks pays the **euros**; the items (the room's build cost ×2 for 
 | Cafeteria | 4 coffees | 6 coffees (hot ones) |
 | Lab | +40% study XP, Klinisch bioloog, lab results on extraction | +60% study XP, double lab results |
 | ICU | ICU respawn buffs last twice as long | Regeneration III, Absorption IV, Resistance II and full health |
-| Emergency Department | Spoedarts: calls with modifiers | Oranje, Rood and Code Zwart calls |
+| Emergency Department | Spoedarts: calls with modifiers, and Oranje | Rood and Code Zwart calls |
 | Operating Room | Regeneration II + Resistance in the base | Regeneration III |
 | Facturation department | 12 purchases per day | 16 purchases per day |
-| Radiology | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness |
+| Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
 | Lecture Hall | Bijscholing: enchant mod gear, up to level II | every Bijscholing at full level, plus Mending and Looting |
 | Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
@@ -724,19 +730,22 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 
 | Upgrade | After | Tier | Item cost (+ euros) | Room block | Needs nearby | Level I perk |
 |---|---|---|---|---|---|---|
-| Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 2 chests or barrels | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
+| Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 1 Archiefkast | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
 | Waiting Room | — | Praktijk | 8 Blood Samples, 2 ECTS | Waiting Room Bench | 4 stairs (seats), 1 flower pot | +4 blocks of base radius |
 | Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
 | Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
-| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 bell | when a member has wachtdienst: +50% XP per kill (15) (Spoedarts at level II) |
+| Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 Spoedbord | when a member has wachtdienst: +50% XP per kill (15) (Spoedarts at level II) |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
-| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
-| Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
+| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 Archiefkast, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
+| Radiology Dept. | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
 | Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 lectern | +10% study XP; enchanting from level II |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
+
+**Changed in 1.3.0:** the Pharmacy and Facturation need an Archiefkast instead of chests or a barrel, and the Emergency
+Department a Spoedbord instead of a bell. In an older world those rooms stop until you place one (you get a chat message).
 
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
 Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
@@ -832,8 +841,10 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 | 2 Statines | €12 |
 | 1 Lavement | €15 |
 
-**Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in), no limit. Click hands in
-one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top.
+**Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
+one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit; ores,
+emeralds and rotten flesh together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+villagers can't out-earn calls.
 
 | You hand in | You get |
 |---|---|

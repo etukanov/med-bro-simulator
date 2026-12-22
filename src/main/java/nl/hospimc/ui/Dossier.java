@@ -26,6 +26,7 @@ import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
 import nl.hospimc.world.HospitalSettings;
+import nl.hospimc.world.Kas;
 import nl.hospimc.world.Role;
 import nl.hospimc.world.Rooms;
 import nl.hospimc.world.Rooms.Room;
@@ -244,6 +245,7 @@ public final class Dossier {
             case "members" -> membersPage(p, s);
             case "invites" -> invitesPage(p, s);
             case "settings" -> settingsPage(p, s);
+            case "kas" -> kasPage(p, s);
             default -> s.tab.startsWith("member:") ? memberPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
@@ -342,8 +344,8 @@ public final class Dossier {
                         if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
                         ask(p, Items.NETHER_STAR, "You sure you want to grow into a " + next.prefix + "?", List.of(
                                 t("Costs " + next.costText() + "."),
-                                t("The euros come from your own wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").", ChatFormatting.RED),
-                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius, " + next.maxStaff + " staff.", ChatFormatting.GREEN)), "Upgrade", false,
+                                t(Kas.sourceText(p, owner, next.euros), ChatFormatting.RED),
+                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius, " + next.maxStaff + " staff" + (next == Hospital.Tier.UZ ? ", and a second Code Zwart call a day." : "."), ChatFormatting.GREEN)), "Upgrade", false,
                                 () -> atDeskAgain(p, s, d -> { if (Hospital.tier(owner).next() == next) Hospital.upgrade(p, owner, d.storage); }));
                         return;
                     }
@@ -365,7 +367,7 @@ public final class Dossier {
                             ask(p, roomIcon(r), lvl == 1 ? "You sure you want to build the " + r.displayName + "?"
                                     : "You sure you want to expand the " + r.displayName + " to level " + Rooms.roman(lvl) + "?", List.of(
                                     t("Costs " + r.costText(lvl) + "."),
-                                    t("The euros come from your own wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").", ChatFormatting.RED),
+                                    t(Kas.sourceText(p, owner, r.euros(lvl)), ChatFormatting.RED),
                                     t(r.perk(lvl), ChatFormatting.GREEN)), lvl == 1 ? "Build" : "Expand", false,
                                     () -> atDeskAgain(p, s, d -> { if (Rooms.level(owner, r) + 1 == lvl) Rooms.build(p, owner, r, d.storage); }));
                             return;
@@ -417,6 +419,19 @@ public final class Dossier {
             }
             case "setting" -> {
                 for (HospitalSettings.Switch sw : HospitalSettings.Switch.values()) if (sw.name().equals(arg)) HospitalSettings.flip(p, s.hospital, sw);
+            }
+            case "pay" -> {
+                int euros;
+                try { euros = arg.equals("all") ? nl.hospimc.career.Wallet.balance(p) : Integer.parseInt(arg); } catch (NumberFormatException e) { break; }
+                String why = Kas.depositBlocker(p, s.hospital, euros);
+                if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                ask(p, Items.GOLD_INGOT, "You sure you want to put " + nl.hospimc.career.Wallet.format(euros) + " in the kas?", List.of(
+                        t("It belongs to the hospital from then on. Nobody can take it out, you included.", ChatFormatting.RED),
+                        t("It pays for hospital tiers, rooms and room levels.", ChatFormatting.GREEN)), "Pay in", false, () -> {
+                    Kas.deposit(p, s.hospital, euros);
+                    refresh(p, s);
+                });
+                return;
             }
             case "welcome" -> {
                 String why = s.hospital == null ? "You don't work in a hospital." : HospitalSettings.blocker(p, s.hospital);
@@ -492,6 +507,7 @@ public final class Dossier {
         return List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
                 new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")),
+                new PanelData.Tab("tab:kas", Component.literal("💶 Kas"), s.tab.equals("kas")),
                 new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings")));
     }
 
@@ -806,6 +822,7 @@ public final class Dossier {
             List<Component> tip = new ArrayList<>();
             tip.add(t(tt.prefix, ChatFormatting.LIGHT_PURPLE));
             tip.add(t((tt.euros > 0 ? nl.hospimc.career.Wallet.format(tt.euros) + " · " : "") + "staff " + tt.maxStaff + " · +" + tt.extraRadius + " base radius", ChatFormatting.GRAY));
+            if (tt == Hospital.Tier.UZ) tip.add(t("A second Code Zwart call on the Spoedbord every day", ChatFormatting.GRAY));
             if (tt.minRankTier > 0) tip.add(t("Needs a member of rank tier " + tt.minRankTier + (tt == Hospital.Tier.UZ ? " (Professor)" : " (Diensthoofd / Kringvoorzitter)"),
                     Hospital.topMemberTier(owner, p) >= tt.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             for (Room rr : Room.values()) {
@@ -880,7 +897,7 @@ public final class Dossier {
                     status = t(buy ? "▶ Level " + Rooms.roman(lvl + 1) : "✔ " + Rooms.roman(lvl) + " · can expand");
                     color = YELLOW;
                     if (buy) action = "room:" + r.name();
-                    tip.add(buy ? t("▶ Click to expand to level " + Rooms.roman(lvl + 1) + " (euros from your wallet, items from the desk storage)", ChatFormatting.YELLOW)
+                    tip.add(buy ? t("▶ Click to expand to level " + Rooms.roman(lvl + 1) + " (euros from the kas first, then your wallet; items from the desk storage)", ChatFormatting.YELLOW)
                             : t(manages ? "Expand it " + where : where, ChatFormatting.YELLOW));
                 } else {
                     status = t("✔ Level " + Rooms.roman(lvl));
@@ -899,7 +916,7 @@ public final class Dossier {
                 status = t(buy ? "▶ Buy" : "Affordable");
                 color = YELLOW;
                 if (buy) action = "room:" + r.name();
-                tip.add(buy ? t("▶ Click to buy (euros from your wallet, items from the desk storage)", ChatFormatting.YELLOW) : t(manages ? "Buy it " + where : where, ChatFormatting.YELLOW));
+                tip.add(buy ? t("▶ Click to buy (euros from the kas first, then your wallet; items from the desk storage)", ChatFormatting.YELLOW) : t(manages ? "Buy it " + where : where, ChatFormatting.YELLOW));
             } else {
                 status = t("✖ Locked");
                 color = RED;
@@ -929,7 +946,7 @@ public final class Dossier {
                 .append(t("  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
                         + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
         Component footer = !manages ? t("Arts can't buy or hire. Ask a manager.")
-                : desk ? t("Euros come from your wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "), items from the desk storage.")
+                : desk ? t("Euros: kas " + nl.hospimc.career.Wallet.format(Kas.balance(owner)) + ", then your wallet " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ". Items: desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");
         return new PanelData("hospital", hospitalTitle(owner), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
     }
@@ -1043,6 +1060,35 @@ public final class Dossier {
                 t(boss ? "A role is about running the hospital. It doesn't change their rank or class." : "As Ziekenhuismanager you can fire Artsen."), 2, 50, tabs(s), tiles, List.of(), buttons, false);
     }
 
+    // ───────────────────────────── kas ─────────────────────────────
+
+    private static final int[] PAY_IN = {50, 250, 1000, 5000};
+
+    /** The hospital kas: what is in it, and buttons to pay in. Works from anywhere, like the wallet itself. */
+    private static PanelData kasPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null) {
+            PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No kas"),
+                    t("You don't work in a hospital yet. Your money is all yours, enjoy it."), t("Freelance"), GRAY, false, false, "", List.of());
+            return new PanelData("kas", hospitalTitle(null), t("No hospital, no kas."), t("Get invited by an owner (any tier), or open your own praktijk from tier 5 (specialist or huisarts)."),
+                    1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
+        }
+        int wallet = nl.hospimc.career.Wallet.balance(p);
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        for (int i = 0; i <= PAY_IN.length; i++) {
+            boolean all = i == PAY_IN.length;
+            int euros = all ? wallet : PAY_IN[i];
+            String why = Kas.depositBlocker(p, owner, euros);
+            tiles.add(new PanelData.Tile(tiles.size() % 3, tiles.size() / 3, stack(all ? Items.GOLD_BLOCK : i < 2 ? Items.GOLD_NUGGET : Items.GOLD_INGOT),
+                    t(all ? "Everything" : nl.hospimc.career.Wallet.format(euros)), t(all ? "Your whole wallet: " + nl.hospimc.career.Wallet.format(wallet) : "From your wallet to the kas"),
+                    why == null ? t("▶ Pay in") : t("✖ Not enough"), why == null ? YELLOW : GRAY, false, why != null, why == null ? "pay:" + (all ? "all" : euros) : "",
+                    List.of(why == null ? t("▶ Click to put " + nl.hospimc.career.Wallet.format(euros) + " in the kas", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED),
+                            t("Another amount: /medbro hospital pay <euros>", ChatFormatting.GRAY))));
+        }
+        return new PanelData("kas", hospitalTitle(owner), t("💶 In the kas: " + nl.hospimc.career.Wallet.format(Kas.balance(owner)) + "  ·  your wallet: " + nl.hospimc.career.Wallet.format(wallet)),
+                t("Pays for tiers and rooms, before anyone's own wallet. Everyone can pay in, nobody can take it out."), 3, 50, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
     // ───────────────────────────── settings ─────────────────────────────
 
     /** The house rules: everyone who works here can read them, only the Hoofdgeneesheer changes them. */
@@ -1063,7 +1109,9 @@ public final class Dossier {
         switchTile(tiles, owner, why, HospitalSettings.Switch.CALLS_MANAGERS, ModItems.PAGER, "Who can start a call?", "● Managers only", "○ Everyone",
                 "Managers only: Artsen can't start one at the Spoedbord.", "They can always come along.");
         switchTile(tiles, owner, why, HospitalSettings.Switch.INTRUDER_ALERT, Items.BELL, "Message when an outsider walks in", "● On", "○ Off",
-                "On: everyone who works here gets a message, at most once a minute per visitor.", "A working Radiology always warns you, also when this is off.");
+                "On: everyone who works here gets a message, at most once a minute per visitor.", "A working Radiology Dept. always warns you, also when this is off.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.RADIOLOGY_GLOW_ONLY, ModBlocks.MRI_SCANNER.asItem(), "What does level III do to visitors?", "● Glow only", "○ Slow and weaken",
+                "Slow and weaken: a level III Radiology Dept.", "gives visitors Slowness and Weakness.", "They glow and you get a warning either way.");
         String welcome = HospitalSettings.welcome(owner);
         List<Component> tip = new ArrayList<>(List.of(t("Welcome message", ChatFormatting.AQUA), t("Visitors get this in chat when they walk in.", ChatFormatting.GRAY)));
         if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));

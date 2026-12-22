@@ -39,6 +39,7 @@ import java.util.UUID;
  * /medbro hospital kick <player>   remove a member, online or offline (managers: only Artsen)
  * /medbro hospital role <player> manager|arts   owner only: hand out a role
  * /medbro hospital handover <player>   owner only: make a colleague the new owner, online or offline
+ * /medbro hospital pay <euros>    everyone: put euros from your wallet in the hospital kas
  * /medbro hospital leave           members: quit your hospital
  * </pre>
  */
@@ -62,6 +63,7 @@ public final class HospitalCommand {
                         .then(Commands.literal("manager").executes(c -> role(c, true)))
                         .then(Commands.literal("arts").executes(c -> role(c, false)))))
                 .then(Commands.literal("handover").then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(HospitalCommand::handOver)))
+                .then(Commands.literal("pay").then(Commands.argument("euros", net.minecraft.commands.arguments.IntegerArgument.integer(1)).executes(HospitalCommand::pay)))
                 .then(Commands.literal("leave").executes(HospitalCommand::leave));
     }
 
@@ -74,6 +76,15 @@ public final class HospitalCommand {
     private static int fail(CommandContext<CommandSourceStack> c, String msg) {
         c.getSource().sendFailure(Component.literal(msg));
         return 0;
+    }
+
+    private static int pay(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        UUID h = Claims.hospitalOf(p);
+        int euros = net.minecraft.commands.arguments.IntegerArgument.getInteger(c, "euros");
+        String why = nl.hospimc.world.Kas.depositBlocker(p, h, euros);
+        if (why != null) return fail(c, why);
+        return nl.hospimc.world.Kas.deposit(p, h, euros) ? 1 : 0;
     }
 
     private static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -261,7 +272,7 @@ public final class HospitalCommand {
         List<Component> lines = new ArrayList<>(List.of(
                 Component.literal(name + " becomes the Hoofdgeneesheer of " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD),
                 Component.literal("You stay on as Ziekenhuismanager. Only " + name + " can give it back.").withStyle(ChatFormatting.RED),
-                Component.literal("Tier, rooms, staff, storage and members all stay.")));
+                Component.literal("Tier, rooms, staff, storage, the kas and members all stay.")));
         lines.addAll(rankNote(p.level().getServer(), who, name));
         Dossier.ask(p, ModItems.RECEPTION_DESK, "You sure you want to hand your hospital over to " + name + "?", lines, "Hand over the keys", false, () -> {
             String now = handOverBlocker(p, who, name);
@@ -294,7 +305,7 @@ public final class HospitalCommand {
         List<Component> lines = new ArrayList<>(List.of(
                 Component.literal(to.name() + " becomes the Hoofdgeneesheer of " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD),
                 Component.literal(from.name() + " stays on as Ziekenhuismanager.").withStyle(ChatFormatting.RED),
-                Component.literal("Tier, rooms, staff, storage and members all stay.")));
+                Component.literal("Tier, rooms, staff, storage, the kas and members all stay.")));
         if (Claims.role(h, to.id()) == null) lines.add(Component.literal(to.name() + " doesn't work there yet, and joins right away."));
         lines.addAll(rankNote(server, to.id(), to.name()));
         Dossier.ask(op, ModItems.RECEPTION_DESK, "You sure you want to give " + from.name() + "'s hospital to " + to.name() + "?", lines, "Hand it over", false, yes);

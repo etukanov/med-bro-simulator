@@ -45,16 +45,17 @@ public final class Hospital {
         REGIONAAL("Regionaal Ziekenhuis", 12, 5, 4000, 0, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
                 new Cost(() -> ModItems.PATIENT_FILE, 8)),
         /** "We merged with three other hospitals and now nobody knows who's in charge." Needs a tier-7 member. */
-        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 16, 7, 9000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
+        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 16, 5, 12000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
                 new Cost(() -> ModItems.PATIENT_FILE, 16), new Cost(() -> ModItems.CIRCUIT_BOARD, 4)),
         /** The top tier: only with a Professor in the house. */
-        UZ("UZ", 20, 9, 20000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
+        UZ("UZ", 20, 5, 30000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
                 new Cost(() -> ModItems.ECTS, 48), new Cost(() -> ModItems.TEXTBOOK, 16));
 
         public final String prefix;
         public final int extraRadius;
+        /** There are 5 jobs, one of each (see Staff), so more than 5 places would do nothing. */
         public final int maxStaff;
-        /** Euros the one who clicks "upgrade" pays. */
+        /** Euros, from the hospital kas first and then the wallet of the one who clicks "upgrade". */
         public final int euros;
         /** Minimum career rank tier of a member (online, or the owner): 7 = Diensthoofd / Kringvoorzitter level, 8 = Professor. */
         public final int minRankTier;
@@ -194,7 +195,7 @@ public final class Hospital {
         List<String> missing = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values())
             if (r.minTier <= cur.ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
-        if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing) + ".";
+        if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing);
         List<String> low = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values()) {
             int need = next.roomLevelNeeded(r.minTier);
@@ -202,8 +203,8 @@ public final class Hospital {
         }
         if (!low.isEmpty()) return "First expand: " + String.join(", ", low) + ".";
         for (Cost c : next.costs) if (Rooms.count(storage, c.item().get()) < c.count()) return "Put " + Rooms.costText(next.costs) + " in the desk storage.";
-        if (p != null && nl.hospimc.career.Wallet.balance(p) < next.euros)
-            return "Costs " + nl.hospimc.career.Wallet.format(next.euros) + " (you have " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").";
+        if (p != null && Kas.available(p, owner) < next.euros)
+            return "Costs " + nl.hospimc.career.Wallet.format(next.euros) + " (" + Kas.shortText(p, owner) + ").";
         return null;
     }
 
@@ -214,7 +215,7 @@ public final class Hospital {
             return false;
         }
         Tier next = tier(owner).next();
-        if (!nl.hospimc.career.Wallet.spend(p, next.euros)) return false;
+        if (!Kas.spend(p, owner, next.euros)) return false;
         for (Cost c : next.costs) Rooms.remove(storage, c.item().get(), c.count());
         put(TIER_IDS, owner, next.name());
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
@@ -281,6 +282,7 @@ public final class Hospital {
         Claims.forget(owner);
         Rooms.forget(owner);
         HospitalSettings.forget(owner);
+        Kas.forget(owner);
         drop(TIERS, owner);
         drop(TIER_IDS, owner);
         drop(NAMES, owner);
@@ -366,7 +368,7 @@ public final class Hospital {
             UUID owner = Claims.ownerAt(p.level(), p.blockPosition());
             if (owner == null || Claims.isMember(p, owner) || !Rooms.active(owner, Rooms.Room.RADIOLOGY)) continue;
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0, true, false));
-            if (Rooms.level(owner, Rooms.Room.RADIOLOGY) >= 3) {
+            if (Rooms.level(owner, Rooms.Room.RADIOLOGY) >= 3 && !HospitalSettings.on(owner, HospitalSettings.Switch.RADIOLOGY_GLOW_ONLY)) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0, true, false));
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false));
             }
@@ -374,7 +376,7 @@ public final class Hospital {
             Long last = RADIOLOGY_WARNED.get(p.getUUID());
             if (last != null && now - last < 1200) continue;
             RADIOLOGY_WARNED.put(p.getUUID(), now);
-            Component msg = Component.literal("☢ Radiology: " + p.getName().getString() + " is inside " + name(owner) + "!").withStyle(ChatFormatting.RED);
+            Component msg = Component.literal("☢ Radiology Dept.: " + p.getName().getString() + " is inside " + name(owner) + "!").withStyle(ChatFormatting.RED);
             for (ServerPlayer o : s.getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
         }
     }
