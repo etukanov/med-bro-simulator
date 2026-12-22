@@ -82,6 +82,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades, hire staff and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
+- **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
 
@@ -161,7 +162,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 * `/medbro`: your rank, XP, euros, burnout and hospital
 * `/medbro guide`: a new guide book
 * `/medbro instrument`: recipes of your class's instruments
-* `/medbro hospital invite|accept|decline|leave|info`: hospital membership
+* `/medbro hospital invite|accept|decline|handover|leave|info`: hospital membership
 * `/medbro border`: show your base's edge
 * `/call`, `/call abandon`: your current call
 * `/medbro top`: leaderboard

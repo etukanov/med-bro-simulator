@@ -377,7 +377,8 @@ public final class Rooms {
 
     /** Owner killed by an enemy inside their own base: one upgrade is raided. */
     public static void raid(ServerLevel level, ServerPlayer owner, ServerPlayer raider) {
-        UUID id = owner.getUUID();
+        UUID id = Claims.ownedBy(owner.getUUID());
+        if (id == null) return;
         List<Room> rooms = new ArrayList<>(of(id));
         if (rooms.isEmpty()) return;
         Room lost = rooms.get(level.getRandom().nextInt(rooms.size()));
