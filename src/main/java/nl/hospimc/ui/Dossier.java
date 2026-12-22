@@ -900,7 +900,7 @@ public final class Dossier {
         Component hint = t("🏥 " + Hospital.name(owner), ChatFormatting.AQUA)
                 .append(t("  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
                         + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
-        Component footer = !manages ? t("You are Arts here: only the Ziekenhuismanager and the Hoofdgeneesheer buy upgrades and hire staff.")
+        Component footer = !manages ? t("Arts can't buy or hire. Ask a manager.")
                 : desk ? t("Euros come from your wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "), items from the desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");
         return new PanelData("hospital", hospitalTitle(owner), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
