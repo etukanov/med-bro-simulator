@@ -38,6 +38,14 @@ public final class ModBlocks {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("iv_pole"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.IvPoleBlock.Entity::new, java.util.Set.of(IV_POLE)));
 
+    // Doors: staff only inside a hospital
+    public static final Block SPOED_DOOR = register("spoed_door", nl.hospimc.block.HospitalDoorBlock::new, door(MapColor.COLOR_RED));
+    public static final Block HOSPITAL_DOOR = register("hospital_door", nl.hospimc.block.HospitalDoorBlock::new, door(MapColor.SNOW));
+    public static final Block ENTRANCE_DOOR = register("entrance_door", nl.hospimc.block.EntranceDoorBlock::new, door(MapColor.METAL));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.EntranceDoorBlock.Sensor> ENTRANCE_DOOR_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("entrance_door"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.EntranceDoorBlock.Sensor::new, java.util.Set.of(ENTRANCE_DOOR)));
+
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
     public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
     public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN);
@@ -67,6 +75,10 @@ public final class ModBlocks {
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, HospiMC.id(name));
         return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
+    }
+
+    private static BlockBehaviour.Properties door(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(3f, 6f).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED);
     }
 
     private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color) {
