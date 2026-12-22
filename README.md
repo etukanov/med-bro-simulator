@@ -409,7 +409,8 @@ in the top two rows, and close the menu: the items turn into career XP. Other it
 ## Coffee
 
 Hospital Coffee: 2 Cocoa Beans + 1 Sugar + 1 Glass Bottle (shapeless), or free from a Cafeteria.
-Drinking it gives Speed + Haste for 1:30. A third cup within 5 minutes gives you the shakes instead:
+Drinking it gives Speed + Haste for 1:30, and keeps you Wide Awake: weapon abilities recharge 20% faster (a 10 s
+ability takes 8 s), for every class. This stacks with the Reinforced Coat. A third cup within 5 minutes gives you the shakes instead:
 nausea, weakness and mining fatigue.
 
 ## Patients (sick villagers)

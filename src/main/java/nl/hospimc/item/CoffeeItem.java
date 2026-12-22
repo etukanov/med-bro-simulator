@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
+import nl.hospimc.registry.ModEffects;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -19,7 +20,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-/** Hospital coffee: speed + haste for 90 seconds. Three cups within 5 minutes gives you the shakes. */
+/** Hospital coffee: speed, haste and faster weapon abilities for 90 seconds. Three cups within 5 minutes gives you the shakes. */
 public class CoffeeItem extends Item {
     private static final long WINDOW = 20 * 60 * 5;
     private static final Map<UUID, Deque<Long>> CUPS = new HashMap<>();
@@ -47,10 +48,12 @@ public class CoffeeItem extends Item {
             p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 600, 1));
             p.removeEffect(MobEffects.SPEED);
             p.removeEffect(MobEffects.HASTE);
+            p.removeEffect(ModEffects.WIDE_AWAKE);
             p.sendOverlayMessage(Component.literal("☕ Too much coffee! You've got the shakes.").withStyle(ChatFormatting.RED));
         } else {
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 1800, 0));
             p.addEffect(new MobEffectInstance(MobEffects.HASTE, 1800, 0));
+            p.addEffect(new MobEffectInstance(ModEffects.WIDE_AWAKE, 1800, 0));
             p.sendOverlayMessage(Component.literal(cups.size() == 2 ? "☕ Careful: one more cup soon and you'll get the shakes."
                     : "☕ Ah, coffee. Wide awake.").withStyle(cups.size() == 2 ? ChatFormatting.YELLOW : ChatFormatting.GOLD));
         }
@@ -59,6 +62,7 @@ public class CoffeeItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(Component.literal("Speed + Haste (1:30)").withStyle(ChatFormatting.BLUE));
+        out.accept(Component.literal("Wide awake: weapon abilities recharge 20% faster (1:30)").withStyle(ChatFormatting.BLUE));
         out.accept(Component.literal("3 cups within 5 minutes gives the shakes").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

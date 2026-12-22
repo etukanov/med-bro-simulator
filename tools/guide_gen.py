@@ -40,7 +40,7 @@ pages = [
 ("Resources", "**Bandage**: 2 XP\n**Pill Strip**: 3\n**Blood Sample**: 5 (mobs)\n**ECTS**: 10\n**Textbook**: 15\n**Adrenaline**: 20\n**Patient File**: 25 (patients, player kills, rare mobs)\n\nKey items: **Training Position**, **RIZIV Number**, **White Coat**."),
 ("Where to loot", "Chests in structures (temples, ancient cities, end cities, bastions, trial chambers...), hostile mobs, patients and supply crates.\n\n**Supply Crate**: Chest + 2 Bandages + Pill Strip + ECTS. Place and open it."),
 ("Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."),
-("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste.\nA third cup within 5 minutes gives you **the shakes**."),
+("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste, and weapon abilities recharge 20% faster.\nA third cup within 5 minutes gives you **the shakes**."),
 ("Your hospital", "Right-click a new Reception Desk to open your praktijk: it is **bound to you** and claims an area. Only you and your members can build there; members get regeneration inside.\n\n**Right-click the desk**: the hospital menu."),
 ("Colleagues", "**/medbro hospital invite <player>**: invite (owner).\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>** (owner)\n**/medbro hospital leave**\n**/medbro hospital info**: who works here."),
 ("Base border", "Click **Show base border** in the desk menu (or type **/medbro border**) to see your base edge as particles for 30 seconds.\nWalking in or out of a base shows a short message; **/medbro messages** turns that off."),
