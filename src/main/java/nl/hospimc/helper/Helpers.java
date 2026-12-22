@@ -23,6 +23,9 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.world.Calls;
@@ -47,6 +50,8 @@ import java.util.UUID;
 public final class Helpers {
     /** The biggest team that may bring helpers. */
     public static final int MAX_TEAM = 2;
+    /** Helpers catch up by themselves, unless they were left somewhere that doesn't tick: from this far they are brought over. */
+    private static final double LOST = 48;
 
     private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("helper"));
     public static final EntityType<HelperEntity> HELPER = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
@@ -136,6 +141,13 @@ public final class Helpers {
         p.sendSystemMessage(Component.literal("🤝 " + type.displayName + " booked for your next call (" + Wallet.format(type.euros) + ").").withStyle(ChatFormatting.GREEN));
     }
 
+    /** player doesn't work in the hospital any more, so there is no call to bring a booked helper to. Offline players get it back when they join. */
+    public static void leftHospital(UUID player) {
+        HelperType type = BOOKED.remove(player);
+        ServerPlayer p = online(player);
+        if (type != null && p != null) refund(p, "You don't work here any more, so your " + type.displayName + " is cancelled.");
+    }
+
     private static void refund(ServerPlayer p, String why) {
         int euros = p.getAttachedOrElse(PAID, 0);
         p.removeAttached(PAID);
@@ -200,7 +212,11 @@ public final class Helpers {
     }
 
     private static void sendOff(Shift s) {
-        if (s.entity != null && !s.entity.isRemoved()) s.entity.leave();
+        if (s.entity != null && !s.entity.isRemoved()) {
+            // Where nothing ticks (loaded, but too far from any player) they would never finish walking off.
+            if (s.entity.level() instanceof ServerLevel l && l.isPositionEntityTicking(s.entity.blockPosition())) s.entity.leave();
+            else s.entity.discard();
+        }
         s.entity = null;
     }
 
@@ -226,16 +242,27 @@ public final class Helpers {
                 continue;
             }
             if (!p.isAlive() || p.isSpectator()) continue;
-            if (s.entity != null && !s.entity.isRemoved() && s.entity.level() == p.level()) continue;
+            if (s.entity != null && !s.entity.isRemoved() && s.entity.level() == p.level() && s.entity.distanceToSqr(p) < LOST * LOST) continue;
             if (srv.getTickCount() % 10 != 0) continue;
             if (s.entity != null && !s.entity.isRemoved()) s.entity.discard();
             s.entity = spawn(p, s);
         }
     }
 
+    /** A free spot next to p that p can see, so a helper never ends up in the cave below or behind a wall. Null if there is none. */
+    static BlockPos spotBeside(ServerLevel level, ServerPlayer p) {
+        for (int i = 0; i < 8; i++) {
+            BlockPos spot = Calls.spotNear(level, p.blockPosition(), 2, 4);
+            if (spot == null) return null;
+            Vec3 head = new Vec3(spot.getX() + 0.5, spot.getY() + 1.7, spot.getZ() + 0.5);
+            if (level.clip(new ClipContext(head, p.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == HitResult.Type.MISS) return spot;
+        }
+        return null;
+    }
+
     private static HelperEntity spawn(ServerPlayer p, Shift s) {
         ServerLevel level = p.level();
-        BlockPos spot = Calls.spotNear(level, p.blockPosition(), 2, 4);
+        BlockPos spot = spotBeside(level, p);
         if (spot == null) {
             if (!p.onGround()) return null;   // flying or falling: try again in a moment
             spot = p.blockPosition();
