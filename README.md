@@ -480,7 +480,7 @@ The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbor
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too. One call per hospital at a time.
-2. **Drive to the smoke.** The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
+2. **Get to the smoke**, on foot or with the MUG (see below). The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
    the top of the screen gives distance and direction.
 3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
    enough, then the **mini-boss** turns up.
@@ -513,7 +513,7 @@ colleague in the zone when they appear, armor toughness, and from Oranje up perm
 the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
 stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
-**Hired helpers.** Short on colleagues? The bottom row of the Spoedbord hires one helper per player, for your next call only,
+**Hired helpers.** Short on colleagues? The second row of the Spoedbord hires one helper per player, for your next call only,
 paid from your own wallet. Booked helpers show up when the call starts and leave when you're home.
 
 | Helper | Price | Health | Armor | What they do |
@@ -527,6 +527,19 @@ as yours, loot included. They never attack players, but rivals can attack them. 
 They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get helpers: with a third colleague at the start, or
 walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
 cancels the call and pays the helper back.
+
+**A ride to the call: the MUG.** Once you've taken a call, the third row of the Spoedbord calls a ride. After 10 seconds it takes
+every colleague within 16 blocks of the board, with their helpers, to just outside the zone. Sneak (or walk away) to stay behind.
+
+| Ride | Price | |
+|---|---|---|
+| MUG | €25, Code Zwart €100 | once for the whole team, from the wallet of whoever calls it, paid when it leaves |
+| MUG helicopter | free | needs a working level III Helipad; one flight per in-game day |
+
+Get hit while you wait and you miss the ride; if that happens to whoever called it, or they leave, the ride is cancelled and costs nothing.
+Only while the team is still on its way: once somebody is in the zone, latecomers walk. It stops on dry land at the surface, or on
+the water if there's nothing else (ocean monuments). It doesn't go to the Nether or the End: you'd be stuck there without a portal.
+There's no ride back, because carrying the loot home is the point.
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
@@ -752,7 +765,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | Facturation department | 12 purchases per day | 16 purchases per day |
 | Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
 | Lecture Hall | Bijscholing: enchant mod gear, up to level II | every Bijscholing at full level, plus Mending and Looting |
-| Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in |
+| Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 | PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
 
