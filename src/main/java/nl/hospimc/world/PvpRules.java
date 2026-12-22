@@ -60,13 +60,13 @@ public final class PvpRules {
                 if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
                 BORON_HIT.set(true);
                 try {
-                    victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), nl.hospimc.item.DeBoronItem.DAMAGE);
+                    victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), source.getEntity() instanceof ServerPlayer
+                            ? nl.hospimc.item.DeBoronItem.DAMAGE : nl.hospimc.item.DeBoronItem.BOSS_DAMAGE);
                 } finally {
                     BORON_HIT.set(false);
                 }
-                victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 100, 0));
-                victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 40, 1));
-                victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
+                nl.hospimc.item.DeBoronItem.overload(victim);
+                if (source.getEntity() instanceof ServerPlayer thrower) nl.hospimc.item.DeBoronItem.overloadAround(bl, thrower, victim);
                 if (victim instanceof ServerPlayer vp) vp.sendOverlayMessage(Component.literal("📕 Hit by Boron & Boulpaep (4th edition). Information overload!").withStyle(ChatFormatting.DARK_RED));
                 bl.playSound(null, victim.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 0.7f);
                 return false;

@@ -1,12 +1,17 @@
 package nl.hospimc.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.Item;
@@ -25,13 +30,34 @@ import java.util.function.Consumer;
  */
 public class DeBoronItem extends Item {
     public static final String TAG = "hospimc_boron";
-    /** Damage per hit: strong, but below every Legendary class weapon (MRI Magnet 9, Amputation Saw 14). */
-    public static final float DAMAGE = 8f;
-    /** 5s. You never have to fetch the book, so this alone keeps it below the Legendary class weapons (and its Slowness from being permanent). */
-    private static final int COOLDOWN = 100;
+    /** One big hit when a player throws it. */
+    public static final float DAMAGE = 12f;
+    /** Call bosses throw one every 3 seconds, so theirs hit less hard and only the target. */
+    public static final float BOSS_DAMAGE = 8f;
+    /** Blocks around the target in which other enemies get the information overload too (not the damage). */
+    public static final double OVERLOAD_RADIUS = 3;
+    /** 8s: about 1.5 damage per second, far below the Legendary class weapons, because you throw it on top of your own weapon. */
+    private static final int COOLDOWN = 160;
 
     public DeBoronItem(Properties props) {
         super(props);
+    }
+
+    /** Information overload: nausea 5s, Slowness II 2s, Weakness 3s. */
+    public static void overload(LivingEntity target) {
+        target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+    }
+
+    /** A player's throw also overloads every other enemy close to the one it hit. */
+    public static void overloadAround(ServerLevel level, ServerPlayer thrower, LivingEntity hit) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, hit.getBoundingBox().inflate(OVERLOAD_RADIUS),
+                e -> e != hit && e.isAlive() && ClassKit.mayHurt(thrower, e) && !(e instanceof Player p && (p.isSpectator() || p.isCreative())))) {
+            overload(e);
+            if (e instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("📕 1,300 pages landed next to you. Information overload!").withStyle(ChatFormatting.DARK_RED));
+        }
+        level.sendParticles(ParticleTypes.ENCHANT, hit.getX(), hit.getY() + 1, hit.getZ(), 60, OVERLOAD_RADIUS / 2, 0.6, OVERLOAD_RADIUS / 2, 0.2);
     }
 
     @Override
@@ -57,7 +83,7 @@ public class DeBoronItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Medical Physiology, 1,300 pages. Heavy. Very rare: nobody returns it to the library.").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY));
-        out.accept(Component.literal("Right-click: throw it (8 damage + information overload: nausea, slowness, weakness)").withStyle(ChatFormatting.GRAY));
-        out.accept(Component.literal("Stays in your inventory: you know it by heart by now (5s cooldown)").withStyle(ChatFormatting.AQUA));
+        out.accept(Component.literal("Right-click: throw it (12 damage + information overload within 3 blocks: nausea, slowness, weakness)").withStyle(ChatFormatting.GRAY));
+        out.accept(Component.literal("Stays in your inventory: you know it by heart by now (8s cooldown)").withStyle(ChatFormatting.AQUA));
     }
 }
