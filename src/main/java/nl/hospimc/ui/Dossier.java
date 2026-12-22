@@ -1109,7 +1109,9 @@ public final class Dossier {
         switchTile(tiles, owner, why, HospitalSettings.Switch.CALLS_MANAGERS, ModItems.PAGER, "Who can start a call?", "● Managers only", "○ Everyone",
                 "Managers only: Artsen can't start one at the Spoedbord.", "They can always come along.");
         switchTile(tiles, owner, why, HospitalSettings.Switch.INTRUDER_ALERT, Items.BELL, "Message when an outsider walks in", "● On", "○ Off",
-                "On: everyone who works here gets a message, at most once a minute per visitor.", "A working Radiology always warns you, also when this is off.");
+                "On: everyone who works here gets a message, at most once a minute per visitor.", "A working Radiology Dept. always warns you, also when this is off.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.RADIOLOGY_GLOW_ONLY, ModBlocks.MRI_SCANNER.asItem(), "What does level III do to visitors?", "● Glow only", "○ Slow and weaken",
+                "Slow and weaken: a level III Radiology Dept.", "gives visitors Slowness and Weakness.", "They glow and you get a warning either way.");
         String welcome = HospitalSettings.welcome(owner);
         List<Component> tip = new ArrayList<>(List.of(t("Welcome message", ChatFormatting.AQUA), t("Visitors get this in chat when they walk in.", ChatFormatting.GRAY)));
         if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));

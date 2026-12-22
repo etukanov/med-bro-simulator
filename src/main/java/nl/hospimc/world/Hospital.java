@@ -195,7 +195,7 @@ public final class Hospital {
         List<String> missing = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values())
             if (r.minTier <= cur.ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
-        if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing) + ".";
+        if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing);
         List<String> low = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values()) {
             int need = next.roomLevelNeeded(r.minTier);
@@ -368,7 +368,7 @@ public final class Hospital {
             UUID owner = Claims.ownerAt(p.level(), p.blockPosition());
             if (owner == null || Claims.isMember(p, owner) || !Rooms.active(owner, Rooms.Room.RADIOLOGY)) continue;
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0, true, false));
-            if (Rooms.level(owner, Rooms.Room.RADIOLOGY) >= 3) {
+            if (Rooms.level(owner, Rooms.Room.RADIOLOGY) >= 3 && !HospitalSettings.on(owner, HospitalSettings.Switch.RADIOLOGY_GLOW_ONLY)) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0, true, false));
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, false));
             }
@@ -376,7 +376,7 @@ public final class Hospital {
             Long last = RADIOLOGY_WARNED.get(p.getUUID());
             if (last != null && now - last < 1200) continue;
             RADIOLOGY_WARNED.put(p.getUUID(), now);
-            Component msg = Component.literal("☢ Radiology: " + p.getName().getString() + " is inside " + name(owner) + "!").withStyle(ChatFormatting.RED);
+            Component msg = Component.literal("☢ Radiology Dept.: " + p.getName().getString() + " is inside " + name(owner) + "!").withStyle(ChatFormatting.RED);
             for (ServerPlayer o : s.getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
         }
     }
