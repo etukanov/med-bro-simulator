@@ -615,9 +615,9 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 | Tier | Cost (euros from the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
 |---|---|---|---|---|---|
 | Praktijk | — | — | 25×25 | 2 | Pharmacy, Waiting Room |
-| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department; level II of Praktijk rooms |
+| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall; level II of Praktijk rooms |
 | Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology, Pathology |
-| Ziekenhuisnetwerk | €9.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 7 | Lecture Hall, Helipad, +5% study XP |
+| Ziekenhuisnetwerk | €9.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 7 | Helipad, +5% study XP |
 | UZ | €20.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 9 | +10% study XP for all members; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
@@ -673,7 +673,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
-| Lecture Hall | Waiting Room | Ziekenhuisnetwerk | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | +10% study XP; enchanting from level II |
+| Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 lectern | +10% study XP; enchanting from level II |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 
