@@ -10,7 +10,7 @@ public enum Role {
     ARTS("Arts", List.of("Builds, takes calls, and uses the rooms, shops and storage.", "Every new member starts here.")),
     ZIEKENHUISMANAGER("Ziekenhuismanager", List.of("Everything an Arts can do, plus:", "• buys upgrades and rooms, and hires staff", "• invites people, and fires Artsen",
             "No medical knowledge required.")),
-    HOOFDGENEESHEER("Hoofdgeneesheer", List.of("The owner. Everything a Ziekenhuismanager can do, plus:", "• hands out roles, and fires managers", "• renames the hospital and moves the desk"));
+    HOOFDGENEESHEER("Hoofdgeneesheer", List.of("The owner. Everything a Ziekenhuismanager can do, plus:", "• hands out roles, and fires managers", "• renames the hospital and moves the desk", "• can hand the hospital over to a colleague"));
 
     public final String displayName;
     /** What the role can do, one line each. */

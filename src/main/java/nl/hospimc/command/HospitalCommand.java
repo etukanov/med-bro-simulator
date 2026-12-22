@@ -11,12 +11,18 @@ import net.minecraft.commands.arguments.GameProfileArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
+import nl.hospimc.career.Rank;
+import nl.hospimc.registry.ModItems;
+import nl.hospimc.ui.Dossier;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
 import nl.hospimc.world.Role;
+import nl.hospimc.world.Rooms;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -32,6 +38,7 @@ import java.util.UUID;
  * /medbro hospital accept|decline  answer an invite
  * /medbro hospital kick <player>   remove a member, online or offline (managers: only Artsen)
  * /medbro hospital role <player> manager|arts   owner only: hand out a role
+ * /medbro hospital handover <player>   owner only: make a colleague the new owner, online or offline
  * /medbro hospital leave           members: quit your hospital
  * </pre>
  */
@@ -54,6 +61,7 @@ public final class HospitalCommand {
                 .then(Commands.literal("role").then(Commands.argument("player", GameProfileArgument.gameProfile())
                         .then(Commands.literal("manager").executes(c -> role(c, true)))
                         .then(Commands.literal("arts").executes(c -> role(c, false)))))
+                .then(Commands.literal("handover").then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(HospitalCommand::handOver)))
                 .then(Commands.literal("leave").executes(HospitalCommand::leave));
     }
 
@@ -77,7 +85,7 @@ public final class HospitalCommand {
                 .append(Component.literal("  Hoofdgeneesheer: " + Claims.ownerName(h)).withStyle(ChatFormatting.GOLD)), false);
         if (all.size() == 1) c.getSource().sendSuccess(() -> Component.literal("No members yet. Invite one: /medbro hospital invite <player>").withStyle(ChatFormatting.GRAY), false);
         for (Role r : List.of(Role.ZIEKENHUISMANAGER, Role.ARTS)) {
-            String names = String.join(", ", all.stream().filter(m -> Claims.role(h, m) == r).map(Claims::ownerName).toList());
+            String names = String.join(", ", all.stream().filter(m -> Claims.role(h, m) == r).map(Claims::playerName).toList());
             if (!names.isEmpty()) c.getSource().sendSuccess(() -> Component.literal(r.displayName + ": " + names).withStyle(ChatFormatting.GRAY), false);
         }
         return all.size();
@@ -140,8 +148,8 @@ public final class HospitalCommand {
         if (inv == null) return fail(c, "You have no (valid) invite. Ask for a new one.");
         UUID theirs = Claims.hospitalOf(p);
         if (theirs != null) return fail(c, "You already work at " + Hospital.name(theirs) + ". Leave it first: /medbro hospital leave");
-        if (!Claims.ownsHospital(inv.owner)) return fail(c, "That hospital doesn't exist any more.");
-        if (!Claims.manages(inv.owner, inv.from)) return fail(c, Claims.ownerName(inv.from) + " can't invite people to " + Hospital.name(inv.owner) + " any more. Ask for a new invite.");
+        if (!Claims.exists(inv.owner)) return fail(c, "That hospital doesn't exist any more.");
+        if (!Claims.manages(inv.owner, inv.from)) return fail(c, Claims.playerName(inv.from) + " can't invite people to " + Hospital.name(inv.owner) + " any more. Ask for a new invite.");
         Claims.addMember(inv.owner, p.getUUID());
         Claims.rememberRank(p);
         Component msg = Component.literal("🎉 " + p.getPlainTextName() + " now works at " + Hospital.name(inv.owner) + ". Welcome to the team, collega!")
@@ -218,6 +226,102 @@ public final class HospitalCommand {
         return true;
     }
 
+    // ── handing over the hospital ──
+
+    /** One player from a player argument (a name, or a selector that matches one player). */
+    private static NameAndId one(CommandContext<CommandSourceStack> c, String arg) throws CommandSyntaxException {
+        Collection<NameAndId> found = GameProfileArgument.getGameProfiles(c, arg);
+        if (found.size() != 1) throw EntityArgument.ERROR_NOT_SINGLE_PLAYER.create();
+        return found.iterator().next();
+    }
+
+    private static int handOver(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        NameAndId to = one(c, "player");
+        return askHandOver(c.getSource().getPlayerOrException(), to.id(), to.name(), () -> { }) ? 1 : 0;
+    }
+
+    /** Why p can't make who the owner of their hospital, or null if they can. */
+    public static String handOverBlocker(ServerPlayer p, UUID who, String name) {
+        UUID h = Claims.hospitalOf(p);
+        if (h == null) return "You don't work in a hospital.";
+        String why = Claims.ownerBlocker(p, h, "hand over the hospital");
+        if (why != null) return why;
+        if (who.equals(p.getUUID())) return "You already are the Hoofdgeneesheer. Nice try, tax office.";
+        return Claims.role(h, who) == null ? name + " doesn't work here. Invite them first: /medbro hospital invite " + name : null;
+    }
+
+    /** The owner wants to pass their hospital on: asks if they're sure, then does it. after runs once it's done. */
+    public static boolean askHandOver(ServerPlayer p, UUID who, String name, Runnable after) {
+        String why = handOverBlocker(p, who, name);
+        if (why != null) return no(p, why);
+        UUID h = Claims.hospitalOf(p);
+        List<Component> lines = new ArrayList<>(List.of(
+                Component.literal(name + " becomes the Hoofdgeneesheer of " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD),
+                Component.literal("You stay on as Ziekenhuismanager. Only " + name + " can give it back.").withStyle(ChatFormatting.RED),
+                Component.literal("Tier, rooms, staff, storage and members all stay.")));
+        lines.addAll(rankNote(p.level().getServer(), who, name));
+        Dossier.ask(p, ModItems.RECEPTION_DESK, "You sure you want to hand your hospital over to " + name + "?", lines, "Hand over the keys", false, () -> {
+            String now = handOverBlocker(p, who, name);
+            if (now != null) no(p, now);
+            else if (h.equals(Claims.hospitalOf(p))) handOver(p.level().getServer(), h, who, name);
+            after.run();
+        });
+        return true;
+    }
+
+    /** /medbro admin handover <owner> <new owner>: for a hospital whose owner is gone. The new owner may also be someone without a hospital. */
+    public static int adminHandOver(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        NameAndId from = one(c, "owner"), to = one(c, "newowner");
+        MinecraftServer server = c.getSource().getServer();
+        UUID h = Claims.ownedBy(from.id());
+        if (h == null) {
+            UUID works = Claims.hospitalOf(from.id());
+            return fail(c, from.name() + " doesn't own a hospital." + (works == null ? "" : " They work at " + Hospital.name(works) + ", owned by " + Claims.ownerName(works) + "."));
+        }
+        String why = adminBlocker(h, from, to);
+        if (why != null) return fail(c, why);
+        Runnable yes = () -> {
+            String now = adminBlocker(h, from, to);
+            if (now != null) { c.getSource().sendFailure(Component.literal(now)); return; }
+            handOver(server, h, to.id(), to.name());
+            c.getSource().sendSuccess(() -> Component.literal("🔑 " + Hospital.name(h) + " went from " + from.name() + " to " + to.name() + "."), true);
+        };
+        ServerPlayer op = c.getSource().getPlayer();
+        if (op == null) { yes.run(); return 1; }   // the server console has no screen to ask on
+        List<Component> lines = new ArrayList<>(List.of(
+                Component.literal(to.name() + " becomes the Hoofdgeneesheer of " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD),
+                Component.literal(from.name() + " stays on as Ziekenhuismanager.").withStyle(ChatFormatting.RED),
+                Component.literal("Tier, rooms, staff, storage and members all stay.")));
+        if (Claims.role(h, to.id()) == null) lines.add(Component.literal(to.name() + " doesn't work there yet, and joins right away."));
+        lines.addAll(rankNote(server, to.id(), to.name()));
+        Dossier.ask(op, ModItems.RECEPTION_DESK, "You sure you want to give " + from.name() + "'s hospital to " + to.name() + "?", lines, "Hand it over", false, yes);
+        return 1;
+    }
+
+    private static String adminBlocker(UUID h, NameAndId from, NameAndId to) {
+        if (!from.id().equals(Claims.ownerOf(h)) || !Claims.exists(h)) return from.name() + " doesn't own that hospital any more.";
+        if (to.id().equals(from.id())) return to.name() + " already is the Hoofdgeneesheer.";
+        UUID works = Claims.hospitalOf(to.id());
+        return works == null || works.equals(h) ? null : to.name() + " works at " + Hospital.name(works) + ". They have to /medbro hospital leave first.";
+    }
+
+    /** A warning line when the new owner's rank is below tier 5. It doesn't stop the handover: the hospital keeps all it has. */
+    private static List<Component> rankNote(MinecraftServer server, UUID who, String name) {
+        Rank rank = Dossier.rankOf(server.getPlayerList().getPlayer(who), name);
+        if (rank == null || rank.tier >= Rooms.LEVEL3_RANK_TIER) return List.of();
+        return List.of(Component.literal(name + " is only tier " + rank.tier + " (" + rank.displayName + "). That's allowed, but level III rooms need a huisarts or specialist online.").withStyle(ChatFormatting.YELLOW));
+    }
+
+    private static void handOver(MinecraftServer server, UUID h, UUID to, String name) {
+        String old = Claims.ownerName(h);
+        Claims.handOver(h, to);
+        Component msg = Component.literal("🔑 " + old + " handed " + Hospital.name(h) + " over to " + name + ", the new Hoofdgeneesheer. " + old + " stays on as Ziekenhuismanager.")
+                .withStyle(ChatFormatting.GOLD);
+        for (ServerPlayer o : server.getPlayerList().getPlayers()) if (Claims.isMember(o, h)) o.sendSystemMessage(msg);
+        ServerPlayer boss = server.getPlayerList().getPlayer(to);
+        if (boss != null) boss.sendSystemMessage(Component.literal("The hospital is yours now: press U. So are the parking complaints.").withStyle(ChatFormatting.GREEN));
+    }
+
     private static int leave(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         return leave(c.getSource().getPlayerOrException()) ? 1 : 0;
     }
@@ -226,7 +330,7 @@ public final class HospitalCommand {
     public static boolean leave(ServerPlayer p) {
         UUID h = Claims.hospitalOf(p);
         if (h == null) return no(p, "You don't work in a hospital.");
-        if (h.equals(p.getUUID())) return no(p, "You own " + Hospital.name(h) + ". A captain doesn't leave the ship (break the desk to move it instead).");
+        if (Claims.ownerOf(h).equals(p.getUUID())) return no(p, "You own " + Hospital.name(h) + ". A captain doesn't leave the ship. Hand it over first: /medbro hospital handover <player> (or break the desk to move it).");
         Claims.removeMember(h, p.getUUID());
         Component msg = Component.literal("🚪 " + p.getPlainTextName() + " handed in their badge at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD);
         for (ServerPlayer o : p.level().getServer().getPlayerList().getPlayers()) if (o == p || Claims.isMember(o, h)) o.sendSystemMessage(msg);
