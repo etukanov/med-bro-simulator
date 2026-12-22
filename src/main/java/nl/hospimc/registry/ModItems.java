@@ -69,7 +69,7 @@ public final class ModItems {
     public static final Item BLOOD_PRESSURE_CUFF = weapon("blood_pressure_cuff", Weapons.BloodPressureCuff::new, ToolMaterial.DIAMOND, 2.5f, -2.5f, Rarity.RARE);
     public static final Item PAGER = weapon("pager", Weapons.Pager::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
     public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
-    public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 3.5f, -2.9f, Rarity.EPIC);
+    public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 6.5f, -2.9f, Rarity.EPIC);
     public static final Item SCALPEL = weapon("scalpel", Weapons.Scalpel::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item TONGUE_DEPRESSOR = weapon("tongue_depressor", Weapons.TongueDepressor::new, ToolMaterial.WOOD, 1.5f, -1.4f, Rarity.COMMON);
     public static final Item BONE_SAW = register("bone_saw", Weapons.BoneSaw::new, breakable(new Item.Properties().sword(ToolMaterial.NETHERITE, 7f, -3.1f), Rarity.EPIC)
@@ -83,23 +83,23 @@ public final class ModItems {
     /** Only used as the thrown prescription's look. */
     public static final Item PRESCRIPTION = hidden("prescription", p -> new nl.hospimc.item.KeyItem(p, "The note thrown by the Huisarts' Prescription Pad. It does nothing on its own."));
     // ── Final-class additions: Anesthesist, Internist and Radioloog ──
-    public static final Item LARYNGOSCOPE = weapon("laryngoscope", Weapons.Laryngoscope::new, ToolMaterial.DIAMOND, 2.5f, -2.6f, Rarity.EPIC);
+    public static final Item LARYNGOSCOPE = weapon("laryngoscope", Weapons.Laryngoscope::new, ToolMaterial.DIAMOND, 5.5f, -2.6f, Rarity.EPIC);
     public static final Item XRAY_GUN = weapon("xray_gun", Weapons.XrayGun::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.EPIC);
     public static final Item PROPOFOL_PUMP = ultimate("propofol_pump", Weapons.PropofolPump::new, ToolMaterial.NETHERITE, 6f, -2.9f);
     public static final Item TRANSFUSION_BAG = ultimate("transfusion_bag", Weapons.TransfusionBag::new, ToolMaterial.NETHERITE, 2f, -2.4f);
-    public static final Item DOCTORS_BAG = weapon("doctors_bag", Weapons.DoctorsBag::new, ToolMaterial.NETHERITE, 3.5f, -2.8f, Rarity.EPIC);
+    public static final Item DOCTORS_BAG = weapon("doctors_bag", Weapons.DoctorsBag::new, ToolMaterial.NETHERITE, 5f, -2.8f, Rarity.EPIC);
     // ── More tier-5 weapons: each final class has 1 Rare, 3 Epic and 1 Legendary ──
     public static final Item SKIN_STAPLER = weapon("skin_stapler", Weapons.SkinStapler::new, ToolMaterial.DIAMOND, 1f, -2.4f, Rarity.RARE);
     public static final Item CAUTERY_PEN = weapon("cautery_pen", Weapons.CauteryPen::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
     public static final Item GLUCOMETER = weapon("glucometer", Weapons.Glucometer::new, ToolMaterial.DIAMOND, 0.5f, -2.4f, Rarity.RARE);
     public static final Item ENDOSCOPE = weapon("endoscope", Weapons.Endoscope::new, ToolMaterial.NETHERITE, 1.5f, -2.6f, Rarity.EPIC);
     public static final Item AMBU_BAG = weapon("ambu_bag", Weapons.AmbuBag::new, ToolMaterial.DIAMOND, 2f, -2.8f, Rarity.RARE);
-    public static final Item NITROUS_TANK = weapon("nitrous_tank", Weapons.NitrousTank::new, ToolMaterial.NETHERITE, 2.5f, -2.8f, Rarity.EPIC);
+    public static final Item NITROUS_TANK = weapon("nitrous_tank", Weapons.NitrousTank::new, ToolMaterial.NETHERITE, 5.5f, -2.8f, Rarity.EPIC);
     public static final Item CONTRAST_INJECTOR = weapon("contrast_injector", Weapons.ContrastInjector::new, ToolMaterial.IRON, 0.5f, -2.4f, Rarity.RARE);
     public static final Item ULTRASOUND_PROBE = weapon("ultrasound_probe", Weapons.UltrasoundProbe::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.EPIC);
     public static final Item PACS_MOUSE = weapon("pacs_mouse", Weapons.PacsMouse::new, ToolMaterial.IRON, 0f, -2.4f, Rarity.EPIC);
     public static final Item RECTAL_THERMOMETER = weapon("rectal_thermometer", Weapons.RectalThermometer::new, ToolMaterial.DIAMOND, 0f, -2.4f, Rarity.RARE);
-    public static final Item COFFEE_THERMOS = weapon("coffee_thermos", Weapons.CoffeeThermos::new, ToolMaterial.NETHERITE, 2.5f, -2.8f, Rarity.EPIC);
+    public static final Item COFFEE_THERMOS = weapon("coffee_thermos", Weapons.CoffeeThermos::new, ToolMaterial.NETHERITE, 4f, -2.8f, Rarity.EPIC);
 
     // ── Armor ──
     public static final ArmorMaterial COAT_MATERIAL = new ArmorMaterial(12,
@@ -208,7 +208,9 @@ public final class ModItems {
     public static final Item CIRCUIT_BOARD = register("circuit_board", p -> new nl.hospimc.item.KeyItem(p, "Component: ICU, Radiology, Helipad, MRI Magnet"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
-    public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+    /** Legendary in rarity only: any class can throw it, so it stays weaker than the class ultimates. */
+    public static final Item DE_BORON = nl.hospimc.item.GearTier.set(register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
     /** Medication: replaces vanilla potions (see nl.hospimc.world.PotionBan). */
     public static final List<Item> MEDICATION = nl.hospimc.item.Medication.registerAll(ModItems::register);
     /** Currency drop: zombies drop these, the billing counter turns them into euros. */
@@ -390,7 +392,7 @@ public final class ModItems {
     private static ArmorPiece.Text COAT_BONUS() { return ArmorPiece.Text.of("Stagiair and Co-assistent wear", "Full White Coat set (badge, coat, clogs):", "+10% XP when studying"); }
     private static ArmorPiece.Text SURGEON_LINES() { return classSet("Surgeon set", "+6 hearts, Strength I, Haste II", "Every melee hit makes the target bleed", "Chirurg"); }
     private static ArmorPiece.Text CONSULTANT_LINES() { return classSet("Medicine consultant set", "+3 hearts, Resistance I, hard to knock back", "Immune to poison, bleeding and infection", "Internist"); }
-    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set", "+8 hearts, Resistance I, Strength II, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
+    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set", "+8 hearts, Resistance I, Strength I, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
     private static ArmorPiece.Text ANESTHESIA_LINES() { return classSet("Anesthesia set", "+2 hearts, Resistance I", "Immune to slowness and weakness", "Anesthesist"); }
     private static ArmorPiece.Text RADIOLOGY_LINES() { return classSet("Lead apron set", "+6 hearts, Resistance I, Night Vision, Speed I", "X-ray beams +1 damage", "Radioloog"); }
 
@@ -449,6 +451,9 @@ public final class ModItems {
         return nl.hospimc.item.GearTier.set(register(name, factory, new Item.Properties().sword(mat, dmg, speed).rarity(Rarity.EPIC)
                 .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
     }
+
+    /** The five huisarts weapons: a throw with one of them makes the others wait too. */
+    public static java.util.List<Item> huisartsWeapons() { return java.util.List.of(RECTAL_THERMOMETER, DOCTORS_BAG, PRESCRIPTION_PAD, COFFEE_THERMOS, PRESCRIPTION_PEN); }
 
     /** The five radioloog weapons, which share one recharge. */
     public static java.util.List<Item> radiologyWeapons() { return java.util.List.of(CONTRAST_INJECTOR, XRAY_GUN, ULTRASOUND_PROBE, PACS_MOUSE, MRI_MAGNET); }

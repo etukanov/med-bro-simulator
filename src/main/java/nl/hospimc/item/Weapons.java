@@ -337,7 +337,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, new ItemStack(nl.hospimc.registry.ModItems.PILL_STRIP), 5f, 1.6f);
+                ClassKit.dart(level, p, stack, new ItemStack(nl.hospimc.registry.ModItems.PILL_STRIP), 5f, 1.6f);
                 return true;
             }
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 2));
@@ -393,7 +393,7 @@ public final class Weapons {
 
         public PrescriptionPad(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", null,
-                    "throw a prescription: enemies take 2 damage and get weakness + slowness II (8s), teammates a little speed", 30);
+                    "throw a prescription: enemies take 2 damage and get weakness + slowness II (8s, players 3s), teammates a little speed", 30);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball rx =
@@ -413,8 +413,9 @@ public final class Weapons {
                 if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("📝 Dr. " + doctor.getPlainTextName() + " prescribed you a brisk walk.").withStyle(ChatFormatting.GREEN));
             } else if (ClassKit.mayHurt(doctor, target)) {
                 ClassKit.bonusDamage(level, doctor, target, 2f);
-                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0), doctor);
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 160, 1), doctor);
+                int ticks = target instanceof net.minecraft.world.entity.player.Player ? 60 : 160;   // 8s would lock a player down for a whole duel
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 0), doctor);
+                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 1), doctor);
                 level.sendParticles(ParticleTypes.ANGRY_VILLAGER, target.getX(), target.getY() + 1, target.getZ(), 4, 0.3, 0.5, 0.3, 0);
                 if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("📝 Prescription: bed rest. You feel sluggish.").withStyle(ChatFormatting.RED));
             }
@@ -443,7 +444,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, 8f, 2.2f);
+                ClassKit.dart(level, p, stack, stack, 8f, 2.2f);
                 return true;
             }
             p.heal(8f);
@@ -538,7 +539,7 @@ public final class Weapons {
             ClassKit.surgicalCrit(level, attacker, target, 3f);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
-            for (int i = 0; i < 3; i++) ClassKit.dart(level, p, new ItemStack(net.minecraft.world.item.Items.IRON_NUGGET), 2f, 2.0f);
+            for (int i = 0; i < 3; i++) ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.IRON_NUGGET), 2f, 2.0f);
             level.playSound(null, p.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 0.8f, 2f);
             return true;
         }
@@ -666,7 +667,7 @@ public final class Weapons {
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            ClassKit.dart(level, p, new ItemStack(net.minecraft.world.item.Items.SNOWBALL), 5f, 2.0f);
+            ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.GLOW_INK_SAC), 5f, 2.0f);
             return true;
         }
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return sneaking ? 0 : 15; }
@@ -721,7 +722,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, 4f, 1.8f);
+                ClassKit.dart(level, p, stack, stack, 4f, 1.8f);
                 return true;
             }
             for (LivingEntity e : enemiesNear(level, p, 4)) if (ClassKit.mayHurt(p, e)) e.igniteForSeconds(3f);
@@ -744,7 +745,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, new ItemStack(nl.hospimc.registry.ModItems.COFFEE), 5f, 1.5f);
+                ClassKit.dart(level, p, stack, new ItemStack(nl.hospimc.registry.ModItems.COFFEE), 5f, 1.5f);
                 return true;
             }
             p.heal(8f);

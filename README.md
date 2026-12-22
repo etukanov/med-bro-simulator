@@ -171,7 +171,7 @@ Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second.
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Epic and very rare, 8 damage + information overload, see below) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 12 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
@@ -202,9 +202,9 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Gastroscope | Internist | Epic | 6.5 | 1.4 | 9.1 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
 | Transfusion Bag | Internist | Legendary | 7 | 1.6 | 11.2 | life-steal 3 HP | transfusion: drain 4 HP from every enemy within 6 blocks; team Regeneration II + Strength I 8s (20s) |
 | Ambu Bag | Anesthesist | Rare | 6 | 1.2 | 7.2 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
-| Oxygen Tank | Anesthesist | Epic | 8.5 | 1.1 | 9.4 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
-| Laryngoscope | Anesthesist | Epic | 6.5 | 1.4 | 9.1 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
-| Laughing Gas Cylinder | Anesthesist | Epic | 7.5 | 1.2 | 9.0 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
+| Oxygen Tank | Anesthesist | Epic | 11.5 | 1.1 | 12.7 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
+| Laryngoscope | Anesthesist | Epic | 9.5 | 1.4 | 13.3 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
+| Laughing Gas Cylinder | Anesthesist | Epic | 10.5 | 1.2 | 12.6 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
 | Propofol Pump | Anesthesist | Legendary | 11 | 1.1 | 12.1 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
 | Contrast Injector | Radioloog | Rare | 3.5 | 1.6 | 5.6 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
 | Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 7 damage (1s) → **7 ranged DPS** |
@@ -212,9 +212,9 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | PACS Mouse | Radioloog | Epic | 3 | 1.6 | 4.8 | — | double-click: a 48-block piercing beam, 9 damage + glow 5s (1.5s) → **6 ranged DPS** |
 | MRI Magnet | Radioloog | Legendary | 9 | 1.0 | 9.0 | slowness | gradient pulse: piercing beam, 40 blocks, 15 damage, yanks them to you (1.5s) → **10 ranged DPS** |
 | Rectal Thermometer | Huisarts | Rare | 4 | 1.6 | 6.4 | 20% nausea 3s | melee: fever check, everyone within 4 blocks burns 3s (15s). Ranged: throw it, 4 damage (1s) |
-| Doctor's Bag | Huisarts | Epic | 8.5 | 1.2 | 10.2 | — | melee: Speed III + invisibility 6s (20s). Ranged: pill, 5 damage (0.75s) |
-| Prescription Pad | Huisarts | Epic | 4.5 | 1.6 | 7.2 | — | throw a prescription: 2 damage, Weakness + Slowness II 8s; teammates a little Speed (1.5s) |
-| House-call Coffee Thermos | Huisarts | Epic | 7.5 | 1.2 | 9.0 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 5 damage + fire 2s (1s) |
+| Doctor's Bag | Huisarts | Epic | 10 | 1.2 | 12.0 | — | melee: Speed III + invisibility 6s (20s). Ranged: pill, 5 damage (0.75s) |
+| Prescription Pad | Huisarts | Epic | 4.5 | 1.6 | 7.2 | — | throw a prescription: 2 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
+| House-call Coffee Thermos | Huisarts | Epic | 9 | 1.2 | 10.8 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 5 damage + fire 2s (1s) |
 | Prescription Pen | Huisarts | Legendary | 5 | 1.6 | 8.0 | +3 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 8 damage + 1 HP (0.75s) |
 
 ### Ultimate weapons (one per final class, Legendary)
@@ -247,9 +247,9 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
-| 5 | Anesthesist (bruiser, control) | 7–12 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
+| 5 | Anesthesist (bruiser, control) | 7–13 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
 | 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
-| 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength II, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
+| 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
 **How tier 5 is balanced** (this version): each class has the same weapon ladder (Rare about 7-8 DPS, Epic about
 9-10, Legendary about 11-13 before class mechanics), and the class mechanic is what makes up the difference. The
@@ -266,6 +266,12 @@ of them the Epic Doctor's Bag).
 **1.1.1**, after simulated duels in full sets: the Huisarts set also gives Strength II and the Prescription Pen throws for
 8 (was 6) but swings at 1.6 attacks/s (was 2.0). The Lead apron set adds 1 damage per beam (was 3), all radioloog weapons
 share one recharge, X-ray Gun 8 → 7, Ultrasound Probe 7 → 5, PACS Mouse 11 → 9, MRI Magnet pulse 14 → 15.
+
+**1.2.0**: thrown weapons now hit other players (vanilla used to drop those hits, so darts, scalpels, scissors, badges and
+prescriptions did nothing in PvP), and coffee and contrast now give their fire and glow. Retuned for that: the Huisarts set
+gives Strength I instead of II, Huisarts throws share one recharge, a prescription slows players for 3s instead of 8s,
+Doctor's Bag 8.5 → 10 and Coffee Thermos 7.5 → 9 melee damage. The Anesthesist's Epic weapons (Oxygen Tank, Laryngoscope,
+Laughing Gas Cylinder) hit for 3 more damage, because without the Propofol Pump they lost nearly every simulated duel.
 
 ## Crafting tree
 
@@ -509,7 +515,7 @@ stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
-Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron, +20%),
+Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
 Lawyers on Site (more chasers, +75%).
 
@@ -890,7 +896,7 @@ piece on, it pops back into their inventory.
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
 | Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
 | Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
-| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength II, Speed II, Jump Boost, no fall damage, +3 damage from behind |
+| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
 | Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +2 hearts, Resistance I; immune to slowness and weakness |
 | Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +1 damage |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
@@ -923,10 +929,17 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 ## Boron & Boulpaep 4th edition
 
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
-**Epic** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
-(1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
-"information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 5s cooldown. That is strong, but still less than
-every Legendary weapon. The book stays in your inventory when you throw it, so there is nothing to pick up
+**Legendary** and **cannot be crafted or bought**: it only drops, always one at a time, from:
+
+* call bosses that throw it (Professor Boulpaep, Magere Hein and every Exam Week boss): 10% on Rood and Code Zwart,
+  5% on Oranje, never on Groen or Geel;
+* the best structure chests (1%) and supply crates (1%);
+* hostile mobs killed by a player (1 in 2000).
+
+You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 12 damage to
+the enemy you hit, and "information overload" (nausea 5s, Slowness II 2s, Weakness 3s) for every enemy within 3 blocks of
+them, 8s cooldown. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
+can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy still sells for €1 at the billing counter.
 
 ## Weapon tiers
@@ -938,8 +951,8 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 | ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
 | ★★ Uncommon | Stethoscope, Syringe |
 | ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors |
-| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad, Boron & Boulpaep |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne) |
+| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
 

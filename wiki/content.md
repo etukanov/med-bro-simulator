@@ -50,7 +50,7 @@ Training Positions and RIZIV Numbers are rare loot (good structures, rare ★ mo
 | **Anesthesist** | tank, crowd control | heavy swings slow and weaken | +2 hearts, Resistance, immune to slowness and weakness |
 | **Internist** | sustain | life-steal on every hit, team heals | +3 hearts, Resistance, immune to poison, bleeding, infection |
 | **Radioloog** | ranged damage | piercing X-ray beams; sneak + right-click to see enemies through walls | +6 hearts, Resistance, Night Vision, Speed, stronger beams |
-| **Huisarts** | all-rounder | sneak + right-click switches melee/ranged stance | +8 hearts, Resistance, Strength II, Speed II, no fall damage, +3 from behind |
+| **Huisarts** | all-rounder | sneak + right-click switches melee/ranged stance | +8 hearts, Resistance, Strength, Speed II, no fall damage, +3 from behind |
 
 {{fig:sets}}
 
@@ -71,7 +71,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 - **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
 - **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the settings: **Y**, then **Settings**).
 - **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.
-- **Boron & Boulpaep 4th edition**: the infamous physiology book. Very rare loot, the best throwable in the game, and it stays in your hand when thrown. A Professor needs one.
+- **Boron & Boulpaep 4th edition**: the infamous physiology book. Legendary, very rare loot, the best throwable in the game (12 damage, and everyone around the target gets information overload), and it stays in your hand when thrown. Best odds: the bosses who throw it, on Oranje calls and up (5 to 10%). A Professor needs one, and keeps it.
 
 Most specialised gear is made from four crafted **components**: Sterile Steel (iron + Pill Strip + coal), Medical Fabric (white wool + Bandage + string), Surgical Kit and Medical Circuit Board. Every recipe is under *Items and recipes*.
 
