@@ -1,6 +1,7 @@
 package nl.hospimc.client.map;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import nl.hospimc.map.MapMarkers;
 
 /** Drawing bits shared by the minimap and the full map. Plain fills only, so no textures are needed. */
@@ -9,41 +10,62 @@ public final class MapDraw {
 
     private MapDraw() {}
 
+    /** The part of the screen a map may draw on: a rectangle, or the circle inside it. left/right give the edges of one pixel row. */
+    record Clip(int x0, int y0, int x1, int y1, boolean round) {
+        private int half(int y) {
+            double r = (x1 - x0) / 2.0, dy = y + 0.5 - (y0 + y1) / 2.0;
+            return (int) Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)));
+        }
+
+        int left(int y) { return round ? (x0 + x1) / 2 - half(y) : x0; }
+
+        int right(int y) { return round ? (x0 + x1) / 2 + half(y) : x1; }
+
+        boolean contains(int x, int y) { return y >= y0 && y < y1 && x >= left(y) && x < right(y); }
+
+        Clip grow(int n) { return new Clip(x0 - n, y0 - n, x1 + n, y1 + n, round); }
+
+        void fill(GuiGraphicsExtractor g, int argb) {
+            if (!round) g.fill(x0, y0, x1, y1, argb);
+            else for (int y = y0; y < y1; y++) g.fill(left(y), y, right(y), y + 1, argb);
+        }
+    }
+
     /** The terrain grid, one gui pixel per cell, with runs of equal color merged into one fill. */
-    static void terrain(GuiGraphicsExtractor g, int[] colors, int cols, int rows, int x, int y) {
+    static void terrain(GuiGraphicsExtractor g, int[] colors, int cols, int rows, int x, int y, Clip clip) {
         if (colors == null || colors.length < cols * rows) return;
-        for (int r = 0; r < rows; r++) {
-            int c = 0;
-            while (c < cols) {
+        for (int r = Math.max(0, clip.y0 - y); r < Math.min(rows, clip.y1 - y); r++) {
+            int c = Math.max(0, clip.left(y + r) - x), stop = Math.min(cols, clip.right(y + r) - x);
+            while (c < stop) {
                 int color = colors[r * cols + c];
                 int end = c + 1;
-                while (end < cols && colors[r * cols + end] == color) end++;
+                while (end < stop && colors[r * cols + end] == color) end++;
                 if (color != 0) g.fill(x + c, y + r, x + end, y + r + 1, color);
                 c = end;
             }
         }
     }
 
-    /** A filled disc (the zone of a call or a claim), clipped to the given box. */
-    static void disc(GuiGraphicsExtractor g, int cx, int cy, int radius, int argb, int minX, int minY, int maxX, int maxY) {
+    /** A filled disc (the zone of a call or a claim), clipped to the map. */
+    static void disc(GuiGraphicsExtractor g, int cx, int cy, int radius, int argb, Clip clip) {
         if (radius <= 0) return;
         for (int dy = -radius; dy <= radius; dy++) {
             int yy = cy + dy;
-            if (yy < minY || yy >= maxY) continue;
+            if (yy < clip.y0 || yy >= clip.y1) continue;
             int half = (int) Math.sqrt((double) radius * radius - (double) dy * dy);
-            int x1 = Math.max(minX, cx - half), x2 = Math.min(maxX, cx + half + 1);
+            int x1 = Math.max(clip.left(yy), cx - half), x2 = Math.min(clip.right(yy), cx + half + 1);
             if (x2 > x1) g.fill(x1, yy, x2, yy + 1, argb);
         }
     }
 
     /** A ring: the outline of a zone. */
-    static void ring(GuiGraphicsExtractor g, int cx, int cy, int radius, int argb, int minX, int minY, int maxX, int maxY) {
+    static void ring(GuiGraphicsExtractor g, int cx, int cy, int radius, int argb, Clip clip) {
         if (radius <= 1) return;
         int steps = Math.max(16, radius * 6);
         for (int i = 0; i < steps; i++) {
             double a = i * Math.PI * 2 / steps;
             int px = cx + (int) Math.round(Math.cos(a) * radius), py = cy + (int) Math.round(Math.sin(a) * radius);
-            if (px >= minX && py >= minY && px < maxX && py < maxY) g.fill(px, py, px + 1, py + 1, argb);
+            if (clip.contains(px, py)) g.fill(px, py, px + 1, py + 1, argb);
         }
     }
 
@@ -74,11 +96,20 @@ public final class MapDraw {
                 // an ambulance-white dot in the middle; other hospitals' calls get a black one ("not yours")
                 g.fill(x, y, x + 1, y + 1, m.kind() == MapMarkers.Kind.OWN_CALL ? WHITE : BLACK);
             }
-            case COLLEAGUE -> {
-                g.fill(x - 2, y - 2, x + 3, y + 3, BLACK);
-                g.fill(x - 1, y - 1, x + 2, y + 2, color);
-            }
+            case COLLEAGUE -> { } // players are drawn by other()
         }
+    }
+
+    /** Another player: their head with a colored edge, or a dot when heads are turned off. */
+    static void other(GuiGraphicsExtractor g, MapPlayers.Entry p, int x, int y) {
+        int edge = p.colleague() ? MapPlayers.COLLEAGUE : MapPlayers.STRANGER;
+        if (p.skin() == null) {
+            g.fill(x - 2, y - 2, x + 3, y + 3, BLACK);
+            g.fill(x - 1, y - 1, x + 2, y + 2, edge);
+            return;
+        }
+        g.fill(x - 5, y - 5, x + 5, y + 5, edge);
+        PlayerFaceExtractor.extractRenderState(g, p.skin(), x - 4, y - 4, 8);
     }
 
     /** The player: a white arrow with a black edge, turned to where they look (yaw in degrees, Minecraft style). */
