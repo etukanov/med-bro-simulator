@@ -513,6 +513,21 @@ colleague in the zone when they appear, armor toughness, and from Oranje up perm
 the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
 stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
+**Hired helpers.** Short on colleagues? The bottom row of the Spoedbord hires one helper per player, for your next call only,
+paid from your own wallet. Booked helpers show up when the call starts and leave when you're home.
+
+| Helper | Price | Health | Armor | What they do |
+|---|---|---|---|---|
+| Co-assistent | €40 | 40 | 4 | melee, 5 damage; 20% chance to faint for 4 s when a patient dies within 6 blocks (at most every 24 s) |
+| Verpleegkundige | €90 | 30 | 4 | stays behind you, heals the most wounded of the team 1 heart every 5 s; doesn't fight |
+| Ambulancier | €150, from Regionaal | 80 | 12 | 3 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
+
+Health and damage go up 25% per triage colour. Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
+as yours, loot included. They never attack players, but rivals can attack them. If they die, or you do, the euros are gone.
+They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get helpers: with a third colleague at the start, or
+walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
+cancels the call and pays the helper back.
+
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
 Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
