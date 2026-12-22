@@ -35,11 +35,11 @@ public final class Guide {
             new Object[]{"Armor and gear", 37},
             new Object[]{"Crafting, loot", 42},
             new Object[]{"Your hospital", 47},
-            new Object[]{"Rooms", 58},
-            new Object[]{"Storage, euros", 64},
-            new Object[]{"Calls", 70},
-            new Object[]{"The world", 76},
-            new Object[]{"Commands", 82}
+            new Object[]{"Rooms", 57},
+            new Object[]{"Storage, euros", 63},
+            new Object[]{"Calls", 69},
+            new Object[]{"The world", 75},
+            new Object[]{"Commands", 81}
     };
 
     private static final String[][] PAGES = {
@@ -92,8 +92,7 @@ public final class Guide {
             new String[]{"Your hospital (cont.)", "Outsiders can't build inside; members get regeneration."},
             new String[]{"Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites."},
             new String[]{"Hospital roles (cont.)", "**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here."},
-            new String[]{"Hospital settings", "**U**, **Settings** tab. Only the owner changes them.\n**Hitting colleagues**: off by default\n**Archiefkast** / **calls**: everyone, or managers only\n**Intruder alert**"},
-            new String[]{"Hospital settings (cont.)", "**Welcome message** for visitors"},
+            new String[]{"Hospital settings", "**U**, **Settings** tab, owner only: hitting colleagues (off by default), who may use the **Archiefkast** and take **calls**, an intruder alert, and a welcome message for visitors."},
             new String[]{"Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital handover <player>**\n**/medbro hospital leave**"},
             new String[]{"Colleagues (cont.)", "**/medbro hospital info**"},
             new String[]{"Hospital tiers", "Paid in **euros** + items from the desk storage.\n**Praktijk**: start\n**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €9.000, a tier 7 member\n**UZ**: €20.000, a Professor"},
