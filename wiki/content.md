@@ -127,6 +127,8 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 3. **Carry the loot home.** *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
+**Alone or with two?** Hire a helper for your next call at the bottom of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
+
 | Triage | Needs | Danger |
 |---|---|---|
 | Groen | any rank | easy |
