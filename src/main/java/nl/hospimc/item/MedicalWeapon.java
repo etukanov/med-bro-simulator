@@ -78,10 +78,12 @@ public abstract class MedicalWeapon extends Item {
                 return InteractionResult.FAIL;
             }
             boolean sneaking = sp.isShiftKeyDown();
+            boolean ranged = ClassKit.ranged(stack);
             if (ability(sl, sp, stack)) {
                 int cd = cooldownTicks(sp, stack, sneaking);
                 if (cd > 0) sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? cd * 3 / 4 : cd);
-                stack.hurtAndBreak(1, sp, hand);   // melee hits wear it too, through the WEAPON component
+                // Switching stance is free. Melee hits wear it too, through the WEAPON component.
+                if (ClassKit.ranged(stack) == ranged) stack.hurtAndBreak(1, sp, hand);
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.FAIL;
