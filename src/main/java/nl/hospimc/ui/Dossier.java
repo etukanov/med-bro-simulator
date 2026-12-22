@@ -25,6 +25,7 @@ import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
+import nl.hospimc.world.Role;
 import nl.hospimc.world.Rooms;
 import nl.hospimc.world.Rooms.Room;
 
@@ -225,13 +226,13 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
-        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") ? "members" : s.tab);
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
             case "members" -> membersPage(p, s);
             case "invites" -> invitesPage(p, s);
-            default -> treePage(p, s);
+            default -> s.tab.startsWith("member:") ? memberPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
     }
@@ -316,6 +317,8 @@ public final class Dossier {
                         return;
                     }
                     case "rename" -> {
+                        String why = Hospital.renameBlocker(p, owner);
+                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
                         BlockPos pos = s.pos;
                         p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new RenameMenu(id, inv, p, owner, pos),
                                 Component.literal("Rename " + Hospital.name(owner))));
@@ -333,7 +336,7 @@ public final class Dossier {
                         return;
                     }
                     case "security" -> {
-                        String why = Hospital.hireBlocker(owner, Hospital.Staff.SECURITY, desk.storage);
+                        String why = Hospital.hireBlocker(p, owner, Hospital.Staff.SECURITY, desk.storage);
                         if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
                         askHire(p, owner, Hospital.Staff.SECURITY, false, () -> atDeskAgain(p, s,
                                 d -> Hospital.hire(p, owner, Hospital.Staff.SECURITY, d.storage, (ServerLevel) p.level(), s.pos.above())));
@@ -371,8 +374,10 @@ public final class Dossier {
             }
             case "kick" -> {
                 UUID who = uuid(arg);
-                if (who == null || !p.getUUID().equals(s.hospital) || !Claims.members(s.hospital).contains(who)) break;
+                if (who == null) break;
                 String name = Claims.ownerName(who);
+                String why = nl.hospimc.command.HospitalCommand.kickBlocker(p, who, name);
+                if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
                 ask(p, ModItems.NAME_BADGE, "You sure you want to fire " + name + "?", List.of(
                         t(name + " can't enter the storage or build in your hospital any more.", ChatFormatting.RED),
                         t("You can invite them again later. Awkwardly.")), "Fire them", false, () -> {
@@ -381,11 +386,28 @@ public final class Dossier {
                 });
                 return;
             }
+            case "role" -> {
+                boolean manager = arg.startsWith(Role.ZIEKENHUISMANAGER.name() + ":");
+                UUID who = uuid(arg.substring(arg.indexOf(':') + 1));
+                if (who == null || Claims.role(s.hospital, who) == null) break;
+                String why = Claims.ownerBlocker(p, s.hospital, "hand out roles");
+                if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                String name = Claims.ownerName(who);
+                ask(p, roleIcon(manager ? Role.ZIEKENHUISMANAGER : Role.ARTS), "You sure you want to make " + name + (manager ? " Ziekenhuismanager?" : " Arts again?"), manager ? List.of(
+                        t("They can buy upgrades and hire staff with the items in the desk storage, invite people, and fire Artsen.", ChatFormatting.RED),
+                        t("You can take the role back at any time.")) : List.of(
+                        t("They can't buy upgrades, hire staff, invite or fire any more.", ChatFormatting.RED),
+                        t("They keep access to the rooms and the storage.")), manager ? "Hand over the tie" : "Yes, demote", false, () -> {
+                    nl.hospimc.command.HospitalCommand.setManager(p, who, name, manager);
+                    refresh(p, s);
+                });
+                return;
+            }
             case "leave" -> {
                 if (s.hospital == null || p.getUUID().equals(s.hospital) || !Claims.isMember(p, s.hospital)) break;
                 ask(p, ModItems.NAME_BADGE, "You sure you want to leave " + Hospital.name(s.hospital) + "?", List.of(
                         t("You lose access to the hospital, its storage and its upgrades.", ChatFormatting.RED),
-                        t("Only " + Claims.ownerName(s.hospital) + " can invite you back.")), "Hand in my badge", true,
+                        t("You need a new invite to come back, and you start as Arts again.")), "Hand in my badge", true,
                         () -> nl.hospimc.command.HospitalCommand.leave(p));
                 return;
             }
@@ -443,7 +465,7 @@ public final class Dossier {
                 new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")));
         return List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
-                new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.equals("members") || s.tab.equals("invites")));
+                new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")));
     }
 
     private static Component title() {
@@ -745,6 +767,10 @@ public final class Dossier {
         DeskBlockEntity deskBe = atDesk != null ? atDesk : DeskBlockEntity.of(p.level().getServer(), owner);
         Container storage = deskBe == null ? null : deskBe.storage;
         boolean desk = atDesk != null;
+        // An Arts sees what the hospital can afford, but buying takes a Ziekenhuismanager.
+        boolean manages = Claims.manages(owner, p.getUUID()), buy = desk && manages;
+        ServerPlayer payer = manages ? p : null;
+        String where = manages ? "at your Reception Desk." : "Your Ziekenhuismanager or Hoofdgeneesheer can do this.";
         Hospital.Tier tier = Hospital.tier(owner);
         Hospital.Tier[] tiers = Hospital.Tier.values();
         List<PanelData.Tile> tiles = new ArrayList<>();
@@ -773,8 +799,8 @@ public final class Dossier {
                 status = t("✔ Done");
                 color = GREEN;
             } else if (tt == tier.next()) {
-                String why = storage == null ? "The Reception Desk isn't loaded." : Hospital.upgradeBlocker(p, owner, storage);
-                if (why == null && desk) {
+                String why = storage == null ? "The Reception Desk isn't loaded." : Hospital.upgradeBlocker(payer, owner, storage);
+                if (why == null && buy) {
                     status = t("▶ Upgrade");
                     color = YELLOW;
                     action = "tier";
@@ -782,7 +808,7 @@ public final class Dossier {
                 } else {
                     status = t(why == null ? "Ready" : "Next");
                     color = why == null ? YELLOW : AQUA;
-                    tip.add(why == null ? t("Ready! Upgrade at your Reception Desk.", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
+                    tip.add(why == null ? t(manages ? "Ready! Upgrade " + where : "Ready! " + where, ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
                 }
             } else {
                 status = t("✖ Locked");
@@ -797,7 +823,7 @@ public final class Dossier {
             boolean built = Rooms.has(owner, r), active = Rooms.active(owner, r);
             int lvl = Rooms.level(owner, r);
             boolean maxed = lvl >= Rooms.MAX_LEVEL;
-            String why = (built && !active) || maxed || storage == null ? null : Rooms.blocker(p, owner, r, storage);
+            String why = (built && !active) || maxed || storage == null ? null : Rooms.blocker(payer, owner, r, storage);
             List<Component> tip = new ArrayList<>();
             tip.add(t(r.displayName + (lvl > 0 ? " · level " + Rooms.roman(lvl) : ""), ChatFormatting.AQUA));
             for (int l = 1; l <= Rooms.MAX_LEVEL; l++)
@@ -824,11 +850,11 @@ public final class Dossier {
             } else if (active) {
                 hl = true;
                 if (why == null && storage != null) {
-                    status = t(desk ? "▶ Level " + Rooms.roman(lvl + 1) : "✔ " + Rooms.roman(lvl) + " · can expand");
+                    status = t(buy ? "▶ Level " + Rooms.roman(lvl + 1) : "✔ " + Rooms.roman(lvl) + " · can expand");
                     color = YELLOW;
-                    if (desk) action = "room:" + r.name();
-                    tip.add(desk ? t("▶ Click to expand to level " + Rooms.roman(lvl + 1) + " (euros from your wallet, items from the desk storage)", ChatFormatting.YELLOW)
-                            : t("Expand it at your Reception Desk.", ChatFormatting.YELLOW));
+                    if (buy) action = "room:" + r.name();
+                    tip.add(buy ? t("▶ Click to expand to level " + Rooms.roman(lvl + 1) + " (euros from your wallet, items from the desk storage)", ChatFormatting.YELLOW)
+                            : t(manages ? "Expand it " + where : where, ChatFormatting.YELLOW));
                 } else {
                     status = t("✔ Level " + Rooms.roman(lvl));
                     color = GREEN;
@@ -843,10 +869,10 @@ public final class Dossier {
                     tip.add(t("▶ Click for a new room block if you lost it.", ChatFormatting.YELLOW));
                 }
             } else if (why == null && storage != null) {
-                status = t(desk ? "▶ Buy" : "Affordable");
+                status = t(buy ? "▶ Buy" : "Affordable");
                 color = YELLOW;
-                if (desk) action = "room:" + r.name();
-                tip.add(desk ? t("▶ Click to buy (euros from your wallet, items from the desk storage)", ChatFormatting.YELLOW) : t("Buy it at your Reception Desk.", ChatFormatting.YELLOW));
+                if (buy) action = "room:" + r.name();
+                tip.add(buy ? t("▶ Click to buy (euros from your wallet, items from the desk storage)", ChatFormatting.YELLOW) : t(manages ? "Buy it " + where : where, ChatFormatting.YELLOW));
             } else {
                 status = t("✖ Locked");
                 color = RED;
@@ -860,7 +886,7 @@ public final class Dossier {
         buttons.add(new PanelData.Button("!storage", t("📦 Storage"), desk, List.of(t("The shared desk storage. Upgrades are paid from it."),
                 t("Only hospital-upgrade items fit. The rest goes in an Archiefkast.", ChatFormatting.GRAY),
                 desk ? t("▶ Open", ChatFormatting.YELLOW) : t("Open it at the Reception Desk.", ChatFormatting.RED))));
-        String secWhy = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(owner, Hospital.Staff.SECURITY, storage);
+        String secWhy = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(p, owner, Hospital.Staff.SECURITY, storage);
         boolean hired = Hospital.hasStaff(owner, Hospital.Staff.SECURITY);
         buttons.add(new PanelData.Button("security", t(hired ? "👮 Security ✔" : "👮 Security"), desk && !hired && secWhy == null,
                 List.of(t(Hospital.Staff.SECURITY.perk), t("Cost: " + Hospital.Staff.SECURITY.costText(), ChatFormatting.GRAY),
@@ -875,7 +901,8 @@ public final class Dossier {
         Component hint = t("🏥 " + Hospital.name(owner), ChatFormatting.AQUA)
                 .append(t("  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
                         + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
-        Component footer = desk ? t("Euros come from your wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "), items from the desk storage.")
+        Component footer = !manages ? t("Arts can't buy or hire. Ask a manager.")
+                : desk ? t("Euros come from your wallet (" + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "), items from the desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");
         return new PanelData("hospital", hospitalTitle(owner), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
     }
@@ -891,28 +918,23 @@ public final class Dossier {
                     1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         net.minecraft.server.MinecraftServer server = p.level().getServer();
-        List<String> names = Claims.memberNames(owner);
+        List<UUID> all = Claims.everyone(owner);
         List<PanelData.Tile> tiles = new ArrayList<>();
-        int cols = Math.min(3, Math.max(1, names.size()));
+        int cols = Math.min(3, Math.max(1, all.size()));
         int online = 0;
-        boolean boss = p.getUUID().equals(owner);
-        Map<String, UUID> ids = new HashMap<>();
-        for (UUID id : Claims.members(owner)) ids.put(Claims.ownerName(id), id);
-        for (int i = 0; i < names.size(); i++) {
-            String name = names.get(i);
-            ServerPlayer m = server.getPlayerList().getPlayerByName(name);
+        Role mine = Claims.role(owner, p.getUUID());
+        boolean manages = mine != null && mine.manages();
+        for (int i = 0; i < all.size(); i++) {
+            UUID id = all.get(i);
+            String name = Claims.ownerName(id);
+            Role role = Claims.role(owner, id);
+            ServerPlayer m = server.getPlayerList().getPlayer(id);
             if (m != null) { Claims.rememberRank(m); online++; }
-            Rank rank = null;
-            if (m != null) rank = Career.rank(m);
-            else {
-                String id = Claims.knownRank(name);
-                if (id != null) try { rank = Rank.valueOf(id); } catch (IllegalArgumentException ignored) { }
-            }
-            boolean isOwner = i == 0;
-            String role = isOwner ? "Hoofdgeneesheer (owner)" : roleFor(rank);
+            Rank rank = rankOf(m, name);
             List<Component> tip = new ArrayList<>();
             tip.add(t(name, ChatFormatting.AQUA));
-            tip.add(t("Role: " + role, ChatFormatting.GOLD));
+            tip.add(t("Role: " + role.displayName, ChatFormatting.GOLD));
+            for (String line : role.can) tip.add(t(line, ChatFormatting.GRAY));
             tip.add(t("Rank: " + (rank == null ? "unknown (not seen online since this update)" : rank.displayName + " · tier " + rank.tier), ChatFormatting.GRAY));
             String desc = rank == null ? "rank unknown" : rank.displayName;
             boolean onCall = m != null && nl.hospimc.world.Calls.onCall(m);
@@ -928,33 +950,73 @@ public final class Dossier {
             }
             Component status = m == null ? t("○ Offline") : onCall ? t("🚑 On a call") : t("● Online");
             int color = m == null ? GRAY : onCall ? RED : GREEN;
-            ItemStack icon = stack(isOwner ? ModItems.RECEPTION_DESK : rank != null && rank.tier >= 5 ? ModItems.STETHOSCOPE : ModItems.TEXTBOOK);
             String action = "";
-            if (boss && !isOwner) {
-                UUID id = ids.get(name);
-                if (id != null) {
-                    action = "kick:" + id;
-                    tip.add(Component.empty());
-                    tip.add(t("▶ Click to fire them", ChatFormatting.RED));
-                }
+            if (manages && mine.mayFire(role)) {
+                action = "tab:member:" + id;
+                tip.add(Component.empty());
+                tip.add(t(mine == Role.HOOFDGENEESHEER ? "▶ Click to change their role or fire them" : "▶ Click to fire them", ChatFormatting.YELLOW));
             }
-            tiles.add(new PanelData.Tile(i % cols, i / cols, icon, t((isOwner ? "★ " : "") + name), t(role + " · " + desc), status, color,
-                    m != null && m.getUUID().equals(p.getUUID()), m == null, action, tip));
+            tiles.add(new PanelData.Tile(i % cols, i / cols, stack(roleIcon(role)), t((role == Role.HOOFDGENEESHEER ? "★ " : "") + name), t(role.displayName + " · " + desc),
+                    status, color, id.equals(p.getUUID()), m == null, action, tip));
         }
         Component hint = t("👥 " + Hospital.name(owner), ChatFormatting.AQUA)
-                .append(t("  ·  " + names.size() + " member" + (names.size() == 1 ? "" : "s") + ", " + online + " online"));
-        Component footer = t(boss ? "Invite colleagues of any tier. Click a member to fire them." : "Only " + Claims.ownerName(owner) + " (the owner) can invite and fire people.");
-        List<PanelData.Button> buttons = boss
-                ? List.of(new PanelData.Button("tab:invites", t("📨 Invite player"), true, List.of(t("Pick an online player to work here."),
-                        t("Same as /medbro hospital invite <player>.", ChatFormatting.GRAY))))
-                : List.of(new PanelData.Button("leave", t("🚪 Leave hospital"), Claims.isMember(p, owner), List.of(t("Quit this hospital."))));
+                .append(t("  ·  " + all.size() + " member" + (all.size() == 1 ? "" : "s") + ", " + online + " online"));
+        Component footer = t(mine == Role.HOOFDGENEESHEER ? "Click a member to change their role or fire them."
+                : manages ? "You are Ziekenhuismanager: invite people, or click an Arts to fire them."
+                : "Inviting and firing is for the Ziekenhuismanager and the Hoofdgeneesheer.");
+        List<PanelData.Button> buttons = new ArrayList<>();
+        if (manages) buttons.add(new PanelData.Button("tab:invites", t("📨 Invite player"), true, List.of(t("Pick an online player to work here."),
+                t("Same as /medbro hospital invite <player>.", ChatFormatting.GRAY))));
+        if (mine != Role.HOOFDGENEESHEER) buttons.add(new PanelData.Button("leave", t("🚪 Leave hospital"), mine != null, List.of(t("Quit this hospital."))));
         return new PanelData("members", hospitalTitle(owner), hint, footer, cols, 50, tabs(s), tiles, List.of(), buttons, false);
     }
 
-    /** The owner's list of online players to invite. */
+    /** The rank of an online player, or the last one we saw for this name. Null if unknown. */
+    private static Rank rankOf(ServerPlayer online, String name) {
+        if (online != null) return Career.rank(online);
+        String id = Claims.knownRank(name);
+        try { return id == null ? null : Rank.valueOf(id); } catch (IllegalArgumentException e) { return null; }
+    }
+
+    private static Item roleIcon(Role r) {
+        return switch (r) {
+            case HOOFDGENEESHEER -> ModItems.RECEPTION_DESK;
+            case ZIEKENHUISMANAGER -> Items.WRITABLE_BOOK;
+            case ARTS -> ModItems.STETHOSCOPE;
+        };
+    }
+
+    /** One colleague (tab "member:<id>"): the owner picks their role here; the owner and managers can fire them. */
+    private static PanelData memberPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital, who = uuid(s.tab.substring("member:".length()));
+        Role mine = Claims.role(owner, p.getUUID()), theirs = Claims.role(owner, who);
+        if (mine == null || theirs == null || !mine.mayFire(theirs)) return membersPage(p, s.withTab("members"));
+        String name = Claims.ownerName(who);
+        boolean boss = mine == Role.HOOFDGENEESHEER;
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        for (Role r : List.of(Role.ARTS, Role.ZIEKENHUISMANAGER)) {
+            boolean now = r == theirs;
+            List<Component> tip = new ArrayList<>();
+            tip.add(t(r.displayName, ChatFormatting.GOLD));
+            for (String line : r.can) tip.add(t(line, ChatFormatting.GRAY));
+            tip.add(Component.empty());
+            tip.add(now ? t("★ " + name + "'s role now", ChatFormatting.GREEN) : boss ? t("▶ Click to make " + name + " " + r.displayName, ChatFormatting.YELLOW)
+                    : t("✖ Only the Hoofdgeneesheer (" + Claims.ownerName(owner) + ") can hand out roles.", ChatFormatting.RED));
+            tiles.add(new PanelData.Tile(tiles.size(), 0, stack(roleIcon(r)), t(r.displayName), t(r == Role.ARTS ? "Takes calls, uses everything" : "Buys upgrades, hires, invites"),
+                    now ? t("★ Current") : boss ? t("▶ Choose") : t("✖ Locked"), now ? GOLD : boss ? YELLOW : RED, now, !now && !boss,
+                    now || !boss ? "" : "role:" + r.name() + ":" + who, tip));
+        }
+        Rank rank = rankOf(p.level().getServer().getPlayerList().getPlayer(who), name);
+        return new PanelData("member", hospitalTitle(owner), t("🪪 " + name, ChatFormatting.AQUA).append(t("  ·  " + theirs.displayName + (rank == null ? "" : "  ·  " + rank.displayName))),
+                t(boss ? "A role is about running the hospital. It doesn't change their rank or class." : "As Ziekenhuismanager you can fire Artsen."), 2, 50, tabs(s), tiles, List.of(), List.of(
+                new PanelData.Button("tab:members", t("← Back"), true, List.of()),
+                new PanelData.Button("kick:" + who, t("👋 Fire"), true, List.of(t("Remove " + name + " from the hospital.", ChatFormatting.RED)))), false);
+    }
+
+    /** The owner's and managers' list of online players to invite. */
     private static PanelData invitesPage(ServerPlayer p, Session s) {
         UUID owner = s.hospital;
-        if (owner == null || !owner.equals(p.getUUID())) return membersPage(p, s.withTab("members"));
+        if (!Claims.manages(owner, p.getUUID())) return membersPage(p, s.withTab("members"));
         List<ServerPlayer> others = new ArrayList<>(p.level().getServer().getPlayerList().getPlayers());
         others.removeIf(o -> o == p || Claims.isMember(o, owner));
         others.sort(java.util.Comparator.comparing(ServerPlayer::getPlainTextName, String.CASE_INSENSITIVE_ORDER));
@@ -978,17 +1040,5 @@ public final class Dossier {
         return new PanelData("invites", hospitalTitle(owner), t("📨 Who do you want to invite to " + Hospital.name(owner) + "?"),
                 t("They get an invite in chat and click [Accept]."), cols, 50, tabs(s), tiles, List.of(),
                 List.of(new PanelData.Button("tab:members", t("← Back"), true, List.of())), false);
-    }
-
-    /** A jokey hospital role from the career rank. */
-    private static String roleFor(Rank r) {
-        if (r == null) return "Colleague";
-        if (r.tier >= 8) return "Professor (does rounds once a year)";
-        if (r.tier >= 7) return "Diensthoofd (mostly meetings)";
-        if (r.tier >= 6) return "Staflid (has a parking spot)";
-        if (r.tier >= 5) return r.branch() == Rank.HUISARTS ? "Huisarts (on loan from the practice)" : "Specialist";
-        if (r.tier >= 4) return "Assistent (does the actual work)";
-        if (r.tier >= 2) return "Stagiair (fetches coffee)";
-        return "Student (lost in the corridors)";
     }
 }

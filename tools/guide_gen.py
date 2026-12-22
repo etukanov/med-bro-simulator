@@ -2,7 +2,7 @@ import os
 # Generates nl/hospimc/world/Guide.java from the page list below.
 pages = [
 ("Basics", "You are a doctor in training. Go out, gather medical resources and bring them home.\n\nWhatever you carry is **lost when you die** (extraction!). Only resources you study at a **Study Desk** count."),
-("First steps", "1. Craft a **Study Desk**: Book over 5 Planks.\n2. Loot, study, take exams.\n3. Join a hospital: any tier can, after **/medbro hospital invite** from its owner."),
+("First steps", "1. Craft a **Study Desk**: Book over 5 Planks.\n2. Loot, study, take exams.\n3. Join a hospital: any tier can, after a **/medbro hospital invite**."),
 ("Own praktijk", "Only **tier 5** (specialist or huisarts) can open their own praktijk. Craft a **Reception Desk** (3 White Wool / Planks-Bandage-Planks / 3 Planks), place it, **right-click** and say **Yes**."),
 ("Career ladder", "**Tier 0 Aspirant**: start\n**Tier 1 Student**: 100 XP\n**Tier 2 Stagiair**: 350 XP\n**Tier 3 Co-assistent**: 900 XP + own a White Coat\n**Tier 4 ASO / HAIO**: 2000 XP + Training Position\n**Tier 4 ANIOS**: 1500 XP"),
 ("Career ladder 2", "**Tier 5** (4500 XP + RIZIV Number):\n- From ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\n- From HAIO: **Huisarts**\n\nANIOS can still become ASO or HAIO later."),
@@ -43,7 +43,8 @@ pages = [
 ("Burnout", "Every call adds **25** burnout. It fades by **4 per minute** while you're not on a call or wachtdienst.\nFrom **45 / 70 / 90** you get Burnout I / II / III: slower, softer hits.\n\nCure: rest, sleep, or the PAAZ couch."),
 ("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste, and weapon abilities recharge 20% faster.\nA third cup within 5 minutes gives you **the shakes**."),
 ("Your hospital", "Right-click a new Reception Desk to open your praktijk: it is **bound to you** and claims an area. Only you and your members can build there; members get regeneration inside.\n\n**Right-click the desk**: the hospital menu."),
-("Colleagues", "**/medbro hospital invite <player>**: invite (owner).\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>** (owner)\n**/medbro hospital leave**\n**/medbro hospital info**: who works here."),
+("Colleagues", "**/medbro hospital invite <player>**: invite (owner, manager).\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital leave**\n**/medbro hospital info**: who works here."),
+("Hospital roles", "**Hoofdgeneesheer** (owner): everything. Only they hand out roles, fire managers, rename the hospital or move the desk.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites people, fires Artsen.\n**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here.\n\nThe owner picks roles in the **Members** tab."),
 ("Base border", "Click **Show base border** in the desk menu (or type **/medbro border**) to see your base edge as particles for 30 seconds.\nWalking in or out of a base shows a short message; **/medbro messages** turns that off."),
 ("Hospital money", "Everything in the hospital is paid in **euros** from the wallet of whoever clicks, plus items from the desk storage. No hospital XP: the board only cares about money."),
 ("Hospital name", "Rename the desk in an anvil before placing it (free), or click **Rename** in the hospital menu (€150). The tier is the prefix: Kliniek X, UZ X."),

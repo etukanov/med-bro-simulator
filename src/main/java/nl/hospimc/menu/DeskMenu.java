@@ -47,7 +47,7 @@ public class DeskMenu extends ButtonMenu {
     protected void refreshIcons() {
         Hospital.Tier tier = Hospital.tier(owner);
         List<Component> info = new ArrayList<>();
-        info.add(line("Owner: " + Claims.ownerName(owner), ChatFormatting.GRAY));
+        info.add(line("Hoofdgeneesheer: " + Claims.ownerName(owner), ChatFormatting.GRAY));
         info.add(line("Tier: " + tier.prefix + " (" + (tier.ordinal() + 1) + "/" + Hospital.Tier.values().length + ")", ChatFormatting.GRAY));
         info.add(line("Upgrades: " + Rooms.of(owner).size() + "/" + ORDER.length + "   Staff: " + Hospital.staffCount(owner) + "/" + tier.maxStaff, ChatFormatting.GRAY));
         info.add(line("Base area: " + (2 * Claims.radius(owner) + 1) + "×" + (2 * Claims.radius(owner) + 1), ChatFormatting.GRAY));
@@ -56,7 +56,9 @@ public class DeskMenu extends ButtonMenu {
         info.add(line("Upgrades and staff are paid from that storage.", ChatFormatting.DARK_AQUA));
         info.add(line("Everything else is paid in euros, from your wallet.", ChatFormatting.DARK_AQUA));
         info.add(Component.empty());
-        info.add(line("▶ Click to rename the hospital (" + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + ")", ChatFormatting.YELLOW));
+        String rename = Claims.ownerBlocker(viewer(), owner, "rename the hospital");
+        info.add(rename == null ? line("▶ Click to rename the hospital (" + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + ")", ChatFormatting.YELLOW)
+                : line("✖ " + rename, ChatFormatting.RED));
         icons.setItem(0, icon(Items.BOOK, Component.literal("🏥 " + Hospital.name(owner)).withStyle(ChatFormatting.AQUA), info, false));
         for (int i = 0; i < ORDER.length; i++) icons.setItem(SLOT[i], roomIcon(ORDER[i]));
 
@@ -78,7 +80,7 @@ public class DeskMenu extends ButtonMenu {
         }
         icons.setItem(8, icon(Items.NETHER_STAR, Component.literal("⬆ Hospital tier").withStyle(ChatFormatting.LIGHT_PURPLE), up, next == null));
         // second row: three more rooms, then staff
-        icons.setItem(13, RoomMenu.staffIcon(Hospital.Staff.SECURITY, storage, owner));
+        icons.setItem(13, RoomMenu.staffIcon(viewer(), Hospital.Staff.SECURITY, storage, owner));
         List<Component> staffLore = new ArrayList<>();
         for (Hospital.Staff st : Hospital.Staff.values()) {
             if (st.room == null) continue;
@@ -147,6 +149,8 @@ public class DeskMenu extends ButtonMenu {
     @Override
     protected void onButton(int column, ServerPlayer player) {
         if (column == 0) {
+            String why = Claims.ownerBlocker(player, owner, "rename the hospital");
+            if (why != null) { player.sendOverlayMessage(line(why, ChatFormatting.RED)); return; }
             UUID o = owner;
             player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new RenameMenu(id, inv, player, o, pos),
                     Component.literal("Rename " + Hospital.name(owner))));

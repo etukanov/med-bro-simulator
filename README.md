@@ -357,7 +357,7 @@ The tabs:
 * **🩺 Sub-specialty**: the perk grid (see below).
 * **🏥 Hospital**: the hospital upgrades as an upgrade screen, one column per hospital tier, with the tier upgrade on
   top and its rooms below (with their level I/II/III), plus buttons for the shared storage, Security, the border and renaming.
-* **👥 Members**: everyone in your hospital (the owner and the members they invited), with their rank, a (jokey) hospital role,
+* **👥 Members**: everyone in your hospital, with their hospital role (see Hospital roles below), rank,
   sub-specialty, and whether they are online, on a call or on wachtdienst. Offline colleagues show their last known rank.
 
 You can **look** from anywhere, but you **unlock** at a desk: exams, class switches, the PhD and sub-specialties at your
@@ -582,7 +582,7 @@ if they didn't die during the shift.
 ## Your hospital
 
 Opening your own praktijk is for **tier 5** doctors (specialist or huisarts; config `minTierToOpenPraktijk`).
-Every tier can work in a hospital after an invite from its owner (see Members below).
+Every tier can work in a hospital after an invite (see Members below).
 
 Craft a **Reception Desk**: 3 White Wool on top, Planks – Bandage – Planks in the middle, 3 Planks at
 the bottom. Place it and **right-click** it: *"Do you want to open your own praktijk?"* Say yes and the desk is
@@ -590,13 +590,13 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 
 * It claims a square area around the desk, full height. Other players can't break, place or open
   anything inside, unless they're members of your hospital.
-* **Members:** the owner invites colleagues with `/medbro hospital invite <player>` (online; valid 5 minutes); they
-  answer with `/medbro hospital accept` or `decline` (clickable in chat). `/medbro hospital kick <player>` (owner),
+* **Members:** the owner or a Ziekenhuismanager invites colleagues with `/medbro hospital invite <player>` (online; valid 5 minutes); they
+  answer with `/medbro hospital accept` or `decline` (clickable in chat). `/medbro hospital kick <player>` (see the roles),
   `/medbro hospital leave` (members) and `/medbro hospital info` (who works here). One hospital per player.
   Colleagues count as teammates for heals, buffs and area attacks. Old worlds: the owner's vanilla `/team` mates
   became members automatically.
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
-* **Only the owner can break the desk** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
+* **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
@@ -605,13 +605,27 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
   The hospital data belongs to the owner, not the block, so even a lost desk never deletes the hospital: the owner
   right-clicks any new desk and chooses to reopen it there.
 
-**Name it:** rename the desk in an anvil before placing it (free). To rename later, click the hospital
-info icon (top left) in the desk menu: an anvil screen opens where you type the new name, then click the
-result to pay **€150** from your wallet. The tier is
+### Hospital roles
+
+Three roles decide what you may do in the hospital. They are separate from your career rank and give no perks.
+
+| Role | Who | May do |
+|---|---|---|
+| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital and moves the desk |
+| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire staff, invite people, fire Artsen |
+| **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
+
+The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
+`/medbro hospital role <player> manager|arts` (also for offline members). Someone who leaves and comes back starts as Arts.
+If you aren't allowed to do something, the game tells you which role you need. Members from before this update are all Arts.
+
+**Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
+info icon (top left) in the desk menu: an anvil screen opens to type the new name; clicking the
+result pays **€150** from their wallet. The tier is
 always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 
 **Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
-(click it to rename), seven rooms and the tier upgrade. The second row has six more rooms, Security,
+(the owner clicks it to rename), seven rooms and the tier upgrade. The second row has six more rooms, Security,
 the staff overview and the *Show base border* button. The 36 slots below are **shared storage** that every
 member sees; everything is paid from there. It only takes **hospital-upgrade items** (whatever a tier, room, room
 level, staff member or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
@@ -1014,7 +1028,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/medbro instrument`: show the recipes of your class's instruments
 * `/medbro top`: leaderboard
 * `/medbro menu`: open Het Dossier (same as the Y key)
-* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `leave`, `info`: see Your hospital
+* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `leave`, `info`: see Your hospital
 * Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties)
