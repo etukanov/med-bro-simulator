@@ -95,6 +95,9 @@ public final class Hospital {
 
     public static void setServer(MinecraftServer s) { server = s; }
 
+    /** Loads this class at startup. Without it the saved tiers and names aren't registered yet when a world loads, and get dropped. */
+    public static void init() {}
+
     private static <T> Map<UUID, T> get(AttachmentType<Map<UUID, T>> type) {
         if (server == null) return Map.of();
         return server.overworld().getAttachedOrElse(type, Map.of());
