@@ -9,7 +9,7 @@ import net.minecraft.client.KeyMapping;
 import nl.hospimc.HospiMC;
 import nl.hospimc.gear.Gear;
 
-/** Client side of trinkets and backpacks: the backpack key (default B). */
+/** Client side of gear: the backpack key (default B) and the drop lock on Legendary gear. */
 public class GearClient implements ClientModInitializer {
     public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(HospiMC.id("gear"));
     public static KeyMapping BACKPACK_KEY;
@@ -17,6 +17,7 @@ public class GearClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         BACKPACK_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.hospimc.open_backpack", InputConstants.KEY_B, CATEGORY));
+        DropGuard.init();
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (BACKPACK_KEY.consumeClick()) {
                 if (mc.player != null && mc.gui.screen() == null && ClientPlayNetworking.canSend(Gear.OpenBackpack.TYPE)) {

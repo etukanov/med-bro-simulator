@@ -103,7 +103,7 @@ public final class Guide {
             new String[]{"Shields 2", "**Bedpan Buckler** (Rare): 5 Iron + Bandage. Instant block, loud CLANG.\n**Spoed Swing Door** (Epic): 4 Iron Doors, 4 Sterile Steel, Circuit Board. Blocks from the front and sides."},
             new String[]{"Shields 2 (cont.)", "**Full Coverage insurance** (Legendary): 4 Klevertjes, 4 Patient Files, Netherite Ingot. Blocks from every side, never breaks."},
             new String[]{"Ultimates", "Five **Legendary** ultimate weapons, **one per final class**. Very expensive:\n2 Netherite Ingots, 2 RIZIV Numbers, 1 Training Position, 2 Patient Files, plus the weapon's own items."},
-            new String[]{"Ultimates (cont.)", "You **drop them when you die**!"},
+            new String[]{"Ultimates (cont.)", "You **drop them when you die**! Dropping one with **Q** takes two presses."},
             new String[]{"Ultimates 2", "**Huisarts: Prescription Pen** (+Sterile Steel, Ink Sac): fast, +3 from behind, heals you with every hit (lifesteal)."},
             new String[]{"Ultimates 2 (cont.)", "**Surgeon: Amputation Saw** (+Surgical Kit, Bone Block): huge hits, Bleeding II, breaks shields."},
             new String[]{"Ultimates 2 (cont.)", "**Radioloog: MRI Magnet** (+Circuit Board, Lodestone): a piercing pulse that yanks enemies to you."},

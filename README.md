@@ -920,6 +920,11 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 
 Legendary weapons and armor have a gold name.
 
+**Drop lock**: the drop key (**Q**) needs two presses within 2 seconds for anything Legendary and for the Boron &
+Boulpaep, in your hand or with the mouse over it in an inventory. The first press only warns you; holding the key doesn't
+count as a second press. Dragging an item out of the inventory still drops it right away. Turn it off with the big map
+(**M**) > **HUD settings** > **Gear**.
+
 ## Durability and repair
 
 The rarer the gear, the longer it lasts. Only **Legendary** weapons, armor and shields and the **Boron & Boulpaep** never break.
