@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:hospital_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "hospimc:hospital_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hospimc:blocks/hospital_door"
+}

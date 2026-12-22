@@ -3,5 +3,6 @@
 - `guide_gen.py` regenerates `src/main/java/nl/hospimc/world/Guide.java` (the in-game encyclopedia). Edit the page text in it, then run `python3 tools/guide_gen.py`.
 - `specialist_armor.py`, `examiner_armor.py`, `round7_assets.py` painted the armor and block textures (need Pillow; some read vanilla textures from a local folder).
 - `paaz_assets.py` paints the PAAZ couch and the burnout icon (needs Pillow).
+- `door_assets.py` paints the SPOED, hospital and entrance doors and writes their models, recipes, loot tables and tags (needs Pillow).
 - `mod_icon.py` paints the mod icon that launchers show (needs Pillow).
 - The wiki page is built with `python3 wiki/build_wiki.py <folder with README.md>`.

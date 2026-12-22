@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "l": {
+      "sprite": "hospimc:block/entrance_door_single_bottom_l",
+      "force_translucent": true
+    },
+    "r": {
+      "sprite": "hospimc:block/entrance_door_single_bottom_r",
+      "force_translucent": true
+    },
+    "e": "hospimc:block/entrance_door_edge",
+    "particle": "hospimc:block/entrance_door_edge"
+  },
+  "elements": [
+    {
+      "from": [
+        7.25,
+        0,
+        13
+      ],
+      "to": [
+        8.75,
+        16,
+        29
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#r"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#l"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#l"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#l"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#e"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#e"
+        }
+      }
+    }
+  ]
+}

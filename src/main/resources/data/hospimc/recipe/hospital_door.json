@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "GG",
+    "II",
+    "II"
+  ],
+  "result": {
+    "id": "hospimc:hospital_door",
+    "count": 2
+  }
+}
