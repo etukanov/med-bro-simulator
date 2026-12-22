@@ -16,6 +16,9 @@ public final class ModEffects {
     public static final Holder<MobEffect> IMMUNITY =
             Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, HospiMC.id("immunity"), new nl.hospimc.effect.ImmunityEffect());
 
+    public static final Holder<MobEffect> BURNOUT =
+            Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, HospiMC.id("burnout"), new nl.hospimc.effect.BurnoutEffect());
+
     private ModEffects() {}
 
     public static void init() {}

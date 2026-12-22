@@ -50,10 +50,13 @@ public final class ModBlocks {
     public static final Block LECTURE_PODIUM = room("lecture_podium", nl.hospimc.world.Rooms.Room.LECTURE_HALL, MapColor.COLOR_BROWN);
     public static final Block HELIPAD_BEACON = room("helipad_beacon", nl.hospimc.world.Rooms.Room.HELIPAD, MapColor.COLOR_GRAY);
     public static final Block AUTOPSY_TABLE = room("autopsy_table", nl.hospimc.world.Rooms.Room.PATHOLOGY, MapColor.METAL);
+    /** The PAAZ couch: the only room block with a direction, because you can lie on it. */
+    public static final Block PAAZ_COUCH = register("paaz_couch", p -> new nl.hospimc.block.PaazCouchBlock(p, nl.hospimc.world.Rooms.Room.PAAZ),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.5f, 6f).lightLevel(st -> 4).noOcclusion());
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.RoomBlock.Entity> ROOM_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("room"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.RoomBlock.Entity::new,
-                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON, AUTOPSY_TABLE)));
+                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON, AUTOPSY_TABLE, PAAZ_COUCH)));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.DeskBlockEntity> DESK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("reception_desk"),

@@ -32,9 +32,10 @@ import java.util.function.Supplier;
  *   <li>Dienstdoende radioloog (Radiology), at the MRI scanner: reveals each call's mini-boss; call mobs show through walls.</li>
  *   <li>Klinisch bioloog (Lab), at the lab bench: turns 6 Blood Samples into a Casusverslag; lab results on every extraction.</li>
  *   <li>Anatoom-patholoog (Pathology), at the autopsy table: autopsies of members who die on a call recover half their loot.</li>
+ *   <li>Psychiater (PAAZ), at the couch: paid sessions, see {@link Paaz}.</li>
  * </ul>
  * They don't move, can't be hurt, and leave when their department stops working or their block is broken.
- * A hospital has at most one of each (so at most four), however many room blocks or boards it places.
+ * A hospital has at most one of each (so at most five), however many room blocks or boards it places.
  * They are free with the department and don't count against the hospital's staff cap.
  * They move in when their department reaches level II (and its room block works).
  */
@@ -63,7 +64,9 @@ public final class Doctors {
                 "\"Cause of death: greed. You went back for one more Ereloonnota.\"",
                 "\"Knows everything, does everything, but always one day too late.\"",
                 "\"Lunch? Sure, I'll eat right here.\"",
-                "\"Die on a call and I'll get your loot back. Most of it. Some of it.\"");
+                "\"Die on a call and I'll get your loot back. Most of it. Some of it.\""),
+        PSYCHIATER("Psychiater", Rooms.Room.PAAZ, ChatFormatting.LIGHT_PURPLE, () -> ModItems.CONSULTANT_JACKET, () -> ModItems.CONSULTANT_GLASSES,
+                "\"En hoe voelt u zich daarbij?\"");
 
         public final String displayName;
         public final Rooms.Room room;
@@ -220,6 +223,11 @@ public final class Doctors {
                         + " were hemolysed. Here: " + reports + " Casusverslag" + (reports > 1 ? "en" : "") + ".\"");
             }
             case ANATOOM_PATHOLOOG -> say(p, role, role.lines[p.getRandom().nextInt(role.lines.length)]);
+            case PSYCHIATER -> {
+                if (!(p.level().getBlockState(anchor).getBlock() instanceof nl.hospimc.block.RoomBlock couch)) { doc.discard(); return; }
+                couch.openMenu(p, owner, anchor);
+                say(p, role, role.lines[0]);
+            }
         }
     }
 

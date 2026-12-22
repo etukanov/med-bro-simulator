@@ -246,6 +246,8 @@ public final class Calls {
         final net.minecraft.resources.ResourceKey<Level> dim;
         final Set<UUID> party = new LinkedHashSet<>();
         final Set<UUID> extracted = new HashSet<>();
+        /** Who has shown up in the zone: the call counted towards their burnout. */
+        final Set<UUID> showedUp = new HashSet<>();
         final Map<UUID, ServerBossEvent> bars = new HashMap<>();
         Stage stage = Stage.TRAVEL;
         int kills;
@@ -671,6 +673,7 @@ public final class Calls {
         }
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
+        if (a.stage != Stage.EXTRACT) for (ServerPlayer p : inZone) if (a.showedUp.add(p.getUUID())) Burnout.onCallStarted(p);
         switch (a.stage) {
             case TRAVEL -> {
                 if (!inZone.isEmpty()) {
