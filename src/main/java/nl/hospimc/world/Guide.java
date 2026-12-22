@@ -37,14 +37,14 @@ public final class Guide {
             new Object[]{"Trinkets, backpacks", 71},
             new Object[]{"Resources & loot", 75},
             new Object[]{"Patients, coffee", 79},
-            new Object[]{"Your hospital", 81},
-            new Object[]{"Rooms and staff", 99},
-            new Object[]{"Armor", 122},
-            new Object[]{"Crafting", 131},
-            new Object[]{"Nights & wacht", 136},
-            new Object[]{"Hostile mobs", 139},
-            new Object[]{"Pandemic", 141},
-            new Object[]{"PvP and commands", 143}
+            new Object[]{"Your hospital", 83},
+            new Object[]{"Rooms and staff", 101},
+            new Object[]{"Armor", 126},
+            new Object[]{"Crafting", 135},
+            new Object[]{"Nights & wacht", 140},
+            new Object[]{"Hostile mobs", 143},
+            new Object[]{"Pandemic", 145},
+            new Object[]{"PvP and commands", 147}
     };
 
     private static final String[][] PAGES = {
@@ -125,6 +125,8 @@ public final class Guide {
             new String[]{"Where to loot", "Chests in structures (temples, ancient cities, end cities, bastions, trial chambers...), hostile mobs, patients and supply crates."},
             new String[]{"Where to loot (cont.)", "**Supply Crate**: Chest + 2 Bandages + Pill Strip + ECTS. Place and open it."},
             new String[]{"Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."},
+            new String[]{"Burnout", "Every call adds **25** burnout. It fades by **4 per minute** while you're not on a call or wachtdienst.\nFrom **45 / 70 / 90** you get Burnout I / II / III: slower, softer hits."},
+            new String[]{"Burnout (cont.)", "Cure: rest, sleep, or the PAAZ couch."},
             new String[]{"Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste.\nA third cup within 5 minutes gives you **the shakes**."},
             new String[]{"Your hospital", "Right-click a new Reception Desk to open your praktijk: it is **bound to you** and claims an area. Only you and your members can build there; members get regeneration inside."},
             new String[]{"Your hospital (cont.)", "**Right-click the desk**: the hospital menu."},
@@ -149,6 +151,8 @@ public final class Guide {
             new String[]{"Kliniek rooms", "**Cafeteria**: smoker, 2 stairs. Free coffee.\n**Lab**: brewing stand, cauldron. +25% XP, vaccines."},
             new String[]{"Kliniek rooms (cont.)", "**Emergency**: bed, IV drip, bell. More XP on wachtdienst. II: Spoedarts, III: Oranje/Rood/Code Zwart."},
             new String[]{"Kliniek rooms (cont.)", "**Facturation department**: barrel, cartography table. Billing counter (see Shops)."},
+            new String[]{"PAAZ", "Psychiatry, for doctors. After the Waiting Room, from Kliniek. Needs 2 bookshelves, stairs, flower pot.\n**I**: lie on the couch, burnout gone."},
+            new String[]{"PAAZ (cont.)", "**II**: the Psychiater: €50 for a random diagnosis (small buff, 10 min).\n**III**: choose your diagnosis."},
             new String[]{"Regionaal rooms", "**ICU**: 2 beds, IV drip. Respawn in your base buffed.\n**Operating Room**: IV drip, 2 lanterns. Regeneration II at home."},
             new String[]{"Regionaal rooms (cont.)", "**Radiology**: 3 iron blocks, redstone lamp. Intruders glow, you get warned."},
             new String[]{"Netwerk rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health."},

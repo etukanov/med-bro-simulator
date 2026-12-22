@@ -14,8 +14,10 @@ import net.minecraft.world.item.Items;
 import nl.hospimc.block.DeskBlockEntity;
 import nl.hospimc.block.RoomBlock;
 import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Burnout;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
+import nl.hospimc.world.Paaz;
 import nl.hospimc.world.Pandemic;
 import nl.hospimc.world.Rooms;
 import nl.hospimc.world.Rooms.Room;
@@ -115,6 +117,51 @@ public class RoomMenu extends ButtonMenu {
             vac.add(line(Pandemic.active() ? "Click to brew" : "No pandemic right now", Pandemic.active() ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY));
             icons.setItem(6, icon(ModItems.VACCINE, Component.literal("💉 Brew vaccine").withStyle(ChatFormatting.LIGHT_PURPLE), vac, false));
         }
+        if (room == Room.PAAZ) paazIcons();
+    }
+
+    /** PAAZ buttons: the couch, then the session (level II) or one button per diagnosis (level III). */
+    private static final int COUCH = 2, SESSION = 4;
+
+    private void paazIcons() {
+        String why = Paaz.couchBlocker(viewer, owner, pos);
+        icons.setItem(COUCH, icon(ModItems.PAAZ_COUCH, Component.literal("🛋 Lie down").withStyle(why == null ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GRAY), List.of(
+                line("Five seconds of crying clears your burnout. Free.", ChatFormatting.GRAY),
+                line("Your burnout: " + Burnout.statusText(viewer), ChatFormatting.GRAY),
+                Component.empty(),
+                why == null ? line("▶ Click to lie down", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED)), false));
+        boolean choice = Rooms.working(owner, Room.PAAZ) >= 3;
+        String no = Paaz.sessionBlocker(viewer, owner, choice);
+        Component action = no == null ? line("▶ Click for a session (" + nl.hospimc.career.Wallet.format(Paaz.SESSION_EUROS) + ")", ChatFormatting.YELLOW) : line("✖ " + no, ChatFormatting.RED);
+        ChatFormatting color = no == null ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GRAY;
+        if (!choice) {
+            List<Component> lore = new ArrayList<>();
+            lore.add(line("One of these, picked by the Psychiater, for " + Paaz.MINUTES + " minutes:", ChatFormatting.GRAY));
+            for (Paaz.Diagnosis d : Paaz.Diagnosis.values()) lore.add(line("• " + d.displayName + " (" + d.effect + ")", ChatFormatting.GRAY));
+            lore.add(line("Level III lets you choose.", ChatFormatting.DARK_AQUA));
+            lore.add(Component.empty());
+            lore.add(action);
+            icons.setItem(SESSION, icon(Items.WRITABLE_BOOK, Component.literal("📋 Session with the Psychiater").withStyle(color), lore, false));
+            return;
+        }
+        for (Paaz.Diagnosis d : Paaz.Diagnosis.values())
+            icons.setItem(SESSION + d.ordinal(), icon(d.icon(), Component.literal("📋 Second opinion: " + d.displayName).withStyle(color), List.of(
+                    line(d.effect + " (" + Paaz.MINUTES + " minutes)", ChatFormatting.GRAY),
+                    line(d.joke, ChatFormatting.DARK_GRAY),
+                    Component.empty(), action), false));
+    }
+
+    private void paazButton(int column, ServerPlayer player) {
+        if (column == COUCH) {
+            if (Paaz.couchBlocker(player, owner, pos) == null) player.closeContainer();
+            Paaz.lieDown(player, owner, pos);
+            return;
+        }
+        int i = column - SESSION;
+        boolean choice = Rooms.working(owner, Room.PAAZ) >= 3;
+        if (i < 0 || i >= (choice ? Paaz.Diagnosis.values().length : 1)) return;
+        Paaz.session(player, owner, choice ? Paaz.Diagnosis.values()[i] : null);
+        refreshIcons();
     }
 
     private net.minecraft.world.item.ItemStack walletIcon() {
@@ -179,6 +226,7 @@ public class RoomMenu extends ButtonMenu {
 
     @Override
     protected void onButton(int column, ServerPlayer player) {
+        if (room == Room.PAAZ) { paazButton(column, player); return; }
         Container storage = deskStorage();
         if (storage == null) {
             player.sendOverlayMessage(Component.literal("The Reception Desk isn't loaded.").withStyle(ChatFormatting.RED));
