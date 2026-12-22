@@ -1,0 +1,171 @@
+# Med-bro Simulator wiki
+
+A Fabric mod for Minecraft 26.4.1 (Fabric Loader 0.20.1+, Fabric API, Java 25). Everyone on the server needs the mod.
+You start as a lowly *Geneeskunde-aspirant* and fight your way up to specialist, huisarts and finally Professor,
+while you and your friends build a hospital that keeps getting bigger.
+
+## Start here
+
+1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP.
+2. **Bring it home alive.** Whatever you carry is lost when you die, so it only counts once you get back.
+3. **Study it** at a **Study Desk** (1 Book over 5 Planks, table shape). The items turn into career XP.
+4. **Pass your exam.** With enough XP, a boss fight at the Study Desk promotes you to the next class.
+5. **Join or open a hospital.** Your hospital is your base: protection, healing, shops, and the **Spoedbord** where you take **calls** (raids) for euros.
+
+Press **Y** for your career menu, **U** for the hospital menu, **M** for the map. Everyone gets the in-game guide book on their first join (`/medbro guide` for a new one).
+
+## Three kinds of points
+
+| What | What it's for | How you get it |
+|---|---|---|
+| **Career XP** | your rank: unlocks exams and classes. Never spent | study loot at a Study Desk, calls, wachtdienst, night shifts |
+| **Euros (€)** | your hospital: tiers, rooms, room levels, shops, renaming | hand in loot at the Facturation department; call invoices and extraction bonuses |
+| **Minecraft XP** (the green bar) | your gear: repairing it on an anvil and enchanting it in the Lecture Hall | as in vanilla |
+
+Your euros are a bank account: they stay when you die. Huisartsen get a +15% and specialists a +25% **ereloonsupplement** on every hand-in.
+
+## Career
+
+Study XP, then beat the examiner. Exams are **boss fights**: right-click your Study Desk and click the exam in the Class tree. Win within 5 minutes to be promoted; lose and you keep your key items. Promoting never spends your XP.
+
+| Tier | Class | XP | Also needs |
+|---|---|---|---|
+| 0 | Geneeskunde-aspirant | — | — |
+| 1 | Geneeskunde student | 100 | — |
+| 2 | Stagiair | 350 | — |
+| 3 | Co-assistent | 900 | own a White Coat |
+| 4 | ASO, HAIO, or ANIOS (cheap: 1500 XP, no Training Position) | 2000 | Training Position |
+| 5 | Chirurg, Anesthesist, Internist, Radioloog (from ASO) or Huisarts (from HAIO) | 4500 | RIZIV Number |
+| 6 | Staflid (specialists) / Praktijkhouder (huisarts) | 9000 | — |
+| 7 | Diensthoofd / Kringvoorzitter | 16000 | — |
+| 8 | Professor of your branch | 30000 | a Boron & Boulpaep and a PhD |
+
+Training Positions and RIZIV Numbers are rare loot (good structures, rare ★ mobs, calls) and are used up when you pass.
+
+### The five tier 5 classes
+
+| Class | Plays as | Special trick | Full set bonus |
+|---|---|---|---|
+| **Chirurg** | melee damage | precision cuts (crits) and stacking bleeding | +6 hearts, Strength, Haste, every hit bleeds |
+| **Anesthesist** | tank, crowd control | heavy swings slow and weaken | +2 hearts, Resistance, immune to slowness and weakness |
+| **Internist** | sustain | life-steal on every hit, team heals | +3 hearts, Resistance, immune to poison, bleeding, infection |
+| **Radioloog** | ranged damage | piercing X-ray beams; sneak + right-click to see enemies through walls | +6 hearts, Resistance, Night Vision, Speed, stronger beams |
+| **Huisarts** | all-rounder | sneak + right-click switches melee/ranged stance | +8 hearts, Resistance, Speed II, no fall damage, +3 from behind |
+
+{{fig:sets}}
+
+**Sub-specialties.** At tier 5 you pick one perk from your class's list at the Study Desk (**Y** → Sub-specialty), for example NKO (monsters glow) or Cardiologie (+2 hearts). Tier 6 and up get a second one.
+
+**Switching class.** At tier 4 and 5 you can retrain within the same tier from the Study Desk without an exam (costs Patient Files, plus a Training Position at tier 5).
+
+**PhD** (optional, from tier 4): write three papers, survive Reviewer 2 and defend in front of a jury boss. You get "Dr." before your name and +2 hearts, but earn less while enrolled. Professor needs it.
+
+Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor sets and sub-specialties.
+
+## Weapons and armor
+
+**Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work for the right class: anyone else does no damage and can't use the ability. Left click hits, **right click** uses the ability.
+
+- Every weapon has a **rarity**: ★ Common to ★★★★★ Legendary. Each tier 5 class has one Rare, three Epic and one Legendary weapon. The Legendary ones are the ultimates (netherite + RIZIV Numbers), or drop from Code Zwart bosses.
+- **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
+- **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
+- **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the HUD settings).
+- **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.
+- **Boron & Boulpaep 4th edition**: the infamous physiology book. Very rare loot, the best throwable in the game, and it stays in your hand when thrown. A Professor needs one.
+
+Most specialised gear is made from four crafted **components**: Sterile Steel (iron + Pill Strip + coal), Medical Fabric (white wool + Bandage + string), Surgical Kit and Medical Circuit Board. Every recipe is under *Items and recipes*.
+
+## Your hospital
+
+You need a hospital for most of the game: it protects your stuff, heals you, sells things and gives you calls.
+
+- **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
+- **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
+- **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades, hire staff and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
+- **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
+- **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
+
+**Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
+
+| Tier | Cost | Needs a member of rank | New rooms |
+|---|---|---|---|
+| Praktijk | — | 5 (to open) | Pharmacy, Waiting Room |
+| Kliniek | €1.000 + items | — | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall, PAAZ |
+| Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology, Pathology |
+| Ziekenhuisnetwerk | €9.000 + items | 7 | Helipad |
+| UZ | €20.000 + items | 8 (Professor) | the top |
+
+**Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
+
+| Room | What it does |
+|---|---|
+| Pharmacy | bandages and pills into storage; shop for coffee, throwables and medication |
+| Waiting Room | bigger base |
+| Cafeteria | free coffee |
+| Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
+| Emergency Department | needed for real calls: level II modifiers, level III Oranje, Rood and Code Zwart |
+| Facturation department | hand in loot for euros; buy XP items (limited per day) |
+| Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP |
+| PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
+| ICU | respawn in your base with healing buffs |
+| Operating Room | stronger regeneration in your base |
+| Radiology | intruders glow; at II call mobs glow too |
+| Pathology | recovers call loot of members who die on a call |
+| Helipad | a Supply Crate each day when the first member clocks in |
+
+**Staff** (nurse, barista, lab technician, paramedic, security golem) are hired from their room block. A raider who kills the owner inside the base knocks a room down a level.
+
+## Calls (raids)
+
+The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and right-click it.
+
+1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
+2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up.
+3. **Carry the loot home.** *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you, and if you die the loot stays on the ground for anyone.
+4. **Extract** by stepping into your own hospital: you get an extraction bonus.
+
+| Triage | Needs | Danger |
+|---|---|---|
+| Groen | any rank | easy |
+| Geel | Student | medium |
+| Oranje | Co-assistent + Emergency III | hard |
+| Rood | tier 4 + Emergency III | very hard |
+| Code Zwart | tier 5 online + Emergency III | a real structure (mansion, fortress, ancient city…), can drop Legendaries |
+
+**Burnout.** Each call adds burnout; at 45, 70 and 90 you get a bit slower and weaker. It fades by itself between calls; sleep or the PAAZ couch clears it.
+
+**Voorschrift Liggend Vervoer** (paper + klevertje + redstone) takes you home in 10 seconds, but not during a call or while carrying call loot.
+
+## The world
+
+- **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
+- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**, worth euros.
+- **Wachtdienst:** some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
+- **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
+- **Clocking in:** the first visit to your hospital each day.
+- **Days are longer** (15 minutes of daylight); nights are normal.
+- **Medication replaces potions.** Brewing stands are closed; buy pills at the Pharmacy.
+- **Coffee** (2 cocoa beans + sugar + glass bottle): Speed, Haste and faster weapon abilities. A third cup within 5 minutes gives you the shakes.
+- **PvP** is on. Killing a player drops their Patient Files.
+
+## Keys and commands
+
+| Key | Does |
+|---|---|
+| Y | Het Dossier: class tree and sub-specialties |
+| U | hospital menu: upgrades and members |
+| M | big map (also opens the HUD settings) |
+| N | minimap zoom / off |
+| B | open your backpack |
+
+* `/medbro`: your rank, XP, euros, burnout and hospital
+* `/medbro guide`: a new guide book
+* `/medbro instrument`: recipes of your class's instruments
+* `/medbro hospital invite|accept|decline|leave|info`: hospital membership
+* `/medbro border`: show your base's edge
+* `/call`, `/call abandon`: your current call
+* `/medbro top`: leaderboard
+
+## Items and recipes
+
+{{items}}
