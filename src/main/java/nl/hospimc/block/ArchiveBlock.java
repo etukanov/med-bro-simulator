@@ -82,7 +82,7 @@ public class ArchiveBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer p && level.getBlockEntity(pos) instanceof Entity be) {
             if (!mayUse(p, be)) {
-                p.sendOverlayMessage(Component.literal("You are not part of the hospital. The archive is confidential (GDPR!).").withStyle(ChatFormatting.RED));
+                p.sendOverlayMessage(Component.literal(Claims.isMember(p, be.owner) ? MANAGERS_ONLY : "You are not part of the hospital. The archive is confidential (GDPR!).").withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
             level.playSound(null, pos, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.8f, 0.8f);
@@ -92,15 +92,17 @@ public class ArchiveBlock extends Block implements EntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    /** Members of the hospital it's bound to (or an operator, per the config). */
+    private static final String MANAGERS_ONLY = "🔒 Only a Ziekenhuismanager or the Hoofdgeneesheer can use the archive (hospital settings).";
+
+    /** Members of the hospital it's bound to, or only its managers if it's set that way (or an operator, per the config). */
     public static boolean mayUse(ServerPlayer p, Entity be) {
-        return be.owner == null || Claims.isMember(p, be.owner) || HospitalCoreBlock.mayOverride(p);
+        return be.owner == null || nl.hospimc.world.HospitalSettings.mayUseArchive(p, be.owner) || HospitalCoreBlock.mayOverride(p);
     }
 
     /** Called before a break: non-members can't take the archive (even when the base border moved away from it). */
     public static boolean mayBreak(ServerPlayer p, Level level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof Entity be) || mayUse(p, be)) return true;
-        p.sendOverlayMessage(Component.literal("🔒 This archive belongs to " + Claims.baseName(be.owner) + ".").withStyle(ChatFormatting.RED));
+        p.sendOverlayMessage(Component.literal(Claims.isMember(p, be.owner) ? MANAGERS_ONLY : "🔒 This archive belongs to " + Claims.baseName(be.owner) + ".").withStyle(ChatFormatting.RED));
         return false;
     }
 

@@ -337,7 +337,7 @@ The mod has two menus, custom screens in the style of a perk menu: a framed pane
 *Claimed*, *Unclaimed* or *Locked*. Both keys can be rebound under Controls → Med-bro Simulator.
 
 * **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty. The **Settings** button at the top right opens the HUD settings.
-* **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital and 👥 Members.
+* **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital, 👥 Members and ⚙ Settings.
 
 The tabs:
 
@@ -349,6 +349,7 @@ The tabs:
   top and its rooms below (with their level I/II/III), plus buttons for the shared storage, Security, the border and renaming.
 * **👥 Members**: everyone in your hospital, with their hospital role (see Hospital roles below), rank,
   sub-specialty, and whether they are online, on a call or on wachtdienst. Offline colleagues show their last known rank.
+* **⚙ Settings**: the house rules of your hospital (see Hospital settings below).
 
 You can **look** from anywhere, but you **unlock** at a desk: exams, class switches, the PhD and sub-specialties at your
 **Study Desk** (right-clicking it opens the Dossier; the 📚 Study button opens the old study slots), and hospital
@@ -613,7 +614,7 @@ Three roles decide what you may do in the hospital. They are separate from your 
 
 | Role | Who | May do |
 |---|---|---|
-| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, moves the desk and can hand the hospital over |
+| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, changes its settings, moves the desk and can hand the hospital over |
 | **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire staff, invite people, fire Artsen |
 | **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
 
@@ -626,6 +627,19 @@ If you aren't allowed to do something, the game tells you which role you need. M
 Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, staff, storage, archives and members all stay.
 If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
 someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
+
+### Hospital settings
+
+The **⚙ Settings** tab of the hospital menu (U). Everyone who works there can read it, only the Hoofdgeneesheer can change
+it, from anywhere. When a switch changes, everyone in the hospital who is online gets a message.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Hitting colleagues** | not allowed | whether hits, arrows and other normal damage hurt colleagues. Weapon abilities and thrown mod items never do. `pvpEnabled: false` in the config still wins |
+| **Archiefkast** | everyone | or only managers and the Hoofdgeneesheer: an Arts can then neither open nor break it. The desk storage stays open to everyone |
+| **Taking calls** | everyone | or only managers and the Hoofdgeneesheer. An Arts can still come along |
+| **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology warns you anyway |
+| **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
@@ -1013,7 +1027,7 @@ Keys can be changed under Options → Controls → "Med-bro Simulator: map".
 
 ## PvP
 
-PvP is on. Killing a player drops their Patient Files (XP when studied) and, for tier 4+ victims,
+PvP is on, but colleagues can't hurt each other unless their hospital allows it (see Hospital settings). Killing a player drops their Patient Files (XP when studied) and, for tier 4+ victims,
 a 25% chance of a Training Position. Kills are announced in chat.
 
 ## Pandemic finale (admin only)
