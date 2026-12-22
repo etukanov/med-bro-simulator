@@ -230,6 +230,7 @@ public final class Hospital {
         Rooms.forget(owner);
         HospitalSettings.forget(owner);
         Kas.forget(owner);
+        MugRide.forget(server, owner);
         drop(TIERS, owner);
         drop(TIER_IDS, owner);
         drop(NAMES, owner);
