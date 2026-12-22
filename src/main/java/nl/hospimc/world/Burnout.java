@@ -89,6 +89,7 @@ public final class Burnout {
 
     /** One line for /medbro and the PAAZ menu. */
     public static String statusText(ServerPlayer p) {
+        if (!Config.get().burnoutEnabled) return "switched off on this server";
         float v = get(p);
         int s = stage(v);
         String text = (int) Math.ceil(v) + "/" + MAX + (s > 0 ? " (Burnout " + Rooms.roman(s) + ")" : "");
@@ -106,6 +107,10 @@ public final class Burnout {
     }
 
     private static void tickMeter(MinecraftServer server) {
+        if (!Config.get().burnoutEnabled) {   // switched off: wipe what players still had from before
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) if (get(p) > 0) set(p, 0);
+            return;
+        }
         float perSecond = (float) Math.max(0, Config.get().burnoutRecoveryPerMinute) / 60f;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (!p.isAlive()) continue;
