@@ -38,8 +38,8 @@ public final class Guide {
             new Object[]{"Rooms", 58},
             new Object[]{"Storage, euros", 64},
             new Object[]{"Calls", 72},
-            new Object[]{"The world", 78},
-            new Object[]{"Commands", 84}
+            new Object[]{"The world", 80},
+            new Object[]{"Commands", 86}
     };
 
     private static final String[][] PAGES = {
@@ -90,9 +90,9 @@ public final class Guide {
             new String[]{"Your hospital", "Any rank can join one after an invite: **/medbro hospital accept**."},
             new String[]{"Your hospital (cont.)", "**Tier 5** can open one: craft a **Reception Desk** (3 White Wool / Planks-Bandage-Planks / 3 Planks), place it, right-click, **Yes**."},
             new String[]{"Your hospital (cont.)", "Outsiders can't build inside; members get regeneration."},
-            new String[]{"Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites."},
+            new String[]{"Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, invites."},
             new String[]{"Hospital roles (cont.)", "**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here."},
-            new String[]{"Hospital settings", "**U**, **Settings** tab, owner only: hitting colleagues, who may use the **Archiefkast** and take **calls**, intruder alert, **Radiology Dept.** effects on visitors, welcome message."},
+            new String[]{"Hospital settings", "**U**, **Settings** tab, owner only: hitting colleagues, who may use the **Archiefkast** and take **calls**, intruder alert, slowing visitors, welcome message."},
             new String[]{"Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital handover <player>**\n**/medbro hospital leave**"},
             new String[]{"Colleagues (cont.)", "**/medbro hospital info**"},
             new String[]{"Hospital tiers", "Paid in **euros** + items from the desk storage.\n**Praktijk**: start\n**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000, a tier 7 member\n**UZ**: €30.000, a Professor"},
@@ -100,8 +100,8 @@ public final class Guide {
             new String[]{"Hospital kas", "**U**, **Kas** tab: everyone who works here can pay euros in. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out."},
             new String[]{"Rooms", "Buy a room in the hospital menu: you get its **room block**. Place it in your base next to the blocks it needs (right-click it to see what's missing)."},
             new String[]{"Rooms (cont.)", "Rooms level **I → II → III** for euros. II: a department doctor. III: the best feature."},
-            new String[]{"Room list", "**Pharmacy**: free bandages, shop\n**Waiting Room**: bigger base\n**Cafeteria**: free coffee\n**Lab**: more study XP\n**Emergency**: real calls\n**Facturation**: euros"},
-            new String[]{"Room list (cont.)", "**Lecture Hall**: enchanting\n**PAAZ**: burnout cure"},
+            new String[]{"Room list", "**Pharmacy**: free bandages, shop, healing\n**Waiting Room**: bigger base\n**Cafeteria**: free coffee\n**Lab**: more study XP\n**Emergency**: real calls"},
+            new String[]{"Room list (cont.)", "**Facturation**: euros\n**Lecture Hall**: enchanting\n**PAAZ**: burnout cure"},
             new String[]{"Room list 2", "From Regionaal:\n**ICU**: respawn buffed\n**Operating Room**: better regen\n**Radiology Dept.**: intruders glow\n**Pathology**: saves loot of members who die on calls"},
             new String[]{"Room list 2 (cont.)", "Netwerk: **Helipad**: a supply crate a day"},
             new String[]{"Storage", "The **desk storage** only takes upgrade materials. For everything else, build an **Archiefkast** (180 slots, members only)."},
@@ -114,6 +114,8 @@ public final class Guide {
             new String[]{"Bijscholing", "Lecture Hall **II+**: right-click the podium, pick your mod gear and a course. Costs euros + Minecraft XP levels. The only way to enchant mod gear."},
             new String[]{"Calls", "Craft a **Spoedbord**, place it in your hospital, right-click it.\n1. Pick a call; colleagues within 16 blocks come."},
             new String[]{"Calls (cont.)", "2. Follow the smoke, kill patients, then the **mini-boss**. More colleagues, more patients.\n3. Carry the loot **home** and step inside to extract."},
+            new String[]{"Helpers", "With 1 or 2 of you? Hire one each at the **Spoedbord**, for one call.\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
+            new String[]{"Helpers (cont.)", "They die: euros gone. A third colleague joins: euros back."},
             new String[]{"Call loot", "**Ereloonnota**: euros, filed when you're home.\n**Casusverslag**: study for 40 XP.\nDie and the loot stays on the ground. Ambulance chasers hunt you on the way back."},
             new String[]{"Triage", "**Groen**: anyone\n**Geel**: Student\n**Oranje**: Co-assistent\n**Rood**: tier 4\n**Code Zwart**: a real structure, a tier 5 online.\nOranje needs **Emergency II**, Rood and Code Zwart **III**."},
             new String[]{"Burnout", "Every call adds burnout. At **45 / 70 / 90** you get a bit slower and weaker.\nIt fades by itself between calls; sleep or the **PAAZ** couch clears it."},

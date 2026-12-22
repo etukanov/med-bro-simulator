@@ -24,7 +24,7 @@ import java.util.UUID;
 
 /**
  * The Reception Desk's shared storage (4 rows). The top row has a button back to the hospital upgrade screen.
- * Only hospital-upgrade items go in (whatever a tier, room, room level, staff member or the vaccine brew costs, plus room
+ * Only hospital-upgrade items go in (whatever a tier, room, room level or the vaccine brew costs, plus room
  * blocks). Deliveries (coffee, supply crates, call loot) still land here; players just can't put other stuff back.
  * For everything else there's the Centraal Archief.
  */
@@ -43,7 +43,7 @@ public class StorageMenu extends ButtonMenu {
                 List.of(line("Back to the hospital upgrades.", ChatFormatting.GRAY)), false));
         icons.setItem(4, icon(Items.CHEST, Component.literal("📦 " + Hospital.name(owner)).withStyle(ChatFormatting.AQUA),
                 List.of(line("Shared storage for every member.", ChatFormatting.GRAY),
-                        line("Upgrades and staff are paid from it.", ChatFormatting.GRAY),
+                        line("Upgrades are paid from it.", ChatFormatting.GRAY),
                         line("Only hospital-upgrade items fit in here.", ChatFormatting.GOLD),
                         line("Rooms, coffee and supply crates are delivered here.", ChatFormatting.GRAY),
                         line("Your cobblestone goes in an Archiefkast.", ChatFormatting.DARK_GRAY)), false));
@@ -69,12 +69,11 @@ public class StorageMenu extends ButtonMenu {
 
     private static Set<Item> upgradeItems;
 
-    /** Items some hospital upgrade costs (tiers, rooms and their levels, staff, the vaccine brew), and the room blocks. */
+    /** Items some hospital upgrade costs (tiers, rooms and their levels, the vaccine brew), and the room blocks. */
     public static boolean isUpgradeItem(ItemStack stack) {
         if (upgradeItems == null) {
             Set<Item> s = new HashSet<>();
             for (Hospital.Tier t : Hospital.Tier.values()) for (Rooms.Cost c : t.costs) s.add(c.item().get());
-            for (Hospital.Staff st : Hospital.Staff.values()) for (Rooms.Cost c : st.costs) s.add(c.item().get());
             for (Rooms.Room r : Rooms.Room.values()) {
                 for (Rooms.Cost c : r.costs) s.add(c.item().get());
                 s.add(r.block().asItem());

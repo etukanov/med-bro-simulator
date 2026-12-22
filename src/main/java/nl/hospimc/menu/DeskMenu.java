@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Reception desk menu: top row = hospital info, upgrade tree, tier upgrade and security; the 5 rows below = shared storage. */
+/** Reception desk menu: top row = hospital info, upgrade tree and tier upgrade; the 5 rows below = shared storage. */
 public class DeskMenu extends ButtonMenu {
     private static final Room[] ORDER = {Room.PHARMACY, Room.WAITING_ROOM, Room.CAFETERIA, Room.LAB, Room.EMERGENCY, Room.ICU, Room.OPERATING_ROOM, Room.RADIOLOGY, Room.LECTURE_HALL, Room.HELIPAD, Room.FACTURATIE, Room.PATHOLOGY, Room.PAAZ};
     /** Menu slot of each room in ORDER: 1-7 in the top row, 9-12, 16 and 17 in the second row. */
@@ -49,11 +49,11 @@ public class DeskMenu extends ButtonMenu {
         List<Component> info = new ArrayList<>();
         info.add(line("Hoofdgeneesheer: " + Claims.ownerName(owner), ChatFormatting.GRAY));
         info.add(line("Tier: " + tier.prefix + " (" + (tier.ordinal() + 1) + "/" + Hospital.Tier.values().length + ")", ChatFormatting.GRAY));
-        info.add(line("Upgrades: " + Rooms.of(owner).size() + "/" + ORDER.length + "   Staff: " + Hospital.staffCount(owner) + "/" + tier.maxStaff, ChatFormatting.GRAY));
+        info.add(line("Upgrades: " + Rooms.of(owner).size() + "/" + ORDER.length, ChatFormatting.GRAY));
         info.add(line("Base area: " + (2 * Claims.radius(owner) + 1) + "×" + (2 * Claims.radius(owner) + 1), ChatFormatting.GRAY));
         info.add(Component.empty());
         info.add(line("The rows below are shared storage for every member.", ChatFormatting.DARK_AQUA));
-        info.add(line("Upgrades and staff are paid from that storage.", ChatFormatting.DARK_AQUA));
+        info.add(line("Upgrades are paid from that storage.", ChatFormatting.DARK_AQUA));
         info.add(line("Euros come from the hospital kas (" + nl.hospimc.career.Wallet.format(nl.hospimc.world.Kas.balance(owner)) + "), then your wallet.", ChatFormatting.DARK_AQUA));
         info.add(Component.empty());
         String rename = Claims.ownerBlocker(viewer(), owner, "rename the hospital");
@@ -70,7 +70,7 @@ public class DeskMenu extends ButtonMenu {
             String why = Hospital.upgradeBlocker(owner, storage);
             if (why == null) why = Hospital.upgradeBlocker(viewer(), owner, storage);
             up.add(line("Next: " + next.prefix + " " + Hospital.baseName(owner), ChatFormatting.GRAY));
-            up.add(line("+" + (next.extraRadius - tier.extraRadius) + " blocks base radius, " + next.maxStaff + " staff"
+            up.add(line("+" + (next.extraRadius - tier.extraRadius) + " blocks base radius"
                     + (next == Hospital.Tier.UZ ? ", +10% study XP and a second Code Zwart call a day" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP and the Helipad"
                     : ", unlocks new upgrades and room levels"), ChatFormatting.GRAY));
             if (next.minRankTier > 0) up.add(line("Needs a member of rank tier " + next.minRankTier, Hospital.topMemberTier(owner, null) >= next.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
@@ -79,16 +79,6 @@ public class DeskMenu extends ButtonMenu {
             up.add(why == null ? line("▶ Click to upgrade", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         }
         icons.setItem(8, icon(Items.NETHER_STAR, Component.literal("⬆ Hospital tier").withStyle(ChatFormatting.LIGHT_PURPLE), up, next == null));
-        // second row: three more rooms, then staff
-        icons.setItem(13, RoomMenu.staffIcon(viewer(), Hospital.Staff.SECURITY, storage, owner));
-        List<Component> staffLore = new ArrayList<>();
-        for (Hospital.Staff st : Hospital.Staff.values()) {
-            if (st.room == null) continue;
-            boolean hired = Hospital.hasStaff(owner, st);
-            staffLore.add(line((hired ? "✔ " : "○ ") + st.displayName + ": " + st.perk, hired ? ChatFormatting.GREEN : ChatFormatting.GRAY));
-            if (!hired) staffLore.add(line("    hire at the " + st.room.displayName + " room block", ChatFormatting.DARK_AQUA));
-        }
-        icons.setItem(14, icon(Items.EMERALD, Component.literal("👥 Staff (" + Hospital.staffCount(owner) + "/" + tier.maxStaff + ")").withStyle(ChatFormatting.AQUA), staffLore, false));
         int r = Claims.radius(owner);
         icons.setItem(15, icon(Items.SPYGLASS, Component.literal("📏 Show base border").withStyle(ChatFormatting.AQUA),
                 List.of(line("Base: " + (2 * r + 1) + "×" + (2 * r + 1) + " blocks (radius " + r + ")", ChatFormatting.GRAY),
@@ -166,7 +156,6 @@ public class DeskMenu extends ButtonMenu {
             } else Rooms.build(player, owner, r, storage);
         } else if (column == 8) Hospital.upgrade(player, owner, storage);
         else if (column == 15) { player.closeContainer(); nl.hospimc.world.Border.show(player, owner); }
-        else if (column == 13) Hospital.hire(player, owner, Hospital.Staff.SECURITY, storage, (net.minecraft.server.level.ServerLevel) player.level(), pos.above());
     }
 
     @Override

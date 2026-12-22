@@ -80,7 +80,7 @@ public final class ThemedMobs {
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!entity.entityTags().contains(RARE) || !(entity.level() instanceof ServerLevel level)) return;
-            if (!(source.getEntity() instanceof ServerPlayer)) return;
+            if (nl.hospimc.helper.Helpers.killer(source, entity) == null) return;
             var r = level.getRandom();
             Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.PATIENT_FILE, 1 + r.nextInt(2)));
             float roll = r.nextFloat();

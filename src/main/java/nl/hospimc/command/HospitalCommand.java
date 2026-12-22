@@ -272,7 +272,7 @@ public final class HospitalCommand {
         List<Component> lines = new ArrayList<>(List.of(
                 Component.literal(name + " becomes the Hoofdgeneesheer of " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD),
                 Component.literal("You stay on as Ziekenhuismanager. Only " + name + " can give it back.").withStyle(ChatFormatting.RED),
-                Component.literal("Tier, rooms, staff, storage, the kas and members all stay.")));
+                Component.literal("Tier, rooms, storage, the kas and members all stay.")));
         lines.addAll(rankNote(p.level().getServer(), who, name));
         Dossier.ask(p, ModItems.RECEPTION_DESK, "You sure you want to hand your hospital over to " + name + "?", lines, "Hand over the keys", false, () -> {
             String now = handOverBlocker(p, who, name);
@@ -305,7 +305,7 @@ public final class HospitalCommand {
         List<Component> lines = new ArrayList<>(List.of(
                 Component.literal(to.name() + " becomes the Hoofdgeneesheer of " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD),
                 Component.literal(from.name() + " stays on as Ziekenhuismanager.").withStyle(ChatFormatting.RED),
-                Component.literal("Tier, rooms, staff, storage, the kas and members all stay.")));
+                Component.literal("Tier, rooms, storage, the kas and members all stay.")));
         if (Claims.role(h, to.id()) == null) lines.add(Component.literal(to.name() + " doesn't work there yet, and joins right away."));
         lines.addAll(rankNote(server, to.id(), to.name()));
         Dossier.ask(op, ModItems.RECEPTION_DESK, "You sure you want to give " + from.name() + "'s hospital to " + to.name() + "?", lines, "Hand it over", false, yes);
