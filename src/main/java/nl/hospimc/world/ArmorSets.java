@@ -109,6 +109,21 @@ public final class ArmorSets {
                 && p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HOSPITAL_CLOGS);
     }
 
+    /** The full set a player wears, for the HUD. bonus is a few words; the item tooltip has the whole story. */
+    public record Worn(Item icon, String name, String bonus) {}
+
+    /** The full set p wears right now, or null. */
+    public static Worn worn(ServerPlayer p) {
+        if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Chirurg set", "+6 hearts, bleeding hits");
+        if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Consultant set", "+3 hearts, no poison/bleed");
+        if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 hearts, no fall damage");
+        if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+2 hearts, no slow/weakness");
+        if (wearsAll(p, radiology())) return new Worn(ModItems.LEAD_APRON, "Lead apron set", "+6 hearts, X-ray +3 damage");
+        if (wearsAll(p, scrubs())) return new Worn(ModItems.SCRUB_TOP, "Scrubs set", "XP items fly to you");
+        if (wearsCoatSet(p)) return new Worn(ModItems.WHITE_COAT, "White coat set", "+10% study XP");
+        return null;
+    }
+
     public static void tick(MinecraftServer s) {
         int t = s.getTickCount();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {

@@ -940,13 +940,18 @@ public final class Calls {
         return p != null && Career.rank(p).branch() == nl.hospimc.career.Rank.HUISARTS;
     }
 
+    /** The extraction bonus for p, before the ereloonsupplement. */
+    private static int extractBase(ServerPlayer p, Active a) {
+        int base = a.offer.triage.extractEuros * (100 + a.offer.rewardPct()) / 100;
+        return isHuisarts(p) ? base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100 : base;
+    }
+
     /** Home safe: the loot counts now. */
     private static void extract(ServerPlayer p, Active a) {
         a.extracted.add(p.getUUID());
         int notas = cashNotas(p);
-        int base = a.offer.triage.extractEuros * (100 + a.offer.rewardPct()) / 100;
+        int base = extractBase(p, a);
         boolean huisbezoek = isHuisarts(p);
-        if (huisbezoek) base = base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100;
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
         int labLevel = Rooms.working(a.hospital, Rooms.Room.LAB);
@@ -1026,6 +1031,11 @@ public final class Calls {
     private static void updateBars(Active a) {
         for (ServerPlayer p : partyOnline(a)) {
             if (a.extracted.contains(p.getUUID())) continue;
+            if (nl.hospimc.hud.HudSync.replacesCallBar(p)) {   // their own HUD has the call tracker
+                ServerBossEvent old = a.bars.remove(p.getUUID());
+                if (old != null) old.removeAllPlayers();
+                continue;
+            }
             ServerBossEvent bar = a.bars.computeIfAbsent(p.getUUID(), id -> new ServerBossEvent(UUID.randomUUID(), Component.empty(),
                     a.offer.triage.bar, BossEvent.BossBarOverlay.PROGRESS));
             String text;
@@ -1055,6 +1065,39 @@ public final class Calls {
             bar.setProgress(progress);
             if (!bar.getPlayers().contains(p)) bar.addPlayer(p);
         }
+    }
+
+    /** The call p is on, for the call tracker on their HUD; null when they aren't on one (or are home already). */
+    public static nl.hospimc.hud.HudState.Call hudCall(ServerPlayer p) {
+        Active a = null;
+        for (Active c : CALLS.values()) if (c.party.contains(p.getUUID()) && !c.extracted.contains(p.getUUID())) a = c;
+        if (a == null) return null;
+        net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
+        String title = a.offer.dungeon != null ? "Code Zwart: " + a.offer.dungeon.displayName : a.offer.triage.displayName + ": " + a.offer.modifier.displayName;
+        String dim = a.dim.identifier().toString(), arrived = "In the zone", objective;
+        BlockPos to = a.zone;
+        int radius = a.radius(), done = 0, goal = 0;
+        switch (a.stage) {
+            case TRAVEL -> objective = "Go to the address";
+            case FIGHT -> {
+                objective = "Treat patients";
+                goal = a.killsNeeded();
+                done = Math.min(a.kills, goal);
+            }
+            case BOSS -> objective = "Defeat " + a.bossSpec().name;
+            default -> {
+                objective = "Bring the loot home";
+                GlobalPos core = Claims.coreOf(a.hospital);
+                dim = core == null ? "" : core.dimension().identifier().toString();
+                if (core != null) to = core.pos();
+                radius = 8;   // you're off the call the moment you step onto your own grounds
+                arrived = "Home";
+            }
+        }
+        long endsAt = a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0;
+        int invoices = Career.countItem(p, ModItems.ERELOONNOTA), worth = invoices * NOTA_EUROS, bonus = extractBase(p, a);
+        return new nl.hospimc.hud.HudState.Call(title, rgb == null ? 0xFFFFFF : rgb.getValue(), objective, done, goal, dim, to.getX(), to.getZ(), radius, arrived,
+                endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus));
     }
 
     private static String zoneText(ServerPlayer p, Active a) {
