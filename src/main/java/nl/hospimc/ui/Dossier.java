@@ -25,6 +25,7 @@ import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
+import nl.hospimc.world.HospitalSettings;
 import nl.hospimc.world.Role;
 import nl.hospimc.world.Rooms;
 import nl.hospimc.world.Rooms.Room;
@@ -38,7 +39,7 @@ import java.util.UUID;
 /**
  * The mod's two menus, both drawn by PanelScreen:
  * "Het Dossier" (the med-bro menu: key Y, or a Study Desk) with the class tree and sub-specialty tabs, and the
- * hospital menu (key U, or the Reception Desk / Receptionist) with the hospital upgrades and members tabs.
+ * hospital menu (key U, or the Reception Desk / Receptionist) with the hospital upgrades, members and settings tabs.
  * Anyone can look anywhere, but things are only unlocked at the right desk: exams, class switches and sub-specialties at your Study Desk, hospital upgrades
  * at your Reception Desk. The server builds every page; the client (PanelScreen) only draws it.
  */
@@ -242,6 +243,7 @@ public final class Dossier {
             case "hospital" -> hospitalPage(p, s);
             case "members" -> membersPage(p, s);
             case "invites" -> invitesPage(p, s);
+            case "settings" -> settingsPage(p, s);
             default -> s.tab.startsWith("member:") ? memberPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
@@ -413,6 +415,15 @@ public final class Dossier {
                 });
                 return;
             }
+            case "setting" -> {
+                for (HospitalSettings.Switch sw : HospitalSettings.Switch.values()) if (sw.name().equals(arg)) HospitalSettings.flip(p, s.hospital, sw);
+            }
+            case "welcome" -> {
+                String why = s.hospital == null ? "You don't work in a hospital." : HospitalSettings.blocker(p, s.hospital);
+                if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.WelcomeMenu(id, inv, s.hospital), Component.literal("Welcome message")));
+                return;
+            }
             case "handover" -> {
                 UUID who = uuid(arg);
                 if (who != null) nl.hospimc.command.HospitalCommand.askHandOver(p, who, Claims.playerName(who), () -> refresh(p, s));
@@ -480,7 +491,8 @@ public final class Dossier {
                 new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")));
         return List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
-                new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")));
+                new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")),
+                new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings")));
     }
 
     private static Component title() {
@@ -1029,6 +1041,50 @@ public final class Dossier {
         buttons.add(new PanelData.Button("kick:" + who, t("👋 Fire"), true, List.of(t("Remove " + name + " from the hospital.", ChatFormatting.RED))));
         return new PanelData("member", hospitalTitle(owner), t("🪪 " + name, ChatFormatting.AQUA).append(t("  ·  " + theirs.displayName + (rank == null ? "" : "  ·  " + rank.displayName))),
                 t(boss ? "A role is about running the hospital. It doesn't change their rank or class." : "As Ziekenhuismanager you can fire Artsen."), 2, 50, tabs(s), tiles, List.of(), buttons, false);
+    }
+
+    // ───────────────────────────── settings ─────────────────────────────
+
+    /** The house rules: everyone who works here can read them, only the Hoofdgeneesheer changes them. */
+    private static PanelData settingsPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null) {
+            PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No house rules"),
+                    t("You don't work in a hospital yet, so you make your own rules. Enjoy it."), t("Freelance"), GRAY, false, false, "", List.of());
+            return new PanelData("settings", hospitalTitle(null), t("No hospital, no settings."), t("Get invited by an owner (any tier), or open your own praktijk from tier 5 (specialist or huisarts)."),
+                    1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
+        }
+        String why = HospitalSettings.blocker(p, owner);
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        switchTile(tiles, owner, why, HospitalSettings.Switch.HIT_COLLEAGUES, Items.IRON_SWORD, "Can colleagues hurt each other?", "● Allowed", "○ Not allowed",
+                "Allowed: normal hits and arrows hurt colleagues.", "Weapon abilities and thrown items never do.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.ARCHIVE_MANAGERS, ModItems.ARCHIEFKAST, "Who can open and move it?", "● Managers only", "○ Everyone",
+                "Managers only: Artsen can't open or break it.", "The desk storage stays open to everyone.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.CALLS_MANAGERS, ModItems.PAGER, "Who can start a call?", "● Managers only", "○ Everyone",
+                "Managers only: Artsen can't start one at the Spoedbord.", "They can always come along.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.INTRUDER_ALERT, Items.BELL, "Message when an outsider walks in", "● On", "○ Off",
+                "On: everyone who works here gets a message, at most once a minute per visitor.", "A working Radiology always warns you, also when this is off.");
+        String welcome = HospitalSettings.welcome(owner);
+        List<Component> tip = new ArrayList<>(List.of(t("Welcome message", ChatFormatting.AQUA), t("Visitors get this in chat when they walk in.", ChatFormatting.GRAY)));
+        if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));
+        tip.add(Component.empty());
+        tip.add(why == null ? t("▶ Click to change the text", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
+        tiles.add(new PanelData.Tile(tiles.size() % 3, tiles.size() / 3, stack(Items.OAK_SIGN), t("Welcome message"),
+                t(welcome.isEmpty() ? "Greet your visitors, or don't." : "“" + welcome + "”"), t(welcome.isEmpty() ? "○ None" : "● On"),
+                welcome.isEmpty() ? GRAY : GREEN, !welcome.isEmpty(), false, why == null ? "!welcome" : "", tip));
+        return new PanelData("settings", hospitalTitle(owner), t("⚙ House rules of " + Hospital.name(owner), ChatFormatting.AQUA),
+                t(why == null ? "Click a setting to change it. Everyone who works here gets told." : why), 3, 58, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
+    private static void switchTile(List<PanelData.Tile> tiles, UUID owner, String why, HospitalSettings.Switch sw, Item icon, String question, String on, String off, String... explain) {
+        boolean now = HospitalSettings.on(owner, sw);
+        List<Component> tip = new ArrayList<>();
+        tip.add(t(sw.displayName, ChatFormatting.AQUA));
+        for (String line : explain) tip.add(t(line, ChatFormatting.GRAY));
+        tip.add(Component.empty());
+        tip.add(why == null ? t("▶ Click to change to: " + (now ? off : on).substring(2), ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
+        tiles.add(new PanelData.Tile(tiles.size() % 3, tiles.size() / 3, stack(icon), t(sw.displayName), t(question), t(now ? on : off),
+                now ? GREEN : GRAY, now, false, why == null ? "setting:" + sw.name() : "", tip));
     }
 
     /** The owner's and managers' list of online players to invite. */

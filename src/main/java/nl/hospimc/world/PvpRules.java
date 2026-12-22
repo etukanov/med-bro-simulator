@@ -111,6 +111,12 @@ public final class PvpRules {
                 nl.hospimc.item.Weapons.PrescriptionPad.prescribe(rl, doc, victim);
                 return false;
             }
+            // Colleagues can't hurt each other (swords, fists, arrows, TNT...), unless their hospital allows it in its settings.
+            if (victim instanceof ServerPlayer mate && source.getEntity() instanceof ServerPlayer hitter && HospitalSettings.protectedColleagues(hitter, mate)) {
+                if (source.getDirectEntity() == hitter) hitter.sendOverlayMessage(Component.literal("🤝 " + mate.getPlainTextName()
+                        + " is a colleague. Take it up with HR (or the hospital settings).").withStyle(ChatFormatting.YELLOW));
+                return false;
+            }
             if (!(source.getEntity() instanceof ServerPlayer attacker) || source.getDirectEntity() != attacker) return true;
             ItemStack held = attacker.getMainHandItem();
             if (held.getItem() instanceof MedicalWeapon w && !w.canUse(attacker)) {

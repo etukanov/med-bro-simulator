@@ -280,6 +280,7 @@ public final class Hospital {
         for (ServerLevel level : server.getAllLevels()) Doctors.removeAll(level, owner);
         Claims.forget(owner);
         Rooms.forget(owner);
+        HospitalSettings.forget(owner);
         drop(TIERS, owner);
         drop(TIER_IDS, owner);
         drop(NAMES, owner);

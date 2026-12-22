@@ -420,6 +420,8 @@ public final class Calls {
         if (h == null || Claims.coreOf(h) == null) return "You need a hospital first. Get invited to one (any tier), or open your own praktijk from tier 5 (specialist or huisarts).";
         if (!h.equals(Claims.ownerAt(p.level(), p.blockPosition()))) return "Calls are taken from a Spoedbord inside your own hospital.";
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
+        if (HospitalSettings.on(h, HospitalSettings.Switch.CALLS_MANAGERS) && !Claims.manages(h, p.getUUID()))
+            return "Only a Ziekenhuismanager or the Hoofdgeneesheer takes calls here (hospital settings). You can still come along.";
         if (CALLS.containsKey(h)) return "Your hospital is already on a call. Finish it (or /call abandon) first.";
         if (o.dungeon != null && Career.rank(p).tier < DUNGEON_RANK_TIER) return "Code Zwart: only a huisarts or specialist can lead a structure call.";
         if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Expand the "

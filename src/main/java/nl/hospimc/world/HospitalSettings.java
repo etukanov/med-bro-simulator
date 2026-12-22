@@ -1,0 +1,134 @@
+package nl.hospimc.world;
+
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.StringUtil;
+import nl.hospimc.HospiMC;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * House rules of one hospital: the Settings tab of the hospital menu. Everyone who works there can read them, only the
+ * Hoofdgeneesheer changes them. Only what differs from the default is saved, so every switch must be off by default.
+ */
+public final class HospitalSettings {
+    /** An on/off house rule. on and off say what it means, in a message to the whole hospital. */
+    public enum Switch {
+        HIT_COLLEAGUES("Hitting colleagues", "Colleagues can hit each other now. HR has left the building.", "Colleagues can't hit each other any more."),
+        ARCHIVE_MANAGERS("Archiefkast", "The Archiefkast is now for managers and the Hoofdgeneesheer only.", "Everyone can use the Archiefkast again."),
+        CALLS_MANAGERS("Taking calls", "Only managers and the Hoofdgeneesheer can take calls now.", "Everyone can take calls again."),
+        INTRUDER_ALERT("Intruder alert", "Intruder alert is on: you get a message when an outsider walks in.", "Intruder alert is off.");
+
+        public final String displayName, on, off;
+
+        Switch(String displayName, String on, String off) {
+            this.displayName = displayName;
+            this.on = on;
+            this.off = off;
+        }
+    }
+
+    /** As long as an anvil lets you type. */
+    public static final int WELCOME_MAX = 50;
+    private static final String WELCOME = "welcome";
+
+    /** Hospital id → setting → value: a Switch name → "on", or "welcome" → the text. */
+    private static final Codec<Map<UUID, Map<String, String>>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.unboundedMap(Codec.STRING, Codec.STRING));
+    public static final AttachmentType<Map<UUID, Map<String, String>>> DATA = AttachmentRegistry.create(
+            HospiMC.id("hospital_settings"), b -> b.persistent(CODEC).initializer(Map::of));
+
+    private static MinecraftServer server;
+
+    private HospitalSettings() {}
+
+    /** Makes sure the attachment type is registered. */
+    public static void init() {}
+
+    public static void setServer(MinecraftServer s) { server = s; }
+
+    private static Map<UUID, Map<String, String>> all() {
+        return server == null ? Map.of() : server.overworld().getAttachedOrElse(DATA, Map.of());
+    }
+
+    private static void put(UUID hospital, String key, String value) {
+        Map<String, String> mine = new HashMap<>(all().getOrDefault(hospital, Map.of()));
+        if (value == null) mine.remove(key);
+        else mine.put(key, value);
+        Map<UUID, Map<String, String>> m = new HashMap<>(all());
+        if (mine.isEmpty()) m.remove(hospital);
+        else m.put(hospital, Map.copyOf(mine));
+        server.overworld().setAttached(DATA, Map.copyOf(m));
+    }
+
+    public static boolean on(UUID hospital, Switch s) {
+        return hospital != null && all().getOrDefault(hospital, Map.of()).containsKey(s.name());
+    }
+
+    /** What visitors read when they walk in, or "" for nothing. */
+    public static String welcome(UUID hospital) {
+        return hospital == null ? "" : all().getOrDefault(hospital, Map.of()).getOrDefault(WELCOME, "");
+    }
+
+    /** Text as it will be saved: no color codes or control characters, and not too long. */
+    public static String clean(String text) {
+        String s = StringUtil.filterText(text == null ? "" : text).strip();
+        return s.length() <= WELCOME_MAX ? s : s.substring(0, WELCOME_MAX).strip();
+    }
+
+    /** Why p may not change the settings, or null if they may. */
+    public static String blocker(ServerPlayer p, UUID hospital) {
+        return Claims.ownerBlocker(p, hospital, "change the hospital settings");
+    }
+
+    /** Flips a switch and tells everyone who works there. Returns false (and says why) if p may not. */
+    public static boolean flip(ServerPlayer p, UUID hospital, Switch s) {
+        if (refused(p, hospital)) return false;
+        boolean now = !on(hospital, s);
+        put(hospital, s.name(), now ? "on" : null);
+        tellMembers(hospital, Component.literal("⚙ " + (now ? s.on : s.off)).withStyle(ChatFormatting.AQUA));
+        return true;
+    }
+
+    /** Sets the welcome message; empty turns it off. */
+    public static boolean setWelcome(ServerPlayer p, UUID hospital, String text) {
+        if (refused(p, hospital)) return false;
+        String s = clean(text);
+        put(hospital, WELCOME, s.isEmpty() ? null : s);
+        p.sendSystemMessage(Component.literal(s.isEmpty() ? "⚙ Visitors don't get a welcome message any more." : "⚙ Visitors now read: “" + s + "”").withStyle(ChatFormatting.AQUA));
+        return true;
+    }
+
+    private static boolean refused(ServerPlayer p, UUID hospital) {
+        String why = hospital == null || !Claims.exists(hospital) ? "That hospital is gone." : blocker(p, hospital);
+        if (why != null) p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+        return why != null;
+    }
+
+    static void tellMembers(UUID hospital, Component msg) {
+        for (ServerPlayer m : server.getPlayerList().getPlayers()) if (Claims.isMember(m, hospital)) m.sendSystemMessage(msg);
+    }
+
+    /** May this player use the hospital's Archiefkast? */
+    public static boolean mayUseArchive(ServerPlayer p, UUID hospital) {
+        return Claims.isMember(p, hospital) && (!on(hospital, Switch.ARCHIVE_MANAGERS) || Claims.manages(hospital, p.getUUID()));
+    }
+
+    /** Two colleagues whose hospital doesn't let them hurt each other. */
+    public static boolean protectedColleagues(ServerPlayer a, ServerPlayer b) {
+        return Claims.colleagues(a.getUUID(), b.getUUID()) && !on(Claims.hospitalOf(a), Switch.HIT_COLLEAGUES);
+    }
+
+    /** The hospital is gone for good. */
+    static void forget(UUID hospital) {
+        Map<UUID, Map<String, String>> m = new HashMap<>(all());
+        if (m.remove(hospital) != null) server.overworld().setAttached(DATA, Map.copyOf(m));
+    }
+}
