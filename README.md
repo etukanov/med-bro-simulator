@@ -474,6 +474,9 @@ The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbor
 3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
    enough, then the **mini-boss** turns up.
    Patients on a call don't burn in daylight.
+   **Bigger team, more patients:** every colleague in the zone after the first adds 30% (Rood: 20 alone, 26 with two, 44 with
+   five). The patients don't get tougher. Whoever leaves the zone, dies or disconnects stops counting after a minute; patients
+   you already treated keep counting. Players from other hospitals never count.
 4. **Bring it home.** Everything a call pays is loot on the floor that you have to carry. Die and it lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
@@ -492,8 +495,12 @@ RIZIV Number. Extracting pays an **extraction bonus** in euros.
 | Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×2.4 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
 | Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×3.5 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
 
-Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra team
-member, armor toughness, and from Oranje up permanent Resistance I.
+Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
+colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
+
+**One hospital per place.** Two hospitals never get the same or overlapping call zones. If another hospital is already on a call in
+the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
+stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),

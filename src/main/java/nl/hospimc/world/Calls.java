@@ -83,6 +83,10 @@ public final class Calls {
     public static final int ZONE_RADIUS = 40, DUNGEON_RADIUS = 64;
     private static final int FIGHT_TIME_LIMIT = 20 * 60 * 20;       // 20 minutes once the fight starts
     private static final int OFFLINE_LIMIT = 20 * 60 * 5;           // everybody gone for 5 minutes = call over
+    /** Every colleague in the zone after the first brings this many percent more patients (the patients themselves stay the same). */
+    public static final int EXTRA_PATIENTS_PCT = 30;
+    private static final int AWAY_LIMIT = 20 * 60;                  // out of the zone for a minute = your share of the patients goes
+    private static final int ZONE_GAP = 48;                         // blocks between the zones of two running calls, so patients don't mix
     private static final int OFFER_COUNT = 3;
     public static final int NOTA_EUROS = 15;
 
@@ -249,6 +253,8 @@ public final class Calls {
         /** Who has shown up in the zone: the call counted towards their burnout. */
         final Set<UUID> showedUp = new HashSet<>();
         final Map<UUID, ServerBossEvent> bars = new HashMap<>();
+        /** The team that sets the number of patients: when each colleague was last in the zone (game time). */
+        final Map<UUID, Long> lastInZone = new HashMap<>();
         Stage stage = Stage.TRAVEL;
         int kills;
         long fightStart;
@@ -270,7 +276,16 @@ public final class Calls {
         int timeLimit() { return offer.dungeon == null ? FIGHT_TIME_LIMIT : FIGHT_TIME_LIMIT * 3 / 2; }
 
         int killsNeeded() {
-            return offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? offer.triage.kills * 3 / 2 : offer.triage.kills;
+            int solo = offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? offer.triage.kills * 3 / 2 : offer.triage.kills;
+            return Math.round(solo * (100 + EXTRA_PATIENTS_PCT * (teamSize() - 1)) / 100f);
+        }
+
+        int teamSize() { return Math.max(1, lastInZone.size()); }
+
+        /** Colleagues count from the moment they are in the zone until they have been gone for {@link #AWAY_LIMIT}. */
+        void updateTeam(List<ServerPlayer> inZone, long now) {
+            for (ServerPlayer p : inZone) if (Claims.isMember(p, hospital)) lastInZone.put(p.getUUID(), now);
+            lastInZone.values().removeIf(seen -> now - seen > AWAY_LIMIT);
         }
 
         Boss bossSpec() {
@@ -428,7 +443,9 @@ public final class Calls {
         BlockPos core = Claims.coreOf(h).pos();
         BlockPos zone = o.dungeon == null ? pickZone(level, core, o) : findDungeon(core, o.dungeon);
         if (zone == null) {
-            p.sendOverlayMessage(Component.literal(o.dungeon == null ? "Dispatch couldn't find the address (only ocean out there?). Try another call."
+            boolean taken = o.dungeon != null && nearestStructure(core, o.dungeon) != null;
+            p.sendOverlayMessage(Component.literal(o.dungeon == null ? "Dispatch couldn't find a free address (only ocean out there?). Try another call."
+                    : taken ? "Another hospital is already on a call at the " + o.dungeon.where + ", and there's no other one nearby. Try again later."
                     : "Dispatch couldn't find a " + o.dungeon.where + " anywhere near. Try another call.").withStyle(ChatFormatting.RED));
             return false;
         }
@@ -453,15 +470,49 @@ public final class Calls {
         return true;
     }
 
-    /** The nearest structure of this dungeon's kind, in its dimension (Nether: measured from your hospital / 8; End: from the main island). */
+    /** True if a zone at pos would overlap (or nearly touch) the zone of a call that is already running. */
+    private static boolean overlapsCall(net.minecraft.resources.ResourceKey<Level> dim, BlockPos pos, int radius) {
+        for (Active a : CALLS.values()) {
+            double dx = a.zone.getX() - pos.getX(), dz = a.zone.getZ() - pos.getZ(), apart = a.radius() + radius + ZONE_GAP;
+            if (a.dim == dim && dx * dx + dz * dz < apart * apart) return true;
+        }
+        return false;
+    }
+
+    /** Where the search for a structure starts (Nether: your hospital / 8; End: the main island). */
+    private static BlockPos searchStart(BlockPos core, Dungeon d) {
+        return d.dimension == Level.NETHER ? new BlockPos(core.getX() / 8, 64, core.getZ() / 8)
+                : d.dimension == Level.END ? new BlockPos(0, 64, 0) : core;
+    }
+
+    private static BlockPos nearestStructure(BlockPos core, Dungeon d) {
+        ServerLevel level = server.getLevel(d.dimension);
+        return level == null ? null : structureNear(level, searchStart(core, d), d);
+    }
+
+    private static BlockPos structureNear(ServerLevel level, BlockPos from, Dungeon d) {
+        var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(d.structure);
+        return holder.isEmpty() ? null : level.findNearestMapStructure(net.minecraft.core.HolderSet.direct(holder.get()), from, 100, false);
+    }
+
+    /**
+     * The nearest structure of this dungeon's kind where no other hospital is on a call. The game only finds the nearest one,
+     * so when that one is taken we search again from points around it, ever further away. Null if there is none nearby.
+     */
     private static BlockPos findDungeon(BlockPos core, Dungeon d) {
         ServerLevel level = server.getLevel(d.dimension);
-        if (level == null) return null;
-        BlockPos from = d.dimension == Level.NETHER ? new BlockPos(core.getX() / 8, 64, core.getZ() / 8)
-                : d.dimension == Level.END ? new BlockPos(0, 64, 0) : core;
-        var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(d.structure);
-        if (holder.isEmpty()) return null;
-        BlockPos found = level.findNearestMapStructure(net.minecraft.core.HolderSet.direct(holder.get()), from, 100, false);
+        BlockPos nearest = nearestStructure(core, d);
+        if (nearest == null) return null;
+        BlockPos found = overlapsCall(d.dimension, nearest, DUNGEON_RADIUS) ? null : nearest;
+        for (int ring : new int[]{600, 1500, 3000}) {
+            if (found != null) break;
+            for (int i = 0; i < 8; i++) {
+                double angle = i * Math.PI / 4;
+                BlockPos other = structureNear(level, nearest.offset((int) (Math.cos(angle) * ring), 0, (int) (Math.sin(angle) * ring)), d);
+                if (other == null || overlapsCall(d.dimension, other, DUNGEON_RADIUS)) continue;
+                if (found == null || other.distSqr(nearest) < found.distSqr(nearest)) found = other;
+            }
+        }
         if (found == null) return null;
         // Structure starts are given at y 0: use the surface for the smoke (ancient cities: deep down, so take the player's floor later).
         if (d == Dungeon.PSYCHIATRIE) return new BlockPos(found.getX(), -40, found.getZ());
@@ -479,6 +530,7 @@ public final class Calls {
             int x = core.getX() + (int) Math.round(-Math.sin(angle) * dist);
             int z = core.getZ() + (int) Math.round(Math.cos(angle) * dist);
             if (Claims.ownerAt(level, new BlockPos(x, 0, z)) != null) continue;   // not in somebody's base
+            if (overlapsCall(Level.OVERWORLD, new BlockPos(x, 0, z), ZONE_RADIUS)) continue;   // nor on another hospital's call
             level.getChunk(x >> 4, z >> 4);
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
             if (!level.getBlockState(top.below()).getFluidState().isEmpty() || top.getY() <= level.getMinY() + 1) continue;
@@ -684,6 +736,11 @@ public final class Calls {
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
         if (a.stage != Stage.EXTRACT) for (ServerPlayer p : inZone) if (a.showedUp.add(p.getUUID())) Burnout.onCallStarted(p);
+        int before = a.killsNeeded();
+        a.updateTeam(inZone, now);
+        if (a.stage == Stage.FIGHT && a.killsNeeded() != before) {
+            for (ServerPlayer p : online) p.sendOverlayMessage(Component.literal("👥 Team of " + a.teamSize() + ": " + a.killsNeeded() + " patients to treat").withStyle(ChatFormatting.AQUA));
+        }
         switch (a.stage) {
             case TRAVEL -> {
                 if (!inZone.isEmpty()) {
@@ -694,8 +751,10 @@ public final class Calls {
             }
             case FIGHT -> {
                 zoneEffects(a, inZone);
-                if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.isEmpty() ? online.getFirst() : inZone.getFirst());
-                else if (!inZone.isEmpty()) waves(level, a, inZone);
+                if (!inZone.isEmpty()) {   // the mini-boss waits for somebody to come back too
+                    if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.getFirst());
+                    else waves(level, a, inZone);
+                }
                 if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The patients went to the hospital across the street.", ChatFormatting.RED);
             }
             case BOSS -> {
@@ -717,7 +776,7 @@ public final class Calls {
 
     /** Within the zone's radius, horizontally (structures are tall, ancient cities deep), in the zone's dimension. */
     private static boolean inZone(ServerPlayer p, Active a) {
-        if (p.level().dimension() != a.dim || p.isSpectator()) return false;
+        if (p.level().dimension() != a.dim || p.isSpectator() || !p.isAlive()) return false;
         double dx = p.getX() - a.zone.getX() - 0.5, dz = p.getZ() - a.zone.getZ() - 0.5;
         return dx * dx + dz * dz < a.radius() * a.radius();
     }
@@ -833,7 +892,8 @@ public final class Calls {
         Boss spec = a.bossSpec();
         BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : spotNear(level, near.blockPosition(), 5, 10);
         if (pos == null) pos = near.blockPosition();
-        double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (1 + 0.25 * Math.max(0, partyOnline(a).size() - 1));
+        long team = partyOnline(a).stream().filter(p -> inZone(p, a) && Claims.isMember(p, a.hospital)).count();
+        double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (1 + 0.25 * Math.max(0, team - 1));
         Mob boss = Spawning.spawn(level, spec.type.get(), pos, spec.name, hp, TAG);
         if (boss == null) return;
         if (boss instanceof Zombie z) z.setBaby(false);
@@ -1059,7 +1119,7 @@ public final class Calls {
                     progress = 1f;
                 }
                 case FIGHT -> {
-                    text = "🚨 Patients treated: " + a.kills + "/" + a.killsNeeded() + (inZone(p, a) ? "" : " — get back to the zone! " + zoneText(p, a));
+                    text = "🚨 Patients treated: " + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + (inZone(p, a) ? "" : " — get back to the zone! " + zoneText(p, a));
                     progress = Math.min(1f, a.kills / (float) a.killsNeeded());
                 }
                 case BOSS -> {
@@ -1151,7 +1211,7 @@ public final class Calls {
         if (a == null) return null;
         String where = switch (a.stage) {
             case TRAVEL -> "on the way, " + zoneText(p, a);
-            case FIGHT -> a.kills + "/" + a.killsNeeded() + " patients treated";
+            case FIGHT -> Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + " patients treated";
             case BOSS -> "fighting " + a.bossSpec().name;
             case EXTRACT -> a.extracted.contains(p.getUUID()) ? "you're home; waiting for the rest" : "bring the loot home";
         };
