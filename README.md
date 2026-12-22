@@ -118,7 +118,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 ## Instruments (class weapons)
 
-Instruments are unbreakable and only work for the right classes: without the qualification, neither the hit (left click) nor the ability (right click, either hand) works, in creative mode too (`creativeIgnoresQualification` in the config turns that back on for creative).
+Instruments wear out with use (one point per hit and per ability; the Legendary ones never break, see [Durability and repair](#durability-and-repair)) and only work for the right classes: without the qualification, neither the hit (left click) nor the ability (right click, either hand) works, in creative mode too (`creativeIgnoresQualification` in the config turns that back on for creative).
 **You craft every instrument yourself**; nothing is handed out on promotion (only the Exam Pencil comes in the
 starter kit, so a new player can fight from minute one). Anyone can craft any instrument, so you can prepare the
 next one before your exam or craft one for a teammate, but it only works for its class. When you are promoted, chat
@@ -235,10 +235,10 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 
 | Shield | Tier | Recipe | Blocks | Durability |
 |---|---|---|---|---|
-| Clipboard | ★ Common | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 150 |
+| Clipboard | ★ Common | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 200 |
 | Lead X-ray Shield | ★★ Uncommon | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
-| Bedpan Buckler | ★★★ Rare | Iron–_–Iron / Iron–Bandage–Iron / _–Iron–_ | everything in front; raises almost instantly, with a loud CLANG | 350 |
-| Spoed Swing Door | ★★★★ Epic | Sterile Steel–Iron Door–Sterile Steel / Iron Door–Circuit Board–Iron Door / Sterile Steel–Iron Door–Sterile Steel | everything from the front and the sides; axes stun it only half as long | 900 |
+| Bedpan Buckler | ★★★ Rare | Iron–_–Iron / Iron–Bandage–Iron / _–Iron–_ | everything in front; raises almost instantly, with a loud CLANG | 800 |
+| Spoed Swing Door | ★★★★ Epic | Sterile Steel–Iron Door–Sterile Steel / Iron Door–Circuit Board–Iron Door / Sterile Steel–Iron Door–Sterile Steel | everything from the front and the sides; axes stun it only half as long | 1200 |
 | Hospitalisation Insurance (Full Coverage) | ★★★★★ Legendary | Klevertje–Patient File–Klevertje / Patient File–Netherite Ingot–Patient File / Klevertje–Patient File–Klevertje | everything from every side; unbreakable, and axes can't stun it | ∞ |
 
 All are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
@@ -835,6 +835,24 @@ piece on, it pops back into their inventory.
 | Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +3 damage |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
+**Armor tiers:** Hoodie, Jeans, Scrubs and Patient Gown are Common; the White Coat set and the Surgical pieces Uncommon; the Reinforced Coat
+Rare; and the five specialist and huisarts sets **Legendary**, so they never break.
+
+### Odd pieces (no set, anyone can wear them)
+
+One small bonus each. A full class set is still better, but these fill the gaps until you have one.
+
+| Piece | Tier | Slot | Armor | Bonus | How to get it |
+|---|---|---|---|---|---|
+| Neusmasker | ★ Common | head | 1 | none, it is worn under the nose | String–Paper–String |
+| Festival First-Aid Wellies | ★★ Uncommon | feet | 2 | walk faster through water | Leather–Bandage–Leather / Mud–_–Mud |
+| Steunkousen | ★★ Uncommon | legs | 4 | +5% movement speed | White Wool–String–White Wool / Bandage–_–Bandage twice |
+| Halskraag | ★★★ Rare | head | 2 (+1 toughness) | 30% less knockback | 3 Medical Fabric / Iron–Sterile Steel–Iron |
+| Heupbeschermer | ★★★★ Epic | legs | 6 (+2 toughness) | half fall damage | loot only |
+| Leftover Covid Suit | ★★★★ Epic | chest | 7 (+2 toughness) | immune to infection | loot only |
+
+Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better tiers on harder calls), and 12% of supply crates hold one.
+
 * Each specialist set has its own look: the surgeon in a teal gown with loupes, head lamp, mask, blue gloves and a few blood stains; the internist in a navy pinstripe suit with a red tie, glasses and a stethoscope; the Huisarts in a tweed flat cap, mustard cardigan with elbow patches, corduroys and hiking boots with red laces.
 * Each class wears only its own set: Chirurg the surgeon set, Internist the medicine consultant set, Huisarts the Huisarts set, Anesthesist the anesthesia set (ceil-blue scrubs, a loud purple bouffant cap, a mask and lime crocs) and Radioloog the lead apron set (with a radiation sign, lead glasses and fluffy darkroom slippers).
 * Specialist recipes use the diamond armor shapes with the set's item in the middle (helmet `DXD/D D`,
@@ -853,7 +871,7 @@ afterwards. A used copy still sells for €1 at the billing counter.
 
 ## Weapon tiers
 
-Every weapon shows its tier at the top of its tooltip:
+Every weapon and armor piece shows its tier at the top of its tooltip (armor tiers are under [Armor](#armor)):
 
 | Tier | Weapons |
 |---|---|
@@ -863,7 +881,35 @@ Every weapon shows its tier at the top of its tooltip:
 | ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad, Boron & Boulpaep |
 | ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne) |
 
-Legendary weapons have a gold name.
+Legendary weapons and armor have a gold name.
+
+## Durability and repair
+
+The rarer the gear, the longer it lasts. Only **Legendary** weapons, armor and shields and the **Boron & Boulpaep** never break.
+
+| Tier | Weapon | Armor (helmet / chest / legs / boots) | Shield |
+|---|---|---|---|
+| ★ Common | 250 | 165 / 240 / 225 / 195 | 200 |
+| ★★ Uncommon | 500 | 275 / 400 / 375 / 325 | 500 |
+| ★★★ Rare | 1000 | 440 / 640 / 600 / 520 | 800 |
+| ★★★★ Epic | 2000 | 660 / 960 / 900 / 780 | 1200 |
+| ★★★★★ Legendary | never breaks | never breaks | never breaks |
+
+A weapon loses one point per hit and one per right-click ability. Everything that can break is repaired on an **anvil** for Minecraft
+XP levels, a quarter per item, and its tooltip shows the durability and what to repair it with:
+
+| Gear | Repair with |
+|---|---|
+| Common and Uncommon weapons | Iron Ingot |
+| Rare and Epic weapons, Lead X-ray Shield | Sterile Steel |
+| Clipboard | Planks |
+| Bedpan Buckler, Spoed Swing Door | Iron Ingot |
+| Hoodie, Jeans, Patient Gown | White, Gray or Blue Wool |
+| Scrubs | Light Blue Wool |
+| Name Badge, White Coat, Hospital Clogs | White Wool |
+| Surgical Cap, Gown, Drapes, Clogs | Cyan Wool |
+| Reinforced Coat, Halskraag, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
+| Neusmasker, Festival First-Aid Wellies, Steunkousen | Bandage |
 
 ## Rank HUD
 
