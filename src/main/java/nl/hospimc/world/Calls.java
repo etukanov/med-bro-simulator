@@ -414,13 +414,33 @@ public final class Calls {
 
     /** Every running call, for the minimap. */
     public static List<MapCall> mapCalls() {
-        List<MapCall> out = new ArrayList<>();
-        for (Active a : CALLS.values()) {
-            net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
-            String label = a.offer.dungeon != null ? a.offer.dungeon.displayName + " (Code Zwart)" : a.offer.triage.displayName + " call: " + a.offer.modifier.displayName;
-            out.add(new MapCall(a.hospital, label, a.zone, a.dim, a.radius(), rgb == null ? 0xFFFFFF : rgb.getValue(), a.stage, Set.copyOf(a.party)));
-        }
-        return out;
+        return CALLS.values().stream().map(Calls::toMap).toList();
+    }
+
+    /** This hospital's running call, or null. */
+    public static MapCall mapCall(UUID hospital) {
+        Active a = CALLS.get(hospital);
+        return a == null ? null : toMap(a);
+    }
+
+    private static MapCall toMap(Active a) {
+        net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
+        String label = a.offer.dungeon != null ? a.offer.dungeon.displayName + " (Code Zwart)" : a.offer.triage.displayName + " call: " + a.offer.modifier.displayName;
+        return new MapCall(a.hospital, label, a.zone, a.dim, a.radius(), rgb == null ? 0xFFFFFF : rgb.getValue(), a.stage, Set.copyOf(a.party));
+    }
+
+    /** True while this hospital is on a Code Zwart. */
+    public static boolean isZwart(UUID hospital) {
+        Active a = CALLS.get(hospital);
+        return a != null && a.offer.triage == Triage.ZWART;
+    }
+
+    /** These colleagues ride along to the call: they are on it from now on, and so are the helpers they booked. */
+    static void board(UUID hospital, List<ServerPlayer> riders) {
+        Active a = CALLS.get(hospital);
+        if (a == null) return;
+        for (ServerPlayer p : riders) if (a.party.add(p.getUUID())) p.sendSystemMessage(Component.literal("📟 You joined your hospital's call.").withStyle(ChatFormatting.AQUA));
+        startHelpers(a);
     }
 
     /** Why p can't take this call right now, or null. */
@@ -475,6 +495,8 @@ public final class Calls {
                     .withStyle(ChatFormatting.AQUA));
             m.sendSystemMessage(Component.literal("Everything you earn out there is loot you must carry home. Die, and it's on the floor for whoever finds it.")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+            if (a.dim == Level.OVERWORLD) m.sendSystemMessage(Component.literal("🚑 Not in the mood to walk? Call the MUG at the Spoedbord ("
+                    + Wallet.format(MugRide.price(h, MugRide.Ride.MUG)) + " for the whole team).").withStyle(ChatFormatting.AQUA));
             title(m, Component.literal(o.dungeon == null ? "🚑 " + o.triage.displayName.toUpperCase(java.util.Locale.ROOT) + " CALL" : "☠ CODE ZWART").withStyle(o.triage.color),
                     Component.literal(o.twist()).withStyle(ChatFormatting.GRAY));
         }

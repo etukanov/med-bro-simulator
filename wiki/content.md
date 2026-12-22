@@ -117,7 +117,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Operating Room | stronger regeneration in your base |
 | Radiology Dept. | intruders glow; at II call mobs glow too |
 | Pathology | recovers call loot of members who die on a call |
-| Helipad | a Supply Crate each day when the first member clocks in |
+| Helipad | a Supply Crate each day when the first member clocks in; level III: a free helicopter ride to a call once a day |
 
 A raider who kills the owner inside the base knocks a room down a level.
 
@@ -130,7 +130,9 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 3. **Carry the loot home.** *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
-**Alone or with two?** Hire a helper for your next call at the bottom of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
+**Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
+
+**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether or the End, and there's no ride back.
 
 | Triage | Needs | Danger |
 |---|---|---|

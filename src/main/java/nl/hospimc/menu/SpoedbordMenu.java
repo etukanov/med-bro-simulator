@@ -18,30 +18,33 @@ import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
+import nl.hospimc.world.MugRide;
+import nl.hospimc.world.MugRide.Ride;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Spoedbord menu: how calls work, today's calls and the running call (click to abandon); below them, the helpers you can hire. */
+/** Spoedbord menu: how calls work, today's calls and the running call (click to abandon); below them, the helpers you can hire and the rides to a call. */
 public class SpoedbordMenu extends ButtonMenu {
     private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
     private static final int HELPER_INFO = 9;
     private static final int[] HELPER_COLS = {11, 13, 15};
+    private static final int RIDE_INFO = 18, MUG = 20, HELICOPTER = 24;
     private final ServerPlayer viewer;
     private boolean confirmAbandon;
 
     public SpoedbordMenu(int id, Inventory inv, ServerPlayer viewer, BlockPos pos) {
-        super(MenuType.GENERIC_9x2, id, inv, new SimpleContainer(0), 2, 0, 2, pos, ModBlocks.SPOEDBORD);
+        super(MenuType.GENERIC_9x3, id, inv, new SimpleContainer(0), 3, 0, 3, pos, ModBlocks.SPOEDBORD);
         this.viewer = viewer;
         refreshIcons();
     }
 
     @Override
     protected void refreshIcons() {
-        for (int i = 0; i < 18; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
+        for (int i = 0; i < 27; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
         List<Component> how = new ArrayList<>();
-        how.add(line("1. Take a call. 2. Drive to the smoke.", ChatFormatting.GRAY));
+        how.add(line("1. Take a call. 2. Walk or ride to the smoke.", ChatFormatting.GRAY));
         how.add(line("3. Treat the patients, beat the mini-boss.", ChatFormatting.GRAY));
         how.add(line("4. Carry the loot home alive.", ChatFormatting.GRAY));
         how.add(Component.empty());
@@ -95,6 +98,36 @@ public class SpoedbordMenu extends ButtonMenu {
                 line("Only for teams of 1 or 2. If a third colleague shows up,", ChatFormatting.GOLD),
                 line("helpers go home and you get your euros back.", ChatFormatting.GOLD)), false));
         for (HelperType t : HelperType.values()) icons.setItem(HELPER_COLS[t.ordinal()], helperIcon(t));
+        icons.setItem(RIDE_INFO, icon(Items.MAP, Component.literal("🚨 Ride to the call").withStyle(ChatFormatting.AQUA), List.of(
+                line("Don't feel like walking? Take a call, then call a ride.", ChatFormatting.GRAY),
+                line("It leaves after " + MugRide.WAIT_TICKS / 20 + " seconds with every colleague within " + MugRide.NEAR + " blocks,", ChatFormatting.GRAY),
+                line("helpers too. Sneak or walk away to stay here.", ChatFormatting.GRAY),
+                line("It stops just outside the zone.", ChatFormatting.GRAY),
+                Component.empty(),
+                line("Get hit while you wait and you miss it.", ChatFormatting.GOLD),
+                line("No ride back: you carry the loot home on foot.", ChatFormatting.RED)), false));
+        icons.setItem(MUG, rideIcon(Ride.MUG));
+        icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
+    }
+
+    private ItemStack rideIcon(Ride r) {
+        boolean mug = r == Ride.MUG, called = MugRide.called(viewer, r);
+        String why = called ? null : MugRide.blocker(viewer, r);
+        List<Component> lore = new ArrayList<>();
+        if (mug) {
+            lore.add(line("Lights on, siren on, seatbelts optional.", ChatFormatting.GRAY));
+            lore.add(line("Price: " + Wallet.format(MugRide.PRICE) + ", Code Zwart " + Wallet.format(MugRide.PRICE_ZWART), ChatFormatting.GOLD));
+            lore.add(line("Once for the whole team, from the wallet of whoever calls it", ChatFormatting.GOLD));
+        } else {
+            lore.add(line("The pilot was bored anyway.", ChatFormatting.GRAY));
+            lore.add(line("Free, one flight per in-game day for your hospital", ChatFormatting.GOLD));
+        }
+        lore.add(Component.empty());
+        lore.add(called ? line("✔ On its way. Click to cancel (nothing paid yet)", ChatFormatting.GREEN)
+                : why == null ? line("▶ Click to call it" + (mug ? " (" + Wallet.format(MugRide.price(Claims.hospitalOf(viewer), r)) + ")" : ""), ChatFormatting.YELLOW)
+                : line("✖ " + why, ChatFormatting.RED));
+        return icon(mug ? Items.MINECART : Items.END_ROD, Component.literal(mug ? "🚑 MUG" : "🚁 MUG helicopter")
+                .withStyle(why == null ? ChatFormatting.YELLOW : ChatFormatting.GRAY), lore, why == null);
     }
 
     private ItemStack helperIcon(HelperType t) {
@@ -169,9 +202,14 @@ public class SpoedbordMenu extends ButtonMenu {
             Helpers.toggle(player, t);
             return;
         }
+        if (column == MUG || column == HELICOPTER) {
+            if (MugRide.toggle(player, column == MUG ? Ride.MUG : Ride.HELICOPTER, pos)) player.closeContainer();
+            return;
+        }
         List<Calls.Offer> offers = Calls.offers(h);
         for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) if (OFFER_COLS[i] == column) {
-            if (Calls.take(player, offers.get(i))) player.closeContainer();
+            // The menu stays open for a ride, unless this call can't be reached by one.
+            if (Calls.take(player, offers.get(i)) && Calls.mapCall(h).dim() != player.level().dimension()) player.closeContainer();
             return;
         }
     }
