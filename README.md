@@ -593,7 +593,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
   whole storage inside. Place it somewhere else and the same hospital reopens there: tier, rooms and their levels,
   staff, name and storage all come along. (Move your room blocks inside the new border afterwards.)
-  The hospital data belongs to the owner, not the block, so even a lost desk never deletes the hospital: the owner
+  The hospital data isn't stored in the block, so even a lost desk never deletes the hospital: the owner
   right-clicks any new desk and chooses to reopen it there.
 
 ### Hospital roles
@@ -602,13 +602,20 @@ Three roles decide what you may do in the hospital. They are separate from your 
 
 | Role | Who | May do |
 |---|---|---|
-| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital and moves the desk |
+| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, moves the desk and can hand the hospital over |
 | **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire staff, invite people, fire Artsen |
 | **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
 
 The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
 `/medbro hospital role <player> manager|arts` (also for offline members). Someone who leaves and comes back starts as Arts.
 If you aren't allowed to do something, the game tells you which role you need. Members from before this update are all Arts.
+
+**Handing over the hospital:** the owner clicks a colleague in the **👥 Members** tab and picks **🔑 Hand over**, or uses
+`/medbro hospital handover <player>` (also for offline members). After an "are you sure?" the colleague is the new
+Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, staff, storage, archives and members all stay.
+If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
+someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
+Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
 info icon (top left) in the desk menu: an anvil screen opens to type the new name; clicking the
@@ -1022,10 +1029,11 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/medbro instrument`: show the recipes of your class's instruments
 * `/medbro top`: leaderboard
 * `/medbro menu`: open Het Dossier (same as the Y key)
-* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `leave`, `info`: see Your hospital
+* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `handover`, `leave`, `info`: see Your hospital
 * Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
-  `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties)
+  `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
+  `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
 
 ## Config
