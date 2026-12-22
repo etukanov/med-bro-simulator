@@ -39,12 +39,12 @@ public final class Guide {
             new Object[]{"Patients, coffee", 79},
             new Object[]{"Your hospital", 83},
             new Object[]{"Rooms and staff", 101},
-            new Object[]{"Armor", 126},
-            new Object[]{"Crafting", 135},
-            new Object[]{"Nights & wacht", 140},
-            new Object[]{"Hostile mobs", 143},
-            new Object[]{"Pandemic", 145},
-            new Object[]{"PvP and commands", 147}
+            new Object[]{"Armor", 128},
+            new Object[]{"Crafting", 137},
+            new Object[]{"Nights & wacht", 142},
+            new Object[]{"Hostile mobs", 145},
+            new Object[]{"Pandemic", 147},
+            new Object[]{"PvP and commands", 149}
     };
 
     private static final String[][] PAGES = {
@@ -151,12 +151,14 @@ public final class Guide {
             new String[]{"Kliniek rooms", "**Cafeteria**: smoker, 2 stairs. Free coffee.\n**Lab**: brewing stand, cauldron. +25% XP, vaccines."},
             new String[]{"Kliniek rooms (cont.)", "**Emergency**: bed, IV drip, bell. More XP on wachtdienst. II: Spoedarts, III: Oranje/Rood/Code Zwart."},
             new String[]{"Kliniek rooms (cont.)", "**Facturation department**: barrel, cartography table. Billing counter (see Shops)."},
+            new String[]{"Kliniek rooms (cont.)", "**Lecture Hall**: 8 stairs, lectern. +10% study XP. II and III: Bijscholing."},
             new String[]{"PAAZ", "Psychiatry, for doctors. After the Waiting Room, from Kliniek. Needs 2 bookshelves, stairs, flower pot.\n**I**: lie on the couch, burnout gone."},
             new String[]{"PAAZ (cont.)", "**II**: the Psychiater: €50 for a random diagnosis (small buff, 10 min).\n**III**: choose your diagnosis."},
             new String[]{"Regionaal rooms", "**ICU**: 2 beds, IV drip. Respawn in your base buffed.\n**Operating Room**: IV drip, 2 lanterns. Regeneration II at home."},
             new String[]{"Regionaal rooms (cont.)", "**Radiology**: 3 iron blocks, redstone lamp. Intruders glow, you get warned."},
-            new String[]{"Netwerk rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health."},
-            new String[]{"Netwerk rooms (cont.)", "**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate once a day, when the first member clocks in (walks into the hospital)."},
+            new String[]{"Netwerk rooms", "**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate once a day, when the first member clocks in (walks into the hospital)."},
+            new String[]{"Bijscholing", "Lecture Hall **II**: right-click the podium, pick your mod gear, pick a course. It costs euros and Minecraft XP levels.\n**III**: higher levels, Mending and Looting."},
+            new String[]{"Bijscholing (cont.)", "No other way to enchant mod gear."},
             new String[]{"Euros", "XP is progress, never spent. Euros are what you spend."},
             new String[]{"Euros (cont.)", "Zombies drop **Mutualiteit klevertjes**. Carried loot is lost when you die, so bring it home and cash it in at the Facturation department. The wallet itself is safe."},
             new String[]{"Ereloonsupplement", "Huisartsen get **+15%** and specialists **+25%** on every trade-in. Everyone else is geconventioneerd: official tariff only."},
