@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.Block;
+import nl.hospimc.item.ArmorPiece;
 import nl.hospimc.HospiMC;
 import nl.hospimc.item.KeyItem;
 import nl.hospimc.item.ResourceItem;
@@ -124,10 +125,9 @@ public final class ModItems {
     public static final ArmorMaterial RADIOLOGY_MATERIAL = material(33, 3, 8, 6, 3, 10, 2f, "repairs_specialist", "radiology");
 
     // Aspirant: hoodie, jeans and a student pass
-    public static final Item HOODIE = armor("hoodie", CASUAL_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON, "Aspirant wear");
-    public static final Item JEANS = armor("jeans", CASUAL_MATERIAL, ArmorType.LEGGINGS, Rarity.COMMON, "Aspirant wear");
-    public static final Item STUDENT_PASS = register("student_pass", p -> new nl.hospimc.item.ArmorPiece(p, "Carry it: Speed I",
-            "Your ticket to the lecture hall"), new Item.Properties().stacksTo(1));
+    public static final Item HOODIE = armor("hoodie", CASUAL_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON, ArmorPiece.Text.of("Aspirant wear"));
+    public static final Item JEANS = armor("jeans", CASUAL_MATERIAL, ArmorType.LEGGINGS, Rarity.COMMON, ArmorPiece.Text.of("Aspirant wear"));
+    public static final Item STUDENT_PASS = register("student_pass", p -> new ArmorPiece(p, ArmorPiece.Text.of("Your ticket to the lecture hall", "Carry it: Speed I")), new Item.Properties().stacksTo(1));
     // Student: scrubs (chainmail level)
     public static final Item SCRUB_CAP = armor("scrub_cap", SCRUBS_MATERIAL, ArmorType.HELMET, Rarity.COMMON, SCRUBS_BONUS());
     public static final Item SCRUB_TOP = armor("scrub_top", SCRUBS_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON, SCRUBS_BONUS());
@@ -135,7 +135,7 @@ public final class ModItems {
     public static final Item SCRUB_SHOES = armor("scrub_shoes", SCRUBS_MATERIAL, ArmorType.BOOTS, Rarity.COMMON, SCRUBS_BONUS());
 
     /** Wearable, and what you need to own to become Co-assistent. Found as loot or crafted. */
-    public static final Item WHITE_COAT = register("white_coat", p -> new KeyItem(p, "Own one to become Co-assistent"),
+    public static final Item WHITE_COAT = register("white_coat", p -> new ArmorPiece(p, new ArmorPiece.Text(COAT_BONUS().bonus(), List.of("Own one to become Co-assistent"))),
             new Item.Properties().humanoidArmor(COAT_MATERIAL, ArmorType.CHESTPLATE).rarity(Rarity.UNCOMMON));
     public static final Item SURGICAL_CAP = register("surgical_cap", Item::new,
             new Item.Properties().humanoidArmor(SURGICAL_MATERIAL, ArmorType.HELMET).rarity(Rarity.UNCOMMON));
@@ -148,13 +148,13 @@ public final class ModItems {
 
     /** Worn by zombie patients; a joke item you can wear yourself (leather level). */
     public static final Item PATIENT_GOWN = armor("patient_gown", PATIENT_MATERIAL, ArmorType.CHESTPLATE, Rarity.COMMON,
-            "Open at the back", "Taken off an escaped patient");
+            new ArmorPiece.Text(List.of(), List.of("Open at the back", "Taken off an escaped patient")));
     // Stagiair / Co-assistent: name badge + white coat + hospital clogs (iron level)
     public static final Item NAME_BADGE = armor("name_badge", COAT_MATERIAL, ArmorType.HELMET, Rarity.UNCOMMON, COAT_BONUS());
     public static final Item HOSPITAL_CLOGS = armor("hospital_clogs", COAT_MATERIAL, ArmorType.BOOTS, Rarity.UNCOMMON, COAT_BONUS());
     // ASO / HAIO / ANIOS: reinforced coat with DECT clip
     public static final Item REINFORCED_COAT = armor("reinforced_coat", REINFORCED_MATERIAL, ArmorType.CHESTPLATE, Rarity.RARE,
-            "DECT clip: your instruments recharge 25% faster", "Between iron and diamond; made for residents");
+            ArmorPiece.Text.of("Between iron and diamond; made for residents", "DECT clip: your instruments recharge 25% faster"));
 
     // Specialist sets (diamond level, class-locked)
     public static final Item SURGEON_LOUPES = armor("surgeon_loupes", SURGEON_MATERIAL, ArmorType.HELMET, Rarity.EPIC, SURGEON_LINES());
@@ -352,7 +352,7 @@ public final class ModItems {
     public static boolean isGear(Item item) {
         var c = item.components();
         return c.has(DataComponents.WEAPON) || c.has(DataComponents.BLOCKS_ATTACKS) || c.has(DataComponents.EQUIPPABLE)
-                || item instanceof nl.hospimc.item.ArmorPiece || item instanceof nl.hospimc.item.DeBoronItem
+                || item instanceof ArmorPiece || item instanceof nl.hospimc.item.DeBoronItem
                 || item instanceof nl.hospimc.item.BadgeItem || item instanceof nl.hospimc.item.ScissorsItem
                 || item instanceof nl.hospimc.item.TrinketItem || item instanceof nl.hospimc.item.BackpackItem;
     }
@@ -409,13 +409,18 @@ public final class ModItems {
         return item;
     }
 
-    private static String[] SCRUBS_BONUS() { return new String[]{"Full set: XP items fly to you", "Student wear"}; }
-    private static String[] COAT_BONUS() { return new String[]{"With White Coat + Name Badge + Hospital Clogs:", "+10% XP when studying"}; }
-    private static String[] SURGEON_LINES() { return new String[]{"Full set (damage): +6 hearts, Strength I, Haste II, every melee hit makes the target bleed", "Only Specialist Heelkunde can wear this"}; }
-    private static String[] CONSULTANT_LINES() { return new String[]{"Medicine consultant set", "Full set (tank): +3 hearts, Resistance I, immune to poison, bleeding and infection; hard to knock back", "Only Specialist Interne Geneeskunde can wear this"}; }
-    private static String[] HUISARTS_LINES() { return new String[]{"Full set (thief): +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind", "Only the Huisarts can wear this"}; }
-    private static String[] ANESTHESIA_LINES() { return new String[]{"Anesthesia set", "Full set (bruiser): +2 hearts, Resistance I, immune to slowness and weakness", "Only the Anesthesist can wear this"}; }
-    private static String[] RADIOLOGY_LINES() { return new String[]{"Lead apron set", "Full set (ranged): +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +3 damage", "Only the Radioloog can wear this"}; }
+    // Every class set reads the same: three gold lines (which set, stats, special) and one gray line (who may wear it).
+    private static ArmorPiece.Text SCRUBS_BONUS() { return ArmorPiece.Text.of("Student wear", "Full Scrubs set:", "XP items fly to you"); }
+    private static ArmorPiece.Text COAT_BONUS() { return ArmorPiece.Text.of("Stagiair and Co-assistent wear", "Full White Coat set (badge, coat, clogs):", "+10% XP when studying"); }
+    private static ArmorPiece.Text SURGEON_LINES() { return classSet("Surgeon set (damage)", "+6 hearts, Strength I, Haste II", "Every melee hit makes the target bleed", "Chirurg"); }
+    private static ArmorPiece.Text CONSULTANT_LINES() { return classSet("Medicine consultant set (tank)", "+3 hearts, Resistance I, hard to knock back", "Immune to poison, bleeding and infection", "Internist"); }
+    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set (thief)", "+8 hearts, Resistance I, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
+    private static ArmorPiece.Text ANESTHESIA_LINES() { return classSet("Anesthesia set (bruiser)", "+2 hearts, Resistance I", "Immune to slowness and weakness", "Anesthesist"); }
+    private static ArmorPiece.Text RADIOLOGY_LINES() { return classSet("Lead apron set (ranged)", "+6 hearts, Resistance I, Night Vision, Speed I", "X-ray beams +3 damage", "Radioloog"); }
+
+    private static ArmorPiece.Text classSet(String set, String stats, String special, String wearer) {
+        return ArmorPiece.Text.of("Only the " + wearer + " can wear this", "Full " + set + ":", stats, special);
+    }
 
     /** Shield stats: block delay (s), axe-stun scale, blocking angle for any damage and for projectiles (degrees). */
     private static net.minecraft.world.item.component.BlocksAttacks shield(net.minecraft.core.HolderLookup.Provider look,
@@ -436,8 +441,8 @@ public final class ModItems {
                 ResourceKey.create(EquipmentAssets.ROOT_ID, HospiMC.id(asset)));
     }
 
-    private static Item armor(String name, ArmorMaterial mat, ArmorType type, Rarity rarity, String... lines) {
-        return register(name, p -> new nl.hospimc.item.ArmorPiece(p, lines), new Item.Properties().humanoidArmor(mat, type).rarity(rarity));
+    private static Item armor(String name, ArmorMaterial mat, ArmorType type, Rarity rarity, ArmorPiece.Text text) {
+        return register(name, p -> new ArmorPiece(p, text), new Item.Properties().humanoidArmor(mat, type).rarity(rarity));
     }
 
     private static Item weapon(String name, Function<Item.Properties, Item> factory, ToolMaterial mat, float dmg, float speed, Rarity rarity) {
