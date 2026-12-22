@@ -173,14 +173,6 @@ public final class Dossier {
                 () -> { if (stillThere.getAsBoolean()) Career.switchClass(p, target); });
     }
 
-    /** Hiring staff, paid from the desk storage. */
-    public static void askHire(ServerPlayer p, UUID owner, Hospital.Staff staff, boolean closeAfter, Runnable yes) {
-        ask(p, staff == Hospital.Staff.SECURITY ? Items.IRON_INGOT : Items.EMERALD, "You sure you want to hire a " + staff.displayName + "?", List.of(
-                t("Does: " + staff.perk + "."),
-                t("Costs " + staff.costText() + " from the desk storage."),
-                t("Takes 1 of your " + Hospital.tier(owner).maxStaff + " staff places.", ChatFormatting.GRAY)), "Hire", closeAfter, yes);
-    }
-
     /** Opens (or refreshes) the menu for a player. Returns false if their game can't show it (old mod version). */
     public static boolean open(ServerPlayer p, Source source, BlockPos pos, UUID hospital, String tab) {
         if (!ServerPlayNetworking.canSend(p, PanelData.TYPE)) return false;
@@ -222,7 +214,7 @@ public final class Dossier {
                 t("Invite colleagues in the Members tab of the hospital menu (U).", ChatFormatting.GRAY));
         PanelData.Tile tile = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK),
                 t(reopen ? "Reopen " + Hospital.name(mine) + " here?" : "Do you want to open your own praktijk?"),
-                why != null ? t(why) : reopen ? t("Your hospital has no desk right now. This one will do: tier, rooms and staff come along.")
+                why != null ? t(why) : reopen ? t("Your hospital has no desk right now. This one will do: tier and rooms come along.")
                         : t("Start with one plaster and a coffee machine that's broken. The rest is up to you, dokter."),
                 why == null ? t("Unbound desk") : t("✖ Can't open here"), why == null ? YELLOW : RED, why == null, false, "", tip);
         List<PanelData.Button> buttons = List.of(
@@ -317,7 +309,7 @@ public final class Dossier {
                 nl.hospimc.world.Border.show(p, s.hospital);
                 return;
             }
-            case "room", "tier", "security", "storage", "rename" -> {
+            case "room", "tier", "storage", "rename" -> {
                 DeskBlockEntity desk = atReceptionDesk(p, s);
                 if (desk == null) {
                     p.sendOverlayMessage(Component.literal("🏥 Go to your Reception Desk to do that.").withStyle(ChatFormatting.RED));
@@ -345,15 +337,8 @@ public final class Dossier {
                         ask(p, Items.NETHER_STAR, "You sure you want to grow into a " + next.prefix + "?", List.of(
                                 t("Costs " + next.costText() + "."),
                                 t(Kas.sourceText(p, owner, next.euros), ChatFormatting.RED),
-                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius, " + next.maxStaff + " staff" + (next == Hospital.Tier.UZ ? ", and a second Code Zwart call a day." : "."), ChatFormatting.GREEN)), "Upgrade", false,
+                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius" + (next == Hospital.Tier.UZ ? ", and a second Code Zwart call a day." : "."), ChatFormatting.GREEN)), "Upgrade", false,
                                 () -> atDeskAgain(p, s, d -> { if (Hospital.tier(owner).next() == next) Hospital.upgrade(p, owner, d.storage); }));
-                        return;
-                    }
-                    case "security" -> {
-                        String why = Hospital.hireBlocker(p, owner, Hospital.Staff.SECURITY, desk.storage);
-                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
-                        askHire(p, owner, Hospital.Staff.SECURITY, false, () -> atDeskAgain(p, s,
-                                d -> Hospital.hire(p, owner, Hospital.Staff.SECURITY, d.storage, (ServerLevel) p.level(), s.pos.above())));
                         return;
                     }
                     default -> {
@@ -408,9 +393,9 @@ public final class Dossier {
                 if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
                 String name = Claims.playerName(who);
                 ask(p, roleIcon(manager ? Role.ZIEKENHUISMANAGER : Role.ARTS), "You sure you want to make " + name + (manager ? " Ziekenhuismanager?" : " Arts again?"), manager ? List.of(
-                        t("They can buy upgrades and hire staff with the items in the desk storage, invite people, and fire Artsen.", ChatFormatting.RED),
+                        t("They can buy upgrades with the items in the desk storage, invite people, and fire Artsen.", ChatFormatting.RED),
                         t("You can take the role back at any time.")) : List.of(
-                        t("They can't buy upgrades, hire staff, invite or fire any more.", ChatFormatting.RED),
+                        t("They can't buy upgrades, invite or fire any more.", ChatFormatting.RED),
                         t("They keep access to the rooms and the storage.")), manager ? "Hand over the tie" : "Yes, demote", false, () -> {
                     nl.hospimc.command.HospitalCommand.setManager(p, who, name, manager);
                     refresh(p, s);
@@ -821,7 +806,7 @@ public final class Dossier {
         for (Hospital.Tier tt : tiers) {
             List<Component> tip = new ArrayList<>();
             tip.add(t(tt.prefix, ChatFormatting.LIGHT_PURPLE));
-            tip.add(t((tt.euros > 0 ? nl.hospimc.career.Wallet.format(tt.euros) + " · " : "") + "staff " + tt.maxStaff + " · +" + tt.extraRadius + " base radius", ChatFormatting.GRAY));
+            tip.add(t((tt.euros > 0 ? nl.hospimc.career.Wallet.format(tt.euros) + " · " : "") + "+" + tt.extraRadius + " base radius", ChatFormatting.GRAY));
             if (tt == Hospital.Tier.UZ) tip.add(t("A second Code Zwart call on the Spoedbord every day", ChatFormatting.GRAY));
             if (tt.minRankTier > 0) tip.add(t("Needs a member of rank tier " + tt.minRankTier + (tt == Hospital.Tier.UZ ? " (Professor)" : " (Diensthoofd / Kringvoorzitter)"),
                     Hospital.topMemberTier(owner, p) >= tt.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
@@ -930,12 +915,6 @@ public final class Dossier {
         buttons.add(new PanelData.Button("!storage", t("📦 Storage"), desk, List.of(t("The shared desk storage. Upgrades are paid from it."),
                 t("Only hospital-upgrade items fit. The rest goes in an Archiefkast.", ChatFormatting.GRAY),
                 desk ? t("▶ Open", ChatFormatting.YELLOW) : t("Open it at the Reception Desk.", ChatFormatting.RED))));
-        String secWhy = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(p, owner, Hospital.Staff.SECURITY, storage);
-        boolean hired = Hospital.hasStaff(owner, Hospital.Staff.SECURITY);
-        buttons.add(new PanelData.Button("security", t(hired ? "👮 Security ✔" : "👮 Security"), desk && !hired && secWhy == null,
-                List.of(t(Hospital.Staff.SECURITY.perk), t("Cost: " + Hospital.Staff.SECURITY.costText(), ChatFormatting.GRAY),
-                        hired ? t("✔ Hired", ChatFormatting.GREEN) : secWhy != null ? t("✖ " + secWhy, ChatFormatting.RED)
-                                : desk ? t("▶ Click to hire", ChatFormatting.YELLOW) : t("Hire at the Reception Desk.", ChatFormatting.YELLOW))));
         buttons.add(new PanelData.Button("!border", t("📏 Border"), true, List.of(t("Shows the base border with particles for 30 seconds."))));
         String renWhy = Hospital.renameBlocker(p, owner);
         buttons.add(new PanelData.Button("!rename", t("✏ Rename"), desk && renWhy == null,
@@ -943,9 +922,8 @@ public final class Dossier {
                         : desk ? t("▶ Click to rename", ChatFormatting.YELLOW) : t("Rename at the Reception Desk.", ChatFormatting.YELLOW))));
         int r = Claims.radius(owner);
         Component hint = t("🏥 " + Hospital.name(owner), ChatFormatting.AQUA)
-                .append(t("  ·  staff " + Hospital.staffCount(owner) + "/" + tier.maxStaff
-                        + "  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
-        Component footer = !manages ? t("Arts can't buy or hire. Ask a manager.")
+                .append(t("  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
+        Component footer = !manages ? t("Arts can't buy upgrades. Ask a manager.")
                 : desk ? t("Euros: kas " + nl.hospimc.career.Wallet.format(Kas.balance(owner)) + ", then your wallet " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ". Items: desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");
         return new PanelData("hospital", hospitalTitle(owner), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
@@ -1046,7 +1024,7 @@ public final class Dossier {
             tip.add(Component.empty());
             tip.add(now ? t("★ " + name + "'s role now", ChatFormatting.GREEN) : boss ? t("▶ Click to make " + name + " " + r.displayName, ChatFormatting.YELLOW)
                     : t("✖ Only the Hoofdgeneesheer (" + Claims.ownerName(owner) + ") can hand out roles.", ChatFormatting.RED));
-            tiles.add(new PanelData.Tile(tiles.size(), 0, stack(roleIcon(r)), t(r.displayName), t(r == Role.ARTS ? "Takes calls, uses everything" : "Buys upgrades, hires, invites"),
+            tiles.add(new PanelData.Tile(tiles.size(), 0, stack(roleIcon(r)), t(r.displayName), t(r == Role.ARTS ? "Takes calls, uses everything" : "Buys upgrades, invites"),
                     now ? t("★ Current") : boss ? t("▶ Choose") : t("✖ Locked"), now ? GOLD : boss ? YELLOW : RED, now, !now && !boss,
                     now || !boss ? "" : "role:" + r.name() + ":" + who, tip));
         }
