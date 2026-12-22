@@ -118,7 +118,7 @@ public abstract class MedicalWeapon extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
-        if (hitText != null) out.accept(Component.literal("On hit: " + hitText).withStyle(ChatFormatting.GRAY));
+        if (hitText != null) out.accept(Component.literal((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText).withStyle(ChatFormatting.GRAY));
         if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
         GearTier.durabilityLine(stack, out);
     }

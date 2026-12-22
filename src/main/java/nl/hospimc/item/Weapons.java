@@ -331,7 +331,7 @@ public final class Weapons {
     // ── Huisarts ─────────────────────────────────────────────────────────
     public static class DoctorsBag extends MedicalWeapon {
         public DoctorsBag(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", "sneak + right-click: switch melee / ranged stance",
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", "Sneak + right-click: switch melee / ranged stance",
                     "melee stance: house call, 6s Speed III and invisibility. Ranged stance: throw a pill (5 damage)", 400);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {

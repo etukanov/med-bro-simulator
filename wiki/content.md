@@ -82,6 +82,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades, hire staff and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
+- **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, and a welcome message for visitors.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
@@ -147,14 +148,14 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 - **Days are longer** (15 minutes of daylight); nights are normal.
 - **Medication replaces potions.** Brewing stands are closed; buy pills at the Pharmacy.
 - **Coffee** (2 cocoa beans + sugar + glass bottle): Speed, Haste and faster weapon abilities. A third cup within 5 minutes gives you the shakes.
-- **PvP** is on. Killing a player drops their Patient Files.
+- **PvP** is on, except between colleagues (unless the owner allows it). Killing a player drops their Patient Files.
 
 ## Keys and commands
 
 | Key | Does |
 |---|---|
 | Y | Het Dossier: class tree, sub-specialties and the **Settings** button (minimap, buffs, call tracker) |
-| U | hospital menu: upgrades and members |
+| U | hospital menu: upgrades, members and settings |
 | M | big map |
 | N | minimap zoom / off |
 | B | open your backpack |
