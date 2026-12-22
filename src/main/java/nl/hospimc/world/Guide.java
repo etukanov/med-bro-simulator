@@ -75,7 +75,7 @@ public final class Guide {
             new String[]{"Ultimates", "The **Legendary** class weapons, one per tier 5 class: 2 Netherite, 2 RIZIV Numbers, a Training Position, 2 Patient Files and two items of their own. Code Zwart bosses can drop them."},
             new String[]{"Ultimates (cont.)", "Dropping Legendary gear with **Q** takes two presses."},
             new String[]{"Boron & Boulpaep", "The infamous physiology book. **Legendary**, very rare loot, never crafted. The best throwable: 8 damage + information overload. It stays in your hand."},
-            new String[]{"Boron & Boulpaep (cont.)", "A Professor needs one."},
+            new String[]{"Boron & Boulpaep (cont.)", "Best odds: bosses who throw it, on Oranje calls and up (5-10%).\nA Professor needs one, and keeps it."},
             new String[]{"Armor", "**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair+**: White Coat set\n**Tier 4**: Reinforced Coat"},
             new String[]{"Armor (cont.)", "**Tier 5**: your class's Legendary set (only your class can wear it).\nOdd pieces (Halskraag, Steunkousen...) fit anywhere."},
             new String[]{"Durability", "Rarer gear lasts longer. **Legendary** gear and the Boron never break.\nRepair the rest on an **anvil** for Minecraft XP levels. The tooltip says with what."},

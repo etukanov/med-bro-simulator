@@ -508,7 +508,7 @@ stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
-Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron, +20%),
+Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
 Lawyers on Site (more chasers, +75%).
 
@@ -909,8 +909,14 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 ## Boron & Boulpaep 4th edition
 
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
-**Legendary** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
-(1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
+**Legendary** and **cannot be crafted or bought**: it only drops, always one at a time, from:
+
+* call bosses that throw it (Professor Boulpaep, Magere Hein and every Exam Week boss): 10% on Rood and Code Zwart,
+  5% on Oranje, never on Groen or Geel;
+* the best structure chests (1%) and supply crates (1%);
+* hostile mobs killed by a player (1 in 2000).
+
+You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 8 damage plus
 "information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 5s cooldown. That is strong, but still less than
 every Legendary class weapon, because any class can throw it. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy still sells for €1 at the billing counter.
