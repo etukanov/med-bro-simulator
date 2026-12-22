@@ -71,7 +71,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 - **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
 - **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the settings: **Y**, then **Settings**).
 - **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.
-- **Boron & Boulpaep 4th edition**: the infamous physiology book. Very rare loot, the best throwable in the game, and it stays in your hand when thrown. A Professor needs one.
+- **Boron & Boulpaep 4th edition**: the infamous physiology book. Legendary, very rare loot, the best throwable in the game, and it stays in your hand when thrown. A Professor needs one.
 
 Most specialised gear is made from four crafted **components**: Sterile Steel (iron + Pill Strip + coal), Medical Fabric (white wool + Bandage + string), Surgical Kit and Medical Circuit Board. Every recipe is under *Items and recipes*.
 

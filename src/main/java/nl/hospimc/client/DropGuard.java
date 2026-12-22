@@ -12,7 +12,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import nl.hospimc.client.settings.HudSettings;
-import nl.hospimc.item.DeBoronItem;
 import nl.hospimc.item.GearTier;
 
 import java.io.Reader;
@@ -88,7 +87,7 @@ public final class DropGuard {
     private static boolean armed() { return item != null && Util.getMillis() < until; }
 
     private static boolean isProtected(ItemStack stack) {
-        return !stack.isEmpty() && (GearTier.of(stack.getItem()) == GearTier.LEGENDARY || stack.getItem() instanceof DeBoronItem);
+        return !stack.isEmpty() && GearTier.of(stack.getItem()) == GearTier.LEGENDARY;
     }
 
     private static List<Component> warning() {

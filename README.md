@@ -171,7 +171,7 @@ Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second.
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Epic and very rare, 8 damage + information overload, see below) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 8 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
@@ -905,10 +905,10 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 ## Boron & Boulpaep 4th edition
 
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
-**Epic** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
+**Legendary** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
 (1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
 "information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 5s cooldown. That is strong, but still less than
-every Legendary weapon. The book stays in your inventory when you throw it, so there is nothing to pick up
+every Legendary class weapon, because any class can throw it. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy still sells for €1 at the billing counter.
 
 ## Weapon tiers
@@ -920,8 +920,8 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 | ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
 | ★★ Uncommon | Stethoscope, Syringe |
 | ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors |
-| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad, Boron & Boulpaep |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne) |
+| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
 

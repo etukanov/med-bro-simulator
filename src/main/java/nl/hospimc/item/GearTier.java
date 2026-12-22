@@ -14,7 +14,7 @@ import java.util.function.Consumer;
 
 /**
  * Loot tier of gear, shown as the first tooltip line ("★★★ Rare"). Rarer gear lasts longer; Legendary gear never breaks.
- * Common to Epic follow the item's vanilla rarity; Legendary is set by hand for the class ultimates and class sets
+ * Common to Epic follow the item's vanilla rarity; Legendary is set by hand (class ultimates, class sets, the Boron)
  * (vanilla has no Legendary rarity, so those items are Epic underneath and get a gold name here).
  */
 public enum GearTier {
