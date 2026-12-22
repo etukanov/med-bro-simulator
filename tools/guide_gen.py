@@ -4,7 +4,7 @@ pages = [
 ("Basics", "You are a doctor in training. Go out, loot medical stuff and **bring it home alive**.\n\nWhatever you carry is **lost when you die**. It only counts once you are back."),
 ("How to play", "1. Loot: kill monsters, open chests, cure sick villagers.\n2. Get home alive.\n3. **Study** the loot at a **Study Desk** (Book over 5 Planks) for career XP.\n4. Enough XP? Take your **exam**.\n5. Join a **hospital** and take **calls** for euros."),
 ("Three points", "**Career XP**: your rank. Never spent.\n**Euros**: your hospital (upgrades, rooms, shops).\n**Minecraft XP** (green bar): your gear (anvil repairs, enchanting).\n\nEuros are a bank account: you keep them when you die."),
-("Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members)\n**M**: big map\n**N**: minimap zoom\n**B**: open your backpack"),
+("Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members, settings)\n**M**: big map\n**N**: minimap zoom\n**B**: open your backpack"),
 ("Career ladder", "**0 Aspirant**: start\n**1 Student**: 100 XP\n**2 Stagiair**: 350 XP\n**3 Co-assistent**: 900 XP + a White Coat\n**4 ASO / HAIO**: 2000 XP + Training Position\n**4 ANIOS**: 1500 XP"),
 ("Career ladder 2", "**5** (4500 XP + RIZIV Number):\nfrom ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\nfrom HAIO: **Huisarts**\n\nTraining Positions and RIZIV Numbers are rare loot, used up when you pass."),
 ("Endgame ranks", "**6** (9000 XP): **Staflid** / **Praktijkhouder**: **Fellowship**.\n**7** (16000): **Diensthoofd** / **Kringvoorzitter**.\n**8** (30000 + a Boron & Boulpaep + PhD): **Professor** of your branch.\n\nRanks give no buffs: your gear does."),
@@ -28,6 +28,7 @@ pages = [
 ("Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."),
 ("Your hospital", "Any rank can join one after an invite: **/medbro hospital accept**.\n**Tier 5** can open one: craft a **Reception Desk** (3 White Wool / Planks-Bandage-Planks / 3 Planks), place it, right-click, **Yes**.\nOutsiders can't build inside; members get regeneration."),
 ("Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites.\n**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here."),
+("Hospital settings", "**U**, **Settings** tab. Only the owner changes them.\n**Hitting colleagues**: off by default\n**Archiefkast** / **calls**: everyone, or managers only\n**Intruder alert**\n**Welcome message** for visitors"),
 ("Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital handover <player>**\n**/medbro hospital leave**\n**/medbro hospital info**"),
 ("Hospital tiers", "Paid in **euros** + items from the desk storage.\n**Praktijk**: start\n**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €9.000, a tier 7 member\n**UZ**: €20.000, a Professor\nEvery room of your tier must work first."),
 ("Rooms", "Buy a room in the hospital menu: you get its **room block**. Place it in your base next to the blocks it needs (right-click it to see what's missing).\nRooms level **I → II → III** for euros. II: a department doctor. III: the best feature."),
@@ -46,7 +47,7 @@ pages = [
 ("Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."),
 ("Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."),
 ("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."),
-("PvP", "PvP is on. A kill drops the victim's **Patient Files**.\nKill an owner in their own base and you knock one of their rooms down a level."),
+("PvP", "PvP is on, except between colleagues. A kill drops the victim's **Patient Files**.\nKill an owner in their own base and you knock one of their rooms down a level."),
 ("Commands", "**/medbro**: your status\n**/medbro guide**: this book\n**/medbro instrument**: recipes\n**/medbro border**: base edge\n**/medbro top**: leaderboard\n**/call**: your call\n\nGood luck, doctor!"),
 ]
 import textwrap

@@ -40,6 +40,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.ui.Dossier.init();
         nl.hospimc.world.Receptionist.init();
         Claims.init();
+        nl.hospimc.world.HospitalSettings.init();
         nl.hospimc.world.ClockIn.init();
         LootHooks.init();
         nl.hospimc.item.ClassKit.init();
@@ -68,6 +69,7 @@ public class HospiMC implements ModInitializer {
             if (Config.get().disablePhantoms)
                 server.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.SPAWN_PHANTOMS, false, server);
             Claims.setServer(server);
+            nl.hospimc.world.HospitalSettings.setServer(server);
             nl.hospimc.world.Rooms.setServer(server);
             nl.hospimc.world.Hospital.setServer(server);
             nl.hospimc.world.Calls.setServer(server);
@@ -96,6 +98,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Ambulance.clear();
             nl.hospimc.world.Calls.setServer(null);
             Claims.setServer(null);
+            nl.hospimc.world.HospitalSettings.setServer(null);
             nl.hospimc.world.Rooms.setServer(null);
             nl.hospimc.world.Hospital.setServer(null);
             nl.hospimc.world.Pandemic.setServer(null);

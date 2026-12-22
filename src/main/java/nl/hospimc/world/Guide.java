@@ -28,18 +28,18 @@ public final class Guide {
     private static final Object[][] TOC = {
             new Object[]{"Start here", 3},
             new Object[]{"XP, euros, keys", 6},
-            new Object[]{"Career ladder", 9},
-            new Object[]{"Exams, PhD", 14},
-            new Object[]{"Tier 5 classes", 20},
-            new Object[]{"Weapons", 30},
-            new Object[]{"Armor and gear", 36},
-            new Object[]{"Crafting, loot", 41},
-            new Object[]{"Your hospital", 46},
-            new Object[]{"Rooms", 55},
-            new Object[]{"Storage, euros", 61},
-            new Object[]{"Calls", 67},
-            new Object[]{"The world", 73},
-            new Object[]{"Commands", 79}
+            new Object[]{"Career ladder", 10},
+            new Object[]{"Exams, PhD", 15},
+            new Object[]{"Tier 5 classes", 21},
+            new Object[]{"Weapons", 31},
+            new Object[]{"Armor and gear", 37},
+            new Object[]{"Crafting, loot", 42},
+            new Object[]{"Your hospital", 47},
+            new Object[]{"Rooms", 58},
+            new Object[]{"Storage, euros", 64},
+            new Object[]{"Calls", 70},
+            new Object[]{"The world", 76},
+            new Object[]{"Commands", 82}
     };
 
     private static final String[][] PAGES = {
@@ -48,7 +48,8 @@ public final class Guide {
             new String[]{"How to play (cont.)", "4. Enough XP? Take your **exam**.\n5. Join a **hospital** and take **calls** for euros."},
             new String[]{"Three points", "**Career XP**: your rank. Never spent.\n**Euros**: your hospital (upgrades, rooms, shops).\n**Minecraft XP** (green bar): your gear (anvil repairs, enchanting)."},
             new String[]{"Three points (cont.)", "Euros are a bank account: you keep them when you die."},
-            new String[]{"Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members)\n**M**: big map\n**N**: minimap zoom\n**B**: open your backpack"},
+            new String[]{"Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members, settings)\n**M**: big map\n**N**: minimap zoom"},
+            new String[]{"Keys (cont.)", "**B**: open your backpack"},
             new String[]{"Career ladder", "**0 Aspirant**: start\n**1 Student**: 100 XP\n**2 Stagiair**: 350 XP\n**3 Co-assistent**: 900 XP + a White Coat\n**4 ASO / HAIO**: 2000 XP + Training Position\n**4 ANIOS**: 1500 XP"},
             new String[]{"Career ladder 2", "**5** (4500 XP + RIZIV Number):\nfrom ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\nfrom HAIO: **Huisarts**"},
             new String[]{"Career ladder 2 (cont.)", "Training Positions and RIZIV Numbers are rare loot, used up when you pass."},
@@ -91,6 +92,8 @@ public final class Guide {
             new String[]{"Your hospital (cont.)", "Outsiders can't build inside; members get regeneration."},
             new String[]{"Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites."},
             new String[]{"Hospital roles (cont.)", "**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here."},
+            new String[]{"Hospital settings", "**U**, **Settings** tab. Only the owner changes them.\n**Hitting colleagues**: off by default\n**Archiefkast** / **calls**: everyone, or managers only\n**Intruder alert**"},
+            new String[]{"Hospital settings (cont.)", "**Welcome message** for visitors"},
             new String[]{"Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital handover <player>**\n**/medbro hospital leave**"},
             new String[]{"Colleagues (cont.)", "**/medbro hospital info**"},
             new String[]{"Hospital tiers", "Paid in **euros** + items from the desk storage.\n**Praktijk**: start\n**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €9.000, a tier 7 member\n**UZ**: €20.000, a Professor"},
@@ -118,7 +121,7 @@ public final class Guide {
             new String[]{"Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."},
             new String[]{"Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."},
             new String[]{"Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."},
-            new String[]{"PvP", "PvP is on. A kill drops the victim's **Patient Files**.\nKill an owner in their own base and you knock one of their rooms down a level."},
+            new String[]{"PvP", "PvP is on, except between colleagues. A kill drops the victim's **Patient Files**.\nKill an owner in their own base and you knock one of their rooms down a level."},
             new String[]{"Commands", "**/medbro**: your status\n**/medbro guide**: this book\n**/medbro instrument**: recipes\n**/medbro border**: base edge\n**/medbro top**: leaderboard\n**/call**: your call"},
             new String[]{"Commands (cont.)", "Good luck, doctor!"}
     };

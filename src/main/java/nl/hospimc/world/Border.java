@@ -18,6 +18,10 @@ public final class Border {
     private static final Map<UUID, long[]> SHOWING = new HashMap<>();     // player -> {until game time}
     private static final Map<UUID, Optional<UUID>> INSIDE = new HashMap<>(); // player -> owner of the claim they're in
 
+    /** "player hospital" → server tick of the last alert / welcome, so hopping over the border doesn't spam anyone. */
+    private static final Map<String, Integer> ALERTED = new HashMap<>(), WELCOMED = new HashMap<>();
+    private static final int REPEAT_TICKS = 1200;
+
     private Border() {}
 
     /** Draw the outline of owner's base for this player for 30 seconds. */
@@ -36,12 +40,17 @@ public final class Border {
             Optional<UUID> before = INSIDE.getOrDefault(p.getUUID(), Optional.empty());
             if (!before.equals(Optional.ofNullable(now))) {
                 INSIDE.put(p.getUUID(), Optional.ofNullable(now));
+                if (now != null) alert(s, p, now);
                 if (Prefs.off(p, Prefs.AREA_MESSAGES_OFF)) {
                     // the player turned these off with /medbro messages
                 } else if (now != null) {
                     boolean mine = Claims.isMember(p, now);
                     p.sendOverlayMessage(Component.literal((mine ? "🏥 Home: " : "⚠ Entering ") + Hospital.name(now))
                             .withStyle(mine ? ChatFormatting.GREEN : ChatFormatting.GOLD));
+                    String welcome = HospitalSettings.welcome(now);
+                    if (!mine && !welcome.isEmpty() && due(WELCOMED, s, p, now))
+                        p.sendSystemMessage(Component.literal("🏥 " + Hospital.name(now) + ": ").withStyle(ChatFormatting.GOLD)
+                                .append(Component.literal("“" + welcome + "”").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)));
                 } else if (before.isPresent()) {
                     p.sendOverlayMessage(Component.literal("Leaving " + Hospital.name(before.get())).withStyle(ChatFormatting.GRAY));
                 }
@@ -55,6 +64,24 @@ public final class Border {
             if (core == null || !core.dimension().equals(p.level().dimension())) continue;
             outline((ServerLevel) p.level(), p, core.pos().getX(), core.pos().getZ(), Claims.radius(owner));
         }
+    }
+
+    /** The intruder alert of the hospital settings. A working Radiology already warns everyone itself. */
+    private static void alert(MinecraftServer s, ServerPlayer p, UUID hospital) {
+        if (p.isCreative() || p.isSpectator() || Claims.isMember(p, hospital)) return;
+        if (!HospitalSettings.on(hospital, HospitalSettings.Switch.INTRUDER_ALERT) || Rooms.active(hospital, Rooms.Room.RADIOLOGY)) return;
+        if (!due(ALERTED, s, p, hospital)) return;
+        HospitalSettings.tellMembers(hospital, Component.literal("🚨 " + p.getPlainTextName() + " just walked into " + Hospital.name(hospital) + " without an appointment!")
+                .withStyle(ChatFormatting.RED));
+    }
+
+    /** True at most once a minute per player and hospital. */
+    private static boolean due(Map<String, Integer> last, MinecraftServer s, ServerPlayer p, UUID hospital) {
+        String key = p.getUUID() + " " + hospital;
+        Integer t = last.get(key);
+        if (t != null && s.getTickCount() - t < REPEAT_TICKS) return false;
+        last.put(key, s.getTickCount());
+        return true;
     }
 
     private static void outline(ServerLevel level, ServerPlayer p, int cx, int cz, int r) {
@@ -74,7 +101,7 @@ public final class Border {
     }
 
     /** Server stopped: forget everything that belonged to that world. */
-    public static void clear() { SHOWING.clear(); INSIDE.clear(); }
+    public static void clear() { SHOWING.clear(); INSIDE.clear(); ALERTED.clear(); WELCOMED.clear(); }
 
     public static void forget(ServerPlayer p) {
         SHOWING.remove(p.getUUID());
