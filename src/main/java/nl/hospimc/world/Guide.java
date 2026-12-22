@@ -96,7 +96,7 @@ public final class Guide {
             new String[]{"Recipes 3 (cont.)", "**Scalpel**: Surgical Kit, 2 Sterile Steel\n**Bone Saw**: same + Bone Block"},
             new String[]{"Recipes 4", "**Doctor's Bag**: 3 Leather, Medical Fabric, Surgical Kit\n**Prescription Pad**: 3 Paper, Book, Ink Sac\n**Scissors** (x4): Shears, Sterile Steel, Bandage"},
             new String[]{"Throwables", "Everyone can throw:\n\n**Hospital Badge**: shuriken, 3 dmg. Iron Ingot + Paper + String = 8."},
-            new String[]{"Throwables (cont.)", "**Boron & Boulpaep 4th edition** (Epic, very rare): 8 dmg + nausea, slowness, weakness. Lands on the floor: pick it back up. Not craftable: only drops from mobs (1"},
+            new String[]{"Throwables (cont.)", "**Boron & Boulpaep 4th edition** (Epic, very rare): 8 dmg + nausea, slowness, weakness. Stays in your inventory, 5s cooldown. Not craftable: only drops from mobs (1"},
             new String[]{"Throwables (cont.)", "in 400), good chests and supply crates."},
             new String[]{"Shields", "**Clipboard**: cheap shield for everyone (Planks, Iron Nugget, Paper). Blocks melee fully, projectiles by half."},
             new String[]{"Shields (cont.)", "**Lead X-ray Shield**: Sterile Steel, Iron Block, Medical Fabric. Blocks everything, and projectiles from almost any side."},
