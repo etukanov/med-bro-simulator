@@ -255,6 +255,23 @@ public final class Career {
         announceNextTier(p, -1);
     }
 
+    /**
+     * Admin: back to Geneeskunde-aspirant with nothing: rank, XP, euros, kills, deaths, PhD, sub-specialties and burnout.
+     * Items and the hospital stay, and the starter kit isn't handed out a second time.
+     */
+    public static void reset(ServerPlayer p) {
+        nl.hospimc.world.Exams.cancel(p);   // or winning it would still promote them
+        CareerData old = get(p);
+        CareerData fresh = CareerData.DEFAULT.withLastReissue(old.lastReissue());
+        set(p, old.starterGiven() ? fresh.withStarterGiven() : fresh);
+        Phd.reset(p);
+        SubSpecialty.reset(p);
+        nl.hospimc.world.Burnout.reset(p);
+        applyStats(p);
+        Claims.rememberTier(p);
+        Claims.rememberRank(p);
+    }
+
     /** The instruments that a rank unlocks; their recipes are shown on promotion and with /medbro instrument. */
     public static List<Item> instrumentsFor(Rank r) {
         return switch (r) {

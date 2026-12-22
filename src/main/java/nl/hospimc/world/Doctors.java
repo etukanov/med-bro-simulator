@@ -174,6 +174,13 @@ public final class Doctors {
         if (owner != null) for (ServerPlayer p : level.players()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
     }
 
+    /** The hospital is gone for good: its doctors leave. Those in unloaded chunks leave when their room block ticks again. */
+    static void removeAll(ServerLevel level, UUID owner) {
+        List<Entity> gone = new java.util.ArrayList<>();
+        for (Entity e : level.getAllEntities()) if (e.entityTags().contains(OWNER_TAG + owner)) gone.add(e);
+        gone.forEach(Entity::discard);
+    }
+
     /** Removes the doctor that belongs to the block at pos. */
     public static void removeAt(ServerLevel level, BlockPos pos) {
         for (Role r : Role.values()) near(level, pos, r).forEach(Entity::discard);

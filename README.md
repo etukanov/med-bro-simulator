@@ -1034,6 +1034,11 @@ Gameplay happens in the desk menus, so chat commands are information only:
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
+* Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
+  * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties and burnout back to zero.
+    They keep their items and their hospital. The player has to be online.
+  * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, staff, members), also while they're offline.
+    Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
 
 ## Config

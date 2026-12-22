@@ -380,6 +380,16 @@ public final class Exams {
         }
     }
 
+    /** Stops p's exam without a result: nobody passes or fails, and the examiners go home (/medbro admin reset). */
+    public static void cancel(ServerPlayer p) {
+        Exam exam = EXAMS.remove(p.getUUID());
+        if (exam == null) return;
+        MinecraftServer server = p.level().getServer();
+        exam.bar().removeAllPlayers();
+        for (UUID id : exam.examiners()) discard(server, id);
+        discardAdds(exam, server);
+    }
+
     public static void clear() {
         EXAMS.values().forEach(x -> x.bar().removeAllPlayers());
         EXAMS.clear();

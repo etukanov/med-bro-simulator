@@ -496,6 +496,15 @@ public final class Calls {
         return true;
     }
 
+    /** The hospital is gone for good: its call is over and its board is empty. */
+    static void forget(UUID hospital) {
+        Active a = CALLS.get(hospital);
+        if (a != null) end(a, "📟 Call cancelled: your hospital doesn't exist any more.", ChatFormatting.GRAY);
+        OFFERS.remove(hospital);
+        OFFER_DAY.remove(hospital);
+        OFFER_ER.remove(hospital);
+    }
+
     // ───────────────────────────── events ─────────────────────────────
 
     public static void init() {
