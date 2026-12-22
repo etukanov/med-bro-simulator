@@ -469,6 +469,7 @@ The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbor
    the top of the screen gives distance and direction.
 3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
    enough, then the **mini-boss** turns up.
+   Patients on a call don't burn in daylight.
 4. **Bring it home.** Everything a call pays is loot on the floor that you have to carry. Die and it lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
