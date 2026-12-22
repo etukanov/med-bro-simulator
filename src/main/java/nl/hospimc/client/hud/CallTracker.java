@@ -4,13 +4,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.client.map.MapDraw;
 import nl.hospimc.hud.HudState;
 
+import java.util.List;
+
 /** The call tracker: what to do, where to go (with an arrow that turns with you), the time left and the loot you still have to bring home. */
 final class CallTracker implements HudPanels.Content {
-    private static final int PAD = 4, LINE = 10, MIN_WIDTH = 116, ARROW = 9;
+    private static final int PAD = 4, LINE = 10, MIN_WIDTH = 116, MAX_TEXT = 165, ARROW = 9;
     private static final int TEXT = 0xFFF2F2F2, DIM = 0xFFA8A8A8, GOLD = 0xFFF0C24B, URGENT = 0xFFFF5555;
 
     private final Font font;
@@ -19,6 +23,8 @@ final class CallTracker implements HudPanels.Content {
     private final boolean late;
     /** Degrees to turn the arrow, 0 = straight ahead; null = no arrow (you're there, or it's in another dimension). */
     private final Float arrow;
+    /** Long names ("The Head Nurse of the Closed Ward") wrap instead of making the panel wide. */
+    private final List<FormattedCharSequence> title, objective;
     private final int width, height;
 
     private CallTracker(Font font, HudState.Call call, String where, Float arrow, long ticksLeft) {
@@ -33,12 +39,21 @@ final class CallTracker implements HudPanels.Content {
         String invoices = call.invoices() + (call.invoices() == 1 ? " invoice (" : " invoices (") + Wallet.format(call.invoiceEuros()) + ")";
         this.loot = call.invoices() > 0 && call.reports() > 0 ? invoices + ", " + reports : call.invoices() > 0 ? invoices : call.reports() > 0 ? reports : "none yet";
         this.bonus = "Bonus at home: " + Wallet.format(call.bonusEuros());
-        int w = Math.max(MIN_WIDTH, font.width(call.title()));
-        w = Math.max(w, font.width(objective()));
+        this.title = font.split(Component.literal(call.title()), MAX_TEXT);
+        this.objective = font.split(Component.literal(call.goal() > 0 ? call.objective() + ": " + call.done() + "/" + call.goal() : call.objective()), MAX_TEXT);
+        int w = MIN_WIDTH;
+        for (FormattedCharSequence line : title) w = Math.max(w, font.width(line));
+        for (FormattedCharSequence line : objective) w = Math.max(w, font.width(line));
         w = Math.max(w, (arrow == null ? 0 : ARROW + 3) + font.width(where) + (time.isEmpty() ? 0 : 8 + font.width(time)));
         w = Math.max(w, Math.max(font.width("Loot: " + loot), font.width(bonus)));
         width = w + 2 * PAD;
-        height = 2 * PAD + 5 * LINE + 1 + (call.goal() > 0 ? 5 : 0);
+        height = 2 * PAD + (3 + title.size() + objective.size()) * LINE + 1 + (call.goal() > 0 ? 5 : 0);
+    }
+
+    /** Shown in the settings screen when you're not on a call. */
+    static HudState.Call example(Minecraft mc) {
+        return new HudState.Call("Geel: Full Moon", 0xFFFF55, "Treat patients", 5, 12, mc.level.dimension().identifier().toString(),
+                mc.player.getBlockX() + 160, mc.player.getBlockZ() - 160, 40, "In the zone", mc.level.getGameTime() + 20 * 600, 3, 45, 1, 60);
     }
 
     static CallTracker of(Minecraft mc, HudState.Call c) {
@@ -65,8 +80,6 @@ final class CallTracker implements HudPanels.Content {
         return new CallTracker(mc.font, c, where, arrow, c.endsAt() - mc.level.getGameTime());
     }
 
-    private String objective() { return call.goal() > 0 ? call.objective() + ": " + call.done() + "/" + call.goal() : call.objective(); }
-
     @Override
     public int width() { return width; }
 
@@ -79,10 +92,15 @@ final class CallTracker implements HudPanels.Content {
         g.fill(0, 0, width, height, 0x90100E0C);
         g.fill(0, 0, width, 1, color);
         int y = PAD;
-        g.text(font, call.title(), PAD, y, color, true);
-        y += LINE + 1;
-        g.text(font, objective(), PAD, y, TEXT, true);
-        y += LINE;
+        for (FormattedCharSequence line : title) {
+            g.text(font, line, PAD, y, color, true);
+            y += LINE;
+        }
+        y++;
+        for (FormattedCharSequence line : objective) {
+            g.text(font, line, PAD, y, TEXT, true);
+            y += LINE;
+        }
         if (call.goal() > 0) {
             int w = width - 2 * PAD;
             g.fill(PAD, y, PAD + w, y + 3, 0xFF3A3430);

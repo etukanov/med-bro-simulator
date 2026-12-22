@@ -23,6 +23,10 @@ final class BuffsList implements HudPanels.Content {
     private static final int GOOD = 0xFFE6F0E6, BAD = 0xFFFF7A6E, DIM = 0xFFA8A8A8, ENDING = 0xFFFF5555;
     private static final String[] LEVELS = {"", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"};
 
+    /** Shown in the settings screen when you have nothing active. */
+    static final List<HudState.Perk> EXAMPLE = List.of(new HudState.Perk("hospimc:surgeon_gown", "Chirurg set", "+6 hearts, bleeding hits", 0xF0C24B),
+            new HudState.Perk("hospimc:scalpel", "Algemene heelkunde", "+15% melee damage", 0xFF5555));
+
     /** item for a perk, sprite for an effect. detail is a second line or null, timer the text on the right (may be empty). */
     private record Row(ItemStack item, Identifier sprite, String name, int color, String detail, String timer, int timerColor) {
         int height() { return detail == null ? LINE : 2 * LINE - 1; }

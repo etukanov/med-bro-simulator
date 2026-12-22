@@ -75,7 +75,7 @@ public final class HudConfig {
     }
 
     public static final Panel BUFFS = new Panel("buffs", Anchor.MIDDLE_RIGHT);
-    public static final Panel CALL = new Panel("call", Anchor.MIDDLE_LEFT);
+    public static final Panel CALL = new Panel("call", Anchor.TOP_RIGHT);
     private static final Panel[] ALL = {BUFFS, CALL};
 
     private HudConfig() {}

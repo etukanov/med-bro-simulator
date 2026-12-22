@@ -855,6 +855,20 @@ A bar at the top of your screen shows your class, XP, progress to the next exam,
 once you have the XP. You also get a chat message the moment you have enough XP for the next tier, with what you
 still need for the exam. `/medbro hud` turns the bar on or off.
 
+## Buffs list and call tracker
+
+Two more panels on your screen (they need the mod on your client):
+
+- **Active buffs list**: your full armor set bonus and sub-specialties first, then every effect with its icon and the time
+  left. Effects that a set, room or sub-specialty keeps topping up have no timer. It replaces vanilla's effect icons.
+- **Call tracker** (only during a call): what to do now, an arrow and the distance to where you have to be, the time
+  left, the loot you haven't brought home yet and the bonus waiting there. It replaces the call's bar at the top; the
+  mini-boss keeps its health bar.
+
+Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open the big map (**M**),
+click **HUD settings** and pick the **Buffs** or **Call** tab. A panel moves aside when something else is already in its
+spot. Turn one off and the vanilla icons or the call's bar come back. Saved in `config/hospimc-hud.properties`.
+
 ## Map and minimap
 
 The mod has its own map, so nobody has to install a separate map mod. It needs the mod on your client too
@@ -863,7 +877,7 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
 - **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
   (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
   below it. It moves down by itself when boss bars or effect icons need the space.
-- **Minimap settings**: open the big map (**M**) and click **Minimap settings** at the bottom right. Zoom, size
+- **Minimap settings**: open the big map (**M**) and click **HUD settings** at the bottom right. Zoom, size
   (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
   they are saved in `config/hospimc-client.properties`.
 - **Player heads** (on by default): everyone near you shows with their own head, cyan edge for colleagues, red for
