@@ -187,6 +187,8 @@ public final class Hospital {
     public static String upgradeBlocker(ServerPlayer p, UUID owner, Container storage) {
         Tier cur = tier(owner), next = cur.next();
         if (next == null) return "Already a UZ: the top tier. There is no \"UZ Plus\". Yet.";
+        String role = p == null ? null : Claims.managerBlocker(p, owner, "upgrade the hospital");
+        if (role != null) return role;
         if (next.minRankTier > 0 && topMemberTier(owner, p) < next.minRankTier)
             return "A " + next.prefix + " needs a member of rank tier " + next.minRankTier + (next == Tier.UZ ? " (a Professor)" : " (Diensthoofd / Kringvoorzitter level)") + ".";
         List<String> missing = new ArrayList<>();
@@ -235,10 +237,12 @@ public final class Hospital {
     /** Euros for a new hospital name (new signs, new letterhead, new website nobody visits). */
     public static final int RENAME_COST = 150;
 
-    /** Why p can't pay for a new name, or null (no euro check when p is null). */
+    /** Why p can't give the hospital a new name, or null (no role or euro check when p is null). */
     public static String renameBlocker(UUID owner) { return renameBlocker(null, owner); }
 
     public static String renameBlocker(ServerPlayer p, UUID owner) {
+        String role = p == null ? null : Claims.ownerBlocker(p, owner, "rename the hospital");
+        if (role != null) return role;
         if (p != null && nl.hospimc.career.Wallet.balance(p) < RENAME_COST)
             return "A new name costs " + nl.hospimc.career.Wallet.format(RENAME_COST) + " (you have " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + "). Signs aren't free.";
         return null;
@@ -279,9 +283,15 @@ public final class Hospital {
         return null;
     }
 
+    /** Why p can't hire this staff member, or null: the role first, then what the hospital still needs. */
+    public static String hireBlocker(ServerPlayer p, UUID owner, Staff s, Container storage) {
+        String role = hasStaff(owner, s) ? null : Claims.managerBlocker(p, owner, "hire staff");
+        return role != null ? role : hireBlocker(owner, s, storage);
+    }
+
     /** Hires staff, paid from the desk storage, and spawns them at pos. */
     public static boolean hire(ServerPlayer p, UUID owner, Staff s, Container storage, ServerLevel level, BlockPos pos) {
-        String why = hireBlocker(owner, s, storage);
+        String why = hireBlocker(p, owner, s, storage);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return false;
