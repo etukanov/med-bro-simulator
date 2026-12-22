@@ -59,6 +59,10 @@ public final class ClassKit {
             if (!level.isClientSide()) LAST_CHARGE.put(player.getUUID(), player.getAttackStrengthScale(0.5f));
             return InteractionResult.PASS;
         });
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
+            if (!blocked && taken > 0 && !BONUS_HIT.get() && source.getEntity() instanceof ServerPlayer p && source.getDirectEntity() == p
+                    && source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && heavy(p)) nl.hospimc.career.SubSpecialty.onChargedHit(p, victim);
+        });
         // Huisarts darts: a tagged snowball that shows the weapon; the tag carries the damage.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
             Entity proj = source.getDirectEntity();
@@ -88,7 +92,7 @@ public final class ClassKit {
     static void bonusDamage(ServerLevel level, ServerPlayer p, LivingEntity target, float amount) {
         BONUS_HIT.set(true);
         try {
-            target.setInvulnerableTime(0);
+            target.damageCooldownTime = 0;   // not invulnerableTime: that one is the respawn protection
             target.hurtServer(level, level.damageSources().playerAttack(p), amount);
         } finally {
             BONUS_HIT.set(false);
@@ -111,12 +115,12 @@ public final class ClassKit {
 
     // ── Chirurg ─────────────────────────────────────────────────────────
     /**
-     * Surgical crit: a jump crit always counts, otherwise a 25% chance. Adds {@code bonus} damage.
+     * Surgical crit: a jump crit always counts, otherwise a 25% chance (50% with Oftalmologie). Adds {@code bonus} damage.
      * Returns true when it crit.
      */
     static boolean surgicalCrit(ServerLevel level, ServerPlayer p, LivingEntity target, float bonus) {
         boolean jumpCrit = p.fallDistance > 0 && !p.onGround() && !p.isInWater() && !p.onClimbable();
-        if (!jumpCrit && p.getRandom().nextFloat() >= 0.25f) return false;
+        if (!jumpCrit && p.getRandom().nextFloat() >= nl.hospimc.career.SubSpecialty.precisionChance(p)) return false;
         bonusDamage(level, p, target, bonus);
         level.sendParticles(ParticleTypes.ENCHANTED_HIT, target.getX(), target.getY() + 1, target.getZ(), 14, 0.3, 0.4, 0.3, 0.3);
         level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1f, 1.3f);

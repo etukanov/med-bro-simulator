@@ -60,11 +60,11 @@ public abstract class MedicalWeapon extends Item {
     /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
     protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
 
-    /** Starts an ability cooldown: 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee. */
+    /** Starts an ability cooldown: 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee, 10% with Interventionele radiologie. */
     protected static void startCooldown(ServerPlayer p, ItemStack stack, int ticks) {
         if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT)) ticks = ticks * 3 / 4;
         if (p.hasEffect(nl.hospimc.registry.ModEffects.WIDE_AWAKE)) ticks = ticks * 4 / 5;
-        p.getCooldowns().addCooldown(stack, ticks);
+        p.getCooldowns().addCooldown(stack, nl.hospimc.career.SubSpecialty.recharge(p, ticks));
     }
 
     @Override

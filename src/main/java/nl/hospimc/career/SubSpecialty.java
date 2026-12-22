@@ -13,7 +13,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,10 +24,13 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import nl.hospimc.HospiMC;
+import nl.hospimc.item.ClassKit;
+import nl.hospimc.registry.ModEffects;
 import nl.hospimc.registry.ModItems;
 
 import java.util.ArrayList;
@@ -37,56 +43,56 @@ import java.util.function.Supplier;
 /**
  * Sub-specialty perks. When you reach Chirurg (Specialist Heelkunde), Internist (Specialist Interne Geneeskunde)
  * or Huisarts you claim ONE sub-specialty from that class's list, at your Study Desk; the endgame ranks of the same
- * branch (Staflid, Praktijkhouder and up) get a second slot (Rank.subSpecialtySlots). Choices are remembered per
+ * branch (Staflid, Praktijkhouder and up) can start a Fellowship: a second sub-specialty (Rank.subSpecialtySlots). Choices are remembered per
  * branch: if you retrain to another tier-5 class you can claim one for that class too, and your old ones come back
  * if you ever switch back. Saved as branch id → comma-separated sub-specialty ids.
  */
 public enum SubSpecialty {
     // ── Chirurg ──
     ALGEMENE_HEELKUNDE(Rank.SPECIALIST_HEELKUNDE, "Algemene heelkunde", "Als je alleen een scalpel hebt…",
-            "+15% melee damage. Every problem is a surgical problem.", () -> ModItems.SCALPEL),
+            "+10% melee damage. Every problem is a surgical problem.", () -> ModItems.SCALPEL),
     NKO(Rank.SPECIALIST_HEELKUNDE, "NKO", "WAT ZEGT U? IK HOOR U NIET!",
-            "Monsters within 20 blocks glow: you hear them coming (ironic, for an ear doctor).", () -> ModItems.STETHOSCOPE),
+            "Monsters within 20 blocks glow, and 1 in 10 hits misses you: you hear them coming (ironic, for an ear doctor).", () -> ModItems.STETHOSCOPE),
     OFTALMOLOGIE(Rank.SPECIALIST_HEELKUNDE, "Oftalmologie", "Leest u de onderste regel eens voor?",
-            "Permanent night vision. Is it better like this… or like this?", () -> Items.SPYGLASS),
+            "Permanent night vision, and precision cuts land 50% of the time instead of 25%. Is it better like this… or like this?", () -> Items.SPYGLASS),
     ORTHOPEDIE(Rank.SPECIALIST_HEELKUNDE, "Orthopedie", "Hamer, beitel, klaar.",
-            "Your hits knock back harder and you take 40% less knockback. Basically a carpenter.", () -> ModItems.BONE_SAW),
+            "Charged hits break a leg (Slowness I for 2 seconds) and knock back harder. You take 40% less knockback. Basically a carpenter.", () -> ModItems.BONE_SAW),
     // ── Internist ──
     CARDIOLOGIE(Rank.SPECIALIST_INTERNE, "Cardiologie", "Een hart van goud (en een reserve).",
             "+2 hearts of max health. You brought a spare.", () -> ModItems.DEFIBRILLATOR),
     GASTRO_ENTEROLOGIE(Rank.SPECIALIST_INTERNE, "Gastro-enterologie", "Scopie van boven of van onder?",
-            "Every meal gives Regeneration II for 5 seconds, and you are immune to Hunger and Nausea. You have seen worse, from both ends.", () -> ModItems.PILL_STRIP),
+            "Every meal gives Regeneration II for 8 seconds, and you are immune to Hunger and Nausea. You have seen worse, from both ends.", () -> ModItems.PILL_STRIP),
     NEFROLOGIE(Rank.SPECIALIST_INTERNE, "Nefrologie", "Het filter van de dienst.",
-            "Immune to Wither. Your kidneys filter it out (eGFR: excellent).", () -> ModItems.BLOOD_SAMPLE),
+            "Bad effects last half as long, and you are immune to Wither. Your kidneys filter it out (eGFR: excellent).", () -> ModItems.BLOOD_SAMPLE),
     PNEUMOLOGIE(Rank.SPECIALIST_INTERNE, "Pneumologie", "Diep inademen… en weer uit.",
-            "Permanent water breathing. Spirometry: off the charts.", () -> ModItems.OXYGEN_TANK),
+            "+10% movement speed and permanent water breathing. Spirometry: off the charts.", () -> ModItems.OXYGEN_TANK),
     // ── Anesthesist ──
     INTENSIEVE_ZORG(Rank.SPECIALIST_ANESTHESIE, "Intensieve zorg", "Alles onder controle. Behalve de monitor.",
-            "Below 4 hearts you get Regeneration II for 5 seconds (once a minute). The alarms are just background music.", () -> ModItems.ICU_MONITOR),
+            "Below 4 hearts you get Regeneration II for 8 seconds (once a minute). The alarms are just background music.", () -> ModItems.ICU_MONITOR),
     PIJNKLINIEK(Rank.SPECIALIST_ANESTHESIE, "Pijnkliniek", "Op een schaal van 1 tot 10?",
-            "+3 armor. Pain is just a number, and you decide the number.", () -> ModItems.PILL_STRIP),
+            "You take 10% less damage. Pain is just a number, and you decide the number.", () -> ModItems.PILL_STRIP),
     KINDERANESTHESIE(Rank.SPECIALIST_ANESTHESIE, "Kinderanesthesie", "Tel maar tot tien… één… twee…",
-            "Monsters within 5 blocks get sleepy (Slowness). Nobody makes it to three.", () -> ModItems.SYRINGE),
+            "Monsters and enemy players within 5 blocks get sleepy (Slowness). Nobody makes it to three.", () -> ModItems.SYRINGE),
     LOCOREGIONALE_ANESTHESIE(Rank.SPECIALIST_ANESTHESIE, "Locoregionale anesthesie", "Niet bewegen. Oei. Nog een keer.",
             "+0.5 block melee reach. It's not the needle, it's how long the needle is.", () -> Items.END_ROD),
     // ── Radioloog ──
     INTERVENTIONELE_RADIOLOGIE(Rank.SPECIALIST_RADIOLOGIE, "Interventionele radiologie", "Even een klein prikje in de lies.",
-            "+15% attack speed. In and out through the groin before they notice.", () -> ModItems.SUTURE_NEEDLE),
+            "Your instruments recharge 10% faster (X-ray beams too) and +15% attack speed. In and out through the groin before they notice.", () -> ModItems.SUTURE_NEEDLE),
     NEURORADIOLOGIE(Rank.SPECIALIST_RADIOLOGIE, "Neuroradiologie", "Ik zie iets… maar het is waarschijnlijk niets.",
-            "Other players within 24 blocks glow. Incidentaloma everywhere.", () -> ModItems.MRI_MAGNET),
+            "Monsters and players within 24 blocks glow, and you deal +8% damage to anything that glows. Incidentaloma everywhere.", () -> ModItems.MRI_MAGNET),
     ECHOGRAFIE(Rank.SPECIALIST_RADIOLOGIE, "Echografie", "Even koud gelletje, sorry.",
-            "Immune to Slowness and Mining Fatigue: with this much gel, everything slides.", () -> Items.SLIME_BALL),
+            "Immune to Slowness and Mining Fatigue, and you take 5% less damage: with this much gel, everything slides off.", () -> Items.SLIME_BALL),
     NUCLEAIRE_GENEESKUNDE(Rank.SPECIALIST_RADIOLOGIE, "Nucleaire geneeskunde", "Vandaag even geen baby's knuffelen.",
             "Whoever hits you up close glows and gets Slowness II for 3 seconds (every 6 seconds). Half-life: longer than theirs.", () -> Items.GLOWSTONE_DUST),
     // ── Huisarts ──
     SPORTGENEESKUNDE(Rank.HUISARTS, "Sportgeneeskunde", "Even rekken voor we beginnen.",
             "+15% movement speed. You actually do the exercises you prescribe.", () -> ModItems.HOSPITAL_CLOGS),
     TROPISCHE_GENEESKUNDE(Rank.HUISARTS, "Tropische geneeskunde", "Malariapil niet vergeten!",
-            "Immune to Poison and permanent fire resistance. You've been to hotter places.", () -> Items.CACTUS),
+            "Immune to Poison and Infection, permanent fire resistance, and 10% less damage from monsters. You've been to hotter places.", () -> Items.CACTUS),
     STAGEMEESTER(Rank.HUISARTS, "Stagemeester", "Doe jij het maar eens.",
-            "+20% XP when studying. The stagiair does the work, you sign the logbook.", () -> Items.WRITABLE_BOOK),
+            "+20% XP when studying and +10% ereloonsupplement. The stagiair does the work, you sign the logbook.", () -> Items.WRITABLE_BOOK),
     HUISBEZOEK(Rank.HUISARTS, "Huisbezoek", "De koffie staat al klaar, dokter.",
-            "Heal half a heart every 8 seconds. Every patient offers you a coffee and a koekje.", () -> ModItems.COFFEE);
+            "Heal half a heart every 6 seconds. Every patient offers you a coffee and a koekje.", () -> ModItems.COFFEE);
 
     public final Rank rank;
     public final String displayName;
@@ -109,25 +115,25 @@ public enum SubSpecialty {
     /** The effect in a few words, for the buffs list on the HUD. */
     public String hudText() {
         return switch (this) {
-            case ALGEMENE_HEELKUNDE -> "+15% melee damage";
-            case NKO -> "Monsters nearby glow";
-            case OFTALMOLOGIE -> "Night vision";
-            case ORTHOPEDIE -> "More knockback, take less";
+            case ALGEMENE_HEELKUNDE -> "+10% melee damage";
+            case NKO -> "Monsters glow, dodge 10%";
+            case OFTALMOLOGIE -> "Night vision, 50% precision cuts";
+            case ORTHOPEDIE -> "Charged hits slow, less knockback";
             case CARDIOLOGIE -> "+2 hearts";
             case GASTRO_ENTEROLOGIE -> "Meals heal, no hunger/nausea";
-            case NEFROLOGIE -> "Immune to Wither";
-            case PNEUMOLOGIE -> "Water breathing";
+            case NEFROLOGIE -> "Bad effects halved, no Wither";
+            case PNEUMOLOGIE -> "+10% speed, water breathing";
             case INTENSIEVE_ZORG -> "Heals below 4 hearts";
-            case PIJNKLINIEK -> "+3 armor";
-            case KINDERANESTHESIE -> "Slows monsters nearby";
+            case PIJNKLINIEK -> "-10% damage taken";
+            case KINDERANESTHESIE -> "Slows enemies nearby";
             case LOCOREGIONALE_ANESTHESIE -> "+0.5 block reach";
-            case INTERVENTIONELE_RADIOLOGIE -> "+15% attack speed";
-            case NEURORADIOLOGIE -> "Players nearby glow";
-            case ECHOGRAFIE -> "Immune to Slowness/Fatigue";
+            case INTERVENTIONELE_RADIOLOGIE -> "Faster recharge and attacks";
+            case NEURORADIOLOGIE -> "+8% damage to glowing targets";
+            case ECHOGRAFIE -> "No slow/fatigue, -5% damage taken";
             case NUCLEAIRE_GENEESKUNDE -> "Attackers glow and slow down";
             case SPORTGENEESKUNDE -> "+15% speed";
-            case TROPISCHE_GENEESKUNDE -> "No poison, no fire damage";
-            case STAGEMEESTER -> "+20% study XP";
+            case TROPISCHE_GENEESKUNDE -> "No poison/fire, tough vs monsters";
+            case STAGEMEESTER -> "+20% study XP, +10% euros";
             case HUISBEZOEK -> "Slowly heals you";
         };
     }
@@ -166,6 +172,14 @@ public enum SubSpecialty {
 
     /** Also makes sure the attachment type is registered. */
     public static void init() {
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
+            // NKO. Bleeding and other damage without an attacker can't miss; thrown mod items arrive as an empty (0) hit first.
+            if (amount <= 0 || !(victim instanceof ServerPlayer p) || source.getDirectEntity() == null || source.getEntity() == null
+                    || source.getEntity() == p || !has(p, NKO) || p.getRandom().nextFloat() >= DODGE_CHANCE) return true;
+            p.sendOverlayMessage(Component.literal("👂 Heard that one coming!").withStyle(ChatFormatting.AQUA));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.PLAYERS, 0.8f, 1.4f);
+            return false;
+        });
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
             if (blocked || taken <= 0 || !(victim instanceof ServerPlayer p) || !has(p, NUCLEAIRE_GENEESKUNDE)) return;
             // X-ray beams and other instant ranged hits also count as direct attacks, so check the distance as well.
@@ -211,8 +225,8 @@ public enum SubSpecialty {
         if (c.contains(s)) return "You already have it.";
         int slots = r.subSpecialtySlots();
         if (c.size() >= slots) {
-            return slots <= 1 ? "You already chose " + c.get(0).displayName + ". A second slot comes with your next rank (Staflid/Praktijkhouder)."
-                    : "All " + slots + " slots are taken. No fellowship hopping.";
+            return slots <= 1 ? "You already chose " + c.get(0).displayName + ". From Staflid/Praktijkhouder you can start a Fellowship for a second one."
+                    : "You already have a sub-specialty and a Fellowship. No fellowship hopping.";
         }
         return null;
     }
@@ -225,6 +239,7 @@ public enum SubSpecialty {
         }
         Map<String, String> m = new HashMap<>(p.getAttachedOrElse(DATA, Map.of()));
         List<String> ids = new ArrayList<>();
+        boolean fellowship = !chosen(p, s.rank).isEmpty();
         for (SubSpecialty c : chosen(p, s.rank)) ids.add(c.id());
         ids.add(s.id());
         m.put(s.rank.id(), String.join(",", ids));
@@ -234,9 +249,10 @@ public enum SubSpecialty {
         p.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 20, 0.5, 0.5, 0.5, 0);
         p.level().getServer().getPlayerList().broadcastSystemMessage(
                 Component.literal("🩺 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
-                        .append(Component.literal(" picked the sub-specialty ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal(fellowship ? " started a Fellowship in " : " picked the sub-specialty ").withStyle(ChatFormatting.GRAY))
                         .append(Component.literal(s.displayName).withStyle(s.rank.color))
                         .append(Component.literal(". \"" + s.motto + "\"").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY)), false);
+        if (fellowship) p.sendSystemMessage(Component.literal("🎓 Congratulations on your Fellowship! More work, same pay.").withStyle(ChatFormatting.LIGHT_PURPLE));
         return true;
     }
 
@@ -256,6 +272,7 @@ public enum SubSpecialty {
     private static final Identifier ARMOR = HospiMC.id("sub_armor");
     private static final Identifier ATTACK_SPEED = HospiMC.id("sub_attack_speed");
     private static final Identifier REACH = HospiMC.id("sub_reach");
+    private static final float DODGE_CHANCE = 0.10f;
     /** "Up close" for Nucleaire geneeskunde, in blocks. */
     private static final double RADIATION_RANGE = 5;
     private static final Map<java.util.UUID, Integer> ICU_COOLDOWN = new HashMap<>();
@@ -270,12 +287,12 @@ public enum SubSpecialty {
     /** Puts the attribute bonuses of the active sub-specialty on (and takes the others off). */
     public static void apply(ServerPlayer p) {
         List<SubSpecialty> s = active(p);
-        attr(p, Attributes.ATTACK_DAMAGE, DAMAGE, s.contains(ALGEMENE_HEELKUNDE) ? 0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        attr(p, Attributes.ATTACK_DAMAGE, DAMAGE, s.contains(ALGEMENE_HEELKUNDE) ? 0.10 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         attr(p, Attributes.MAX_HEALTH, HEALTH, s.contains(CARDIOLOGIE) ? 4 : 0, AttributeModifier.Operation.ADD_VALUE);
-        attr(p, Attributes.MOVEMENT_SPEED, SPEED, s.contains(SPORTGENEESKUNDE) ? 0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        attr(p, Attributes.MOVEMENT_SPEED, SPEED, s.contains(SPORTGENEESKUNDE) ? 0.15 : s.contains(PNEUMOLOGIE) ? 0.10 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         attr(p, Attributes.ATTACK_KNOCKBACK, KNOCKBACK, s.contains(ORTHOPEDIE) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         attr(p, Attributes.KNOCKBACK_RESISTANCE, KB_RESIST, s.contains(ORTHOPEDIE) ? 0.4 : 0, AttributeModifier.Operation.ADD_VALUE);
-        attr(p, Attributes.ARMOR, ARMOR, s.contains(PIJNKLINIEK) ? 3 : 0, AttributeModifier.Operation.ADD_VALUE);
+        attr(p, Attributes.ARMOR, ARMOR, 0, AttributeModifier.Operation.ADD_VALUE); // 1.0.0 gave Pijnkliniek +3 armor; takes it off old players
         attr(p, Attributes.ATTACK_SPEED, ATTACK_SPEED, s.contains(INTERVENTIONELE_RADIOLOGIE) ? 0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         attr(p, Attributes.ENTITY_INTERACTION_RANGE, REACH, s.contains(LOCOREGIONALE_ANESTHESIE) ? 0.5 : 0, AttributeModifier.Operation.ADD_VALUE);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
@@ -290,8 +307,43 @@ public enum SubSpecialty {
 
     /** Finished eating or drinking something with food value (Gastro-enterologie heals from it). */
     public static void onMeal(ServerPlayer p) {
-        if (has(p, GASTRO_ENTEROLOGIE)) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, true, true));
+        if (has(p, GASTRO_ENTEROLOGIE)) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1, true, true, true));
     }
+
+    /** Damage p is about to take or deal, after the sub-specialties of both sides (LivingEntityMixin). */
+    public static float scaleDamage(LivingEntity victim, DamageSource source, float amount) {
+        if (amount <= 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
+        if (victim instanceof ServerPlayer p) {
+            for (SubSpecialty s : active(p)) amount *= switch (s) {
+                case PIJNKLINIEK -> 0.90f;
+                case ECHOGRAFIE -> 0.95f;
+                case TROPISCHE_GENEESKUNDE -> source.getEntity() instanceof Enemy ? 0.90f : 1f;
+                default -> 1f;
+            };
+        }
+        if (source.getEntity() instanceof ServerPlayer atk && atk != victim && victim.hasEffect(MobEffects.GLOWING) && has(atk, NEURORADIOLOGIE)) amount *= 1.08f;
+        return amount;
+    }
+
+    /** Nefrologie: bad effects last half as long. Burnout and other endless effects have their own rules. */
+    public static MobEffectInstance filterEffect(ServerPlayer p, MobEffectInstance e) {
+        if (e.isInfiniteDuration() || e.getDuration() < 2 || e.getEffect().value().getCategory() != MobEffectCategory.HARMFUL || !has(p, NEFROLOGIE)) return e;
+        return new MobEffectInstance(e.getEffect(), e.getDuration() / 2, e.getAmplifier(), e.isAmbient(), e.isVisible(), e.showIcon());
+    }
+
+    /** Chance that a Chirurg's hit is a precision cut (a jump crit always is). */
+    public static float precisionChance(ServerPlayer p) { return has(p, OFTALMOLOGIE) ? 0.50f : 0.25f; }
+
+    /** Instrument cooldown after the sub-specialties. */
+    public static int recharge(ServerPlayer p, int ticks) { return has(p, INTERVENTIONELE_RADIOLOGIE) ? ticks * 9 / 10 : ticks; }
+
+    /** A fully charged melee hit landed. */
+    public static void onChargedHit(ServerPlayer p, LivingEntity target) {
+        if (has(p, ORTHOPEDIE)) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), p);
+    }
+
+    /** Extra ereloonsupplement in percent (Stagemeester). */
+    public static int feeBonus(ServerPlayer p) { return has(p, STAGEMEESTER) ? 10 : 0; }
 
     /** Extra study XP in percent (Stagemeester). */
     public static int studyBonus(ServerPlayer p) {
@@ -310,6 +362,7 @@ public enum SubSpecialty {
                 case TROPISCHE_GENEESKUNDE -> {
                     buff(p, MobEffects.FIRE_RESISTANCE, 100);
                     p.removeEffect(MobEffects.POISON);
+                    p.removeEffect(ModEffects.INFECTION);
                 }
                 case GASTRO_ENTEROLOGIE -> {
                     p.removeEffect(MobEffects.HUNGER);
@@ -322,16 +375,18 @@ public enum SubSpecialty {
                 }
                 case INTENSIEVE_ZORG -> {
                     if (p.getHealth() < 8f && t >= ICU_COOLDOWN.getOrDefault(p.getUUID(), 0)) {
-                        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, true, true));
+                        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1, true, true, true));
                         ICU_COOLDOWN.put(p.getUUID(), t + 1200);
                     }
                 }
                 case KINDERANESTHESIE -> {
-                    if (t % 40 == 7) for (Monster m : p.level().getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(5)))
+                    if (t % 40 == 7) for (LivingEntity m : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5),
+                            e -> e instanceof Monster || e instanceof ServerPlayer o && !o.isSpectator() && !o.isCreative() && ClassKit.mayHurt(p, o)))
                         m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 0, true, true));
                 }
                 case NEURORADIOLOGIE -> {
-                    if (t % 40 == 7) for (ServerPlayer o : p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(24), o -> o != p))
+                    if (t % 40 == 7) for (LivingEntity o : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24),
+                            o -> o != p && (o instanceof Monster || o instanceof ServerPlayer)))
                         o.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
                 }
                 case ECHOGRAFIE -> {
@@ -339,7 +394,7 @@ public enum SubSpecialty {
                     p.removeEffect(MobEffects.MINING_FATIGUE);
                 }
                 case HUISBEZOEK -> {
-                    if (t % 160 == 7 && p.getHealth() < p.getMaxHealth()) p.heal(1f);
+                    if (t % 120 == 7 && p.getHealth() < p.getMaxHealth()) p.heal(1f);
                 }
                 default -> { }
             }
