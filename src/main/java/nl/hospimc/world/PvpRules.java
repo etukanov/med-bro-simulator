@@ -42,7 +42,7 @@ public final class PvpRules {
                 if (look.dot(toAtk) < -0.3) {
                     BORON_HIT.set(true);
                     try {
-                        victim.setInvulnerableTime(0);
+                        victim.damageCooldownTime = 0;
                         victim.hurtServer(sl, sl.damageSources().playerAttack(atk), 3f);
                     } finally {
                         BORON_HIT.set(false);
@@ -83,7 +83,7 @@ public final class PvpRules {
                     if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
                     BORON_HIT.set(true);
                     try {
-                        victim.setInvulnerableTime(0);   // all three blades of a fan can land
+                        victim.damageCooldownTime = 0;   // all three blades of a fan can land
                         victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), nl.hospimc.item.ScissorsItem.DAMAGE);
                     } finally {
                         BORON_HIT.set(false);

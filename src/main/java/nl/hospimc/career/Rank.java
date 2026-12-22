@@ -35,8 +35,8 @@ public enum Rank {
 
     // ---- Endgame (tier 6-8). Each one remembers its branch (see branch()), so your class instruments,
     // armor set and ultimates keep working. No new weapons or gear and no buffs for tiers 6-8 (Eldar, 2026-12-21):
-    // they unlock a second sub-specialty slot and the top hospital tiers (Career.perksOf).
-    // Tier 6: second sub-specialty slot.
+    // they unlock a Fellowship (second sub-specialty) and the top hospital tiers (Career.perksOf).
+    // Tier 6: Fellowship.
     STAFLID_INTERNE("Staflid Interne", 6, 9000, ChatFormatting.BLUE, null),
     STAFLID_HEELKUNDE("Staflid Heelkunde", 6, 9000, ChatFormatting.RED, null),
     STAFLID_ANESTHESIE("Staflid Anesthesie", 6, 9000, ChatFormatting.DARK_PURPLE, null),

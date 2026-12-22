@@ -54,7 +54,7 @@ Training Positions and RIZIV Numbers are rare loot (good structures, rare ★ mo
 
 {{fig:sets}}
 
-**Sub-specialties.** At tier 5 you pick one perk from your class's list at the Study Desk (**Y** → Sub-specialty), for example NKO (monsters glow) or Cardiologie (+2 hearts). Tier 6 and up get a second one.
+**Sub-specialties.** At tier 5 you pick one perk from your class's list at the Study Desk (**Y** → Sub-specialty), for example Algemene heelkunde (+10% melee damage) or Cardiologie (+2 hearts). From tier 6 you can start a **Fellowship**: a second perk from the same list. More work, same pay.
 
 **Switching class.** At tier 4 and 5 you can retrain within the same tier from the Study Desk without an exam (costs Patient Files, plus a Training Position at tier 5).
 

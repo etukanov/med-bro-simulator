@@ -585,7 +585,7 @@ public final class Dossier {
                 for (Rank n : r.next()) nx.append(nx.isEmpty() ? "" : ", ").append(n.fullName());
                 tip.add(t("Leads to: " + nx, ChatFormatting.DARK_AQUA));
             }
-            if (r.subSpecialtySlots() > 0) tip.add(t("Sub-specialty slots: " + r.subSpecialtySlots() + " (🩺 tab)", ChatFormatting.LIGHT_PURPLE));
+            if (r.subSpecialtySlots() > 0) tip.add(t(r.subSpecialtySlots() > 1 ? "1 sub-specialty + 1 Fellowship (🩺 tab)" : "1 sub-specialty (🩺 tab)", ChatFormatting.LIGHT_PURPLE));
             tip.add(Component.empty());
 
             Component status;
@@ -685,8 +685,8 @@ public final class Dossier {
             }
             List<Component> hTip = new ArrayList<>();
             hTip.add(t(r.displayName, r.color));
-            hTip.add(t(mine ? "This is your class: " + slots + " slot" + (slots == 1 ? "" : "s") + "." : "Become a " + SubSpecialty.shortName(r) + " to choose from this list.", ChatFormatting.GRAY));
-            hTip.add(t("1 slot as " + SubSpecialty.shortName(r) + ", a 2nd from Staflid / Praktijkhouder.", ChatFormatting.DARK_AQUA));
+            hTip.add(t(mine ? "This is your class: 1 sub-specialty" + (slots > 1 ? " and 1 Fellowship." : ".") : "Become a " + SubSpecialty.shortName(r) + " to choose from this list.", ChatFormatting.GRAY));
+            hTip.add(t("From " + (r == Rank.HUISARTS ? "Praktijkhouder" : "Staflid") + " you can start a Fellowship: a second one.", ChatFormatting.DARK_AQUA));
             tiles.add(new PanelData.Tile(col, 0, stack(rankIcon(r)), t(SubSpecialty.shortName(r)),
                     t("Your slots grow with your rank.", ChatFormatting.GRAY), hStatus, hColor, mine, !mine, "", hTip));
             List<SubSpecialty> list = SubSpecialty.of(r);
@@ -704,17 +704,17 @@ public final class Dossier {
                 String why = SubSpecialty.blocker(p, sub);
                 if (chosen.contains(sub)) {
                     boolean on = SubSpecialty.has(p, sub);
-                    status = t(on ? "✔ Claimed" : "✔ Claimed (asleep)");
+                    status = t((chosen.indexOf(sub) > 0 ? "✔ Fellowship" : "✔ Claimed") + (on ? "" : " (asleep)"));
                     color = GREEN;
                     hl = on;
                     tip.add(t(on ? "Active." : "Works again when you are a " + SubSpecialty.shortName(r) + ".", ChatFormatting.GREEN));
                 } else if (why == null) {
-                    status = t("Unclaimed");
+                    status = t(chosen.isEmpty() ? "Unclaimed" : "Fellowship?");
                     color = WHITE;
                     if (desk) {
                         action = "pick:" + sub.id();
                         anyPickable = true;
-                        tip.add(t("▶ Click to select, then Confirm. This is forever!", ChatFormatting.YELLOW));
+                        tip.add(t(chosen.isEmpty() ? "▶ Click to select, then Confirm. This is forever!" : "▶ Click to start a Fellowship, then Confirm. More work, same pay!", ChatFormatting.YELLOW));
                     } else tip.add(t("Claim it at your Study Desk.", ChatFormatting.YELLOW));
                 } else {
                     status = t("✖ Locked");
@@ -725,7 +725,7 @@ public final class Dossier {
                 tiles.add(new PanelData.Tile(col, i + 1, stack(sub.icon()), t(sub.displayName), t(sub.effect), status, color, hl, dim, action, tip));
             }
         }
-        Component hint = t("Claim a sub-specialty for your class: 1 slot as specialist/huisarts, 2 from Staflid. No fellowship hopping.");
+        Component hint = t("Pick 1 sub-specialty for your class. From Staflid/Praktijkhouder: a Fellowship (a 2nd one).");
         Component footer = desk ? t("Click a sub-specialty to select it, then Confirm Selection.")
                 : t("Become a specialist or huisarts, then claim at your Study Desk.");
         return new PanelData("perks", title(), hint, footer, SubSpecialty.CLASSES.size(), 58, tabs(s), tiles, List.of(), List.of(), anyPickable);

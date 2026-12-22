@@ -47,11 +47,11 @@ public final class Wallet {
     }
 
     /**
-     * The player's own ereloonsupplement, minus the
+     * The player's own ereloonsupplement (Stagemeester asks a bit more), minus the
      * PhD salary cut while they are doing a PhD. Can be negative.
      */
     public static int totalPct(ServerPlayer p) {
-        return ereloonsupplementPct(Career.rank(p)) - Phd.salaryCutPct(p);
+        return ereloonsupplementPct(Career.rank(p)) + SubSpecialty.feeBonus(p) - Phd.salaryCutPct(p);
     }
 
     /** The supplement on top of a trade-in worth base euros. */
