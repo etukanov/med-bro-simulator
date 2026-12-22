@@ -122,7 +122,7 @@ final class ResetCommand {
         int members = Claims.members(h).size();
         return ask(c, "resethospital " + who.name(), ModItems.RECEPTION_DESK, "You sure you want to remove " + Hospital.name(h) + "?", List.of(
                 Component.literal("Owner: " + who.name() + ". Other members: " + members + "."),
-                Component.literal("Tier, name, rooms, staff and members are gone, and the area is no longer protected. This can't be undone!").withStyle(ChatFormatting.RED),
+                Component.literal("Tier, name, rooms, staff, members and the euros in the kas are gone, and the area is no longer protected. This can't be undone!").withStyle(ChatFormatting.RED),
                 Component.literal("The blocks and everything in storage stay.").withStyle(ChatFormatting.GREEN)),
                 "Close it down", () -> {
                     // It may have been handed over while the question was open: only wipe the hospital that was named in it.

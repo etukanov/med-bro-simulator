@@ -303,6 +303,10 @@ public final class Calls {
     private static final Map<UUID, Integer> OFFER_ER = new HashMap<>();
     /** Without a Spoedarts (Emergency Department) you only get routine Groen and Geel calls. */
     public static final Triage MAX_BASIC = Triage.GEEL;
+    /** With a Spoedarts (Emergency Department level II) also Oranje; Rood and Code Zwart need level III. */
+    public static final Triage MAX_SPOEDARTS = Triage.ORANJE;
+    /** Structure calls on the board of a UZ, each to a different kind of structure; other hospitals get one. */
+    public static final int UZ_DUNGEONS = 2;
     private static final Map<UUID, Active> CALLS = new HashMap<>();
     private static MinecraftServer server;
 
@@ -324,24 +328,28 @@ public final class Calls {
     public static List<Offer> offers(UUID hospital) {
         long day = server == null ? 0 : DayLength.dayNumber(server.overworld());
         boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
-        int erLevel = trauma ? 3 : er ? 2 : 0;
+        boolean uz = Hospital.tier(hospital) == Hospital.Tier.UZ;
+        int erLevel = trauma ? (uz ? 4 : 3) : er ? 2 : 0;   // anything that changes what the board may show
         List<Offer> list = OFFERS.get(hospital);
         if (list == null || list.isEmpty() || OFFER_DAY.getOrDefault(hospital, -1L) != day || OFFER_ER.getOrDefault(hospital, -1) != erLevel) {
             list = new ArrayList<>();
             RandomSource r = server.overworld().getRandom();
-            int top = trauma ? topTriage(hospital) : Math.min(topTriage(hospital), MAX_BASIC.ordinal());
+            int max = (trauma ? Triage.ROOD : er ? MAX_SPOEDARTS : MAX_BASIC).ordinal(), top = Math.min(topTriage(hospital), max);
             for (int i = 0; i < OFFER_COUNT; i++) {
                 // Mostly calls you can take; sometimes one tier above, as a "not yet" teaser.
                 int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
-                if (!trauma) t = Math.min(t, MAX_BASIC.ordinal() + 1);   // the teaser shows what Emergency III would unlock
+                t = Math.min(t, max + 1);   // the teaser shows what the next Emergency level would unlock
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.values()[1 + r.nextInt(Modifier.values().length - 1)];
                 List<Boss> bosses = BOSSES.get(triage);
                 list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
             }
             if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
-                Dungeon d = Dungeon.values()[r.nextInt(Dungeon.values().length)];
-                list.add(new Offer(Triage.ZWART, Modifier.NONE, d.boss, 0, d));
+                List<Dungeon> dungeons = new ArrayList<>(List.of(Dungeon.values()));
+                for (int i = 0; i < (uz ? UZ_DUNGEONS : 1); i++) {
+                    Dungeon d = dungeons.remove(r.nextInt(dungeons.size()));
+                    list.add(new Offer(Triage.ZWART, Modifier.NONE, d.boss, 0, d));
+                }
             }
             OFFERS.put(hospital, list);
             OFFER_DAY.put(hospital, day);
@@ -376,19 +384,19 @@ public final class Calls {
         return o.dungeon != null || o.modifier != Modifier.NONE || o.triage.ordinal() > MAX_BASIC.ordinal();
     }
 
-    /** The Spoedarts moves in at Emergency Department level II: calls with modifiers. */
+    /** The Spoedarts moves in at Emergency Department level II: calls with modifiers, and Oranje. */
     public static boolean hasSpoedarts(UUID hospital) {
         return hospital != null && Rooms.working(hospital, Rooms.Room.EMERGENCY) >= 2;
     }
 
-    /** Emergency Department level III: Oranje, Rood and Code Zwart calls. */
+    /** Emergency Department level III: Rood and Code Zwart calls. */
     public static boolean hasTraumaCenter(UUID hospital) {
         return hospital != null && Rooms.working(hospital, Rooms.Room.EMERGENCY) >= 3;
     }
 
-    /** Oranje, Rood and structure calls: they need Emergency Department level III. */
+    /** Rood and structure calls: they need Emergency Department level III. */
     public static boolean needsLevel3(Offer o) {
-        return o.dungeon != null || o.triage.ordinal() > MAX_BASIC.ordinal();
+        return o.dungeon != null || o.triage.ordinal() > MAX_SPOEDARTS.ordinal();
     }
 
     /** True while p is on a call and not home yet. */
