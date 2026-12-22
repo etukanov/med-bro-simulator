@@ -72,6 +72,9 @@ public final class Phd {
 
     private static void set(ServerPlayer p, PhdData d) { p.setAttached(DATA, d); }
 
+    /** Admin: the PhD never happened. Career.applyStats takes the hearts and the title off. */
+    static void reset(ServerPlayer p) { p.removeAttached(DATA); }
+
     public static boolean isDoctor(ServerPlayer p) { return get(p).stage() >= 2; }
     public static boolean isEnrolled(ServerPlayer p) { return get(p).stage() == 1; }
 

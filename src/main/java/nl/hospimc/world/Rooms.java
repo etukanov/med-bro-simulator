@@ -293,6 +293,19 @@ public final class Rooms {
         server.overworld().setAttached(DATA, Map.copyOf(m));
     }
 
+    /** The hospital is gone for good: forget its rooms and their levels. */
+    static void forget(UUID owner) {
+        drop(DATA, owner);
+        drop(ACTIVE, owner);
+        drop(LEVELS, owner);
+        drop(HOSPITAL_XP, owner);
+    }
+
+    private static <T> void drop(AttachmentType<Map<UUID, T>> type, UUID owner) {
+        Map<UUID, T> m = new HashMap<>(server.overworld().getAttachedOrElse(type, Map.of()));
+        if (m.remove(owner) != null) server.overworld().setAttached(type, Map.copyOf(m));
+    }
+
     // ── Container helpers ──
 
     public static int count(Container c, Item item) {

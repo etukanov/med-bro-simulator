@@ -267,6 +267,30 @@ public final class Hospital {
         if (!clean.isEmpty()) put(NAMES, owner, clean);
     }
 
+    /**
+     * Admin: wipes owner's hospital for good: desk binding, area, members, roles, tier, name, rooms, staff and its running call.
+     * Every block and item stays where it is, the desk storage included; the desk is a fresh one again.
+     */
+    public static void reset(UUID owner) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (Claims.isMember(p, owner)) nl.hospimc.ui.Dossier.close(p);
+        Calls.forget(owner);
+        GlobalPos core = Claims.coreOf(owner);
+        ServerLevel at = core == null ? null : server.getLevel(core.dimension());
+        if (at != null) Receptionist.remove(at, core.pos());
+        for (ServerLevel level : server.getAllLevels()) Doctors.removeAll(level, owner);
+        Claims.forget(owner);
+        Rooms.forget(owner);
+        drop(TIERS, owner);
+        drop(TIER_IDS, owner);
+        drop(NAMES, owner);
+        drop(STAFF, owner);   // the staff themselves go home in tick()
+    }
+
+    private static <T> void drop(AttachmentType<Map<UUID, T>> type, UUID owner) {
+        Map<UUID, T> m = new HashMap<>(get(type));
+        if (m.remove(owner) != null) server.overworld().setAttached(type, Map.copyOf(m));
+    }
+
     // ── staff ──
 
     private static List<String> staffIds(UUID owner) { return get(STAFF).getOrDefault(owner, List.of()); }
@@ -364,6 +388,10 @@ public final class Hospital {
                 UUID owner = ownerTag(m);
                 Staff type = typeTag(m);
                 if (owner == null || type == null) continue;
+                if (!hasStaff(owner, type)) {   // their hospital was reset, maybe while this chunk was unloaded
+                    m.discard();
+                    continue;
+                }
                 if (type == Staff.NURSE) {
                     for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, m.getBoundingBox().inflate(6), p -> Claims.isMember(p, owner))) {
                         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1, true, true, true));

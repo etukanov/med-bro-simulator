@@ -101,6 +101,9 @@ public final class HospitalCommand {
     /** Invites belong to one world: forget them when the server stops. */
     public static void clear() { INVITES.clear(); }
 
+    /** The hospital is gone for good: its open invites are void. */
+    static void forget(UUID owner) { INVITES.values().removeIf(i -> i.owner.equals(owner)); }
+
     /** Sends an invite with Accept/Decline buttons (the command and the Members tab). Tells p what went wrong if it can't. */
     public static boolean invite(ServerPlayer p, ServerPlayer target) {
         UUID h = Claims.hospitalOf(p);
