@@ -66,7 +66,7 @@ The same button then does whatever comes next:
 
 1. **Write 3 papers.** Each paper needs research data: 6 Blood Samples + 2 Patient Files (a stand-in until calls bring
    casusverslagen and the Klinisch bioloog). 35% of papers are accepted straight away ("Reviewer 2 was on holiday");
-   otherwise **Reviewer 2** shows up: a zombie with a clipboard (60 + 25×tier HP), "Major revisions" every 15 s
+   otherwise **Reviewer 2** shows up: a zombie with a book and quill (60 + 25×tier HP), "Major revisions" every 15 s
    (Slowness II 3 s) and asks for additional experiments at half health (heals 15% once). 4 minutes. The data is only
    handed in when the paper is accepted.
 2. **Public defense.** A jury of three at once: Promotor (zombie, 80 HP), Co-promotor (skeleton, 70 HP) and the External
@@ -91,7 +91,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
 |---|---|---|---|---|---|---|
-| Student | Admission Exam Proctor (zombie) | gray cardigan, round glasses, gray mustache, clipboard | 35 | 2 | 0 | — |
+| Student | Admission Exam Proctor (zombie) | gray cardigan, round glasses, gray mustache, book and quill | 35 | 2 | 0 | — |
 | Stagiair | Professor of Anatomy (skeleton) | lab coat, red bow tie, mortarboard and glasses on the skull, swings a bone | 55 | 4 | 2 | fast |
 | Co-assistent | Clinical Skills Examiner (zombie) | royal blue scrubs, navy cap, stethoscope | 70 | 5 | 4 | hard to knock back |
 | ASO / HAIO / ANIOS | Head of Department (zombie) | black suit, gold tie, gold glasses, slicked gray hair | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
@@ -231,20 +231,6 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 | Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 11 | 1.1 | 12.1 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
 | Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 7 | 1.6 | 11.2 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, drain 4 HP from every enemy within 6 blocks into you; you and teammates get Regeneration II + Strength I for 8s |
 
-### Shields (anyone)
-
-| Shield | Tier | Recipe | Blocks | Durability |
-|---|---|---|---|---|
-| Clipboard | ★ Common | Planks–Iron Nugget–Planks / Planks–Paper–Planks / 3 Planks | melee fully, projectiles (badges, scissors, Boron & Boulpaep, arrows) by half | 200 |
-| Lead X-ray Shield | ★★ Uncommon | Sterile Steel–Iron Block–Sterile Steel / Sterile Steel–Medical Fabric–Sterile Steel / Sterile Steel at the bottom | everything in front fully, and projectiles from almost any side; the Bone Saw disables it for half as long | 500 |
-| Bedpan Buckler | ★★★ Rare | Iron–_–Iron / Iron–Bandage–Iron / _–Iron–_ | everything in front; raises almost instantly, with a loud CLANG | 800 |
-| Spoed Swing Door | ★★★★ Epic | Sterile Steel–Iron Door–Sterile Steel / Iron Door–Circuit Board–Iron Door / Sterile Steel–Iron Door–Sterile Steel | everything from the front and the sides; axes stun it only half as long | 1200 |
-| Hospitalisation Insurance (Full Coverage) | ★★★★★ Legendary | Klevertje–Patient File–Klevertje / Patient File–Netherite Ingot–Patient File / Klevertje–Patient File–Klevertje | everything from every side; unbreakable, and axes can't stun it | ∞ |
-
-All are normal shields: hold right-click to block. They slow you down no more than a vanilla shield does.
-
-Teammates are your hospital colleagues (the owner and the members they invited with `/medbro hospital invite`); players on the same vanilla scoreboard team count too.
-
 ## Class balance overview
 
 Reaching a tier gives no stat buffs any more: only tier 1 adds +1 heart and +0.5 melee damage, so everyone from
@@ -285,16 +271,16 @@ crafted **components** (they have no XP value):
 
 | Component | Recipe (shapeless) | Used for |
 |---|---|---|
-| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Lead X-ray Shield, Helipad, Prescription Pen |
-| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set, Lead X-ray Shield |
+| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen |
+| Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology, Helipad, MRI Magnet |
 
 ```
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
                                     ├─► Circuit Board ─► ICU, Radiology, Helipad, MRI Magnet
-                                    └─► Scissors, Lead Shield, Helipad, Prescription Pen
-White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Medicine consultant set, Lead Shield
+                                    └─► Scissors, Helipad, Prescription Pen
+White Wool + Bandage ─► Medical Fabric ─► Reinforced Coat, Medicine consultant set
 ```
 
 ## Pacing (how long things take)
@@ -885,15 +871,15 @@ Legendary weapons and armor have a gold name.
 
 ## Durability and repair
 
-The rarer the gear, the longer it lasts. Only **Legendary** weapons, armor and shields and the **Boron & Boulpaep** never break.
+The rarer the gear, the longer it lasts. Only **Legendary** weapons and armor and the **Boron & Boulpaep** never break.
 
-| Tier | Weapon | Armor (helmet / chest / legs / boots) | Shield |
-|---|---|---|---|
-| ★ Common | 250 | 165 / 240 / 225 / 195 | 200 |
-| ★★ Uncommon | 500 | 275 / 400 / 375 / 325 | 500 |
-| ★★★ Rare | 1000 | 440 / 640 / 600 / 520 | 800 |
-| ★★★★ Epic | 2000 | 660 / 960 / 900 / 780 | 1200 |
-| ★★★★★ Legendary | never breaks | never breaks | never breaks |
+| Tier | Weapon | Armor (helmet / chest / legs / boots) |
+|---|---|---|
+| ★ Common | 250 | 165 / 240 / 225 / 195 |
+| ★★ Uncommon | 500 | 275 / 400 / 375 / 325 |
+| ★★★ Rare | 1000 | 440 / 640 / 600 / 520 |
+| ★★★★ Epic | 2000 | 660 / 960 / 900 / 780 |
+| ★★★★★ Legendary | never breaks | never breaks |
 
 A weapon loses one point per hit and one per right-click ability. Everything that can break is repaired on an **anvil** for Minecraft
 XP levels, a quarter per item, and its tooltip shows the durability and what to repair it with:
@@ -901,9 +887,7 @@ XP levels, a quarter per item, and its tooltip shows the durability and what to 
 | Gear | Repair with |
 |---|---|
 | Common and Uncommon weapons | Iron Ingot |
-| Rare and Epic weapons, Lead X-ray Shield | Sterile Steel |
-| Clipboard | Planks |
-| Bedpan Buckler, Spoed Swing Door | Iron Ingot |
+| Rare and Epic weapons | Sterile Steel |
 | Hoodie, Jeans, Patient Gown | White, Gray or Blue Wool |
 | Scrubs | Light Blue Wool |
 | Name Badge, White Coat, Hospital Clogs | White Wool |

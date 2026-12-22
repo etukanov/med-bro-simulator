@@ -214,7 +214,7 @@ public final class Calls {
                     new Boss(() -> EntityTypes.ZOMBIE, "The Hypochondriac", "\"I googled my symptoms. It's definitely all of them.\"", 40, 3, 2, () -> Items.PAPER, 0),
                     new Boss(() -> EntityTypes.HUSK, "Drunk Student at the ER", "\"I'm fine. I'm FINE. Who are you?\"", 45, 3, 0, () -> Items.GLASS_BOTTLE, 0)),
             Triage.GEEL, List.of(
-                    new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 90, 7, 6, () -> ModItems.CLIPBOARD, 1),
+                    new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 90, 7, 6, () -> Items.WRITABLE_BOOK, 1),
                     new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 90, 6, 6, () -> Items.SHIELD, 1)),
             Triage.ORANJE, List.of(
                     new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 160, 9, 10, () -> ModItems.PILL_STRIP, 1),

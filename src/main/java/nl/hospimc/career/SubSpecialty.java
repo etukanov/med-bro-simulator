@@ -84,7 +84,7 @@ public enum SubSpecialty {
     TROPISCHE_GENEESKUNDE(Rank.HUISARTS, "Tropische geneeskunde", "Malariapil niet vergeten!",
             "Immune to Poison and permanent fire resistance. You've been to hotter places.", () -> Items.CACTUS),
     STAGEMEESTER(Rank.HUISARTS, "Stagemeester", "Doe jij het maar eens.",
-            "+20% XP when studying. The stagiair does the work, you sign the logbook.", () -> ModItems.CLIPBOARD),
+            "+20% XP when studying. The stagiair does the work, you sign the logbook.", () -> Items.WRITABLE_BOOK),
     HUISBEZOEK(Rank.HUISARTS, "Huisbezoek", "De koffie staat al klaar, dokter.",
             "Heal half a heart every 8 seconds. Every patient offers you a coffee and a koekje.", () -> ModItems.COFFEE);
 

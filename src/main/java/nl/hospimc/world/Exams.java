@@ -55,7 +55,7 @@ public final class Exams {
         boolean gp = target.isHuisartsLine();
         return switch (target.tier) {
             case 6 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, gp ? "Accreditation Inspector" : "Hoofdgeneesheer",
-                    240, 8, 0.28, 10, 0.8, true, () -> nl.hospimc.registry.ModItems.CLIPBOARD);
+                    240, 8, 0.28, 10, 0.8, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
             case 7 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, gp ? "RIZIV Controlearts" : "Chairman of the Board",
                     320, 9, 0.28, 12, 0.9, true, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
             case 8 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "The Author of the Boron & Boulpaep",
@@ -66,7 +66,7 @@ public final class Exams {
 
     private static Boss boss(int tier) {
         return switch (tier) {
-            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 35, 2, 0.23, 0, 0, false, () -> nl.hospimc.registry.ModItems.CLIPBOARD);
+            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 35, 2, 0.23, 0, 0, false, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
             case 2 -> new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Professor of Anatomy", 55, 4, 0.27, 2, 0, false, () -> net.minecraft.world.item.Items.BONE);
             case 3 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Clinical Skills Examiner", 70, 5, 0.26, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
             case 4 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Head of Department", 110, 7, 0.27, 6, 0.6, true, () -> nl.hospimc.registry.ModItems.PRESCRIPTION);
@@ -157,7 +157,7 @@ public final class Exams {
     public static boolean startReviewer2(ServerPlayer p, java.util.function.Consumer<ServerPlayer> onPass) {
         int tier = Math.max(4, Career.rank(p).tier);
         Boss spec = new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Reviewer 2", 60 + 25 * tier, 4 + tier / 2.0, 0.27,
-                2 * tier, 0.5, true, () -> nl.hospimc.registry.ModItems.CLIPBOARD);
+                2 * tier, 0.5, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
         if (!startFight(p, null, Kind.REVIEWER_2, java.util.List.of(spec), java.util.List.<net.minecraft.world.item.Item[]>of(nl.hospimc.registry.ModItems.EXAMINER_OUTFITS[0]),
                 "Peer review: Reviewer 2", 4, onPass)) return false;
         p.sendSystemMessage(Component.literal("📝 Reviewer 2 has some \"minor\" comments. Defeat them within 4 minutes or your paper is rejected.").withStyle(ChatFormatting.YELLOW));
