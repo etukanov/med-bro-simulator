@@ -148,7 +148,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 - **Days are longer** (15 minutes of daylight); nights are normal.
 - **Medication replaces potions.** Brewing stands are closed; buy pills at the Pharmacy.
 - **Coffee** (2 cocoa beans + sugar + glass bottle): Speed, Haste and faster weapon abilities. A third cup within 5 minutes gives you the shakes.
-- **PvP** is on, except between colleagues. Killing a player drops their Patient Files.
+- **PvP** is on, except between colleagues (unless the owner allows it). Killing a player drops their Patient Files.
 
 ## Keys and commands
 
