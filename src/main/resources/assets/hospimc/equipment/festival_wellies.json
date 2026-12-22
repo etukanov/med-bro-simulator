@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hospimc:festival_wellies"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hospimc:festival_wellies"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hospimc:festival_wellies"
+      }
+    ]
+  }
+}

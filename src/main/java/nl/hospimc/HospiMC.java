@@ -32,6 +32,7 @@ public class HospiMC implements ModInitializer {
         ModEffects.init();
         ModBlocks.init();
         ModItems.init();
+        nl.hospimc.world.Bijscholing.init();
         nl.hospimc.gear.Gear.init();   // before Doctors: Bob sleutelhanger must get the first say on a death
         Career.init();
         nl.hospimc.career.Phd.init();
@@ -41,7 +42,6 @@ public class HospiMC implements ModInitializer {
         Claims.init();
         nl.hospimc.world.ClockIn.init();
         LootHooks.init();
-        nl.hospimc.item.DeBoronItem.init();
         nl.hospimc.item.ClassKit.init();
         nl.hospimc.world.Rooms.init();
         nl.hospimc.world.Prefs.init();
@@ -54,7 +54,10 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
+        Burnout.init();
+        nl.hospimc.world.Paaz.init();
         nl.hospimc.map.MapSync.init();
+        nl.hospimc.hud.HudSync.init();
         nl.hospimc.world.Leftovers.init();
         PvpRules.init();
         nl.hospimc.world.PotionBan.init();
@@ -80,6 +83,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Shop.clear();
             nl.hospimc.world.Hospital.clear();
             Burnout.clear();
+            nl.hospimc.world.Paaz.clear();
             nl.hospimc.career.SubSpecialty.clear();
             nl.hospimc.gear.Gear.clear();
             nl.hospimc.item.ClassKit.clear();
@@ -88,6 +92,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.OnCall.clear();
             nl.hospimc.world.Calls.clear();
             nl.hospimc.map.MapSync.clear();
+            nl.hospimc.hud.HudSync.clear();
             nl.hospimc.world.Ambulance.clear();
             nl.hospimc.world.Calls.setServer(null);
             Claims.setServer(null);
@@ -101,6 +106,7 @@ public class HospiMC implements ModInitializer {
             Claims.tick(server);
             nl.hospimc.world.ClockIn.tick(server);
             Burnout.tick(server);
+            nl.hospimc.world.Paaz.tick(server);
             nl.hospimc.world.NightShift.tick(server);
             nl.hospimc.world.Exams.tick(server);
             nl.hospimc.world.Patients.tick(server);
@@ -110,6 +116,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Calls.tick(server);
             nl.hospimc.world.Calls.tickHome(server);
             nl.hospimc.map.MapSync.tick(server);
+            nl.hospimc.hud.HudSync.tick(server);
             nl.hospimc.world.Ambulance.tick(server);
             nl.hospimc.world.Pandemic.tick(server);
             nl.hospimc.world.Hud.tick(server);

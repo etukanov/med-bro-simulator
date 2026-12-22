@@ -115,10 +115,10 @@ public class SpoedbordMenu extends ButtonMenu {
         if (Calls.isHuisarts(viewer)) lore.add(line("🏠 Huisbezoek bonus: +" + Calls.HUISBEZOEK_EXTRACT_PCT + "% extraction bonus, +"
                 + Calls.HUISBEZOEK_NOTA_PCT + "% invoice drops", ChatFormatting.DARK_GREEN));
         if (nl.hospimc.world.Rooms.working(Claims.hospitalOf(viewer), nl.hospimc.world.Rooms.Room.RADIOLOGY) >= 2) {
-            lore.add(line("Mini-boss (Dienstdoende radioloog's imaging): " + o.boss().name(), ChatFormatting.LIGHT_PURPLE));
+            lore.add(line("Mini-boss (Radiologisch technoloog's scan): " + o.boss().name(), ChatFormatting.LIGHT_PURPLE));
             lore.add(line("  " + o.boss().quote(), ChatFormatting.DARK_GRAY));
         } else {
-            lore.add(line("Mini-boss: ??? (no Dienstdoende radioloog to do the imaging)", ChatFormatting.DARK_GRAY));
+            lore.add(line("Mini-boss: ??? (no Radiologisch technoloog to do the scan)", ChatFormatting.DARK_GRAY));
         }
         lore.add(line("Mini-boss loot: ~" + o.triage().bossNotas + " Ereloonnota's, " + o.triage().bossReports + " Casusverslagen", ChatFormatting.GOLD));
         lore.add(Component.empty());

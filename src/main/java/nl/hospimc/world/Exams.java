@@ -55,7 +55,7 @@ public final class Exams {
         boolean gp = target.isHuisartsLine();
         return switch (target.tier) {
             case 6 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, gp ? "Accreditation Inspector" : "Hoofdgeneesheer",
-                    240, 8, 0.28, 10, 0.8, true, () -> nl.hospimc.registry.ModItems.CLIPBOARD);
+                    240, 8, 0.28, 10, 0.8, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
             case 7 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, gp ? "RIZIV Controlearts" : "Chairman of the Board",
                     320, 9, 0.28, 12, 0.9, true, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
             case 8 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "The Author of the Boron & Boulpaep",
@@ -66,7 +66,7 @@ public final class Exams {
 
     private static Boss boss(int tier) {
         return switch (tier) {
-            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 35, 2, 0.23, 0, 0, false, () -> nl.hospimc.registry.ModItems.CLIPBOARD);
+            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 35, 2, 0.23, 0, 0, false, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
             case 2 -> new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Professor of Anatomy", 55, 4, 0.27, 2, 0, false, () -> net.minecraft.world.item.Items.BONE);
             case 3 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Clinical Skills Examiner", 70, 5, 0.26, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
             case 4 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Head of Department", 110, 7, 0.27, 6, 0.6, true, () -> nl.hospimc.registry.ModItems.PRESCRIPTION);
@@ -85,8 +85,8 @@ public final class Exams {
 
     public static boolean inExam(ServerPlayer p) { return EXAMS.containsKey(p.getUUID()); }
 
-    /** Spawns one examiner in its outfit. The Lecture Hall makes it start at 75% health. */
-    private static Mob spawnBoss(ServerPlayer p, ServerLevel level, BlockPos pos, Boss spec, net.minecraft.world.item.Item[] outfit, int tired) {
+    /** Spawns one examiner in its outfit. */
+    private static Mob spawnBoss(ServerPlayer p, ServerLevel level, BlockPos pos, Boss spec, net.minecraft.world.item.Item[] outfit) {
         Mob boss = Spawning.spawn(level, spec.type(), pos, spec.name(), spec.hp(), TAG);
         if (boss == null) return null;
         if (boss instanceof net.minecraft.world.entity.monster.zombie.Zombie z) z.setBaby(false);
@@ -102,28 +102,10 @@ public final class Exams {
         boss.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
         for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values()) boss.setDropChance(s, 0f);
         if (spec.resistance()) boss.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, -1, 0));
-        boss.setHealth(boss.getMaxHealth() * (1f - lectureHallPct(tired) / 100f));
+        boss.setHealth(boss.getMaxHealth());
         boss.setPersistenceRequired();
         boss.setTarget(p);
         return boss;
-    }
-
-    /** True (and tells the player) when they fight in their own hospital and its Lecture Hall works. */
-    /** Health the examiner loses at Lecture Hall level 0-3. */
-    public static int lectureHallPct(int level) {
-        return switch (level) { case 1 -> 25; case 2 -> 35; case 3 -> 45; default -> 0; };
-    }
-
-    /** The Lecture Hall's working level (0 if none) when they fight in their own hospital, and tells the player. */
-    private static int lectureHall(ServerPlayer p, ServerLevel level) {
-        UUID home = Claims.ownerAt(level, p.blockPosition());
-        int lvl = home != null && Claims.isMember(p, home) ? Rooms.working(home, Rooms.Room.LECTURE_HALL) : 0;
-        if (lvl > 0) {
-            p.sendSystemMessage(Component.literal("🎓 Lecture Hall " + Rooms.roman(lvl) + ": the examiners are " + (lvl >= 3 ? "exhausted" : lvl == 2 ? "quite tired" : "a bit tired")
-                    + " today (" + lectureHallPct(lvl) + "% less health).").withStyle(ChatFormatting.AQUA));
-            return lvl;
-        }
-        return 0;
     }
 
     /**
@@ -137,14 +119,13 @@ public final class Exams {
             return false;
         }
         ServerLevel level = p.level();
-        int tired = lectureHall(p, level);
         java.util.List<UUID> ids = new java.util.ArrayList<>();
         BlockPos first = null;
         for (int i = 0; i < specs.size(); i++) {
             BlockPos pos = Spawning.surfaceNear(level, p.blockPosition(), 4, 8);
             if (pos == null) pos = p.blockPosition();
             if (first == null) first = pos;
-            Mob boss = spawnBoss(p, level, pos, specs.get(i), outfits.get(i), tired);
+            Mob boss = spawnBoss(p, level, pos, specs.get(i), outfits.get(i));
             if (boss != null) ids.add(boss.getUUID());
         }
         if (ids.isEmpty()) return false;
@@ -176,7 +157,7 @@ public final class Exams {
     public static boolean startReviewer2(ServerPlayer p, java.util.function.Consumer<ServerPlayer> onPass) {
         int tier = Math.max(4, Career.rank(p).tier);
         Boss spec = new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Reviewer 2", 60 + 25 * tier, 4 + tier / 2.0, 0.27,
-                2 * tier, 0.5, true, () -> nl.hospimc.registry.ModItems.CLIPBOARD);
+                2 * tier, 0.5, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
         if (!startFight(p, null, Kind.REVIEWER_2, java.util.List.of(spec), java.util.List.<net.minecraft.world.item.Item[]>of(nl.hospimc.registry.ModItems.EXAMINER_OUTFITS[0]),
                 "Peer review: Reviewer 2", 4, onPass)) return false;
         p.sendSystemMessage(Component.literal("📝 Reviewer 2 has some \"minor\" comments. Defeat them within 4 minutes or your paper is rejected.").withStyle(ChatFormatting.YELLOW));

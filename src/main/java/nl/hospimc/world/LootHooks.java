@@ -69,6 +69,7 @@ public final class LootHooks {
         chance(out, r, 0.20f, ModItems.TRAINING_POSITION, 1, 1);
         chance(out, r, 0.07f, ModItems.RIZIV_NUMBER, 1, 1);
         chance(out, r, 0.04f, ModItems.DE_BORON, 1, 1);
+        if (r.nextFloat() < 0.12f) out.add(new ItemStack(nl.hospimc.gear.Gear.rollOddArmor(r, 2)));
         return out;
     }
 }

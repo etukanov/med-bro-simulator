@@ -4,15 +4,20 @@
   "package": "nl.hospimc.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "AnvilMenuMixin",
     "EntityMixin",
     "FoodPropertiesMixin",
     "InventoryMenuMixin",
+    "MobMixin",
     "ServerGamePacketListenerImplMixin",
     "PlayerMixin"
   ],
   "client": [
+    "client.AbstractContainerScreenMixin",
+    "client.BossHealthOverlayAccessor",
     "client.CreativeModeInventoryScreenMixin",
-    "client.InventoryScreenMixin"
+    "client.InventoryScreenMixin",
+    "client.MinecraftMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

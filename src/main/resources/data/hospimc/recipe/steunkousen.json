@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "minecraft:white_wool",
+    "B": "hospimc:bandage",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "WSW",
+    "B B",
+    "B B"
+  ],
+  "result": {
+    "id": "hospimc:steunkousen"
+  }
+}

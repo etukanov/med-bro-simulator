@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hospimc:covid_suit"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hospimc:covid_suit"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hospimc:covid_suit"
+      }
+    ]
+  }
+}

@@ -41,7 +41,34 @@ public final class Career {
         return d == null ? CareerData.DEFAULT : d;
     }
 
-    public static void set(ServerPlayer p, CareerData d) { p.setAttached(DATA, d); }
+    public static void set(ServerPlayer p, CareerData d) {
+        CareerData old = get(p);
+        p.setAttached(DATA, d);
+        // all XP comes through here, so this is where you hear that you have enough for the next tier
+        if (d.rank() == old.rank() && d.xp() > old.xp()) announceNextTier(p, old.xp());
+    }
+
+    /** Tells the player which next ranks they now have the XP for; ranks they already had it for at xpBefore stay quiet. */
+    private static void announceNextTier(ServerPlayer p, int xpBefore) {
+        CareerData d = get(p);
+        List<Rank> ready = d.rank().next().stream().filter(r -> xpBefore < r.xpRequired && d.xp() >= r.xpRequired).toList();
+        if (ready.isEmpty()) return;
+        MutableComponent names = Component.empty();
+        for (int i = 0; i < ready.size(); i++) {
+            if (i > 0) names.append(Component.literal(i == ready.size() - 1 ? " or " : ", ").withStyle(ChatFormatting.GOLD));
+            names.append(rankTag(ready.get(i)));
+        }
+        p.sendSystemMessage(Component.literal("🎓 You have enough XP to become ").withStyle(ChatFormatting.GOLD).append(names)
+                .append(Component.literal("! Take the exam at a Study Desk. Your mother has already told the neighbours.").withStyle(ChatFormatting.GOLD)));
+        // the next ranks of one class all ask for the same things
+        Rank first = ready.getFirst();
+        List<String> missing = new java.util.ArrayList<>();
+        Item key = first.keyItem();
+        if (key != null && countItem(p, key) < 1) missing.add("a " + new ItemStack(key).getHoverName().getString());
+        if (first.isProfessor() && !Phd.isDoctor(p)) missing.add("a PhD");
+        if (!missing.isEmpty()) p.sendSystemMessage(Component.literal("   You still need " + String.join(" and ", missing) + ".").withStyle(ChatFormatting.GRAY));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 1f, 1.2f);
+    }
 
     public static Rank rank(ServerPlayer p) { return get(p).rank(); }
 
@@ -76,7 +103,7 @@ public final class Career {
     }
 
     /**
-     * Turns raw XP (from items on a study desk) into career XP, with the Lab (+25%) and
+     * Turns raw XP (from items on a study desk) into career XP, with the Lab (+25%), Lecture Hall (+10%) and
      * White Coat set (+10%) bonuses. Returns XP gained.
      */
     public static int study(ServerPlayer p, int raw) {
@@ -84,6 +111,7 @@ public final class Career {
         java.util.UUID hospital = Claims.hospitalOf(p);
         int pct = 100;
         pct += switch (nl.hospimc.world.Rooms.working(hospital, nl.hospimc.world.Rooms.Room.LAB)) { case 1 -> 25; case 2 -> 40; case 3 -> 60; default -> 0; };
+        if (nl.hospimc.world.Rooms.active(hospital, nl.hospimc.world.Rooms.Room.LECTURE_HALL)) pct += 10;
         if (nl.hospimc.world.Hospital.hasStaff(hospital, nl.hospimc.world.Hospital.Staff.LAB_TECHNICIAN)) pct += 10;
         if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
         else if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.ZIEKENHUISNETWERK) pct += 5;
@@ -223,6 +251,8 @@ public final class Career {
                 Component.literal("🎓 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
                         .append(Component.literal(" is now ").withStyle(ChatFormatting.GRAY))
                         .append(rankTag(target)), false);
+        // banked more XP than this exam needed? Then the next one may be open already
+        announceNextTier(p, -1);
     }
 
     /** The instruments that a rank unlocks; their recipes are shown on promotion and with /medbro instrument. */
@@ -331,6 +361,9 @@ public final class Career {
                 .append(Component.literal(String.valueOf(d.xp())).withStyle(ChatFormatting.GREEN))
                 .append(Component.literal("   Kills: " + d.kills() + "   Deaths: " + d.deaths()).withStyle(ChatFormatting.DARK_GRAY)));
         p.sendSystemMessage(Wallet.balanceLine(p));
+        if (nl.hospimc.Config.get().burnoutEnabled)
+            p.sendSystemMessage(Component.literal("Burnout: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(nl.hospimc.world.Burnout.statusText(p)).withStyle(ChatFormatting.DARK_PURPLE)));
         Phd.PhdData phd = Phd.get(p);
         p.sendSystemMessage(Component.literal("PhD: ").withStyle(ChatFormatting.GRAY).append(Component.literal(
                 phd.stage() >= 2 ? "Dr. (done)" : phd.stage() == 1 ? "enrolled, papers " + phd.papers() + "/" + Phd.PAPERS_NEEDED + " (PhD salary: trade-ins -" + Phd.SALARY_CUT_PCT + "%)"

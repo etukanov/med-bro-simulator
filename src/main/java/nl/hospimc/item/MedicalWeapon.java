@@ -60,6 +60,13 @@ public abstract class MedicalWeapon extends Item {
     /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
     protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
 
+    /** Starts an ability cooldown: 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee. */
+    protected static void startCooldown(ServerPlayer p, ItemStack stack, int ticks) {
+        if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT)) ticks = ticks * 3 / 4;
+        if (p.hasEffect(nl.hospimc.registry.ModEffects.WIDE_AWAKE)) ticks = ticks * 4 / 5;
+        p.getCooldowns().addCooldown(stack, ticks);
+    }
+
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         super.hurtEnemy(stack, target, attacker);
@@ -78,9 +85,12 @@ public abstract class MedicalWeapon extends Item {
                 return InteractionResult.FAIL;
             }
             boolean sneaking = sp.isShiftKeyDown();
+            boolean ranged = ClassKit.ranged(stack);
             if (ability(sl, sp, stack)) {
                 int cd = cooldownTicks(sp, stack, sneaking);
-                if (cd > 0) sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? cd * 3 / 4 : cd);
+                if (cd > 0) startCooldown(sp, stack, cd);
+                // Switching stance is free. Melee hits wear it too, through the WEAPON component.
+                if (ClassKit.ranged(stack) == ranged) stack.hurtAndBreak(1, sp, hand);
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.FAIL;
@@ -99,5 +109,6 @@ public abstract class MedicalWeapon extends Item {
         out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
         if (hitText != null) out.accept(Component.literal("On hit: " + hitText).withStyle(ChatFormatting.GRAY));
         if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
+        GearTier.durabilityLine(stack, out);
     }
 }

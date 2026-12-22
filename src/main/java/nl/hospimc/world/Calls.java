@@ -214,7 +214,7 @@ public final class Calls {
                     new Boss(() -> EntityTypes.ZOMBIE, "The Hypochondriac", "\"I googled my symptoms. It's definitely all of them.\"", 40, 3, 2, () -> Items.PAPER, 0),
                     new Boss(() -> EntityTypes.HUSK, "Drunk Student at the ER", "\"I'm fine. I'm FINE. Who are you?\"", 45, 3, 0, () -> Items.GLASS_BOTTLE, 0)),
             Triage.GEEL, List.of(
-                    new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 90, 7, 6, () -> ModItems.CLIPBOARD, 1),
+                    new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 90, 7, 6, () -> Items.WRITABLE_BOOK, 1),
                     new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 90, 6, 6, () -> Items.SHIELD, 1)),
             Triage.ORANJE, List.of(
                     new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 160, 9, 10, () -> ModItems.PILL_STRIP, 1),
@@ -246,6 +246,8 @@ public final class Calls {
         final net.minecraft.resources.ResourceKey<Level> dim;
         final Set<UUID> party = new LinkedHashSet<>();
         final Set<UUID> extracted = new HashSet<>();
+        /** Who has shown up in the zone: the call counted towards their burnout. */
+        final Set<UUID> showedUp = new HashSet<>();
         final Map<UUID, ServerBossEvent> bars = new HashMap<>();
         Stage stage = Stage.TRAVEL;
         int kills;
@@ -589,6 +591,7 @@ public final class Calls {
         // Trinkets and backpacks: the boss always has something in its pockets on the harder calls.
         float[] trinketChance = {0.5f, 0.7f, 0.9f, 1f, 1f};
         if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
+        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())] / 2) pop(level, boss, nl.hospimc.gear.Gear.rollOddArmor(r, t.ordinal()), 1);
         if (t == Triage.ZWART) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, 4), 1);
         if (t.ordinal() >= Triage.GEEL.ordinal() && r.nextFloat() < 0.15f) pop(level, boss, ModItems.ORGAANKOELBOX, 1);
         if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) pop(level, boss, ModItems.MUG_RUGZAK, 1);
@@ -671,6 +674,7 @@ public final class Calls {
         }
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
+        if (a.stage != Stage.EXTRACT) for (ServerPlayer p : inZone) if (a.showedUp.add(p.getUUID())) Burnout.onCallStarted(p);
         switch (a.stage) {
             case TRAVEL -> {
                 if (!inZone.isEmpty()) {
@@ -772,7 +776,7 @@ public final class Calls {
         if (n > 0) for (ServerPlayer p : inZone) p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 1.8f);
     }
 
-    /** Dienstdoende radioloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
+    /** Radiologisch technoloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
     private static void xray(Mob mob, Active a) {
         if (Rooms.working(a.hospital, Rooms.Room.RADIOLOGY) >= 2) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 5, 0, false, false));
     }
@@ -940,13 +944,18 @@ public final class Calls {
         return p != null && Career.rank(p).branch() == nl.hospimc.career.Rank.HUISARTS;
     }
 
+    /** The extraction bonus for p, before the ereloonsupplement. */
+    private static int extractBase(ServerPlayer p, Active a) {
+        int base = a.offer.triage.extractEuros * (100 + a.offer.rewardPct()) / 100;
+        return isHuisarts(p) ? base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100 : base;
+    }
+
     /** Home safe: the loot counts now. */
     private static void extract(ServerPlayer p, Active a) {
         a.extracted.add(p.getUUID());
         int notas = cashNotas(p);
-        int base = a.offer.triage.extractEuros * (100 + a.offer.rewardPct()) / 100;
+        int base = extractBase(p, a);
         boolean huisbezoek = isHuisarts(p);
-        if (huisbezoek) base = base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100;
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
         int labLevel = Rooms.working(a.hospital, Rooms.Room.LAB);
@@ -1026,6 +1035,11 @@ public final class Calls {
     private static void updateBars(Active a) {
         for (ServerPlayer p : partyOnline(a)) {
             if (a.extracted.contains(p.getUUID())) continue;
+            if (nl.hospimc.hud.HudSync.replacesCallBar(p)) {   // their own HUD has the call tracker
+                ServerBossEvent old = a.bars.remove(p.getUUID());
+                if (old != null) old.removeAllPlayers();
+                continue;
+            }
             ServerBossEvent bar = a.bars.computeIfAbsent(p.getUUID(), id -> new ServerBossEvent(UUID.randomUUID(), Component.empty(),
                     a.offer.triage.bar, BossEvent.BossBarOverlay.PROGRESS));
             String text;
@@ -1055,6 +1069,39 @@ public final class Calls {
             bar.setProgress(progress);
             if (!bar.getPlayers().contains(p)) bar.addPlayer(p);
         }
+    }
+
+    /** The call p is on, for the call tracker on their HUD; null when they aren't on one (or are home already). */
+    public static nl.hospimc.hud.HudState.Call hudCall(ServerPlayer p) {
+        Active a = null;
+        for (Active c : CALLS.values()) if (c.party.contains(p.getUUID()) && !c.extracted.contains(p.getUUID())) a = c;
+        if (a == null) return null;
+        net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
+        String title = a.offer.dungeon != null ? "Code Zwart: " + a.offer.dungeon.displayName : a.offer.triage.displayName + ": " + a.offer.modifier.displayName;
+        String dim = a.dim.identifier().toString(), arrived = "In the zone", objective;
+        BlockPos to = a.zone;
+        int radius = a.radius(), done = 0, goal = 0;
+        switch (a.stage) {
+            case TRAVEL -> objective = "Go to the address";
+            case FIGHT -> {
+                objective = "Treat patients";
+                goal = a.killsNeeded();
+                done = Math.min(a.kills, goal);
+            }
+            case BOSS -> objective = "Defeat " + a.bossSpec().name;
+            default -> {
+                objective = "Bring the loot home";
+                GlobalPos core = Claims.coreOf(a.hospital);
+                dim = core == null ? "" : core.dimension().identifier().toString();
+                if (core != null) to = core.pos();
+                radius = 8;   // you're off the call the moment you step onto your own grounds
+                arrived = "Home";
+            }
+        }
+        long endsAt = a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0;
+        int invoices = Career.countItem(p, ModItems.ERELOONNOTA), worth = invoices * NOTA_EUROS, bonus = extractBase(p, a);
+        return new nl.hospimc.hud.HudState.Call(title, rgb == null ? 0xFFFFFF : rgb.getValue(), objective, done, goal, dim, to.getX(), to.getZ(), radius, arrived,
+                endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus));
     }
 
     private static String zoneText(ServerPlayer p, Active a) {

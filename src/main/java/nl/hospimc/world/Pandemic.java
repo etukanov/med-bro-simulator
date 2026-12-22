@@ -63,7 +63,7 @@ public final class Pandemic {
     }
 
     public static boolean infect(LivingEntity e) {
-        if (e.hasEffect(ModEffects.IMMUNITY) || e.hasEffect(ModEffects.INFECTION)) return false;
+        if (e.hasEffect(ModEffects.IMMUNITY) || e.hasEffect(ModEffects.INFECTION) || ArmorSets.wearsCovidSuit(e)) return false;
         if (e instanceof Player pl && (pl.isCreative() || pl.isSpectator())) return false;
         e.addEffect(new MobEffectInstance(ModEffects.INFECTION, INFECTION_TICKS, 0));
         if (e instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("☣ You have been infected!").withStyle(ChatFormatting.DARK_GREEN));

@@ -53,12 +53,15 @@ public final class Rooms {
                 new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.GOLD_INGOT, 4)),
         RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning",
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),
-        LECTURE_HALL("Lecture Hall", WAITING_ROOM, 3, "exams taken in your base: the examiner starts with 25% less health",
-                new Cost(() -> ModItems.TEXTBOOK, 10), new Cost(() -> ModItems.ECTS, 16), new Cost(() -> ModItems.PATIENT_FILE, 4)),
+        LECTURE_HALL("Lecture Hall", WAITING_ROOM, 1, "+10% XP when studying (8 a.m. lectures, attendance is mandatory)",
+                new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2)),
         HELIPAD("Helipad", EMERGENCY, 3, "once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage",
                 new Cost(() -> ModItems.ADRENALINE, 8), new Cost(() -> ModItems.STERILE_STEEL, 8), new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.PATIENT_FILE, 6)),
         PATHOLOGY("Pathology (Morgue)", LAB, 2, "when a member dies on a call, an intern does the autopsy and recovers a quarter of their Ereloonnota's and Casusverslagen into the desk storage",
-                new Cost(() -> ModItems.PATIENT_FILE, 4), new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> Items.BONE_BLOCK, 4));
+                new Cost(() -> ModItems.PATIENT_FILE, 4), new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> Items.BONE_BLOCK, 4)),
+        /** Psychiatrische Afdeling van een Algemeen Ziekenhuis. See Paaz. */
+        PAAZ("PAAZ", WAITING_ROOM, 1, "psychiatry, for doctors: lie down on the couch to clear your burnout",
+                new Cost(() -> ModItems.PILL_STRIP, 8), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.PAPER, 16));
 
         public final String displayName;
         public final Room parent;
@@ -97,11 +100,14 @@ public final class Rooms {
                         : "regeneration II and resistance I for everyone in your base";
                 case FACTURATIE -> three ? "16 purchases per in-game day (the accountant discovered overtime)" : "12 purchases per in-game day";
                 case RADIOLOGY -> three ? "intruders also get slowness and weakness (radiation is good for you, trust me)"
-                        : "a Dienstdoende radioloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
-                case LECTURE_HALL -> three ? "exams in your base: the examiner starts with 45% less health" : "exams in your base: the examiner starts with 35% less health";
+                        : "a Radiologisch technoloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
+                case LECTURE_HALL -> three ? "every Bijscholing at full level, plus Mending and Looting (the good courses, with sandwiches)"
+                        : "Bijscholing at the podium: enchant mod gear with Unbreaking, Respiration, Feather Falling and more, up to level II";
                 case HELIPAD -> three ? "the daily delivery is 2 Supply Crates and an adrenaline shot for whoever clocks in" : "the daily delivery is 2 Supply Crates";
                 case PATHOLOGY -> three ? "the autopsy recovers ALL Ereloonnota's and Casusverslagen of a member who dies on a call"
                         : "an Anatoom-patholoog moves in: the autopsy recovers half the call loot";
+                case PAAZ -> three ? "Second opinion: choose your own diagnosis instead of a random one"
+                        : "a Psychiater moves in: a " + nl.hospimc.career.Wallet.format(Paaz.SESSION_EUROS) + " session gives a random diagnosis, a small buff for " + Paaz.MINUTES + " minutes";
             };
         }
 
@@ -139,6 +145,7 @@ public final class Rooms {
                 case LECTURE_HALL -> nl.hospimc.registry.ModBlocks.LECTURE_PODIUM;
                 case HELIPAD -> nl.hospimc.registry.ModBlocks.HELIPAD_BEACON;
                 case PATHOLOGY -> nl.hospimc.registry.ModBlocks.AUTOPSY_TABLE;
+                case PAAZ -> nl.hospimc.registry.ModBlocks.PAAZ_COUCH;
             };
         }
 
@@ -173,6 +180,9 @@ public final class Rooms {
                         new Need("lightning rod", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock));
                 case PATHOLOGY -> List.of(new Need("bone block (specimen collection)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BONE_BLOCK)),
                         new Need("soul lantern (it's a morgue)", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN)));
+                case PAAZ -> List.of(new Need("bookshelf (all Freud)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BOOKSHELF)),
+                        new Need("stairs (the Psychiater's chair)", 1, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
+                        new Need("flower pot", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock));
             };
         }
     }
@@ -321,6 +331,8 @@ public final class Rooms {
     public static String blocker(ServerPlayer p, UUID owner, Room room, Container storage) {
         int cur = level(owner, room), next = cur + 1;
         if (cur >= MAX_LEVEL) return "Already level III. It doesn't go to IV, we checked.";
+        String role = p == null ? null : Claims.managerBlocker(p, owner, "buy upgrades");
+        if (role != null) return role;
         if (cur == 0 && room.parent != null && !has(owner, room.parent)) return "Build the " + room.parent.displayName + " first.";
         if (cur > 0 && !active(owner, room)) return "Place its room block and get it working before you expand it.";
         int needTier = room.tierFor(next);
