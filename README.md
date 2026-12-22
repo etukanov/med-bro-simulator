@@ -332,7 +332,7 @@ Mine it instead to pick it up unopened. Operators can still scatter crates with 
 The mod has two menus, custom screens in the style of a perk menu: a framed panel with dark tiles that show
 *Claimed*, *Unclaimed* or *Locked*. Both keys can be rebound under Controls → Med-bro Simulator.
 
-* **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty.
+* **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty. The **Settings** button at the top right opens the HUD settings.
 * **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital and 👥 Members.
 
 The tabs:
@@ -913,8 +913,8 @@ Legendary weapons and armor have a gold name.
 
 **Drop lock**: the drop key (**Q**) needs two presses within 2 seconds for anything Legendary and for the Boron &
 Boulpaep, in your hand or with the mouse over it in an inventory. The first press only warns you; holding the key doesn't
-count as a second press. Dragging an item out of the inventory still drops it right away. Turn it off with the big map
-(**M**) > **HUD settings** > **Gear**.
+count as a second press. Dragging an item out of the inventory still drops it right away. Turn it off in Het Dossier
+(**Y**) > **Settings** > **Gear**.
 
 ## Durability and repair
 
@@ -958,8 +958,8 @@ Two more panels on your screen (they need the mod on your client):
   left, the loot you haven't brought home yet and the bonus waiting there. It replaces the call's bar at the top; the
   mini-boss keeps its health bar.
 
-Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open the big map (**M**),
-click **HUD settings** and pick the **Buffs** or **Call** tab. A panel moves aside when something else is already in its
+Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open Het Dossier (**Y**),
+click **Settings** at the top right and pick the **Buffs** or **Call** tab. A panel moves aside when something else is already in its
 spot. Turn one off and the vanilla icons or the call's bar come back. Saved in `config/hospimc-hud.properties`.
 
 ## Map and minimap
@@ -970,7 +970,7 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
 - **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
   (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
   below it. It moves down by itself when boss bars or effect icons need the space.
-- **Minimap settings**: open the big map (**M**) and click **HUD settings** at the bottom right. Zoom, size
+- **Minimap settings**: click **Settings** in Het Dossier (**Y**) or **HUD settings** on the big map (**M**). Zoom, size
   (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
   they are saved in `config/hospimc-client.properties`.
 - **Player heads** (on by default): everyone near you shows with their own head, cyan edge for colleagues, red for
