@@ -388,7 +388,7 @@ sleeps until you switch back.
 | Anesthesist | Kinderanesthesie | "Tel maar tot tien… één… twee…" | monsters within 5 blocks get Slowness |
 | Anesthesist | Locoregionale anesthesie | "Niet bewegen. Oei. Nog een keer." | +0.5 block melee reach |
 | Internist | Cardiologie | "Een hart van goud (en een reserve)." | +2 hearts |
-| Internist | Gastro-enterologie | "Scopie van boven of van onder?" | immune to Hunger and Nausea |
+| Internist | Gastro-enterologie | "Scopie van boven of van onder?" | every meal gives Regeneration II for 5 s; immune to Hunger and Nausea |
 | Internist | Nefrologie | "Het filter van de dienst." | immune to Wither |
 | Internist | Pneumologie | "Diep inademen… en weer uit." | permanent water breathing |
 | Radioloog | Interventionele radiologie | "Even een klein prikje in de lies." | +15% attack speed |

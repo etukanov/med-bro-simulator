@@ -55,7 +55,7 @@ public enum SubSpecialty {
     CARDIOLOGIE(Rank.SPECIALIST_INTERNE, "Cardiologie", "Een hart van goud (en een reserve).",
             "+2 hearts of max health. You brought a spare.", () -> ModItems.DEFIBRILLATOR),
     GASTRO_ENTEROLOGIE(Rank.SPECIALIST_INTERNE, "Gastro-enterologie", "Scopie van boven of van onder?",
-            "Immune to Hunger and Nausea. You have seen worse, from both ends.", () -> ModItems.PILL_STRIP),
+            "Every meal gives Regeneration II for 5 seconds, and you are immune to Hunger and Nausea. You have seen worse, from both ends.", () -> ModItems.PILL_STRIP),
     NEFROLOGIE(Rank.SPECIALIST_INTERNE, "Nefrologie", "Het filter van de dienst.",
             "Immune to Wither. Your kidneys filter it out (eGFR: excellent).", () -> ModItems.BLOOD_SAMPLE),
     PNEUMOLOGIE(Rank.SPECIALIST_INTERNE, "Pneumologie", "Diep inademen… en weer uit.",
@@ -260,6 +260,11 @@ public enum SubSpecialty {
         if (inst == null) return;
         if (amount == 0) inst.removeModifier(id);
         else inst.addOrReplacePermanentModifier(new AttributeModifier(id, amount, op));
+    }
+
+    /** Finished eating or drinking something with food value (Gastro-enterologie heals from it). */
+    public static void onMeal(ServerPlayer p) {
+        if (has(p, GASTRO_ENTEROLOGIE)) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, true, true));
     }
 
     /** Extra study XP in percent (Stagemeester). */
