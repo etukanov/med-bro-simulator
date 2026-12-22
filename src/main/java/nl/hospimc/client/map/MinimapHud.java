@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import nl.hospimc.client.hud.HudClient;
 import nl.hospimc.map.MapMarkers;
 import nl.hospimc.mixin.client.BossHealthOverlayAccessor;
 
@@ -48,7 +49,7 @@ final class MinimapHud implements HudElement {
     private record Layout(int x0, int y0, int size, int coordsY, List<String> coords, int callW) {}
 
     /** What vanilla draws at the top of the screen: the boss bars (the rank HUD is one) and, on the right, the effect icons. */
-    private static List<ScreenRectangle> obstacles(Minecraft mc, int gw, int gh) {
+    static List<ScreenRectangle> obstacles(Minecraft mc, int gw, int gh) {
         List<ScreenRectangle> out = new ArrayList<>();
         int y = 12;
         for (LerpingBossEvent e : ((BossHealthOverlayAccessor) mc.gui.hud.getBossOverlay()).hospimc$events().values()) {
@@ -58,7 +59,7 @@ final class MinimapHud implements HudElement {
             y += 19;
             if (y >= gh / 3) break;
         }
-        if (MapState.minimapRight) {
+        if (!HudClient.hidesVanillaEffects()) {
             int good = 0, bad = 0;
             for (MobEffectInstance e : mc.player.getActiveEffects()) {
                 if (!e.showIcon()) continue;
@@ -137,8 +138,9 @@ final class MinimapHud implements HudElement {
         return best;
     }
 
-    /** "Call: 230 m NE", or null when your hospital has no call running. */
+    /** "Call: 230 m NE", or null when your hospital has no call running or the call tracker already shows it. */
     private static String callLine(Minecraft mc) {
+        if (HudClient.showsCall()) return null;
         MapMarkers.Marker m = nearestCall(mc);
         if (m == null) return null;
         if (!m.dim().equals(mc.level.dimension().identifier().toString())) return "Call: in another dimension";

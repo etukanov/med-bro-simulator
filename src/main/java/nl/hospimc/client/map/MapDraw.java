@@ -5,7 +5,7 @@ import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import nl.hospimc.map.MapMarkers;
 
 /** Drawing bits shared by the minimap and the full map. Plain fills only, so no textures are needed. */
-final class MapDraw {
+public final class MapDraw {
     static final int BLACK = 0xFF000000, WHITE = 0xFFFFFFFF, CROSS = 0xFFE02424, BACKGROUND = 0xFF15120F;
 
     private MapDraw() {}
@@ -134,7 +134,7 @@ final class MapDraw {
     }
 
     /** "230 m NE". Minecraft's north is -Z. */
-    static String distance(double dx, double dz) {
+    public static String distance(double dx, double dz) {
         int d = (int) Math.round(Math.sqrt(dx * dx + dz * dz));
         if (d < 8) return "here";
         double deg = (Math.toDegrees(Math.atan2(dx, -dz)) + 360) % 360;
