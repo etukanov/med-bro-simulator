@@ -44,6 +44,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.helper.Helpers;
 import nl.hospimc.registry.ModEffects;
 import nl.hospimc.registry.ModItems;
 
@@ -463,6 +464,7 @@ public final class Calls {
         a.party.add(p.getUUID());
         for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
         CALLS.put(h, a);
+        startHelpers(a);
         OFFERS.getOrDefault(h, new ArrayList<>()).remove(o);
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
         for (ServerPlayer m : partyOnline(a)) {
@@ -479,6 +481,15 @@ public final class Calls {
         HospiMC.LOGGER.info("{} took a {} call ({}) at {}", p.getPlainTextName(), o.triage, o.modifier, zone);
         return true;
     }
+
+    /** The helpers the team booked come along, unless there are too many real colleagues. */
+    private static void startHelpers(Active a) {
+        Helpers.start(a.hospital, a.party, a.offer.triage.ordinal());
+        if (a.party.size() > Helpers.MAX_TEAM) Helpers.enoughHands(a.hospital);
+    }
+
+    /** True if this mob is a patient, mini-boss or chaser of this hospital's call. */
+    public static boolean belongsTo(Entity e, UUID hospital) { return hospital != null && e.entityTags().contains(OF_TAG + hospital); }
 
     /** True if a zone at pos would overlap (or nearly touch) the zone of a call that is already running. */
     private static boolean overlapsCall(net.minecraft.resources.ResourceKey<Level> dim, BlockPos pos, int radius) {
@@ -578,14 +589,16 @@ public final class Calls {
             UUID h = callOf(entity);
             if (h == null) return;
             Active a = CALLS.get(h);
-            boolean byPlayer = source.getEntity() instanceof ServerPlayer;
+            ServerPlayer killer = Helpers.killer(source, entity);   // a helper's kills are their employer's
+            boolean byPlayer = killer != null;
+            Helpers.patientDied(entity);
             if (entity.entityTags().contains(BOSS_TAG)) {
                 if (a != null && entity.getUUID().equals(a.boss)) onBossDeath(level, a, entity, byPlayer);
                 return;
             }
             if (!byPlayer) return;
             if (entity.entityTags().contains(CHASER_TAG)) { chaserLoot(level, entity); return; }
-            callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, (ServerPlayer) source.getEntity(),
+            callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
                     a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
             if (a != null && a.stage == Stage.FIGHT) a.kills++;
         });
@@ -704,6 +717,7 @@ public final class Calls {
         for (Active a : List.copyOf(CALLS.values())) {
             if (!a.party.contains(p.getUUID()) || a.extracted.contains(p.getUUID())) continue;
             a.party.remove(p.getUUID());
+            Helpers.finish(p.getUUID(), "\"They're gone. Who signs my timesheet now?\"");
             ServerBossEvent bar = a.bars.remove(p.getUUID());
             if (bar != null) bar.removeAllPlayers();
             p.sendSystemMessage(Component.literal("🚑 You were carried out on a stretcher. Whatever you carried is lying where you fell.").withStyle(ChatFormatting.RED));
@@ -737,10 +751,12 @@ public final class Calls {
         a.offlineSince = -1;
 
         // Hospital members who walk into the zone join the call.
+        List<UUID> joined = new ArrayList<>();
         if (a.stage != Stage.EXTRACT) {
             for (ServerPlayer p : level.players()) {
                 if (!a.party.contains(p.getUUID()) && Claims.isMember(p, a.hospital) && inZone(p, a)) {
                     a.party.add(p.getUUID());
+                    joined.add(p.getUUID());
                     p.sendSystemMessage(Component.literal("📟 You joined your hospital's call.").withStyle(ChatFormatting.AQUA));
                     online = partyOnline(a);
                 }
@@ -757,6 +773,10 @@ public final class Calls {
         if (a.stage != Stage.EXTRACT) for (ServerPlayer p : inZone) if (a.showedUp.add(p.getUUID())) Burnout.onCallStarted(p);
         int before = a.killsNeeded();
         a.updateTeam(inZone, now);
+        if (a.stage != Stage.EXTRACT) {
+            Helpers.start(a.hospital, joined, a.offer.triage.ordinal());
+            if (a.teamSize() > Helpers.MAX_TEAM) Helpers.enoughHands(a.hospital);
+        }
         if (a.stage == Stage.FIGHT && a.killsNeeded() != before) {
             for (ServerPlayer p : online) p.sendOverlayMessage(Component.literal("👥 Team of " + a.teamSize() + ": " + a.killsNeeded() + " patients to treat").withStyle(ChatFormatting.AQUA));
         }
@@ -872,7 +892,7 @@ public final class Calls {
      * A spawn spot near center at about the same height: on a solid floor or in water, with room above.
      * For structure calls (caves, Nether, underwater), where the surface is the wrong place.
      */
-    static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) {
+    public static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) {
         RandomSource r = level.getRandom();
         for (int i = 0; i < 16; i++) {
             double ang = r.nextDouble() * Math.PI * 2;
@@ -959,7 +979,7 @@ public final class Calls {
                 else if (!near && a.bossBar.getPlayers().contains(p)) a.bossBar.removePlayer(p);
             }
         }
-        if (!(boss.getTarget() instanceof ServerPlayer)) {
+        if (!(boss.getTarget() instanceof ServerPlayer) && !Helpers.holds(boss)) {
             online.stream().filter(p -> !p.isSpectator() && !p.isCreative() && p.distanceToSqr(boss) < 32 * 32).findFirst().ifPresent(boss::setTarget);
         }
         Boss spec = a.bossSpec();
@@ -1041,6 +1061,7 @@ public final class Calls {
     /** Home safe: the loot counts now. */
     private static void extract(ServerPlayer p, Active a) {
         a.extracted.add(p.getUUID());
+        Helpers.finish(p.getUUID(), "\"You're home, I'm off. Same time tomorrow?\"");
         int notas = cashNotas(p);
         int base = extractBase(p, a);
         boolean huisbezoek = isHuisarts(p);
@@ -1093,6 +1114,7 @@ public final class Calls {
     private static void end(Active a, String msg, ChatFormatting color) {
         CALLS.remove(a.hospital);
         removeBars(a);
+        Helpers.callEnded(a.hospital);
         if (msg != null) for (ServerPlayer p : partyOnline(a)) p.sendSystemMessage(Component.literal(msg).withStyle(color));
         // Leftover patients go home; the boss storms off.
         ServerLevel level = server.getLevel(a.dim);
@@ -1300,6 +1322,7 @@ public final class Calls {
         Active a = new Active(h, o, zone, p.level().dimension());
         a.party.add(p.getUUID());
         CALLS.put(h, a);
+        startHelpers(a);
         p.sendSystemMessage(Component.literal("Test call: " + t.displayName + ", " + o.twist() + ", boss " + o.boss.name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
         return true;
     }

@@ -140,7 +140,9 @@ public final class PvpRules {
                 return;
             }
             // Hostile mobs killed by a player can drop blood samples and bandages; zombies also drop klevertjes.
-            if (entity instanceof Enemy && source.getEntity() instanceof ServerPlayer) {
+            // On a call, what your hired helper kills drops them too.
+            ServerPlayer finder = nl.hospimc.helper.Helpers.killer(source, entity);
+            if (entity instanceof Enemy && finder != null) {
                 var r = level.getRandom();
                 if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
                 if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
@@ -148,7 +150,6 @@ public final class PvpRules {
                 // Boron & Boulpaep: very rare, only found (never crafted or bought). 1 in 2000 hostile kills.
                 if (r.nextFloat() < 0.0005f) {
                     Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.DE_BORON));
-                    ServerPlayer finder = (ServerPlayer) source.getEntity();
                     finder.sendSystemMessage(Component.literal("📕 The mob dropped a Boron & Boulpaep! Someone never returned it to the library.").withStyle(ChatFormatting.LIGHT_PURPLE));
                 }
                 // Zombies are escaped patients: half of them still carry a mutualiteit klevertje (or two).

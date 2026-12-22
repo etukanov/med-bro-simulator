@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.helper.HelperType;
+import nl.hospimc.helper.Helpers;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Calls;
@@ -21,21 +23,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Spoedbord menu (one row): how calls work, today's calls, and the running call (click to abandon). */
+/** Spoedbord menu: how calls work, today's calls and the running call (click to abandon); below them, the helpers you can hire. */
 public class SpoedbordMenu extends ButtonMenu {
     private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
+    private static final int HELPER_INFO = 9;
+    private static final int[] HELPER_COLS = {11, 13, 15};
     private final ServerPlayer viewer;
     private boolean confirmAbandon;
 
     public SpoedbordMenu(int id, Inventory inv, ServerPlayer viewer, BlockPos pos) {
-        super(MenuType.GENERIC_9x1, id, inv, new SimpleContainer(0), 1, 0, pos, ModBlocks.SPOEDBORD);
+        super(MenuType.GENERIC_9x2, id, inv, new SimpleContainer(0), 2, 0, 2, pos, ModBlocks.SPOEDBORD);
         this.viewer = viewer;
         refreshIcons();
     }
 
     @Override
     protected void refreshIcons() {
-        for (int i = 0; i < 9; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
+        for (int i = 0; i < 18; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
         List<Component> how = new ArrayList<>();
         how.add(line("1. Take a call. 2. Drive to the smoke.", ChatFormatting.GRAY));
         how.add(line("3. Treat the patients, beat the mini-boss.", ChatFormatting.GRAY));
@@ -77,11 +81,33 @@ public class SpoedbordMenu extends ButtonMenu {
             List<Component> lore = new ArrayList<>();
             lore.add(line(status, ChatFormatting.AQUA));
             lore.add(Component.empty());
-            lore.add(confirmAbandon ? line("⚠ Click again to really abandon the call", ChatFormatting.RED) : line("Click: abandon the call", ChatFormatting.DARK_GRAY));
+            lore.add(confirmAbandon ? line(Helpers.working(viewer) == null ? "⚠ Click again to really abandon the call"
+                    : "⚠ Click again to really abandon the call (your helper keeps the euros)", ChatFormatting.RED) : line("Click: abandon the call", ChatFormatting.DARK_GRAY));
             icons.setItem(8, icon(Items.RECOVERY_COMPASS, Component.literal("📟 Running call").withStyle(ChatFormatting.AQUA), lore, true));
         }
         List<Calls.Offer> offers = Calls.offers(h);
         for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) icons.setItem(OFFER_COLS[i], offerIcon(offers.get(i)));
+        icons.setItem(HELPER_INFO, icon(Items.NAME_TAG, Component.literal("🤝 Hire a helper").withStyle(ChatFormatting.AQUA), List.of(
+                line("Short on colleagues? Book one before you take a call.", ChatFormatting.GRAY),
+                line("One per player, for one call. If they die, your euros are gone.", ChatFormatting.GRAY),
+                line("They fight patients, never other players.", ChatFormatting.GRAY),
+                Component.empty(),
+                line("Only for teams of 1 or 2. If a third colleague shows up,", ChatFormatting.GOLD),
+                line("helpers go home and you get your euros back.", ChatFormatting.GOLD)), false));
+        for (HelperType t : HelperType.values()) icons.setItem(HELPER_COLS[t.ordinal()], helperIcon(t));
+    }
+
+    private ItemStack helperIcon(HelperType t) {
+        boolean booked = Helpers.booked(viewer) == t, working = Helpers.working(viewer) == t;
+        String why = booked || working ? null : Helpers.blocker(viewer, t);
+        List<Component> lore = new ArrayList<>();
+        for (String s : t.description) lore.add(line(s, ChatFormatting.GRAY));
+        lore.add(line("Price: " + Wallet.format(t.euros) + ", from your own wallet", ChatFormatting.GOLD));
+        lore.add(Component.empty());
+        lore.add(working ? line("✔ On a call with you right now", ChatFormatting.GREEN)
+                : booked ? line("✔ Booked for your next call. Click to cancel (euros back)", ChatFormatting.GREEN)
+                : why == null ? line("▶ Click to book for your next call", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+        return icon(t.icon.get(), Component.literal(t.displayName).withStyle(why == null ? t.color : ChatFormatting.GRAY), lore, booked || working);
     }
 
     private static Item iconFor(Calls.Triage t) {
@@ -139,6 +165,10 @@ public class SpoedbordMenu extends ButtonMenu {
         confirmAbandon = false;
         UUID h = Claims.hospitalOf(player);
         if (h == null) return;
+        for (HelperType t : HelperType.values()) if (HELPER_COLS[t.ordinal()] == column) {
+            Helpers.toggle(player, t);
+            return;
+        }
         List<Calls.Offer> offers = Calls.offers(h);
         for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) if (OFFER_COLS[i] == column) {
             if (Calls.take(player, offers.get(i))) player.closeContainer();
