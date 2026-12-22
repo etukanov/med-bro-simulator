@@ -535,10 +535,8 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Farmalobby | Pillager outpost | pharma reps with crossbows | The Big Pharma CEO (ravager) | +60% |
 | Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
 
-**Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so four at
-most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology:
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so five at
-most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Dienstdoende radioloog** (Radiology:
+most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
