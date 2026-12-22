@@ -47,7 +47,7 @@ pages = [
 ("Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."),
 ("Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."),
 ("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."),
-("PvP", "PvP is on, except between colleagues. A kill drops the victim's **Patient Files**.\nKill an owner in their own base and you knock one of their rooms down a level."),
+("PvP", "PvP is on, but colleagues only if the owner allows it. A kill drops **Patient Files**.\nKill an owner in their own base: one of their rooms drops a level."),
 ("Commands", "**/medbro**: your status\n**/medbro guide**: this book\n**/medbro instrument**: recipes\n**/medbro border**: base edge\n**/medbro top**: leaderboard\n**/call**: your call\n\nGood luck, doctor!"),
 ]
 import textwrap

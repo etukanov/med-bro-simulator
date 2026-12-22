@@ -120,7 +120,7 @@ public final class Guide {
             new String[]{"Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."},
             new String[]{"Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."},
             new String[]{"Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."},
-            new String[]{"PvP", "PvP is on, except between colleagues. A kill drops the victim's **Patient Files**.\nKill an owner in their own base and you knock one of their rooms down a level."},
+            new String[]{"PvP", "PvP is on, but colleagues only if the owner allows it. A kill drops **Patient Files**.\nKill an owner in their own base: one of their rooms drops a level."},
             new String[]{"Commands", "**/medbro**: your status\n**/medbro guide**: this book\n**/medbro instrument**: recipes\n**/medbro border**: base edge\n**/medbro top**: leaderboard\n**/call**: your call"},
             new String[]{"Commands (cont.)", "Good luck, doctor!"}
     };
