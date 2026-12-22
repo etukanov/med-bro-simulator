@@ -111,7 +111,6 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 | Tier 5 | Tier 4 class, Suture Needle (+ stitch), Reinforced Coat | 13.6 | 28 / 15 | 17 s → ~30 s | ~2.8 per hit plus wither; you need your heals, bandages or coffee |
 
   Every exam should be won with a little health left if you fight well, and lost if you just stand still and trade hits.
-  A Lecture Hall in your base takes 25% off the examiner's health.
 * **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Study Desk
   (the 🔄 buttons bottom right), without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; Surgeon ↔ Internist ↔
   Huisarts costs 1 Training Position + 6 Patient Files (instead of a RIZIV Number and an exam). You still need the
@@ -650,7 +649,7 @@ The one who clicks pays the **euros**; the items (the room's build cost ×2 for 
 | Operating Room | Regeneration II + Resistance in the base | Regeneration III |
 | Facturation department | 12 purchases per day | 16 purchases per day |
 | Radiology | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness |
-| Lecture Hall | examiner −35% health | examiner −45% health |
+| Lecture Hall | Bijscholing: enchant mod gear, up to level II | every Bijscholing at full level, plus Mending and Looting |
 | Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 
@@ -674,9 +673,26 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 barrel, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
-| Lecture Hall | Waiting Room | Ziekenhuisnetwerk | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
+| Lecture Hall | Waiting Room | Ziekenhuisnetwerk | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | +10% study XP; enchanting from level II |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
+
+**Bijscholing** (Lecture Hall II and III). Right-click the Lecture Podium, click a piece of mod gear (worn, held or in your
+inventory), then a course. Each click adds one enchantment level, paid with euros and Minecraft XP levels (the green bar, not your career XP).
+
+| Course | For | Lecture Hall II / III | Price per level (× the new level) |
+|---|---|---|---|
+| Unbreaking | gear that can break | II / III | €150 + 5 levels |
+| Mending | gear that can break | — / I | €1.500 + 30 levels |
+| Respiration | helmets | II / III | €150 + 5 levels |
+| Aqua Affinity | helmets | I / I | €200 + 5 levels |
+| Feather Falling | boots | II / IV | €150 + 5 levels |
+| Depth Strider | boots | II / III | €150 + 5 levels |
+| Looting | weapons | — / III | €400 + 10 levels |
+
+This is the only way to enchant mod gear: enchanting tables, books on an anvil and `/enchant` refuse it. Sharpness,
+Protection, Fire Aspect, Knockback and Thorns don't exist here, to keep the classes balanced. Legendary gear never breaks,
+so it has no use for Unbreaking or Mending. Vanilla gear enchants as usual.
 
 ### Euros, klevertjes and the ereloonsupplement
 

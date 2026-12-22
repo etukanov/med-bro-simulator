@@ -39,12 +39,12 @@ public final class Guide {
             new Object[]{"Patients, coffee", 79},
             new Object[]{"Your hospital", 81},
             new Object[]{"Rooms and staff", 99},
-            new Object[]{"Armor", 122},
-            new Object[]{"Crafting", 128},
-            new Object[]{"Nights & wacht", 133},
-            new Object[]{"Hostile mobs", 136},
-            new Object[]{"Pandemic", 138},
-            new Object[]{"PvP and commands", 140}
+            new Object[]{"Armor", 124},
+            new Object[]{"Crafting", 130},
+            new Object[]{"Nights & wacht", 135},
+            new Object[]{"Hostile mobs", 138},
+            new Object[]{"Pandemic", 140},
+            new Object[]{"PvP and commands", 142}
     };
 
     private static final String[][] PAGES = {
@@ -151,8 +151,10 @@ public final class Guide {
             new String[]{"Kliniek rooms (cont.)", "**Facturation department**: barrel, cartography table. Billing counter (see Shops)."},
             new String[]{"Regionaal rooms", "**ICU**: 2 beds, IV drip. Respawn in your base buffed.\n**Operating Room**: IV drip, 2 lanterns. Regeneration II at home."},
             new String[]{"Regionaal rooms (cont.)", "**Radiology**: 3 iron blocks, redstone lamp. Intruders glow, you get warned."},
-            new String[]{"Netwerk rooms", "**Lecture Hall**: 8 stairs, lectern. Exams at home: examiner has 25% less health."},
+            new String[]{"Netwerk rooms", "**Lecture Hall**: 8 stairs, lectern. +10% study XP. II and III: Bijscholing."},
             new String[]{"Netwerk rooms (cont.)", "**Helipad**: 8 smooth stone slabs, lightning rod. A Supply Crate once a day, when the first member clocks in (walks into the hospital)."},
+            new String[]{"Bijscholing", "Lecture Hall **II**: right-click the podium, pick your mod gear, pick a course. It costs euros and Minecraft XP levels.\n**III**: higher levels, Mending and Looting."},
+            new String[]{"Bijscholing (cont.)", "No other way to enchant mod gear."},
             new String[]{"Euros", "XP is progress, never spent. Euros are what you spend."},
             new String[]{"Euros (cont.)", "Zombies drop **Mutualiteit klevertjes**. Carried loot is lost when you die, so bring it home and cash it in at the Facturation department. The wallet itself is safe."},
             new String[]{"Ereloonsupplement", "Huisartsen get **+15%** and specialists **+25%** on every trade-in. Everyone else is geconventioneerd: official tariff only."},

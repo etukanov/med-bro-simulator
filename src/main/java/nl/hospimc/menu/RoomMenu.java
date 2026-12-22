@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import nl.hospimc.block.DeskBlockEntity;
 import nl.hospimc.block.RoomBlock;
 import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Bijscholing;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
 import nl.hospimc.world.Pandemic;
@@ -28,6 +29,7 @@ import java.util.UUID;
  * Room block menu: status and requirements, hire this room's staff, and (Lab) brew vaccines.
  * Shop rooms get extra rows: the Pharmacy two "Kopen" rows (consumables and medication), the Facturation department a "Terugbetaling" (trade-in)
  * row and a "Kopen" row. Everything is paid from your euro wallet.
+ * The Lecture Hall has a row to pick your gear (or click it in your inventory) and a row of Bijscholing courses for it.
  */
 public class RoomMenu extends ButtonMenu {
     private final ServerPlayer viewer;
@@ -35,6 +37,8 @@ public class RoomMenu extends ButtonMenu {
     private final Room room;
     private int ticks;
     private boolean shiftClick;
+    /** Lecture Hall: the item in the player's inventory that courses go on. */
+    private net.minecraft.world.item.ItemStack trainee = net.minecraft.world.item.ItemStack.EMPTY;
 
     public RoomMenu(int id, Inventory inv, ServerPlayer viewer, UUID owner, Room room, BlockPos pos, net.minecraft.world.level.block.Block block) {
         super(menuType(room), id, inv, new SimpleContainer(0), rows(room), 0, rows(room), pos, block);
@@ -45,7 +49,7 @@ public class RoomMenu extends ButtonMenu {
     }
 
     private static int rows(Room room) {
-        return room == Room.FACTURATIE || room == Room.PHARMACY ? 3 : 1;
+        return room == Room.FACTURATIE || room == Room.PHARMACY || room == Room.LECTURE_HALL ? 3 : 1;
     }
 
     private static MenuType<?> menuType(Room room) {
@@ -70,7 +74,7 @@ public class RoomMenu extends ButtonMenu {
         boolean built = Rooms.has(owner, room);
         boolean active = Rooms.active(owner, room);
         List<Component> lore = new ArrayList<>();
-        lore.add(line(room.perk, ChatFormatting.GRAY));
+        lore.add(line(room.perk(Math.max(1, Rooms.level(owner, room))), ChatFormatting.GRAY));
         lore.add(Component.empty());
         if (!built) lore.add(line("✖ Not bought yet: buy it at the Reception Desk.", ChatFormatting.RED));
         lore.add(line("Needs within " + RoomBlock.RANGE + " blocks:", ChatFormatting.DARK_AQUA));
@@ -108,6 +112,7 @@ public class RoomMenu extends ButtonMenu {
             List<nl.hospimc.world.Shop.TradeIn> trades = nl.hospimc.world.Shop.TRADE_INS;
             for (int i = 0; i < trades.size(); i++) icons.setItem(TRADE_IN_START + i, tradeInIcon(trades.get(i)));
         }
+        if (room == Room.LECTURE_HALL) lectureIcons();
         if (room == Room.LAB) {
             List<Component> vac = new ArrayList<>();
             vac.add(line("Takes from the desk storage: 3× Blood Sample, 2× Medical Textbook,", ChatFormatting.GRAY));
@@ -115,6 +120,76 @@ public class RoomMenu extends ButtonMenu {
             vac.add(line(Pandemic.active() ? "Click to brew" : "No pandemic right now", Pandemic.active() ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY));
             icons.setItem(6, icon(ModItems.VACCINE, Component.literal("💉 Brew vaccine").withStyle(ChatFormatting.LIGHT_PURPLE), vac, false));
         }
+    }
+
+    // ── Lecture Hall: Bijscholing ──
+
+    private static final int WORN_START = 10, COURSE_START = 19;
+    private static final net.minecraft.world.entity.EquipmentSlot[] WORN = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET,
+            net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.entity.EquipmentSlot.OFFHAND};
+
+    /** The chosen item, or empty once it has left the player's inventory. */
+    private net.minecraft.world.item.ItemStack trainee() {
+        if (!trainee.isEmpty()) {
+            Inventory inv = viewer.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i) == trainee) return trainee;
+        }
+        return trainee = net.minecraft.world.item.ItemStack.EMPTY;
+    }
+
+    private void lectureIcons() {
+        icons.setItem(7, icon(Items.EXPERIENCE_BOTTLE, Component.literal("🎓 Accreditatie: " + viewer.experienceLevel + " XP levels").withStyle(ChatFormatting.GREEN),
+                List.of(line("The green bar: normal Minecraft XP, but with a certificate.", ChatFormatting.GRAY)), false));
+        icons.setItem(8, walletIcon());
+        icons.setItem(WORN_START - 1, icon(Items.ARMOR_STAND, Component.literal("🩺 Your gear →").withStyle(ChatFormatting.AQUA), List.of(
+                line("Click what you wear or hold,", ChatFormatting.GRAY), line("or click any mod gear in your inventory below.", ChatFormatting.GRAY)), false));
+        net.minecraft.world.item.ItemStack chosen = trainee();
+        for (int i = 0; i < WORN.length; i++) {
+            net.minecraft.world.item.ItemStack worn = viewer.getItemBySlot(WORN[i]);
+            if (Bijscholing.isGear(worn)) icons.setItem(WORN_START + i, worn.copy());
+        }
+        List<Component> how = new ArrayList<>();
+        how.add(line("Each click adds one level to the chosen item.", ChatFormatting.GRAY));
+        how.add(line("Nothing sharper: the ethics committee said no.", ChatFormatting.DARK_GRAY));
+        if (Rooms.level(owner, room) < 2) how.add(line("✖ Needs a level II Lecture Hall.", ChatFormatting.RED));
+        icons.setItem(COURSE_START - 1, icon(Items.ENCHANTED_BOOK, Component.literal("📚 " + Bijscholing.NAME + " →").withStyle(ChatFormatting.LIGHT_PURPLE), how, false));
+        if (chosen.isEmpty()) {
+            icons.setItem(COURSE_START, icon(Items.PAPER, Component.literal("Choose a piece of gear first").withStyle(ChatFormatting.YELLOW), List.of(), false));
+            return;
+        }
+        icons.setItem(WORN_START + 7, chosen.copy());
+        List<Bijscholing.Course> courses = Bijscholing.coursesFor(chosen);
+        if (courses.isEmpty()) icons.setItem(COURSE_START, icon(Items.PAPER, Component.literal("No courses for this item").withStyle(ChatFormatting.YELLOW),
+                List.of(line("It never breaks and already knows everything.", ChatFormatting.GRAY)), false));
+        for (int i = 0; i < courses.size(); i++) icons.setItem(COURSE_START + i, courseIcon(chosen, courses.get(i)));
+    }
+
+    private net.minecraft.world.item.ItemStack courseIcon(net.minecraft.world.item.ItemStack stack, Bijscholing.Course c) {
+        int now = Bijscholing.level(viewer, stack, c), next = Math.min(now + 1, c.maxLevel);
+        boolean done = now >= c.maxLevel;
+        String why = Bijscholing.blocker(viewer, owner, stack, c);
+        List<Component> lore = new ArrayList<>();
+        lore.add(line(c.joke, ChatFormatting.DARK_GRAY));
+        lore.add(line("For: " + stack.getHoverName().getString() + " (now level " + now + " of " + c.maxLevel + ")", ChatFormatting.GRAY));
+        if (!done) lore.add(line("Price: " + nl.hospimc.career.Wallet.format(c.euros(next)) + " + " + c.xpLevels(next) + " XP levels", ChatFormatting.GOLD));
+        lore.add(Component.empty());
+        lore.add(done ? line("✔ " + why, ChatFormatting.GREEN) : why == null ? line("▶ Click to follow the course", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+        return icon(why == null || done ? Items.ENCHANTED_BOOK : Items.BOOK, net.minecraft.world.item.enchantment.Enchantment.getFullname(c.holder(viewer), next).copy()
+                .withStyle(done ? ChatFormatting.GREEN : why == null ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GRAY), lore, false);
+    }
+
+    private void onLectureButton(int column, ServerPlayer player) {
+        if (column >= WORN_START && column < WORN_START + WORN.length) {
+            net.minecraft.world.item.ItemStack worn = player.getItemBySlot(WORN[column - WORN_START]);
+            if (Bijscholing.isGear(worn)) trainee = worn;
+            return;
+        }
+        net.minecraft.world.item.ItemStack chosen = trainee();
+        if (chosen.isEmpty()) return;
+        List<Bijscholing.Course> courses = Bijscholing.coursesFor(chosen);
+        int c = column - COURSE_START;
+        if (c >= 0 && c < courses.size()) Bijscholing.follow(player, owner, chosen, courses.get(c));
     }
 
     private net.minecraft.world.item.ItemStack walletIcon() {
@@ -179,6 +254,10 @@ public class RoomMenu extends ButtonMenu {
 
     @Override
     protected void onButton(int column, ServerPlayer player) {
+        if (room == Room.LECTURE_HALL) {
+            onLectureButton(column, player);
+            return;
+        }
         Container storage = deskStorage();
         if (storage == null) {
             player.sendOverlayMessage(Component.literal("The Reception Desk isn't loaded.").withStyle(ChatFormatting.RED));
@@ -218,6 +297,17 @@ public class RoomMenu extends ButtonMenu {
 
     @Override
     public void clicked(int slot, int button, net.minecraft.world.inventory.ContainerInput input, Player player) {
+        if (room == Room.LECTURE_HALL && slot >= topSize && slot < slots.size() && getCarried().isEmpty()
+                && (input == net.minecraft.world.inventory.ContainerInput.PICKUP || input == net.minecraft.world.inventory.ContainerInput.QUICK_MOVE)
+                && Bijscholing.isGear(slots.get(slot).getItem())) {
+            // Clicking gear in your inventory chooses it instead of picking it up.
+            if (player instanceof ServerPlayer) {
+                trainee = slots.get(slot).getItem();
+                refreshIcons();
+                sendAllDataToRemote();
+            }
+            return;
+        }
         shiftClick = input == net.minecraft.world.inventory.ContainerInput.QUICK_MOVE;
         super.clicked(slot, button, input, player);
     }
