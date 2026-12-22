@@ -120,7 +120,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and right-click it.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
-2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up.
+2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each extra colleague in the zone brings 30% more patients.
 3. **Carry the loot home.** *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
