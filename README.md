@@ -867,6 +867,11 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 
 Legendary weapons and armor have a gold name.
 
+**Drop lock**: the drop key (**Q**) needs two presses within 2 seconds for anything Legendary and for the Boron &
+Boulpaep, in your hand or with the mouse over it in an inventory. The first press only warns you; holding the key doesn't
+count as a second press. Dragging an item out of the inventory still drops it right away. Turn it off with the big map
+(**M**) > **HUD settings** > **Gear**.
+
 ## Durability and repair
 
 The rarer the gear, the longer it lasts. Only **Legendary** weapons, armor and shields and the **Boron & Boulpaep** never break.
@@ -909,7 +914,7 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
 - **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
   (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
   below it. It moves down by itself when boss bars or effect icons need the space.
-- **Minimap settings**: open the big map (**M**) and click **Minimap settings** at the bottom right. Zoom, size
+- **Minimap settings**: open the big map (**M**) and click **HUD settings** at the bottom right. Zoom, size
   (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
   they are saved in `config/hospimc-client.properties`.
 - **Player heads** (on by default): everyone near you shows with their own head, cyan edge for colleagues, red for
