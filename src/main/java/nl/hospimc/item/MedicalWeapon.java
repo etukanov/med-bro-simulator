@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Rank;
 
+import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -60,11 +61,15 @@ public abstract class MedicalWeapon extends Item {
     /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
     protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
 
-    /** Starts an ability cooldown: 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee, 10% with Interventionele radiologie. */
+    /** Starts an ability cooldown (shared by all radioloog weapons): 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee, 10% with Interventionele radiologie. */
     protected static void startCooldown(ServerPlayer p, ItemStack stack, int ticks) {
         if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT)) ticks = ticks * 3 / 4;
         if (p.hasEffect(nl.hospimc.registry.ModEffects.WIDE_AWAKE)) ticks = ticks * 4 / 5;
-        p.getCooldowns().addCooldown(stack, nl.hospimc.career.SubSpecialty.recharge(p, ticks));
+        ticks = nl.hospimc.career.SubSpecialty.recharge(p, ticks);
+        p.getCooldowns().addCooldown(stack, ticks);
+        // The scanner room has one power supply: all radioloog weapons recharge together, so swapping can't chain beams.
+        List<Item> radiology = nl.hospimc.registry.ModItems.radiologyWeapons();
+        if (radiology.contains(stack.getItem())) for (Item other : radiology) if (!stack.is(other)) p.getCooldowns().addCooldown(new ItemStack(other), ticks);
     }
 
     @Override

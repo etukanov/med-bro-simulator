@@ -182,7 +182,7 @@ Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiolo
 | Chirurg | melee DPS | **Precision cuts**: a jump crit, or 25% of hits, deal bonus damage. **Bleeding stacks**: every hit adds a level (Scalpel and Bone Saw up to II, Amputation Saw up to III) |
 | Anesthesist | bruiser, crowd control | **Heavy hits**: a fully charged swing slows and weakens (Oxygen Tank, Laryngoscope, Propofol Pump) |
 | Internist | sustain | **Life-steal** on every hit (Defibrillator, Transfusion Bag) and team buffs |
-| Radioloog | ranged DPS | **X-ray beams pierce** every enemy in a line (X-ray Gun, MRI Magnet). Sneak + right-click with either: **fluoroscopy**, every hostile mob and player within 40 blocks glows through walls for 10s (30s) |
+| Radioloog | ranged DPS | **X-ray beams pierce** every enemy in a line (X-ray Gun, MRI Magnet). Sneak + right-click with either: **fluoroscopy**, every hostile mob and player within 40 blocks glows through walls for 10s (30s). All radioloog weapons share one recharge |
 
 ### Tier 5 arsenal: 5 weapons per class
 
@@ -207,15 +207,15 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Laughing Gas Cylinder | Anesthesist | Epic | 7.5 | 1.2 | 9.0 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
 | Propofol Pump | Anesthesist | Legendary | 11 | 1.1 | 12.1 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
 | Contrast Injector | Radioloog | Rare | 3.5 | 1.6 | 5.6 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
-| Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 8 damage (1s) → **8 ranged DPS** |
-| Ultrasound Probe | Radioloog | Epic | 4 | 1.6 | 6.4 | — | ultrasound wave: every enemy in a cone within 7 blocks, 7 damage + Slowness I 2s (1s) → **7 DPS to each** |
-| PACS Mouse | Radioloog | Epic | 3 | 1.6 | 4.8 | — | double-click: a 48-block piercing beam, 11 damage + glow 5s (1.5s) → **7.3 ranged DPS** |
-| MRI Magnet | Radioloog | Legendary | 9 | 1.0 | 9.0 | slowness | gradient pulse: piercing beam, 40 blocks, 14 damage, yanks them to you (1.5s) → **9.3 ranged DPS** |
+| Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 7 damage (1s) → **7 ranged DPS** |
+| Ultrasound Probe | Radioloog | Epic | 4 | 1.6 | 6.4 | — | ultrasound wave: every enemy in a cone within 7 blocks, 5 damage + Slowness I 2s (1s) → **5 DPS to each** |
+| PACS Mouse | Radioloog | Epic | 3 | 1.6 | 4.8 | — | double-click: a 48-block piercing beam, 9 damage + glow 5s (1.5s) → **6 ranged DPS** |
+| MRI Magnet | Radioloog | Legendary | 9 | 1.0 | 9.0 | slowness | gradient pulse: piercing beam, 40 blocks, 15 damage, yanks them to you (1.5s) → **10 ranged DPS** |
 | Rectal Thermometer | Huisarts | Rare | 4 | 1.6 | 6.4 | 20% nausea 3s | melee: fever check, everyone within 4 blocks burns 3s (15s). Ranged: throw it, 4 damage (1s) |
 | Doctor's Bag | Huisarts | Epic | 8.5 | 1.2 | 10.2 | — | melee: Speed III + invisibility 6s (20s). Ranged: pill, 5 damage (0.75s) |
 | Prescription Pad | Huisarts | Epic | 4.5 | 1.6 | 7.2 | — | throw a prescription: 2 damage, Weakness + Slowness II 8s; teammates a little Speed (1.5s) |
 | House-call Coffee Thermos | Huisarts | Epic | 7.5 | 1.2 | 9.0 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 5 damage + fire 2s (1s) |
-| Prescription Pen | Huisarts | Legendary | 5 | 2.0 | 10.0 | +3 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 6 damage + 1 HP (0.75s) |
+| Prescription Pen | Huisarts | Legendary | 5 | 1.6 | 8.0 | +3 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 8 damage + 1 HP (0.75s) |
 
 ### Ultimate weapons (one per final class, Legendary)
 
@@ -225,9 +225,9 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 
 | Ultimate | Who | Own items | Damage | Speed | DPS | Effect |
 |---|---|---|---|---|---|---|
-| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 2.0 | 10 | +3 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 6 damage + 1 HP lifesteal (0.75s) |
+| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 1.6 | 8 | +3 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 8 damage + 1 HP lifesteal (0.75s) |
 | Amputation Saw | Chirurg | Surgical Kit, Bone Block | 13 | 1.0 | 13 | **stacking** bleeding (up to III), **precision cut** +8, disables shields 5s |
-| MRI Magnet | Radioloog | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (14 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
+| MRI Magnet | Radioloog | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (15 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
 | Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 11 | 1.1 | 12.1 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
 | Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 7 | 1.6 | 11.2 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, drain 4 HP from every enemy within 6 blocks into you; you and teammates get Regeneration II + Strength I for 8s |
 
@@ -248,8 +248,8 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
 | 5 | Anesthesist (bruiser, control) | 7–12 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
-| 5 | Radioloog (ranged) | 6.7–9.3 at range, piercing | Lead apron set (Night Vision, Speed I, beams +3 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
-| 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
+| 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
+| 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength II, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
 **How tier 5 is balanced** (this version): each class has the same weapon ladder (Rare about 7-8 DPS, Epic about
 9-10, Legendary about 11-13 before class mechanics), and the class mechanic is what makes up the difference. The
@@ -262,6 +262,10 @@ Transfusion Bag 8 → 7 and no more Regeneration on every hit, Prescription Pen 
 3 → 4.5 (its throw now also does 2 damage), Doctor's Bag pill 4 → 5, X-ray Gun 7 → 8 damage every 1s (was 1.25s),
 MRI Magnet pulse 12 → 14 every 1.5s (was 4s). Code Zwart bosses now drop all five ultimates (before: only three, one
 of them the Epic Doctor's Bag).
+
+**1.1.1**, after simulated duels in full sets: the Huisarts set also gives Strength II and the Prescription Pen throws for
+8 (was 6) but swings at 1.6 attacks/s (was 2.0). The Lead apron set adds 1 damage per beam (was 3), all radioloog weapons
+share one recharge, X-ray Gun 8 → 7, Ultrasound Probe 7 → 5, PACS Mouse 11 → 9, MRI Magnet pulse 14 → 15.
 
 ## Crafting tree
 
@@ -872,9 +876,9 @@ piece on, it pops back into their inventory.
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
 | Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
 | Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
-| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
+| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength II, Speed II, Jump Boost, no fall damage, +3 damage from behind |
 | Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +2 hearts, Resistance I; immune to slowness and weakness |
-| Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +3 damage |
+| Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +1 damage |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
 **Armor tiers:** Hoodie, Jeans, Scrubs and Patient Gown are Common; the White Coat set and the Surgical pieces Uncommon; the Reinforced Coat
