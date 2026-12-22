@@ -59,6 +59,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
         nl.hospimc.world.StaffLook.init();
+        nl.hospimc.world.BossMoves.init();
         Burnout.init();
         nl.hospimc.world.Paaz.init();
         nl.hospimc.map.MapSync.init();
@@ -99,6 +100,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.command.HospitalCommand.clear();
             nl.hospimc.world.OnCall.clear();
             nl.hospimc.world.Calls.clear();
+            nl.hospimc.world.BossMoves.clear();
             nl.hospimc.helper.Helpers.clear();
             nl.hospimc.map.MapSync.clear();
             nl.hospimc.hud.HudSync.clear();
@@ -126,6 +128,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Hospital.tick(server);
             nl.hospimc.world.OnCall.tick(server);
             nl.hospimc.world.Calls.tick(server);
+            nl.hospimc.world.BossMoves.tick(server);
             nl.hospimc.helper.Helpers.tick(server);
             nl.hospimc.world.Calls.tickHome(server);
             nl.hospimc.map.MapSync.tick(server);
