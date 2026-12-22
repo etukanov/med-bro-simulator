@@ -83,6 +83,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades, hire staff and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
 - **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, and a welcome message for visitors.
+- **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
@@ -94,19 +95,19 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Praktijk | — | 5 (to open) | Pharmacy, Waiting Room |
 | Kliniek | €1.000 + items | — | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall, PAAZ |
 | Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology, Pathology |
-| Ziekenhuisnetwerk | €9.000 + items | 7 | Helipad |
-| UZ | €20.000 + items | 8 (Professor) | the top |
+| Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |
+| UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day |
 
 **Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
 
 | Room | What it does |
 |---|---|
-| Pharmacy | bandages and pills into storage; shop for coffee, throwables and medication |
+| Pharmacy | needs an Archiefkast next to it; bandages and pills into storage; shop for coffee, throwables and medication |
 | Waiting Room | bigger base |
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
-| Emergency Department | needed for real calls: level II modifiers, level III Oranje, Rood and Code Zwart |
-| Facturation department | hand in loot for euros; buy XP items (limited per day) |
+| Emergency Department | needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
+| Facturation department | hand in loot for euros (ores, emeralds and rotten flesh: at most €100 a day each player); buy XP items (limited per day) |
 | Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |
@@ -130,7 +131,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 |---|---|---|
 | Groen | any rank | easy |
 | Geel | Student | medium |
-| Oranje | Co-assistent + Emergency III | hard |
+| Oranje | Co-assistent + Emergency II | hard |
 | Rood | tier 4 + Emergency III | very hard |
 | Code Zwart | tier 5 online + Emergency III | a real structure (mansion, fortress, ancient city…), can drop Legendaries |
 

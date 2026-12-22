@@ -267,6 +267,7 @@ public final class Career {
         Phd.reset(p);
         SubSpecialty.reset(p);
         nl.hospimc.world.Burnout.reset(p);
+        nl.hospimc.world.Shop.reset(p);
         applyStats(p);
         Claims.rememberTier(p);
         Claims.rememberRank(p);

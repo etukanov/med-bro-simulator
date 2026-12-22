@@ -23,7 +23,7 @@ import java.util.UUID;
 
 /** Spoedbord menu (one row): how calls work, today's calls, and the running call (click to abandon). */
 public class SpoedbordMenu extends ButtonMenu {
-    private static final int[] OFFER_COLS = {2, 4, 6, 7};
+    private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
     private final ServerPlayer viewer;
     private boolean confirmAbandon;
 
@@ -61,14 +61,14 @@ public class SpoedbordMenu extends ButtonMenu {
             doc.add(line("On duty: all calls, with modifiers,", ChatFormatting.GREEN));
             doc.add(line("up to Oranje, Rood and Code Zwart (rank permitting).", ChatFormatting.GREEN));
         } else if (er) {
-            doc.add(line("On duty: Groen and Geel calls with modifiers.", ChatFormatting.GREEN));
+            doc.add(line("On duty: calls with modifiers, up to Oranje.", ChatFormatting.GREEN));
             doc.add(line("Expand the " + nl.hospimc.world.Rooms.Room.EMERGENCY.displayName + " to level III", ChatFormatting.GRAY));
-            doc.add(line("for Oranje, Rood and Code Zwart calls.", ChatFormatting.GRAY));
+            doc.add(line("for Rood and Code Zwart calls.", ChatFormatting.GRAY));
         } else {
             doc.add(line("Nobody on duty: only routine Groen and Geel calls.", ChatFormatting.GOLD));
             doc.add(line("Expand the " + nl.hospimc.world.Rooms.Room.EMERGENCY.displayName + " to level II", ChatFormatting.GRAY));
-            doc.add(line("and a Spoedarts takes post here: calls with modifiers;", ChatFormatting.GRAY));
-            doc.add(line("level III: Oranje, Rood and Code Zwart.", ChatFormatting.GRAY));
+            doc.add(line("and a Spoedarts takes post here: modifiers and Oranje;", ChatFormatting.GRAY));
+            doc.add(line("level III: Rood and Code Zwart.", ChatFormatting.GRAY));
         }
         icons.setItem(1, icon(er ? ModItems.STETHOSCOPE : Items.BARRIER, Component.literal(er ? "🩺 Spoedarts on duty" : "🩺 No Spoedarts")
                 .withStyle(er ? ChatFormatting.GREEN : ChatFormatting.GRAY), doc, false));

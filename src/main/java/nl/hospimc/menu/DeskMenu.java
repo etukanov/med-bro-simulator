@@ -54,7 +54,7 @@ public class DeskMenu extends ButtonMenu {
         info.add(Component.empty());
         info.add(line("The rows below are shared storage for every member.", ChatFormatting.DARK_AQUA));
         info.add(line("Upgrades and staff are paid from that storage.", ChatFormatting.DARK_AQUA));
-        info.add(line("Everything else is paid in euros, from your wallet.", ChatFormatting.DARK_AQUA));
+        info.add(line("Euros come from the hospital kas (" + nl.hospimc.career.Wallet.format(nl.hospimc.world.Kas.balance(owner)) + "), then your wallet.", ChatFormatting.DARK_AQUA));
         info.add(Component.empty());
         String rename = Claims.ownerBlocker(viewer(), owner, "rename the hospital");
         info.add(rename == null ? line("▶ Click to rename the hospital (" + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + ")", ChatFormatting.YELLOW)
@@ -71,7 +71,7 @@ public class DeskMenu extends ButtonMenu {
             if (why == null) why = Hospital.upgradeBlocker(viewer(), owner, storage);
             up.add(line("Next: " + next.prefix + " " + Hospital.baseName(owner), ChatFormatting.GRAY));
             up.add(line("+" + (next.extraRadius - tier.extraRadius) + " blocks base radius, " + next.maxStaff + " staff"
-                    + (next == Hospital.Tier.UZ ? ", +10% study XP" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP and the Helipad"
+                    + (next == Hospital.Tier.UZ ? ", +10% study XP and a second Code Zwart call a day" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP and the Helipad"
                     : ", unlocks new upgrades and room levels"), ChatFormatting.GRAY));
             if (next.minRankTier > 0) up.add(line("Needs a member of rank tier " + next.minRankTier, Hospital.topMemberTier(owner, null) >= next.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             up.add(line("Cost: " + next.costText(), ChatFormatting.GRAY));
