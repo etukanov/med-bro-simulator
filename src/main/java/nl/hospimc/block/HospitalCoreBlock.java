@@ -55,6 +55,11 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (!(level instanceof ServerLevel sl) || !(placer instanceof ServerPlayer p)) return;
 
         UUID owner = packedOwner(stack);
+        if (owner != null && !Claims.ownsHospital(owner)) {
+            // That hospital was wiped (/medbro admin resethospital): this is a fresh desk now, with the packed storage still inside.
+            unpack(sl, pos, stack);
+            owner = null;
+        }
         if (owner == null) {
             // A fresh desk belongs to nobody until someone right-clicks it and opens their praktijk.
             if (stack.get(DataComponents.CUSTOM_NAME) != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity d) d.pendingName = stack.get(DataComponents.CUSTOM_NAME).getString();
@@ -84,11 +89,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         Claims.add(owner, GlobalPos.of(sl.dimension(), pos));
         Claims.found(owner);
         if (owner.equals(p.getUUID())) Claims.rememberTier(p);
-        ItemContainerContents packed = stack.get(DataComponents.CONTAINER);
-        if (packed != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
-            packed.copyInto(desk.storage.getItems());
-            desk.storage.setChanged();
-        }
+        unpack(sl, pos, stack);
         int r = Claims.radius(owner);
         sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
         nl.hospimc.world.Receptionist.ensure(sl, pos);
@@ -96,6 +97,14 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
                 + ". Everything came along: tier, rooms, staff and storage. Move your room blocks inside the new border ("
                 + (2 * r + 1) + "×" + (2 * r + 1) + ").").withStyle(ChatFormatting.GREEN);
         for (ServerPlayer o : sl.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
+    }
+
+    /** Puts the storage packed inside a desk item back in the placed desk. */
+    private static void unpack(ServerLevel sl, BlockPos pos, ItemStack stack) {
+        ItemContainerContents packed = stack.get(DataComponents.CONTAINER);
+        if (packed == null || !(sl.getBlockEntity(pos) instanceof DeskBlockEntity desk)) return;
+        packed.copyInto(desk.storage.getItems());
+        desk.storage.setChanged();
     }
 
     /** Operators may break or unpack any desk, unless the config says otherwise. */

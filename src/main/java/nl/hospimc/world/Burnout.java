@@ -64,6 +64,12 @@ public final class Burnout {
         applyEffect(p);
     }
 
+    /** Admin: no burnout, and no DECT crash on its way either. */
+    public static void reset(ServerPlayer p) {
+        PENDING.remove(p.getUUID());
+        set(p, 0);
+    }
+
     /** 0 = fine, 1-3 = Burnout I-III. */
     public static int stage(float meter) {
         int s = 0;
