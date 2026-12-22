@@ -50,11 +50,13 @@ public class RoomBlock extends Block implements EntityBlock {
         return found;
     }
 
-    public static boolean needsMet(Level level, BlockPos pos, Room room) {
+    /** What is still missing near pos ("1× Archiefkast, 2× bed"), or "" if the room has everything. */
+    public static String missing(Level level, BlockPos pos, Room room) {
         int[] f = countNeeds(level, pos, room);
         List<Rooms.Need> needs = room.needs();
-        for (int i = 0; i < f.length; i++) if (f[i] < needs.get(i).count()) return false;
-        return true;
+        List<String> out = new java.util.ArrayList<>();
+        for (int i = 0; i < f.length; i++) if (f[i] < needs.get(i).count()) out.add(needs.get(i).count() + "× " + needs.get(i).label());
+        return String.join(", ", out);
     }
 
     @Override
@@ -74,7 +76,10 @@ public class RoomBlock extends Block implements EntityBlock {
         UUID owner = Claims.ownerAt(level, pos);
         if (be.owner != null && !be.owner.equals(owner)) Rooms.setActive(be.owner, rb.room, false);
         be.owner = owner;
-        if (owner != null && Rooms.has(owner, rb.room)) Rooms.setActive(owner, rb.room, needsMet(level, pos, rb.room));
+        if (owner != null && Rooms.has(owner, rb.room)) {
+            String missing = missing(level, pos, rb.room);
+            Rooms.setActive(owner, rb.room, missing.isEmpty(), missing);
+        }
         if (level instanceof ServerLevel sl) nl.hospimc.world.Doctors.atRoom(sl, pos, rb.room, owner);
     }
 

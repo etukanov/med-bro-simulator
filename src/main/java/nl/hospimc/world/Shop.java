@@ -1,5 +1,8 @@
 package nl.hospimc.world;
 
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,6 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import nl.hospimc.HospiMC;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.item.Medication;
@@ -24,7 +28,9 @@ import java.util.function.Supplier;
  *
  * Facturation department (billing counter), two rows:
  *  - Terugbetaling (trade-in): hand in Mutualiteit klevertjes, ores and junk for euros. Huisartsen and specialists
- *    get their ereloonsupplement (+15% / +25%) on top. No limit.
+ *    get their ereloonsupplement (+15% / +25%) on top. No limit on klevertjes; ores,
+ *    emeralds and rotten flesh together pay at most {@link #TRADE_LIMIT} per player per in-game day, because farms and
+ *    villagers would otherwise earn far more than calls do.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
@@ -32,6 +38,26 @@ import java.util.function.Supplier;
  */
 public final class Shop {
     public static final int DAILY_LIMIT = 8;
+    /** Euros per player per in-game day for vanilla items (see {@link TradeIn#limited}), before the ereloonsupplement. */
+    public static final int TRADE_LIMIT = 100;
+
+    /** Player -> [in-game day, euros they got for limited trade-ins that day]. */
+    private static final AttachmentType<List<Long>> TRADED = AttachmentRegistry.create(
+            HospiMC.id("limited_trade_ins"), b -> b.persistent(Codec.LONG.listOf()).copyOnDeath());
+
+    /** Makes sure the attachment type is registered. */
+    public static void init() {}
+
+    private static long today(ServerPlayer p) { return DayLength.dayNumber(p.level().getServer().overworld()); }
+
+    /** Euros p can still get today for ores, emeralds and rotten flesh. */
+    public static int tradeLeft(ServerPlayer p) {
+        List<Long> t = p.getAttached(TRADED);
+        return t == null || t.size() != 2 || t.get(0) != today(p) ? TRADE_LIMIT : (int) Math.max(0, TRADE_LIMIT - t.get(1));
+    }
+
+    /** Admin: a clean slate for this player. */
+    public static void reset(ServerPlayer p) { p.removeAttached(TRADED); }
 
     /** Purchases per in-game day: 8 / 12 / 16 at Facturation level I / II / III. */
     public static int dailyLimit(UUID owner) {
@@ -53,8 +79,8 @@ public final class Shop {
         }
     }
 
-    /** Hand in count× item for euros (before the ereloonsupplement). joke is shown in the tooltip. */
-    public record TradeIn(Supplier<Item> item, int count, int euros, String joke) {
+    /** Hand in count× item for euros (before the ereloonsupplement). joke is shown in the tooltip; limited: counts towards TRADE_LIMIT. */
+    public record TradeIn(Supplier<Item> item, int count, int euros, boolean limited, String joke) {
         public String name() { return new ItemStack(item.get()).getHoverName().getString(); }
     }
 
@@ -92,13 +118,13 @@ public final class Shop {
             new Offer(() -> ModItems.TRAINING_POSITION, 1, 240, List.of(new Price(() -> ModItems.PATIENT_FILE, 4))));
 
     public static final List<TradeIn> TRADE_INS = List.of(
-            new TradeIn(() -> ModItems.KLEVERTJE, 1, 3, "The mutualiteit pays you back. Eventually."),
-            new TradeIn(() -> Items.ROTTEN_FLESH, 16, 2, "Sold to the anatomy lab as \"donor material\"."),
-            new TradeIn(() -> Items.IRON_INGOT, 1, 3, "Scrap value of one old bedpan."),
-            new TradeIn(() -> Items.GOLD_INGOT, 1, 10, "Melted-down retirement watch."),
-            new TradeIn(() -> Items.EMERALD, 1, 15, "A grateful villager's \"envelope\"."),
-            new TradeIn(() -> Items.DIAMOND, 1, 30, "Don't ask where it came from."),
-            new TradeIn(() -> ModItems.DE_BORON, 1, 1, "Second-hand, every line highlighted in four colours."));
+            new TradeIn(() -> ModItems.KLEVERTJE, 1, 3, false, "The mutualiteit pays you back. Eventually."),
+            new TradeIn(() -> Items.ROTTEN_FLESH, 16, 2, true, "Sold to the anatomy lab as \"donor material\"."),
+            new TradeIn(() -> Items.IRON_INGOT, 1, 3, true, "Scrap value of one old bedpan."),
+            new TradeIn(() -> Items.GOLD_INGOT, 1, 10, true, "Melted-down retirement watch."),
+            new TradeIn(() -> Items.EMERALD, 1, 15, true, "A grateful villager's \"envelope\"."),
+            new TradeIn(() -> Items.DIAMOND, 1, 30, true, "Don't ask where it came from."),
+            new TradeIn(() -> ModItems.DE_BORON, 1, 1, false, "Second-hand, every line highlighted in four colours."));
 
     private static final Map<UUID, long[]> USED = new HashMap<>();   // owner -> {day, purchases}
 
@@ -144,19 +170,28 @@ public final class Shop {
     public static String tradeInBlocker(ServerPlayer p, UUID owner, TradeIn t) {
         if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
         if (Career.countItem(p, t.item().get()) < t.count()) return "You need " + t.count() + "× " + t.name() + " in your inventory.";
+        if (t.limited() && tradeLeft(p) < t.euros()) return "The fiscus is watching: ores, emeralds and rotten flesh pay at most " + Wallet.format(TRADE_LIMIT)
+                + " a day (" + Wallet.format(tradeLeft(p)) + " left). Klevertjes and calls have no limit.";
         return null;
     }
 
-    /** Hands in one batch, or (all) every full batch in the inventory. */
+    /** How many batches p can hand in right now: what they carry, and for limited items what the daily limit still allows. */
+    public static int batches(ServerPlayer p, TradeIn t) {
+        int n = Career.countItem(p, t.item().get()) / t.count();
+        return t.limited() ? Math.min(n, tradeLeft(p) / t.euros()) : n;
+    }
+
+    /** Hands in one batch, or (all) as many as {@link #batches} allows. */
     public static void tradeIn(ServerPlayer p, UUID owner, TradeIn t, boolean all) {
         String why = tradeInBlocker(p, owner, t);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return;
         }
-        int batches = all ? Career.countItem(p, t.item().get()) / t.count() : 1;
+        int batches = all ? batches(p, t) : 1;
         Career.removeItem(p, t.item().get(), batches * t.count());
         int base = batches * t.euros();
+        if (t.limited()) p.setAttached(TRADED, List.of(today(p), (long) TRADE_LIMIT - tradeLeft(p) + base));
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.6f);

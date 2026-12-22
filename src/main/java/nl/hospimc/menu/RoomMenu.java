@@ -105,7 +105,9 @@ public class RoomMenu extends ButtonMenu {
         }
         if (room == Room.FACTURATIE) {
             List<Component> tl = new ArrayList<>();
-            tl.add(line("Hand items in for euros. No limit.", ChatFormatting.GRAY));
+            tl.add(line("Hand items in for euros. Klevertjes: no limit.", ChatFormatting.GRAY));
+            tl.add(line("Ores, emeralds and rotten flesh: " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.tradeLeft(viewer)) + " of "
+                    + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.TRADE_LIMIT) + " left for you today.", ChatFormatting.GRAY));
             tl.add(line("Click: hand in one batch. Shift-click: hand in all.", ChatFormatting.GRAY));
             int pct = nl.hospimc.career.Wallet.ereloonsupplementPct(nl.hospimc.career.Career.rank(viewer));
             tl.add(pct > 0 ? line("Your ereloonsupplement: +" + pct + "% on top", ChatFormatting.GOLD)
@@ -253,14 +255,16 @@ public class RoomMenu extends ButtonMenu {
     private net.minecraft.world.item.ItemStack tradeInIcon(nl.hospimc.world.Shop.TradeIn t) {
         String why = nl.hospimc.world.Shop.tradeInBlocker(viewer, owner, t);
         int have = nl.hospimc.career.Career.countItem(viewer, t.item().get());
-        int all = have / t.count() * t.euros();
+        int all = nl.hospimc.world.Shop.batches(viewer, t) * t.euros();
         int extra = nl.hospimc.career.Wallet.supplement(viewer, t.euros());
         List<Component> lore = new ArrayList<>();
         lore.add(line(t.count() + "× " + t.name() + " → " + nl.hospimc.career.Wallet.format(t.euros())
                 + (extra > 0 ? " + " + nl.hospimc.career.Wallet.format(extra) + " supplement" : ""), ChatFormatting.GOLD));
         lore.add(line(t.joke(), ChatFormatting.DARK_GRAY));
         lore.add(Component.empty());
-        lore.add(line("You carry " + have + " (all: " + nl.hospimc.career.Wallet.format(all + nl.hospimc.career.Wallet.supplement(viewer, all)) + ")", ChatFormatting.GRAY));
+        lore.add(line("You carry " + have + " (hand in all: " + nl.hospimc.career.Wallet.format(all + nl.hospimc.career.Wallet.supplement(viewer, all)) + ")", ChatFormatting.GRAY));
+        if (t.limited()) lore.add(line("Your daily limit: " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.tradeLeft(viewer)) + " of "
+                + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.TRADE_LIMIT) + " left", ChatFormatting.GRAY));
         lore.add(why == null ? line("▶ Click: hand in " + t.count() + "   ⇧ Shift-click: hand in all", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         net.minecraft.world.item.ItemStack st = icon(t.item().get(), Component.literal("💶 Hand in " + t.count() + "× " + t.name())
                 .withStyle(why == null ? ChatFormatting.GOLD : ChatFormatting.GRAY), lore, false);

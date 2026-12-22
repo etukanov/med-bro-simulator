@@ -170,7 +170,7 @@ public final class Doctors {
         if (role.head != null) doc.setItemSlot(EquipmentSlot.HEAD, new ItemStack(role.head.get()));
         level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
         UUID owner = Claims.ownerAt(level, pos);
-        Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + ".")).withStyle(ChatFormatting.GREEN);
+        Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + "!")).withStyle(ChatFormatting.GREEN);
         if (owner != null) for (ServerPlayer p : level.players()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
     }
 

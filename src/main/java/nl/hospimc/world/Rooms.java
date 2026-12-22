@@ -51,7 +51,7 @@ public final class Rooms {
                 new Cost(() -> ModItems.ECTS, 10), new Cost(() -> ModItems.ADRENALINE, 4), new Cost(() -> ModItems.SURGICAL_KIT, 2)),
         FACTURATIE("Facturation department", PHARMACY, 1, "billing counter: hand in klevertjes and ores for euros, buy XP items with euros (8 purchases per in-game day)",
                 new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.GOLD_INGOT, 4)),
-        RADIOLOGY("Radiology", LAB, 2, "intruders in your base glow and every member gets a warning",
+        RADIOLOGY("Radiology Dept.", LAB, 2, "intruders in your base glow and every member gets a warning",
                 new Cost(() -> ModItems.CIRCUIT_BOARD, 2), new Cost(() -> ModItems.TEXTBOOK, 6), new Cost(() -> ModItems.PATIENT_FILE, 3)),
         LECTURE_HALL("Lecture Hall", WAITING_ROOM, 1, "+10% XP when studying (8 a.m. lectures, attendance is mandatory)",
                 new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> ModItems.ECTS, 6), new Cost(() -> ModItems.PATIENT_FILE, 2)),
@@ -94,8 +94,8 @@ public final class Rooms {
                         : "+40% XP when studying; a Klinisch bioloog moves in: blood samples into Casusverslagen, lab results on every extracted call";
                 case ICU -> three ? "ICU respawn with regeneration III, full absorption and resistance II: you wake up better than before"
                         : "ICU respawn lasts twice as long";
-                case EMERGENCY -> three ? "Spoedarts hands out Oranje and Rood calls and Code Zwart structure calls"
-                        : "a Spoedarts takes post at your Spoedbord: calls with modifiers (Oranje, Rood and Code Zwart need level III)";
+                case EMERGENCY -> three ? "Spoedarts hands out Rood calls and Code Zwart structure calls"
+                        : "a Spoedarts takes post at your Spoedbord: calls with modifiers and Oranje calls (Rood and Code Zwart need level III)";
                 case OPERATING_ROOM -> three ? "regeneration III for everyone in your base (the surgeons finally washed their hands)"
                         : "regeneration II and resistance I for everyone in your base";
                 case FACTURATIE -> three ? "16 purchases per in-game day (the accountant discovered overtime)" : "12 purchases per in-game day";
@@ -111,7 +111,7 @@ public final class Rooms {
             };
         }
 
-        /** Euros for this level (the one who clicks pays), on top of the items. */
+        /** Euros for this level (from the hospital kas, then the wallet of the one who clicks), on top of the items. */
         public int euros(int level) {
             int base = switch (level) { case 1 -> 150; case 2 -> 400; default -> 1000; };
             return base * (minTier + 1);
@@ -152,8 +152,7 @@ public final class Rooms {
         /** Blocks that must be within 5 blocks of the room block for it to work. */
         public List<Need> needs() {
             return switch (this) {
-                case PHARMACY -> List.of(new Need("chest or barrel", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.ChestBlock
-                        || s.getBlock() instanceof net.minecraft.world.level.block.BarrelBlock));
+                case PHARMACY -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)));
                 case WAITING_ROOM -> List.of(new Need("stairs (seats)", 4, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
                         new Need("flower pot", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock));
                 case CAFETERIA -> List.of(new Need("smoker", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SMOKER)),
@@ -166,11 +165,11 @@ public final class Rooms {
                 case EMERGENCY -> List.of(new Need("bed", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock
                                 && s.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD),
                         new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
-                        new Need("bell", 1, s -> s.is(net.minecraft.world.level.block.Blocks.BELL)));
+                        new Need("Spoedbord", 1, s -> s.is(nl.hospimc.registry.ModBlocks.SPOEDBORD)));
                 case OPERATING_ROOM -> List.of(new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
                         new Need("lantern or sea lantern", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.LanternBlock
                                 || s.is(net.minecraft.world.level.block.Blocks.SEA_LANTERN)));
-                case FACTURATIE -> List.of(new Need("barrel", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.BarrelBlock),
+                case FACTURATIE -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)),
                         new Need("cartography table", 1, s -> s.is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE)));
                 case RADIOLOGY -> List.of(new Need("iron block", 3, s -> s.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK)),
                         new Need("redstone lamp", 1, s -> s.is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP)));
@@ -274,7 +273,10 @@ public final class Rooms {
         return switch (level) { case 1 -> "I"; case 2 -> "II"; case 3 -> "III"; default -> "-"; };
     }
 
-    public static void setActive(UUID owner, Room room, boolean on) {
+    public static void setActive(UUID owner, Room room, boolean on) { setActive(owner, room, on, ""); }
+
+    /** missing: what a room that stops working still needs nearby ("1× Archiefkast"), or "" if that isn't the reason. */
+    public static void setActive(UUID owner, Room room, boolean on, String missing) {
         if (server == null || owner == null) return;
         Map<UUID, List<String>> m = new HashMap<>(server.overworld().getAttachedOrElse(ACTIVE, Map.of()));
         List<String> l = new ArrayList<>(m.getOrDefault(owner, List.of()));
@@ -282,9 +284,13 @@ public final class Rooms {
         if (!changed) return;
         m.put(owner, List.copyOf(l));
         server.overworld().setAttached(ACTIVE, Map.copyOf(m));
-        Component msg = Component.literal(on ? "✔ The " + room.displayName + " is up and running." : "⚠ The " + room.displayName + " stopped working: check its room block.")
+        Component msg = Component.literal(on ? "✔ The " + room.displayName + " is up and running." : "⚠ The " + room.displayName + " stopped working: "
+                        + (missing.isEmpty() ? "check its room block." : "it needs " + missing + " within " + nl.hospimc.block.RoomBlock.RANGE + " blocks of its room block."))
                 .withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GOLD);
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (Claims.isMember(p, owner)) p.sendOverlayMessage(msg);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) if (Claims.isMember(p, owner)) {
+            if (on) p.sendOverlayMessage(msg);
+            else p.sendSystemMessage(msg);   // in chat, so you can still read it later
+        }
     }
 
     private static void setRooms(UUID owner, List<Room> rooms) {
@@ -339,7 +345,7 @@ public final class Rooms {
 
     /**
      * Why the next level of this room (level I = building it) can't be bought, or null if it can.
-     * Items come from the desk storage; euros from the wallet of p, who pays (skipped when p is null).
+     * Items come from the desk storage; euros from the hospital kas, then the wallet of p (skipped when p is null).
      */
     public static String blocker(ServerPlayer p, UUID owner, Room room, Container storage) {
         int cur = level(owner, room), next = cur + 1;
@@ -356,8 +362,8 @@ public final class Rooms {
         for (Cost c : room.costs) {
             if (count(storage, c.item.get()) < c.count * next) return "Put " + room.costText(next).replaceFirst("^€[0-9.]+, ", "") + " in the desk storage.";
         }
-        if (p != null && nl.hospimc.career.Wallet.balance(p) < room.euros(next))
-            return "Costs " + nl.hospimc.career.Wallet.format(room.euros(next)) + " (you have " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ").";
+        if (p != null && Kas.available(p, owner) < room.euros(next))
+            return "Costs " + nl.hospimc.career.Wallet.format(room.euros(next)) + " (" + Kas.shortText(p, owner) + ").";
         return null;
     }
 
@@ -369,7 +375,7 @@ public final class Rooms {
             return false;
         }
         int next = level(owner, room) + 1;
-        if (!nl.hospimc.career.Wallet.spend(p, room.euros(next))) return false;
+        if (!Kas.spend(p, owner, room.euros(next))) return false;
         for (Cost c : room.costs) remove(storage, c.item.get(), c.count * next);
         Component msg;
         if (next == 1) {
@@ -378,7 +384,7 @@ public final class Rooms {
             setRooms(owner, rooms);
             deliver(owner, new ItemStack(room.block()));
             p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1f, 1.2f);
-            msg = Component.literal("🏗 " + p.getPlainTextName() + " bought the " + room.displayName + ". Its room block is in the desk storage: place it in the base to open it.").withStyle(ChatFormatting.GREEN);
+            msg = Component.literal("🏗 " + p.getPlainTextName() + " bought the " + room.displayName + " block. It is in the desk storage: place it in the base to open it.").withStyle(ChatFormatting.GREEN);
         } else {
             setLevel(owner, room, next);
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1.3f);
