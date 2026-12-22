@@ -192,6 +192,12 @@ public final class PvpRules {
             if (level.isClientSide()) return InteractionResult.PASS;
             // Anyone may click a desk (it tells you whose base it is).
             if (level.getBlockState(hit.getBlockPos()).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK)) return InteractionResult.PASS;
+            // Hospital doors have their own rule and message: staff only, also when base protection is off.
+            if (level.getBlockState(hit.getBlockPos()).getBlock() instanceof nl.hospimc.block.HospitalDoorBlock
+                    && !nl.hospimc.block.HospitalDoorBlock.mayOpen(player, level, hit.getBlockPos())) {
+                nl.hospimc.block.HospitalDoorBlock.refuse(player, level, hit.getBlockPos());
+                return InteractionResult.FAIL;
+            }
             if (Claims.mayEdit(player, level, hit.getBlockPos()) && Claims.mayEdit(player, level, hit.getBlockPos().relative(hit.getDirection()))) return InteractionResult.PASS;
             if (player instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("No entry: this is someone else's base.").withStyle(ChatFormatting.RED));
             return InteractionResult.FAIL;
