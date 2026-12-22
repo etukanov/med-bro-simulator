@@ -40,7 +40,10 @@ abstract class TextMenu extends AnvilMenu {
     @Override
     public boolean setItemName(String s) {
         this.text = s == null ? "" : s.strip();
-        return super.setItemName(s);
+        boolean changed = super.setItemName(s);
+        // The client works out a vanilla anvil price ("Enchantment Cost: 1") by itself: overwrite it with ours, which is none.
+        sendAllDataToRemote();
+        return changed;
     }
 
     @Override
