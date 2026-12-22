@@ -48,7 +48,7 @@ public final class Guide {
             new String[]{"How to play (cont.)", "4. Enough XP? Take your **exam**.\n5. Join a **hospital** and take **calls** for euros."},
             new String[]{"Three points", "**Career XP**: your rank. Never spent.\n**Euros**: your hospital (upgrades, rooms, shops).\n**Minecraft XP** (green bar): your gear (anvil repairs, enchanting)."},
             new String[]{"Three points (cont.)", "Euros are a bank account: you keep them when you die."},
-            new String[]{"Keys", "**Y**: Het Dossier (class tree, sub-specialties)\n**U**: hospital menu (upgrades, members)\n**M**: big map (and HUD settings)\n**N**: minimap zoom\n**B**: open your backpack"},
+            new String[]{"Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members)\n**M**: big map\n**N**: minimap zoom\n**B**: open your backpack"},
             new String[]{"Career ladder", "**0 Aspirant**: start\n**1 Student**: 100 XP\n**2 Stagiair**: 350 XP\n**3 Co-assistent**: 900 XP + a White Coat\n**4 ASO / HAIO**: 2000 XP + Training Position\n**4 ANIOS**: 1500 XP"},
             new String[]{"Career ladder 2", "**5** (4500 XP + RIZIV Number):\nfrom ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\nfrom HAIO: **Huisarts**"},
             new String[]{"Career ladder 2 (cont.)", "Training Positions and RIZIV Numbers are rare loot, used up when you pass."},

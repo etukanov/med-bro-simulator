@@ -4,7 +4,7 @@ pages = [
 ("Basics", "You are a doctor in training. Go out, loot medical stuff and **bring it home alive**.\n\nWhatever you carry is **lost when you die**. It only counts once you are back."),
 ("How to play", "1. Loot: kill monsters, open chests, cure sick villagers.\n2. Get home alive.\n3. **Study** the loot at a **Study Desk** (Book over 5 Planks) for career XP.\n4. Enough XP? Take your **exam**.\n5. Join a **hospital** and take **calls** for euros."),
 ("Three points", "**Career XP**: your rank. Never spent.\n**Euros**: your hospital (upgrades, rooms, shops).\n**Minecraft XP** (green bar): your gear (anvil repairs, enchanting).\n\nEuros are a bank account: you keep them when you die."),
-("Keys", "**Y**: Het Dossier (class tree, sub-specialties)\n**U**: hospital menu (upgrades, members)\n**M**: big map (and HUD settings)\n**N**: minimap zoom\n**B**: open your backpack"),
+("Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members)\n**M**: big map\n**N**: minimap zoom\n**B**: open your backpack"),
 ("Career ladder", "**0 Aspirant**: start\n**1 Student**: 100 XP\n**2 Stagiair**: 350 XP\n**3 Co-assistent**: 900 XP + a White Coat\n**4 ASO / HAIO**: 2000 XP + Training Position\n**4 ANIOS**: 1500 XP"),
 ("Career ladder 2", "**5** (4500 XP + RIZIV Number):\nfrom ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\nfrom HAIO: **Huisarts**\n\nTraining Positions and RIZIV Numbers are rare loot, used up when you pass."),
 ("Endgame ranks", "**6** (9000 XP): **Staflid** / **Praktijkhouder**: **Fellowship**.\n**7** (16000): **Diensthoofd** / **Kringvoorzitter**.\n**8** (30000 + a Boron & Boulpaep + PhD): **Professor** of your branch.\n\nRanks give no buffs: your gear does."),
