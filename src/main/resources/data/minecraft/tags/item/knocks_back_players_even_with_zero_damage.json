@@ -1,5 +1,15 @@
 {
   "values": [
-    "hospimc:de_boron"
+    "hospimc:de_boron",
+    "hospimc:prescription_pen",
+    "hospimc:rectal_thermometer",
+    "hospimc:pill_strip",
+    "hospimc:coffee",
+    "hospimc:prescription",
+    "hospimc:scalpel",
+    "hospimc:surgical_scissors",
+    "hospimc:hospital_badge",
+    "minecraft:iron_nugget",
+    "minecraft:glow_ink_sac"
   ]
 }
