@@ -388,11 +388,11 @@ public final class ModItems {
     private static ArmorPiece.Text SCRUBS_BONUS() { return ArmorPiece.Text.of("Student wear", "Full Scrubs set:", "XP items fly to you"); }
     private static ArmorPiece.Text SURGICAL_LINES() { return ArmorPiece.Text.of("Anyone can wear this. Please don't operate."); }
     private static ArmorPiece.Text COAT_BONUS() { return ArmorPiece.Text.of("Stagiair and Co-assistent wear", "Full White Coat set (badge, coat, clogs):", "+10% XP when studying"); }
-    private static ArmorPiece.Text SURGEON_LINES() { return classSet("Surgeon set (damage)", "+6 hearts, Strength I, Haste II", "Every melee hit makes the target bleed", "Chirurg"); }
-    private static ArmorPiece.Text CONSULTANT_LINES() { return classSet("Medicine consultant set (tank)", "+3 hearts, Resistance I, hard to knock back", "Immune to poison, bleeding and infection", "Internist"); }
-    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set (thief)", "+8 hearts, Resistance I, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
-    private static ArmorPiece.Text ANESTHESIA_LINES() { return classSet("Anesthesia set (bruiser)", "+2 hearts, Resistance I", "Immune to slowness and weakness", "Anesthesist"); }
-    private static ArmorPiece.Text RADIOLOGY_LINES() { return classSet("Lead apron set (ranged)", "+6 hearts, Resistance I, Night Vision, Speed I", "X-ray beams +3 damage", "Radioloog"); }
+    private static ArmorPiece.Text SURGEON_LINES() { return classSet("Surgeon set", "+6 hearts, Strength I, Haste II", "Every melee hit makes the target bleed", "Chirurg"); }
+    private static ArmorPiece.Text CONSULTANT_LINES() { return classSet("Medicine consultant set", "+3 hearts, Resistance I, hard to knock back", "Immune to poison, bleeding and infection", "Internist"); }
+    private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set", "+8 hearts, Resistance I, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
+    private static ArmorPiece.Text ANESTHESIA_LINES() { return classSet("Anesthesia set", "+2 hearts, Resistance I", "Immune to slowness and weakness", "Anesthesist"); }
+    private static ArmorPiece.Text RADIOLOGY_LINES() { return classSet("Lead apron set", "+6 hearts, Resistance I, Night Vision, Speed I", "X-ray beams +3 damage", "Radioloog"); }
 
     private static ArmorPiece.Text classSet(String set, String stats, String special, String wearer) {
         return ArmorPiece.Text.of("Only the " + wearer + " can wear this", "Full " + set + ":", stats, special);
