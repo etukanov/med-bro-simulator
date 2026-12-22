@@ -19,6 +19,10 @@ final class MapState {
     static volatile List<MapMarkers.Marker> markers = List.of();
     static int minimapZoomIndex = 1;
     static int screenZoomIndex = 2;
+    /** Width and height of the minimap in gui pixels (it shrinks by itself on a small window). */
+    static final int MIN_SIZE = 48, MAX_SIZE = 160, SIZE_STEP = 16;
+    static int minimapSize = 96;
+    static boolean minimapRight, minimapRound, playerHeads = true;
 
     private MapState() {}
 
@@ -35,6 +39,10 @@ final class MapState {
             try (Reader r = Files.newBufferedReader(file())) { p.load(r); }
             minimapZoomIndex = Integer.parseInt(p.getProperty("minimapZoomIndex", "1"));
             screenZoomIndex = Integer.parseInt(p.getProperty("mapZoomIndex", "2"));
+            minimapSize = Math.max(MIN_SIZE, Math.min(MAX_SIZE, Integer.parseInt(p.getProperty("minimapSize", "96"))));
+            minimapRight = Boolean.parseBoolean(p.getProperty("minimapRight", "false"));
+            minimapRound = Boolean.parseBoolean(p.getProperty("minimapRound", "false"));
+            playerHeads = Boolean.parseBoolean(p.getProperty("playerHeads", "true"));
         } catch (Exception ignored) {
             // a broken file just means defaults
         }
@@ -43,9 +51,15 @@ final class MapState {
     static void save() {
         try {
             Properties p = new Properties();
+            // start from what is there: other HUD elements keep their settings in this file too
+            if (Files.exists(file())) try (Reader r = Files.newBufferedReader(file())) { p.load(r); }
             p.setProperty("minimapZoomIndex", Integer.toString(Math.floorMod(minimapZoomIndex, MINIMAP_ZOOMS.length)));
             p.setProperty("mapZoomIndex", Integer.toString(screenZoomIndex));
-            try (Writer w = Files.newBufferedWriter(file())) { p.store(w, "HospiMC minimap settings"); }
+            p.setProperty("minimapSize", Integer.toString(minimapSize));
+            p.setProperty("minimapRight", Boolean.toString(minimapRight));
+            p.setProperty("minimapRound", Boolean.toString(minimapRound));
+            p.setProperty("playerHeads", Boolean.toString(playerHeads));
+            try (Writer w = Files.newBufferedWriter(file())) { p.store(w, "HospiMC HUD settings"); }
         } catch (Exception ignored) {
             // not worth crashing over
         }

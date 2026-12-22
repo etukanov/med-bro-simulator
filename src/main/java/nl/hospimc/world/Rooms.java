@@ -97,7 +97,7 @@ public final class Rooms {
                         : "regeneration II and resistance I for everyone in your base";
                 case FACTURATIE -> three ? "16 purchases per in-game day (the accountant discovered overtime)" : "12 purchases per in-game day";
                 case RADIOLOGY -> three ? "intruders also get slowness and weakness (radiation is good for you, trust me)"
-                        : "a Dienstdoende radioloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
+                        : "a Radiologisch technoloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
                 case LECTURE_HALL -> three ? "exams in your base: the examiner starts with 45% less health" : "exams in your base: the examiner starts with 35% less health";
                 case HELIPAD -> three ? "the daily delivery is 2 Supply Crates and an adrenaline shot for whoever clocks in" : "the daily delivery is 2 Supply Crates";
                 case PATHOLOGY -> three ? "the autopsy recovers ALL Ereloonnota's and Casusverslagen of a member who dies on a call"

@@ -536,7 +536,7 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
 
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so four at
-most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Dienstdoende radioloog** (Radiology:
+most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
@@ -649,7 +649,7 @@ The one who clicks pays the **euros**; the items (the room's build cost ×2 for 
 | Emergency Department | Spoedarts: calls with modifiers | Oranje, Rood and Code Zwart calls |
 | Operating Room | Regeneration II + Resistance in the base | Regeneration III |
 | Facturation department | 12 purchases per day | 16 purchases per day |
-| Radiology | Dienstdoende radioloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness |
+| Radiology | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness |
 | Lecture Hall | examiner −35% health | examiner −45% health |
 | Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
@@ -812,8 +812,8 @@ piece on, it pops back into their inventory.
 | Student | Scrub Cap, Top, Pants, Shoes | chainmail | Light Blue Wool in the usual armor shapes | XP items within 6 blocks fly to you |
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
-| Specialist Heelkunde | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
-| Specialist Interne Geneeskunde | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
+| Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
+| Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
 | Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +2 hearts, Resistance I; immune to slowness and weakness |
 | Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +3 damage |
@@ -852,15 +852,23 @@ Legendary weapons have a gold name.
 ## Rank HUD
 
 A bar at the top of your screen shows your class, XP, progress to the next exam, and "(ready!)"
-once you have the XP. `/medbro hud` turns it on or off.
+once you have the XP. You also get a chat message the moment you have enough XP for the next tier, with what you
+still need for the exam. `/medbro hud` turns the bar on or off.
 
 ## Map and minimap
 
 The mod has its own map, so nobody has to install a separate map mod. It needs the mod on your client too
 (it already needs to be there for the items and blocks).
 
-- **Minimap** in the top-left corner: north is up, you're the arrow in the middle. **N** cycles the zoom
-  (1, 2 or 4 blocks per pixel) and then turns it off. Below it: your coordinates and how far your call is.
+- **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
+  (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
+  below it. It moves down by itself when boss bars or effect icons need the space.
+- **Minimap settings**: open the big map (**M**) and click **Minimap settings** at the bottom right. Zoom, size
+  (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
+  they are saved in `config/hospimc-client.properties`.
+- **Player heads** (on by default): everyone near you shows with their own head, cyan edge for colleagues, red for
+  the rest. People outside your hospital disappear from the map while they sneak or are invisible. With heads off you
+  only see colleagues, as dots.
 - **Big map** with **M**: drag to look around, scroll to zoom, right-click to jump back to yourself. The list on the
   right shows everything you've discovered in this dimension; click an entry to look at it.
 - Terrain is drawn from the chunks your client has loaded (your render distance). Markers show at any distance;
@@ -874,7 +882,7 @@ What shows up, and when:
 | White tile with a red cross, red edge | Another hospital, once you've walked within 48 blocks of its claim. Remembered forever (also after death). |
 | Blinking diamond in the triage color, with its zone | Your hospital's running call, as soon as dispatch gives the address |
 | Diamond with a black dot | Another hospital's call, once you come within 64 blocks of its zone. Gone when that call ends. Their loot drops just as well as yours. |
-| Cyan dot | A colleague of your hospital, online in the same dimension |
+| Head with a cyan edge (or a cyan dot) | A colleague of your hospital, online in the same dimension |
 
 Keys can be changed under Options → Controls → "Med-bro Simulator: map".
 
