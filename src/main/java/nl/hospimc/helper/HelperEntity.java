@@ -53,12 +53,14 @@ public class HelperEntity extends PathfinderMob {
     private static final double FIGHT_RANGE = 14, CATCH_UP = 22;
     private static final float HEAL = 2f, FAINT_CHANCE = 0.2f;
     private static final int HEAL_EVERY = 100, HEAL_RANGE = 10, FAINT_TICKS = 80, FAINT_PAUSE = 400,
-            TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, CATCH_BREATH = 100;
+            TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, CATCH_BREATH = 100, LOST_SECONDS = 8;
 
     private UUID employer, hospital;
     private long lastHurt, healReady, tauntReady, bossTauntReady, bossTauntUntil, faintUntil, faintReady;
     private UUID tauntedBoss;
     private int leaving = -1;
+    /** Seconds without a fight and without seeing their employer: stuck in a hole or behind a wall. */
+    private int outOfSight;
     private Vec3 exit;
 
     public HelperEntity(EntityType<? extends HelperEntity> type, Level level) { super(type, level); }
@@ -184,7 +186,8 @@ public class HelperEntity extends PathfinderMob {
         ServerPlayer p = employer();
         if (p == null) return;
         if (now % 20 == 0) {
-            if (distanceToSqr(p) > CATCH_UP * CATCH_UP) catchUp(level, p);
+            outOfSight = getTarget() == null && !fainted() && !hasLineOfSight(p) ? outOfSight + 1 : 0;
+            if (distanceToSqr(p) > CATCH_UP * CATCH_UP || outOfSight >= LOST_SECONDS) catchUp(level, p);
             if (now - lastHurt > CATCH_BREATH && getHealth() < getMaxHealth()) {   // patches themselves up between patients
                 heal(1f);
                 updateName();
@@ -199,8 +202,12 @@ public class HelperEntity extends PathfinderMob {
     }
 
     private void catchUp(ServerLevel level, ServerPlayer p) {
-        BlockPos spot = Calls.spotNear(level, p.blockPosition(), 2, 4);
-        if (spot == null) return;
+        BlockPos spot = Helpers.spotBeside(level, p);
+        if (spot == null) {
+            if (!p.onGround()) return;
+            spot = p.blockPosition();
+        }
+        outOfSight = 0;
         setTarget(null);
         getNavigation().stop();
         teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
