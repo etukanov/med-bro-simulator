@@ -208,7 +208,9 @@ public final class ModItems {
     public static final Item CIRCUIT_BOARD = register("circuit_board", p -> new nl.hospimc.item.KeyItem(p, "Component: ICU, Radiology, Helipad, MRI Magnet"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
-    public static final Item DE_BORON = register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+    /** Legendary in rarity only: any class can throw it, so it stays weaker than the class ultimates. */
+    public static final Item DE_BORON = nl.hospimc.item.GearTier.set(register("de_boron", nl.hospimc.item.DeBoronItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
     /** Medication: replaces vanilla potions (see nl.hospimc.world.PotionBan). */
     public static final List<Item> MEDICATION = nl.hospimc.item.Medication.registerAll(ModItems::register);
     /** Currency drop: zombies drop these, the billing counter turns them into euros. */

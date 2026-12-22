@@ -18,16 +18,16 @@ import net.minecraft.world.level.Level;
 import java.util.function.Consumer;
 
 /**
- * "Boron & Boulpaep": a doorstop of a physiology textbook and a very rare (Epic) throwable.
+ * "Boron & Boulpaep": a doorstop of a physiology textbook and a very rare Legendary throwable.
  * Not craftable or for sale: it only drops (rarely) from hostile mobs, good chests and supply crates.
  * Thrown as a tagged snowball-type projectile that shows this item; the hit is handled in PvpRules.
  * The book never leaves your inventory: only a copy flies, and nothing is left on the floor.
  */
 public class DeBoronItem extends Item {
     public static final String TAG = "hospimc_boron";
-    /** Damage per hit: strong, but below every Legendary weapon (MRI Magnet 9, Amputation Saw 14). */
+    /** Damage per hit: strong, but below every Legendary class weapon (MRI Magnet 9, Amputation Saw 14). */
     public static final float DAMAGE = 8f;
-    /** 5s. You never have to fetch the book, so this alone keeps it below the Legendary weapons (and its Slowness from being permanent). */
+    /** 5s. You never have to fetch the book, so this alone keeps it below the Legendary class weapons (and its Slowness from being permanent). */
     private static final int COOLDOWN = 100;
 
     public DeBoronItem(Properties props) {
