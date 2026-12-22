@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Build the HospiMC wiki page (index.html) from the README, recipes, lang file and textures.
+"""Build the Med-bro Simulator wiki page (index.html).
 
-Usage: python3 -I build_wiki.py [hospimc_dir] [out.html]
-Re-run after the README, recipes or textures change, then republish index.html.
+The page text comes from wiki/content.md (hand-written, kept short for new players). The item cards and recipe
+grids come from the mod itself: recipes, lang file and textures, plus the README's tables for where to find things.
+
+Usage: python3 -I wiki/build_wiki.py [repo_dir] [out.html]
+Re-run after content.md, the recipes or the textures change, then republish index.html.
 """
 import html, json, glob, os, re, sys
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figures as F
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/hospimc'
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'wiki', 'index.html')
-RES = os.path.join(ROOT, 'source/src/main/resources')
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'index.html')
+RES = os.path.join(ROOT, 'src/main/resources')
+if not os.path.isdir(RES): RES = os.path.join(ROOT, 'source/src/main/resources')
 TEX = os.path.join(RES, 'assets/hospimc/textures')
 EQ = os.path.join(TEX, 'entity/equipment')
 MC = os.path.join(RES, 'assets/minecraft/textures/entity')
@@ -113,70 +118,97 @@ def table_html(rows, sec):
         h += '<tr>' + ''.join(f'<td>{cell(c, True)}</td>' for j, c in enumerate(r)) + '</tr>'
     return h + '</tbody></table></div>'
 
-lines = readme.split('\n'); sections = []; intro = []; cur = None
-def emit(h): (cur['body'] if cur else intro).append(h)
-i = 0
-while i < len(lines):
-    ln = lines[i]
-    if ln.startswith('# '): i += 1; continue
-    m = re.match(r'^(#{2,3}) (.+)$', ln)
-    if m:
-        cur = {'lvl': len(m.group(1)), 'title': m.group(2).strip(), 'body': []}; sections.append(cur); i += 1; continue
-    if ln.startswith('```'):
-        j = i + 1; code = []
-        while j < len(lines) and not lines[j].startswith('```'): code.append(lines[j]); j += 1
-        emit('<pre>' + esc('\n'.join(code)) + '</pre>'); i = j + 1; continue
-    if ln.strip().startswith('|'):
-        rows = []
-        while i < len(lines) and lines[i].strip().startswith('|'):
-            r = [c.strip() for c in lines[i].strip().strip('|').split('|')]
-            if not all(re.fullmatch(r':?-+:?', c) for c in r): rows.append(r)
-            i += 1
-        emit(table_html(rows, cur['title'] if cur else '')); continue
-    if re.match(r'^\s*\* ', ln):
-        lst = []
-        while i < len(lines) and (re.match(r'^\s*\* ', lines[i]) or (lines[i].startswith('  ') and lines[i].strip() and not lines[i].strip().startswith('|'))):
-            if re.match(r'^\s*\* ', lines[i]): lst.append(re.sub(r'^\s*\* ', '', lines[i]))
-            else: lst[-1] += ' ' + lines[i].strip()
-            i += 1
-        emit('<ul>' + ''.join(f'<li>{inline(t)}</li>' for t in lst) + '</ul>'); continue
-    if not ln.strip(): i += 1; continue
-    para = [ln.strip()]; i += 1
-    while i < len(lines) and lines[i].strip() and not re.match(r'^(#|\s*\*\s|\s*\||```)', lines[i]):
-        para.append(lines[i].strip()); i += 1
-    emit(f'<p>{inline(" ".join(para))}</p>')
+def parse(text):
+    lines = text.split('\n'); sections = []; intro = []; cur = None
+    def emit(h): (cur['body'] if cur else intro).append(h)
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith('# '): i += 1; continue
+        m = re.match(r'^(#{2,3}) (.+)$', ln)
+        if m:
+            cur = {'lvl': len(m.group(1)), 'title': m.group(2).strip(), 'body': []}; sections.append(cur); i += 1; continue
+        if ln.startswith('```'):
+            j = i + 1; code = []
+            while j < len(lines) and not lines[j].startswith('```'): code.append(lines[j]); j += 1
+            emit('<pre>' + esc('\n'.join(code)) + '</pre>'); i = j + 1; continue
+        if ln.strip().startswith('|'):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                r = [c.strip() for c in lines[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-+:?', c) for c in r): rows.append(r)
+                i += 1
+            emit(table_html(rows, cur['title'] if cur else '')); continue
+        if re.match(r'^\d+\. ', ln):
+            lst = []
+            while i < len(lines) and (re.match(r'^\d+\. ', lines[i]) or (lines[i].startswith('   ') and lines[i].strip())):
+                if re.match(r'^\d+\. ', lines[i]): lst.append(re.sub(r'^\d+\. ', '', lines[i]))
+                else: lst[-1] += ' ' + lines[i].strip()
+                i += 1
+            emit('<ol>' + ''.join(f'<li>{inline(t)}</li>' for t in lst) + '</ol>'); continue
+        if re.match(r'^\s*[*-] ', ln):
+            lst = []
+            while i < len(lines) and (re.match(r'^\s*[*-] ', lines[i]) or (lines[i].startswith('  ') and lines[i].strip() and not lines[i].strip().startswith('|'))):
+                if re.match(r'^\s*[*-] ', lines[i]): lst.append(re.sub(r'^\s*[*-] ', '', lines[i]))
+                else: lst[-1] += ' ' + lines[i].strip()
+                i += 1
+            emit('<ul>' + ''.join(f'<li>{inline(t)}</li>' for t in lst) + '</ul>'); continue
+        mph = re.fullmatch(r'\{\{(\w+(?::\w+)?)\}\}', ln.strip())
+        if mph: emit('@@' + mph.group(1) + '@@'); i += 1; continue
+        if not ln.strip(): i += 1; continue
+        para = [ln.strip()]; i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(#|\s*[*-]\s|\d+\.\s|\s*\||```)', lines[i]):
+            para.append(lines[i].strip()); i += 1
+        emit(f'<p>{inline(" ".join(para))}</p>')
+    return intro, sections
+
+parse(readme)  # fills `tables`, used for where to find each item
 
 # ---------- where to get each item ----------
 src = {k: [] for k in items}
 def add(iid, s):
     if iid in src and s not in src[iid]: src[iid].append(s)
-for rows in tables.get('Resources (where to find them)', []):
-    for r in rows[1:]:
-        for part in re.split(r'\s*/\s*', r[0]):
-            add(find_id(part), f'Loot: {r[2]}' + (f' (worth {r[1]} when studied)' if 'XP' in r[1] else ''))
-for rows in tables.get('Instruments (class weapons)', []) + tables.get('Ultimate weapons (one per specialist)', []):
-    hdr = [h.lower() for h in rows[0]]
-    if 'who' not in hdr: continue
-    w = hdr.index('who')
-    for r in rows[1:]:
-        iid = find_id(r[0].split('(')[0])
-        if iid: add(iid, f'Works for: {r[w]}')
-for rows in tables.get('Upgrades and room blocks', []):
-    for r in rows[1:]:
-        add(find_id(r[4]), f'Room block of the {r[0]} upgrade ({r[2]} tier), bought in the Reception Desk menu for {r[3]}. Needs nearby: {r[5]}.')
-for rows in tables.get('Shops', []):
-    shop = 'Pharmacy' if any('Coffee' in r[0] for r in rows[1:]) else 'Facturation department'
-    for r in rows[1:]:
-        g = re.sub(r'^\d+\s+', '', r[0]); add(find_id(g), f'{shop} shop: {r[0]} for {r[1]}')
+shop_n = 0
+for sec, tl in tables.items():
+    for rows in tl:
+        hdr = [h.lower() for h in rows[0]]
+        col = lambda name: next((k for k, h in enumerate(hdr) if h.startswith(name)), None)
+        where, who, room, get, price, how = col('where'), col('who') if col('who') is not None else (col('class') if 'weapon' in hdr else None), col('room block'), col('you get'), col('price'), col('how to get')
+        for r in rows[1:]:
+            if len(r) < len(hdr): continue
+            if where is not None and sec.startswith('Resources'):
+                for part in re.split(r'\s*/\s*', r[0]):
+                    add(find_id(part), f'Loot: {r[where]}' + (f' (worth {r[1]} when studied)' if 'XP' in r[1] else ''))
+            elif who is not None:
+                iid = find_id(r[0].split('(')[0])
+                if iid: add(iid, f'Works for: {r[who]}')
+            elif room is not None:
+                need = col('needs nearby')
+                add(find_id(r[room]), f'Room block of the {r[0]} room, bought in the hospital menu.' + (f' Needs nearby: {r[need]}.' if need is not None else ''))
+            elif get is not None and price is not None and sec == 'Shops':
+                shop = 'Pharmacy' if 'xp value' not in hdr else 'Facturation department'
+                g = re.sub(r'^\d+\s+', '', r[get]); add(find_id(g), f'{shop}: {r[get]} for {r[price]}')
+            elif how is not None:
+                add(find_id(r[0]), r[how] if r[how] != 'loot only' else 'Loot only: call mini-bosses and supply crates')
 EXTRA = {
+    'ereloonnota': 'Call loot (unpaid invoice): filed as euros when you stand in your own hospital.',
+    'casusverslag': 'Call loot (case report): study it for 40 XP. The Klinisch bioloog also makes them from 6 Blood Samples.',
+    'klevertje': 'Dropped by zombies (50%). Hand it in at the Facturation department for euros.',
+    'eastpak': 'Backpack (open with B). Sold at the Pharmacy.',
+    'orgaankoelbox': 'Bigger backpack (open with B). Mini-bosses of Geel calls and up (15%).',
+    'mug_rugzak': 'Biggest backpack (open with B). Rood (10%) and Code Zwart (30%) mini-bosses.',
+    'de_boron': 'Very rare loot only: player-killed monsters (1 in 400), the best structure chests, supply crates. Stays in your hand when thrown.',
+    'huismiddeltje': 'What an old potion turns into when it has no medication match.',
+    'volle_bedpan': 'What an old thrown potion turns into when it has no medication match.',
+    'vervallen_dafalgan': 'Thrown by witches only, never sold.',
     'vaccine': 'Pandemic finale only: the vaccine button on a working Lab Bench (3 Blood Samples, 2 Textbooks, 1 Adrenaline Shot, 4 ECTS from the shared storage) makes 3.',
     'patient_gown': 'Sometimes dropped by an Escaped Patient (rare zombie variant). Leather level.',
     'coffee': 'Free from a working Cafeteria: 2 every 5 minutes, 4 with a Barista.',
-    'supply_crate': 'The Helipad drops one in the desk storage every 10 minutes; operators can scatter them.',
+    'supply_crate': 'The Helipad brings one a day when the first member clocks in.',
     'training_position': 'Also: rare mob variants (15%) and killing a tier 4+ player (25%).',
     'riziv_number': 'Also: rare mob variants (5%). Never sold.',
     'patient_file': 'Also: curing sick villagers (2 each), surviving on call, rare mob variants, players you kill.',
-    'reception_desk': 'Place it to found your hospital. One per player.',
+    'reception_desk': 'Place it and right-click it to open your praktijk (tier 5).',
     'exam_pencil': 'Comes in the starter kit for new players.',
     'study_desk': 'Turns XP items into career XP and holds the exam buttons.',
 }
@@ -184,18 +216,38 @@ for k, v in EXTRA.items(): add(k, v)
 for k in items:
     if k in recipes: src[k].insert(0, 'Crafted, see the recipe.')
 
-ARMOR = ('scrub_', 'surgeon_', 'consultant_', 'huisarts_', 'surgical_cap', 'surgical_gown', 'surgical_drapes', 'surgical_clogs')
+# Item kinds come from how ModItems registers each item, so new items sort themselves.
+JAVA = os.path.join(os.path.dirname(RES), 'java/nl/hospimc')
+mi = open(os.path.join(JAVA, 'registry/ModItems.java'), encoding='utf-8').read()
+helper = {m.group(2): m.group(1) for m in re.finditer(r'= ([a-zA-Z]+)\("([a-z_]+)"', mi)}
+backpacks = set(re.findall(r'register\("([a-z_]+)", p -> new nl\.hospimc\.item\.BackpackItem', mi))
+meds = set(re.findall(r'^\s+[A-Z_]+\("([a-z_]+)"', open(os.path.join(JAVA, 'item/Medication.java'), encoding='utf-8').read(), re.M))
+for m in re.finditer(r'trinket\("([a-z_]+)".*?"[^"]*"\);', mi, re.S):   # trinket bonus and perk lines
+    texts = re.findall(r'bonus\([^;]*?, "([^"]+)"\)', m.group(0))
+    perk = re.search(r'Perk\.\w+, "([^"]+)", "', m.group(0))
+    if perk: texts.append(perk.group(1))
+    if texts: src.setdefault(m.group(1), []).append('Bonus: ' + ', '.join(texts))
 def kind(i):
-    if i.startswith(ARMOR) or i in ('hoodie','jeans','name_badge','hospital_clogs','reinforced_coat','white_coat','patient_gown','student_pass','neusmasker','festival_wellies','steunkousen','halskraag','heupbeschermer','covid_suit'): return 'Armor'
-    if i in ('prescription_pen','amputation_saw','mri_magnet'): return 'Ultimate'
+    h = helper.get(i)
+    if i == 'amputation_saw': return 'Ultimate'
+    if i == 'bone_saw': return 'Instrument'
+    if h in ('armor', 'classArmor', 'oddArmor') or i == 'student_pass': return 'Armor'
+    if h == 'trinket': return 'Trinket'
+    if h == 'ultimate': return 'Ultimate'
+    if i in backpacks: return 'Backpack'
+    if i in meds: return 'Medication'
     if i in ('sterile_steel','medical_fabric','surgical_kit','circuit_board'): return 'Component'
     if i in blocks: return 'Block'
-    if i in ('bandage','pill_strip','blood_sample','ects','textbook','adrenaline','patient_file'): return 'XP resource'
+    if i in ('bandage','pill_strip','blood_sample','ects','textbook','adrenaline','patient_file','casusverslag'): return 'XP resource'
     if i in ('training_position','riziv_number'): return 'Key item'
     if i in ('de_boron','hospital_badge','surgical_scissors'): return 'Throwable'
-    if i in ('coffee','vaccine'): return 'Consumable'
-    return 'Instrument'
-KINDS = ['XP resource','Key item','Component','Instrument','Throwable','Ultimate','Armor','Consumable','Block']
+    if h == 'weapon': return 'Instrument'
+    return 'Misc'
+for i in items:
+    if kind(i) == 'Trinket' and i != 'decaansring': add(i, 'Trinket slot. Drops from call patients and mini-bosses; rarer ones on harder calls.')
+    if kind(i) == 'Medication' and not src[i]: add(i, 'Medication (replaces potions): Pharmacy, loot, or thrown by witches.')
+add('decaansring', 'Trinket slot. Only from Code Zwart calls.')
+KINDS = ['XP resource','Key item','Component','Instrument','Throwable','Ultimate','Armor','Trinket','Backpack','Medication','Block','Misc']
 
 def recipe_json(d):
     r = {'count': d['result'].get('count', 1)}
@@ -210,6 +262,8 @@ ITEMS = [{'id': i, 'n': items[i], 'k': kind(i), 'src': src[i], 'r': [recipe_json
          for i in sorted(items, key=lambda i: (KINDS.index(kind(i)), items[i]))]
 
 # ---------- figures ----------
+CLASS_SETS = [('surgeon','Chirurg','Surgeon set'), ('anesthesia','Anesthesist','Anesthesia set'),
+        ('consultant','Internist','Medicine consultant set'), ('radiology','Radioloog','Lead apron set'), ('huisarts','Huisarts','Huisarts set')]
 SETS = [('casual','Aspirant','Hoodie + Jeans'), ('scrubs','Student','Scrubs'), ('white_coat','Stagiair / Co-assistent','White Coat set'),
         ('reinforced_coat','ASO / HAIO / ANIOS','Reinforced Coat'), ('surgeon','Specialist Heelkunde','Surgeon set'),
         ('consultant','Specialist Interne','Consultant set'), ('huisarts','Huisarts','Huisarts set'),
@@ -231,17 +285,15 @@ mobs.append(figcard(F.humanoid(EQ, 'patient_gown', skin=(96,140,70,255)), 'Delir
 mobs_html = '<div class="figs">' + ''.join(mobs) + '</div>'
 def cube(i): s, t = cubes[i]; return f'<div class="cube"><i style="background-image:url({t})"></i><i style="background-image:url({s})"></i><i style="background-image:url({s})"></i></div>'
 room_html = '<div class="figs">' + ''.join(f'<a class="fig blk" href="#item-{i}">{cube(i)}<figcaption><b>{esc(items[i])}</b></figcaption></a>' for i in sorted(cubes, key=lambda i: items[i])) + '</div>'
-hero_figs = ''.join(f'<img src="{fig(F.humanoid(EQ, n))}" alt="{esc(s)}" title="{esc(s)}">' for n, _, s in [SETS[0], SETS[1], SETS[2], SETS[4], SETS[5], SETS[6]])
+hero_figs = ''.join(f'<img src="{fig(F.humanoid(EQ, n))}" alt="{esc(s)}" title="{esc(s)}">' for n, _, s in [SETS[1], SETS[2], CLASS_SETS[0], CLASS_SETS[1], CLASS_SETS[3], CLASS_SETS[4]])
 
-ADD_AFTER = {'Career ladder': exam_html, 'Armor': sets_html, 'Hospital-themed mobs': mobs_html, 'Upgrades and room blocks': room_html}
-
-# ---------- assemble ----------
-out = []
-for s in sections:
-    if s['title'] in SKIP: continue
-    out.append((s['lvl'], s['title'], ''.join(s['body']) + ADD_AFTER.get(s['title'], '')))
-    if s['title'] == 'Crafting tree':
-        out.append((2, 'Items and recipes', '<div id="items-app"></div>'))
+BLOCKS = {'fig:sets': '<div class="figs">' + ''.join(figcard(F.humanoid(EQ, n), s, t) for n, t, s in CLASS_SETS) + '</div>',
+          'fig:rooms': room_html, 'fig:exams': exam_html, 'fig:mobs': mobs_html, 'items': '<div id="items-app"></div>'}
+content = open(os.path.join(HERE, 'content.md'), encoding='utf-8').read()
+intro, sections = parse(content)
+fill = lambda h: re.sub(r'@@([\w:]+)@@', lambda m: BLOCKS.get(m.group(1), ''), h)
+intro = [fill(h) for h in intro]
+out = [(s['lvl'], s['title'], fill(''.join(s['body']))) for s in sections]
 nav = ''.join(f'<a href="#{slug(t)}">{esc(t.split(" (")[0])}</a>' for l, t, _ in out if l == 2)
 body = ''
 open_sec = False
