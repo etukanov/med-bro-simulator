@@ -43,7 +43,7 @@ public final class Claims {
             HospiMC.id("known_ranks"), b -> b.persistent(RANK_CODEC).initializer(Map::of));
 
     /**
-     * Hospital id → its Hoofdgeneesheer. A hospital's id (the "owner" key in every other hospital map, archive, staff tag
+     * Hospital id → its Hoofdgeneesheer. A hospital's id (the "owner" key in every other hospital map, archive, NPC tag
      * and packed desk) is the UUID of the player who founded it and never changes. An entry exists only when that isn't
      * the owner: after a handover, or when a player whose UUID is already taken as an id opens a new praktijk.
      */
@@ -78,7 +78,7 @@ public final class Claims {
 
     /**
      * Hospital membership: owner → the members they invited (/medbro hospital invite). The owner is not in the list.
-     * An entry exists from the moment the praktijk is opened, so a packed-up hospital keeps its staff.
+     * An entry exists from the moment the praktijk is opened, so a packed-up hospital keeps its members.
      */
     private static final Codec<Map<UUID, java.util.List<UUID>>> MEMBER_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, UUIDUtil.STRING_CODEC.listOf());
     public static final AttachmentType<Map<UUID, java.util.List<UUID>>> MEMBERS = AttachmentRegistry.create(
@@ -134,7 +134,7 @@ public final class Claims {
 
     /**
      * Makes someone else the Hoofdgeneesheer. The old owner stays on as Ziekenhuismanager. The hospital keeps its id, so
-     * its tier, rooms, staff, archives, calls and packed desk all come along.
+     * its tier, rooms, archives, calls and packed desk all come along.
      */
     public static void handOver(UUID hospital, UUID to) {
         UUID from = ownerOf(hospital);
@@ -210,7 +210,7 @@ public final class Claims {
                 ? Role.ZIEKENHUISMANAGER : Role.ARTS;
     }
 
-    /** May this player buy upgrades, hire staff and invite people for owner's hospital? */
+    /** May this player buy upgrades and invite people for owner's hospital? */
     public static boolean manages(UUID owner, UUID player) {
         Role r = role(owner, player);
         return r != null && r.manages();

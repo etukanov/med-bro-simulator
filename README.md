@@ -352,7 +352,7 @@ The tabs:
   key item, instruments and perks.
 * **🩺 Sub-specialty**: the perk grid (see below).
 * **🏥 Hospital**: the hospital upgrades as an upgrade screen, one column per hospital tier, with the tier upgrade on
-  top and its rooms below (with their level I/II/III), plus buttons for the shared storage, Security, the border and renaming.
+  top and its rooms below (with their level I/II/III), plus buttons for the shared storage, the border and renaming.
 * **👥 Members**: everyone in your hospital, with their hospital role (see Hospital roles below), rank,
   sub-specialty, and whether they are online, on a call or on wachtdienst. Offline colleagues show their last known rank.
 * **⚙ Settings**: the house rules of your hospital (see Hospital settings below).
@@ -403,7 +403,7 @@ what got through, which is why those two went down after 1.0.0. The "less damage
 ## Study Desk (your career XP)
 
 Crafted from 1 Book over 5 Planks (table shape: ` B ` / `PPP` / `P P`). Right-click it, put your XP items
-in the top two rows, and close the menu: the items turn into career XP. Other items are handed back. Bonuses: +25% with a working Lab, +10% with a Lab Technician,
+in the top two rows, and close the menu: the items turn into career XP. Other items are handed back. Bonuses: +25% with a working Lab,
 +5% in a Ziekenhuisnetwerk, +10% in a UZ, +10% with the White Coat set. The bottom row shows your class and XP, a button for each exam you can take next, and at tier 4 and 5 the buttons to switch class.
 
 ## Coffee
@@ -544,12 +544,14 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Farmalobby | Pillager outpost | pharma reps with crossbows | The Big Pharma CEO (ravager) | +60% |
 | Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
 
-**Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so five at
-most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
+**Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so six at
+most): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
 half their Ereloonnota's and Casusverslagen into the desk storage), and the **Psychiater** (PAAZ: paid sessions, see below).
+The **Apotheker** (Pharmacy) gives members within 6 blocks Regeneration II. Every one of them, and the receptionist, has
+their own outfit (`tools/staff_looks.py` paints them).
 
 **Huisbezoek bonus.** House calls are what a huisarts does (Praktijkhouder, Kringvoorzitter and Professor huisartsgeneeskunde too): +30% extraction bonus and +50% chance on
 Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
@@ -610,7 +612,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
   whole storage inside. Place it somewhere else and the same hospital reopens there: tier, rooms and their levels,
-  staff, name and storage all come along. (Move your room blocks inside the new border afterwards.)
+  name and storage all come along. (Move your room blocks inside the new border afterwards.)
   The hospital data isn't stored in the block, so even a lost desk never deletes the hospital: the owner
   right-clicks any new desk and chooses to reopen it there.
 
@@ -621,7 +623,7 @@ Three roles decide what you may do in the hospital. They are separate from your 
 | Role | Who | May do |
 |---|---|---|
 | **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, changes its settings, moves the desk and can hand the hospital over |
-| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire staff, invite people, fire Artsen |
+| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, invite people, fire Artsen |
 | **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
 
 The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
@@ -630,7 +632,7 @@ If you aren't allowed to do something, the game tells you which role you need. M
 
 **Handing over the hospital:** the owner clicks a colleague in the **👥 Members** tab and picks **🔑 Hand over**, or uses
 `/medbro hospital handover <player>` (also for offline members). After an "are you sure?" the colleague is the new
-Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, staff, storage, archives and members all stay.
+Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, storage, archives and members all stay.
 If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
 someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
 
@@ -645,7 +647,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Archiefkast** | everyone | or only managers and the Hoofdgeneesheer: an Arts can then neither open nor break it. The desk storage stays open to everyone |
 | **Taking calls** | everyone | or only managers and the Hoofdgeneesheer. An Arts can still come along |
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
-| **Radiology effects** | slow and weaken | whether a level III Radiology Dept. gives visitors Slowness and Weakness, or only makes them glow. The glow and the warning always stay |
+| **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
@@ -655,10 +657,10 @@ result pays **€150** from their wallet. The tier is
 always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 
 **Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
-(the owner clicks it to rename), seven rooms and the tier upgrade. The second row has six more rooms, Security,
-the staff overview and the *Show base border* button. The 36 slots below are **shared storage** that every
+(the owner clicks it to rename), seven rooms and the tier upgrade. The second row has six more rooms and
+the *Show base border* button. The 36 slots below are **shared storage** that every
 member sees; everything is paid from there. It only takes **hospital-upgrade items** (whatever a tier, room, room
-level, staff member or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
+level or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
 loot still land there, but you can't put other stuff back. For everything else, build an **Archiefkast**.
 
 ### Archiefkast (Centraal Archief)
@@ -672,13 +674,13 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 
 ### Hospital tiers
 
-| Tier | Cost (euros from the kas, then the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
-|---|---|---|---|---|---|
-| Praktijk | — | — | 25×25 | 2 | Pharmacy, Waiting Room |
-| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ, Lecture Hall; level II of Praktijk rooms |
-| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology Dept., Pathology |
-| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 5 | Helipad, +5% study XP |
-| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 5 | +10% study XP for all members, a second Code Zwart call every day; the top tier |
+| Tier | Cost (euros from the kas, then the clicker + items from storage) | Needs a member of | Base size | Unlocks |
+|---|---|---|---|---|
+| Praktijk | — | — | 25×25 | Pharmacy, Waiting Room |
+| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ, Lecture Hall; level II of Praktijk rooms |
+| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | ICU, Operating Room, Radiology Dept., Pathology |
+| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | Helipad, +5% study XP |
+| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, a second Code Zwart call every day; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 
@@ -705,12 +707,12 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 
 | Room | II | III |
 |---|---|---|
-| Pharmacy | 4 Bandages + 2 Pill Strips every 5 min | + an Adrenaline shot |
-| Waiting Room | +8 radius | +12 radius |
-| Cafeteria | 4 coffees | 6 coffees (hot ones) |
-| Lab | +40% study XP, Klinisch bioloog, lab results on extraction | +60% study XP, double lab results |
+| Pharmacy | Apotheker: Regeneration II for members within 6 blocks; 4 Bandages + 2 Pill Strips every 5 min | + an Adrenaline shot |
+| Waiting Room | +8 radius; intruders get Slowness I ("take a number"; the owner can turn that off in the hospital settings) | +12 radius |
+| Cafeteria | 6 coffees | 8 coffees (hot ones) |
+| Lab | +50% study XP, Klinisch bioloog, lab results on extraction | +70% study XP, double lab results |
 | ICU | ICU respawn buffs last twice as long | Regeneration III, Absorption IV, Resistance II and full health |
-| Emergency Department | Spoedarts: calls with modifiers, and Oranje | Rood and Code Zwart calls |
+| Emergency Department | Spoedarts: calls with modifiers, and Oranje; Regeneration I for your member with wachtdienst | Rood and Code Zwart calls |
 | Operating Room | Regeneration II + Resistance in the base | Regeneration III |
 | Facturation department | 12 purchases per day | 16 purchases per day |
 | Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
@@ -743,6 +745,9 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
+
+**Hired staff is gone in 1.3.0.** What the Nurse, Barista, Lab Technician, Paramedic and Security Guard did is part of level II of
+the Pharmacy, Cafeteria, Lab, Emergency Department and Waiting Room. In older worlds they leave by themselves.
 
 **Changed in 1.3.0:** the Pharmacy and Facturation need an Archiefkast instead of chests or a barrel, and the Emergency
 Department a Spoedbord instead of a bell. In an older world those rooms stop until you place one (you get a chat message).
@@ -870,22 +875,6 @@ few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers a
 | 2 Medical Textbooks | €30 | 30 |
 | 1 Patient File | €60 | 25 |
 | 1 Training Position | €240 + 4 Patient Files | key item |
-
-### Staff
-
-Hire staff from their room block's menu (Security from the desk's second row), paid from the desk storage. Each
-hospital can employ one of each, up to the tier's staff limit.
-
-| Staff | Hired at | Cost | What they do |
-|---|---|---|---|
-| Nurse | Medicine Cabinet | 6 Bandages, 4 Pill Strips, 2 Patient Files | members within 6 blocks get Regeneration II |
-| Barista | Coffee Machine | 8 Cocoa Beans, 2 Patient Files | the Cafeteria makes 4 coffees instead of 2 |
-| Lab Technician | Lab Bench | 6 Blood Samples, 2 Textbooks, 2 Patient Files | +10% study XP for every member |
-| Paramedic | ER Trauma Bay | 4 Bandages, 2 Adrenaline, 2 Patient Files | Regeneration I for your member while they have wachtdienst |
-| Security Guard | Reception Desk | 8 Iron Ingots, 2 Patient Files | an iron golem (100 health) that attacks intruders in your base |
-
-Nurses, baristas and lab technicians stay at their post and can't be hurt. The Security Guard can be
-killed by raiders; you can then hire a new one.
 
 **IV drip:** a two-block-tall drip stand (it needs a free block above it; break either half to pick it up). Everyone within 3 blocks of it gets Regeneration I, friend
 or foe. Recipe: Iron – Glass Bottle – Iron / Iron Bars in the middle / Iron – Pill Strip – Iron.
@@ -1086,7 +1075,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
   * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties and burnout back to zero.
     They keep their items and their hospital. The player has to be online.
-  * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, staff, members), also while they're offline.
+  * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, members), also while they're offline.
     Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
 

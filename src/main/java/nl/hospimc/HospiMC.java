@@ -57,6 +57,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
+        nl.hospimc.world.StaffLook.init();
         Burnout.init();
         nl.hospimc.world.Paaz.init();
         nl.hospimc.map.MapSync.init();
