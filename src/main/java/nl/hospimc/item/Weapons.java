@@ -426,7 +426,7 @@ public final class Weapons {
         public PrescriptionPen(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts (ultimate)",
                     "+3 damage from behind; lifesteal: heals you 1 HP per hit (2 HP from behind). Sneak + right-click: switch melee / ranged stance",
-                    "melee stance: sign a sick note, +4 ♥ and Speed I for 5s. Ranged stance: throw the pen like a dart (6 damage + 1 HP lifesteal, 0.75s)", 300);
+                    "melee stance: sign a sick note, +4 ♥ and Speed I for 5s. Ranged stance: throw the pen like a dart (8 damage + 1 HP lifesteal, 0.75s)", 300);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             Vec3 look = target.getViewVector(1f);
@@ -443,7 +443,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, 6f, 2.2f);
+                ClassKit.dart(level, p, stack, 8f, 2.2f);
                 return true;
             }
             p.heal(8f);
@@ -472,14 +472,14 @@ public final class Weapons {
     public static class MriMagnet extends MedicalWeapon {
         public MriMagnet(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog (ultimate)", "heavy hits, slowness. Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "gradient pulse: a beam that pierces every enemy in a line (14 damage) and yanks them towards you", 30);
+                    "gradient pulse: a beam that pierces every enemy in a line (15 damage) and yanks them towards you", 30);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 0), attacker);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            for (LivingEntity e : ClassKit.beam(level, p, 40, 14f, ParticleTypes.ELECTRIC_SPARK)) {
+            for (LivingEntity e : ClassKit.beam(level, p, 40, 15f, ParticleTypes.ELECTRIC_SPARK)) {
                 Vec3 pull = p.position().subtract(e.position());
                 e.setDeltaMovement(pull.normalize().scale(Math.min(1.4, pull.length() * 0.12)).add(0, 0.25, 0));
                 e.needsSync = true;
@@ -493,11 +493,11 @@ public final class Weapons {
     public static class XrayGun extends MedicalWeapon {
         public XrayGun(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "X-ray beam: pierces every enemy in a line within 32 blocks, 8 damage each", 20);
+                    "X-ray beam: pierces every enemy in a line within 32 blocks, 7 damage each", 20);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            ClassKit.beam(level, p, 32, 8f, ParticleTypes.END_ROD);
+            ClassKit.beam(level, p, 32, 7f, ParticleTypes.END_ROD);
             return true;
         }
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return sneaking ? 0 : 20; }
@@ -676,11 +676,11 @@ public final class Weapons {
     public static class UltrasoundProbe extends MedicalWeapon {
         public UltrasoundProbe(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "ultrasound wave: every enemy in front of you within 7 blocks takes 7 damage and slows for 2s (1s)", 20);
+                    "ultrasound wave: every enemy in front of you within 7 blocks takes 5 damage and slows for 2s (1s)", 20);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            float dmg = nl.hospimc.world.ArmorSets.radioloogSet(p) ? 10f : 7f;
+            float dmg = nl.hospimc.world.ArmorSets.radioloogSet(p) ? 6f : 5f;
             for (LivingEntity e : cone(level, p, 7)) {
                 ClassKit.bonusDamage(level, p, e, dmg);
                 e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), p);
@@ -696,11 +696,11 @@ public final class Weapons {
     public static class PacsMouse extends MedicalWeapon {
         public PacsMouse(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "double-click: a 48-block beam that pierces every enemy in a line, 11 damage each, and marks them (glow 5s) (1.5s)", 30);
+                    "double-click: a 48-block beam that pierces every enemy in a line, 9 damage each, and marks them (glow 5s) (1.5s)", 30);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            for (LivingEntity e : ClassKit.beam(level, p, 48, 11f, ParticleTypes.ELECTRIC_SPARK))
+            for (LivingEntity e : ClassKit.beam(level, p, 48, 9f, ParticleTypes.ELECTRIC_SPARK))
                 e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), p);
             level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 1f, 1.8f);
             return true;
