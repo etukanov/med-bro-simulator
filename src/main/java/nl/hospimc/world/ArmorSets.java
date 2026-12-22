@@ -119,7 +119,7 @@ public final class ArmorSets {
     public static Worn worn(ServerPlayer p) {
         if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Chirurg set", "+6 hearts, bleeding hits");
         if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Consultant set", "+3 hearts, no poison/bleed");
-        if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 hearts, Strength II");
+        if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 hearts, Strength I");
         if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+2 hearts, no slow/weakness");
         if (wearsAll(p, radiology())) return new Worn(ModItems.LEAD_APRON, "Lead apron set", "+6 hearts, X-ray +1 damage");
         if (wearsAll(p, scrubs())) return new Worn(ModItems.SCRUB_TOP, "Scrubs set", "XP items fly to you");
@@ -148,7 +148,7 @@ public final class ArmorSets {
             if (wearsCovidSuit(p)) p.removeEffect(ModEffects.INFECTION);
             if (wearsAll(p, huisarts())) {
                 buff(p, MobEffects.SPEED, 1);
-                buff(p, MobEffects.STRENGTH, 1);
+                buff(p, MobEffects.STRENGTH, 0);
                 buff(p, MobEffects.JUMP_BOOST, 0);
             }
             if (wearsAll(p, anesthesia())) {
