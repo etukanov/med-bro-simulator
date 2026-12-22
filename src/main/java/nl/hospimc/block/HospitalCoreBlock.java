@@ -55,6 +55,11 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         if (!(level instanceof ServerLevel sl) || !(placer instanceof ServerPlayer p)) return;
 
         UUID owner = packedOwner(stack);
+        if (owner != null && !Claims.exists(owner)) {
+            // That hospital was wiped (/medbro admin resethospital): this is a fresh desk now, with the packed storage still inside.
+            unpack(sl, pos, stack);
+            owner = null;
+        }
         if (owner == null) {
             // A fresh desk belongs to nobody until someone right-clicks it and opens their praktijk.
             if (stack.get(DataComponents.CUSTOM_NAME) != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity d) d.pendingName = stack.get(DataComponents.CUSTOM_NAME).getString();
@@ -63,7 +68,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
                     : Component.literal("🛎 Reception Desk placed, but it stays closed for now. " + why).withStyle(ChatFormatting.GOLD));
             return;
         }
-        if (!owner.equals(p.getUUID()) && !mayOverride(p)) {
+        if (!Claims.ownerOf(owner).equals(p.getUUID()) && !mayOverride(p)) {
             refuse(sl, pos, p, stack, "This desk belongs to " + Claims.ownerName(owner) + "'s hospital. Only its Hoofdgeneesheer can unpack it.");
             return;
         }
@@ -82,13 +87,9 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
             return;
         }
         Claims.add(owner, GlobalPos.of(sl.dimension(), pos));
-        Claims.found(owner);
-        if (owner.equals(p.getUUID())) Claims.rememberTier(p);
-        ItemContainerContents packed = stack.get(DataComponents.CONTAINER);
-        if (packed != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
-            packed.copyInto(desk.storage.getItems());
-            desk.storage.setChanged();
-        }
+        Claims.found(owner, Claims.ownerOf(owner));
+        if (Claims.ownerOf(owner).equals(p.getUUID())) Claims.rememberTier(p);
+        unpack(sl, pos, stack);
         int r = Claims.radius(owner);
         sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
         nl.hospimc.world.Receptionist.ensure(sl, pos);
@@ -96,6 +97,14 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
                 + ". Everything came along: tier, rooms, staff and storage. Move your room blocks inside the new border ("
                 + (2 * r + 1) + "×" + (2 * r + 1) + ").").withStyle(ChatFormatting.GREEN);
         for (ServerPlayer o : sl.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
+    }
+
+    /** Puts the storage packed inside a desk item back in the placed desk. */
+    private static void unpack(ServerLevel sl, BlockPos pos, ItemStack stack) {
+        ItemContainerContents packed = stack.get(DataComponents.CONTAINER);
+        if (packed == null || !(sl.getBlockEntity(pos) instanceof DeskBlockEntity desk)) return;
+        packed.copyInto(desk.storage.getItems());
+        desk.storage.setChanged();
     }
 
     /** Operators may break or unpack any desk, unless the config says otherwise. */
@@ -125,7 +134,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
         UUID mine = Claims.hospitalOf(p);
         if (tierBlocker(p) != null && !adminTest(p))
             return tierBlocker(p);
-        if (mine != null && !mine.equals(p.getUUID()))
+        if (mine != null && !Claims.ownerOf(mine).equals(p.getUUID()))
             return "You work at " + Claims.baseName(mine) + ". Leave it first: /medbro hospital leave";
         if (mine != null) {
             GlobalPos existing = Claims.coreOf(mine);
@@ -135,7 +144,8 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
                     return "Your praktijk already has a desk at " + existing.pos().toShortString() + ".";
             }
         }
-        UUID clash = Claims.overlaps(sl, pos, Claims.radius(p.getUUID()), p.getUUID());
+        UUID id = mine != null ? mine : Claims.newHospitalId(p.getUUID());
+        UUID clash = Claims.overlaps(sl, pos, Claims.radius(id), id);
         if (clash != null) return "Too close to " + Claims.baseName(clash) + ".";
         return null;
     }
@@ -147,10 +157,11 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
             p.sendSystemMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return false;
         }
-        UUID owner = p.getUUID();
-        boolean reopened = Claims.ownsHospital(owner);
+        UUID mine = Claims.ownedBy(p.getUUID());
+        boolean reopened = mine != null;
+        UUID owner = reopened ? mine : Claims.newHospitalId(p.getUUID());
         Claims.add(owner, GlobalPos.of(sl.dimension(), pos));
-        Claims.found(owner);
+        Claims.found(owner, p.getUUID());
         Claims.rememberTier(p);
         if (sl.getBlockEntity(pos) instanceof DeskBlockEntity d && d.pendingName != null) {
             nl.hospimc.world.Hospital.rename(owner, d.pendingName);
@@ -199,7 +210,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
             return InteractionResult.SUCCESS;
         }
         if (Claims.isMember(p, owner) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
-            if (owner.equals(p.getUUID())) Claims.rememberTier(p);
+            if (Claims.ownerOf(owner).equals(p.getUUID())) Claims.rememberTier(p);
             nl.hospimc.world.Receptionist.ensure(sl, pos); // desks from before the receptionist get one too
             UUID o = owner;
             // The hospital menu; old clients without the menu get the chest layout.
@@ -216,7 +227,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
     /** Only the bound owner (or an operator, see the config) may break a hospital's desk. Called before the break. */
     public static boolean mayBreak(ServerPlayer p, ServerLevel sl, BlockPos pos) {
         UUID owner = Claims.ownerOfCore(sl, pos);
-        if (owner == null || owner.equals(p.getUUID()) || mayOverride(p)) return true;
+        if (owner == null || Claims.ownerOf(owner).equals(p.getUUID()) || mayOverride(p)) return true;
         p.sendOverlayMessage(Component.literal("🔒 This desk is bound to " + Claims.ownerName(owner) + ". Only they can move it.").withStyle(ChatFormatting.RED));
         return false;
     }
@@ -225,7 +236,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
     /** Desks that were packed up this tick (so the removal message is the friendly one). */
     private static final java.util.Set<GlobalPos> PACKED = new java.util.HashSet<>();
 
-    /** The hospital owner a packed desk belongs to, or null for a fresh desk. */
+    /** The hospital (id) a packed desk belongs to, or null for a fresh desk. */
     public static UUID packedOwner(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return null;
@@ -238,7 +249,7 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level instanceof ServerLevel sl) {
             UUID owner = Claims.ownerOfCore(sl, pos);
-            if (owner != null && player instanceof ServerPlayer sp && (owner.equals(sp.getUUID()) || mayOverride(sp)) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
+            if (owner != null && player instanceof ServerPlayer sp && (Claims.ownerOf(owner).equals(sp.getUUID()) || mayOverride(sp)) && sl.getBlockEntity(pos) instanceof DeskBlockEntity desk) {
                 // The owner moves the hospital: pack the storage into the desk item and hand it to them.
                 ItemStack packed = new ItemStack(ModItems.RECEPTION_DESK);
                 List<ItemStack> items = new ArrayList<>();

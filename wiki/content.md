@@ -69,7 +69,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 - Every weapon has a **rarity**: ★ Common to ★★★★★ Legendary. Each tier 5 class has one Rare, three Epic and one Legendary weapon. The Legendary ones are the ultimates (netherite + RIZIV Numbers), or drop from Code Zwart bosses.
 - **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
 - **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
-- **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the HUD settings).
+- **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the settings: **Y**, then **Settings**).
 - **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.
 - **Boron & Boulpaep 4th edition**: the infamous physiology book. Very rare loot, the best throwable in the game, and it stays in your hand when thrown. A Professor needs one.
 
@@ -82,6 +82,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades, hire staff and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
+- **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
 
@@ -120,7 +121,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and right-click it.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
-2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up.
+2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each extra colleague in the zone brings 30% more patients.
 3. **Carry the loot home.** *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
@@ -152,16 +153,16 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 
 | Key | Does |
 |---|---|
-| Y | Het Dossier: class tree and sub-specialties |
+| Y | Het Dossier: class tree, sub-specialties and the **Settings** button (minimap, buffs, call tracker) |
 | U | hospital menu: upgrades and members |
-| M | big map (also opens the HUD settings) |
+| M | big map |
 | N | minimap zoom / off |
 | B | open your backpack |
 
 * `/medbro`: your rank, XP, euros, burnout and hospital
 * `/medbro guide`: a new guide book
 * `/medbro instrument`: recipes of your class's instruments
-* `/medbro hospital invite|accept|decline|leave|info`: hospital membership
+* `/medbro hospital invite|accept|decline|handover|leave|info`: hospital membership
 * `/medbro border`: show your base's edge
 * `/call`, `/call abandon`: your current call
 * `/medbro top`: leaderboard

@@ -173,8 +173,9 @@ public final class ArmorSets {
             Set<Rank> ok = allowed(worn.getItem());
             if (ok == null || ok.contains(r) || ok.contains(r.branch())) continue;
             p.setItemSlot(slot, ItemStack.EMPTY);
+            String name = worn.getHoverName().getString();   // giving it back empties the stack
             Career.give(p, worn);
-            p.sendOverlayMessage(Component.literal("You're not qualified to wear the " + worn.getHoverName().getString() + ".").withStyle(ChatFormatting.RED));
+            p.sendOverlayMessage(Component.literal("You're not qualified to wear the " + name + ".").withStyle(ChatFormatting.RED));
         }
     }
 

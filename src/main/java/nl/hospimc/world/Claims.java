@@ -42,6 +42,15 @@ public final class Claims {
     public static final AttachmentType<Map<String, String>> KNOWN_RANKS = AttachmentRegistry.create(
             HospiMC.id("known_ranks"), b -> b.persistent(RANK_CODEC).initializer(Map::of));
 
+    /**
+     * Hospital id → its Hoofdgeneesheer. A hospital's id (the "owner" key in every other hospital map, archive, staff tag
+     * and packed desk) is the UUID of the player who founded it and never changes. An entry exists only when that isn't
+     * the owner: after a handover, or when a player whose UUID is already taken as an id opens a new praktijk.
+     */
+    private static final Codec<Map<UUID, UUID>> OWNER_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, UUIDUtil.STRING_CODEC);
+    public static final AttachmentType<Map<UUID, UUID>> OWNERS = AttachmentRegistry.create(
+            HospiMC.id("hospital_owners"), b -> b.persistent(OWNER_CODEC).initializer(Map::of));
+
     private static MinecraftServer server;
 
     private Claims() {}
@@ -86,9 +95,59 @@ public final class Claims {
         server.overworld().setAttached(MEMBERS, Map.copyOf(copy));
     }
 
-    /** True if this player founded a hospital (desk placed or packed up). */
+    private static Map<UUID, UUID> owners() {
+        return server == null ? Map.of() : server.overworld().getAttachedOrElse(OWNERS, Map.of());
+    }
+
+    private static void setOwner(UUID hospital, UUID owner) {
+        Map<UUID, UUID> m = new HashMap<>(owners());
+        if (hospital.equals(owner)) m.remove(hospital);
+        else m.put(hospital, owner);
+        server.overworld().setAttached(OWNERS, Map.copyOf(m));
+    }
+
+    /** True if there is a hospital with this id (desk placed or packed up). */
+    public static boolean exists(UUID hospital) {
+        return memberMap().containsKey(hospital) || all().containsKey(hospital);
+    }
+
+    /** The Hoofdgeneesheer of a hospital. */
+    public static UUID ownerOf(UUID hospital) {
+        return hospital == null ? null : owners().getOrDefault(hospital, hospital);
+    }
+
+    /** The id of the hospital this player owns, or null. */
+    public static UUID ownedBy(UUID player) {
+        for (Map.Entry<UUID, UUID> e : owners().entrySet()) if (e.getValue().equals(player)) return e.getKey();
+        return exists(player) && ownerOf(player).equals(player) ? player : null;
+    }
+
+    /** The id a new hospital of this player gets: their own UUID, unless a hospital they handed over still uses it. */
+    public static UUID newHospitalId(UUID player) {
+        return exists(player) ? UUID.randomUUID() : player;
+    }
+
+    /** True if this player owns a hospital (desk placed or packed up). */
     public static boolean ownsHospital(UUID player) {
-        return memberMap().containsKey(player) || all().containsKey(player);
+        return ownedBy(player) != null;
+    }
+
+    /**
+     * Makes someone else the Hoofdgeneesheer. The old owner stays on as Ziekenhuismanager. The hospital keeps its id, so
+     * its tier, rooms, staff, archives, calls and packed desk all come along.
+     */
+    public static void handOver(UUID hospital, UUID to) {
+        UUID from = ownerOf(hospital);
+        if (from.equals(to)) return;
+        removeMember(hospital, to);
+        setOwner(hospital, to);
+        addMember(hospital, from);
+        setManager(hospital, from, true);
+        ServerPlayer p = server.getPlayerList().getPlayer(to);
+        if (p != null) {
+            rememberRank(p);
+            rememberTier(p);
+        }
     }
 
     /** The invited members of a hospital (owner excluded). */
@@ -96,12 +155,24 @@ public final class Claims {
         return memberMap().getOrDefault(owner, java.util.List.of());
     }
 
-    /** Registers a new hospital owner (no members yet). */
-    public static void found(UUID owner) {
-        if (memberMap().containsKey(owner)) return;
+    /** Registers a new hospital (no members yet), or does nothing if it exists. */
+    public static void found(UUID hospital, UUID owner) {
+        if (memberMap().containsKey(hospital)) return;
         Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
-        m.put(owner, java.util.List.of());
+        m.put(hospital, java.util.List.of());
         saveMembers(m);
+        setOwner(hospital, owner);
+    }
+
+    /** The hospital is gone for good: its desk is nobody's, the area is unprotected and everyone is out of a job. */
+    static void forget(UUID owner) {
+        Map<UUID, GlobalPos> cores = new HashMap<>(all());
+        if (cores.remove(owner) != null) save(cores);
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
+        if (m.remove(owner) != null) saveMembers(m);
+        Map<UUID, java.util.List<UUID>> managers = new HashMap<>(server.overworld().getAttachedOrElse(MANAGERS, Map.of()));
+        if (managers.remove(owner) != null) server.overworld().setAttached(MANAGERS, Map.copyOf(managers));
+        setOwner(owner, owner);   // drops the entry of a hospital that was handed over
     }
 
     /** Adds a member to owner's hospital. */
@@ -133,7 +204,7 @@ public final class Claims {
     /** This player's role in owner's hospital, or null if they don't work there. */
     public static Role role(UUID owner, UUID player) {
         if (owner == null || player == null || server == null) return null;
-        if (owner.equals(player)) return Role.HOOFDGENEESHEER;
+        if (ownerOf(owner).equals(player)) return Role.HOOFDGENEESHEER;
         if (!members(owner).contains(player)) return null;
         return server.overworld().getAttachedOrElse(MANAGERS, Map.of()).getOrDefault(owner, java.util.List.of()).contains(player)
                 ? Role.ZIEKENHUISMANAGER : Role.ARTS;
@@ -164,7 +235,7 @@ public final class Claims {
 
     /** Why p may not do something only the owner may, or null if they may. */
     public static String ownerBlocker(ServerPlayer p, UUID owner, String what) {
-        return p.getUUID().equals(owner) ? null : "Only the Hoofdgeneesheer (" + ownerName(owner) + ") can " + what + ".";
+        return p.getUUID().equals(ownerOf(owner)) ? null : "Only the Hoofdgeneesheer (" + ownerName(owner) + ") can " + what + ".";
     }
 
     /** Everyone in the hospital, online or not: the owner first, then the managers, then the Artsen, each A-Z. */
@@ -173,8 +244,8 @@ public final class Claims {
         if (server == null || owner == null) return out;
         out.addAll(members(owner));
         out.sort(java.util.Comparator.comparing((UUID m) -> role(owner, m)).reversed()
-                .thenComparing(Claims::ownerName, String.CASE_INSENSITIVE_ORDER));
-        out.addFirst(owner);
+                .thenComparing(Claims::playerName, String.CASE_INSENSITIVE_ORDER));
+        out.addFirst(ownerOf(owner));
         return out;
     }
 
@@ -219,12 +290,17 @@ public final class Claims {
     /** Every hospital's reception desk, by owner (read-only). Used by the minimap. */
     public static Map<UUID, GlobalPos> cores() { return all(); }
 
-    public static int tierOf(UUID owner) {
-        if (server != null) {
+    /** The career tier of a hospital's owner, remembered while they are offline. */
+    public static int tierOf(UUID hospital) {
+        UUID owner = ownerOf(hospital);
+        if (server != null && owner != null) {
             ServerPlayer p = server.getPlayerList().getPlayer(owner);
             if (p != null) return Career.rank(p).tier;
             Map<UUID, Integer> t = server.overworld().getAttached(TIERS);
             if (t != null && t.containsKey(owner)) return t.get(owner);
+            // They never had a desk of their own (the hospital was handed to them while they were offline).
+            Rank known = Rank.byId(knownRank(playerName(owner)));
+            if (known != null) return known.tier;
         }
         return 0;
     }
@@ -247,7 +323,8 @@ public final class Claims {
     }
 
     public static UUID hospitalOf(UUID player) {
-        if (ownsHospital(player)) return player;
+        UUID own = ownedBy(player);
+        if (own != null) return own;
         for (Map.Entry<UUID, java.util.List<UUID>> e : memberMap().entrySet()) if (e.getValue().contains(player)) return e.getKey();
         return null;
     }
@@ -307,7 +384,7 @@ public final class Claims {
     /** The owner, or a member they invited (/medbro hospital invite), counts as a member of the base. */
     public static boolean isMember(ServerPlayer p, UUID owner) {
         if (owner == null) return false;
-        return p.getUUID().equals(owner) || members(owner).contains(p.getUUID());
+        return p.getUUID().equals(ownerOf(owner)) || members(owner).contains(p.getUUID());
     }
 
     /** True if a player may build/break/use blocks at pos. */
@@ -320,7 +397,7 @@ public final class Claims {
 
     public static boolean isInOwnClaim(ServerPlayer p) {
         UUID owner = ownerAt(p.level(), p.blockPosition());
-        return p.getUUID().equals(owner);
+        return owner != null && p.getUUID().equals(ownerOf(owner));
     }
 
     /** Every 2 seconds: members inside their base get regeneration; the owner also gets resistance. */
@@ -332,7 +409,7 @@ public final class Claims {
             int or = Rooms.working(owner, Rooms.Room.OPERATING_ROOM);
             int regen = Math.min(2, or);
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, regen, true, false, true));
-            if (owner.equals(p.getUUID()) || or >= 2) p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, true));
+            if (ownerOf(owner).equals(p.getUUID()) || or >= 2) p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, true));
         }
     }
 
@@ -349,10 +426,16 @@ public final class Claims {
         return Hospital.name(owner);
     }
 
-    public static String ownerName(UUID owner) {
+    /** The name of a hospital's owner. For anyone else use {@link #playerName}. */
+    public static String ownerName(UUID hospital) {
+        return playerName(ownerOf(hospital));
+    }
+
+    /** A player's name, online or not. */
+    public static String playerName(UUID player) {
         if (server == null) return "?";
-        ServerPlayer p = server.getPlayerList().getPlayer(owner);
+        ServerPlayer p = server.getPlayerList().getPlayer(player);
         if (p != null) return p.getPlainTextName();
-        return server.services().nameToIdCache().get(owner).map(n -> n.name()).orElse("unknown");
+        return server.services().nameToIdCache().get(player).map(n -> n.name()).orElse("unknown");
     }
 }
