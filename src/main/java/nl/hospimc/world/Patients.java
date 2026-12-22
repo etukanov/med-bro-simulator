@@ -107,7 +107,7 @@ public final class Patients {
         return t.equals(ILL) || t.equals(DIAGNOSED) || t.startsWith(DISEASE_PREFIX) || t.startsWith(SINCE_PREFIX);
     }
 
-    /** Hospital staff (receptionist, doctors, hired staff) are villagers too, but they never call in sick. */
+    /** Hospital staff (receptionist, doctors) are villagers too, but they never call in sick. */
     private static boolean isStaff(Villager v) {
         return v.entityTags().stream().anyMatch(t -> t.startsWith("hospimc_") && !isIllnessTag(t));
     }

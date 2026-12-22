@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Room block menu: status and requirements, hire this room's staff, and (Lab) brew vaccines.
+ * Room block menu: status and requirements, and (Lab) brew vaccines.
  * Shop rooms get extra rows: the Pharmacy two "Kopen" rows (consumables and medication), the Facturation department a "Terugbetaling" (trade-in)
  * row and a "Kopen" row. Everything is paid from your euro wallet.
  * The Lecture Hall has a row to pick your gear (or click it in your inventory) and a row of Bijscholing courses for it.
@@ -92,8 +92,6 @@ public class RoomMenu extends ButtonMenu {
         icons.setItem(0, icon(Items.BOOK, Component.literal(room.displayName).withStyle(active ? ChatFormatting.GREEN : ChatFormatting.GOLD), lore, active));
         for (int i = 1; i < 9 * rows(room); i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
 
-        Hospital.Staff staff = Hospital.Staff.at(room);
-        if (staff != null) icons.setItem(4, staffIcon(viewer, staff, deskStorage(), owner));
         List<nl.hospimc.world.Shop.Offer> offers = offers();
         if (!offers.isEmpty()) {
             icons.setItem(8, walletIcon());
@@ -290,19 +288,6 @@ public class RoomMenu extends ButtonMenu {
         return st;
     }
 
-    static net.minecraft.world.item.ItemStack staffIcon(ServerPlayer viewer, Hospital.Staff staff, Container storage, UUID owner) {
-        String why = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(viewer, owner, staff, storage);
-        boolean hired = Hospital.hasStaff(owner, staff);
-        List<Component> lore = new ArrayList<>();
-        lore.add(line(staff.perk, ChatFormatting.GRAY));
-        lore.add(line("Cost (from the desk storage): " + staff.costText(), ChatFormatting.GRAY));
-        lore.add(line("Staff: " + Hospital.staffCount(owner) + "/" + Hospital.tier(owner).maxStaff + " (" + Hospital.tier(owner).prefix + ")", ChatFormatting.GRAY));
-        lore.add(Component.empty());
-        lore.add(hired ? line("✔ Hired", ChatFormatting.GREEN) : why == null ? line("▶ Click to hire", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
-        return icon(staff == Hospital.Staff.SECURITY ? Items.IRON_INGOT : Items.EMERALD,
-                Component.literal("Hire: " + staff.displayName).withStyle(hired ? ChatFormatting.GREEN : ChatFormatting.AQUA), lore, hired);
-    }
-
     @Override
     protected void onButton(int column, ServerPlayer player) {
         if (room == Room.PAAZ) { paazButton(column, player); return; }
@@ -315,7 +300,6 @@ public class RoomMenu extends ButtonMenu {
             player.sendOverlayMessage(Component.literal("The Reception Desk isn't loaded.").withStyle(ChatFormatting.RED));
             return;
         }
-        Hospital.Staff staff = Hospital.Staff.at(room);
         List<nl.hospimc.world.Shop.Offer> offers = offers();
         int o = column - offerStart();
         if (o >= 0 && o < offers.size()) {
@@ -329,19 +313,7 @@ public class RoomMenu extends ButtonMenu {
             refreshIcons();
             return;
         }
-        if (column == 4 && staff != null) {
-            String why = Hospital.hireBlocker(player, owner, staff, storage);
-            if (why != null) {
-                player.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
-                return;
-            }
-            player.closeContainer();
-            nl.hospimc.ui.Dossier.askHire(player, owner, staff, true, () -> {
-                Container now = deskStorage();
-                if (now != null && stillValid(player)) Hospital.hire(player, owner, staff, now, (ServerLevel) player.level(), pos.above());
-            });
-        }
-        else if (column == 6 && room == Room.LAB) {
+        if (column == 6 && room == Room.LAB) {
             if (!Rooms.active(owner, Room.LAB)) player.sendOverlayMessage(Component.literal("The Lab isn't working.").withStyle(ChatFormatting.RED));
             else Pandemic.brewFromStorage(player, owner, storage);
         }

@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Paints the outfits of the hospital staff: assets/hospimc/textures/entity/staff/<look>.png (128x128).
+
+The boxes are those of client/staff/StaffModel.java; change them together. A look leaves the boxes it doesn't use
+transparent. Run: python3 tools/staff_looks.py
+"""
+import os, random, sys
+from PIL import Image
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/assets/hospimc/textures/entity/staff')
+
+# name: (u, v, width, height, depth)
+BOXES = {
+    'head': (0, 0, 8, 10, 8), 'hair': (32, 0, 8, 10, 8), 'nose': (24, 0, 2, 4, 2), 'glasses': (64, 0, 9, 3, 1),
+    'bun': (64, 4, 4, 4, 3), 'beard': (78, 4, 6, 5, 2), 'cap': (64, 12, 9, 3, 9), 'lamp': (94, 4, 3, 3, 2),
+    'phone': (104, 0, 1, 3, 3), 'mic': (112, 0, 1, 1, 5), 'body': (0, 24, 8, 12, 6), 'coat': (28, 24, 8, 19, 6),
+    'apron': (56, 24, 8, 17, 6), 'badge': (84, 24, 2, 3, 1), 'r_arm': (0, 50, 4, 12, 4), 'r_sleeve': (16, 50, 4, 12, 4),
+    'l_arm': (32, 50, 4, 12, 4), 'l_sleeve': (48, 50, 4, 12, 4), 'r_leg': (64, 50, 4, 12, 4), 'l_leg': (80, 50, 4, 12, 4),
+}
+SIDES = ('right', 'front', 'left', 'back')
+
+
+def rgb(c): return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+class Skin:
+    def __init__(self, seed):
+        self.im = Image.new('RGBA', (128, 128))
+        self.rnd = random.Random(seed)
+
+    @staticmethod
+    def face(box, side):
+        u, v, w, h, d = BOXES[box]
+        return {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h),
+                'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}[side]
+
+    def rect(self, box, side, x, y, w, h, color, noise=5):
+        """Part of one side; color None erases. x and y count from the side's top left, seen from outside."""
+        fx, fy, fw, fh = self.face(box, side)
+        for j in range(max(0, y), min(fh, y + h)):
+            for i in range(max(0, x), min(fw, x + w)):
+                if color is None:
+                    self.im.putpixel((fx + i, fy + j), (0, 0, 0, 0))
+                    continue
+                n = self.rnd.randint(-noise, noise)
+                self.im.putpixel((fx + i, fy + j), tuple(max(0, min(255, c + n)) for c in rgb(color)) + (255,))
+
+    def fill(self, box, color, sides=SIDES + ('top', 'bottom'), y=0, h=99, noise=5):
+        for s in sides: self.rect(box, s, 0, y if s in SIDES else 0, 99, h if s in SIDES else 99, color, noise)
+
+    def art(self, box, side, x, y, rows, colors):
+        """Pixel art: one letter per pixel, '.' leaves what is there."""
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch != '.': self.rect(box, side, x + i, y + j, 1, 1, colors[ch], 0)
+
+    def shade(self, box, color, y, h=1):
+        self.fill(box, color, SIDES, y, h, 2)
+
+    # ── shared pieces ──
+
+    def person(self, skin, dark, brow, eye='3f7f3f', lip=None):
+        self.fill('head', skin); self.fill('nose', dark, noise=3)
+        self.rect('head', 'front', 1, 4, 6, 1, brow, 3)
+        self.art('head', 'front', 1, 5, ['we..ew'], {'w': 'f4f4f0', 'e': eye})
+        self.rect('head', 'front', 2, 9, 4, 1, lip or dark, 2)
+        for a in ('r_arm', 'l_arm'): self.fill(a, skin)
+
+    def clothes(self, top, dark, trousers, shoes, sleeve=12, vneck=None, skin=None):
+        """Shirt and trousers. sleeve = how many of the arm's 12 pixels are covered."""
+        self.fill('body', top); self.shade('body', dark, 11)
+        for a in ('r_arm', 'l_arm'):
+            self.fill(a, top, SIDES, 0, sleeve); self.fill(a, top, ('top',))
+            if sleeve < 12: self.shade(a, dark, sleeve - 1)
+        for l in ('r_leg', 'l_leg'):
+            self.fill(l, trousers); self.fill(l, shoes, SIDES, 10, 2); self.fill(l, shoes, ('bottom',))
+        if vneck: self.art('body', 'front', 2, 0, ['ssss', '.ss.'], {'s': skin})
+
+    def hair(self, color, front=3, side=6, back=8):
+        self.fill('hair', color, ('top',))
+        self.rect('hair', 'front', 0, 0, 8, front, color)
+        for s in ('right', 'left'): self.rect('hair', s, 0, 0, 8, side, color)
+        self.rect('hair', 'back', 0, 0, 8, back, color)
+
+    def coat(self, color, dark, length=19, gap=2, sleeves=12):
+        """An open coat, with lapels, pockets and a slit in the back."""
+        self.fill('coat', color, SIDES, 0, length); self.fill('coat', color, ('top',))
+        self.shade('coat', dark, length - 1)
+        g = (8 - gap) // 2
+        if gap: self.rect('coat', 'front', g, 0, gap, 19, None)
+        self.rect('coat', 'front', 2, 0, 4, 2, None)
+        self.art('coat', 'front', 0, 0, ['.d....d.', '.d....d.', '..d..d..', '..d..d..'], {'d': dark})
+        self.rect('coat', 'front', 0, 10, 2, 1, dark, 2); self.rect('coat', 'front', 6, 10, 2, 1, dark, 2)
+        self.rect('coat', 'back', 3, 13, 1, length - 13, dark, 2)
+        for a in ('r_sleeve', 'l_sleeve'):
+            self.fill(a, color, SIDES, 0, sleeves); self.fill(a, color, ('top',)); self.shade(a, dark, sleeves - 1)
+
+    def gloves(self, color):
+        for a in ('r_arm', 'l_arm'): self.fill(a, color, SIDES, 10, 2); self.fill(a, color, ('bottom',))
+
+    def stethoscope(self, box='body', y=0):
+        self.art(box, 'front', 1, y, ['k....k', 'k....k', 'k....k', '.k..k.', '..kk..', '...k..', '...s..'], {'k': '23262b', 's': 'c9d2da'})
+        self.rect(box, 'back', 1, y, 6, 1, '23262b', 0)
+
+    def spectacles(self, frame, lens=None):
+        self.art('glasses', 'front', 0, 0, ['fffffffff', 'f' + 'l' * 3 + 'f' + 'l' * 3 + 'f', '.fff.fff.'], {'f': frame, 'l': lens} if lens else {'f': frame, 'l': 'cfe6f2'})
+        if not lens:  # see through: only the rims
+            for x in (1, 5): self.rect('glasses', 'front', x, 1, 3, 1, None)
+
+    def badge(self, stripe):
+        self.fill('badge', 'f2f4f6', noise=2)
+        self.rect('badge', 'front', 0, 0, 2, 1, stripe, 0)
+        self.rect('badge', 'front', 0, 1, 1, 1, 'c79a78', 0)
+
+    def save(self, name):
+        os.makedirs(OUT, exist_ok=True)
+        self.im.save(os.path.join(OUT, name + '.png'))
+
+
+def spoedarts():
+    """Red scrubs with reflective bands, a headlamp, stubble and the eyes of someone who hasn't slept since Tuesday."""
+    s = Skin(1)
+    s.person('c99a7c', 'b98568', '3a2a20', '4a6a8a')
+    s.rect('head', 'front', 1, 6, 2, 1, '8d6a75', 2); s.rect('head', 'front', 5, 6, 2, 1, '8d6a75', 2)     # eye bags
+    s.rect('head', 'front', 0, 8, 8, 2, 'a37c63', 6); s.rect('head', 'front', 2, 9, 4, 1, '7d5546', 2)       # stubble
+    s.clothes('c8272d', '94191f', 'c8272d', 'e8e8e8', 5, True, 'c99a7c')
+    s.hair('3a2a20', 2, 5, 7)
+    s.art('hair', 'front', 0, 2, ['h.hh.h.h', '...h....'], {'h': '3a2a20'})
+    s.fill('body', 'f2e14a', SIDES, 7, 1); s.fill('body', 'd8dde2', SIDES, 8, 1); s.fill('body', 'f2e14a', SIDES, 9, 1)
+    for l in ('r_leg', 'l_leg'): s.fill(l, 'f2e14a', SIDES, 5, 1); s.fill(l, 'd8dde2', SIDES, 6, 1)
+    s.shade('hair', '1d1f23', 1)                                                                        # strap
+    s.fill('lamp', '2b2e34'); s.rect('lamp', 'front', 0, 0, 3, 3, '2b2e34', 0); s.rect('lamp', 'front', 1, 1, 1, 1, 'fffbd0', 0)
+    s.art('lamp', 'front', 0, 0, ['.y.', 'yWy', '.y.'], {'y': 'ffe97a', 'W': 'ffffff'})
+    s.art('body', 'back', 2, 2, ['..ww..', '..ww..', 'wwwwww', '..ww..'], {'w': 'f4f4f4'})
+    s.stethoscope()
+    s.save('spoedarts')
+
+
+def radiologisch_technoloog():
+    """Teal scrubs under a lead apron with the trefoil, a thyroid collar and dark lead glasses."""
+    s = Skin(2)
+    s.person('e0b08c', 'cf9a76', '7a4a22')
+    s.clothes('1f9aa0', '146d72', '1f9aa0', '2b3138', 5, False)
+    s.hair('9a5a28', 3, 8, 10)
+    s.fill('bun', '9a5a28'); s.rect('bun', 'front', 0, 0, 4, 4, '2fb3b9', 3)                            # ponytail knot
+    s.fill('apron', '2a3560', SIDES); s.fill('apron', '2a3560', ('top',)); s.shade('apron', '1b2342', 16)
+    s.rect('apron', 'back', 2, 3, 4, 14, None); s.fill('apron', 'e8b923', SIDES, 1, 1)                 # collar trim
+    s.rect('apron', 'back', 0, 8, 8, 1, '1b2342', 2)
+    s.art('apron', 'front', 1, 4, ['yyyyyy', 'kkyykk', 'kkyykk', 'yykkyy', 'ykkkky', 'ykkkky'], {'y': 'f4cf2c', 'k': '15161a'})
+    s.spectacles('30343c', '161a22')
+    s.badge('1f9aa0')
+    s.save('radiologisch_technoloog')
+
+
+def klinisch_bioloog():
+    """A long white coat buttoned up, safety goggles, purple gloves, and test tubes in the breast pocket."""
+    s = Skin(3)
+    s.person('8a5a3c', '774a30', '1e1512', '3a2414')
+    s.clothes('7a4fa0', '5a3678', '3a3f4c', '20232a')
+    s.hair('1e1512', 2, 6, 8)
+    s.fill('bun', '1e1512')
+    s.coat('f3f5f7', 'c3cad2', gap=0)
+    for y in (4, 7, 10, 13): s.rect('coat', 'front', 4, y, 1, 1, '8b95a0', 0)
+    s.rect('coat', 'front', 3, 4, 1, 14, 'd5dbe1', 2)
+    s.art('coat', 'front', 5, 3, ['r.b', 'r.b', 'ddd'], {'r': 'c2202c', 'b': '7b3fb0', 'd': 'c3cad2'})
+    s.gloves('8a4fd0'); s.fill('r_sleeve', None, SIDES, 10, 2); s.fill('l_sleeve', None, SIDES, 10, 2)
+    s.shade('r_sleeve', 'c3cad2', 9); s.shade('l_sleeve', 'c3cad2', 9)
+    s.art('glasses', 'front', 0, 0, ['ggggggggg', 'glllgLllg', 'ggggggggg'], {'g': 'e07a1f', 'l': '9fdcf0', 'L': 'd4f2fb'})
+    s.fill('glasses', 'e07a1f', ('left', 'right', 'top', 'bottom')); s.shade('hair', '2b2e34', 5); s.rect('hair', 'front', 0, 5, 8, 1, None)
+    s.save('klinisch_bioloog')
+
+
+def anatoom_patholoog():
+    """Green theatre clothes, a surgical cap, a grey beard, and a yellow apron nobody wants to look at too closely."""
+    s = Skin(4)
+    s.person('d9c3b0', 'c7ab95', '9a9a98', '56707a')
+    s.clothes('2f5d4a', '20443a', '2f5d4a', 'f0f0ea', 12)
+    s.hair('a9a9a6', 0, 6, 7); s.fill('hair', None, ('top',)); s.shade('hair', None, 0, 3)
+    s.fill('cap', '3f7a62', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', '2c5848', 2)
+    s.fill('beard', 'b4b4b0'); s.art('beard', 'front', 0, 0, ['b....b', 'bb..bb'], {'b': 'c8c8c4'})
+    s.rect('beard', 'front', 2, 0, 2, 1, '8a5f55', 0); s.rect('beard', 'front', 0, 4, 1, 1, None); s.rect('beard', 'front', 5, 4, 1, 1, None)
+    s.fill('apron', 'e6d27a', ('front',)); s.rect('apron', 'front', 0, 0, 1, 4, None); s.rect('apron', 'front', 7, 0, 1, 4, None)
+    s.rect('apron', 'right', 3, 4, 3, 13, 'd9c46c'); s.rect('apron', 'left', 0, 4, 3, 13, 'd9c46c')
+    s.rect('apron', 'back', 0, 7, 8, 1, 'cdb75e'); s.rect('apron', 'right', 0, 7, 3, 1, 'cdb75e'); s.rect('apron', 'left', 3, 7, 3, 1, 'cdb75e')
+    s.art('apron', 'front', 0, 5, ['...r....', '..rrr..r', '.rrRr...', '..rr....', '....r...', '......r.', '.r...rr.', '......r.'], {'r': '9c1c1c', 'R': '6d0f12'})
+    s.gloves('e9efe8')
+    s.save('anatoom_patholoog')
+
+
+def psychiater():
+    """A tweed jacket with elbow patches, a turtleneck, round glasses and Freud's beard."""
+    s = Skin(5)
+    s.person('e3bd9e', 'd2a585', '8d8d8a', '5b4a36')
+    s.clothes('2e3b36', '222c28', '6a5a44', '4a2c1a')
+    s.rect('head', 'front', 0, 9, 8, 1, 'b9b9b5', 3)
+    s.hair('b9b9b5', 1, 6, 8); s.rect('hair', 'top', 1, 2, 6, 6, None)                                    # going bald on top
+    s.fill('beard', 'b9b9b5'); s.rect('beard', 'front', 2, 1, 2, 1, '9a6555', 0)
+    s.rect('beard', 'front', 0, 3, 1, 2, None); s.rect('beard', 'front', 5, 3, 1, 2, None)
+    s.coat('8a6238', '5f4225', 14)
+    for side in SIDES:                                                                                     # tweed
+        for b, h in (('coat', 13), ('r_sleeve', 11), ('l_sleeve', 11)):
+            fx, fy, fw, _ = s.face(b, side)
+            for y in range(h):
+                for x in range(fw):
+                    if (x + y) % 3 == 0 and s.im.getpixel((fx + x, fy + y))[3]: s.rect(b, side, x, y, 1, 1, '9b744a', 3)
+    for a in ('r_sleeve', 'l_sleeve'): s.rect(a, 'back', 0, 4, 4, 3, '4a2f18', 3)
+    s.art('coat', 'front', 5, 4, ['rr'], {'r': 'c23b3b'})
+    s.spectacles('caa13a')
+    s.save('psychiater')
+
+
+def apotheker():
+    """A short white coat with the green pharmacy cross, front and back, and a green tie. The neatest person in the building."""
+    s = Skin(6)
+    s.person('efc4a0', 'dfad86', '4a3322')
+    s.clothes('dcebf5', 'b9ccd9', '3b4653', '2a1d16')
+    s.hair('4a3322', 2, 5, 8); s.art('hair', 'front', 0, 2, ['hhh.....', 'h.......'], {'h': '4a3322'}); s.rect('hair', 'top', 5, 0, 1, 7, '36251a', 2)
+    s.coat('fafcfb', 'c9d6cf', 15)
+    s.art('body', 'front', 3, 0, ['tt', 'tt', 'tt', 'tT', 'tt', 'tT', 'tt', 'tt', '.t'], {'t': '0f6a34', 'T': '0a4d25'})
+    s.fill('coat', '1fa04a', SIDES, 13, 1); s.rect('coat', 'front', 3, 13, 2, 1, None)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, '1fa04a', SIDES, 10, 1)
+    s.art('coat', 'back', 1, 2, ['..gg..', '..gg..', 'gggggg', 'gggggg', '..gg..', '..gg..'], {'g': '17b04b'})
+    s.art('coat', 'front', 5, 3, ['.g.', 'ggg', '.g.'], {'g': '17b04b'})
+    s.art('r_sleeve', 'right', 0, 2, ['.gg.', 'gggg', 'gggg', '.gg.'], {'g': '17b04b'}); s.art('l_sleeve', 'left', 0, 2, ['.gg.', 'gggg', 'gggg', '.gg.'], {'g': '17b04b'})
+    s.spectacles('2a2d33'); s.rect('glasses', 'front', 0, 2, 9, 1, None)                                  # half-moon rims
+    s.save('apotheker')
+
+
+def receptionist(name, patrick):
+    """A navy blazer, a scarf (Patrick: a tie), and a headset that is always on another call."""
+    s = Skin(7 + patrick)
+    s.person('ecc0a2', 'dca888', '6e5130' if not patrick else '4a3a2c', '3f6f9f', None if patrick else 'c2404a')
+    s.clothes('f4f4f6', 'd4d6dc', '232c4a', '15171c')
+    s.coat('2b3a6b', '1c274b', 13)
+    if patrick:
+        s.hair('4a3a2c', 1, 6, 8); s.rect('hair', 'front', 1, 0, 6, 1, None); s.rect('hair', 'top', 1, 3, 6, 5, None)
+        s.fill('beard', '4a3a2c', ('front', 'left', 'right', 'top'), 0, 2); s.fill('beard', None, SIDES, 1, 9)
+        s.art('body', 'front', 3, 0, ['tT', 'Tt', 'tT', 'Tt', 'tT', 'Tt', 'tT', 'Tt'], {'t': 'e07b2a', 'T': 'b85c18'})
+    else:
+        s.hair('e2c26a', 3, 9, 10); s.rect('hair', 'front', 0, 3, 1, 5, 'e2c26a'); s.rect('hair', 'front', 7, 3, 1, 5, 'e2c26a')
+        s.fill('bun', 'd4b258'); s.fill('body', 'e0567a', SIDES, 0, 2)
+        s.art('body', 'front', 2, 0, ['pppp', 'pPpp', '.pp.', '.Pp.'], {'p': 'e0567a', 'P': 'f6a5b8'})
+    for x in (3, 4): s.rect('hair', 'top', 0, x, 8, 1, '23262b', 0)
+    for side in ('right', 'left'): s.rect('hair', side, 3, 0, 2, 5, '23262b', 0)
+    s.fill('phone', '23262b', noise=2); s.fill('mic', '23262b', noise=2)
+    s.badge('1fa0c8')
+    s.save(name)
+
+
+# ── hired helpers on a call (helper/HelperType) ──
+
+def co_assistent():
+    """A white coat two sizes too big, a student's hoodie under it, bags under the eyes and a badge that says nobody."""
+    s = Skin(20)
+    s.person('f0cdb0', 'e0b594', '8a5a2c', '4f7f4a')
+    s.rect('head', 'front', 1, 6, 2, 1, 'c9a0a0', 2); s.rect('head', 'front', 5, 6, 2, 1, 'c9a0a0', 2)
+    s.clothes('d9552b', 'a83d1c', '3d5578', 'f2f2f0')
+    s.hair('8a5a2c', 3, 6, 7); s.art('hair', 'front', 0, 3, ['h.hh..hh', '...h...h'], {'h': '8a5a2c'}); s.art('hair', 'top', 2, 2, ['.dd.', 'd..d'], {'d': '6b441f'})
+    s.art('body', 'front', 2, 0, ['d..d', 'w..w', 'w..w', 'w...'], {'d': 'a83d1c', 'w': 'f4f4f0'})                 # hoodie strings
+    s.coat('f6f7f8', 'c6ccd3', 19)
+    s.art('coat', 'front', 0, 9, ['b', 'b'], {'b': '2a5fb0'}); s.art('coat', 'front', 1, 9, ['r'], {'r': 'c2202c'})   # too many pens
+    s.stethoscope()
+    s.badge('e8b923')
+    s.save('co_assistent')
+
+
+def verpleegkundige():
+    """Light blue tunic, white trousers and clogs, a watch pinned to the chest and no patience left."""
+    s = Skin(21)
+    s.person('a06c4a', '8c5b3c', '20150f', '3a2414', '8f3f3a')
+    s.rect('head', 'front', 1, 4, 2, 1, '20150f', 0); s.rect('head', 'front', 5, 4, 2, 1, '20150f', 0)
+    s.clothes('7cc3e0', '4f98b8', 'f2f4f6', 'ffffff', 5, True, 'a06c4a')
+    s.hair('20150f', 2, 6, 7); s.fill('bun', '20150f')
+    s.fill('body', 'f2f4f6', SIDES, 10, 1)
+    s.art('body', 'front', 1, 3, ['s.', 'w.', 'w.'], {'s': 'b8c0c8', 'w': 'fdfdf6'})                                 # fob watch
+    s.art('body', 'front', 5, 4, ['r.b', 'ddd'], {'r': 'c2202c', 'b': '2a5fb0', 'd': '4f98b8'})
+    s.art('body', 'back', 2, 3, ['.ww.', 'wwww', '.ww.'], {'w': 'f2f4f6'})
+    s.gloves('b9a6e8')
+    s.save('verpleegkundige')
+
+
+def ambulancier():
+    """Belgian ambulance yellow with red and reflective bands, a red cap and the build of someone who carries stretchers."""
+    s = Skin(22)
+    s.person('d8a582', 'c69070', '5a3a22', '4a6a8a')
+    s.rect('head', 'front', 0, 8, 8, 2, 'a98063', 5); s.rect('head', 'front', 2, 9, 4, 1, '84594a', 2)
+    s.clothes('f0d420', 'c4a910', '1f2a4a', '17181c')
+    s.hair('5a3a22', 0, 5, 6); s.fill('hair', None, ('top',))
+    s.fill('cap', 'c2202c', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', '8f161f', 2); s.rect('cap', 'front', 3, 0, 3, 2, 'f4f4f4', 0)
+    s.coat('f0d420', 'c4a910', 14)
+    for y, c in ((5, 'c2202c'), (6, 'dfe5ea'), (7, 'c2202c'), (11, 'dfe5ea')):
+        s.fill('coat', c, SIDES, y, 1); s.rect('coat', 'front', 3, y, 2, 1, None)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, 'c2202c', SIDES, 5, 1); s.fill(a, 'dfe5ea', SIDES, 6, 1)
+    for l in ('r_leg', 'l_leg'): s.fill(l, 'dfe5ea', SIDES, 6, 1); s.fill(l, 'f0d420', SIDES, 7, 1)
+    s.art('coat', 'back', 1, 0, ['..bb..', 'b.bb.b', '.bbbb.', 'b.bb.b', '..bb..'], {'b': '2a5fb0'})                # star of life
+    s.fill('phone', '23262b', noise=2)
+    s.gloves('2b3a8a')
+    s.save('ambulancier')
+
+
+if __name__ == '__main__':
+    co_assistent(); verpleegkundige(); ambulancier()
+    spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
+    receptionist('receptionist', False); receptionist('receptionist_patrick', True)

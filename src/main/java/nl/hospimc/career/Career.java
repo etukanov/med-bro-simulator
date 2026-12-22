@@ -110,9 +110,8 @@ public final class Career {
         if (raw <= 0) return 0;
         java.util.UUID hospital = Claims.hospitalOf(p);
         int pct = 100;
-        pct += switch (nl.hospimc.world.Rooms.working(hospital, nl.hospimc.world.Rooms.Room.LAB)) { case 1 -> 25; case 2 -> 40; case 3 -> 60; default -> 0; };
+        pct += switch (nl.hospimc.world.Rooms.working(hospital, nl.hospimc.world.Rooms.Room.LAB)) { case 1 -> 25; case 2 -> 50; case 3 -> 70; default -> 0; };
         if (nl.hospimc.world.Rooms.active(hospital, nl.hospimc.world.Rooms.Room.LECTURE_HALL)) pct += 10;
-        if (nl.hospimc.world.Hospital.hasStaff(hospital, nl.hospimc.world.Hospital.Staff.LAB_TECHNICIAN)) pct += 10;
         if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
         else if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.ZIEKENHUISNETWERK) pct += 5;
         if (nl.hospimc.world.ArmorSets.wearsCoatSet(p)) pct += 10;
@@ -268,6 +267,7 @@ public final class Career {
         SubSpecialty.reset(p);
         nl.hospimc.world.Burnout.reset(p);
         nl.hospimc.world.Shop.reset(p);
+        nl.hospimc.helper.Helpers.forget(p);
         applyStats(p);
         Claims.rememberTier(p);
         Claims.rememberRank(p);
@@ -414,8 +414,6 @@ public final class Career {
         p.sendSystemMessage(Component.literal("Tier: " + nl.hospimc.world.Hospital.tier(h).prefix).withStyle(ChatFormatting.GRAY)
                 .append(Component.literal("   Area: " + (2 * Claims.radius(h) + 1) + "×" + (2 * Claims.radius(h) + 1)).withStyle(ChatFormatting.DARK_GRAY)));
         List<String> rooms = nl.hospimc.world.Rooms.of(h).stream().map(r -> r.displayName + (nl.hospimc.world.Rooms.active(h, r) ? "" : " (not working)")).toList();
-        p.sendSystemMessage(Component.literal("Staff: " + nl.hospimc.world.Hospital.staffText(h) + " (" + nl.hospimc.world.Hospital.staffCount(h) + "/"
-                + nl.hospimc.world.Hospital.tier(h).maxStaff + ")").withStyle(ChatFormatting.GRAY));
         p.sendSystemMessage(Component.literal("Upgrades: " + (rooms.isEmpty() ? "none" : String.join(", ", rooms))).withStyle(ChatFormatting.GRAY));
         List<String> online = p.level().getServer().getPlayerList().getPlayers().stream()
                 .filter(o -> Claims.isMember(o, h)).map(ServerPlayer::getPlainTextName).toList();

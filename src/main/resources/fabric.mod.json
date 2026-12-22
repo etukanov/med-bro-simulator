@@ -8,7 +8,7 @@
   "license": "MIT",
   "icon": "assets/hospimc/icon.png",
   "environment": "*",
-  "entrypoints": { "main": ["nl.hospimc.HospiMC"], "client": ["nl.hospimc.client.HospiMCClient", "nl.hospimc.client.map.MapClient", "nl.hospimc.client.GearClient", "nl.hospimc.client.hud.HudClient"] },
+  "entrypoints": { "main": ["nl.hospimc.HospiMC"], "client": ["nl.hospimc.client.HospiMCClient", "nl.hospimc.client.map.MapClient", "nl.hospimc.client.GearClient", "nl.hospimc.client.hud.HudClient", "nl.hospimc.client.staff.StaffClient"] },
   "mixins": ["hospimc.mixins.json"],
   "depends": { "fabricloader": ">=0.20.0", "minecraft": ">=26.4 <26.5", "java": ">=25", "fabric-api": "*" }
 }
