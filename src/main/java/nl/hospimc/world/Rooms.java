@@ -293,6 +293,19 @@ public final class Rooms {
         server.overworld().setAttached(DATA, Map.copyOf(m));
     }
 
+    /** The hospital is gone for good: forget its rooms and their levels. */
+    static void forget(UUID owner) {
+        drop(DATA, owner);
+        drop(ACTIVE, owner);
+        drop(LEVELS, owner);
+        drop(HOSPITAL_XP, owner);
+    }
+
+    private static <T> void drop(AttachmentType<Map<UUID, T>> type, UUID owner) {
+        Map<UUID, T> m = new HashMap<>(server.overworld().getAttachedOrElse(type, Map.of()));
+        if (m.remove(owner) != null) server.overworld().setAttached(type, Map.copyOf(m));
+    }
+
     // ── Container helpers ──
 
     public static int count(Container c, Item item) {
@@ -377,7 +390,8 @@ public final class Rooms {
 
     /** Owner killed by an enemy inside their own base: one upgrade is raided. */
     public static void raid(ServerLevel level, ServerPlayer owner, ServerPlayer raider) {
-        UUID id = owner.getUUID();
+        UUID id = Claims.ownedBy(owner.getUUID());
+        if (id == null) return;
         List<Room> rooms = new ArrayList<>(of(id));
         if (rooms.isEmpty()) return;
         Room lost = rooms.get(level.getRandom().nextInt(rooms.size()));

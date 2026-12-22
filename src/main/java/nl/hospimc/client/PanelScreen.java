@@ -9,6 +9,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import nl.hospimc.client.settings.HudSettingsScreen;
 import nl.hospimc.ui.PanelData;
 
 import java.util.ArrayList;
@@ -65,6 +66,9 @@ public class PanelScreen extends Screen {
     }
 
     private static boolean isQuestion(PanelData d) { return d.tab().equals(PanelData.CONFIRM); }
+
+    /** The personal menu (key Y), as opposed to the hospital menu. */
+    private boolean isPersonalPage() { return data.tab().equals("tree") || data.tab().equals("perks"); }
 
     /** "No": back to the page, or close when there is none. */
     private void closeQuestion() {
@@ -171,6 +175,15 @@ public class PanelScreen extends Screen {
         g.outline(cx, cy, 13, 13, 0xFF000000);
         g.centeredText(font, "✖", cx + 7, cy + 3, TEXT);
         hits.add(new Hit(cx, cy, 13, 13, "#close", null, true));
+        if (isPersonalPage()) {
+            Component label = Component.literal("Settings");
+            int sw = font.width(label) + 10, sx = cx - sw - 4;
+            boolean settingsHover = mx >= sx && my >= cy && mx < sx + sw && my < cy + 13;
+            g.fill(sx, cy, sx + sw, cy + 13, settingsHover ? BUTTON_HOVER : BUTTON);
+            g.outline(sx, cy, sw, 13, 0xFF000000);
+            g.text(font, label, sx + 5, cy + 3, TEXT, true);
+            hits.add(new Hit(sx, cy, sw, 13, "#settings", null, true));
+        }
 
         // tan body
         int by = y0 + TITLE_H + 2;
@@ -377,6 +390,10 @@ public class PanelScreen extends Screen {
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         if (action.equals("#close")) {
             onClose();
+            return;
+        }
+        if (action.equals("#settings")) {
+            minecraft.gui.setScreen(new HudSettingsScreen(this)); // "Done" comes back here
             return;
         }
         if (action.equals("#back")) {

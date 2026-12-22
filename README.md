@@ -332,7 +332,7 @@ Mine it instead to pick it up unopened. Operators can still scatter crates with 
 The mod has two menus, custom screens in the style of a perk menu: a framed panel with dark tiles that show
 *Claimed*, *Unclaimed* or *Locked*. Both keys can be rebound under Controls → Med-bro Simulator.
 
-* **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty.
+* **Het Dossier** (the med-bro menu): press **Y**, type `/medbro menu`, or right-click your Study Desk. Tabs: 🌳 Class tree and 🩺 Sub-specialty. The **Settings** button at the top right opens the HUD settings.
 * **The hospital menu**: press **U**, type `/medbro hospital`, or right-click your Reception Desk (or the Receptionist). Tabs: 🏥 Hospital and 👥 Members.
 
 The tabs:
@@ -474,6 +474,9 @@ The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbor
 3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
    enough, then the **mini-boss** turns up.
    Patients on a call don't burn in daylight.
+   **Bigger team, more patients:** every colleague in the zone after the first adds 30% (Rood: 20 alone, 26 with two, 44 with
+   five). The patients don't get tougher. Whoever leaves the zone, dies or disconnects stops counting after a minute; patients
+   you already treated keep counting. Players from other hospitals never count.
 4. **Bring it home.** Everything a call pays is loot on the floor that you have to carry. Die and it lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
@@ -492,8 +495,12 @@ RIZIV Number. Extracting pays an **extraction bonus** in euros.
 | Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×2.4 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
 | Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×3.5 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
 
-Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra team
-member, armor toughness, and from Oranje up permanent Resistance I.
+Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
+colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
+
+**One hospital per place.** Two hospitals never get the same or overlapping call zones. If another hospital is already on a call in
+the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
+stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
@@ -593,7 +600,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
   whole storage inside. Place it somewhere else and the same hospital reopens there: tier, rooms and their levels,
   staff, name and storage all come along. (Move your room blocks inside the new border afterwards.)
-  The hospital data belongs to the owner, not the block, so even a lost desk never deletes the hospital: the owner
+  The hospital data isn't stored in the block, so even a lost desk never deletes the hospital: the owner
   right-clicks any new desk and chooses to reopen it there.
 
 ### Hospital roles
@@ -602,13 +609,20 @@ Three roles decide what you may do in the hospital. They are separate from your 
 
 | Role | Who | May do |
 |---|---|---|
-| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital and moves the desk |
+| **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, moves the desk and can hand the hospital over |
 | **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire staff, invite people, fire Artsen |
 | **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
 
 The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
 `/medbro hospital role <player> manager|arts` (also for offline members). Someone who leaves and comes back starts as Arts.
 If you aren't allowed to do something, the game tells you which role you need. Members from before this update are all Arts.
+
+**Handing over the hospital:** the owner clicks a colleague in the **👥 Members** tab and picks **🔑 Hand over**, or uses
+`/medbro hospital handover <player>` (also for offline members). After an "are you sure?" the colleague is the new
+Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, staff, storage, archives and members all stay.
+If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
+someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
+Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
 info icon (top left) in the desk menu: an anvil screen opens to type the new name; clicking the
@@ -913,8 +927,8 @@ Legendary weapons and armor have a gold name.
 
 **Drop lock**: the drop key (**Q**) needs two presses within 2 seconds for anything Legendary and for the Boron &
 Boulpaep, in your hand or with the mouse over it in an inventory. The first press only warns you; holding the key doesn't
-count as a second press. Dragging an item out of the inventory still drops it right away. Turn it off with the big map
-(**M**) > **HUD settings** > **Gear**.
+count as a second press. Dragging an item out of the inventory still drops it right away. Turn it off in Het Dossier
+(**Y**) > **Settings** > **Gear**.
 
 ## Durability and repair
 
@@ -958,8 +972,8 @@ Two more panels on your screen (they need the mod on your client):
   left, the loot you haven't brought home yet and the bonus waiting there. It replaces the call's bar at the top; the
   mini-boss keeps its health bar.
 
-Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open the big map (**M**),
-click **HUD settings** and pick the **Buffs** or **Call** tab. A panel moves aside when something else is already in its
+Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open Het Dossier (**Y**),
+click **Settings** at the top right and pick the **Buffs** or **Call** tab. A panel moves aside when something else is already in its
 spot. Turn one off and the vanilla icons or the call's bar come back. Saved in `config/hospimc-hud.properties`.
 
 ## Map and minimap
@@ -970,7 +984,7 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
 - **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
   (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
   below it. It moves down by itself when boss bars or effect icons need the space.
-- **Minimap settings**: open the big map (**M**) and click **HUD settings** at the bottom right. Zoom, size
+- **Minimap settings**: click **Settings** in Het Dossier (**Y**) or **HUD settings** on the big map (**M**). Zoom, size
   (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
   they are saved in `config/hospimc-client.properties`.
 - **Player heads** (on by default): everyone near you shows with their own head, cyan edge for colleagues, red for
@@ -1022,10 +1036,16 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/medbro instrument`: show the recipes of your class's instruments
 * `/medbro top`: leaderboard
 * `/medbro menu`: open Het Dossier (same as the Y key)
-* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `leave`, `info`: see Your hospital
+* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `handover`, `leave`, `info`: see Your hospital
 * Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
-  `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties)
+  `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
+  `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
+* Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
+  * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties and burnout back to zero.
+    They keep their items and their hospital. The player has to be online.
+  * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, staff, members), also while they're offline.
+    Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
 
 ## Config

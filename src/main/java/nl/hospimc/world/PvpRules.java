@@ -194,7 +194,7 @@ public final class PvpRules {
     /** Killing another doctor: you take their patient files (worth XP) and sometimes their registration. */
     private static void onPlayerKill(ServerLevel level, ServerPlayer killer, ServerPlayer victim) {
         Career.set(killer, Career.get(killer).addKill());
-        if (Claims.isInOwnClaim(victim) && !Claims.isMember(killer, victim.getUUID())) Rooms.raid(level, victim, killer);
+        if (Claims.isInOwnClaim(victim) && !Claims.isMember(killer, Claims.ownedBy(victim.getUUID()))) Rooms.raid(level, victim, killer);
         Rank vr = Career.rank(victim);
         Block.popResource(level, victim.blockPosition(), new ItemStack(ModItems.PATIENT_FILE, 1 + vr.tier));
         if (vr.tier >= 4 && level.getRandom().nextFloat() < 0.25f) {
