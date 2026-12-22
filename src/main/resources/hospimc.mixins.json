@@ -8,6 +8,7 @@
     "EntityMixin",
     "FoodPropertiesMixin",
     "InventoryMenuMixin",
+    "LivingEntityMixin",
     "MobMixin",
     "ServerGamePacketListenerImplMixin",
     "PlayerMixin"

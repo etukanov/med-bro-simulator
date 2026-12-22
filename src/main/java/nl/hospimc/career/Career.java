@@ -127,12 +127,12 @@ public final class Career {
 
     /**
      * One line per perk that a rank adds, for the study desk and /medbro. Ranks give no buffs (Eldar: the
-     * sub-specialties already do that); the endgame ranks unlock a sub-specialty slot and hospital tiers.
+     * sub-specialties already do that); the endgame ranks unlock a Fellowship (second sub-specialty) and hospital tiers.
      */
     public static List<String> perksOf(Rank r) {
         return switch (r) {
-            case STAFLID_INTERNE, STAFLID_HEELKUNDE, STAFLID_ANESTHESIE, STAFLID_RADIOLOGIE -> List.of("Second sub-specialty slot", "Your name on the staff list (\"with my experience...\")");
-            case PRAKTIJKHOUDER -> List.of("Second sub-specialty slot", "Your own patients, finally");
+            case STAFLID_INTERNE, STAFLID_HEELKUNDE, STAFLID_ANESTHESIE, STAFLID_RADIOLOGIE -> List.of("Fellowship: a second sub-specialty", "Your name on the staff list (\"with my experience...\")");
+            case PRAKTIJKHOUDER -> List.of("Fellowship: a second sub-specialty", "Your own patients, finally");
             case DIENSTHOOFD_INTERNE, DIENSTHOOFD_HEELKUNDE, DIENSTHOOFD_ANESTHESIE, DIENSTHOOFD_RADIOLOGIE -> List.of("Your hospital can become a Ziekenhuisnetwerk", "You chair the verplichte stafvergadering");
             case KRINGVOORZITTER -> List.of("Your hospital can become a Ziekenhuisnetwerk", "You decide the kringtarief (in theory)");
             case PROFESSOR_INTERNE -> professorPerks("Grand rounds every Monday at 7:00. Attendance is \"optional\".");

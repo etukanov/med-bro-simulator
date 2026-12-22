@@ -53,7 +53,7 @@ your weapons, armor sets (their potion effects stay) and sub-specialties.
 
 | Rank | Unlocks |
 |---|---|
-| Staflid (any specialist) / Praktijkhouder | second sub-specialty slot |
+| Staflid (any specialist) / Praktijkhouder | Fellowship: a second sub-specialty |
 | Diensthoofd (any specialist) / Kringvoorzitter | your hospital can become a Ziekenhuisnetwerk |
 | Professor (one per branch) | your hospital can become a UZ; a free Lecture Podium; bold tag and the "Prof." title |
 
@@ -359,31 +359,35 @@ get told to take a number.
 
 On reaching **Chirurg**, **Anesthesist**, **Internist**, **Radioloog** or **Huisarts** you
 claim **one** sub-specialty from that class's own list: click it, then *Confirm Selection*, at your Study Desk.
-Staflid / Praktijkhouder and up get a **second slot**. Choices stay with that class: if you retrain, your old pick
+From Staflid / Praktijkhouder you can start a **Fellowship**: a second sub-specialty from the same list (more work, same pay). Choices stay with that class: if you retrain, your old pick
 sleeps until you switch back.
 
 | Class | Sub-specialty | Motto | Effect |
 |---|---|---|---|
-| Chirurg | Algemene heelkunde | "Als je alleen een scalpel hebt…" | +15% melee damage |
-| Chirurg | NKO | "WAT ZEGT U? IK HOOR U NIET!" | monsters within 20 blocks glow |
-| Chirurg | Oftalmologie | "Leest u de onderste regel eens voor?" | permanent night vision |
-| Chirurg | Orthopedie | "Hamer, beitel, klaar." | +1 attack knockback, 40% knockback resistance |
-| Anesthesist | Intensieve zorg | "Alles onder controle. Behalve de monitor." | below 4 hearts: Regeneration II for 5 s (once a minute) |
-| Anesthesist | Pijnkliniek | "Op een schaal van 1 tot 10?" | +3 armor |
-| Anesthesist | Kinderanesthesie | "Tel maar tot tien… één… twee…" | monsters within 5 blocks get Slowness |
+| Chirurg | Algemene heelkunde | "Als je alleen een scalpel hebt…" | +10% melee damage |
+| Chirurg | NKO | "WAT ZEGT U? IK HOOR U NIET!" | monsters within 20 blocks glow; 1 in 10 hits misses you |
+| Chirurg | Oftalmologie | "Leest u de onderste regel eens voor?" | permanent night vision; precision cuts 50% of the time instead of 25% |
+| Chirurg | Orthopedie | "Hamer, beitel, klaar." | charged hits give Slowness I for 2 s; +1 attack knockback, 40% knockback resistance |
+| Anesthesist | Intensieve zorg | "Alles onder controle. Behalve de monitor." | below 4 hearts: Regeneration II for 8 s (once a minute) |
+| Anesthesist | Pijnkliniek | "Op een schaal van 1 tot 10?" | 10% less damage taken |
+| Anesthesist | Kinderanesthesie | "Tel maar tot tien… één… twee…" | monsters and enemy players within 5 blocks get Slowness |
 | Anesthesist | Locoregionale anesthesie | "Niet bewegen. Oei. Nog een keer." | +0.5 block melee reach |
 | Internist | Cardiologie | "Een hart van goud (en een reserve)." | +2 hearts |
-| Internist | Gastro-enterologie | "Scopie van boven of van onder?" | every meal gives Regeneration II for 5 s; immune to Hunger and Nausea |
-| Internist | Nefrologie | "Het filter van de dienst." | immune to Wither |
-| Internist | Pneumologie | "Diep inademen… en weer uit." | permanent water breathing |
-| Radioloog | Interventionele radiologie | "Even een klein prikje in de lies." | +15% attack speed |
-| Radioloog | Neuroradiologie | "Ik zie iets… maar het is waarschijnlijk niets." | other players within 24 blocks glow |
-| Radioloog | Echografie | "Even koud gelletje, sorry." | immune to Slowness and Mining Fatigue |
+| Internist | Gastro-enterologie | "Scopie van boven of van onder?" | every meal gives Regeneration II for 8 s; immune to Hunger and Nausea |
+| Internist | Nefrologie | "Het filter van de dienst." | bad effects last half as long; immune to Wither |
+| Internist | Pneumologie | "Diep inademen… en weer uit." | +10% movement speed; permanent water breathing |
+| Radioloog | Interventionele radiologie | "Even een klein prikje in de lies." | instruments (beams too) recharge 10% faster; +15% attack speed |
+| Radioloog | Neuroradiologie | "Ik zie iets… maar het is waarschijnlijk niets." | monsters and players within 24 blocks glow; +8% damage to glowing targets |
+| Radioloog | Echografie | "Even koud gelletje, sorry." | immune to Slowness and Mining Fatigue; 5% less damage taken |
 | Radioloog | Nucleaire geneeskunde | "Vandaag even geen baby's knuffelen." | whoever hits you within 5 blocks glows and gets Slowness II for 3 s (once every 6 s) |
 | Huisarts | Sportgeneeskunde | "Even rekken voor we beginnen." | +15% movement speed |
-| Huisarts | Tropische geneeskunde | "Malariapil niet vergeten!" | immune to Poison, permanent fire resistance |
-| Huisarts | Stagemeester | "Doe jij het maar eens." | +20% study XP |
-| Huisarts | Huisbezoek | "De koffie staat al klaar, dokter." | heal half a heart every 8 seconds |
+| Huisarts | Tropische geneeskunde | "Malariapil niet vergeten!" | immune to Poison and Infection, permanent fire resistance; 10% less damage from monsters |
+| Huisarts | Stagemeester | "Doe jij het maar eens." | +20% study XP; +10% ereloonsupplement |
+| Huisarts | Huisbezoek | "De koffie staat al klaar, dokter." | heal half a heart every 6 seconds |
+
+**How they are balanced:** a combat perk is worth roughly 10-15% in a fight, or a little less when it also has a utility
+side. Mind the armor: against a full tier 5 set, +15% damage really dealt about 20% more and +3 armor blocked 23-38% of
+what got through, which is why those two went down after 1.0.0. The "less damage" and "+8%" perks count before armor.
 
 ## Study Desk (your career XP)
 
