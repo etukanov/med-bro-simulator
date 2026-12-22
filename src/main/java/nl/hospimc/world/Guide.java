@@ -38,8 +38,8 @@ public final class Guide {
             new Object[]{"Rooms", 58},
             new Object[]{"Storage, euros", 64},
             new Object[]{"Calls", 72},
-            new Object[]{"The world", 80},
-            new Object[]{"Commands", 86}
+            new Object[]{"The world", 82},
+            new Object[]{"Commands", 88}
     };
 
     private static final String[][] PAGES = {
@@ -116,6 +116,8 @@ public final class Guide {
             new String[]{"Calls (cont.)", "2. Follow the smoke, kill patients, then the **mini-boss**. More colleagues, more patients.\n3. Carry the loot **home** and step inside to extract."},
             new String[]{"Helpers", "With 1 or 2 of you? Hire one each at the **Spoedbord**, for one call.\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
             new String[]{"Helpers (cont.)", "They die: euros gone. A third colleague joins: euros back."},
+            new String[]{"MUG", "Took a call? Call the **MUG** at the **Spoedbord**: €25 for the whole team, **Code Zwart** €100. After 10 s it drops everyone nearby just outside the zone. Sneak to stay."},
+            new String[]{"MUG (cont.)", "No Nether or End, no ride back.\n**Helipad III**: one free flight a day."},
             new String[]{"Call loot", "**Ereloonnota**: euros, filed when you're home.\n**Casusverslag**: study for 40 XP.\nDie and the loot stays on the ground. Ambulance chasers hunt you on the way back."},
             new String[]{"Triage", "**Groen**: anyone\n**Geel**: Student\n**Oranje**: Co-assistent\n**Rood**: tier 4\n**Code Zwart**: a real structure, a tier 5 online.\nOranje needs **Emergency II**, Rood and Code Zwart **III**."},
             new String[]{"Burnout", "Every call adds burnout. At **45 / 70 / 90** you get a bit slower and weaker.\nIt fades by itself between calls; sleep or the **PAAZ** couch clears it."},
