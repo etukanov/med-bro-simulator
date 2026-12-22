@@ -30,5 +30,6 @@ public class ShieldItem extends Item {
         out.accept(GearTier.of(this).line());
         out.accept(Component.literal(joke).withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY));
         out.accept(Component.literal("Hold right-click: " + blocks).withStyle(ChatFormatting.AQUA));
+        GearTier.durabilityLine(stack, out);
     }
 }

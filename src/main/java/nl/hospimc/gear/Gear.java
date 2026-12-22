@@ -300,6 +300,16 @@ public final class Gear {
      * Legendary only drops at level 4 (structure calls).
      */
     public static Item rollTrinket(RandomSource r, int level) {
+        return rollFrom(ModItems.TRINKETS, rollTier(r, level), r);
+    }
+
+    /** A random armor piece that belongs to no set, with the same odds per tier (there are no Legendary ones, so those become Epic). */
+    public static Item rollOddArmor(RandomSource r, int level) {
+        GearTier tier = rollTier(r, level);
+        return rollFrom(ModItems.ODD_ARMOR, tier == GearTier.LEGENDARY ? GearTier.EPIC : tier, r);
+    }
+
+    private static GearTier rollTier(RandomSource r, int level) {
         // weights for Common, Uncommon, Rare, Epic, Legendary
         int[][] w = {
                 {60, 30, 9, 1, 0},
@@ -311,14 +321,17 @@ public final class Gear {
         int total = 0;
         for (int x : row) total += x;
         int pick = r.nextInt(total);
-        GearTier tier = GearTier.COMMON;
         for (int i = 0; i < row.length; i++) {
-            if (pick < row[i]) { tier = GearTier.values()[i]; break; }
+            if (pick < row[i]) return GearTier.values()[i];
             pick -= row[i];
         }
+        return GearTier.COMMON;
+    }
+
+    private static Item rollFrom(List<? extends Item> all, GearTier tier, RandomSource r) {
         List<Item> pool = new ArrayList<>();
-        for (TrinketItem t : ModItems.TRINKETS) if (GearTier.of(t) == tier) pool.add(t);
-        if (pool.isEmpty()) pool.addAll(ModItems.TRINKETS);
+        for (Item i : all) if (GearTier.of(i) == tier) pool.add(i);
+        if (pool.isEmpty()) pool.addAll(all);
         return pool.get(r.nextInt(pool.size()));
     }
 }

@@ -103,6 +103,9 @@ public final class ArmorSets {
         }
     }
 
+    /** The Covid suit keeps every infection out. */
+    public static boolean wearsCovidSuit(net.minecraft.world.entity.LivingEntity e) { return e.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.COVID_SUIT); }
+
     /** Badge + White Coat + Hospital Clogs: +10% study XP. */
     public static boolean wearsCoatSet(ServerPlayer p) {
         return p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.NAME_BADGE) && p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.WHITE_COAT)
@@ -127,6 +130,7 @@ public final class ArmorSets {
                 p.removeEffect(ModEffects.BLEEDING);
                 p.removeEffect(ModEffects.INFECTION);
             }
+            if (wearsCovidSuit(p)) p.removeEffect(ModEffects.INFECTION);
             if (wearsAll(p, huisarts())) {
                 buff(p, MobEffects.SPEED, 1);
                 buff(p, MobEffects.JUMP_BOOST, 0);

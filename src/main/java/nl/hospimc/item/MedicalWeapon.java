@@ -81,6 +81,7 @@ public abstract class MedicalWeapon extends Item {
             if (ability(sl, sp, stack)) {
                 int cd = cooldownTicks(sp, stack, sneaking);
                 if (cd > 0) sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? cd * 3 / 4 : cd);
+                stack.hurtAndBreak(1, sp, hand);   // melee hits wear it too, through the WEAPON component
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.FAIL;
@@ -99,5 +100,6 @@ public abstract class MedicalWeapon extends Item {
         out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
         if (hitText != null) out.accept(Component.literal("On hit: " + hitText).withStyle(ChatFormatting.GRAY));
         if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
+        GearTier.durabilityLine(stack, out);
     }
 }
