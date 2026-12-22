@@ -331,6 +331,9 @@ public final class Career {
                 .append(Component.literal(String.valueOf(d.xp())).withStyle(ChatFormatting.GREEN))
                 .append(Component.literal("   Kills: " + d.kills() + "   Deaths: " + d.deaths()).withStyle(ChatFormatting.DARK_GRAY)));
         p.sendSystemMessage(Wallet.balanceLine(p));
+        if (nl.hospimc.Config.get().burnoutEnabled)
+            p.sendSystemMessage(Component.literal("Burnout: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(nl.hospimc.world.Burnout.statusText(p)).withStyle(ChatFormatting.DARK_PURPLE)));
         Phd.PhdData phd = Phd.get(p);
         p.sendSystemMessage(Component.literal("PhD: ").withStyle(ChatFormatting.GRAY).append(Component.literal(
                 phd.stage() >= 2 ? "Dr. (done)" : phd.stage() == 1 ? "enrolled, papers " + phd.papers() + "/" + Phd.PAPERS_NEEDED + " (PhD salary: trade-ins -" + Phd.SALARY_CUT_PCT + "%)"

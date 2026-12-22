@@ -87,10 +87,14 @@ public class RoomBlock extends Block implements EntityBlock {
         } else if (!Claims.isMember(p, owner)) {
             p.sendOverlayMessage(Component.literal("This isn't your hospital.").withStyle(ChatFormatting.RED));
         } else {
-            p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new RoomMenu(id, inv, p, owner, room, pos, this),
-                    Component.literal(room.displayName)));
+            openMenu(p, owner, pos);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    public void openMenu(ServerPlayer p, UUID owner, BlockPos pos) {
+        p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new RoomMenu(id, inv, p, owner, room, pos, this),
+                Component.literal(room.displayName)));
     }
 
     /** Remembers which hospital it switched on, to switch it off again when broken or moved. */

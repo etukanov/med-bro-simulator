@@ -54,6 +54,8 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
+        Burnout.init();
+        nl.hospimc.world.Paaz.init();
         nl.hospimc.map.MapSync.init();
         nl.hospimc.world.Leftovers.init();
         PvpRules.init();
@@ -80,6 +82,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Shop.clear();
             nl.hospimc.world.Hospital.clear();
             Burnout.clear();
+            nl.hospimc.world.Paaz.clear();
             nl.hospimc.career.SubSpecialty.clear();
             nl.hospimc.gear.Gear.clear();
             nl.hospimc.item.ClassKit.clear();
@@ -101,6 +104,7 @@ public class HospiMC implements ModInitializer {
             Claims.tick(server);
             nl.hospimc.world.ClockIn.tick(server);
             Burnout.tick(server);
+            nl.hospimc.world.Paaz.tick(server);
             nl.hospimc.world.NightShift.tick(server);
             nl.hospimc.world.Exams.tick(server);
             nl.hospimc.world.Patients.tick(server);
