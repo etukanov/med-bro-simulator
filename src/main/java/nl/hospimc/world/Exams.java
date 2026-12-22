@@ -28,6 +28,9 @@ import java.util.UUID;
 public final class Exams {
     public static final String TAG = "hospimc_examiner";
 
+    /** Examiners and the helpers they call in. */
+    public static boolean isExaminer(net.minecraft.world.entity.Entity e) { return e.entityTags().stream().anyMatch(t -> t.startsWith(TAG)); }
+
     /** What a fight is for: a rank exam, or the PhD's Reviewer 2 and defense jury. */
     public enum Kind { RANK, REVIEWER_2, JURY }
 

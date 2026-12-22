@@ -38,8 +38,8 @@ public final class Guide {
             new Object[]{"Rooms", 58},
             new Object[]{"Storage, euros", 64},
             new Object[]{"Calls", 70},
-            new Object[]{"The world", 76},
-            new Object[]{"Commands", 82}
+            new Object[]{"The world", 78},
+            new Object[]{"Commands", 84}
     };
 
     private static final String[][] PAGES = {
@@ -112,6 +112,8 @@ public final class Guide {
             new String[]{"Bijscholing", "Lecture Hall **II+**: right-click the podium, pick your mod gear and a course. Costs euros + Minecraft XP levels. The only way to enchant mod gear."},
             new String[]{"Calls", "Craft a **Spoedbord**, place it in your hospital, right-click it.\n1. Pick a call; colleagues within 16 blocks come."},
             new String[]{"Calls (cont.)", "2. Follow the smoke, kill patients, then the **mini-boss**. More colleagues, more patients.\n3. Carry the loot **home** and step inside to extract."},
+            new String[]{"Helpers", "With 1 or 2 of you? Hire one each at the **Spoedbord**, for one call.\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
+            new String[]{"Helpers (cont.)", "They die: euros gone. A third colleague joins: euros back."},
             new String[]{"Call loot", "**Ereloonnota**: euros, filed when you're home.\n**Casusverslag**: study for 40 XP.\nDie and the loot stays on the ground. Ambulance chasers hunt you on the way back."},
             new String[]{"Triage", "**Groen**: anyone\n**Geel**: Student\n**Oranje**: Co-assistent\n**Rood**: tier 4\n**Code Zwart**: a real structure, a tier 5 online.\nOranje needs **Emergency II**, Rood and Code Zwart **III**."},
             new String[]{"Burnout", "Every call adds burnout. At **45 / 70 / 90** you get a bit slower and weaker.\nIt fades by itself between calls; sleep or the **PAAZ** couch clears it."},

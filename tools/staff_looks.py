@@ -247,6 +247,58 @@ def receptionist(name, patrick):
     s.save(name)
 
 
+# ── hired helpers on a call (helper/HelperType) ──
+
+def co_assistent():
+    """A white coat two sizes too big, a student's hoodie under it, bags under the eyes and a badge that says nobody."""
+    s = Skin(20)
+    s.person('f0cdb0', 'e0b594', '8a5a2c', '4f7f4a')
+    s.rect('head', 'front', 1, 6, 2, 1, 'c9a0a0', 2); s.rect('head', 'front', 5, 6, 2, 1, 'c9a0a0', 2)
+    s.clothes('d9552b', 'a83d1c', '3d5578', 'f2f2f0')
+    s.hair('8a5a2c', 3, 6, 7); s.art('hair', 'front', 0, 3, ['h.hh..hh', '...h...h'], {'h': '8a5a2c'}); s.art('hair', 'top', 2, 2, ['.dd.', 'd..d'], {'d': '6b441f'})
+    s.art('body', 'front', 2, 0, ['d..d', 'w..w', 'w..w', 'w...'], {'d': 'a83d1c', 'w': 'f4f4f0'})                 # hoodie strings
+    s.coat('f6f7f8', 'c6ccd3', 19)
+    s.art('coat', 'front', 0, 9, ['b', 'b'], {'b': '2a5fb0'}); s.art('coat', 'front', 1, 9, ['r'], {'r': 'c2202c'})   # too many pens
+    s.stethoscope()
+    s.badge('e8b923')
+    s.save('co_assistent')
+
+
+def verpleegkundige():
+    """Light blue tunic, white trousers and clogs, a watch pinned to the chest and no patience left."""
+    s = Skin(21)
+    s.person('a06c4a', '8c5b3c', '20150f', '3a2414', '8f3f3a')
+    s.rect('head', 'front', 1, 4, 2, 1, '20150f', 0); s.rect('head', 'front', 5, 4, 2, 1, '20150f', 0)
+    s.clothes('7cc3e0', '4f98b8', 'f2f4f6', 'ffffff', 5, True, 'a06c4a')
+    s.hair('20150f', 2, 6, 7); s.fill('bun', '20150f')
+    s.fill('body', 'f2f4f6', SIDES, 10, 1)
+    s.art('body', 'front', 1, 3, ['s.', 'w.', 'w.'], {'s': 'b8c0c8', 'w': 'fdfdf6'})                                 # fob watch
+    s.art('body', 'front', 5, 4, ['r.b', 'ddd'], {'r': 'c2202c', 'b': '2a5fb0', 'd': '4f98b8'})
+    s.art('body', 'back', 2, 3, ['.ww.', 'wwww', '.ww.'], {'w': 'f2f4f6'})
+    s.gloves('b9a6e8')
+    s.save('verpleegkundige')
+
+
+def ambulancier():
+    """Belgian ambulance yellow with red and reflective bands, a red cap and the build of someone who carries stretchers."""
+    s = Skin(22)
+    s.person('d8a582', 'c69070', '5a3a22', '4a6a8a')
+    s.rect('head', 'front', 0, 8, 8, 2, 'a98063', 5); s.rect('head', 'front', 2, 9, 4, 1, '84594a', 2)
+    s.clothes('f0d420', 'c4a910', '1f2a4a', '17181c')
+    s.hair('5a3a22', 0, 5, 6); s.fill('hair', None, ('top',))
+    s.fill('cap', 'c2202c', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', '8f161f', 2); s.rect('cap', 'front', 3, 0, 3, 2, 'f4f4f4', 0)
+    s.coat('f0d420', 'c4a910', 14)
+    for y, c in ((5, 'c2202c'), (6, 'dfe5ea'), (7, 'c2202c'), (11, 'dfe5ea')):
+        s.fill('coat', c, SIDES, y, 1); s.rect('coat', 'front', 3, y, 2, 1, None)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, 'c2202c', SIDES, 5, 1); s.fill(a, 'dfe5ea', SIDES, 6, 1)
+    for l in ('r_leg', 'l_leg'): s.fill(l, 'dfe5ea', SIDES, 6, 1); s.fill(l, 'f0d420', SIDES, 7, 1)
+    s.art('coat', 'back', 1, 0, ['..bb..', 'b.bb.b', '.bbbb.', 'b.bb.b', '..bb..'], {'b': '2a5fb0'})                # star of life
+    s.fill('phone', '23262b', noise=2)
+    s.gloves('2b3a8a')
+    s.save('ambulancier')
+
+
 if __name__ == '__main__':
+    co_assistent(); verpleegkundige(); ambulancier()
     spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
     receptionist('receptionist', False); receptionist('receptionist_patrick', True)
