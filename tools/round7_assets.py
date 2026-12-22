@@ -30,7 +30,7 @@ d.rectangle([4,4,5,11],fill=(240,240,240)); d.rectangle([10,4,11,11],fill=(240,2
 s=img(); noisefill(s,(60,62,66),6); frame(s,(40,40,44)); d=ImageDraw.Draw(s)
 for x in range(0,16,4): d.rectangle([x,0,x+1,2],fill=(230,200,40))
 d.rectangle([6,6,9,9],fill=(220,40,40)); d.point([(7,7)],fill=(255,200,200)); s.save(T+'helipad_beacon_side.png')
-names={'mri_scanner':'MRI Scanner (Radiology)','lecture_podium':'Lecture Podium (Lecture Hall)','helipad_beacon':'Helipad Beacon (Helipad)'}
+names={'mri_scanner':'MRI Scanner (Radiology Dept.)','lecture_podium':'Lecture Podium (Lecture Hall)','helipad_beacon':'Helipad Beacon (Helipad)'}
 for n in names:
     w(f'{A}/blockstates/{n}.json',{"variants":{"":{"model":f"hospimc:block/{n}"}}})
     w(f'{A}/models/block/{n}.json',{"parent":"minecraft:block/cube_column","textures":{"end":f"hospimc:block/{n}_top","side":f"hospimc:block/{n}_side"}})

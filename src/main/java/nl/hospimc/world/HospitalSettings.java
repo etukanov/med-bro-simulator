@@ -25,7 +25,8 @@ public final class HospitalSettings {
         HIT_COLLEAGUES("Hitting colleagues", "Colleagues can hit each other now. HR has left the building.", "Colleagues can't hit each other any more."),
         ARCHIVE_MANAGERS("Archiefkast", "The Archiefkast is now for managers and the Hoofdgeneesheer only.", "Everyone can use the Archiefkast again."),
         CALLS_MANAGERS("Taking calls", "Only managers and the Hoofdgeneesheer can take calls now.", "Everyone can take calls again."),
-        INTRUDER_ALERT("Intruder alert", "Intruder alert is on: you get a message when an outsider walks in.", "Intruder alert is off.");
+        INTRUDER_ALERT("Intruder alert", "Intruder alert is on: you get a message when an outsider walks in.", "Intruder alert is off."),
+        RADIOLOGY_GLOW_ONLY("Visitor effects", "Your rooms no longer slow and weaken visitors. They still glow.", "Your rooms slow visitors (Waiting Room II) and weaken them (Radiology Dept. III) again.");
 
         public final String displayName, on, off;
 
