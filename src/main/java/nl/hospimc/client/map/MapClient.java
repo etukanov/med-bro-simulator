@@ -82,4 +82,12 @@ public class MapClient implements ClientModInitializer {
     public static ScreenRectangle minimapBounds(int guiWidth, int guiHeight) {
         return MinimapHud.bounds(Minecraft.getInstance(), guiWidth, guiHeight);
     }
+
+    /** What is already on the HUD for a panel to stay clear of: boss bars, vanilla's effect icons (if shown) and the minimap. */
+    public static List<ScreenRectangle> hudObstacles(int guiWidth, int guiHeight) {
+        List<ScreenRectangle> out = MinimapHud.obstacles(Minecraft.getInstance(), guiWidth, guiHeight);
+        ScreenRectangle map = minimapBounds(guiWidth, guiHeight);
+        if (map.width() > 0) out.add(map);
+        return out;
+    }
 }
