@@ -112,6 +112,7 @@ public final class Receptionist {
         v.setPermanentlyInvulnerable(true);
         v.setPersistenceRequired();
         v.setCustomName(Component.literal("💁 " + v.getCustomName().getString()).withStyle(ChatFormatting.AQUA));
+        StaffLook.apply(v);
         v.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, net.minecraft.world.phys.Vec3.atCenterOf(desk));
     }
 

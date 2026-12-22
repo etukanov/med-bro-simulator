@@ -92,7 +92,7 @@ public final class OnCall {
         if (!(p.level() instanceof ServerLevel pl) || pl != level || p.isSpectator() || p.isCreative()) return;
 
         UUID h = Claims.hospitalOf(p);
-        if (Hospital.hasStaff(h, Hospital.Staff.PARAMEDIC)) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 0, true, false, true));
+        if (Rooms.working(h, Rooms.Room.EMERGENCY) >= 2) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 0, true, false, true));
 
         // Every monster within 32 blocks comes for the doctor on call.
         List<Monster> near = level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(32), Monster::isAlive);

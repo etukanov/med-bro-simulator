@@ -86,16 +86,16 @@ public final class Rooms {
             if (level <= 1) return perk;
             boolean three = level >= 3;
             return switch (this) {
-                case PHARMACY -> three ? "every 5 minutes: 4 bandages, 2 pill strips and an adrenaline shot (the pharmacist found the good cabinet)"
-                        : "every 5 minutes: 4 bandages + 2 pill strips";
-                case WAITING_ROOM -> three ? "+12 blocks of base radius (a waiting room so big people forget why they came)" : "+8 blocks of base radius";
-                case CAFETERIA -> three ? "every 5 minutes: 6 coffees, and the coffee is actually hot" : "every 5 minutes: 4 coffees";
-                case LAB -> three ? "+60% XP when studying; the Klinisch bioloog adds double lab results to every extracted call"
-                        : "+40% XP when studying; a Klinisch bioloog moves in: blood samples into Casusverslagen, lab results on every extracted call";
+                case PHARMACY -> three ? "every 5 minutes: 4 bandages, 2 pill strips and an adrenaline shot (the Apotheker found the good cabinet)"
+                        : "an Apotheker moves in: members within 6 blocks get Regeneration II; every 5 minutes: 4 bandages + 2 pill strips";
+                case WAITING_ROOM -> three ? "+12 blocks of base radius (a waiting room so big people forget why they came)" : "+8 blocks of base radius; intruders have to take a number first: Slowness I";
+                case CAFETERIA -> three ? "every 5 minutes: 8 coffees, and the coffee is actually hot" : "every 5 minutes: 6 coffees";
+                case LAB -> three ? "+70% XP when studying; the Klinisch bioloog adds double lab results to every extracted call"
+                        : "+50% XP when studying; a Klinisch bioloog moves in: blood samples into Casusverslagen, lab results on every extracted call";
                 case ICU -> three ? "ICU respawn with regeneration III, full absorption and resistance II: you wake up better than before"
                         : "ICU respawn lasts twice as long";
                 case EMERGENCY -> three ? "Spoedarts hands out Rood calls and Code Zwart structure calls"
-                        : "a Spoedarts takes post at your Spoedbord: calls with modifiers and Oranje calls (Rood and Code Zwart need level III)";
+                        : "a Spoedarts takes post at your Spoedbord: calls with modifiers and Oranje calls (Rood and Code Zwart need level III); Regeneration I for your member with wachtdienst";
                 case OPERATING_ROOM -> three ? "regeneration III for everyone in your base (the surgeons finally washed their hands)"
                         : "regeneration II and resistance I for everyone in your base";
                 case FACTURATIE -> three ? "16 purchases per in-game day (the accountant discovered overtime)" : "12 purchases per in-game day";
@@ -434,7 +434,7 @@ public final class Rooms {
                 if (ph >= 3) deliver(owner, new ItemStack(ModItems.ADRENALINE, 1));
             }
             int caf = working(owner, Room.CAFETERIA);
-            if (caf > 0) deliver(owner, new ItemStack(ModItems.COFFEE, 2 * caf + (Hospital.hasStaff(owner, Hospital.Staff.BARISTA) ? 2 : 0)));
+            if (caf > 0) deliver(owner, new ItemStack(ModItems.COFFEE, 2 * caf + (caf >= 2 ? 2 : 0)));
         }
     }
 }
