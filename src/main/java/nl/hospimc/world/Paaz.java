@@ -13,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
+import nl.hospimc.Config;
 import nl.hospimc.HospiMC;
 import nl.hospimc.block.PaazCouchBlock;
 import nl.hospimc.career.Wallet;
@@ -63,8 +65,11 @@ public final class Paaz {
         public Item icon() { return icon.get(); }
     }
 
-    /** Game time until which the current diagnosis lasts. Not kept on death, just like the buff itself. */
-    public static final AttachmentType<Long> DIAGNOSED_UNTIL = AttachmentRegistry.create(HospiMC.id("diagnosed_until"), b -> b.persistent(Codec.LONG));
+    /**
+     * Until when the current diagnosis lasts, in the player's own play time: like the buff itself, it stands still while
+     * they're offline. Not kept on death, just like the buff.
+     */
+    public static final AttachmentType<Long> DIAGNOSED_UNTIL = AttachmentRegistry.create(HospiMC.id("diagnosed_until_playtime"), b -> b.persistent(Codec.LONG));
 
     /** Who is on a couch, and since when (game time). */
     private static final Map<UUID, Long> LYING = new HashMap<>();
@@ -96,6 +101,7 @@ public final class Paaz {
     /** Why p can't lie down on this couch now, or null. */
     public static String couchBlocker(ServerPlayer p, UUID owner, BlockPos pos) {
         if (Rooms.working(owner, Rooms.Room.PAAZ) < 1) return "The PAAZ isn't working yet: check what the couch needs nearby.";
+        if (!Config.get().burnoutEnabled) return "Burnout is switched off on this server. Nothing to cry about.";
         if (Burnout.get(p) <= 0) return "You have no burnout. Come back after a few calls.";
         if (p.isPassenger() || p.isSleeping()) return "Get up first.";
         for (ServerPlayer o : p.level().players()) if (o != p && o.getSleepingPos().filter(pos::equals).isPresent()) return o.getPlainTextName() + " is already crying on this couch.";
@@ -137,9 +143,11 @@ public final class Paaz {
 
     // ── levels II and III: the sessions ──
 
+    private static long playTime(ServerPlayer p) { return p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)); }
+
     private static long ticksLeft(ServerPlayer p) {
         Long until = p.getAttached(DIAGNOSED_UNTIL);
-        return until == null ? 0 : Math.max(0, until - p.level().getServer().overworld().getGameTime());
+        return until == null ? 0 : Math.max(0, until - playTime(p));
     }
 
     /** Why p can't have a session now, or null. choice: they want to pick the diagnosis themselves. */
@@ -164,7 +172,7 @@ public final class Paaz {
         Diagnosis d = wanted != null ? wanted : Diagnosis.values()[p.getRandom().nextInt(Diagnosis.values().length)];
         int ticks = MINUTES * 60 * 20;
         p.addEffect(new MobEffectInstance(d.buff.get(), ticks, 0, false, false, true));
-        p.setAttached(DIAGNOSED_UNTIL, p.level().getServer().overworld().getGameTime() + ticks);
+        p.setAttached(DIAGNOSED_UNTIL, playTime(p) + ticks);
         p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 0.8f);
         psychiater(p, "\"En hoe voelt u zich daarbij?\"");
         p.sendSystemMessage(Component.literal("📋 " + (wanted != null ? "Second opinion" : "Diagnosis") + ": " + d.displayName).withStyle(ChatFormatting.LIGHT_PURPLE)
