@@ -53,6 +53,8 @@ public final class ClassKit {
     private static final ThreadLocal<Boolean> BONUS_HIT = ThreadLocal.withInitial(() -> false);
 
     public static final String DART_TAG = "hospimc_dart";
+    /** Which weapon threw the dart, for its onDartHit: the item shown in flight can be a pill or a cup of coffee. */
+    private static final String DART_WEAPON_TAG = "hospimc_dart_weapon";
 
     public static void init() {
         AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
@@ -73,7 +75,9 @@ public final class ClassKit {
             if (!(source.getEntity() instanceof ServerPlayer shooter) || !mayHurt(shooter, victim)) return false;
             float dmg = Float.parseFloat(tag.substring(DART_TAG.length() + 1));
             bonusDamage(sl, shooter, victim, dmg);
-            if (proj instanceof Snowball sb && sb.getItem().getItem() instanceof MedicalWeapon w) w.onDartHit(sl, shooter, victim);
+            String by = proj.entityTags().stream().filter(t -> t.startsWith(DART_WEAPON_TAG + ":")).findFirst().orElse(null);
+            if (by != null && net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.hospimc.HospiMC.id(by.substring(DART_WEAPON_TAG.length() + 1)))
+                    instanceof MedicalWeapon w) w.onDartHit(sl, shooter, victim);
             sl.sendParticles(ParticleTypes.CRIT, victim.getX(), victim.getY() + 1, victim.getZ(), 6, 0.2, 0.3, 0.2, 0.1);
             return false;
         });
@@ -211,10 +215,14 @@ public final class ClassKit {
                 .withStyle(nowRanged ? ChatFormatting.AQUA : ChatFormatting.GOLD));
     }
 
-    /** Throws a dart that shows {@code look} and deals {@code damage} on impact. */
-    static void dart(ServerLevel level, ServerPlayer p, ItemStack look, float damage, float speed) {
+    /**
+     * Throws a dart from {@code weapon} that shows {@code look} and deals {@code damage} on impact. {@code look} must be in the
+     * item tag minecraft:knocks_back_players_even_with_zero_damage, or vanilla drops the hit when the target is a player.
+     */
+    static void dart(ServerLevel level, ServerPlayer p, ItemStack weapon, ItemStack look, float damage, float speed) {
         Snowball dart = new Snowball(level, p, look.copyWithCount(1));
         dart.addTag(DART_TAG + ":" + damage);
+        dart.addTag(DART_WEAPON_TAG + ":" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(weapon.getItem()).getPath());
         dart.shootFromRotation(p, p.getXRot(), p.getYRot(), 0f, speed, 0.5f);
         level.addFreshEntity(dart);
         level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.6f, 1.8f);
