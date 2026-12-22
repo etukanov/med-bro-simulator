@@ -200,8 +200,8 @@ public final class ClassKit {
     static void switchStance(ServerPlayer p, ItemStack stack) {
         boolean nowRanged = !ranged(stack);
         CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putBoolean("hospimc_ranged", nowRanged));
-        if (nowRanged) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        else stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+        // Always set, so an enchanted weapon doesn't glint in melee stance
+        stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, nowRanged);
         p.level().playSound(null, p.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
         p.sendOverlayMessage(Component.literal(nowRanged ? "🎯 Ranged stance: right-click to throw" : "⚔ Melee stance")
                 .withStyle(nowRanged ? ChatFormatting.AQUA : ChatFormatting.GOLD));

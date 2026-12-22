@@ -103,7 +103,7 @@ public final class Career {
     }
 
     /**
-     * Turns raw XP (from items on a study desk) into career XP, with the Lab (+25%) and
+     * Turns raw XP (from items on a study desk) into career XP, with the Lab (+25%), Lecture Hall (+10%) and
      * White Coat set (+10%) bonuses. Returns XP gained.
      */
     public static int study(ServerPlayer p, int raw) {
@@ -111,6 +111,7 @@ public final class Career {
         java.util.UUID hospital = Claims.hospitalOf(p);
         int pct = 100;
         pct += switch (nl.hospimc.world.Rooms.working(hospital, nl.hospimc.world.Rooms.Room.LAB)) { case 1 -> 25; case 2 -> 40; case 3 -> 60; default -> 0; };
+        if (nl.hospimc.world.Rooms.active(hospital, nl.hospimc.world.Rooms.Room.LECTURE_HALL)) pct += 10;
         if (nl.hospimc.world.Hospital.hasStaff(hospital, nl.hospimc.world.Hospital.Staff.LAB_TECHNICIAN)) pct += 10;
         if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.UZ) pct += 10;
         else if (hospital != null && nl.hospimc.world.Hospital.tier(hospital) == nl.hospimc.world.Hospital.Tier.ZIEKENHUISNETWERK) pct += 5;
