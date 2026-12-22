@@ -104,6 +104,16 @@ public final class Dossier {
                         new PanelData.Button((closeAfter ? "!" : "") + "yes:" + token, t("✔ " + yesLabel), true, List.of())), false));
     }
 
+    /** Can this player's game show the pop-up of {@link #ask}? */
+    public static boolean canAsk(ServerPlayer p) { return ServerPlayNetworking.canSend(p, PanelData.TYPE); }
+
+    /** Closes whatever menu p has open and forgets which page it was on, because what it showed is gone. */
+    public static void close(ServerPlayer p) {
+        SESSIONS.remove(p.getUUID());
+        PENDING.remove(p.getUUID());
+        p.closeContainer();
+    }
+
     /** The PhD button: enrolling, submitting and defending each get their own question. */
     public static void askPhd(ServerPlayer p, java.util.function.BooleanSupplier stillThere) {
         nl.hospimc.career.Phd.Step step = nl.hospimc.career.Phd.nextStep(p);

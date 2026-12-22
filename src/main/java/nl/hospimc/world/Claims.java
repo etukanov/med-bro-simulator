@@ -164,6 +164,17 @@ public final class Claims {
         setOwner(hospital, owner);
     }
 
+    /** The hospital is gone for good: its desk is nobody's, the area is unprotected and everyone is out of a job. */
+    static void forget(UUID owner) {
+        Map<UUID, GlobalPos> cores = new HashMap<>(all());
+        if (cores.remove(owner) != null) save(cores);
+        Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());
+        if (m.remove(owner) != null) saveMembers(m);
+        Map<UUID, java.util.List<UUID>> managers = new HashMap<>(server.overworld().getAttachedOrElse(MANAGERS, Map.of()));
+        if (managers.remove(owner) != null) server.overworld().setAttached(MANAGERS, Map.copyOf(managers));
+        setOwner(owner, owner);   // drops the entry of a hospital that was handed over
+    }
+
     /** Adds a member to owner's hospital. */
     public static void addMember(UUID owner, UUID member) {
         Map<UUID, java.util.List<UUID>> m = new HashMap<>(memberMap());

@@ -31,7 +31,7 @@ import java.util.List;
  * /medbro hud        toggle the rank bar
  * /medbro menu       Het Dossier (Y key); /medbro hospital ... the hospital menu (U key), invites and members
  (exams: Study Desk menu; upgrades, storage: Reception Desk menu; vaccines: Lab Bench)
- * /medbro admin ...  setrank / addxp / handover / drop / pandemic / nightshift (operators)
+ * /medbro admin ...  setrank / addxp / reset / resethospital / handover / drop / pandemic / nightshift (operators)
  */
 public final class CareerCommand {
     private CareerCommand() {}
@@ -86,6 +86,8 @@ public final class CareerCommand {
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .then(Commands.argument("euros", IntegerArgument.integer())
                                                 .executes(CareerCommand::addEuros))))
+                        .then(ResetCommand.playerNode())
+                        .then(ResetCommand.hospitalNode())
                         .then(Commands.literal("resetsubspecialty")
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(c -> {
