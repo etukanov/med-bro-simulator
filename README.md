@@ -171,7 +171,7 @@ Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second.
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Epic and very rare, 8 damage + information overload, see below) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 12 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
@@ -508,7 +508,7 @@ stays up. Zones aren't locked: rivals can still walk in, attack and loot.
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
-Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron, +20%),
+Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
 Lawyers on Site (more chasers, +75%).
 
@@ -909,10 +909,17 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 ## Boron & Boulpaep 4th edition
 
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
-**Epic** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
-(1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
-"information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 5s cooldown. That is strong, but still less than
-every Legendary weapon. The book stays in your inventory when you throw it, so there is nothing to pick up
+**Legendary** and **cannot be crafted or bought**: it only drops, always one at a time, from:
+
+* call bosses that throw it (Professor Boulpaep, Magere Hein and every Exam Week boss): 10% on Rood and Code Zwart,
+  5% on Oranje, never on Groen or Geel;
+* the best structure chests (1%) and supply crates (1%);
+* hostile mobs killed by a player (1 in 2000).
+
+You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 12 damage to
+the enemy you hit, and "information overload" (nausea 5s, Slowness II 2s, Weakness 3s) for every enemy within 3 blocks of
+them, 8s cooldown. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
+can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy still sells for €1 at the billing counter.
 
 ## Weapon tiers
@@ -924,8 +931,8 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 | ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
 | ★★ Uncommon | Stethoscope, Syringe |
 | ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors |
-| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad, Boron & Boulpaep |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne) |
+| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
 
