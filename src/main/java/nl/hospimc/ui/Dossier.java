@@ -123,7 +123,7 @@ public final class Dossier {
             case PAPER -> ask(p, ModItems.PATIENT_FILE, "You sure you want to submit this paper?", List.of(
                     t("Costs " + nl.hospimc.career.Phd.costText() + " when it gets accepted."),
                     t("Reviewer 2 may want to fight you about it, so bring a weapon.", ChatFormatting.RED)), "Submit", true, yes);
-            case DEFEND -> ask(p, ModItems.CLIPBOARD, "You sure you want to defend your PhD now?", List.of(
+            case DEFEND -> ask(p, Items.WRITABLE_BOOK, "You sure you want to defend your PhD now?", List.of(
                     t("A jury of three attacks you, all at once.", ChatFormatting.RED),
                     t("Fail and you can try again, but if you die you still drop what you carry.")), "Bring it on", true, yes);
             default -> { }
