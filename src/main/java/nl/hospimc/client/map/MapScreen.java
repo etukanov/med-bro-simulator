@@ -148,7 +148,7 @@ public class MapScreen extends Screen {
         settingsY = y1 - 18;
         settingsW = width - PAD - lx - 6;
         g.fill(settingsX, settingsY, settingsX + settingsW, settingsY + SETTINGS_H, overSettings(mx, my) ? 0xFF5C4A3C : 0xFF4A3B30);
-        g.centeredText(font, "Minimap settings", settingsX + settingsW / 2, settingsY + 4, 0xFFF0C24B);
+        g.centeredText(font, "HUD settings", settingsX + settingsW / 2, settingsY + 4, 0xFFF0C24B);
         List<MapMarkers.Marker> list = new ArrayList<>();
         int elsewhere = 0;
         for (MapMarkers.Marker m : MapState.markers) {

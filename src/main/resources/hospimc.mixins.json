@@ -11,9 +11,11 @@
     "PlayerMixin"
   ],
   "client": [
+    "client.AbstractContainerScreenMixin",
     "client.BossHealthOverlayAccessor",
     "client.CreativeModeInventoryScreenMixin",
-    "client.InventoryScreenMixin"
+    "client.InventoryScreenMixin",
+    "client.MinecraftMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
