@@ -725,6 +725,7 @@ public final class Dossier {
             case HELIPAD -> Items.END_ROD;
             case FACTURATIE -> Items.GOLD_INGOT;
             case PATHOLOGY -> Items.BONE_BLOCK;
+            case PAAZ -> ModItems.PAAZ_COUCH;
         };
     }
 

@@ -94,6 +94,15 @@ public final class CareerCommand {
                                             c.getSource().sendSuccess(() -> Component.literal("Sub-specialties of " + target.getPlainTextName() + " forgotten."), true);
                                             return 1;
                                         })))
+                        .then(Commands.literal("burnout")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("amount", IntegerArgument.integer(0, nl.hospimc.world.Burnout.MAX))
+                                                .executes(c -> {
+                                                    var target = EntityArgument.getPlayer(c, "player");
+                                                    nl.hospimc.world.Burnout.set(target, IntegerArgument.getInteger(c, "amount"));
+                                                    c.getSource().sendSuccess(() -> Component.literal("Burnout of " + target.getPlainTextName() + ": " + nl.hospimc.world.Burnout.statusText(target)), true);
+                                                    return 1;
+                                                }))))
                         .then(Commands.literal("pandemic")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.Pandemic.start(c.getSource().getServer()); return 1; }))
                                 .then(Commands.literal("stop").executes(c -> { nl.hospimc.world.Pandemic.stop(c.getSource().getServer()); return 1; })))

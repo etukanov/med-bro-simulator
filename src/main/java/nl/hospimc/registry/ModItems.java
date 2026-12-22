@@ -306,6 +306,7 @@ public final class ModItems {
     public static final Item STUDY_DESK = blockItem(ModBlocks.STUDY_DESK, Rarity.UNCOMMON);
     public static final Item SPOEDBORD = blockItem(ModBlocks.SPOEDBORD, Rarity.UNCOMMON);
     public static final Item AUTOPSY_TABLE = blockItem(ModBlocks.AUTOPSY_TABLE, Rarity.RARE);
+    public static final Item PAAZ_COUCH = blockItem(ModBlocks.PAAZ_COUCH, Rarity.UNCOMMON);
     public static final Item IV_POLE = blockItem(ModBlocks.IV_POLE, Rarity.UNCOMMON);
     public static final Item ARCHIEFKAST = register("archiefkast", p -> new nl.hospimc.item.ArchiveItem(ModBlocks.ARCHIEFKAST, p),
             new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.RARE).stacksTo(1));

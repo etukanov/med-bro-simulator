@@ -54,6 +54,13 @@ public class Config {
     /** Seconds between chances for a villager near each player to fall ill. 0 turns patients off. */
     public int patientIntervalSeconds = 90;
 
+    /** Burnout: every call adds to a meter (0-100); from 45 up you get slower and hit softer. Set to false to turn it off. */
+    public boolean burnoutEnabled = true;
+    /** How much burnout one call adds. */
+    public int burnoutPerCall = 25;
+    /** How much burnout goes away per minute while you're not on a call or wachtdienst. Sleeping clears all of it. */
+    public double burnoutRecoveryPerMinute = 4;
+
     /** No phantoms: the wachtdienst keeps people awake, so they would spawn far too often. */
     public boolean disablePhantoms = true;
 

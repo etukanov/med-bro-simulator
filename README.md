@@ -537,10 +537,12 @@ In the Nether and the End you also have to get the loot back through a portal be
 
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so four at
 most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology:
+**Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so five at
+most; they don't count against the staff cap): the **Spoedarts** (Emergency), the **Dienstdoende radioloog** (Radiology:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
-half their Ereloonnota's and Casusverslagen into the desk storage).
+half their Ereloonnota's and Casusverslagen into the desk storage), and the **Psychiater** (PAAZ: paid sessions, see below).
 
 **Huisbezoek bonus.** House calls are what a huisarts does (Praktijkhouder, Kringvoorzitter and Professor huisartsgeneeskunde too): +30% extraction bonus and +50% chance on
 Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
@@ -557,6 +559,21 @@ it, then stand still for 10 seconds while the ambulance comes; moving or taking 
 your hospital's reception desk and uses up one prescription. It can't skip the extraction risk: not usable on a call,
 not while you carry Ereloonnota's or Casusverslagen, overworld only, and one ride per 10 minutes (kept through
 relogs and death).
+
+## Burnout
+
+Too many calls in a row wear you out. Every call you show up for adds **25** to your burnout meter (0–100).
+It goes down by itself, **4 per minute**, as long as you're not on a call or wachtdienst, so a normal break between
+calls is enough. A night's sleep or the couch of the **PAAZ** (see *Your hospital*) clears it completely. Dying doesn't.
+
+| Meter | Effect |
+|---|---|
+| 45 | Burnout I: 4% slower, 5% less melee damage |
+| 70 | Burnout II: 8% slower, 10% less melee damage |
+| 90 | Burnout III: 12% slower, 15% less melee damage |
+
+`/medbro` shows your meter. Config: `burnoutEnabled` (default `true`), `burnoutPerCall` (25) and
+`burnoutRecoveryPerMinute` (4). Operators: `/medbro admin burnout <player> <0-100>`.
 
 ## Night shift
 
@@ -596,7 +613,7 @@ result to pay **€150** from your wallet. The tier is
 always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 
 **Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
-(click it to rename), seven rooms and the tier upgrade. The second row has four more rooms, Security,
+(click it to rename), seven rooms and the tier upgrade. The second row has six more rooms, Security,
 the staff overview and the *Show base border* button. The 36 slots below are **shared storage** that every
 member sees; everything is paid from there. It only takes **hospital-upgrade items** (whatever a tier, room, room
 level, staff member or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
@@ -616,7 +633,7 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 | Tier | Cost (euros from the clicker + items from storage) | Needs a member of | Base size | Staff | Unlocks |
 |---|---|---|---|---|---|
 | Praktijk | — | — | 25×25 | 2 | Pharmacy, Waiting Room |
-| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department; level II of Praktijk rooms |
+| Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | 3 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ; level II of Praktijk rooms |
 | Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | 5 | ICU, Operating Room, Radiology, Pathology |
 | Ziekenhuisnetwerk | €9.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | 7 | Lecture Hall, Helipad, +5% study XP |
 | UZ | €20.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | 9 | +10% study XP for all members; the top tier |
@@ -653,6 +670,7 @@ The one who clicks pays the **euros**; the items (the room's build cost ×2 for 
 | Lecture Hall | examiner −35% health | examiner −45% health |
 | Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
+| PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
 
 A raider who kills the owner in their base knocks one room down a level (a level I room is lost, as before).
 
@@ -677,6 +695,12 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Lecture Hall | Waiting Room | Ziekenhuisnetwerk | 10 Textbooks, 16 ECTS, 4 Patient Files | Lecture Podium | 8 stairs, 1 lectern | exams taken in your base: the examiner starts with 25% less health |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
+| PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
+
+**The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
+Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
+*Chronisch slaaptekort* (Night Vision), *Olifantenhuid* (Absorption I: 2 extra hearts until they're gone) and
+*Hoogmoedswaanzin* (Jump Boost I).
 
 ### Euros, klevertjes and the ereloonsupplement
 
