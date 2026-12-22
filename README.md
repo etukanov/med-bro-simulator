@@ -386,6 +386,7 @@ sleeps until you switch back.
 | Anesthesist | Intensieve zorg | "Alles onder controle. Behalve de monitor." | below 4 hearts: Regeneration II for 5 s (once a minute) |
 | Anesthesist | Pijnkliniek | "Op een schaal van 1 tot 10?" | +3 armor |
 | Anesthesist | Kinderanesthesie | "Tel maar tot tien… één… twee…" | monsters within 5 blocks get Slowness |
+| Anesthesist | Locoregionale anesthesie | "Niet bewegen. Oei. Nog een keer." | +0.5 block melee reach |
 | Internist | Cardiologie | "Een hart van goud (en een reserve)." | +2 hearts |
 | Internist | Gastro-enterologie | "Scopie van boven of van onder?" | immune to Hunger and Nausea |
 | Internist | Nefrologie | "Het filter van de dienst." | immune to Wither |
@@ -393,6 +394,7 @@ sleeps until you switch back.
 | Radioloog | Interventionele radiologie | "Even een klein prikje in de lies." | +15% attack speed |
 | Radioloog | Neuroradiologie | "Ik zie iets… maar het is waarschijnlijk niets." | other players within 24 blocks glow |
 | Radioloog | Echografie | "Even koud gelletje, sorry." | immune to Slowness and Mining Fatigue |
+| Radioloog | Nucleaire geneeskunde | "Vandaag even geen baby's knuffelen." | whoever hits you within 5 blocks glows and gets Slowness II for 3 s (once every 6 s) |
 | Huisarts | Sportgeneeskunde | "Even rekken voor we beginnen." | +15% movement speed |
 | Huisarts | Tropische geneeskunde | "Malariapil niet vergeten!" | immune to Poison, permanent fire resistance |
 | Huisarts | Stagemeester | "Doe jij het maar eens." | +20% study XP |
