@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:string",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "SPS"
+  ],
+  "result": {
+    "id": "hospimc:neusmasker"
+  }
+}

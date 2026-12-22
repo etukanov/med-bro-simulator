@@ -589,6 +589,7 @@ public final class Calls {
         // Trinkets and backpacks: the boss always has something in its pockets on the harder calls.
         float[] trinketChance = {0.5f, 0.7f, 0.9f, 1f, 1f};
         if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
+        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())] / 2) pop(level, boss, nl.hospimc.gear.Gear.rollOddArmor(r, t.ordinal()), 1);
         if (t == Triage.ZWART) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, 4), 1);
         if (t.ordinal() >= Triage.GEEL.ordinal() && r.nextFloat() < 0.15f) pop(level, boss, ModItems.ORGAANKOELBOX, 1);
         if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) pop(level, boss, ModItems.MUG_RUGZAK, 1);
