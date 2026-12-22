@@ -3,6 +3,7 @@ package nl.hospimc.career;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,6 +16,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -53,7 +55,7 @@ public enum SubSpecialty {
     CARDIOLOGIE(Rank.SPECIALIST_INTERNE, "Cardiologie", "Een hart van goud (en een reserve).",
             "+2 hearts of max health. You brought a spare.", () -> ModItems.DEFIBRILLATOR),
     GASTRO_ENTEROLOGIE(Rank.SPECIALIST_INTERNE, "Gastro-enterologie", "Scopie van boven of van onder?",
-            "Immune to Hunger and Nausea. You have seen worse, from both ends.", () -> ModItems.PILL_STRIP),
+            "Every meal gives Regeneration II for 5 seconds, and you are immune to Hunger and Nausea. You have seen worse, from both ends.", () -> ModItems.PILL_STRIP),
     NEFROLOGIE(Rank.SPECIALIST_INTERNE, "Nefrologie", "Het filter van de dienst.",
             "Immune to Wither. Your kidneys filter it out (eGFR: excellent).", () -> ModItems.BLOOD_SAMPLE),
     PNEUMOLOGIE(Rank.SPECIALIST_INTERNE, "Pneumologie", "Diep inademen… en weer uit.",
@@ -65,6 +67,8 @@ public enum SubSpecialty {
             "+3 armor. Pain is just a number, and you decide the number.", () -> ModItems.PILL_STRIP),
     KINDERANESTHESIE(Rank.SPECIALIST_ANESTHESIE, "Kinderanesthesie", "Tel maar tot tien… één… twee…",
             "Monsters within 5 blocks get sleepy (Slowness). Nobody makes it to three.", () -> ModItems.SYRINGE),
+    LOCOREGIONALE_ANESTHESIE(Rank.SPECIALIST_ANESTHESIE, "Locoregionale anesthesie", "Niet bewegen. Oei. Nog een keer.",
+            "+0.5 block melee reach. It's not the needle, it's how long the needle is.", () -> Items.END_ROD),
     // ── Radioloog ──
     INTERVENTIONELE_RADIOLOGIE(Rank.SPECIALIST_RADIOLOGIE, "Interventionele radiologie", "Even een klein prikje in de lies.",
             "+15% attack speed. In and out through the groin before they notice.", () -> ModItems.SUTURE_NEEDLE),
@@ -72,6 +76,8 @@ public enum SubSpecialty {
             "Other players within 24 blocks glow. Incidentaloma everywhere.", () -> ModItems.MRI_MAGNET),
     ECHOGRAFIE(Rank.SPECIALIST_RADIOLOGIE, "Echografie", "Even koud gelletje, sorry.",
             "Immune to Slowness and Mining Fatigue: with this much gel, everything slides.", () -> Items.SLIME_BALL),
+    NUCLEAIRE_GENEESKUNDE(Rank.SPECIALIST_RADIOLOGIE, "Nucleaire geneeskunde", "Vandaag even geen baby's knuffelen.",
+            "Whoever hits you up close glows and gets Slowness II for 3 seconds (every 6 seconds). Half-life: longer than theirs.", () -> Items.GLOWSTONE_DUST),
     // ── Huisarts ──
     SPORTGENEESKUNDE(Rank.HUISARTS, "Sportgeneeskunde", "Even rekken voor we beginnen.",
             "+15% movement speed. You actually do the exercises you prescribe.", () -> ModItems.HOSPITAL_CLOGS),
@@ -132,7 +138,20 @@ public enum SubSpecialty {
             HospiMC.id("subspecialty"),
             b -> b.persistent(Codec.unboundedMap(Codec.STRING, Codec.STRING)).copyOnDeath().initializer(Map::of));
 
-    public static void init() { /* forces the attachment type to register */ }
+    /** Also makes sure the attachment type is registered. */
+    public static void init() {
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
+            if (blocked || taken <= 0 || !(victim instanceof ServerPlayer p) || !has(p, NUCLEAIRE_GENEESKUNDE)) return;
+            // X-ray beams and other instant ranged hits also count as direct attacks, so check the distance as well.
+            if (!(source.getEntity() instanceof LivingEntity atk) || atk == p || source.getDirectEntity() != atk
+                    || atk.distanceToSqr(p) > RADIATION_RANGE * RADIATION_RANGE) return;
+            int t = p.level().getServer().getTickCount();
+            if (t < RADIATION_COOLDOWN.getOrDefault(p.getUUID(), 0)) return;
+            RADIATION_COOLDOWN.put(p.getUUID(), t + 120);
+            atk.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), p);
+            atk.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0), p);
+        });
+    }
 
     /** The sub-specialties the player claimed for a class (tier-5 branch), in the order they were claimed. */
     public static List<SubSpecialty> chosen(ServerPlayer p, Rank branch) {
@@ -210,10 +229,17 @@ public enum SubSpecialty {
     private static final Identifier KB_RESIST = HospiMC.id("sub_kb_resist");
     private static final Identifier ARMOR = HospiMC.id("sub_armor");
     private static final Identifier ATTACK_SPEED = HospiMC.id("sub_attack_speed");
+    private static final Identifier REACH = HospiMC.id("sub_reach");
+    /** "Up close" for Nucleaire geneeskunde, in blocks. */
+    private static final double RADIATION_RANGE = 5;
     private static final Map<java.util.UUID, Integer> ICU_COOLDOWN = new HashMap<>();
+    private static final Map<java.util.UUID, Integer> RADIATION_COOLDOWN = new HashMap<>();
 
     /** Server stopped: forget everything that belonged to that world. */
-    public static void clear() { ICU_COOLDOWN.clear(); }
+    public static void clear() {
+        ICU_COOLDOWN.clear();
+        RADIATION_COOLDOWN.clear();
+    }
 
     /** Puts the attribute bonuses of the active sub-specialty on (and takes the others off). */
     public static void apply(ServerPlayer p) {
@@ -225,6 +251,7 @@ public enum SubSpecialty {
         attr(p, Attributes.KNOCKBACK_RESISTANCE, KB_RESIST, s.contains(ORTHOPEDIE) ? 0.4 : 0, AttributeModifier.Operation.ADD_VALUE);
         attr(p, Attributes.ARMOR, ARMOR, s.contains(PIJNKLINIEK) ? 3 : 0, AttributeModifier.Operation.ADD_VALUE);
         attr(p, Attributes.ATTACK_SPEED, ATTACK_SPEED, s.contains(INTERVENTIONELE_RADIOLOGIE) ? 0.15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        attr(p, Attributes.ENTITY_INTERACTION_RANGE, REACH, s.contains(LOCOREGIONALE_ANESTHESIE) ? 0.5 : 0, AttributeModifier.Operation.ADD_VALUE);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     }
 
@@ -233,6 +260,11 @@ public enum SubSpecialty {
         if (inst == null) return;
         if (amount == 0) inst.removeModifier(id);
         else inst.addOrReplacePermanentModifier(new AttributeModifier(id, amount, op));
+    }
+
+    /** Finished eating or drinking something with food value (Gastro-enterologie heals from it). */
+    public static void onMeal(ServerPlayer p) {
+        if (has(p, GASTRO_ENTEROLOGIE)) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, true, true, true));
     }
 
     /** Extra study XP in percent (Stagemeester). */
