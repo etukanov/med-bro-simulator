@@ -203,7 +203,7 @@ EXTRA = {
     'vervallen_dafalgan': 'Thrown by witches only, never sold.',
     'vaccine': 'Pandemic finale only: the vaccine button on a working Lab Bench (3 Blood Samples, 2 Textbooks, 1 Adrenaline Shot, 4 ECTS from the shared storage) makes 3.',
     'patient_gown': 'Sometimes dropped by an Escaped Patient (rare zombie variant). Leather level.',
-    'coffee': 'Free from a working Cafeteria: 2 every 5 minutes, 4 with a Barista.',
+    'coffee': 'Free from a working Cafeteria: 2 every 5 minutes, more at higher levels.',
     'supply_crate': 'The Helipad brings one a day when the first member clocks in.',
     'training_position': 'Also: rare mob variants (15%) and killing a tier 4+ player (25%).',
     'riziv_number': 'Also: rare mob variants (5%). Never sold.',

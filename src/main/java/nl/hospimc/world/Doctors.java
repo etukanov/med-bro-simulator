@@ -11,9 +11,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,53 +34,60 @@ import java.util.function.Supplier;
  *   <li>Klinisch bioloog (Lab), at the lab bench: turns 6 Blood Samples into a Casusverslag; lab results on every extraction.</li>
  *   <li>Anatoom-patholoog (Pathology), at the autopsy table: autopsies of members who die on a call recover half their loot.</li>
  *   <li>Psychiater (PAAZ), at the couch: paid sessions, see {@link Paaz}.</li>
+ *   <li>Apotheker (Pharmacy), at the medicine cabinet: opens the shop, heals members within {@link #HEAL_RANGE} blocks.</li>
  * </ul>
  * They don't move, can't be hurt, and leave when their department stops working or their block is broken.
- * A hospital has at most one of each (so at most five), however many room blocks or boards it places.
- * They are free with the department and don't count against the hospital's staff cap.
+ * A hospital has at most one of each (so at most six), however many room blocks or boards it places.
+ * They are free with the department. What they wear and hold: {@link StaffLook}.
  * They move in when their department reaches level II (and its room block works).
  */
 public final class Doctors {
     public enum Role {
-        SPOEDARTS("Spoedarts", Rooms.Room.EMERGENCY, ChatFormatting.RED, () -> ModItems.SCRUB_TOP, () -> ModItems.SCRUB_CAP,
+        SPOEDARTS("Spoedarts", Rooms.Room.EMERGENCY, ChatFormatting.RED, () -> ModItems.COFFEE,
                 "\"Another fall from a bike. Helmet? What helmet?\"",
                 "\"Triage says Groen. The patient says it's the worst pain of his life.\"",
                 "\"I haven't slept since Tuesday. What day is it?\"",
                 "\"Bring back the loot, not just the patient's opinion on Google.\"",
                 "\"If you die out there, I'm not doing the paperwork.\""),
-        RADIOLOGISCH_TECHNOLOOG("Radiologisch technoloog", Rooms.Room.RADIOLOGY, ChatFormatting.AQUA, () -> ModItems.WHITE_COAT, null,
+        RADIOLOGISCH_TECHNOLOOG("Radiologisch technoloog", Rooms.Room.RADIOLOGY, ChatFormatting.AQUA, () -> ModItems.CONTRAST_INJECTOR,
                 "\"I'm not allowed to say what I see. But maybe sit down first.\"",
                 "\"Breathe in. Hold it. Hold it. Hold it... oh right, breathe.\"",
                 "\"Any metal on you? The MRI still has the last guy's keys.\"",
                 "\"No, I'm not the radioloog. He's in the dark somewhere. Follow the sighing.\"",
                 "\"You moved. Again from the start.\""),
-        KLINISCH_BIOLOOG("Klinisch bioloog", Rooms.Room.LAB, ChatFormatting.LIGHT_PURPLE, () -> ModItems.WHITE_COAT, null,
+        KLINISCH_BIOLOOG("Klinisch bioloog", Rooms.Room.LAB, ChatFormatting.LIGHT_PURPLE, () -> ModItems.BLOOD_SAMPLE,
                 "\"Hemolysed. Again. Who drew this?\"",
                 "\"Your CRP is high. So is mine, I've been here since six.\"",
                 "\"Results in 20 minutes. Lab minutes, that is.\"",
                 "\"Yes, I can add a test. No, not on yesterday's tube.\"",
                 "\"Bring me 6 Blood Samples and I'll write you a Casusverslag.\""),
-        ANATOOM_PATHOLOOG("Anatoom-patholoog", Rooms.Room.PATHOLOGY, ChatFormatting.DARK_GRAY, () -> ModItems.SURGEON_GOWN, null,
+        ANATOOM_PATHOLOOG("Anatoom-patholoog", Rooms.Room.PATHOLOGY, ChatFormatting.DARK_GRAY, () -> ModItems.BONE_SAW,
                 "\"My patients never complain.\"",
                 "\"Cause of death: greed. You went back for one more Ereloonnota.\"",
                 "\"Knows everything, does everything, but always one day too late.\"",
                 "\"Lunch? Sure, I'll eat right here.\"",
                 "\"Die on a call and I'll get your loot back. Most of it. Some of it.\""),
-        PSYCHIATER("Psychiater", Rooms.Room.PAAZ, ChatFormatting.LIGHT_PURPLE, () -> ModItems.CONSULTANT_JACKET, () -> ModItems.CONSULTANT_GLASSES,
-                "\"En hoe voelt u zich daarbij?\"");
+        PSYCHIATER("Psychiater", Rooms.Room.PAAZ, ChatFormatting.LIGHT_PURPLE, () -> ModItems.PATIENT_FILE,
+                "\"En hoe voelt u zich daarbij?\""),
+        APOTHEKER("Apotheker", Rooms.Room.PHARMACY, ChatFormatting.GREEN, () -> ModItems.PILL_STRIP,
+                "\"One tablet, three times a day. Not three tablets, one time a day. We talked about this.\"",
+                "\"I can't read this prescription. Nobody can. Here, take these.\"",
+                "\"The brand name costs triple. Same pill, nicer box.\"",
+                "\"Out of stock. Everything is out of stock. Welcome to Belgium.\"",
+                "\"Dafalgan? For a severed arm? ...Bruistablet or regular?\"",
+                "\"Do you have your klevertje with you? No? Then it's full price, dokter.\"");
 
         public final String displayName;
         public final Rooms.Room room;
         public final ChatFormatting color;
-        final Supplier<Item> chest, head;
+        final Supplier<Item> held;
         final String[] lines;
 
-        Role(String displayName, Rooms.Room room, ChatFormatting color, Supplier<Item> chest, Supplier<Item> head, String... lines) {
+        Role(String displayName, Rooms.Room room, ChatFormatting color, Supplier<Item> held, String... lines) {
             this.displayName = displayName;
             this.room = room;
             this.color = color;
-            this.chest = chest;
-            this.head = head;
+            this.held = held;
             this.lines = lines;
         }
 
@@ -100,7 +108,7 @@ public final class Doctors {
     public static final String TAG = "hospimc_doctor";
     private static final String ANCHOR_TAG = "hospimc_anchor_";
     private static final String OWNER_TAG = "hospimc_docof_";
-    public static final int BLOOD_PER_REPORT = 6;
+    public static final int BLOOD_PER_REPORT = 6, HEAL_RANGE = 6;
 
     private Doctors() {}
 
@@ -166,8 +174,7 @@ public final class Doctors {
         doc.setPermanentlyInvulnerable(true);
         doc.setPersistenceRequired();
         doc.setCustomName(Component.literal(role.displayName).withStyle(role.color));
-        if (role.chest != null) doc.setItemSlot(EquipmentSlot.CHEST, new ItemStack(role.chest.get()));
-        if (role.head != null) doc.setItemSlot(EquipmentSlot.HEAD, new ItemStack(role.head.get()));
+        StaffLook.apply(doc);
         level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
         UUID owner = Claims.ownerAt(level, pos);
         Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + ".")).withStyle(ChatFormatting.GREEN);
@@ -238,7 +245,21 @@ public final class Doctors {
                 couch.openMenu(p, owner, anchor);
                 say(p, role, role.lines[0]);
             }
+            case APOTHEKER -> {
+                if (!(p.level().getBlockState(anchor).getBlock() instanceof nl.hospimc.block.RoomBlock cabinet)) { doc.discard(); return; }
+                cabinet.openMenu(p, owner, anchor);
+                say(p, role, role.lines[p.getRandom().nextInt(role.lines.length)]);
+            }
         }
+    }
+
+    /** The Apotheker: Regeneration II for members nearby. Called every 2 seconds. */
+    static void heal(ServerLevel level, Entity apotheker) {
+        BlockPos anchor = anchorOf(apotheker);
+        UUID owner = anchor == null ? null : Claims.ownerAt(level, anchor);
+        if (owner == null || Rooms.working(owner, Rooms.Room.PHARMACY) < 2) return;
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, apotheker.getBoundingBox().inflate(HEAL_RANGE), p -> Claims.isMember(p, owner)))
+            p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1, true, true, true));
     }
 
     // ── autopsy ──

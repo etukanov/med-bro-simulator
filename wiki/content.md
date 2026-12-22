@@ -81,7 +81,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
-- **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades, hire staff and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
+- **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
 - **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, and a welcome message for visitors.
 - **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
@@ -102,8 +102,8 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 
 | Room | What it does |
 |---|---|
-| Pharmacy | needs an Archiefkast next to it; bandages and pills into storage; shop for coffee, throwables and medication |
-| Waiting Room | bigger base |
+| Pharmacy | needs an Archiefkast next to it; bandages and pills into storage; shop for coffee, throwables and medication; at II the Apotheker heals members nearby |
+| Waiting Room | bigger base; at II intruders are slowed |
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
@@ -116,7 +116,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Pathology | recovers call loot of members who die on a call |
 | Helipad | a Supply Crate each day when the first member clocks in |
 
-**Staff** (nurse, barista, lab technician, paramedic, security golem) are hired from their room block. A raider who kills the owner inside the base knocks a room down a level.
+A raider who kills the owner inside the base knocks a room down a level.
 
 ## Calls (raids)
 
