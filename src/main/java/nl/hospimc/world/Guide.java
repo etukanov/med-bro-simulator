@@ -127,7 +127,7 @@ public final class Guide {
             new String[]{"Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."},
             new String[]{"Burnout", "Every call adds **25** burnout. It fades by **4 per minute** while you're not on a call or wachtdienst.\nFrom **45 / 70 / 90** you get Burnout I / II / III: slower, softer hits."},
             new String[]{"Burnout (cont.)", "Cure: rest, sleep, or the PAAZ couch."},
-            new String[]{"Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste.\nA third cup within 5 minutes gives you **the shakes**."},
+            new String[]{"Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste, and weapon abilities recharge 20% faster.\nA third cup within 5 minutes gives you **the shakes**."},
             new String[]{"Your hospital", "Right-click a new Reception Desk to open your praktijk: it is **bound to you** and claims an area. Only you and your members can build there; members get regeneration inside."},
             new String[]{"Your hospital (cont.)", "**Right-click the desk**: the hospital menu."},
             new String[]{"Colleagues", "**/medbro hospital invite <player>**: invite (owner).\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>** (owner)\n**/medbro hospital leave**"},

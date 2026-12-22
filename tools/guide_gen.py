@@ -41,7 +41,7 @@ pages = [
 ("Where to loot", "Chests in structures (temples, ancient cities, end cities, bastions, trial chambers...), hostile mobs, patients and supply crates.\n\n**Supply Crate**: Chest + 2 Bandages + Pill Strip + ECTS. Place and open it."),
 ("Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."),
 ("Burnout", "Every call adds **25** burnout. It fades by **4 per minute** while you're not on a call or wachtdienst.\nFrom **45 / 70 / 90** you get Burnout I / II / III: slower, softer hits.\n\nCure: rest, sleep, or the PAAZ couch."),
-("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste.\nA third cup within 5 minutes gives you **the shakes**."),
+("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed + Haste, and weapon abilities recharge 20% faster.\nA third cup within 5 minutes gives you **the shakes**."),
 ("Your hospital", "Right-click a new Reception Desk to open your praktijk: it is **bound to you** and claims an area. Only you and your members can build there; members get regeneration inside.\n\n**Right-click the desk**: the hospital menu."),
 ("Colleagues", "**/medbro hospital invite <player>**: invite (owner).\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>** (owner)\n**/medbro hospital leave**\n**/medbro hospital info**: who works here."),
 ("Base border", "Click **Show base border** in the desk menu (or type **/medbro border**) to see your base edge as particles for 30 seconds.\nWalking in or out of a base shows a short message; **/medbro messages** turns that off."),

@@ -60,6 +60,13 @@ public abstract class MedicalWeapon extends Item {
     /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
     protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
 
+    /** Starts an ability cooldown: 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee. */
+    protected static void startCooldown(ServerPlayer p, ItemStack stack, int ticks) {
+        if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT)) ticks = ticks * 3 / 4;
+        if (p.hasEffect(nl.hospimc.registry.ModEffects.WIDE_AWAKE)) ticks = ticks * 4 / 5;
+        p.getCooldowns().addCooldown(stack, ticks);
+    }
+
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         super.hurtEnemy(stack, target, attacker);
@@ -80,7 +87,7 @@ public abstract class MedicalWeapon extends Item {
             boolean sneaking = sp.isShiftKeyDown();
             if (ability(sl, sp, stack)) {
                 int cd = cooldownTicks(sp, stack, sneaking);
-                if (cd > 0) sp.getCooldowns().addCooldown(stack, sp.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT) ? cd * 3 / 4 : cd);
+                if (cd > 0) startCooldown(sp, stack, cd);
                 stack.hurtAndBreak(1, sp, hand);   // melee hits wear it too, through the WEAPON component
                 return InteractionResult.SUCCESS;
             }
