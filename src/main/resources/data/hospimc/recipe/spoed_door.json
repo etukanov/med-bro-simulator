@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "hospimc:hospital_door",
+    "hospimc:hospital_door",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "hospimc:spoed_door",
+    "count": 2
+  }
+}

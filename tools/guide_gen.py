@@ -36,6 +36,7 @@ pages = [
 ("Room list", "**Pharmacy**: free bandages, shop\n**Waiting Room**: bigger base\n**Cafeteria**: free coffee\n**Lab**: more study XP\n**Emergency**: real calls\n**Facturation**: euros\n**Lecture Hall**: enchanting\n**PAAZ**: burnout cure"),
 ("Room list 2", "From Regionaal:\n**ICU**: respawn buffed\n**Operating Room**: better regen\n**Radiology Dept.**: intruders glow\n**Pathology**: saves loot of members who die on calls\nNetwerk: **Helipad**: a supply crate a day"),
 ("Storage", "The **desk storage** only takes upgrade materials. For everything else, build an **Archiefkast** (180 slots, members only).\nBreaking the desk packs the whole hospital: place it elsewhere to move."),
+("Doors", "**Entrance**, **SPOED** and **Hospital Doors**: place two side by side. Inside a hospital they only open for its staff.\nThe entrance slides open when you walk up. Visitors who are inside can always leave through it."),
 ("Euros", "Zombies drop **Mutualiteit klevertjes**. Hand them, ores and call invoices in at the **Facturation department** for euros.\nHuisartsen get **+15%**, specialists **+25%** (ereloonsupplement).\nOres, emeralds and rotten flesh pay at most **€100 a day**. Klevertjes and calls: no limit."),
 ("Shops", "**Pharmacy**: coffee, badges, scissors, medication, the Eastpak.\n**Facturation**: buy XP items with euros (limited per day). RIZIV Numbers are never sold."),
 ("Bijscholing", "Lecture Hall **II+**: right-click the podium, pick your mod gear and a course. Costs euros + Minecraft XP levels. The only way to enchant mod gear."),

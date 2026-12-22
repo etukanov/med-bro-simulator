@@ -890,6 +890,18 @@ killed by raiders; you can then hire a new one.
 **IV drip:** a two-block-tall drip stand (it needs a free block above it; break either half to pick it up). Everyone within 3 blocks of it gets Regeneration I, friend
 or foe. Recipe: Iron – Glass Bottle – Iron / Iron Bars in the middle / Iron – Pill Strip – Iron.
 
+**Doors:** place two leaves side by side for a double door; both halves work together.
+
+| Door | Recipe (makes 2) | How it opens |
+|---|---|---|
+| **Hospital Entrance Door** | Iron–Redstone–Iron / 3 Glass Panes / 3 Glass Panes | glass doors that slide into the wall when you walk up, and close behind you |
+| **SPOED Door** | 2 Hospital Doors + Red Dye | right-click |
+| **Hospital Door** | 2 Glass Panes / 2 Iron / 2 Iron | right-click |
+
+Inside a hospital's border they only open for its staff (every role); outsiders get a message. Outside any hospital
+everyone can use them. Redstone, wind charges and mobs never open them, and zombies can't break them. A visitor who is
+already inside (under a roof, on the reception desk's side) can always leave through the entrance door.
+
 **Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.
 

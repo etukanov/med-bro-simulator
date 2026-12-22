@@ -37,9 +37,9 @@ public final class Guide {
             new Object[]{"Your hospital", 47},
             new Object[]{"Rooms", 58},
             new Object[]{"Storage, euros", 64},
-            new Object[]{"Calls", 70},
-            new Object[]{"The world", 76},
-            new Object[]{"Commands", 82}
+            new Object[]{"Calls", 72},
+            new Object[]{"The world", 78},
+            new Object[]{"Commands", 84}
     };
 
     private static final String[][] PAGES = {
@@ -106,6 +106,8 @@ public final class Guide {
             new String[]{"Room list 2 (cont.)", "Netwerk: **Helipad**: a supply crate a day"},
             new String[]{"Storage", "The **desk storage** only takes upgrade materials. For everything else, build an **Archiefkast** (180 slots, members only)."},
             new String[]{"Storage (cont.)", "Breaking the desk packs the whole hospital: place it elsewhere to move."},
+            new String[]{"Doors", "**Entrance**, **SPOED** and **Hospital Doors**: place two side by side. Inside a hospital they only open for its staff."},
+            new String[]{"Doors (cont.)", "The entrance slides open when you walk up. Visitors who are inside can always leave through it."},
             new String[]{"Euros", "Zombies drop **Mutualiteit klevertjes**. Hand them, ores and call invoices in at the **Facturation department** for euros."},
             new String[]{"Euros (cont.)", "Huisartsen get **+15%**, specialists **+25%** (ereloonsupplement).\nOres, emeralds and rotten flesh pay at most **€100 a day**. Klevertjes and calls: no limit."},
             new String[]{"Shops", "**Pharmacy**: coffee, badges, scissors, medication, the Eastpak.\n**Facturation**: buy XP items with euros (limited per day). RIZIV Numbers are never sold."},
