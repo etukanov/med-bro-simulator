@@ -536,7 +536,27 @@ Lawyers on Site (more chasers, +75%).
 
 **Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
 Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Director, Professor Boulpaep
-(throws de Boron). From Geel up they call in their Overworked Interns at half health.
+(throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
+takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
+
+**Signature attacks.** These bosses and Magere Hein have their own look and one attack of their own, about every 10 seconds.
+It always warns first with a pose, a line of text and particles where it will land, and the boss stands still meanwhile
+(except during the pop quiz). Damage is a multiple of the boss's normal hit; armor and a vanilla shield help, hired helpers take half.
+
+| Boss | Attack | How to dodge | Damage without armor |
+|---|---|---|---|
+| The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4 |
+| Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 4.5 |
+| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 10 |
+| The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 9 |
+| Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 11 each |
+| Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 10 |
+| The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 13 each |
+| Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 19 |
+| Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
+| Magere Hein | Death certificate: a circle follows you and stops, then the scythe comes down; Wither II | Run when the circle turns red | 24 |
+
+Code: `world/BossMoves.java` (attacks), `world/BossLook.java`, `client/boss/*`; shapes in `assets/hospimc/boss_shapes.txt`, textures from `tools/boss_looks.py`.
 
 **Specialised calls need the Emergency Department.** Without level II the board only has routine Groen and Geel
 calls (no modifiers). At **Emergency level II** a **Spoedarts** takes post at the Spoedbord and hands out calls
