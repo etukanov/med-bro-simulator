@@ -321,6 +321,8 @@ public final class Rooms {
     public static String blocker(ServerPlayer p, UUID owner, Room room, Container storage) {
         int cur = level(owner, room), next = cur + 1;
         if (cur >= MAX_LEVEL) return "Already level III. It doesn't go to IV, we checked.";
+        String role = p == null ? null : Claims.managerBlocker(p, owner, "buy upgrades");
+        if (role != null) return role;
         if (cur == 0 && room.parent != null && !has(owner, room.parent)) return "Build the " + room.parent.displayName + " first.";
         if (cur > 0 && !active(owner, room)) return "Place its room block and get it working before you expand it.";
         int needTier = room.tierFor(next);

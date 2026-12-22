@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
+import nl.hospimc.world.Role;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -26,17 +27,18 @@ import java.util.UUID;
  * /medbro hospital ...: who works in your hospital.
  * <pre>
  * /medbro hospital                 open the hospital menu (same as the U key)
- * /medbro hospital info            name, owner, members
- * /medbro hospital invite <player> owner only: invite an online player (valid 5 minutes)
+ * /medbro hospital info            name, and who has which role
+ * /medbro hospital invite <player> owner and managers: invite an online player (valid 5 minutes)
  * /medbro hospital accept|decline  answer an invite
- * /medbro hospital kick <player>   owner only: remove a member (online or offline)
+ * /medbro hospital kick <player>   remove a member, online or offline (managers: only Artsen)
+ * /medbro hospital role <player> manager|arts   owner only: hand out a role
  * /medbro hospital leave           members: quit your hospital
  * </pre>
  */
 public final class HospitalCommand {
     private HospitalCommand() {}
 
-    private record Invite(UUID owner, long expires) {}
+    private record Invite(UUID owner, UUID from, long expires) {}
 
     private static final Map<UUID, Invite> INVITES = new HashMap<>();
     private static final long INVITE_MS = 5 * 60 * 1000;
@@ -49,6 +51,9 @@ public final class HospitalCommand {
                 .then(Commands.literal("accept").executes(HospitalCommand::accept))
                 .then(Commands.literal("decline").executes(HospitalCommand::decline))
                 .then(Commands.literal("kick").then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(HospitalCommand::kick)))
+                .then(Commands.literal("role").then(Commands.argument("player", GameProfileArgument.gameProfile())
+                        .then(Commands.literal("manager").executes(c -> role(c, true)))
+                        .then(Commands.literal("arts").executes(c -> role(c, false)))))
                 .then(Commands.literal("leave").executes(HospitalCommand::leave));
     }
 
@@ -67,12 +72,15 @@ public final class HospitalCommand {
         ServerPlayer p = c.getSource().getPlayerOrException();
         UUID h = Claims.hospitalOf(p);
         if (h == null) return fail(c, "You don't work in a hospital. Ask an owner for an invite (any tier), or open your own praktijk at a Reception Desk from tier 5 (specialist or huisarts).");
-        List<String> names = Claims.memberNames(h);
+        List<UUID> all = Claims.everyone(h);
         c.getSource().sendSuccess(() -> Component.literal("🏥 " + Hospital.name(h)).withStyle(ChatFormatting.AQUA)
-                .append(Component.literal("  owner: " + names.get(0)).withStyle(ChatFormatting.GOLD)), false);
-        c.getSource().sendSuccess(() -> Component.literal(names.size() == 1 ? "No members yet. Invite one: /medbro hospital invite <player>"
-                : "Members: " + String.join(", ", names.subList(1, names.size()))).withStyle(ChatFormatting.GRAY), false);
-        return names.size();
+                .append(Component.literal("  Hoofdgeneesheer: " + Claims.ownerName(h)).withStyle(ChatFormatting.GOLD)), false);
+        if (all.size() == 1) c.getSource().sendSuccess(() -> Component.literal("No members yet. Invite one: /medbro hospital invite <player>").withStyle(ChatFormatting.GRAY), false);
+        for (Role r : List.of(Role.ZIEKENHUISMANAGER, Role.ARTS)) {
+            String names = String.join(", ", all.stream().filter(m -> Claims.role(h, m) == r).map(Claims::ownerName).toList());
+            if (!names.isEmpty()) c.getSource().sendSuccess(() -> Component.literal(r.displayName + ": " + names).withStyle(ChatFormatting.GRAY), false);
+        }
+        return all.size();
     }
 
     private static int invite(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -97,12 +105,13 @@ public final class HospitalCommand {
     public static boolean invite(ServerPlayer p, ServerPlayer target) {
         UUID h = Claims.hospitalOf(p);
         if (h == null) return no(p, "You don't have a hospital yet. From tier 5 (specialist or huisarts), right-click a Reception Desk to open your praktijk.");
-        if (!h.equals(p.getUUID())) return no(p, "Only " + Claims.ownerName(h) + " (the owner) can invite people.");
+        String why = Claims.managerBlocker(p, h, "invite people");
+        if (why != null) return no(p, why);
         if (target == p) return no(p, "You already work here. Every day. Even weekends.");
         UUID theirs = Claims.hospitalOf(target);
         if (h.equals(theirs)) return no(p, target.getPlainTextName() + " already works here.");
         if (theirs != null) return no(p, target.getPlainTextName() + " works at " + Hospital.name(theirs) + ". They have to /medbro hospital leave first.");
-        INVITES.put(target.getUUID(), new Invite(h, System.currentTimeMillis() + INVITE_MS));
+        INVITES.put(target.getUUID(), new Invite(h, p.getUUID(), System.currentTimeMillis() + INVITE_MS));
         String name = Hospital.name(h);
         target.sendSystemMessage(Component.literal("📨 " + p.getPlainTextName() + " invites you to work at " + name + ". ").withStyle(ChatFormatting.AQUA)
                 .append(button("[Accept]", "/medbro hospital accept", ChatFormatting.GREEN, "Join " + name))
@@ -128,10 +137,11 @@ public final class HospitalCommand {
     private static int accept(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Invite inv = takeInvite(p);
-        if (inv == null) return fail(c, "You have no (valid) invite. Ask the owner to invite you again.");
+        if (inv == null) return fail(c, "You have no (valid) invite. Ask for a new one.");
         UUID theirs = Claims.hospitalOf(p);
         if (theirs != null) return fail(c, "You already work at " + Hospital.name(theirs) + ". Leave it first: /medbro hospital leave");
         if (!Claims.ownsHospital(inv.owner)) return fail(c, "That hospital doesn't exist any more.");
+        if (!Claims.manages(inv.owner, inv.from)) return fail(c, Claims.ownerName(inv.from) + " can't invite people to " + Hospital.name(inv.owner) + " any more. Ask for a new invite.");
         Claims.addMember(inv.owner, p.getUUID());
         Claims.rememberRank(p);
         Component msg = Component.literal("🎉 " + p.getPlainTextName() + " now works at " + Hospital.name(inv.owner) + ". Welcome to the team, collega!")
@@ -144,30 +154,67 @@ public final class HospitalCommand {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Invite inv = takeInvite(p);
         if (inv == null) return fail(c, "You have no invite to decline.");
-        ServerPlayer owner = c.getSource().getServer().getPlayerList().getPlayer(inv.owner);
-        if (owner != null) owner.sendSystemMessage(Component.literal(p.getPlainTextName() + " declined your invite. They chose dermatology.").withStyle(ChatFormatting.GRAY));
+        ServerPlayer from = c.getSource().getServer().getPlayerList().getPlayer(inv.from);
+        if (from != null) from.sendSystemMessage(Component.literal(p.getPlainTextName() + " declined your invite. They chose dermatology.").withStyle(ChatFormatting.GRAY));
         c.getSource().sendSuccess(() -> Component.literal("Invite declined.").withStyle(ChatFormatting.GRAY), false);
         return 1;
     }
 
     private static int kick(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
-        UUID h = Claims.hospitalOf(p);
-        if (h == null || !h.equals(p.getUUID())) return fail(c, "Only a hospital owner can kick members.");
         Collection<NameAndId> targets = GameProfileArgument.getGameProfiles(c, "player");
         int n = 0;
         for (NameAndId t : targets) if (kick(p, t.id(), t.name())) n++;
         return n;
     }
 
-    /** Removes a member from p's own hospital and tells both of them. */
+    /** Why p can't fire who from their hospital, or null if they can. */
+    public static String kickBlocker(ServerPlayer p, UUID who, String name) {
+        UUID h = Claims.hospitalOf(p);
+        if (h == null) return "You don't work in a hospital.";
+        Role mine = Claims.role(h, p.getUUID()), theirs = Claims.role(h, who);
+        if (!mine.manages()) return Claims.managerBlocker(p, h, "fire people");
+        if (who.equals(p.getUUID())) return mine == Role.HOOFDGENEESHEER ? "You can't kick yourself out of your own praktijk."
+                : "You can't fire yourself. To quit: /medbro hospital leave";
+        if (theirs == null) return name + " doesn't work here.";
+        if (theirs == Role.HOOFDGENEESHEER) return "You can't fire the Hoofdgeneesheer. Nice try, though.";
+        return mine.mayFire(theirs) ? null : Claims.ownerBlocker(p, h, "fire a " + theirs.displayName);
+    }
+
+    /** Removes a member from p's hospital and tells both of them. */
     public static boolean kick(ServerPlayer p, UUID who, String name) {
-        UUID h = p.getUUID();
-        if (who.equals(h)) return no(p, "You can't kick yourself out of your own praktijk.");
-        if (!Claims.removeMember(h, who)) return no(p, name + " doesn't work here.");
+        String why = kickBlocker(p, who, name);
+        if (why != null) return no(p, why);
+        UUID h = Claims.hospitalOf(p);
+        Claims.removeMember(h, who);
         p.sendSystemMessage(Component.literal("👋 " + name + " no longer works at " + Hospital.name(h) + ".").withStyle(ChatFormatting.GOLD));
         ServerPlayer kicked = p.level().getServer().getPlayerList().getPlayer(who);
         if (kicked != null) kicked.sendSystemMessage(Component.literal("📄 " + Hospital.name(h) + " has let you go. Your locker has been emptied into the hallway.").withStyle(ChatFormatting.RED));
+        return true;
+    }
+
+    private static int role(CommandContext<CommandSourceStack> c, boolean manager) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        int n = 0;
+        for (NameAndId t : GameProfileArgument.getGameProfiles(c, "player")) if (setManager(p, t.id(), t.name(), manager)) n++;
+        return n;
+    }
+
+    /** Makes a member Ziekenhuismanager or Arts, and tells the whole hospital. */
+    public static boolean setManager(ServerPlayer p, UUID who, String name, boolean manager) {
+        UUID h = Claims.hospitalOf(p);
+        if (h == null) return no(p, "You don't work in a hospital.");
+        String why = Claims.ownerBlocker(p, h, "hand out roles");
+        if (why != null) return no(p, why);
+        Role now = Claims.role(h, who), next = manager ? Role.ZIEKENHUISMANAGER : Role.ARTS;
+        if (now == null) return no(p, name + " doesn't work here.");
+        if (now == Role.HOOFDGENEESHEER) return no(p, "You are the Hoofdgeneesheer. Somebody has to be.");
+        if (now == next) return no(p, name + " already is " + next.displayName + ".");
+        Claims.setManager(h, who, manager);
+        Component msg = manager
+                ? Component.literal("💼 " + name + " is now Ziekenhuismanager of " + Hospital.name(h) + ". The stethoscope has been swapped for a spreadsheet.").withStyle(ChatFormatting.GOLD)
+                : Component.literal("🩺 " + name + " is Arts again at " + Hospital.name(h) + ". Back to seeing patients.").withStyle(ChatFormatting.GOLD);
+        for (ServerPlayer o : p.level().getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, h)) o.sendSystemMessage(msg);
         return true;
     }
 

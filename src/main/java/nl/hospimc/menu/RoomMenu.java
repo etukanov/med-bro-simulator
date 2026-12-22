@@ -87,7 +87,7 @@ public class RoomMenu extends ButtonMenu {
         for (int i = 1; i < 9 * rows(room); i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
 
         Hospital.Staff staff = Hospital.Staff.at(room);
-        if (staff != null) icons.setItem(4, staffIcon(staff, deskStorage(), owner));
+        if (staff != null) icons.setItem(4, staffIcon(viewer, staff, deskStorage(), owner));
         List<nl.hospimc.world.Shop.Offer> offers = offers();
         if (!offers.isEmpty()) {
             icons.setItem(8, walletIcon());
@@ -164,8 +164,8 @@ public class RoomMenu extends ButtonMenu {
         return st;
     }
 
-    static net.minecraft.world.item.ItemStack staffIcon(Hospital.Staff staff, Container storage, UUID owner) {
-        String why = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(owner, staff, storage);
+    static net.minecraft.world.item.ItemStack staffIcon(ServerPlayer viewer, Hospital.Staff staff, Container storage, UUID owner) {
+        String why = storage == null ? "The Reception Desk isn't loaded." : Hospital.hireBlocker(viewer, owner, staff, storage);
         boolean hired = Hospital.hasStaff(owner, staff);
         List<Component> lore = new ArrayList<>();
         lore.add(line(staff.perk, ChatFormatting.GRAY));
@@ -199,7 +199,7 @@ public class RoomMenu extends ButtonMenu {
             return;
         }
         if (column == 4 && staff != null) {
-            String why = Hospital.hireBlocker(owner, staff, storage);
+            String why = Hospital.hireBlocker(player, owner, staff, storage);
             if (why != null) {
                 player.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
                 return;
