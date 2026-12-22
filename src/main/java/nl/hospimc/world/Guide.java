@@ -35,11 +35,11 @@ public final class Guide {
             new Object[]{"Armor and gear", 36},
             new Object[]{"Crafting, loot", 41},
             new Object[]{"Your hospital", 46},
-            new Object[]{"Rooms", 54},
-            new Object[]{"Storage, euros", 60},
-            new Object[]{"Calls", 66},
-            new Object[]{"The world", 72},
-            new Object[]{"Commands", 78}
+            new Object[]{"Rooms", 55},
+            new Object[]{"Storage, euros", 61},
+            new Object[]{"Calls", 67},
+            new Object[]{"The world", 73},
+            new Object[]{"Commands", 79}
     };
 
     private static final String[][] PAGES = {
@@ -89,9 +89,10 @@ public final class Guide {
             new String[]{"Your hospital", "Any rank can join one after an invite: **/medbro hospital accept**."},
             new String[]{"Your hospital (cont.)", "**Tier 5** can open one: craft a **Reception Desk** (3 White Wool / Planks-Bandage-Planks / 3 Planks), place it, right-click, **Yes**."},
             new String[]{"Your hospital (cont.)", "Outsiders can't build inside; members get regeneration."},
-            new String[]{"Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites."},
+            new String[]{"Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, hires staff, invites."},
             new String[]{"Hospital roles (cont.)", "**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here."},
-            new String[]{"Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital leave**\n**/medbro hospital info**"},
+            new String[]{"Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital handover <player>**\n**/medbro hospital leave**"},
+            new String[]{"Colleagues (cont.)", "**/medbro hospital info**"},
             new String[]{"Hospital tiers", "Paid in **euros** + items from the desk storage.\n**Praktijk**: start\n**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €9.000, a tier 7 member\n**UZ**: €20.000, a Professor"},
             new String[]{"Hospital tiers (cont.)", "Every room of your tier must work first."},
             new String[]{"Rooms", "Buy a room in the hospital menu: you get its **room block**. Place it in your base next to the blocks it needs (right-click it to see what's missing)."},
