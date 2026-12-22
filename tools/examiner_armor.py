@@ -76,7 +76,7 @@ def shoes(col, sole=(30,26,22)):
     return f
 
 OUT = {}
-# 1. Admission Exam Proctor: gray cardigan, round glasses, gray mustache, clipboard look
+# 1. Admission Exam Proctor: gray cardigan, round glasses, gray mustache, exam paperwork
 GR=(120,122,128); GRd=(90,92,98)
 b, a = suit(GR, W, (60,90,150), extra=lambda x, y: (W if (x, y) in {(6,3),(6,4)} else None))
 l, wa = trousers((70,72,80))

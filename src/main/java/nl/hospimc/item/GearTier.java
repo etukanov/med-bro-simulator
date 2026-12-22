@@ -18,11 +18,11 @@ import java.util.function.Consumer;
  * (vanilla has no Legendary rarity, so those items are Epic underneath and get a gold name here).
  */
 public enum GearTier {
-    COMMON("Common", ChatFormatting.WHITE, 1, "Standard issue", 250, 15, 200),
-    UNCOMMON("Uncommon", ChatFormatting.YELLOW, 2, "Slightly sterilised", 500, 25, 500),
-    RARE("Rare", ChatFormatting.AQUA, 3, "Signed out from the supply room", 1000, 40, 800),
-    EPIC("Epic", ChatFormatting.LIGHT_PURPLE, 4, "Hospital property. Do not remove.", 2000, 60, 1200),
-    LEGENDARY("Legendary", ChatFormatting.GOLD, 5, "Mentioned by name in the department's Christmas speech", 0, 0, 0);
+    COMMON("Common", ChatFormatting.WHITE, 1, "Standard issue", 250, 15),
+    UNCOMMON("Uncommon", ChatFormatting.YELLOW, 2, "Slightly sterilised", 500, 25),
+    RARE("Rare", ChatFormatting.AQUA, 3, "Signed out from the supply room", 1000, 40),
+    EPIC("Epic", ChatFormatting.LIGHT_PURPLE, 4, "Hospital property. Do not remove.", 2000, 60),
+    LEGENDARY("Legendary", ChatFormatting.GOLD, 5, "Mentioned by name in the department's Christmas speech", 0, 0);
 
     private static final Map<Item, GearTier> OVERRIDES = new HashMap<>();
 
@@ -34,16 +34,14 @@ public enum GearTier {
     public final int weaponDurability;
     /** Armor durability per piece, times the vanilla slot factor (helmet 11, chest 16, legs 15, boots 13). Iron is 15, diamond 33. */
     public final int armorDurability;
-    public final int shieldDurability;
 
-    GearTier(String label, ChatFormatting color, int stars, String flavour, int weaponDurability, int armorDurability, int shieldDurability) {
+    GearTier(String label, ChatFormatting color, int stars, String flavour, int weaponDurability, int armorDurability) {
         this.label = label;
         this.color = color;
         this.stars = stars;
         this.flavour = flavour;
         this.weaponDurability = weaponDurability;
         this.armorDurability = armorDurability;
-        this.shieldDurability = shieldDurability;
     }
 
     /** Marks an item with a tier that its vanilla rarity can't express (Legendary). */

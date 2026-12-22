@@ -100,11 +100,11 @@ public final class Bijscholing {
         return BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(HospiMC.MOD_ID);
     }
 
-    /** Mod weapons, shields and worn armor. Not trinkets, backpacks or throwables. */
+    /** Mod weapons and worn armor. Not trinkets, backpacks or throwables. */
     public static boolean isGear(ItemStack stack) {
         if (stack.isEmpty() || !fromMod(stack.getItem()) || !ModItems.isGear(stack.getItem())) return false;
         return switch (ModItems.gearType(stack.getItem())) {
-            case WEAPON, SHIELD -> true;
+            case WEAPON -> true;
             case ARMOR -> stack.has(DataComponents.EQUIPPABLE);
             default -> false;
         };
