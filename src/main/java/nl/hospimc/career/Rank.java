@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 /**
  * The career ladder (Belgian training path; class names stay Dutch).
  * Tier sets the stat bonus; xpRequired is lifetime XP studied at a Study Desk;
- * keyItem (if any) is consumed when you are promoted.
+ * keyItem (if any) is needed for the promotion; see consumesKey for whether it is used up.
  */
 public enum Rank {
     ASPIRANT("Geneeskunde-aspirant", 0, 0, ChatFormatting.GRAY, null),
