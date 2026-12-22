@@ -103,10 +103,28 @@ public final class ArmorSets {
         }
     }
 
+    /** The Covid suit keeps every infection out. */
+    public static boolean wearsCovidSuit(net.minecraft.world.entity.LivingEntity e) { return e.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.COVID_SUIT); }
+
     /** Badge + White Coat + Hospital Clogs: +10% study XP. */
     public static boolean wearsCoatSet(ServerPlayer p) {
         return p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.NAME_BADGE) && p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.WHITE_COAT)
                 && p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HOSPITAL_CLOGS);
+    }
+
+    /** The full set a player wears, for the HUD. bonus is a few words; the item tooltip has the whole story. */
+    public record Worn(Item icon, String name, String bonus) {}
+
+    /** The full set p wears right now, or null. */
+    public static Worn worn(ServerPlayer p) {
+        if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Chirurg set", "+6 hearts, bleeding hits");
+        if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Consultant set", "+3 hearts, no poison/bleed");
+        if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 hearts, no fall damage");
+        if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+2 hearts, no slow/weakness");
+        if (wearsAll(p, radiology())) return new Worn(ModItems.LEAD_APRON, "Lead apron set", "+6 hearts, X-ray +3 damage");
+        if (wearsAll(p, scrubs())) return new Worn(ModItems.SCRUB_TOP, "Scrubs set", "XP items fly to you");
+        if (wearsCoatSet(p)) return new Worn(ModItems.WHITE_COAT, "White coat set", "+10% study XP");
+        return null;
     }
 
     public static void tick(MinecraftServer s) {
@@ -127,6 +145,7 @@ public final class ArmorSets {
                 p.removeEffect(ModEffects.BLEEDING);
                 p.removeEffect(ModEffects.INFECTION);
             }
+            if (wearsCovidSuit(p)) p.removeEffect(ModEffects.INFECTION);
             if (wearsAll(p, huisarts())) {
                 buff(p, MobEffects.SPEED, 1);
                 buff(p, MobEffects.JUMP_BOOST, 0);

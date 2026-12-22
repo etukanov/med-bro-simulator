@@ -63,8 +63,8 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
                     : Component.literal("🛎 Reception Desk placed, but it stays closed for now. " + why).withStyle(ChatFormatting.GOLD));
             return;
         }
-        if (!owner.equals(p.getUUID()) && !Claims.isMember(p, owner) && !mayOverride(p)) {
-            refuse(sl, pos, p, stack, "This desk belongs to " + Claims.ownerName(owner) + "'s hospital. Only its owner can unpack it.");
+        if (!owner.equals(p.getUUID()) && !mayOverride(p)) {
+            refuse(sl, pos, p, stack, "This desk belongs to " + Claims.ownerName(owner) + "'s hospital. Only its Hoofdgeneesheer can unpack it.");
             return;
         }
         GlobalPos existing = Claims.coreOf(owner);

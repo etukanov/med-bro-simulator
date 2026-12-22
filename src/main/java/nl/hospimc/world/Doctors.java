@@ -29,12 +29,13 @@ import java.util.function.Supplier;
  * Department doctors: NPCs that come with a working department and stand next to its block.
  * <ul>
  *   <li>Spoedarts (Emergency Department), at the Spoedbord: hands out specialised calls.</li>
- *   <li>Dienstdoende radioloog (Radiology), at the MRI scanner: reveals each call's mini-boss; call mobs show through walls.</li>
+ *   <li>Radiologisch technoloog (Radiology), at the MRI scanner: reveals each call's mini-boss; call mobs show through walls.</li>
  *   <li>Klinisch bioloog (Lab), at the lab bench: turns 6 Blood Samples into a Casusverslag; lab results on every extraction.</li>
  *   <li>Anatoom-patholoog (Pathology), at the autopsy table: autopsies of members who die on a call recover half their loot.</li>
+ *   <li>Psychiater (PAAZ), at the couch: paid sessions, see {@link Paaz}.</li>
  * </ul>
  * They don't move, can't be hurt, and leave when their department stops working or their block is broken.
- * A hospital has at most one of each (so at most four), however many room blocks or boards it places.
+ * A hospital has at most one of each (so at most five), however many room blocks or boards it places.
  * They are free with the department and don't count against the hospital's staff cap.
  * They move in when their department reaches level II (and its room block works).
  */
@@ -46,12 +47,12 @@ public final class Doctors {
                 "\"I haven't slept since Tuesday. What day is it?\"",
                 "\"Bring back the loot, not just the patient's opinion on Google.\"",
                 "\"If you die out there, I'm not doing the paperwork.\""),
-        RADIOLOOG("Dienstdoende radioloog", Rooms.Room.RADIOLOGY, ChatFormatting.AQUA, () -> ModItems.WHITE_COAT, null,
-                "\"I see... something. Could be a tumour. Could be a sandwich.\"",
-                "\"Clinical correlation recommended.\"",
-                "\"No, I won't come up to the ward. That's what the phone is for.\"",
-                "\"Please turn the lights back on. Actually, no, leave them off.\"",
-                "\"Incidentaloma. Everybody has one. Next.\""),
+        RADIOLOGISCH_TECHNOLOOG("Radiologisch technoloog", Rooms.Room.RADIOLOGY, ChatFormatting.AQUA, () -> ModItems.WHITE_COAT, null,
+                "\"I'm not allowed to say what I see. But maybe sit down first.\"",
+                "\"Breathe in. Hold it. Hold it. Hold it... oh right, breathe.\"",
+                "\"Any metal on you? The MRI still has the last guy's keys.\"",
+                "\"No, I'm not the radioloog. He's in the dark somewhere. Follow the sighing.\"",
+                "\"You moved. Again from the start.\""),
         KLINISCH_BIOLOOG("Klinisch bioloog", Rooms.Room.LAB, ChatFormatting.LIGHT_PURPLE, () -> ModItems.WHITE_COAT, null,
                 "\"Hemolysed. Again. Who drew this?\"",
                 "\"Your CRP is high. So is mine, I've been here since six.\"",
@@ -63,7 +64,9 @@ public final class Doctors {
                 "\"Cause of death: greed. You went back for one more Ereloonnota.\"",
                 "\"Knows everything, does everything, but always one day too late.\"",
                 "\"Lunch? Sure, I'll eat right here.\"",
-                "\"Die on a call and I'll get your loot back. Most of it. Some of it.\"");
+                "\"Die on a call and I'll get your loot back. Most of it. Some of it.\""),
+        PSYCHIATER("Psychiater", Rooms.Room.PAAZ, ChatFormatting.LIGHT_PURPLE, () -> ModItems.CONSULTANT_JACKET, () -> ModItems.CONSULTANT_GLASSES,
+                "\"En hoe voelt u zich daarbij?\"");
 
         public final String displayName;
         public final Rooms.Room room;
@@ -80,7 +83,8 @@ public final class Doctors {
             this.lines = lines;
         }
 
-        public String tag() { return "hospimc_doctor_" + name().toLowerCase(java.util.Locale.ROOT); }
+        /** Saved on the NPC, so it must not change: the Radiologisch technoloog was called radioloog before. */
+        public String tag() { return "hospimc_doctor_" + (this == RADIOLOGISCH_TECHNOLOOG ? "radioloog" : name().toLowerCase(java.util.Locale.ROOT)); }
 
         public static Role forRoom(Rooms.Room room) {
             for (Role r : values()) if (r.room == room && r != SPOEDARTS) return r;
@@ -141,6 +145,8 @@ public final class Doctors {
             return;
         }
         if (!there.isEmpty()) {
+            // worlds from before a role was renamed: give the NPC its new name
+            for (Mob m : there) if (m.getCustomName() == null || !m.getCustomName().getString().equals(role.displayName)) m.setCustomName(Component.literal(role.displayName).withStyle(role.color));
             if (viewer != null) say(viewer, role, role.lines[level.getRandom().nextInt(role.lines.length)]);
             return;
         }
@@ -201,9 +207,9 @@ public final class Doctors {
                 if (anchor == null || !p.level().getBlockState(anchor).is(ModBlocks.SPOEDBORD)) { doc.discard(); return; }
                 nl.hospimc.block.SpoedbordBlock.open(p, anchor);
             }
-            case RADIOLOOG -> {
+            case RADIOLOGISCH_TECHNOLOOG -> {
                 String s = Calls.statusLine(p);
-                say(p, role, s != null ? "\"Imaging of your current call: " + s + ". Clinical correlation recommended.\""
+                say(p, role, s != null ? "\"Scan of your current call: " + s + ". The radioloog will read it. Eventually.\""
                         : role.lines[p.getRandom().nextInt(role.lines.length)] + " (I put the mini-boss on every call on the Spoedbord.)");
             }
             case KLINISCH_BIOLOOG -> {
@@ -220,6 +226,11 @@ public final class Doctors {
                         + " were hemolysed. Here: " + reports + " Casusverslag" + (reports > 1 ? "en" : "") + ".\"");
             }
             case ANATOOM_PATHOLOOG -> say(p, role, role.lines[p.getRandom().nextInt(role.lines.length)]);
+            case PSYCHIATER -> {
+                if (!(p.level().getBlockState(anchor).getBlock() instanceof nl.hospimc.block.RoomBlock couch)) { doc.discard(); return; }
+                couch.openMenu(p, owner, anchor);
+                say(p, role, role.lines[0]);
+            }
         }
     }
 

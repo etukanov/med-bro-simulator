@@ -84,7 +84,7 @@ public enum SubSpecialty {
     TROPISCHE_GENEESKUNDE(Rank.HUISARTS, "Tropische geneeskunde", "Malariapil niet vergeten!",
             "Immune to Poison and permanent fire resistance. You've been to hotter places.", () -> Items.CACTUS),
     STAGEMEESTER(Rank.HUISARTS, "Stagemeester", "Doe jij het maar eens.",
-            "+20% XP when studying. The stagiair does the work, you sign the logbook.", () -> ModItems.CLIPBOARD),
+            "+20% XP when studying. The stagiair does the work, you sign the logbook.", () -> Items.WRITABLE_BOOK),
     HUISBEZOEK(Rank.HUISARTS, "Huisbezoek", "De koffie staat al klaar, dokter.",
             "Heal half a heart every 8 seconds. Every patient offers you a coffee and a koekje.", () -> ModItems.COFFEE);
 
@@ -105,6 +105,32 @@ public enum SubSpecialty {
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
     public Item icon() { return icon.get(); }
+
+    /** The effect in a few words, for the buffs list on the HUD. */
+    public String hudText() {
+        return switch (this) {
+            case ALGEMENE_HEELKUNDE -> "+15% melee damage";
+            case NKO -> "Monsters nearby glow";
+            case OFTALMOLOGIE -> "Night vision";
+            case ORTHOPEDIE -> "More knockback, take less";
+            case CARDIOLOGIE -> "+2 hearts";
+            case GASTRO_ENTEROLOGIE -> "Meals heal, no hunger/nausea";
+            case NEFROLOGIE -> "Immune to Wither";
+            case PNEUMOLOGIE -> "Water breathing";
+            case INTENSIEVE_ZORG -> "Heals below 4 hearts";
+            case PIJNKLINIEK -> "+3 armor";
+            case KINDERANESTHESIE -> "Slows monsters nearby";
+            case LOCOREGIONALE_ANESTHESIE -> "+0.5 block reach";
+            case INTERVENTIONELE_RADIOLOGIE -> "+15% attack speed";
+            case NEURORADIOLOGIE -> "Players nearby glow";
+            case ECHOGRAFIE -> "Immune to Slowness/Fatigue";
+            case NUCLEAIRE_GENEESKUNDE -> "Attackers glow and slow down";
+            case SPORTGENEESKUNDE -> "+15% speed";
+            case TROPISCHE_GENEESKUNDE -> "No poison, no fire damage";
+            case STAGEMEESTER -> "+20% study XP";
+            case HUISBEZOEK -> "Slowly heals you";
+        };
+    }
 
     public static SubSpecialty byId(String id) {
         for (SubSpecialty s : values()) if (s.id().equalsIgnoreCase(id)) return s;

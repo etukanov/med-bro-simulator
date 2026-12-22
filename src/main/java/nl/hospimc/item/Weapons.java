@@ -119,7 +119,7 @@ public final class Weapons {
                 if (sp.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
                 target.heal(12f);
                 sl.sendParticles(ParticleTypes.HEART, target.getX(), target.getY() + 1.5, target.getZ(), 6, 0.3, 0.3, 0.3, 0);
-                sp.getCooldowns().addCooldown(stack, 200);
+                startCooldown(sp, stack, 200);
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;

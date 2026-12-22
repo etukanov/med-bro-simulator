@@ -7,6 +7,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import nl.hospimc.client.settings.HudSettingsScreen;
 import nl.hospimc.map.MapMarkers;
 
 import java.util.ArrayList;
@@ -25,6 +26,8 @@ public class MapScreen extends Screen {
     private int[] colors;
     private int sampledCols, sampledRows, sampledZoom, sampledX0, sampledZ0;
     private long sampledAt;
+    private static final int SETTINGS_H = 15;
+    private int settingsX, settingsY, settingsW;
     private final List<Hit> hits = new ArrayList<>();
 
     private record Hit(int x, int y, int w, int h, MapMarkers.Marker marker) {
@@ -95,7 +98,8 @@ public class MapScreen extends Screen {
         g.enableScissor(x0, y0, x1, y1);
         int tx = x0 + (int) Math.round((sampledX0 - (centerX - w / 2.0 * zoom)) / zoom);
         int tz = y0 + (int) Math.round((sampledZ0 - (centerZ - h / 2.0 * zoom)) / zoom);
-        MapDraw.terrain(g, colors, sampledCols, sampledRows, tx, tz);
+        MapDraw.Clip clip = new MapDraw.Clip(x0, y0, x1, y1, false);
+        MapDraw.terrain(g, colors, sampledCols, sampledRows, tx, tz, clip);
         g.disableScissor();
 
         double cxs = x0 + w / 2.0, cys = y0 + h / 2.0;
@@ -105,17 +109,23 @@ public class MapScreen extends Screen {
             int sx = (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom), sy = (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom);
             int r = Math.max(2, m.radius() / zoom);
             boolean call = m.kind() == MapMarkers.Kind.OWN_CALL || m.kind() == MapMarkers.Kind.OTHER_CALL;
-            if (call) MapDraw.disc(g, sx, sy, r, 0x30000000 | m.color(), x0, y0, x1, y1);
-            MapDraw.ring(g, sx, sy, r, (call ? 0xC0000000 : 0x90000000) | m.color(), x0, y0, x1, y1);
+            if (call) MapDraw.disc(g, sx, sy, r, 0x30000000 | m.color(), clip);
+            MapDraw.ring(g, sx, sy, r, (call ? 0xC0000000 : 0x90000000) | m.color(), clip);
         }
         // icons
         MapMarkers.Marker hover = null;
         for (MapMarkers.Marker m : MapState.markers) {
-            if (!m.dim().equals(dim)) continue;
+            if (!m.dim().equals(dim) || m.kind() == MapMarkers.Kind.COLLEAGUE) continue;
             int sx = (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom), sy = (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom);
             if (sx < x0 + 3 || sy < y0 + 3 || sx >= x1 - 3 || sy >= y1 - 3) continue;
             MapDraw.icon(g, m, sx, sy, false, time);
             if (Math.abs(mx - sx) <= 5 && Math.abs(my - sy) <= 5) hover = m;
+        }
+        for (MapPlayers.Entry o : MapPlayers.list(mc, dim)) {
+            int sx = (int) Math.round(cxs + (o.x() - centerX) / zoom), sy = (int) Math.round(cys + (o.z() - centerZ) / zoom);
+            if (sx < x0 + 5 || sy < y0 + 5 || sx >= x1 - 5 || sy >= y1 - 5) continue;
+            MapDraw.other(g, o, sx, sy);
+            if (Math.abs(mx - sx) <= 5 && Math.abs(my - sy) <= 5) hover = o.marker(dim);
         }
         int psx = (int) Math.round(cxs + (p.getX() - centerX) / zoom), psy = (int) Math.round(cys + (p.getZ() - centerZ) / zoom);
         if (psx >= x0 + 4 && psy >= y0 + 4 && psx < x1 - 4 && psy < y1 - 4) MapDraw.player(g, psx, psy, p.getYRot());
@@ -133,6 +143,12 @@ public class MapScreen extends Screen {
         g.fill(lx, y0, width - PAD, y1, 0xFFCFB07C);
         g.text(font, "Discovered here", lx + 5, ly + 5, 0xFF3A2E25, false);
         ly += 18;
+        int listEnd = y1 - 20;
+        settingsX = lx + 3;
+        settingsY = y1 - 18;
+        settingsW = width - PAD - lx - 6;
+        g.fill(settingsX, settingsY, settingsX + settingsW, settingsY + SETTINGS_H, overSettings(mx, my) ? 0xFF5C4A3C : 0xFF4A3B30);
+        g.centeredText(font, "HUD settings", settingsX + settingsW / 2, settingsY + 4, 0xFFF0C24B);
         List<MapMarkers.Marker> list = new ArrayList<>();
         int elsewhere = 0;
         for (MapMarkers.Marker m : MapState.markers) {
@@ -148,7 +164,7 @@ public class MapScreen extends Screen {
             g.text(font, "put them on your map.", lx + 5, ly + 20, 0xFF6B5638, false);
         }
         for (MapMarkers.Marker m : list) {
-            if (ly + 22 > y1) break;
+            if (ly + 22 > listEnd) break;
             int rowW = width - PAD - lx - 6;
             boolean rowHover = mx >= lx + 3 && my >= ly - 1 && mx < lx + 3 + rowW && my < ly + 21;
             g.fill(lx + 3, ly - 1, lx + 3 + rowW, ly + 21, rowHover ? 0xFF5C4A3C : 0xFF4A3B30);
@@ -159,13 +175,17 @@ public class MapScreen extends Screen {
             if (rowHover) hover = m;
             ly += 24;
         }
-        if (elsewhere > 0 && ly + 10 <= y1) g.text(font, "+" + elsewhere + " in other dimensions", lx + 5, ly + 2, 0xFF6B5638, false);
+        if (elsewhere > 0 && ly + 10 <= listEnd) g.text(font, "+" + elsewhere + " in other dimensions", lx + 5, ly + 2, 0xFF6B5638, false);
 
         if (hover != null) {
             g.setComponentTooltipForNextFrame(font, List.of(Component.literal(hover.label()),
                     Component.literal("X " + hover.x() + ", Z " + hover.z() + " (" + MapDraw.distance(hover.x() + 0.5 - p.getX(), hover.z() + 0.5 - p.getZ()) + ")")
                             .withStyle(net.minecraft.ChatFormatting.GRAY)), mx, my);
         }
+    }
+
+    private boolean overSettings(double mx, double my) {
+        return mx >= settingsX && my >= settingsY && mx < settingsX + settingsW && my < settingsY + SETTINGS_H;
     }
 
     private static double sq(double v) { return v * v; }
@@ -177,6 +197,10 @@ public class MapScreen extends Screen {
             return true;
         }
         if (event.isLeftMouse()) {
+            if (overSettings(event.x(), event.y())) {
+                Minecraft.getInstance().gui.setScreen(new HudSettingsScreen(this));
+                return true;
+            }
             for (Hit hit : hits) {
                 if (hit.contains(event.x(), event.y())) {
                     following = false;

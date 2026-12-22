@@ -186,8 +186,7 @@ for k in items:
 
 ARMOR = ('scrub_', 'surgeon_', 'consultant_', 'huisarts_', 'surgical_cap', 'surgical_gown', 'surgical_drapes', 'surgical_clogs')
 def kind(i):
-    if i.startswith(ARMOR) or i in ('hoodie','jeans','name_badge','hospital_clogs','reinforced_coat','white_coat','patient_gown','student_pass'): return 'Armor'
-    if i in ('clipboard','lead_shield'): return 'Shield'
+    if i.startswith(ARMOR) or i in ('hoodie','jeans','name_badge','hospital_clogs','reinforced_coat','white_coat','patient_gown','student_pass','neusmasker','festival_wellies','steunkousen','halskraag','heupbeschermer','covid_suit'): return 'Armor'
     if i in ('prescription_pen','amputation_saw','mri_magnet'): return 'Ultimate'
     if i in ('sterile_steel','medical_fabric','surgical_kit','circuit_board'): return 'Component'
     if i in blocks: return 'Block'
@@ -196,7 +195,7 @@ def kind(i):
     if i in ('de_boron','hospital_badge','surgical_scissors'): return 'Throwable'
     if i in ('coffee','vaccine'): return 'Consumable'
     return 'Instrument'
-KINDS = ['XP resource','Key item','Component','Instrument','Throwable','Ultimate','Shield','Armor','Consumable','Block']
+KINDS = ['XP resource','Key item','Component','Instrument','Throwable','Ultimate','Armor','Consumable','Block']
 
 def recipe_json(d):
     r = {'count': d['result'].get('count', 1)}

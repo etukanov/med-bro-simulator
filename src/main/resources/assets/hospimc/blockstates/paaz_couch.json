@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hospimc:block/paaz_couch"
+    },
+    "facing=east": {
+      "model": "hospimc:block/paaz_couch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hospimc:block/paaz_couch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hospimc:block/paaz_couch",
+      "y": 270
+    }
+  }
+}
