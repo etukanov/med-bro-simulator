@@ -81,7 +81,7 @@ public enum GearTier {
             }
             line.append(" (anvil)");
         }
-        out.accept(line.withStyle(ChatFormatting.DARK_GRAY));
+        out.accept(line.withStyle(ChatFormatting.GRAY));
     }
 
     /** "★★★☆☆ Rare" in the tier's colour. */

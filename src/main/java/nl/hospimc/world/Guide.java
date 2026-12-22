@@ -40,11 +40,11 @@ public final class Guide {
             new Object[]{"Your hospital", 81},
             new Object[]{"Rooms and staff", 99},
             new Object[]{"Armor", 122},
-            new Object[]{"Crafting", 128},
-            new Object[]{"Nights & wacht", 133},
-            new Object[]{"Hostile mobs", 136},
-            new Object[]{"Pandemic", 138},
-            new Object[]{"PvP and commands", 140}
+            new Object[]{"Crafting", 131},
+            new Object[]{"Nights & wacht", 136},
+            new Object[]{"Hostile mobs", 139},
+            new Object[]{"Pandemic", 141},
+            new Object[]{"PvP and commands", 143}
     };
 
     private static final String[][] PAGES = {
@@ -86,9 +86,9 @@ public final class Guide {
             new String[]{"Internist (cont.)", "**Set**: +3 hearts, Resistance I, immune to poison, bleeding and infection, hard to knock back."},
             new String[]{"Huisarts", "**Huisarts = THIEF.**\n**Doctor's Bag**: invisible speed dash.\n**Prescription Pad**: enemies get Weakness and Slowness."},
             new String[]{"Huisarts (cont.)", "**Set**: +8 hearts, Resistance I, Speed II, Jump Boost, no fall damage, +3 damage from behind."},
-            new String[]{"Instruments", "You **craft** every instrument (only the Exam Pencil is in the starter kit). Each has a tier: Common, Uncommon, Rare, Epic or Legendary (the ultimates). They are unbreakable and only"},
-            new String[]{"Instruments (cont.)", "work for their class.\n\n**Left-click**: hit (some have an on-hit effect).\n**Right-click**: ability with a cooldown."},
-            new String[]{"Instruments (cont.)", "The tooltip tells you everything.\n\nRecipes: **/medbro instrument**"},
+            new String[]{"Instruments", "You **craft** every instrument (only the Exam Pencil is in the starter kit). Each has a tier: Common, Uncommon, Rare, Epic or Legendary (the ultimates). They only work for their"},
+            new String[]{"Instruments (cont.)", "class.\n\n**Left-click**: hit (some have an on-hit effect).\n**Right-click**: ability with a cooldown.\nThe tooltip tells you everything."},
+            new String[]{"Instruments (cont.)", "Recipes: **/medbro instrument**"},
             new String[]{"Recipes 1", "All shapeless.\n**Exam Pencil**: Stick, Coal\n**Tongue Depressor**: 2 Sticks, Planks\n**Reflex Hammer**: Iron Ingot, Slime Ball, Stick"},
             new String[]{"Recipes 1 (cont.)", "**Stethoscope**: 2 Iron, 2 String, Copper Ingot\n**Syringe**: Sterile Steel, Glass Bottle, Pill Strip, Blood Sample"},
             new String[]{"Recipes 2", "**Suture Needle**: 2 Sterile Steel, Diamond, String, Bandage\n**BP Cuff**: 2 Medical Fabric, Diamond, Sterile Steel\n**DECT**: Circuit Board, Diamond, 2 Iron"},
@@ -169,6 +169,9 @@ public final class Guide {
             new String[]{"IV drip", "Two-block-tall drip stand (needs free space above). Everyone within 3 blocks gets **Regeneration I**, friend or foe. Several rooms need one."},
             new String[]{"Armor ladder", "**Aspirant**: Hoodie, Jeans, Student Pass (Speed I).\n**Student**: Scrubs (XP items fly to you).\n**Stagiair+**: Name Badge, White Coat, Clogs (+10% XP)."},
             new String[]{"Armor ladder (cont.)", "**Tier 4**: Reinforced Coat (faster cooldowns)."},
+            new String[]{"Odd armor", "No set, no class lock, one small bonus each:\n**Neusmasker**: none\n**Wellies**: faster in water\n**Steunkousen**: +5% speed\n**Halskraag**: less knockback"},
+            new String[]{"Odd armor (cont.)", "**Heupbeschermer**: half fall damage\n**Covid Suit**: no infection\n\nThe last two only drop from call bosses and supply crates."},
+            new String[]{"Durability", "Rarer gear lasts longer. **Legendary** gear and the **Boron** never break.\n\nRepair the rest on an **anvil** for Minecraft XP levels. The tooltip tells you with what."},
             new String[]{"Specialist sets", "Each set is locked to its own class:\n**Surgeon set**: Heelkunde.\n**Medicine consultant set**: Interne.\n**Huisarts set**: Huisarts."},
             new String[]{"Specialist sets (cont.)", "Recipes: diamond armor shapes with a **Surgical Kit**, **Medical Fabric** or **Textbook** in the middle."},
             new String[]{"Class strengths", "Your class's real strength is its **full armor set**:\n**Surgeon**: damage + bleed.\n**Internist**: tank.\n**Huisarts**: speed thief.\n**Anesthesist**: bruiser."},
