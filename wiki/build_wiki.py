@@ -186,7 +186,7 @@ for k in items:
 
 ARMOR = ('scrub_', 'surgeon_', 'consultant_', 'huisarts_', 'surgical_cap', 'surgical_gown', 'surgical_drapes', 'surgical_clogs')
 def kind(i):
-    if i.startswith(ARMOR) or i in ('hoodie','jeans','name_badge','hospital_clogs','reinforced_coat','white_coat','patient_gown','student_pass'): return 'Armor'
+    if i.startswith(ARMOR) or i in ('hoodie','jeans','name_badge','hospital_clogs','reinforced_coat','white_coat','patient_gown','student_pass','neusmasker','festival_wellies','steunkousen','halskraag','heupbeschermer','covid_suit'): return 'Armor'
     if i in ('clipboard','lead_shield'): return 'Shield'
     if i in ('prescription_pen','amputation_saw','mri_magnet'): return 'Ultimate'
     if i in ('sterile_steel','medical_fabric','surgical_kit','circuit_board'): return 'Component'
