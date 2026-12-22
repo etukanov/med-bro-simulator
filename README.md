@@ -831,9 +831,9 @@ piece on, it pops back into their inventory.
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
 **Epic** and **cannot be crafted or bought**: it only drops, very rarely, from hostile mobs killed by a player
 (1 in 400), from the best structure chests (3%) and from supply crates (4%). Right-click to throw it: 8 damage plus
-"information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 2s cooldown. That is strong, but still less than
-every Legendary weapon. The book doesn't vanish: it drops on the floor where it lands, so go and pick it up
-(and keep an eye on it in PvP). A used copy still sells for €1 at the billing counter.
+"information overload" (nausea 5s, Slowness II 2s, Weakness 3s), 5s cooldown. That is strong, but still less than
+every Legendary weapon. The book stays in your inventory when you throw it, so there is nothing to pick up
+afterwards. A used copy still sells for €1 at the billing counter.
 
 ## Weapon tiers
 
