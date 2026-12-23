@@ -47,7 +47,7 @@ pages = [
 ("Triage", "**Groen**: anyone\n**Geel**: Student\n**Oranje**: Co-assistent\n**Rood**: tier 4\n**Code Zwart**: a real structure, a tier 5 online.\nOranje needs **Emergency II**, Rood and Code Zwart **III**."),
 ("Burnout", "Every call adds burnout. At **45 / 70 / 90** you get a bit slower and weaker.\nIt fades by itself between calls; sleep or the **PAAZ** couch clears it."),
 ("Going home", "**Voorschrift Liggend Vervoer** (paper + klevertje + redstone): stand still 10 s and the ambulance takes you home.\nNot on a call, not with call loot, once per 10 minutes."),
-("Nights", "**Night shift**: patients march on the bases of players at home. Kill them for XP.\n**Wachtdienst**: some nights one player is on call: no sleeping, monsters come to them. Survive till dawn for a big reward."),
+("Nights", "**Night shift**: patients march on the bases of players at home. Kill them for XP.\n**Wachtdienst**: after the first week, one player is sometimes on call: no sleeping, monsters come to them. Survive till dawn for a big reward."),
 ("Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."),
 ("Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."),
 ("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."),
