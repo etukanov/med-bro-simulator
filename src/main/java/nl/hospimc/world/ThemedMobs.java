@@ -27,9 +27,11 @@ import java.util.Map;
  * you look at them), hospital clothes on zombies and skeletons, and resource-pack skins for creepers,
  * spiders and witches. About 1 in 60 is a rare variant: bigger, tougher, with a gold name, and it drops
  * Patient Files and sometimes a key item when a player kills it. Each mob is only rolled once.
+ * The gold name only shows while you can see the mob, never through walls (MobRendererMixin).
  */
 public final class ThemedMobs {
     public static final String RARE = "hospimc_rare";
+    private static final String STAR = "★ ";
     private static final String ROLLED = "hospimc_rolled";
     private static final float RARE_CHANCE = 1f / 60f;
 
@@ -66,7 +68,7 @@ public final class ThemedMobs {
             boolean rare = !mob.isBaby() && level.getRandom().nextFloat() < RARE_CHANCE;
             if (rare) {
                 mob.addTag(RARE);
-                mob.setCustomName(Component.literal("★ " + names[1]).withStyle(ChatFormatting.GOLD));
+                mob.setCustomName(Component.literal(STAR + names[1]).withStyle(ChatFormatting.GOLD));
                 mob.setCustomNameVisible(true);
                 scale(mob, Attributes.SCALE, 1.3);
                 scale(mob, Attributes.MAX_HEALTH, 2.0);
@@ -87,6 +89,11 @@ public final class ThemedMobs {
             if (roll < 0.05f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.RIZIV_NUMBER));
             else if (roll < 0.20f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.TRAINING_POSITION));
         });
+    }
+
+    /** Recognised by its name, because clients don't know a mob's tags. */
+    public static boolean isRare(Mob mob) {
+        return mob.getCustomName() != null && mob.getCustomName().getString().startsWith(STAR);
     }
 
     private static void scale(Mob mob, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attr, double factor) {
