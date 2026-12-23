@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "hospimc:block/operating_table"
+  "model": "hospimc:item/operating_table"
  }
 }

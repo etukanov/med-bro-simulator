@@ -55,14 +55,14 @@ class Piece:
         self.patches.append(im)
         return len(self.patches) - 1
 
-    def box(self, x0, y0, z0, x1, y1, z1, mat, turn=None, glow=0, screen=None, **art):
+    def box(self, x0, y0, z0, x1, y1, z1, mat, turn=None, glow=0, screen=None, skip=(), **art):
         """art: rows of INK letters per side ('.' = the material); mat_<side> = another material for that side.
-        turn = (axis, angle, (x, y, z)); screen = the side that shows the animated screen texture."""
+        turn = (axis, angle, (x, y, z)); screen = the side that shows the animated screen texture; skip = sides nobody sees."""
         faces = {}
         for side in SIDES:
             w, h = {'front': (x1 - x0, y1 - y0), 'left': (z1 - z0, y1 - y0), 'top': (x1 - x0, z1 - z0)}[
                 {'back': 'front', 'right': 'left', 'bottom': 'top'}.get(side, side)]
-            if w <= 0 or h <= 0: continue
+            if w <= 0 or h <= 0 or side in skip: continue
             if side == screen:
                 faces[side] = ('screen', w, h)
                 continue
@@ -192,44 +192,79 @@ def coffee_machine(p):
     p.box(14, 6, 10, 15.5, 9.5, 12, WHITE); p.box(14, 9.5, 10, 15.5, 10, 12, RED)        # spare cups
 
 # ── the ones that looked the most wrong as a cube ──
-@piece(TEAL)
+class Long:
+    """Two pieces drawn as one, 32 long: z = 0 is the foot end, where you stand when you place it. Boxes are cut at z = 16."""
+    def __init__(self, foot, head): self.foot, self.head = foot, head
+
+    def box(self, x0, y0, z0, x1, y1, z1, mat, turn=None, **art):
+        for p, dz in ((self.foot, 0), (self.head, 16)):
+            if turn:                                            # a tilted box stays whole, in the half where it starts
+                if dz == (16 if z0 >= 16 else 0):
+                    axis, angle, (ox, oy, oz) = turn
+                    p.box(x0, y0, z0 - dz, x1, y1, z1 - dz, mat, (axis, angle, (ox, oy, oz - dz)), **art)
+                continue
+            a, b = max(z0, dz), min(z1, dz + 16)
+            if a >= b: continue
+            n, part = math.ceil(z1 - z0), dict(art)
+            back, front = round(z1 - b), n - round(z1 - a)      # rows cut off at the back and at the front
+            if 'top' in art: part['top'] = (art['top'] + [''] * n)[:n][back:n - front]
+            for side in ('left', 'right'):
+                if side in art: part[side] = [r.ljust(n)[back:n - front] if side == 'left' else r.ljust(n)[front:n - back] for r in art[side]]
+            p.box(x0, y0, a - dz, x1, y1, b - dz, mat, skip=[f for f, cut in (('front', a != z0), ('back', b != z1)) if cut], **part)
+
+LONG = []
+def long_piece(particle):
+    def make(draw):
+        halves = [Piece(f'{draw.__name__}_{h}', particle) for h in ('foot', 'head')]
+        draw(Long(*halves))
+        for p in halves: PIECES[p.name] = p
+        LONG.append(draw.__name__)
+        return halves
+    return make
+
+@long_piece(TEAL)
 def operating_table(p):
-    p.box(4, 0, 4, 12, 1.5, 13, STEEL); p.box(6, 1.5, 6, 10, 8, 11, CHROME)
-    p.box(2, 8, 0, 14, 9, 16, STEEL)
-    p.box(1.25, 8.25, 2, 2, 9, 14, CHROME); p.box(14, 8.25, 2, 14.75, 9, 14, CHROME)
-    p.box(2.5, 9, .5, 13.5, 11, 11.5, TEAL, top=['', '', '..wwwwwww..', '..wtttttw..', '..wttrttw..', '..wttrttw..', '..wtrtttw..', '..wwwwwww..', '', ''])
-    p.box(1.75, 6, 1, 2.5, 11, 11, TEAL); p.box(13.5, 6, 1, 14.25, 11, 11, TEAL)             # the drape hangs over the sides
-    p.box(3.5, 9, 12, 12.5, 10.5, 16, DARK); p.box(5, 10.5, 12.75, 11, 12, 15.25, SHEET)
-    p.box(14, 9, 12, 15, 13, 13, CHROME)                                                    # instrument tray
-    p.box(11.75, 13, 9, 16, 13.5, 14, STEEL, top=['s.ww', 'swrw', 's.ww', 'S.S.', 'S.S.'])
+    p.box(4, 0, 8, 12, 1.5, 24, STEEL); p.box(6, 1.5, 12, 10, 8, 20, CHROME)
+    p.box(2, 8, 0, 14, 9, 32, STEEL)
+    p.box(1.25, 8.25, 3, 2, 9, 29, CHROME); p.box(14, 8.25, 3, 14.75, 9, 29, CHROME)
+    p.box(2.5, 9, 1, 13.5, 11, 23, TEAL, top=['', '', '', '..wwwwwww..', '..wtttttw..', '..wttrttw..', '..wtttrtw..', '..wttrttw..', '..wttrttw..', '..wtrtttw..', '..wtttttw..', '..wwwwwww..'])
+    p.box(1.75, 5, 2, 2.5, 11, 22, TEAL); p.box(13.5, 5, 2, 14.25, 11, 22, TEAL)             # the drape hangs over the sides
+    p.box(3, 9, 23, 13, 10.5, 32, DARK); p.box(4.5, 10.5, 25, 11.5, 12, 30, SHEET)
+    p.box(14, 9, 19, 15, 13, 20, CHROME)                                                    # instrument tray
+    p.box(11.75, 13, 17, 16, 13.5, 24, STEEL, top=['s.ww', 'swrw', 's.ww', '....', 'S.S.', 'S.S.', 'S.S.'])
 
-@piece(STEEL)
+@long_piece(STEEL)
 def autopsy_table(p):
-    for x in (2, 12.5): p.box(x, 0, 2, x + 1.5, 8, 3.5, GREY); p.box(x, 0, 12.5, x + 1.5, 8, 14, GREY)
-    p.box(2, 2.5, 2.5, 14, 3.25, 13.5, STEEL)
-    p.box(3, 3.25, 5, 7, 6.5, 9, WHITE, front=['.rr.', '.rr.', ''], top=['ssss', 'ssss', 'ssss', 'ssss'])     # for the leftovers
-    p.box(1, 8, 0, 15, 9, 16, STEEL)
-    p.box(1, 9, 0, 2, 10, 16, CHROME); p.box(14, 9, 0, 15, 10, 16, CHROME); p.box(2, 9, 0, 14, 10, 1, CHROME); p.box(2, 9, 15, 14, 10, 16, CHROME)
-    p.box(3.5, 9, 4.5, 12.5, 12, 14.5, SHEET, top=['', '..s..s...', '...s..s..', '', '.s....s..', '..s......', '', '...s.s...'])
-    p.box(4.5, 12, 8, 11.5, 13, 14, SHEET)
-    for x in (4.5, 9): p.box(x, 9, 2.25, x + 2.5, 12.5, 4.5, SKIN, front=['.t.', '', ''])
-    p.box(4.75, 9.5, 1.75, 6.75, 11.5, 2.25, YELLOW, front=['kk', '..'])                       # the toe tag
-    p.box(13, 10, 13, 14, 15, 14, CHROME); p.box(13, 14, 10.5, 14, 15, 13, CHROME)            # tap
+    for x in (2, 12.5):
+        for z in (2, 28): p.box(x, 0, z, x + 1.5, 8, z + 1.5, GREY)
+    p.box(2, 2.5, 3, 14, 3.25, 29, STEEL)
+    p.box(3, 3.25, 6, 7, 6.5, 10, WHITE, front=['.rr.', '.rr.', ''], top=['ssss', 'ssss', 'ssss', 'ssss'])     # for the leftovers
+    p.box(8, 3.25, 19, 13, 5, 24, ORANGE)
+    p.box(1, 8, 0, 15, 9, 32, STEEL)
+    p.box(1, 9, 0, 2, 10, 32, CHROME); p.box(14, 9, 0, 15, 10, 32, CHROME); p.box(2, 9, 0, 14, 10, 1, CHROME); p.box(2, 9, 31, 14, 10, 32, CHROME)
+    p.box(4, 9, 6, 12, 11.5, 15, SHEET, top=['', '..s..s..', '...s..s.', '', '..s.....', '...s.s..'])       # legs, belly, head
+    p.box(3.5, 9, 15, 12.5, 12.5, 24, SHEET, top=['', '..s......', '...s..s..', '', '.s....s..', '..s......'])
+    p.box(4.5, 12.5, 16, 11.5, 13.5, 21, SHEET)
+    p.box(5, 9, 24, 11, 13, 29, SHEET, top=['', '.s..s.', '', '..ss..'])
+    for x in (4.5, 9): p.box(x, 9, 3.5, x + 2.5, 12.5, 6, SKIN, front=['.t.', '', ''])
+    p.box(4.75, 9.5, 3, 6.75, 11.5, 3.5, YELLOW, front=['kk', '..'])                          # the toe tag
+    p.box(13, 10, 29, 14, 16, 30, CHROME); p.box(13, 15, 26, 14, 16, 29, CHROME)              # tap
 
-@piece(RED)
+@long_piece(RED)
 def trauma_bay(p):
     for x in (2, 12.5):
-        for z in (1.5, 12.5): p.box(x, 0, z, x + 1.5, 2, z + 2, DARK, left=['.s'], right=['s.'])
-        p.box(x + .25, 2, 2, x + 1.25, 3, 14, GREY)
-    p.box(3, 2.5, 6, 13, 7, 7.5, GREY); p.box(3, 2.5, 9, 13, 7, 10.5, GREY)
-    p.box(4, 3, 1.5, 7, 6, 14, GREEN, front=['wGw', 'GwG', 'wGw'])                              # oxygen
-    p.box(1.5, 7, 0, 14.5, 8, 16, STEEL)
-    p.box(2, 8, .5, 14, 10, 10, RED, top=['', '....wwww....', '....wwww....', '..wwwwwwww..', '..wwwwwwww..', '..wwwwwwww..', '....wwww....', '....wwww....', '', ''])
-    p.box(2, 8.25, 9.5, 14, 10.25, 16.5, RED, turn=('x', -22.5, (8, 8.25, 9.5)))                # the raised back
-    p.box(4, 10.25, 11.5, 12, 11.5, 15.5, SHEET, turn=('x', -22.5, (8, 8.25, 9.5)))
+        for z in (2, 28): p.box(x, 0, z, x + 1.5, 2, z + 2, DARK, left=['.s'], right=['s.'])
+        p.box(x + .25, 2, 3, x + 1.25, 3, 29, GREY)
+    for z in (7, 23): p.box(3, 2.5, z, 13, 7, z + 2, GREY)
+    p.box(4, 3, 4, 7, 6, 20, GREEN, front=['wGw', 'GwG', 'wGw'])                                # oxygen
+    p.box(8.5, 3, 10, 12.5, 5.5, 20, ORANGE, left=['', '..wwwwww..'], right=['', '..wwwwww..'])   # the bag nobody restocked
+    p.box(1.5, 7, 0, 14.5, 8, 32, STEEL)
+    p.box(2, 8, 1, 14, 10, 20, RED, top=['', '', '', '....wwww....', '....wwww....', '....wwww....', '.wwwwwwwwww.', '.wwwwwwwwww.', '.wwwwwwwwww.', '.wwwwwwwwww.', '....wwww....', '....wwww....', '....wwww....'])
+    p.box(2, 8.25, 19.5, 14, 10.25, 32, RED, turn=('x', -22.5, (8, 8.25, 19.5)))                # the raised back
+    p.box(4, 10.25, 25.5, 12, 11.5, 31, SHEET, turn=('x', -22.5, (8, 8.25, 19.5)))
     for x in (1, 14.25):
-        p.box(x, 11, 2.5, x + .75, 12, 9.5, CHROME)
-        for z in (3, 8): p.box(x, 7.5, z, x + .75, 11, z + 1, CHROME)
+        p.box(x, 11, 5, x + .75, 12, 18, CHROME)
+        for z in (6, 11, 16): p.box(x, 7.5, z, x + .75, 11, z + 1, CHROME)
 
 @piece(WHITE)
 def mri_scanner(p):
@@ -249,14 +284,13 @@ def mri_scanner(p):
 
 @piece(ASPHALT)
 def helipad_beacon(p):
-    p.box(0, 0, 0, 16, 2, 16, ASPHALT, front=['yykkyykkyykkyykk'], back=['yykkyykkyykkyykk'], left=['yykkyykkyykkyykk'], right=['yykkyykkyykkyykk'],
-          top=['', '....yyyyyyyy....', '...y........y...', '..y..........y..', '.y..ww....ww..y.', '.y..ww....ww..y.', '.y..ww....ww..y.', '.y..wwwwwwww..y.',
-               '.y..wwwwwwww..y.', '.y..ww....ww..y.', '.y..ww....ww..y.', '.y..ww....ww..y.', '..y..........y..', '...y........y...', '....yyyyyyyy....', ''])
-    for x, z in ((.5, .5), (14, .5), (14, 14)): p.box(x, 2, z, x + 1.5, 3, z + 1.5, YELLOW, glow=12)
-    p.box(.5, 2, 14, 2, 14, 15.5, CHROME)
-    p.box(0, 14, 13.5, 2.5, 16.5, 16, RED, glow=15, front=['', '.w'])
-    for i, (m, s) in enumerate(((ORANGE, 0), (SHEET, .35), (ORANGE, .7), (SHEET, 1.05))):              # the windsock
-        p.box(2 + i * 2.5, 9.5 + s, 13 + s, 4.5 + i * 2.5, 13.5 - s, 16 - s, m)
+    p.box(3, 0, 3, 13, 1.5, 13, ASPHALT); p.box(4.5, 1.5, 4.5, 11.5, 3, 11.5, GREY)
+    for i, m in enumerate((RED, WHITE, RED)): p.box(6.25, 3 + i * 2, 6.25, 9.75, 5 + i * 2, 9.75, m)      # a striped mast
+    p.box(4.5, 9, 4.5, 11.5, 10, 11.5, DARK)
+    p.box(5.25, 10, 5.25, 10.75, 14.5, 10.75, RED, glow=15, **{side: ['', '.ww', '.w'] for side in ('front', 'back', 'left', 'right')})
+    for x in (4.5, 10.75):
+        for z in (4.5, 10.75): p.box(x, 10, z, x + .75, 14.5, z + .75, DARK)                      # the cage around the lamp
+    p.box(4.5, 14.5, 4.5, 11.5, 15.25, 11.5, DARK); p.box(7, 15.25, 7, 9, 16, 9, CHROME)
 
 # ── the rest ──
 @piece(DARK)
@@ -369,22 +403,28 @@ def save_all():
     ecg()
     for name, p in PIECES.items():
         p.save()
-        if name.startswith('paaz_couch'): continue
+        if name.endswith(('_head', '_foot')): continue
         write(f'blockstates/{name}.json', {'variants': {f'facing={f}': turned(f'hospimc:block/{name}', r) for f, r in TURNS}})
         write(f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'hospimc:block/{name}'}})
-    write('blockstates/paaz_couch.json', {'variants': {f'facing={f},part={h}': turned(f'hospimc:block/paaz_couch_{h}', r) for f, r in TURNS for h in ('head', 'foot')}})
-    # in your hand and in the inventory: both halves
+    # facing = where the head end goes. The couch is drawn from its head end, the tables from their foot end.
+    for name in ['paaz_couch'] + LONG:
+        couch = name == 'paaz_couch'
+        write(f'blockstates/{name}.json', {'variants': {f'facing={f},part={h}': turned(f'hospimc:block/{name}_{h}', r if couch else (r + 180) % 360) for f, r in TURNS for h in ('head', 'foot')}})
+        long_item(name, 45 if couch else 225, ('head', 'foot') if couch else ('foot', 'head'))
+
+def long_item(name, turn, halves):
+    """In your hand and in the inventory: both halves."""
     elements = []
-    for half, dz in (('head', -8), ('foot', 8)):
-        for e in PIECES['paaz_couch_' + half].model(dz)[1]:
+    for half, dz in zip(halves, (-8, 8)):
+        for e in PIECES[f'{name}_{half}'].model(dz)[1]:
             for f in e['faces'].values(): f['texture'] = '#' + half
             elements.append(e)
-    write('models/item/paaz_couch.json', {'parent': 'minecraft:block/block', 'elements': elements,
-          'textures': {'head': 'hospimc:block/paaz_couch_head', 'foot': 'hospimc:block/paaz_couch_foot', 'particle': 'hospimc:block/paaz_couch_head_particle'},
-          'display': {'gui': {'rotation': [30, 45, 0], 'translation': [0, 1.5, 0], 'scale': [.45, .45, .45]}, 'ground': {'translation': [0, 3, 0], 'scale': [.2, .2, .2]},
-                      'fixed': {'rotation': [0, 90, 0], 'scale': [.4, .4, .4]}, 'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [.3, .3, .3]},
-                      'firstperson_righthand': {'rotation': [0, 45, 0], 'scale': [.3, .3, .3]}}})
-    write('items/paaz_couch.json', {'model': {'type': 'minecraft:model', 'model': 'hospimc:item/paaz_couch'}})
+    write(f'models/item/{name}.json', {'parent': 'minecraft:block/block', 'elements': elements,
+          'textures': {'head': f'hospimc:block/{name}_head', 'foot': f'hospimc:block/{name}_foot', 'particle': f'hospimc:block/{name}_head_particle'},
+          'display': {'gui': {'rotation': [30, turn, 0], 'translation': [0, 1.5, 0], 'scale': [.45, .45, .45]}, 'ground': {'translation': [0, 3, 0], 'scale': [.2, .2, .2]},
+                      'fixed': {'rotation': [0, 90, 0], 'scale': [.4, .4, .4]}, 'thirdperson_righthand': {'rotation': [75, turn, 0], 'translation': [0, 2.5, 0], 'scale': [.3, .3, .3]},
+                      'firstperson_righthand': {'rotation': [0, turn, 0], 'scale': [.3, .3, .3]}}})
+    write(f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'hospimc:item/{name}'}})
 
 # ── drawing a model without the game: for --preview and for the wiki's icons ──
 def draw(model, size=160, rotation=(30, 225), zoom=.6):
@@ -426,12 +466,16 @@ def draw(model, size=160, rotation=(30, 225), zoom=.6):
             out[hit] = np.concatenate([im[row, col, :3] * (1 if e.get('light_emission') else light), im[row, col, 3:]], 2)[hit]
     return Image.fromarray(out)
 
+def picture(name, size, behind=False):
+    """A piece of furniture as its inventory icon, or seen from behind."""
+    if name == 'paaz_couch': return draw('item/' + name, size, (30, 225 if behind else 45), .42)
+    return draw(('item/' if name in LONG else 'block/') + name, size, (30, 45 if behind else 225), .42 if name in LONG else .6)
+
 if __name__ == '__main__':
     save_all()
     if '--preview' in sys.argv:
-        names, s = [n for n in PIECES if not n.startswith('paaz')], 300
+        names, s = [n for n in PIECES if not n.endswith(('_head', '_foot'))] + LONG + ['paaz_couch'], 300
         sheet = Image.new('RGBA', (s * 6, s * 6), (92, 100, 112, 255))
-        for i, n in enumerate([f'block/{n}' for n in names] + ['item/paaz_couch']):
-            views = ((30, 225), (30, 45)) if n.startswith('block') else ((30, 45), (30, 225))
-            for j, r in enumerate(views): sheet.alpha_composite(draw(n, s, r, .6 if n.startswith('block') else .4), ((i % 3 * 2 + j) * s, i // 3 * s))
+        for i, n in enumerate(names):
+            for j in (0, 1): sheet.alpha_composite(picture(n, s, j), ((i % 3 * 2 + j) * s, i // 3 * s))
         sheet.convert('RGB').save(sys.argv[sys.argv.index('--preview') + 1])
