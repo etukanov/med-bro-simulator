@@ -298,6 +298,12 @@ public final class ModItems {
     public static final Item ENTRANCE_DOOR = door(ModBlocks.ENTRANCE_DOOR, "glass doors that slide open when you walk up", "The only thing in this hospital that happens automatically.");
     public static final Item SPOED_DOOR = door(ModBlocks.SPOED_DOOR, "both open together", "Hurry through, then wait four hours.");
     public static final Item HOSPITAL_DOOR = door(ModBlocks.HOSPITAL_DOOR, "both open together", "Wide enough for a bed. Tested with a student in it.");
+    public static final Item KLEEDKAST = furniture(ModBlocks.KLEEDKAST, Rarity.UNCOMMON, "Smells like a double shift.",
+            "Right-click: swap your armor and trinkets with the outfit inside", "Yours while your clothes are in it");
+    public static final Item HOSPITAL_BED = furniture(ModBlocks.HOSPITAL_BED, Rarity.COMMON, "Goes up, goes down, never the way you want.",
+            "Sleep and respawn in it, like any bed", "Counts as a bed for the ICU and the Emergency Department");
+    public static final Item TL_LAMP = furniture(ModBlocks.TL_LAMP, Rarity.COMMON, "Makes everyone look ill. Handy for diagnoses.",
+            "Hangs under a ceiling", "Bright enough to keep monsters from spawning");
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);
@@ -505,6 +511,11 @@ public final class ModItems {
 
     private static Item blockItem(Block block, Rarity rarity) {
         return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), p -> new BlockItem(block, p),
+                new Item.Properties().useBlockDescriptionPrefix().rarity(rarity));
+    }
+
+    private static Item furniture(Block block, Rarity rarity, String joke, String... does) {
+        return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), p -> new nl.hospimc.item.FurnitureItem(block, p, joke, does),
                 new Item.Properties().useBlockDescriptionPrefix().rarity(rarity));
     }
 

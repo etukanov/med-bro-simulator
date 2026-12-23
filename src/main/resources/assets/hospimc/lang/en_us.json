@@ -204,5 +204,8 @@
   "tag.item.hospimc.repairs_basic_instruments": "Repairs simple instruments",
   "tag.item.hospimc.repairs_instruments": "Repairs advanced instruments",
   "tag.item.hospimc.repairs_fabric": "Repairs coats and braces",
-  "tag.item.hospimc.repairs_bandage": "Repairs with a bandage"
+  "tag.item.hospimc.repairs_bandage": "Repairs with a bandage",
+  "block.hospimc.kleedkast": "Kleedkast",
+  "block.hospimc.hospital_bed": "Hospital Bed",
+  "block.hospimc.tl_lamp": "TL Lamp"
 }

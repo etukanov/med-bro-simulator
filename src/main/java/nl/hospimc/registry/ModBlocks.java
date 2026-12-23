@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import nl.hospimc.HospiMC;
@@ -50,6 +51,22 @@ public final class ModBlocks {
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.EntranceDoorBlock.Sensor> ENTRANCE_DOOR_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("entrance_door"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.EntranceDoorBlock.Sensor::new, java.util.Set.of(ENTRANCE_DOOR)));
+
+    // Furniture
+    /** Locker: swaps what you wear with the outfit inside. */
+    public static final Block KLEEDKAST = register("kleedkast", nl.hospimc.block.KleedkastBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 1200f).sound(BlockSoundSets.METAL).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.KleedkastBlock.Entity> KLEEDKAST_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("kleedkast"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.KleedkastBlock.Entity::new, java.util.Set.of(KLEEDKAST)));
+    /** A normal bed in every way, so it counts for the ICU and the Emergency Department too. Villagers don't claim it. */
+    public static final Block HOSPITAL_BED = register("hospital_bed", p -> new net.minecraft.world.level.block.BedBlock(net.minecraft.world.item.DyeColor.WHITE, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4f).sound(BlockSoundSets.METAL).noOcclusion()
+                    .bounceRestitution(0.75f).fallDistanceReduction(0.5f).pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+    public static final Block TL_LAMP = register("tl_lamp", nl.hospimc.block.TlLampBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(BlockSoundSets.GLASS).lightLevel(s -> 15).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
     public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
