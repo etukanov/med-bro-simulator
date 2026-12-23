@@ -982,13 +982,11 @@ already inside (under a roof, on the reception desk's side) can always leave thr
 
 ### Floors
 
-Cheap floors for the hospital itself. They do nothing special, except look sterile.
+Cheap linoleum for the hospital itself. It does nothing special, except look sterile.
 
 | Block | Recipe |
 |---|---|
-| **Linoleum** (White, Mint Green, Light Blue) | 8 Stone around White, Green or Light Blue Dye, makes 8. Dye it again the same way. Also as stairs and slabs |
-| **Checkered Lab Tiles** | 8 White Linoleum around Black Dye, makes 8 |
-| **Checkered Operating Room Tiles** | 2 White and 2 Mint Green Linoleum in a checker pattern, makes 4 |
+| **Linoleum** (White, Mint Green, Light Blue, Gray) | 8 Stone around White, Green, Light Blue or Gray Dye, makes 8. Dye it again the same way. Also as stairs and slabs |
 
 **Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.

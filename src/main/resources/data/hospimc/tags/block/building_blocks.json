@@ -3,13 +3,14 @@
     "hospimc:white_linoleum",
     "hospimc:mint_linoleum",
     "hospimc:light_blue_linoleum",
-    "hospimc:lab_tiles",
-    "hospimc:operating_room_tiles",
+    "hospimc:gray_linoleum",
     "hospimc:white_linoleum_stairs",
     "hospimc:mint_linoleum_stairs",
     "hospimc:light_blue_linoleum_stairs",
+    "hospimc:gray_linoleum_stairs",
     "hospimc:white_linoleum_slab",
     "hospimc:mint_linoleum_slab",
-    "hospimc:light_blue_linoleum_slab"
+    "hospimc:light_blue_linoleum_slab",
+    "hospimc:gray_linoleum_slab"
   ]
 }

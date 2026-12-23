@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "hospimc:white_linoleum",
-    "X": "minecraft:black_dye"
+    "#": "#hospimc:linoleum",
+    "X": "minecraft:gray_dye"
   },
   "pattern": [
     "###",
@@ -11,7 +11,7 @@
     "###"
   ],
   "result": {
-    "id": "hospimc:lab_tiles",
+    "id": "hospimc:gray_linoleum",
     "count": 8
   }
 }

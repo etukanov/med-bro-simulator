@@ -307,8 +307,9 @@ public final class ModItems {
     public static final Item LIGHT_BLUE_LINOLEUM = blockItem(ModBlocks.LIGHT_BLUE_LINOLEUM, Rarity.COMMON);
     public static final Item LIGHT_BLUE_LINOLEUM_STAIRS = blockItem(ModBlocks.LIGHT_BLUE_LINOLEUM_STAIRS, Rarity.COMMON);
     public static final Item LIGHT_BLUE_LINOLEUM_SLAB = blockItem(ModBlocks.LIGHT_BLUE_LINOLEUM_SLAB, Rarity.COMMON);
-    public static final Item LAB_TILES = blockItem(ModBlocks.LAB_TILES, Rarity.COMMON);
-    public static final Item OPERATING_ROOM_TILES = blockItem(ModBlocks.OPERATING_ROOM_TILES, Rarity.COMMON);
+    public static final Item GRAY_LINOLEUM = blockItem(ModBlocks.GRAY_LINOLEUM, Rarity.COMMON);
+    public static final Item GRAY_LINOLEUM_STAIRS = blockItem(ModBlocks.GRAY_LINOLEUM_STAIRS, Rarity.COMMON);
+    public static final Item GRAY_LINOLEUM_SLAB = blockItem(ModBlocks.GRAY_LINOLEUM_SLAB, Rarity.COMMON);
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);

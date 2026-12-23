@@ -214,6 +214,7 @@
   "block.hospimc.light_blue_linoleum_stairs": "Light Blue Linoleum Stairs",
   "block.hospimc.light_blue_linoleum_slab": "Light Blue Linoleum Slab",
   "block.hospimc.light_blue_linoleum": "Light Blue Linoleum",
-  "block.hospimc.lab_tiles": "Checkered Lab Tiles",
-  "block.hospimc.operating_room_tiles": "Checkered Operating Room Tiles"
+  "block.hospimc.gray_linoleum_stairs": "Gray Linoleum Stairs",
+  "block.hospimc.gray_linoleum_slab": "Gray Linoleum Slab",
+  "block.hospimc.gray_linoleum": "Gray Linoleum"
 }

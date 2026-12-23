@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "hospimc:block/operating_room_tiles"
+    "model": "hospimc:block/gray_linoleum_slab"
   }
 }

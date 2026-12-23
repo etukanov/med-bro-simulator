@@ -51,7 +51,7 @@ public final class ModBlocks {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("entrance_door"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.EntranceDoorBlock.Sensor::new, java.util.Set.of(ENTRANCE_DOOR)));
 
-    // Hospital floors: linoleum also comes as stairs and slabs
+    // Hospital floors, also as stairs and slabs
     public static final Block WHITE_LINOLEUM = floor("white_linoleum", MapColor.SNOW);
     public static final Block WHITE_LINOLEUM_STAIRS = stairs("white_linoleum_stairs", WHITE_LINOLEUM, MapColor.SNOW);
     public static final Block WHITE_LINOLEUM_SLAB = slab("white_linoleum_slab", MapColor.SNOW);
@@ -61,8 +61,9 @@ public final class ModBlocks {
     public static final Block LIGHT_BLUE_LINOLEUM = floor("light_blue_linoleum", MapColor.COLOR_LIGHT_BLUE);
     public static final Block LIGHT_BLUE_LINOLEUM_STAIRS = stairs("light_blue_linoleum_stairs", LIGHT_BLUE_LINOLEUM, MapColor.COLOR_LIGHT_BLUE);
     public static final Block LIGHT_BLUE_LINOLEUM_SLAB = slab("light_blue_linoleum_slab", MapColor.COLOR_LIGHT_BLUE);
-    public static final Block LAB_TILES = floor("lab_tiles", MapColor.COLOR_LIGHT_GRAY);
-    public static final Block OPERATING_ROOM_TILES = floor("operating_room_tiles", MapColor.WARPED_NYLIUM);
+    public static final Block GRAY_LINOLEUM = floor("gray_linoleum", MapColor.COLOR_GRAY);
+    public static final Block GRAY_LINOLEUM_STAIRS = stairs("gray_linoleum_stairs", GRAY_LINOLEUM, MapColor.COLOR_GRAY);
+    public static final Block GRAY_LINOLEUM_SLAB = slab("gray_linoleum_slab", MapColor.COLOR_GRAY);
 
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
     public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
