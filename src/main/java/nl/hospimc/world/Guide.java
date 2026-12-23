@@ -56,7 +56,7 @@ public final class Guide {
             new String[]{"Endgame ranks", "**6** (9000 XP): **Staflid** / **Praktijkhouder**: **Fellowship**.\n**7** (16000): **Diensthoofd** / **Kringvoorzitter**.\n**8** (30000 + a Boron & Boulpaep + PhD): **Professor** of your branch."},
             new String[]{"Endgame ranks (cont.)", "Ranks give no buffs: your gear does."},
             new String[]{"Exams", "Right-click your **Study Desk** and click the exam in the class tree."},
-            new String[]{"Exams (cont.)", "An **examiner** spawns: beat them within **5 minutes**. Lose and you keep your key items. Promoting never spends XP."},
+            new String[]{"Exams (cont.)", "An **examiner** spawns: beat them within **5 minutes**. Each has a special attack: when they warn you, move. Lose and you keep your key items. Promoting never spends XP."},
             new String[]{"Switching class", "Tier 4 and 5 can retrain within their tier at the Study Desk, **no exam**.\n**Tier 4**: 6 Patient Files.\n**Tier 5**: 1 Training Position + 6 Patient Files."},
             new String[]{"Switching class (cont.)", "You need the XP of the new class."},
             new String[]{"PhD", "Optional, from tier 4: the **PhD** button on the Study Desk. Write **3 papers** (beware **Reviewer 2**), then defend before a jury of 3.\nWhile enrolled you earn less."},

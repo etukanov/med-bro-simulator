@@ -109,8 +109,13 @@ public class MapScreen extends Screen {
             int sx = (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom), sy = (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom);
             int r = Math.max(2, m.radius() / zoom);
             boolean call = m.kind() == MapMarkers.Kind.OWN_CALL || m.kind() == MapMarkers.Kind.OTHER_CALL;
-            if (call) MapDraw.disc(g, sx, sy, r, 0x30000000 | m.color(), clip);
-            MapDraw.ring(g, sx, sy, r, (call ? 0xC0000000 : 0x90000000) | m.color(), clip);
+            if (call) {
+                MapDraw.disc(g, sx, sy, r, 0x30000000 | m.color(), clip);
+                MapDraw.ring(g, sx, sy, r, 0xC0000000 | m.color(), clip);
+            } else {
+                double side = (m.radius() + 0.5) / zoom;
+                MapDraw.square(g, (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom - side), (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom - side), (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom + side) - 1, (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom + side) - 1, 0x90000000 | m.color(), clip);
+            }
         }
         // icons
         MapMarkers.Marker hover = null;
