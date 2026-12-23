@@ -49,8 +49,8 @@ public final class Weapons {
     // ── Geneeskunde-aspirant: still studying for the admission exam ──
     public static class ExamPencil extends MedicalWeapon {
         public ExamPencil(Properties props) {
-            super(props, fromTier(0), "anyone", "multiple choice: every 4th hit is A) double damage, B) slowness, C) +1 ♥ for you, or D) none of the above",
-                    "cram session: speed I for 8s", 600);
+            super(props, fromTier(0), "anyone", "multiple choice, every 4th charged hit: A) double damage, B) Slowness II for 3s, C) +1 ♥ for you, or D) none of the above",
+                    "cram session: Speed I for 8s", 600);
         }
         @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
             return Tricks.answer(p) == 'A' ? damage : 0;
@@ -83,7 +83,7 @@ public final class Weapons {
     public static class ReflexHammer extends MedicalWeapon {
         public ReflexHammer(Properties props) {
             super(props, fromTier(1), "Geneeskunde student or higher",
-                    "extra knockback; knee-jerk: a fully charged hit launches the target into the air, and landing hurts (every 3s per target)", null, 0);
+                    "extra knockback; knee-jerk: a charged hit launches the target 6 blocks up, about 2 damage when it lands (every 3s per target)", null, 0);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (ClassKit.heavy(attacker) && Tricks.launch(level, target)) return;
@@ -95,7 +95,7 @@ public final class Weapons {
     // ── Stagiair: on the wards ──
     public static class Stethoscope extends MedicalWeapon {
         public Stethoscope(Properties props) {
-            super(props, fromTier(2), "Stagiair or higher", "auscultation: your first hit on a glowing enemy is a critical hit (+3 damage)", "auscultate: players and hostile mobs within 20 blocks glow for 10s", 600);
+            super(props, fromTier(2), "Stagiair or higher", "auscultation: your first charged hit on a glowing enemy does +3 damage", "auscultate: players and hostile mobs within 20 blocks glow for 10s", 600);
         }
         @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
             return Tricks.unheard(p, target) ? 3f : 0;
@@ -133,7 +133,7 @@ public final class Weapons {
     // ── Co-assistent: drawing blood and giving injections ──
     public static class Syringe extends MedicalWeapon {
         public Syringe(Properties props) {
-            super(props, fromTier(3), "Co-assistent or higher", "poisons; overdose: the 5th hit in a row on the same target makes the poison burst (+3 damage)", "inject yourself (+4 ♥) or a teammate (+6 ♥)", 200);
+            super(props, fromTier(3), "Co-assistent or higher", "Poison I for 4s; overdose: the 5th charged hit in a row on the same target makes the poison burst (+3 damage)", "inject yourself (+4 ♥) or a teammate (+6 ♥)", 200);
         }
         private static final int DOSES = 5, WINDOW = 60;
 
@@ -175,8 +175,8 @@ public final class Weapons {
     public static class SutureNeedle extends MedicalWeapon {
         public SutureNeedle(Properties props) {
             super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_RADIOLOGIE),
-                    "ASO or Specialist", "stitches the target up (slowness + weakness)",
-                    "stitch together: ties the enemy you look at (8 blocks) to the nearest other one for 5s; both slow down, and 30% of what your needle does to one also hits the other. Sneak + right-click: stitch yourself, +6 ♥ and absorption", 400);
+                    "ASO or Specialist", "Slowness II and Weakness I for 2.5s",
+                    "stitch together: ties the enemy you look at (8 blocks) to the nearest other one for 5s: Slowness II for both, and 30% of what your needle does to one also hits the other. Sneak + right-click: stitch yourself, +6 ♥ and Absorption II for 20s", 400);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1), attacker);
@@ -359,7 +359,7 @@ public final class Weapons {
     public static class BloodPressureCuff extends MedicalWeapon {
         public BloodPressureCuff(Properties props) {
             super(props, EnumSet.of(Rank.HAIO, Rank.HUISARTS), "HAIO or Huisarts",
-                    "constricts (strong slowness); inflate: the 4th hit in a row on the same target squeezes (+2.5 damage, stuck for 1s)", "check your blood pressure: cures poison, bleeding and slowness", 300);
+                    "Slowness III for 2s; inflate: the 4th charged hit in a row on the same target squeezes (+2.5 damage, stuck for 1s)", "check your blood pressure: cures poison, bleeding and slowness", 300);
         }
         private static final int PUMPS = 4, WINDOW = 60;
 
@@ -418,8 +418,8 @@ public final class Weapons {
         private static final int WINDOW = 100;
 
         public Pager(Properties props) {
-            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", "conference call: every 4th hit it rings, and every other enemy within 4 blocks has to pick up (1 damage, slowness)",
-                    "night shift: 15s speed II and haste II, and it rings every 2nd hit; then 10s burnout", 1200);
+            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", "conference call: every 4th charged hit it rings, and every other enemy within 4 blocks has to pick up (1 damage, Slowness II for 1.5s)",
+                    "night shift: Speed II and Haste II for 15s, and it rings every 2nd charged hit; then 10s of burnout", 1200);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (!ClassKit.heavy(attacker) || Tricks.addHit(attacker, this, null, WINDOW) < (Tricks.onNightShift(attacker) ? 2 : 4)) return;
@@ -449,8 +449,8 @@ public final class Weapons {
         private static final int WINDOW = 30;
 
         public TongueDepressor(Properties props) {
-            super(props, fromTier(1), "Geneeskunde student or higher", "say aah: every fast jab in a row does +0.5 damage (up to +1)",
-                    "gag reflex: the enemy you look at (4 blocks) drops its attack and can't hit back for 1.5s (players: Weakness I)", 240);
+            super(props, fromTier(1), "Geneeskunde student or higher", "say aah: each charged hit in a row on the same target does +0.5 damage (up to +1)",
+                    "gag reflex: the enemy you look at (4 blocks) drops its attack and its melee hits do nothing for 1.5s (players: Weakness I for 1.5s)", 240);
         }
         @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
             return Math.min(2, Tricks.streak(p, this, target, WINDOW)) * 0.5f;
