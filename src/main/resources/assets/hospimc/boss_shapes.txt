@@ -1,0 +1,176 @@
+# The bosses' models: every box of every look. Read by client/boss/BossModel.java and by tools/boss_looks.py, which paints
+# textures/entity/boss/<look>.png (256x128). Both place the boxes on the texture in the order of this file, so after any
+# change here run: python3 tools/boss_looks.py
+#
+# look <name> [scale=1.2] [hide] [pole]     hide: the item in its hand isn't drawn, pole: the right arm doesn't swing along
+#   <bone> <box> x y z width height depth [inflate=0.5] [at=px,py,pz,rx,ry,rz]
+#     bones: head body right_arm left_arm right_leg left_leg. Minecraft model units: 16 to a block, y points down, -z is the front.
+#     at: turns the box (degrees) around that point of the bone; x y z then count from there.
+# "base" is copied into every look; a box with the same name replaces it, and "drop <box>" leaves it out.
+
+look base
+  head head -4 -10 -4 8 10 8
+  head hair -4 -10 -4 8 10 8 inflate=0.5
+  head nose -1 -3 -6 2 4 2
+  body body -4 0 -3 8 12 6
+  body coat -4 0 -3 8 19 6 inflate=0.45
+  right_arm r_arm -3 -2 -2 4 12 4
+  right_arm r_sleeve -3 -2 -2 4 12 4 inflate=0.3
+  left_arm l_arm -1 -2 -2 4 12 4
+  left_arm l_sleeve -1 -2 -2 4 12 4 inflate=0.3
+  right_leg r_leg -2 0 -2 4 12 4
+  left_leg l_leg -2 0 -2 4 12 4
+
+look hypochondriac
+  head thermometer 0 0 -6 1 1 6 at=1.5,-1.5,-4,-12,-28,0
+  head icebag -4 -4 -3 7 4 7 at=0.5,-9.8,0,0,14,-7
+  head icecap -1 -6 -1 3 2 3 at=0.5,-9.8,0,0,14,-7
+  body scarf -5 -1 -4 10 3 8 inflate=0.2
+  body scarf_end 1 2 -4.6 3 8 1 at=0,0,0,-4,0,-4
+  body tissues -6 9 -3 3 4 5
+  left_arm bottle -1 6 -6 5 8 3
+  right_leg r_slipper -2 9 -5 4 3 3
+  left_leg l_slipper -2 9 -5 4 3 3
+  right_leg r_ears -1.5 6 -4 3 3 1
+  left_leg l_ears -1.5 6 -4 3 3 1
+
+look drunk_student
+  head cone_base -6 -1 -6 12 1 12 at=0,-9.6,0,-6,20,10
+  head cone_1 -4 -5 -4 8 4 8 at=0,-9.6,0,-6,20,10
+  head cone_2 -3 -9 -3 6 4 6 at=0,-9.6,0,-6,20,10
+  head cone_3 -2 -12 -2 4 3 4 at=0,-9.6,0,-6,20,10
+  body sash -1.5 -8 -3.8 3 16 8 at=0,6,0,0,0,38
+  body badges -4 3 -3.9 3 4 1
+  left_arm sock -1.5 10 -1.5 3 5 3
+
+look chief_resident
+  head bun -2 -13 1 4 4 4
+  head glasses -4.5 -6 -5.3 9 3 1
+  body collar_r -5 -2 -3.6 4 3 8 at=0,0,0,0,0,8
+  body collar_l 1 -2 -3.6 4 3 8 at=0,0,0,0,0,-8
+  body tail_r -4.5 0 0 4 10 1 at=0,11,3.5,24,0,6
+  body tail_l 0.5 0 0 4 10 1 at=0,11,3.5,24,0,-6
+  body pager_1 -5.2 9.5 -4 2 3 1
+  body pager_2 -2.8 9.5 -4 2 3 1
+  body pager_3 3 9.5 -4 2 3 1
+  left_arm files 0 2 -6 3 9 9 at=0,0,0,0,0,0
+  left_arm letters -1 1 -5 1 9 7 at=0,0,0,4,0,0
+
+look angry_mother hide
+  head bob_back -5 -11.5 -1 10 9 7
+  head bob_r -5.6 -10 -5 2 10 5 at=0,0,0,0,0,3
+  head bob_l 3.6 -10 -5 2 10 5 at=0,0,0,0,0,-3
+  head fringe -5 -11.5 -5.4 8 4 5 at=0,0,0,0,0,-4
+  head sunglasses -4.5 -12.6 -5.8 9 2 3 at=0,0,0,-8,0,0
+  body pearls -4 -0.6 -4 8 2 8
+  body bust -4 2 -5 8 4 2
+  body skirt -5 10 -4 10 9 8
+  right_arm bag -4 11 -6 4 8 11
+  right_arm strap -2.5 5 -4 1 6 7
+  left_arm phone -1 9 -5 3 6 1 at=0,0,0,-14,0,0
+  drop coat
+
+look head_nurse_godelieve hide pole scale=1.1
+  head cap -4.5 -13.5 -4.8 9 4 4 at=0,0,0,-6,0,0
+  head cap_wing -6 -12 -1.4 12 3 1 at=0,0,0,-6,0,0
+  head bun -2.5 -8 4 5 5 3
+  head glasses -4.5 -6 -5.3 9 3 1
+  body body -5 0 -4 10 12 8
+  body bosom -4.5 2 -6 9 5 2
+  body dress -6 10 -5 12 9 10
+  body cape -7 -0.6 2.6 14 17 3 at=0,0,0,7,0,0
+  body cape_r -6.8 -0.7 -4.6 4 5 9
+  body cape_l 2.8 -0.7 -4.6 4 5 9
+  body watch -4 4 -7 1 3 1
+  right_arm pole -1.5 -20 -4 1 41 1
+  right_arm pole_foot -4.5 20 -7 7 1 7
+  right_arm pole_hook -5 -20 -4 8 1 1
+  right_arm drip -6.5 -19 -4.5 4 7 2
+  right_arm drip_2 1 -19 -4.5 3 5 2
+  drop coat
+
+look big_pharma_rep
+  head quiff -4 -13.5 -5.5 8 4 6 at=0,0,0,-6,0,4
+  head glasses -4.5 -6 -5.3 9 3 1
+  head grin -3 -2.4 -4.6 6 2 1
+  body shoulders -6 -0.8 -3.5 12 3 7
+  body lanyard -1.5 5 -4.4 3 4 1
+  body pens -4 2 -4.2 3 3 1
+  body pill -2 3 3.6 4 8 2 at=0,0,0,0,0,24
+  left_arm case -1 11 -7 3 9 14
+  left_arm case_grip 0 9.6 -2.5 1 2 5
+
+look medical_director scale=1.1
+  head combover -4.6 -11 -4.6 9 2 9 at=0,0,0,0,0,4
+  head monocle 0.4 -6.6 -5.2 4 4 1
+  head cigar 0 0 -5 1 1 5 at=-2,-0.8,-4,8,24,0
+  head jowls -4.5 -2 -4.5 9 3 6
+  body belly -5 4 -6 10 8 4
+  body belly_side -5.5 4 -3.6 11 8 7
+  body tie -1 1 -6.6 2 9 1
+  body mantle -7.5 -0.8 -4.3 15 3 9
+  body mantle_back -7 1 4 14 19 1 at=0,0,0,6,0,0
+  left_arm blade_1 -0.5 4 -1 1 16 3 at=1,8,-2,-46,0,7
+  left_arm blade_2 -0.5 4 -1 1 16 3 at=1,8,-2,-64,0,-7
+  left_arm ring_1 -1 -1 -2 2 5 4 at=1,8,-2,-46,0,7
+  left_arm ring_2 -1 -1 -2 2 5 4 at=1,8,-2,-64,0,-7
+  drop coat
+
+look professor_boulpaep scale=1.2
+  head tuft_r -7 -9 -2 3 6 6 at=0,0,0,0,0,-10
+  head tuft_l 4 -9 -2 3 6 6 at=0,0,0,0,0,10
+  head tuft_b -4 -8 4 8 6 3
+  head goggles -4.8 -6.8 -5.6 4 4 2
+  head goggles_l 0.8 -6.8 -5.6 4 4 2
+  head brows -4.5 -8.4 -5 9 2 1
+  head moustache -3 -0.6 -5 6 2 1
+  body bow -2.5 0 -4.4 5 3 1
+  body tome -6 -4 3.5 12 16 5 at=0,0,0,4,0,-6
+  body strap_r -3.6 -0.6 -3.7 1 13 7
+  body strap_l 2.6 -0.6 -3.7 1 13 7
+  body notes 3 8 -5 3 5 2 at=0,0,0,0,0,8
+
+look professor_boron scale=1.2
+  head skullcap -4.5 -11.5 -4.5 9 3 9 inflate=0.2
+  head board -7 -12.8 -7 14 1 14 at=0,0,0,0,18,0
+  head tassel 5 -12 -6.8 1 7 1 at=0,0,0,0,18,0
+  head beard -3.5 -1.5 -5.6 7 5 3
+  head beard_tip -2 3.5 -5.2 4 3 2
+  head brows -4.5 -7.6 -5 9 1 1
+  body yoke -5.5 -0.8 -4 11 4 8
+  body gown -5.5 10 -4 11 11 8
+  body hood -4 1 3.4 8 12 2
+  body element -3 6.5 -4.6 6 6 1
+  right_arm r_wide -4 3 -3 6 7 6
+  left_arm l_wide -2 3 -3 6 7 6
+  left_arm pointer 0 0 -20 1 1 20 at=0.5,9,-1,-24,-14,0
+
+look magere_hein hide pole scale=1.25
+  head hood -5.5 -11.5 -4.5 11 12 11
+  head hood_brim -6 -12 -7 12 3 4 at=0,0,0,0,0,0
+  head hood_side_r -6 -9.5 -6.5 2 10 3
+  head hood_side_l 4 -9.5 -6.5 2 10 3
+  head hood_tip -2.5 -10 5 5 5 5 at=0,0,0,-14,0,0
+  body body -4 0 -2 8 12 4
+  body mantle -6.5 -1 -4 13 6 8
+  body robe -5 4 -3.5 10 10 7
+  body robe_low -6.5 13 -4.5 13 10 9
+  body rope -5.5 10 -4 11 1 8
+  body tag_1 -4 11 -5 3 5 1 at=0,0,0,-4,0,5
+  body tag_2 1.5 11 -5 3 4 1 at=0,0,0,-4,0,-8
+  right_arm r_arm -2 -2 -1 2 13 2
+  left_arm l_arm 0 -2 -1 2 13 2
+  right_arm r_wide -4 -2 -3 6 9 6
+  left_arm l_wide -2 -2 -3 6 9 6
+  right_arm snath -1.5 -24 -4 1 45 1
+  right_arm grip -1.5 2 -7 1 1 3
+  right_arm blade_1 0 0 -8 1 4 8 at=-1.5,-24,-3.5,-4,0,0
+  right_arm blade_2 0 0 -8 1 3 8 at=-1.5,-23.4,-11.2,16,0,0
+  right_arm blade_3 0 0 -6 1 2 6 at=-1.5,-21,-18.6,38,0,0
+  drop nose
+  drop coat
+  drop r_sleeve
+  drop l_sleeve
+  drop r_leg
+  drop l_leg
+  drop hair
