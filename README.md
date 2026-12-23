@@ -895,7 +895,9 @@ XP is progress only: you bank it at the Study Desk and it is never spent. **Euro
 wallet is a bank account: it is kept on death and shown in the HUD and in `/medbro`.
 
 You earn euros like a hunter brings loot back to the guild: by carrying it home and handing it in at your
-hospital's **Facturation department**. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
+hospital. **Klevertjes** go to the **receptionist**, in every hospital from the first Praktijk on: right-click them with
+klevertjes in your hand and they take all the ones you carry (with anything else in your hand you get the hospital menu).
+Ores, old weapons and the rest go to the **Facturation department**, which takes klevertjes too, for the same price. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
 when a player kills them). Like everything you carry, klevertjes are lost when you die, so they are only worth
 something once you get them back to base.
 
@@ -962,7 +964,8 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 | 1 Lavement | €15 |
 
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
-one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit; ores,
+one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
+(and your receptionist takes them too, without this room); ores,
 emeralds, rotten flesh and old weapons together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
