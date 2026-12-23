@@ -1,5 +1,5 @@
 """Paints the hospital furniture (desks, tables, machines, the therapy couch) and writes its models, blockstates and items.
-Run: python3 tools/furniture_assets.py (needs Pillow). With --preview FILE.png it also draws every block from the front and the back.
+Run: python3 tools/room_furniture.py (needs Pillow). With --preview FILE.png it also draws every block from the front and the back.
 
 A piece is a list of boxes, seen by someone standing in front of it: x from the left, y from the floor, z from the front.
 Every face gets its own patch on the piece's texture, one pixel per 1/16 block. Collision boxes are in ModBlocks.java."""
