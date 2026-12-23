@@ -88,7 +88,7 @@ public final class Exams {
 
     public static boolean inExam(ServerPlayer p) { return EXAMS.containsKey(p.getUUID()); }
 
-    /** Spawns one examiner in its outfit. */
+    /** Spawns one examiner. Its outfit isn't drawn (it has a {@link BossLook}), but the hat keeps an undead one from burning in the sun. */
     private static Mob spawnBoss(ServerPlayer p, ServerLevel level, BlockPos pos, Boss spec, net.minecraft.world.item.Item[] outfit) {
         Mob boss = Spawning.spawn(level, spec.type(), pos, spec.name(), spec.hp(), TAG);
         if (boss == null) return null;
@@ -108,6 +108,7 @@ public final class Exams {
         boss.setHealth(boss.getMaxHealth());
         boss.setPersistenceRequired();
         boss.setTarget(p);
+        BossMoves.start(boss, spec.name());
         return boss;
     }
 
@@ -252,7 +253,7 @@ public final class Exams {
     private static void phdSpecial(Exam exam, Mob boss, ServerPlayer p, ServerLevel level) {
         long t = level.getGameTime();
         if (exam.kind() == Kind.REVIEWER_2) {
-            if (t % 300 < 10) {
+            if (t % 300 < 10 && !BossMoves.isBusy(boss)) {   // no slowness in an attack you have to walk out of
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
                 p.sendSystemMessage(Component.literal("📝 Reviewer 2: \"Major revisions.\" (Slowness)").withStyle(ChatFormatting.GOLD));
             }
@@ -315,7 +316,7 @@ public final class Exams {
                     : "📊 The Chairman hires two management consultants. They brought spreadsheets!").withStyle(ChatFormatting.GOLD));
         }
         if (tier >= 8) {
-            if (t % 300 < 10) {
+            if (t % 300 < 10 && !BossMoves.isBusy(boss)) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
                 p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 80, 0));
                 String[] quiz = {"Pop quiz: derive the Goldman-Hodgkin-Katz equation. You freeze.",

@@ -184,7 +184,7 @@ public final class Calls {
         PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
                 "The ultimate call. Comfort care for the end of the world.", 150,
                 () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "Magere Hein", "\"Don't worry. I've already filled in the death certificate.\"", 700, 16, 18, () -> Items.NETHERITE_HOE, 3));
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "Skelet van de anatomieles", "\"Who pulled my arm off THIS time?\"", 700, 16, 18, () -> Items.BONE, 3));
 
         public final String displayName, where, description;
         public final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure;
