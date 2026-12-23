@@ -164,27 +164,27 @@ public final class Calls {
         PRIVEKLINIEK("Privékliniek", "Woodland mansion", net.minecraft.world.level.levelgen.structure.BuiltinStructures.WOODLAND_MANSION, Level.OVERWORLD,
                 "Rich patients, rich invoices. Triple ereloonsupplement energy.", 100,
                 () -> List.of(EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.WITCH, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 450, 14, 16, () -> Items.EMERALD, 1)),
+                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 675, 14, 16, () -> Items.EMERALD, 1)),
         BRANDWONDENCENTRUM("Brandwondencentrum", "Nether fortress", net.minecraft.world.level.levelgen.structure.BuiltinStructures.FORTRESS, Level.NETHER,
                 "The burns unit. Everything is on fire, including the paperwork.", 60,
                 () -> List.of(EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.MAGMA_CUBE, EntityTypes.PIGLIN_BRUTE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 500, 15, 16, () -> Items.BLAZE_ROD, 1)),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 750, 15, 16, () -> Items.BLAZE_ROD, 1)),
         PSYCHIATRIE("Psychiatrie", "Ancient city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY, Level.OVERWORLD,
                 "The closed ward. Keep your voice down, or the head nurse comes.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER),
-                new Boss(() -> EntityTypes.WARDEN, "The Head Nurse of the Closed Ward", "\"SHHHHH. Visiting hours are OVER.\"", 600, 30, 10, null, 0)),
+                new Boss(() -> EntityTypes.WARDEN, "The Head Nurse of the Closed Ward", "\"SHHHHH. Visiting hours are OVER.\"", 900, 30, 10, null, 0)),
         HYPERBARE_GENEESKUNDE("Hyperbare geneeskunde", "Ocean monument", net.minecraft.world.level.levelgen.structure.BuiltinStructures.OCEAN_MONUMENT, Level.OVERWORLD,
                 "Diving medicine. Bring water breathing and a sense of humour.", 70,
                 () -> List.of(EntityTypes.DROWNED, EntityTypes.DROWNED, EntityTypes.GUARDIAN),
-                new Boss(() -> EntityTypes.ELDER_GUARDIAN, "The Decompression Chamber", "\"Ascend slowly. Or don't. I'm not your mother.\"", 450, 12, 14, null, 0)),
+                new Boss(() -> EntityTypes.ELDER_GUARDIAN, "The Decompression Chamber", "\"Ascend slowly. Or don't. I'm not your mother.\"", 675, 12, 14, null, 0)),
         FARMALOBBY("Farmalobby", "Pillager outpost", net.minecraft.world.level.levelgen.structure.BuiltinStructures.PILLAGER_OUTPOST, Level.OVERWORLD,
                 "Pharma reps with free pens, free lunches and a crossbow.", 60,
                 () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
-                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 450, 16, 14, null, 0)),
+                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 675, 16, 14, null, 0)),
         PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
                 "The ultimate call. Comfort care for the end of the world.", 150,
                 () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "Skelet van de anatomieles", "\"Who pulled my arm off THIS time?\"", 700, 16, 18, () -> Items.BONE, 3));
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "Skelet van de anatomieles", "\"Who pulled my arm off THIS time?\"", 1050, 16, 18, () -> Items.BONE, 3));
 
         public final String displayName, where, description;
         public final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure;
