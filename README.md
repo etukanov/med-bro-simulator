@@ -693,6 +693,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
   Colleagues count as teammates for heals, buffs and area attacks.
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
 * **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
+* **Explosions:** creepers, TNT and other explosions break no blocks inside the border. They still hurt whoever stands next to them.
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the

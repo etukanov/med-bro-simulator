@@ -13,7 +13,8 @@
     "MobMixin",
     "ServerGamePacketListenerImplMixin",
     "PlayerMixin",
-    "RangedAttributeAccessor"
+    "RangedAttributeAccessor",
+    "ServerExplosionMixin"
   ],
   "client": [
     "client.AbstractContainerScreenMixin",
