@@ -32,7 +32,7 @@ below in short pages (key words in bold), starting with a clickable table of con
 | 6 | Praktijkhouder (from Huisarts) | 9000 | — | (keeps your class's) | Accreditation Inspector |
 | 7 | Diensthoofd Heelkunde / Anesthesie / Interne / Radiologie | 16000 | — | (keeps your class's) | Chairman of the Board |
 | 7 | Kringvoorzitter (from Praktijkhouder) | 16000 | — | (keeps your class's) | RIZIV Controlearts |
-| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | The Author of the Boron & Boulpaep |
+| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | Professor of Biostatistics |
 
 ### Endgame ranks (tier 6-8)
 
@@ -87,18 +87,18 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 * **Exams are boss fights.** Open a Study Desk and click the exam button in its bottom row. An examiner
   spawns next to you with a boss bar; defeat them within 5 minutes to be promoted. If you die, leave, or run out of time,
   you fail but keep your key items.
-* **Examiners** wear their own outfits, so each one looks like who they are:
+* **Examiners** each have their own look and signature attack (see "Signature attacks" in the chapter on calls):
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
 |---|---|---|---|---|---|---|
-| Student | Admission Exam Proctor (zombie) | gray cardigan, round glasses, gray mustache, book and quill | 35 | 2 | 0 | — |
-| Stagiair | Professor of Anatomy (skeleton) | lab coat, red bow tie, mortarboard and glasses on the skull, swings a bone | 55 | 4 | 2 | fast |
-| Co-assistent | Clinical Skills Examiner (zombie) | royal blue scrubs, navy cap, stethoscope | 70 | 5 | 4 | hard to knock back |
-| ASO / HAIO / ANIOS | Head of Department (zombie) | black suit, gold tie, gold glasses, slicked gray hair | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
-| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, black robe with gold chain and red bands | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
-| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | Head of Department's suit | 240 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
-| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | judge's robe | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
-| Professor | The Author of the Boron & Boulpaep (wither skeleton) | consultant glasses and suit, swings a De Boron | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Multiple Choice Questions every 25 s (max 5); Speed + Strength at half health; publishes a second edition at 25% (heals 20%, once). 8 minutes, announced to the server |
+| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 35 | 2 | 0 | — |
+| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 55 | 4 | 2 | fast |
+| Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 70 | 5 | 4 | hard to knock back |
+| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
+| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
+| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 240 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
+| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
+| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
 
   **Tuning check** (challenger with the best gear of the tier below; "real" assumes you hit about half the time):
 
@@ -552,7 +552,7 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
-**Signature attacks.** These bosses and Magere Hein have their own look and one attack of their own, about every 10 seconds.
+**Signature attacks.** Every boss (calls, Code Zwart, exams and the PhD) has its own look and one attack of its own, about every 10 seconds.
 It always warns first with a pose, a line of text and particles where it will land, and the boss stands still meanwhile
 (except during the pop quiz). Damage is a multiple of the boss's normal hit; armor and a vanilla shield help, hired helpers take half.
 
@@ -567,9 +567,34 @@ It always warns first with a pose, a line of text and particles where it will la
 | The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 13 each |
 | Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 19 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
-| Magere Hein | Death certificate: a circle follows you and stops, then the scythe comes down; Wither II | Run when the circle turns red | 24 |
+| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 24 |
+| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 17 |
+| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 15, and you burn |
+| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 18 |
+| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 19 |
+| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 18 each |
 
-Code: `world/BossMoves.java` (attacks), `world/BossLook.java`, `client/boss/*`; shapes in `assets/hospimc/boss_shapes.txt`, textures from `tools/boss_looks.py`.
+Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
+jury attacks one at a time.
+
+| Boss | Attack | How to dodge | Damage without armor |
+|---|---|---|---|
+| Admission Exam Proctor | "Pencils down!" | Stop hitting until the ring is gone | 3.5 |
+| Professor of Anatomy | Throws a femur, and it comes back | Sidestep, twice | 5.5 |
+| Clinical Skills Examiner | "Next station!" | Run to the green circle before the bell | 8 |
+| Head of Department | "My office. NOW.": pulls you in, then slams the desk | Run out of the red circle | 10 |
+| RIZIV Board Examiner | A giant DENIED stamp with lines in a cross | Leave the circle along a diagonal | 15 |
+| Hoofdgeneesheer | "FORE!": a golf swing in front of them | Get behind them, or far away | 11 |
+| Accreditation Inspector | Three strips of red tape | Step off the strips | 7 each |
+| Chairman of the Board | A merger: two gold walls close in on you | Walk out between them | 19 |
+| RIZIV Controlearts | A burning beam through the magnifying glass follows you | Keep walking | 12 each, three at most |
+| Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times | 17 each |
+| Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 4 each |
+| Promotor | The deadline: a ring closes in on you | Jump over it | 5 |
+| Co-promotor | Takes a flight and lands next to you | Leave the circle | 6.5 |
+| External Jury Member | "More of a comment than a question", in a fan | Stand between the lines; they shift | 10 each |
+
+Code: `world/BossMoves.java` and `world/ExamMoves.java` (attacks), `world/BossLook.java`, `client/boss/*`; shapes in `assets/hospimc/boss_shapes.txt`, textures from `tools/boss_looks.py`.
 
 **Specialised calls need the Emergency Department.** Without level II the board only has routine Groen and Geel
 calls (no modifiers). At **Emergency level II** a **Spoedarts** takes post at the Spoedbord and hands out calls
@@ -590,7 +615,7 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Psychiatrie | Ancient city | Darkness the whole time | The Head Nurse of the Closed Ward (a Warden) | +80% |
 | Hyperbare geneeskunde | Ocean monument | drowned and guardians | The Decompression Chamber (elder guardian) | +70% |
 | Farmalobby | Pillager outpost | pharma reps with crossbows | The Big Pharma CEO (ravager) | +60% |
-| Palliatieve zorg | End city | endermen, shulkers | Magere Hein (throws de Boron, calls interns) | +150% |
+| Palliatieve zorg | End city | endermen, shulkers | Skelet van de anatomieles (throws de Boron, calls interns) | +150% |
 
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so six at
 most): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
@@ -991,7 +1016,7 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
 **Legendary** and **cannot be crafted or bought**: it only drops, always one at a time, from:
 
-* call bosses that throw it (Professor Boulpaep, Magere Hein and every Exam Week boss): 10% on Rood and Code Zwart,
+* call bosses that throw it (Professor Boulpaep, Skelet van de anatomieles and every Exam Week boss): 10% on Rood and Code Zwart,
   5% on Oranje, never on Groen or Geel;
 * the best structure chests (1%) and supply crates (1%);
 * hostile mobs killed by a player (1 in 2000).
