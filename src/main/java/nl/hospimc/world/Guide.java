@@ -38,8 +38,8 @@ public final class Guide {
             new Object[]{"Rooms", 58},
             new Object[]{"Storage, euros", 64},
             new Object[]{"Calls", 72},
-            new Object[]{"The world", 82},
-            new Object[]{"Commands", 88}
+            new Object[]{"The world", 83},
+            new Object[]{"Commands", 89}
     };
 
     private static final String[][] PAGES = {
@@ -113,7 +113,8 @@ public final class Guide {
             new String[]{"Shops", "**Pharmacy**: coffee, badges, scissors, medication, the Eastpak.\n**Facturation**: buy XP items with euros (limited per day). RIZIV Numbers are never sold."},
             new String[]{"Bijscholing", "Lecture Hall **II+**: right-click the podium, pick your mod gear and a course. Costs euros + Minecraft XP levels. The only way to enchant mod gear."},
             new String[]{"Calls", "Craft a **Spoedbord**, place it in your hospital, right-click it.\n1. Pick a call; colleagues within 16 blocks come."},
-            new String[]{"Calls (cont.)", "2. Follow the smoke, kill patients, then the **mini-boss**. More colleagues, more patients.\n3. Carry the loot **home** and step inside to extract."},
+            new String[]{"Calls (cont.)", "2. Follow the smoke, kill patients, then the **mini-boss**: when it warns you, look at the floor and move. More colleagues, more patients."},
+            new String[]{"Calls (cont.)", "3. Carry the loot **home** and step inside to extract."},
             new String[]{"Helpers", "With 1 or 2 of you? Hire one each at the **Spoedbord**, for one call.\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
             new String[]{"Helpers (cont.)", "They die: euros gone. A third colleague joins: euros back."},
             new String[]{"MUG", "Took a call? Call the **MUG** at the **Spoedbord**: €25 for the whole team, **Code Zwart** €100. After 10 s it drops everyone nearby just outside the zone. Sneak to stay."},

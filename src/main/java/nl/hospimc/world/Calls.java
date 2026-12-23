@@ -228,11 +228,19 @@ public final class Calls {
                     new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 260, 12, 14, () -> Items.TOTEM_OF_UNDYING, 1),
                     new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boulpaep", "\"Chapter 37. Page 1,104. Know it by heart.\"", 280, 12, 14, () -> ModItems.DE_BORON, 3)));
 
-    private static final Boss EXAM_WEEK_BOSS = new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boron", "\"This will be on the exam.\"", 0, 0, 0, () -> ModItems.DE_BORON, 2);
+    /** Takes over from the call's own boss during Exam Week, just as tough (Professor Boulpaep stays: also a book thrower). */
+    private static Boss examWeekBoss(Boss own) {
+        // The wither skeleton's poison would be too much for the first calls.
+        Supplier<EntityType<? extends Mob>> type = own.damage < 9 ? () -> EntityTypes.HUSK : () -> EntityTypes.WITHER_SKELETON;
+        return new Boss(type, "Professor Boron", "\"This will be on the exam.\"", own.hp, own.damage, own.armor, () -> ModItems.DE_BORON, own.power | 2);
+    }
 
     /** One call on the board. The exact zone is rolled when somebody takes it. */
     public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon) {
         Offer(Triage triage, Modifier modifier, Boss boss, int bearing) { this(triage, modifier, boss, bearing, null); }
+
+        /** Who really turns up: during Exam Week that is a professor. */
+        public Boss actualBoss() { return modifier == Modifier.EXAM_WEEK && boss.power < 2 ? examWeekBoss(boss) : boss; }
 
         public String title() { return dungeon == null ? triage.label() : "☠ " + dungeon.displayName.toUpperCase(java.util.Locale.ROOT) + " (Code Zwart)"; }
 
@@ -291,11 +299,7 @@ public final class Calls {
 
         Boss bossSpec() {
             if (offer.dungeon != null) return offer.dungeon.boss;
-            if (offer.modifier == Modifier.EXAM_WEEK && offer.boss.power < 2) {
-                Boss b = offer.boss;
-                return new Boss(b.type, b.name, b.quote, b.hp, b.damage, b.armor, b.held, b.power | 2);
-            }
-            return offer.boss;
+            return offer.actualBoss();
         }
     }
 
@@ -972,6 +976,7 @@ public final class Calls {
         boss.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
         boss.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 30, 0, false, false));
         boss.setTarget(near);
+        BossMoves.start(boss, spec.name);
         a.boss = boss.getUUID();
         a.stage = Stage.BOSS;
         if (a.bossBar != null) a.bossBar.removeAllPlayers();   // the boss was respawned
@@ -1023,7 +1028,7 @@ public final class Calls {
                 p.sendSystemMessage(Component.literal("☠ " + spec.name + ": \"INTERNS! Get over here!\"").withStyle(a.offer.triage.color));
         }
         // Power 2: throws de Boron every 3 seconds.
-        if ((spec.power & 2) != 0 && level.getGameTime() / 20 % 3 == 0 && boss.getTarget() instanceof ServerPlayer t && boss.distanceToSqr(t) < 20 * 20 && boss.hasLineOfSight(t)) {
+        if ((spec.power & 2) != 0 && !BossMoves.isBusy(boss) && level.getGameTime() / 20 % 3 == 0 && boss.getTarget() instanceof ServerPlayer t && boss.distanceToSqr(t) < 20 * 20 && boss.hasLineOfSight(t)) {
             Snowball book = new Snowball(level, boss, new ItemStack(ModItems.DE_BORON));
             book.addTag(nl.hospimc.item.DeBoronItem.TAG);
             double dx = t.getX() - boss.getX(), dz = t.getZ() - boss.getZ();
@@ -1345,7 +1350,7 @@ public final class Calls {
         a.party.add(p.getUUID());
         CALLS.put(h, a);
         startHelpers(a);
-        p.sendSystemMessage(Component.literal("Test call: " + t.displayName + ", " + o.twist() + ", boss " + o.boss.name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("Test call: " + t.displayName + ", " + o.twist() + ", boss " + o.actualBoss().name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
         return true;
     }
 }
