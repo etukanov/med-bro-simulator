@@ -26,9 +26,13 @@ public final class ModBlocks {
     public static final Block STUDY_DESK = register("study_desk", nl.hospimc.block.StudyDeskBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f));
 
-    /** The emergency board where you take calls (raids). */
+    /** The emergency screen where you take calls (raids). */
     public static final Block SPOEDBORD = register("spoedbord", nl.hospimc.block.SpoedbordBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f, 6f).lightLevel(s -> 7).noOcclusion());
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f, 6f).lightLevel(s -> 7).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.SpoedbordBlockEntity> SPOEDBORD_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("spoedbord"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.SpoedbordBlockEntity::new, java.util.Set.of(SPOEDBORD)));
 
     /** Centraal Archief: big shared storage (180 slots) for a hospital's members. */
     public static final Block ARCHIEFKAST = register("archiefkast", nl.hospimc.block.ArchiveBlock::new,

@@ -106,7 +106,7 @@ LOOKUP = [
     ("Gear rules", "Rarer gear lasts longer. **Legendary** never breaks, and needs **Q** twice to drop.\n\nTwo **trinket** slots and a **backpack** slot sit next to your character. Open the backpack with **B**. All of it drops when you die."),
 ]),
 ("RECIPES", "Recipes", [
-    ("Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."),
+    ("Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below. A screen, 3 wide and 2 high.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."),
     ("Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."),
 ]),

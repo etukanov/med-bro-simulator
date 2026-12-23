@@ -42,6 +42,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
 import nl.hospimc.HospiMC;
+import nl.hospimc.block.SpoedbordBlockEntity;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.helper.Helpers;
@@ -331,12 +332,10 @@ public final class Calls {
 
     /** The calls on the board for this hospital (a fresh set every Minecraft day, or when all are taken). */
     public static List<Offer> offers(UUID hospital) {
-        long day = server == null ? 0 : DayLength.dayNumber(server.overworld());
         boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
         boolean uz = Hospital.tier(hospital) == Hospital.Tier.UZ;
-        int erLevel = trauma ? (uz ? 4 : 3) : er ? 2 : 0;   // anything that changes what the board may show
         List<Offer> list = OFFERS.get(hospital);
-        if (list == null || list.isEmpty() || OFFER_DAY.getOrDefault(hospital, -1L) != day || OFFER_ER.getOrDefault(hospital, -1) != erLevel) {
+        if (!offersCurrent(hospital)) {
             list = new ArrayList<>();
             RandomSource r = server.overworld().getRandom();
             int max = (trauma ? Triage.ROOD : er ? MAX_SPOEDARTS : MAX_BASIC).ordinal(), top = Math.min(topTriage(hospital), max);
@@ -357,10 +356,23 @@ public final class Calls {
                 }
             }
             OFFERS.put(hospital, list);
-            OFFER_DAY.put(hospital, day);
-            OFFER_ER.put(hospital, erLevel);
+            OFFER_DAY.put(hospital, today());
+            OFFER_ER.put(hospital, erLevel(hospital));
         }
         return list;
+    }
+
+    private static long today() { return server == null ? 0 : DayLength.dayNumber(server.overworld()); }
+
+    /** Anything that changes what the board may show. */
+    private static int erLevel(UUID hospital) {
+        return hasTraumaCenter(hospital) ? (Hospital.tier(hospital) == Hospital.Tier.UZ ? 4 : 3) : hasSpoedarts(hospital) ? 2 : 0;
+    }
+
+    /** True if the calls on the board are still today's, and there is one left. */
+    private static boolean offersCurrent(UUID hospital) {
+        List<Offer> list = OFFERS.get(hospital);
+        return list != null && !list.isEmpty() && OFFER_DAY.getOrDefault(hospital, -1L) == today() && OFFER_ER.getOrDefault(hospital, -1) == erLevel(hospital);
     }
 
     public static void rerollOffers(UUID hospital) { OFFERS.remove(hospital); }
@@ -1244,6 +1256,61 @@ public final class Calls {
                 endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus));
     }
 
+    /**
+     * What a Spoedbord in this hospital shows: its running call and the calls you can still take. Never rolls today's calls:
+     * what's on offer depends on who is online, so that waits until somebody opens the board.
+     */
+    public static SpoedbordBlockEntity.Screen screen(UUID hospital) {
+        if (hospital == null || server == null) return SpoedbordBlockEntity.Screen.NO_SIGNAL;
+        List<SpoedbordBlockEntity.Call> waiting = new ArrayList<>();
+        if (offersCurrent(hospital)) for (Offer o : OFFERS.get(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where
+                : o.triage.minDist + "-" + o.triage.maxDist + " m " + COMPASS[(o.bearing + 4) % 8]));
+        Active a = CALLS.get(hospital);
+        return new SpoedbordBlockEntity.Screen(Hospital.name(hospital), java.util.Optional.ofNullable(a == null ? null : running(a)), List.copyOf(waiting));
+    }
+
+    private static SpoedbordBlockEntity.Call screenCall(Offer o, String place) {
+        net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(o.triage.color);
+        return new SpoedbordBlockEntity.Call(o.triage.name(), rgb == null ? 0xFFFFFF : rgb.getValue(),
+                o.dungeon == null ? o.modifier.displayName : o.dungeon.displayName, place);
+    }
+
+    private static SpoedbordBlockEntity.Running running(Active a) {
+        GlobalPos core = Claims.coreOf(a.hospital);
+        String place = "In " + (a.offer.dungeon != null ? a.offer.dungeon.dimensionName() : "the overworld");
+        if (core != null && core.dimension().equals(a.dim)) {
+            double dx = a.zone.getX() - core.pos().getX(), dz = a.zone.getZ() - core.pos().getZ();
+            place = Math.round(Math.sqrt(dx * dx + dz * dz)) + " m " + compass(dx, dz);
+        }
+        String objective;
+        int done = 0, goal = 0;
+        switch (a.stage) {
+            case TRAVEL -> objective = "On the way";
+            case FIGHT -> {
+                goal = a.killsNeeded();
+                done = Math.min(a.kills, goal);
+                int left = goal - done;
+                objective = left + (left == 1 ? " patient left" : " patients left");
+            }
+            case BOSS -> {
+                objective = a.bossSpec().name;
+                ServerLevel level = server.getLevel(a.dim);
+                if (level != null && a.boss != null && level.getEntity(a.boss) instanceof LivingEntity boss) {
+                    goal = 20;   // steps of 5%, so not every scratch is news
+                    done = (int) Math.ceil(20 * boss.getHealth() / boss.getMaxHealth());
+                }
+            }
+            default -> objective = "Bringing the loot home";
+        }
+        List<String> team = new ArrayList<>();
+        for (UUID id : a.party) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null) team.add(p.getPlainTextName() + (a.extracted.contains(id) ? " (home)" : ""));
+        }
+        return new SpoedbordBlockEntity.Running(screenCall(a.offer, place), objective, done, goal,
+                a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0, String.join(", ", team));
+    }
+
     private static String zoneText(ServerPlayer p, Active a) {
         if (p.level().dimension() != a.dim) return "in " + (a.offer.dungeon != null ? a.offer.dungeon.dimensionName() : "the overworld");
         return distanceText(p, a.zone);
@@ -1257,10 +1324,11 @@ public final class Calls {
         return d + " m " + compass(dx, dz);
     }
 
+    private static final String[] COMPASS = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+
     public static String compass(double dx, double dz) {
         double deg = (Math.toDegrees(Math.atan2(dx, -dz)) + 360) % 360;
-        String[] dirs = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-        return dirs[(int) Math.round(deg / 45) % 8];
+        return COMPASS[(int) Math.round(deg / 45) % 8];
     }
 
     public static String bearingText(int bearing) {

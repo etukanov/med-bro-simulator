@@ -489,7 +489,12 @@ of the day also brings in that day's Supply Crate (into the desk storage). Nobod
 
 The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbord** (paper, red dye, paper over
 3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**. Click a wall and it
-hangs there; click the floor and it stands on its own legs.
+hangs there; click the floor and it stands on its own legs. It needs a free space 3 blocks wide and 2 high.
+
+The Spoedbord is a digital screen, live for everyone who looks at it: the running call (triage colour, patients left or the
+mini-boss's health, time left, how far away, who is on it) and the calls still waiting. It shows the hospital it hangs in; anywhere
+else it says NO SIGNAL. Today's calls appear once somebody opens the board. One-block boards from older versions keep working as a
+small screen; break and place them again for the big one.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too. One call per hospital at a time.
