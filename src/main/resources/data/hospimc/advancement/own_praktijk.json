@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:reception_desk"
+    },
+    "title": "We're Not Taking New Patients",
+    "description": "Open your own praktijk"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

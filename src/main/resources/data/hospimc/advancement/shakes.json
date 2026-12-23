@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:coffee",
+  "display": {
+    "icon": {
+      "id": "hospimc:cafeine"
+    },
+    "title": "Coffee Is Not a Personality",
+    "description": "Drink three coffees within 5 minutes and get the shakes",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

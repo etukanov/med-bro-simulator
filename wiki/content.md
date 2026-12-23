@@ -110,7 +110,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
-| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds and rotten flesh: at most €100 a day each player); buy XP items (limited per day) |
+| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh and old weapons up to Rare: at most €100 a day each player); buy XP items (limited per day) |
 | Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |
@@ -167,6 +167,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 | M | big map |
 | N | minimap zoom / off |
 | B | open your backpack |
+| L | advancements: the mod has its own tab (just for fun, no rewards) |
 
 * `/medbro`: your rank, XP, euros, burnout and hospital
 * `/medbro guide`: a new guide book

@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:room_2",
+  "display": {
+    "icon": {
+      "id": "hospimc:ects"
+    },
+    "title": "Only Came for the Sandwiches",
+    "description": "Follow a Bijscholing at the Lecture Podium"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

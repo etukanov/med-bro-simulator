@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:spoedbord"
+    },
+    "title": "Wee-Woo",
+    "description": "Finish a call and get home alive"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

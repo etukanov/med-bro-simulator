@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": "Discharged Against Medical Advice",
+    "description": "Help take down a mini-boss"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

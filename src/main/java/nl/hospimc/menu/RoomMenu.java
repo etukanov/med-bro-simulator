@@ -30,7 +30,7 @@ import java.util.UUID;
 /**
  * Room block menu: status and requirements, and (Lab) brew vaccines.
  * Shop rooms get extra rows: the Pharmacy two "Kopen" rows (consumables and medication), the Facturation department a "Terugbetaling" (trade-in)
- * row and a "Kopen" row. Everything is paid from your euro wallet.
+ * row (its last button sells one old weapon, which you choose by clicking it in your inventory) and a "Kopen" row. Everything is paid from your euro wallet.
  * The Lecture Hall has a row to pick your gear (or click it in your inventory) and a row of Bijscholing courses for it.
  */
 public class RoomMenu extends ButtonMenu {
@@ -39,8 +39,8 @@ public class RoomMenu extends ButtonMenu {
     private final Room room;
     private int ticks;
     private boolean shiftClick;
-    /** Lecture Hall: the item in the player's inventory that courses go on. */
-    private net.minecraft.world.item.ItemStack trainee = net.minecraft.world.item.ItemStack.EMPTY;
+    /** The item in the player's inventory that was clicked: courses go on it (Lecture Hall) or it is up for sale (Facturation). */
+    private net.minecraft.world.item.ItemStack chosen = net.minecraft.world.item.ItemStack.EMPTY;
 
     public RoomMenu(int id, Inventory inv, ServerPlayer viewer, UUID owner, Room room, BlockPos pos, net.minecraft.world.level.block.Block block) {
         super(menuType(room), id, inv, new SimpleContainer(0), rows(room), 0, rows(room), pos, block);
@@ -62,6 +62,8 @@ public class RoomMenu extends ButtonMenu {
         };
     }
 
+    /** Facturation: the button that sells the chosen weapon, right after the trade-ins. */
+    private static final int SELL_WEAPON = 17;
     /** Slot of the first trade-in (Facturation row 2) and of the first offer (last row), after the row's label. */
     private static final int TRADE_IN_START = 10;
     private int offerStart() { return room == Room.FACTURATIE ? 19 : 10; }   // Pharmacy: offers fill rows 2 and 3
@@ -104,7 +106,7 @@ public class RoomMenu extends ButtonMenu {
         if (room == Room.FACTURATIE) {
             List<Component> tl = new ArrayList<>();
             tl.add(line("Hand items in for euros. Klevertjes: no limit.", ChatFormatting.GRAY));
-            tl.add(line("Ores, emeralds and rotten flesh: " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.tradeLeft(viewer)) + " of "
+            tl.add(line("Ores, emeralds, rotten flesh and old instruments: " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.tradeLeft(viewer)) + " of "
                     + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.TRADE_LIMIT) + " left for you today.", ChatFormatting.GRAY));
             tl.add(line("Click: hand in one batch. Shift-click: hand in all.", ChatFormatting.GRAY));
             int pct = nl.hospimc.career.Wallet.ereloonsupplementPct(nl.hospimc.career.Career.rank(viewer));
@@ -113,6 +115,7 @@ public class RoomMenu extends ButtonMenu {
             icons.setItem(TRADE_IN_START - 1, icon(ModItems.KLEVERTJE, Component.literal("💶 Terugbetaling →").withStyle(ChatFormatting.GOLD), tl, false));
             List<nl.hospimc.world.Shop.TradeIn> trades = nl.hospimc.world.Shop.TRADE_INS;
             for (int i = 0; i < trades.size(); i++) icons.setItem(TRADE_IN_START + i, tradeInIcon(trades.get(i)));
+            icons.setItem(SELL_WEAPON, sellWeaponIcon());
         }
         if (room == Room.LECTURE_HALL) lectureIcons();
         if (room == Room.LAB) {
@@ -177,12 +180,12 @@ public class RoomMenu extends ButtonMenu {
             net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.entity.EquipmentSlot.OFFHAND};
 
     /** The chosen item, or empty once it has left the player's inventory. */
-    private net.minecraft.world.item.ItemStack trainee() {
-        if (!trainee.isEmpty()) {
+    private net.minecraft.world.item.ItemStack chosen() {
+        if (!chosen.isEmpty()) {
             Inventory inv = viewer.getInventory();
-            for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i) == trainee) return trainee;
+            for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i) == chosen) return chosen;
         }
-        return trainee = net.minecraft.world.item.ItemStack.EMPTY;
+        return chosen = net.minecraft.world.item.ItemStack.EMPTY;
     }
 
     private void lectureIcons() {
@@ -191,7 +194,7 @@ public class RoomMenu extends ButtonMenu {
         icons.setItem(8, walletIcon());
         icons.setItem(WORN_START - 1, icon(Items.ARMOR_STAND, Component.literal("🩺 Your gear →").withStyle(ChatFormatting.AQUA), List.of(
                 line("Click what you wear or hold,", ChatFormatting.GRAY), line("or click any mod gear in your inventory below.", ChatFormatting.GRAY)), false));
-        net.minecraft.world.item.ItemStack chosen = trainee();
+        net.minecraft.world.item.ItemStack chosen = chosen();
         for (int i = 0; i < WORN.length; i++) {
             net.minecraft.world.item.ItemStack worn = viewer.getItemBySlot(WORN[i]);
             if (Bijscholing.isGear(worn)) icons.setItem(WORN_START + i, worn.copy());
@@ -229,10 +232,10 @@ public class RoomMenu extends ButtonMenu {
     private void onLectureButton(int column, ServerPlayer player) {
         if (column >= WORN_START && column < WORN_START + WORN.length) {
             net.minecraft.world.item.ItemStack worn = player.getItemBySlot(WORN[column - WORN_START]);
-            if (Bijscholing.isGear(worn)) trainee = worn;
+            if (Bijscholing.isGear(worn)) chosen = worn;
             return;
         }
-        net.minecraft.world.item.ItemStack chosen = trainee();
+        net.minecraft.world.item.ItemStack chosen = chosen();
         if (chosen.isEmpty()) return;
         List<Bijscholing.Course> courses = Bijscholing.coursesFor(chosen);
         int c = column - COURSE_START;
@@ -267,6 +270,38 @@ public class RoomMenu extends ButtonMenu {
         net.minecraft.world.item.ItemStack st = icon(t.item().get(), Component.literal("💶 Hand in " + t.count() + "× " + t.name())
                 .withStyle(why == null ? ChatFormatting.GOLD : ChatFormatting.GRAY), lore, false);
         st.setCount(t.count());
+        return st;
+    }
+
+    /** "Second-hand instruments": how it works, or the chosen weapon with its price. */
+    private net.minecraft.world.item.ItemStack sellWeaponIcon() {
+        net.minecraft.world.item.ItemStack weapon = chosen();
+        List<Component> lore = new ArrayList<>();
+        if (weapon.isEmpty()) {
+            lore.add(line("Click an old weapon in your inventory below to choose it.", ChatFormatting.YELLOW));
+            for (nl.hospimc.item.GearTier t : nl.hospimc.item.GearTier.values()) {
+                int euros = nl.hospimc.world.Shop.weaponPrice(t);
+                lore.add(line(t.label + ": " + (euros > 0 ? nl.hospimc.career.Wallet.format(euros) : "not for sale"), euros > 0 ? t.color : ChatFormatting.DARK_GRAY));
+            }
+            lore.add(line("Worn weapons pay less, down to half.", ChatFormatting.GRAY));
+            lore.add(line("Lightly used, mostly on patients.", ChatFormatting.DARK_GRAY));
+            return icon(Items.CHEST, Component.literal("💶 Second-hand instruments").withStyle(ChatFormatting.GOLD), lore, false);
+        }
+        String why = nl.hospimc.world.Shop.weaponBlocker(viewer, owner, weapon);
+        int euros = nl.hospimc.world.Shop.weaponPrice(weapon);
+        if (euros > 0) {
+            int extra = nl.hospimc.career.Wallet.supplement(viewer, euros);
+            lore.add(line("You get " + nl.hospimc.career.Wallet.format(euros) + nl.hospimc.career.Wallet.supplementText(extra), ChatFormatting.GOLD));
+            int full = nl.hospimc.world.Shop.weaponPrice(nl.hospimc.item.GearTier.of(weapon.getItem()));
+            if (euros < full) lore.add(line("Unused it would pay " + nl.hospimc.career.Wallet.format(full) + ".", ChatFormatting.GRAY));
+            if (weapon.isEnchanted()) lore.add(line("⚠ Its enchantments are gone too, and pay nothing extra.", ChatFormatting.RED));
+            lore.add(line("Your daily limit: " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.tradeLeft(viewer)) + " of "
+                    + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.TRADE_LIMIT) + " left", ChatFormatting.GRAY));
+        }
+        lore.add(why == null ? line("▶ Click here to sell it. There is no way back.", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+        net.minecraft.world.item.ItemStack st = icon(weapon.getItem(), Component.literal("💶 Sell " + weapon.getHoverName().getString())
+                .withStyle(why == null ? ChatFormatting.GOLD : ChatFormatting.GRAY), lore, why == null);
+        if (weapon.isDamageableItem()) st.setDamageValue(weapon.getDamageValue());
         return st;
     }
 
@@ -307,6 +342,13 @@ public class RoomMenu extends ButtonMenu {
             refreshIcons();
             return;
         }
+        if (room == Room.FACTURATIE && column == SELL_WEAPON) {
+            net.minecraft.world.item.ItemStack weapon = chosen();
+            if (weapon.isEmpty()) player.sendOverlayMessage(Component.literal("First click the weapon you want to sell in your inventory.").withStyle(ChatFormatting.YELLOW));
+            else nl.hospimc.world.Shop.sellWeapon(player, owner, weapon);
+            refreshIcons();
+            return;
+        }
         int t = column - TRADE_IN_START;
         if (room == Room.FACTURATIE && t >= 0 && t < nl.hospimc.world.Shop.TRADE_INS.size()) {
             nl.hospimc.world.Shop.tradeIn(player, owner, nl.hospimc.world.Shop.TRADE_INS.get(t), shiftClick);
@@ -319,14 +361,19 @@ public class RoomMenu extends ButtonMenu {
         }
     }
 
+    /** What a click in the player's own inventory chooses: gear for a course, or a weapon to sell. */
+    private boolean choosable(net.minecraft.world.item.ItemStack stack) {
+        return room == Room.LECTURE_HALL ? Bijscholing.isGear(stack) : room == Room.FACTURATIE && nl.hospimc.world.Shop.isWeapon(stack);
+    }
+
     @Override
     public void clicked(int slot, int button, net.minecraft.world.inventory.ContainerInput input, Player player) {
-        if (room == Room.LECTURE_HALL && slot >= topSize && slot < slots.size() && getCarried().isEmpty()
+        if (slot >= topSize && slot < slots.size() && getCarried().isEmpty()
                 && (input == net.minecraft.world.inventory.ContainerInput.PICKUP || input == net.minecraft.world.inventory.ContainerInput.QUICK_MOVE)
-                && Bijscholing.isGear(slots.get(slot).getItem())) {
+                && choosable(slots.get(slot).getItem())) {
             // Clicking gear in your inventory chooses it instead of picking it up.
             if (player instanceof ServerPlayer) {
-                trainee = slots.get(slot).getItem();
+                chosen = slots.get(slot).getItem();
                 refreshIcons();
                 sendAllDataToRemote();
             }

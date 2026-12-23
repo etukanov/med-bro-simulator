@@ -66,7 +66,10 @@ public final class PvpRules {
                     BORON_HIT.set(false);
                 }
                 nl.hospimc.item.DeBoronItem.overload(victim);
-                if (source.getEntity() instanceof ServerPlayer thrower) nl.hospimc.item.DeBoronItem.overloadAround(bl, thrower, victim);
+                if (source.getEntity() instanceof ServerPlayer thrower) {
+                    nl.hospimc.item.DeBoronItem.overloadAround(bl, thrower, victim);
+                    if (victim != thrower) Advancements.grant(thrower, "boron_hit");
+                }
                 if (victim instanceof ServerPlayer vp) vp.sendOverlayMessage(Component.literal("📕 Hit by Boron & Boulpaep (4th edition). Information overload!").withStyle(ChatFormatting.DARK_RED));
                 bl.playSound(null, victim.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 0.7f);
                 return false;
@@ -207,6 +210,7 @@ public final class PvpRules {
     /** Killing another doctor: you take their patient files (worth XP) and sometimes their registration. */
     private static void onPlayerKill(ServerLevel level, ServerPlayer killer, ServerPlayer victim) {
         Career.set(killer, Career.get(killer).addKill());
+        Advancements.grant(killer, "rival_down");
         if (Claims.isInOwnClaim(victim) && !Claims.isMember(killer, Claims.ownedBy(victim.getUUID()))) Rooms.raid(level, victim, killer);
         Rank vr = Career.rank(victim);
         Block.popResource(level, victim.blockPosition(), new ItemStack(ModItems.PATIENT_FILE, 1 + vr.tier));

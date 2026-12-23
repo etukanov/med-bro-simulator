@@ -135,6 +135,7 @@ public final class Paaz {
             it.remove();
             p.stopSleepInBed(false, true);
             Burnout.set(p, 0);
+            Advancements.grant(p, "couch");
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.4f);
             p.sendSystemMessage(Component.literal("🛋 Burnout cleared. You cried a bit, but nobody will write it in your file.").withStyle(ChatFormatting.GREEN));
         }

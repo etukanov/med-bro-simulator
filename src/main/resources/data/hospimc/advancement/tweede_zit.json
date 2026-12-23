@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:student",
+  "display": {
+    "icon": {
+      "id": "minecraft:sunflower"
+    },
+    "title": "Tweede Zit",
+    "description": "Fail an exam. There goes your summer",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

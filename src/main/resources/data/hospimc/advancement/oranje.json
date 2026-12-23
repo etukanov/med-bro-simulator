@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "hospimc:adrenaline"
+    },
+    "title": "This Is Fine",
+    "description": "Finish an Oranje call and get home alive"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

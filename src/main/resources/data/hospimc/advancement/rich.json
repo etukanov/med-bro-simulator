@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:tier_5",
+  "display": {
+    "icon": {
+      "id": "hospimc:ereloonnota"
+    },
+    "title": "Ereloonsupplement Included",
+    "description": "Have €10.000 in your own wallet",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
