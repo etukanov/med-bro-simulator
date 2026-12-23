@@ -17,8 +17,8 @@ import java.util.UUID;
 
 /**
  * The hospital kas: euros that belong to the hospital, saved by hospital id, so they stay when someone leaves or the
- * hospital changes hands. Everyone who works there can pay in; nobody can take euros out. Whoever may buy tiers, rooms
- * and room levels spends the kas first and their own wallet for the rest.
+ * hospital changes hands. Everyone who works there can pay in; nobody can take euros out. Whoever may buy tiers, rooms,
+ * room levels and guards spends the kas first and their own wallet for the rest.
  */
 public final class Kas {
     private static final Codec<Map<UUID, Integer>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT);
