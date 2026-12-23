@@ -494,8 +494,7 @@ hangs there; click the floor and it stands on its own legs. It needs a free spac
 The Spoedbord is a digital screen, live for everyone who looks at it: the running call (triage colour, patients left or the
 mini-boss's health, time left, how far away, who is on it) and the calls still waiting. It shows the hospital it hangs in; anywhere
 else it says NO SIGNAL. Today's calls appear by themselves as soon as a colleague is online. They fit the highest rank online, and are fixed for the
-day once somebody opens the board. One-block boards from older versions keep working as a
-small screen; break and place them again for the big one.
+day once somebody opens the board.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too. One call per hospital at a time.
