@@ -22,7 +22,8 @@
     "client.EntityRenderDispatcherMixin",
     "client.EntityRenderersMixin",
     "client.InventoryScreenMixin",
-    "client.MinecraftMixin"
+    "client.MinecraftMixin",
+    "client.MobRendererMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
