@@ -12,7 +12,7 @@
         ],
         "model": {
           "type": "minecraft:model",
-          "model": "hospimc:item/syringe_large"
+          "model": "hospimc:item/syringe_held"
         }
       }
     ],
