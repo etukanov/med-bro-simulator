@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "hospimc:white_wall_tiles",
+    "X": "minecraft:cyan_dye"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "id": "hospimc:striped_wall_tiles",
+    "count": 8
+  }
+}

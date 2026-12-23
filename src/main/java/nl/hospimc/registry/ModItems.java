@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import nl.hospimc.item.ArmorPiece;
 import nl.hospimc.item.GearText;
 import nl.hospimc.HospiMC;
+import nl.hospimc.block.HospitalFloorBlock;
 import nl.hospimc.item.KeyItem;
 import nl.hospimc.item.ResourceItem;
 import nl.hospimc.item.Weapons;
@@ -298,6 +299,24 @@ public final class ModItems {
     public static final Item ENTRANCE_DOOR = door(ModBlocks.ENTRANCE_DOOR, "glass doors that slide open when you walk up", "The only thing in this hospital that happens automatically.");
     public static final Item SPOED_DOOR = door(ModBlocks.SPOED_DOOR, "both open together", "Hurry through, then wait four hours.");
     public static final Item HOSPITAL_DOOR = door(ModBlocks.HOSPITAL_DOOR, "both open together", "Wide enough for a bed. Tested with a student in it.");
+    public static final Item WHITE_LINOLEUM = blockItem(ModBlocks.WHITE_LINOLEUM, Rarity.COMMON);
+    public static final Item WHITE_LINOLEUM_STAIRS = blockItem(ModBlocks.WHITE_LINOLEUM_STAIRS, Rarity.COMMON);
+    public static final Item WHITE_LINOLEUM_SLAB = blockItem(ModBlocks.WHITE_LINOLEUM_SLAB, Rarity.COMMON);
+    public static final Item MINT_LINOLEUM = blockItem(ModBlocks.MINT_LINOLEUM, Rarity.COMMON);
+    public static final Item MINT_LINOLEUM_STAIRS = blockItem(ModBlocks.MINT_LINOLEUM_STAIRS, Rarity.COMMON);
+    public static final Item MINT_LINOLEUM_SLAB = blockItem(ModBlocks.MINT_LINOLEUM_SLAB, Rarity.COMMON);
+    public static final Item LIGHT_BLUE_LINOLEUM = blockItem(ModBlocks.LIGHT_BLUE_LINOLEUM, Rarity.COMMON);
+    public static final Item LIGHT_BLUE_LINOLEUM_STAIRS = blockItem(ModBlocks.LIGHT_BLUE_LINOLEUM_STAIRS, Rarity.COMMON);
+    public static final Item LIGHT_BLUE_LINOLEUM_SLAB = blockItem(ModBlocks.LIGHT_BLUE_LINOLEUM_SLAB, Rarity.COMMON);
+    public static final Item LAB_TILES = blockItem(ModBlocks.LAB_TILES, Rarity.COMMON);
+    public static final Item OPERATING_ROOM_TILES = blockItem(ModBlocks.OPERATING_ROOM_TILES, Rarity.COMMON);
+    public static final Item WHITE_WALL_TILES = blockItem(ModBlocks.WHITE_WALL_TILES, Rarity.COMMON);
+    public static final Item MINT_WALL_TILES = blockItem(ModBlocks.MINT_WALL_TILES, Rarity.COMMON);
+    public static final Item STRIPED_WALL_TILES = blockItem(ModBlocks.STRIPED_WALL_TILES, Rarity.COMMON);
+    public static final Item RED_LINE = line(HospitalFloorBlock.Line.RED, "Follow the red line to the Spoed. Bring a book.");
+    public static final Item BLUE_LINE = line(HospitalFloorBlock.Line.BLUE, "Follow the blue line to Radiology. You end up in the cafeteria.");
+    public static final Item YELLOW_LINE = line(HospitalFloorBlock.Line.YELLOW, "Follow the yellow line to Facturation. Nobody ever gets lost on this one.");
+    public static final Item GREEN_LINE = line(HospitalFloorBlock.Line.GREEN, "Follow the green line to the exit. It ends at a locked door.");
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);
@@ -344,7 +363,7 @@ public final class ModItems {
 
     /** Sections of the main tab: hospital blocks, key items and components, study items, medication, money and the rest. */
     private static int mainOrder(Item item) {
-        if (item instanceof BlockItem) return 0;
+        if (item instanceof BlockItem || item instanceof nl.hospimc.item.WayfindingLineItem) return 0;
         if (item instanceof KeyItem) return 1;
         if (item instanceof ResourceItem) return 2;
         if (MEDICATION.contains(item)) return 3;
@@ -516,6 +535,21 @@ public final class ModItems {
     private static Item door(Block block, String how, String joke) {
         return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), p -> new nl.hospimc.item.HospitalDoorItem(block, p, how, joke),
                 new Item.Properties().useBlockDescriptionPrefix());
+    }
+
+    private static Item line(HospitalFloorBlock.Line line, String joke) {
+        return register(line.getSerializedName() + "_wayfinding_line", p -> new nl.hospimc.item.WayfindingLineItem(p, line, joke), new Item.Properties());
+    }
+
+    /** The item that puts this line on the floor, or null for no line. */
+    public static Item wayfindingLine(HospitalFloorBlock.Line line) {
+        return switch (line) {
+            case NONE -> null;
+            case RED -> RED_LINE;
+            case BLUE -> BLUE_LINE;
+            case YELLOW -> YELLOW_LINE;
+            case GREEN -> GREEN_LINE;
+        };
     }
 
     public static void init() {}

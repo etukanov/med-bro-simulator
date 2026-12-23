@@ -165,4 +165,4 @@ if __name__ == '__main__':
           "ingredients": ["hospimc:hospital_door", "hospimc:hospital_door", "minecraft:red_dye"], "result": {"id": "hospimc:spoed_door", "count": 2}})
     names = ['hospimc:spoed_door', 'hospimc:hospital_door', 'hospimc:entrance_door']
     for t in ('block/doors', 'block/mineable/pickaxe', 'item/doors'):
-        write(f'{D}/minecraft/tags/{t}.json', {"values": names})
+        write(f'{D}/minecraft/tags/{t}.json', {"values": names + (['#hospimc:building_blocks'] if t.endswith('pickaxe') else [])})

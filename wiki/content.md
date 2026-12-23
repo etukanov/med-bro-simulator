@@ -88,6 +88,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up.
+- **Floors and walls:** **Linoleum**, **checkered tiles** and **wall tiles** are cheap to craft. Stick **Wayfinding Lines** on the floor to show the way: they join up by themselves, and doors and beds can stand on them.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
 

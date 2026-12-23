@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hospimc:white_linoleum",
+  "result": {
+    "id": "hospimc:white_linoleum_slab",
+    "count": 2
+  }
+}

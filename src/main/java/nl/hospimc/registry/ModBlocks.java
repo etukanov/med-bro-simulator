@@ -51,6 +51,22 @@ public final class ModBlocks {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("entrance_door"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.EntranceDoorBlock.Sensor::new, java.util.Set.of(ENTRANCE_DOOR)));
 
+    // Building blocks: floors take a wayfinding line, linoleum also comes as stairs and slabs
+    public static final Block WHITE_LINOLEUM = floor("white_linoleum", MapColor.SNOW);
+    public static final Block WHITE_LINOLEUM_STAIRS = stairs("white_linoleum_stairs", WHITE_LINOLEUM, MapColor.SNOW);
+    public static final Block WHITE_LINOLEUM_SLAB = slab("white_linoleum_slab", MapColor.SNOW);
+    public static final Block MINT_LINOLEUM = floor("mint_linoleum", MapColor.GRASS);
+    public static final Block MINT_LINOLEUM_STAIRS = stairs("mint_linoleum_stairs", MINT_LINOLEUM, MapColor.GRASS);
+    public static final Block MINT_LINOLEUM_SLAB = slab("mint_linoleum_slab", MapColor.GRASS);
+    public static final Block LIGHT_BLUE_LINOLEUM = floor("light_blue_linoleum", MapColor.COLOR_LIGHT_BLUE);
+    public static final Block LIGHT_BLUE_LINOLEUM_STAIRS = stairs("light_blue_linoleum_stairs", LIGHT_BLUE_LINOLEUM, MapColor.COLOR_LIGHT_BLUE);
+    public static final Block LIGHT_BLUE_LINOLEUM_SLAB = slab("light_blue_linoleum_slab", MapColor.COLOR_LIGHT_BLUE);
+    public static final Block LAB_TILES = floor("lab_tiles", MapColor.COLOR_LIGHT_GRAY);
+    public static final Block OPERATING_ROOM_TILES = floor("operating_room_tiles", MapColor.WARPED_NYLIUM);
+    public static final Block WHITE_WALL_TILES = register("white_wall_tiles", Block::new, building(MapColor.SNOW));
+    public static final Block MINT_WALL_TILES = register("mint_wall_tiles", Block::new, building(MapColor.GRASS));
+    public static final Block STRIPED_WALL_TILES = register("striped_wall_tiles", Block::new, building(MapColor.SNOW));
+
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
     public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
     public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN);
@@ -84,6 +100,22 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties door(MapColor color) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(3f, 6f).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED);
+    }
+
+    private static BlockBehaviour.Properties building(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(1.5f, 6f);
+    }
+
+    private static Block floor(String name, MapColor color) {
+        return register(name, nl.hospimc.block.HospitalFloorBlock::new, building(color));
+    }
+
+    private static Block stairs(String name, Block full, MapColor color) {
+        return register(name, p -> new net.minecraft.world.level.block.StairBlock(full.defaultBlockState(), p) {}, building(color));
+    }
+
+    private static Block slab(String name, MapColor color) {
+        return register(name, net.minecraft.world.level.block.SlabBlock::new, building(color));
     }
 
     private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color) {

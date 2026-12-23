@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hospimc:block/white_linoleum_slab"
+    },
+    "type=top": {
+      "model": "hospimc:block/white_linoleum_slab_top"
+    },
+    "type=double": {
+      "model": "hospimc:block/white_linoleum"
+    }
+  }
+}
