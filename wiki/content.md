@@ -83,7 +83,8 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
 - **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, a welcome message for visitors, and the name and look of your receptionist.
-- **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out.
+- **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers, rooms and guards, before the buyer's own wallet. Nobody can take euros out.
+- **Guards** (U, Guards button, at the desk): a **Bewakingsagent** (€500, once) fights monsters inside your border. Outsiders get 10 seconds to leave. Dead guards are back the next day. A second from Regionaal, a third at UZ. Friends coming over? The owner turns on **Visiting hours** in Settings.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.

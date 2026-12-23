@@ -123,6 +123,18 @@ public class HospitalDoorBlock extends DoorBlock {
         return InteractionResult.SUCCESS;
     }
 
+    /** A security guard opens or closes this door (any kind but the entrance, which does it by itself). False if there was nothing to do. */
+    public static boolean staffDoor(Level level, BlockPos pos, boolean open) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof DoorBlock door) || door instanceof EntranceDoorBlock || state.getValue(OPEN) == open) return false;
+        level.setBlock(pos, state.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        BlockPos op = partnerPos(pos, state);
+        BlockState other = level.getBlockState(op);
+        if (door instanceof HospitalDoorBlock h && h.isPartner(state, other)) level.setBlock(op, other.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        level.playSound(null, pos, open ? door.type().doorOpen() : door.type().doorClose(), SoundSource.BLOCKS, 0.8f, 1.2f);
+        return true;
+    }
+
     /** Mobs and wind charges come through here: staff only. */
     @Override
     public void setOpen(Entity source, Level level, BlockState state, BlockPos pos, boolean open) {}

@@ -24,6 +24,7 @@ import nl.hospimc.menu.StudyMenu;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Claims;
+import nl.hospimc.world.Guards;
 import nl.hospimc.world.Receptionist;
 import nl.hospimc.world.Hospital;
 import nl.hospimc.world.HospitalSettings;
@@ -231,7 +232,7 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
-        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab);
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab.equals("guards") ? "hospital" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
@@ -240,6 +241,7 @@ public final class Dossier {
             case "settings" -> settingsPage(p, s);
             case "kas" -> kasPage(p, s);
             case "receptionist" -> receptionistPage(p, s);
+            case "guards" -> guardsPage(p, s);
             default -> s.tab.startsWith("member:") ? memberPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
@@ -311,7 +313,7 @@ public final class Dossier {
                 nl.hospimc.world.Border.show(p, s.hospital);
                 return;
             }
-            case "room", "tier", "storage", "rename" -> {
+            case "room", "tier", "storage", "rename", "hireguard", "fireguard" -> {
                 DeskBlockEntity desk = atReceptionDesk(p, s);
                 if (desk == null) {
                     p.sendOverlayMessage(Component.literal("🏥 Go to your Reception Desk to do that.").withStyle(ChatFormatting.RED));
@@ -330,6 +332,25 @@ public final class Dossier {
                         BlockPos pos = s.pos;
                         p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new RenameMenu(id, inv, p, owner, pos),
                                 Component.literal("Rename " + Hospital.name(owner))));
+                        return;
+                    }
+                    case "hireguard" -> {
+                        String why = Guards.hireBlocker(p, owner);
+                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                        int slot = Guards.of(owner).size();
+                        ask(p, ModItems.PENLAMPJE, "You sure you want to hire a Bewakingsagent?", List.of(
+                                t("Costs " + nl.hospimc.career.Wallet.format(Guards.price(slot)) + ", once."),
+                                t(Kas.sourceText(p, owner, Guards.price(slot)), ChatFormatting.RED),
+                                t("Fights monsters and intruders inside your border. Back the next day after dying.", ChatFormatting.GREEN)), "Hire", false,
+                                () -> atDeskAgain(p, s, d -> { if (Guards.of(owner).size() == slot) Guards.hire(p, owner); }));
+                        return;
+                    }
+                    case "fireguard" -> {
+                        String why = Guards.fireBlocker(p, owner);
+                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                        ask(p, ModItems.PENLAMPJE, "You sure you want to fire Bewakingsagent " + arg + "?", List.of(
+                                t("You get nothing back, and a new one costs the full price again.", ChatFormatting.RED)), "Fire them", false,
+                                () -> atDeskAgain(p, s, d -> Guards.fire(p, owner, arg)));
                         return;
                     }
                     case "tier" -> {
@@ -414,7 +435,7 @@ public final class Dossier {
                 if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
                 ask(p, Items.GOLD_INGOT, "You sure you want to put " + nl.hospimc.career.Wallet.format(euros) + " in the kas?", List.of(
                         t("It belongs to the hospital from then on. Nobody can take it out, you included.", ChatFormatting.RED),
-                        t("It pays for hospital tiers, rooms and room levels.", ChatFormatting.GREEN)), "Pay in", false, () -> {
+                        t("It pays for hospital tiers, rooms, room levels and guards.", ChatFormatting.GREEN)), "Pay in", false, () -> {
                     Kas.deposit(p, s.hospital, euros);
                     refresh(p, s);
                 });
@@ -503,7 +524,7 @@ public final class Dossier {
                 new PanelData.Tab("tab:tree", Component.literal("🌳 Class tree"), s.tab.equals("tree")),
                 new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")));
         return List.of(
-                new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
+                new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital") || s.tab.equals("guards")),
                 new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")),
                 new PanelData.Tab("tab:kas", Component.literal("💶 Kas"), s.tab.equals("kas")),
                 new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings") || s.tab.equals("receptionist")));
@@ -954,6 +975,8 @@ public final class Dossier {
                 t("Only hospital-upgrade items fit. The rest goes in an Archiefkast.", ChatFormatting.GRAY),
                 desk ? t("▶ Open", ChatFormatting.YELLOW) : t("Open it at the Reception Desk.", ChatFormatting.RED))));
         buttons.add(new PanelData.Button("!border", t("📏 Border"), true, List.of(t("Shows the base border with particles for 30 seconds."))));
+        buttons.add(new PanelData.Button("tab:guards", t("🔦 Guards"), true, List.of(t("Bewakingsagenten who fight monsters and intruders inside your border."),
+                t("▶ Open", ChatFormatting.YELLOW))));
         String renWhy = Hospital.renameBlocker(p, owner);
         buttons.add(new PanelData.Button("!rename", t("✏ Rename"), desk && renWhy == null,
                 List.of(t("Costs " + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + " from your wallet."), renWhy != null ? t("✖ " + renWhy, ChatFormatting.RED)
@@ -1102,7 +1125,7 @@ public final class Dossier {
                             t("Another amount: /medbro hospital pay <euros>", ChatFormatting.GRAY))));
         }
         return new PanelData("kas", hospitalTitle(owner), t("💶 In the kas: " + nl.hospimc.career.Wallet.format(Kas.balance(owner)) + "  ·  your wallet: " + nl.hospimc.career.Wallet.format(wallet)),
-                t("Pays for tiers and rooms, before anyone's own wallet. Everyone can pay in, nobody can take it out."), 3, 50, tabs(s), tiles, List.of(), List.of(), false);
+                t("Pays for tiers, rooms and guards, before anyone's own wallet. Everyone can pay in, nobody can take it out."), 3, 50, tabs(s), tiles, List.of(), List.of(), false);
     }
 
     // ───────────────────────────── settings ─────────────────────────────
@@ -1128,6 +1151,8 @@ public final class Dossier {
                 "On: everyone who works here gets a message, at most once a minute per visitor.", "A working Radiology Dept. always warns you, also when this is off.");
         switchTile(tiles, owner, why, HospitalSettings.Switch.RADIOLOGY_GLOW_ONLY, ModBlocks.MRI_SCANNER.asItem(), "What do your rooms do to visitors?", "● Glow only", "○ Slow and weaken",
                 "Slow and weaken: Waiting Room II gives visitors", "Slowness, Radiology Dept. III Slowness and Weakness.", "Radiology's glow and warning stay either way.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.VISITING_HOURS, ModItems.PENLAMPJE, "What do your guards do to outsiders?", "● Leave them alone", "○ Send them away",
+                "Send them away: a warning, 10 seconds, then the flashlight.", "Leave them alone: only monsters, and outsiders who get violent.");
         String welcome = HospitalSettings.welcome(owner);
         List<Component> tip = new ArrayList<>(List.of(t("Welcome message", ChatFormatting.AQUA), t("Visitors get this in chat when they walk in.", ChatFormatting.GRAY)));
         if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));
@@ -1147,6 +1172,39 @@ public final class Dossier {
     }
 
     /** The receptionist's name and looks, behind their tile in the settings. */
+    private static PanelData guardsPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null) return hospitalPage(p, s.withTab("hospital"));
+        boolean desk = atReceptionDesk(p, s) != null;
+        List<Guards.Guard> guards = Guards.of(owner);
+        String hireWhy = Guards.hireBlocker(p, owner), fireWhy = Guards.fireBlocker(p, owner), away = "Go to your Reception Desk for this.";
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        for (int i = 0; i < Guards.maxSlots(); i++) {
+            String price = nl.hospimc.career.Wallet.format(Guards.price(i));
+            if (i < guards.size()) {
+                Guards.Guard g = guards.get(i);
+                boolean on = Guards.working(g);
+                String why = fireWhy != null ? fireWhy : desk ? null : away;
+                tiles.add(new PanelData.Tile(i, 0, portrait("bewakingsagent"), t(g.name()), t(on ? "Walks around with a flashlight and an opinion." : "Lost a fight. Back tomorrow."),
+                        t(on ? "● On duty" : "○ On sick leave"), on ? GREEN : GOLD, on, !on, why == null ? "fireguard:" + g.name() : "",
+                        List.of(t(g.title(), ChatFormatting.AQUA), t("Fights monsters and intruders inside your border.", ChatFormatting.GRAY), Component.empty(),
+                                why == null ? t("▶ Click to fire them (no refund)", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
+                continue;
+            }
+            boolean next = i == guards.size();
+            String why = !next ? "Hire number " + i + " first." : hireWhy != null ? hireWhy : desk ? null : away;
+            tiles.add(new PanelData.Tile(i, 0, stack(ModItems.PENLAMPJE), t("Guard " + (i + 1)), t(price + ", once. From a " + Guards.tierFor(i).prefix + "."),
+                    t(why == null ? "▶ Hire" : next && hireWhy == null ? "Affordable" : "✖ Locked"), why == null || next && hireWhy == null ? YELLOW : RED, false, !next, why == null ? "hireguard" : "",
+                    List.of(t("Bewakingsagent", ChatFormatting.AQUA), t("Costs " + price + ": the kas first, then your wallet.", ChatFormatting.GRAY),
+                            t("Outsiders get a warning and " + Guards.GRACE_TICKS / 20 + " seconds to leave. Whoever hurts staff gets none.", ChatFormatting.GRAY),
+                            t("Players with an open invite are left alone.", ChatFormatting.GRAY), Component.empty(),
+                            why == null ? t("▶ Click to hire", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
+        }
+        return new PanelData("guards", hospitalTitle(owner), t("🔦 Security", ChatFormatting.AQUA),
+                t("Expecting friends? The owner can turn on Visiting hours in Settings."), 3, 66, tabs(s), tiles, List.of(),
+                List.of(new PanelData.Button("tab:hospital", t("◀ Back"), true, List.of())), false);
+    }
+
     private static PanelData receptionistPage(ServerPlayer p, Session s) {
         UUID owner = s.hospital;
         if (owner == null || HospitalSettings.blocker(p, owner) != null) return settingsPage(p, s.withTab("settings"));
@@ -1169,9 +1227,11 @@ public final class Dossier {
     }
 
     /** Their face as an icon (painted by tools/staff_looks.py). */
-    private static ItemStack portrait(Receptionist.Look look) {
+    private static ItemStack portrait(Receptionist.Look look) { return portrait(look.texture); }
+
+    private static ItemStack portrait(String look) {
         ItemStack icon = stack(Items.PAPER);
-        icon.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("portrait/" + look.texture));
+        icon.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("portrait/" + look));
         return icon;
     }
 
