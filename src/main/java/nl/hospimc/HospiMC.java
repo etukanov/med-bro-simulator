@@ -85,6 +85,8 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.helper.Helpers.setServer(server);
             nl.hospimc.world.Pandemic.setServer(server);
             Claims.validate(server.overworld());
+            // Chunks that load before this point don't know the hospitals yet.
+            for (java.util.UUID hospital : Claims.cores().keySet()) nl.hospimc.world.Receptionist.refresh(server, hospital);
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             nl.hospimc.world.Exams.clear();
