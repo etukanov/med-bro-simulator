@@ -127,27 +127,12 @@ public abstract class MedicalWeapon extends Item {
         return GearTier.name(this, super.getName(stack));
     }
 
-    /** Tooltips don't wrap by themselves: split long lines between words. */
-    private static void wrap(String text, ChatFormatting color, Consumer<Component> out) {
-        StringBuilder line = new StringBuilder();
-        for (String word : text.split(" ")) {
-            if (line.length() + word.length() > 60) {
-                out.accept(Component.literal(line.toString()).withStyle(color));
-                line.setLength(0);
-                line.append(" ");
-            }
-            if (!line.isEmpty()) line.append(' ');
-            line.append(word);
-        }
-        out.accept(Component.literal(line.toString()).withStyle(color));
-    }
-
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
-        if (hitText != null) wrap((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText, ChatFormatting.GRAY, out);
-        if (abilityText != null) wrap("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)", ChatFormatting.AQUA, out);
+        if (hitText != null) out.accept(Component.literal((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText).withStyle(ChatFormatting.GRAY));
+        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
         GearTier.durabilityLine(stack, out);
     }
 }
