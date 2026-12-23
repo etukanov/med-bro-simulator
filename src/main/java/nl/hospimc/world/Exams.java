@@ -69,8 +69,8 @@ public final class Exams {
 
     private static Boss boss(int tier) {
         return switch (tier) {
-            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 35, 2, 0.23, 0, 0, false, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
-            case 2 -> new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Professor of Anatomy", 55, 4, 0.27, 2, 0, false, () -> net.minecraft.world.item.Items.BONE);
+            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 50, 2, 0.23, 0, 0, false, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
+            case 2 -> new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Professor of Anatomy", 65, 4, 0.27, 2, 0, false, () -> net.minecraft.world.item.Items.BONE);
             case 3 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Clinical Skills Examiner", 70, 5, 0.26, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
             case 4 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Head of Department", 110, 7, 0.27, 6, 0.6, true, () -> nl.hospimc.registry.ModItems.PRESCRIPTION);
             default -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "RIZIV Board Examiner", 170, 7, 0.27, 8, 0.8, true, () -> nl.hospimc.registry.ModItems.RIZIV_NUMBER);
