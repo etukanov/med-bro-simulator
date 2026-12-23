@@ -1,4 +1,4 @@
-"""Paints the linoleum, checkered tiles, wall tiles and wayfinding lines, and writes their models, blockstates, recipes,
+"""Paints the linoleum and checkered tiles, and writes their models, blockstates, recipes,
 loot tables, names and tags. Run: python3 tools/building_blocks.py (needs Pillow)"""
 import json, os, random
 from PIL import Image, ImageDraw
@@ -7,9 +7,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/res
 A, D = os.path.join(R, 'assets/hospimc'), os.path.join(R, 'data')
 LINOLEUM = {'white': ('White', (226, 229, 228), 'white'), 'mint': ('Mint Green', (174, 214, 192), 'green'),
             'light_blue': ('Light Blue', (166, 200, 222), 'light_blue')}   # name, color, dye
-LINES = {'red': (196, 40, 42), 'blue': (38, 92, 184), 'yellow': (236, 190, 40), 'green': (46, 146, 78)}
 FLOORS = [f'{c}_linoleum' for c in LINOLEUM] + ['lab_tiles', 'operating_room_tiles']
-WALLS = ['white_wall_tiles', 'mint_wall_tiles', 'striped_wall_tiles']
 
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -40,32 +38,6 @@ def checkered(a, b):
         d.line([x + 1, y + 1, x + 2, y + 1], fill=shift(c, 18)); d.point([x + 1, y + 2], fill=shift(c, 18))
     return im
 
-def wall(tile, grout, stripe=None):
-    """Glossy 4x4 tiles: three pixels of tile and one of grout, with a small shine."""
-    im = Image.new('RGB', (16, 16), grout); d = ImageDraw.Draw(im); rnd = random.Random(7)
-    for ty in range(4):
-        for tx in range(4):
-            c = shift(stripe if stripe and ty == 1 else tile, rnd.choice([-4, 0, 0, 3])); x, y = tx * 4, ty * 4
-            d.rectangle([x, y, x + 2, y + 2], fill=c)
-            d.line([x, y + 2, x + 2, y + 2], fill=shift(c, -10)); d.point([x, y], fill=shift(c, 20))
-    return im
-
-def tape(c):
-    """Seen from above, running north to south: darker edges and a few scuffs from the beds."""
-    im = Image.new('RGB', (16, 16), c); d = ImageDraw.Draw(im)
-    d.line([6, 0, 6, 15], fill=shift(c, -18)); d.line([9, 0, 9, 15], fill=shift(c, -18))
-    for x, y in ((7, 3), (8, 4), (8, 12), (7, 13)): d.point([x, y], fill=shift(c, 22))
-    return im
-
-def roll(c):
-    """The item: a roll of floor tape with the end hanging off."""
-    im = Image.new('RGBA', (16, 16)); d = ImageDraw.Draw(im); dark, light = shift(c, -46), shift(c, 34)
-    d.ellipse([1, 1, 11, 11], fill=c, outline=dark); d.arc([2, 2, 10, 10], 170, 280, fill=light)
-    d.ellipse([4, 4, 8, 8], fill=(206, 176, 132), outline=(142, 110, 72)); d.rectangle([5, 5, 7, 7], fill=(0, 0, 0, 0))
-    d.rectangle([6, 11, 14, 13], fill=c); d.line([6, 14, 14, 14], fill=dark); d.line([11, 7, 11, 10], fill=dark)
-    for y in (11, 13): d.point([15, y], fill=c)
-    return im
-
 # ---------- models and data ----------
 def item(name, model): write(f'{A}/items/{name}.json', {"model": {"type": "minecraft:model", "model": f'hospimc:{model}'}})
 def cube(name): write(f'{A}/models/block/{name}.json', {"parent": "minecraft:block/cube_all", "textures": {"all": f'hospimc:block/{name}'}})
@@ -78,10 +50,6 @@ def drop(name):
             "type": "minecraft:match_block", "blocks": f'hospimc:{name}', "state": {"type": "double"}}}, {"type": "minecraft:explosion_decay"}]
         pools = [{"entries": [entry], "rolls": 1}]
     else: pools = [{"condition": survives, "entries": [entry], "rolls": 1}]
-    if name in FLOORS:   # the line on it comes off in one piece
-        pools.append({"condition": survives, "rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
-            {"type": "minecraft:item", "name": f'hospimc:{c}_wayfinding_line',
-             "condition": {"type": "minecraft:match_block", "blocks": f'hospimc:{name}', "state": {"line": c}}} for c in LINES]}]})
     write(f'{D}/hospimc/loot_table/blocks/{name}.json', {"type": "minecraft:block", "pools": pools, "random_sequence": f'hospimc:blocks/{name}'})
 
 def shaped(file, result, count, pattern, key):
@@ -95,13 +63,8 @@ def cut(result, count, source):
 def floor_state(name):
     base = {"model": f'hospimc:block/{name}'}
     # linoleum is laid in four random directions, so the flecks don't line up
-    parts = [{"apply": [dict(base, y=y) if y else base for y in (0, 90, 180, 270)] if 'linoleum' in name else base}]
-    for c in LINES:
-        parts.append({"when": {"line": c}, "apply": {"model": f'hospimc:block/{c}_line_middle'}})
-        for i, side in enumerate(('north', 'east', 'south', 'west')):
-            m = {"model": f'hospimc:block/{c}_line_side'}
-            parts.append({"when": {"line": c, side: "true"}, "apply": dict(m, y=90 * i) if i else m})
-    write(f'{A}/blockstates/{name}.json', {"multipart": parts})
+    v = [dict(base, y=y) if y else base for y in (0, 90, 180, 270)] if 'linoleum' in name else base
+    write(f'{A}/blockstates/{name}.json', {"variants": {"": v}})
 
 def stair_state(name):
     v, turn = {}, {'east': 0, 'south': 90, 'west': 180, 'north': 270}
@@ -145,34 +108,9 @@ if __name__ == '__main__':
     shaped('operating_room_tiles', 'operating_room_tiles', 4, ['WM', 'MW'], {"W": "hospimc:white_linoleum", "M": "hospimc:mint_linoleum"})
     for n in FLOORS: cube(n); floor_state(n); item(n, f'block/{n}'); drop(n)
 
-    white, grout = (238, 241, 241), (196, 203, 204)
-    save(wall(white, grout), 'block/white_wall_tiles'); save(wall((182, 220, 200), (142, 182, 164)), 'block/mint_wall_tiles')
-    save(wall(white, grout, (58, 158, 160)), 'block/striped_wall_tiles')   # the stripe has the color of the hospital doors
-    ring('white_wall_tiles', 'minecraft:white_concrete', 'minecraft:clay_ball')
-    ring('mint_wall_tiles', 'hospimc:white_wall_tiles', 'minecraft:green_dye')
-    ring('striped_wall_tiles', 'hospimc:white_wall_tiles', 'minecraft:cyan_dye')
-    for n, label in zip(WALLS, ('White', 'Mint Green', 'Striped')):
-        cube(n); item(n, f'block/{n}'); drop(n); lang[f'block.hospimc.{n}'] = f'{label} Wall Tiles'
-        write(f'{A}/blockstates/{n}.json', {"variants": {"": {"model": f'hospimc:block/{n}'}}})
-    # the stripe runs along the walls only: plain tiles on top and bottom
-    write(f'{A}/models/block/striped_wall_tiles.json', {"parent": "minecraft:block/cube_column", "textures": {
-        "end": "hospimc:block/white_wall_tiles", "side": "hospimc:block/striped_wall_tiles"}})
-
-    for c, rgb in LINES.items():
-        n = f'{c}_wayfinding_line'
-        save(tape(rgb), f'block/{c}_line'); save(roll(rgb), f'item/{n}')
-        # a hair above the floor, so it never flickers through it
-        for part, z0, z1 in (('middle', 6, 10), ('side', 0, 6)):
-            write(f'{A}/models/block/{c}_line_{part}.json', {"textures": {"line": f'hospimc:block/{c}_line', "particle": f'hospimc:block/{c}_line'},
-                "elements": [{"from": [6, 16.03, z0], "to": [10, 16.03, z1], "faces": {"up": {"uv": [6, z0, 10, z1], "texture": "#line"}}}]})
-        write(f'{A}/models/item/{n}.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f'hospimc:item/{n}'}})
-        item(n, f'item/{n}'); lang[f'item.hospimc.{n}'] = f'{c.title()} Wayfinding Line'
-        write(f'{D}/hospimc/recipe/{n}.json', {"type": "minecraft:crafting_shapeless", "category": "building",
-              "ingredients": ["minecraft:paper", f'minecraft:{c}_dye'], "result": {"id": f'hospimc:{n}', "count": 8}})
-
     lin = [f'hospimc:{c}_linoleum' for c in LINOLEUM]; stairs, slabs = [n + '_stairs' for n in lin], [n + '_slab' for n in lin]
     write(f'{D}/hospimc/tags/item/linoleum.json', {"values": lin})
-    write(f'{D}/hospimc/tags/block/building_blocks.json', {"values": [f'hospimc:{n}' for n in FLOORS + WALLS] + stairs + slabs})
+    write(f'{D}/hospimc/tags/block/building_blocks.json', {"values": [f'hospimc:{n}' for n in FLOORS] + stairs + slabs})
     for kind in ('block', 'item'):
         write(f'{D}/minecraft/tags/{kind}/stairs.json', {"values": stairs}); write(f'{D}/minecraft/tags/{kind}/slabs.json', {"values": slabs})
     path = f'{A}/lang/en_us.json'

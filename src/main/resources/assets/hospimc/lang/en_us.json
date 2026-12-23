@@ -215,12 +215,5 @@
   "block.hospimc.light_blue_linoleum_slab": "Light Blue Linoleum Slab",
   "block.hospimc.light_blue_linoleum": "Light Blue Linoleum",
   "block.hospimc.lab_tiles": "Checkered Lab Tiles",
-  "block.hospimc.operating_room_tiles": "Checkered Operating Room Tiles",
-  "block.hospimc.white_wall_tiles": "White Wall Tiles",
-  "block.hospimc.mint_wall_tiles": "Mint Green Wall Tiles",
-  "block.hospimc.striped_wall_tiles": "Striped Wall Tiles",
-  "item.hospimc.red_wayfinding_line": "Red Wayfinding Line",
-  "item.hospimc.blue_wayfinding_line": "Blue Wayfinding Line",
-  "item.hospimc.yellow_wayfinding_line": "Yellow Wayfinding Line",
-  "item.hospimc.green_wayfinding_line": "Green Wayfinding Line"
+  "block.hospimc.operating_room_tiles": "Checkered Operating Room Tiles"
 }

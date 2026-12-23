@@ -12,63 +12,6 @@
         }
       ],
       "rolls": 1
-    },
-    {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "name": "hospimc:red_wayfinding_line",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "hospimc:light_blue_linoleum",
-                "state": {
-                  "line": "red"
-                }
-              }
-            },
-            {
-              "type": "minecraft:item",
-              "name": "hospimc:blue_wayfinding_line",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "hospimc:light_blue_linoleum",
-                "state": {
-                  "line": "blue"
-                }
-              }
-            },
-            {
-              "type": "minecraft:item",
-              "name": "hospimc:yellow_wayfinding_line",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "hospimc:light_blue_linoleum",
-                "state": {
-                  "line": "yellow"
-                }
-              }
-            },
-            {
-              "type": "minecraft:item",
-              "name": "hospimc:green_wayfinding_line",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "hospimc:light_blue_linoleum",
-                "state": {
-                  "line": "green"
-                }
-              }
-            }
-          ]
-        }
-      ]
     }
   ],
   "random_sequence": "hospimc:blocks/light_blue_linoleum"
