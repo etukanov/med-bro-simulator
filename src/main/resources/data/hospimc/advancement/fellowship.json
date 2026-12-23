@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:sub_specialty",
+  "display": {
+    "icon": {
+      "id": "hospimc:textbook"
+    },
+    "title": "Still Not Done Studying",
+    "description": "Start a Fellowship (a second sub-specialty)"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

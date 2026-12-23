@@ -724,6 +724,8 @@ public final class Calls {
         }
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, boss.getX(), boss.getY() + 1, boss.getZ(), 40, 0.6, 1, 0.6, 0.3);
 
+        for (ServerPlayer m : partyOnline(a)) if (inZone(m, a)) Advancements.bossDown(m, a.bossSpec().name);
+
         a.stage = Stage.EXTRACT;
         a.nextChaser = server.overworld().getGameTime() + 20 * 25;
         for (ServerPlayer m : partyOnline(a)) {
@@ -1088,6 +1090,7 @@ public final class Calls {
     /** Home safe: the loot counts now. */
     private static void extract(ServerPlayer p, Active a) {
         a.extracted.add(p.getUUID());
+        if (a.showedUp.contains(p.getUUID())) Advancements.callDone(p, a.offer, a.showedUp.size());
         Helpers.finish(p.getUUID(), "\"You're home, I'm off. Same time tomorrow?\"");
         int notas = cashNotas(p);
         int base = extractBase(p, a);

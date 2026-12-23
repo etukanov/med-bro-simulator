@@ -199,6 +199,7 @@ public final class Career {
         if (target.tier >= 5) removeItem(p, ModItems.TRAINING_POSITION, 1);
         p.sendSystemMessage(Component.literal("🔄 You retrained as " + target.fullName() + ".").withStyle(ChatFormatting.AQUA));
         applyPromotion(p, target);
+        nl.hospimc.world.Advancements.grant(p, "retrained");
         return true;
     }
 
@@ -268,6 +269,7 @@ public final class Career {
         nl.hospimc.world.Burnout.reset(p);
         nl.hospimc.world.Shop.reset(p);
         nl.hospimc.helper.Helpers.forget(p);
+        nl.hospimc.world.Advancements.reset(p);
         applyStats(p);
         Claims.rememberTier(p);
         Claims.rememberRank(p);
@@ -311,7 +313,7 @@ public final class Career {
         if (it == ModItems.DOCTORS_BAG) return "3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File";
         if (it == ModItems.PRESCRIPTION_PAD) return "3 Paper + Book + Ink Sac + 2 Diamonds + Patient File";
         for (Recipe r : NEW_RECIPES) if (r.item().get() == it) return r.text();
-        return "see the encyclopedia";
+        return "see the guide book";
     }
 
     private record Recipe(java.util.function.Supplier<Item> item, String text) {}

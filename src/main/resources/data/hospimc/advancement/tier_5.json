@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:tier_4",
+  "display": {
+    "icon": {
+      "id": "hospimc:riziv_number"
+    },
+    "title": "Mama, I Made It",
+    "description": "Become a specialist or huisarts. She has already told the whole village",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
