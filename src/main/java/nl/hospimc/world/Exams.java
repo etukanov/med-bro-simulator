@@ -61,8 +61,8 @@ public final class Exams {
                     240, 8, 0.28, 10, 0.8, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
             case 7 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, gp ? "RIZIV Controlearts" : "Chairman of the Board",
                     320, 9, 0.28, 12, 0.9, true, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
-            case 8 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "The Author of the Boron & Boulpaep",
-                    450, 10, 0.29, 14, 1.0, true, () -> nl.hospimc.registry.ModItems.DE_BORON);
+            case 8 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "Professor of Biostatistics",
+                    450, 10, 0.29, 14, 1.0, true, () -> net.minecraft.world.item.Items.PAPER);
             default -> boss(target.tier);
         };
     }
@@ -149,7 +149,7 @@ public final class Exams {
         p.sendSystemMessage(Component.literal("📝 Exam started! Defeat the " + spec.name() + " within " + timeLimitMinutes(target) + " minutes.").withStyle(ChatFormatting.YELLOW));
         if (target.isProfessor()) {
             p.level().getServer().getPlayerList().broadcastSystemMessage(Component.literal("📕 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
-                    .append(Component.literal(" is defending their Professor exam against The Author of the Boron & Boulpaep. Pray for them.").withStyle(ChatFormatting.GOLD)), false);
+                    .append(Component.literal(" is defending their Professor exam against the Professor of Biostatistics. Pray for them, or at least calculate their odds.").withStyle(ChatFormatting.GOLD)), false);
         }
         return true;
     }
@@ -295,11 +295,11 @@ public final class Exams {
     }
 
     /**
-     * Endgame exam mechanics. Flags: [0] enraged at half health, [1] Professor's second edition (heal at 25%).
+     * Endgame exam mechanics. Flags: [0] enraged at half health, [1] the statistician runs the test again (heal at 25%).
      *  - Tier 6 (Hoofdgeneesheer / Accreditation Inspector): every 15 s a budget cut / paperwork check (Weakness I 4 s).
      *  - Tier 7 (Chairman of the Board / RIZIV Controlearts): every 20 s two consultants / mutualiteit advisers join; enrages at half.
-     *  - Tier 8 (The Author of the Boron &amp; Boulpaep): every 15 s a pop quiz (Slowness II + Mining Fatigue 4 s), every 25 s
-     *    multiple-choice questions join, enrages at half (Speed + Strength), and at 25% publishes a second edition (heals 20% once).
+     *  - Tier 8 (Professor of Biostatistics): every 15 s a pop quiz (Slowness II + Mining Fatigue 4 s), every 25 s
+     *    outliers join, enrages at half (Speed + Strength), and at 25% runs the test again (heals 20% once).
      */
     private static void endgameSpecial(Exam exam, Mob boss, ServerPlayer p, ServerLevel level) {
         long t = level.getGameTime();
@@ -319,26 +319,26 @@ public final class Exams {
             if (t % 300 < 10 && !BossMoves.isBusy(boss)) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
                 p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 80, 0));
-                String[] quiz = {"Pop quiz: derive the Goldman-Hodgkin-Katz equation. You freeze.",
-                        "\"Have you even read chapter 37?\" You have not.",
-                        "Pop quiz: draw the nephron from memory. Including the colours."};
-                p.sendSystemMessage(Component.literal("📕 " + quiz[(int) ((t / 300) % quiz.length)]).withStyle(ChatFormatting.GOLD));
+                String[] quiz = {"Pop quiz: Mann-Whitney U or Kruskal-Wallis? You freeze.",
+                        "\"Did you check for normality?\" You did not.",
+                        "Pop quiz: explain a p-value in one correct sentence. Nobody ever has."};
+                p.sendSystemMessage(Component.literal("📊 " + quiz[(int) ((t / 300) % quiz.length)]).withStyle(ChatFormatting.GOLD));
             }
             if (t % 500 < 10) {
-                spawnAdds(exam, boss, p, level, "Multiple Choice Question", 12, 3, 3, 5, nl.hospimc.registry.ModItems.EXAM_PENCIL);
-                p.sendSystemMessage(Component.literal("❓ Three multiple choice questions appear. All answers look correct.").withStyle(ChatFormatting.GOLD));
+                spawnAdds(exam, boss, p, level, "Outlier", 12, 3, 3, 5, nl.hospimc.registry.ModItems.EXAM_PENCIL);
+                p.sendSystemMessage(Component.literal("📈 Three outliers appear. You can't just delete them. Or can you?").withStyle(ChatFormatting.GOLD));
             }
             if (!exam.enraged()[1] && boss.getHealth() < boss.getMaxHealth() / 4) {
                 exam.enraged()[1] = true;
                 boss.heal(boss.getMaxHealth() * 0.2f);
-                p.sendSystemMessage(Component.literal("📚 The Author publishes a SECOND EDITION! (+20% health, 300 more pages)").withStyle(ChatFormatting.DARK_RED));
+                p.sendSystemMessage(Component.literal("🎲 p = 0.051. The professor runs the test AGAIN! (+20% health)").withStyle(ChatFormatting.DARK_RED));
             }
         }
         if (tier >= 7 && !exam.enraged()[0] && boss.getHealth() < boss.getMaxHealth() / 2) {
             exam.enraged()[0] = true;
             boss.addEffect(new MobEffectInstance(MobEffects.SPEED, -1, 0));
             if (tier >= 8) boss.addEffect(new MobEffectInstance(MobEffects.STRENGTH, -1, 0));
-            p.sendSystemMessage(Component.literal(tier >= 8 ? "🔥 \"That's not what it says on page 1.204!\" The Author is furious!"
+            p.sendSystemMessage(Component.literal(tier >= 8 ? "🔥 \"CORRELATION IS NOT CAUSATION!\" The professor is furious!"
                     : gp ? "⚖ The Controlearts found an irregularity. They speed up!" : "💼 The Chairman smells a deficit. They speed up!").withStyle(ChatFormatting.DARK_RED));
         }
     }

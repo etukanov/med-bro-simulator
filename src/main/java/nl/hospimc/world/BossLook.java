@@ -40,7 +40,7 @@ public enum BossLook {
     ACCREDITATION_INSPECTOR("Accreditation Inspector"),
     CHAIRMAN("Chairman of the Board"),
     CONTROLEARTS("RIZIV Controlearts"),
-    THE_AUTHOR("The Author of the Boron & Boulpaep"),
+    STATISTICIAN("Professor of Biostatistics"),
     // PhD
     REVIEWER_2("Reviewer 2"),
     PROMOTOR("Promotor"),

@@ -355,12 +355,18 @@ public final class BossMoves {
         // props: vanilla display entities, moved by the attack and gone when it ends
 
         /** An item in the air. pitch: how far it is tipped over; its yaw follows the entity. */
-        Entity itemProp(Item item, Vec3 at, float scale, float pitch) {
+        Entity itemProp(Item item, Vec3 at, float scale, float pitch) { return itemProp(item, at, new Vector3f(scale), pitch, 0); }
+
+        Entity itemProp(Item item, Vec3 at, Vector3f scale, float pitch, float yaw) {
             CompoundTag tag = new CompoundTag();
             var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
             tag.store("item", ItemStack.CODEC, ops, new ItemStack(item));
             tag.store("transformation", com.mojang.math.Transformation.EXTENDED_CODEC, new com.mojang.math.Transformation(new Vector3f(),
-                    new Quaternionf().rotationX(pitch * Mth.DEG_TO_RAD), new Vector3f(scale), new Quaternionf()));
+                    new Quaternionf().rotationYXZ(-yaw * Mth.DEG_TO_RAD, pitch * Mth.DEG_TO_RAD, 0), scale, new Quaternionf()));
+            CompoundTag light = new CompoundTag();   // always bright: some start inside the floor, or fight in the dark
+            light.putInt("sky", 15);
+            light.putInt("block", 15);
+            tag.put("brightness", light);
             return prop(EntityTypes.ITEM_DISPLAY, tag, at);
         }
 

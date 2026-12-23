@@ -392,22 +392,22 @@ look controlearts hide scale=1.15
   left_arm receipt -0.5 8 -5 5 12 1 at=0,0,0,-8,0,0
   left_arm receipt_end -0.5 0 0 5 5 1 at=0,20,-7.6,-65,0,0
 
-look the_author hide scale=1.35
-  head laurel -4.5 -9.6 -4.5 9 3 9 inflate=0.3
-  head brows -4.5 -7.8 -5 9 2 1
-  head beard -4 -1.5 -5.6 8 6 3
-  head beard_low -3 4.5 -5.4 6 6 2
-  body mantle -7 -1 -4.5 14 5 9
-  body robe -5.5 6 -4.4 11 16 9
-  body cover_r -15 -9 0 15 22 2 at=0,0,5,0,-16,0
-  body cover_l 0 -9 0 15 22 2 at=0,0,5,0,16,0
-  body pages_r -14 -8 -1 14 20 1 at=0,0,5,0,-16,0
-  body pages_l 0 -8 -1 14 20 1 at=0,0,5,0,16,0
-  right_arm r_wide -4 2 -3 6 8 6
-  left_arm l_wide -2 2 -3 6 8 6
-  right_arm quill -1.5 4 -4.5 1 14 1 at=0,0,0,-12,0,0
-  right_arm feather -1.5 -12 -6.5 1 16 5 at=0,0,0,-12,0,0
-  left_arm inkpot 0 10 -6 4 4 4
+look statistician hide scale=1.35
+  head curve_1 -7 -12 -3 14 2 6
+  head curve_2 -5 -14 -3 10 2 6
+  head curve_3 -3 -17 -3 6 3 6
+  head curve_4 -1.5 -20 -3 3 3 6
+  head glasses -4.5 -6.8 -5.4 9 4 1
+  head goatee -1.5 -0.5 -5 3 3 1
+  body vest -4.5 0 -3.7 9 13 7
+  body bow -2.5 -0.6 -4.8 5 3 1
+  body printout -6 -4 4 12 22 1 at=0,0,0,6,0,0
+  body printout_end -6 0 0 12 6 1 at=0,17.6,6.2,50,0,0
+  body jacket_r -5.2 -0.6 -3.9 3 17 8 inflate=0.1
+  body jacket_l 2.2 -0.6 -3.9 3 17 8 inflate=0.1
+  right_arm stick -1.5 8 -13 1 1 15
+  right_arm die -4 5 -20 7 7 7 at=0,0,0,0,0,12
+  left_arm calculator -1 5 -7 3 13 9 at=0,0,0,0,-14,0
   drop coat
 
 # ── PhD ──
