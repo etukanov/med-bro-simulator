@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/autopsy_table"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/autopsy_table"
+  },
+  "facing=east": {
+   "model": "hospimc:block/autopsy_table",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/autopsy_table",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/autopsy_table",
+   "y": 270
   }
+ }
 }

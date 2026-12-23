@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/operating_table"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/operating_table"
+  },
+  "facing=east": {
+   "model": "hospimc:block/operating_table",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/operating_table",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/operating_table",
+   "y": 270
   }
+ }
 }

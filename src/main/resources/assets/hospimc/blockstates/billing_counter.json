@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/billing_counter"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/billing_counter"
+  },
+  "facing=east": {
+   "model": "hospimc:block/billing_counter",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/billing_counter",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/billing_counter",
+   "y": 270
   }
+ }
 }

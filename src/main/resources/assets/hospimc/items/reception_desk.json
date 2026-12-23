@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "hospimc:block/reception_desk"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "hospimc:block/reception_desk"
+ }
 }

@@ -104,7 +104,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Room | What it does |
 |---|---|
 | Pharmacy | needs an Archiefkast next to it; bandages and pills into storage; shop for coffee, throwables and medication; at II the Apotheker heals members nearby |
-| Waiting Room | bigger base; at II intruders are slowed |
+| Waiting Room | bigger base; a bench to sit on (right-click it again for the room's menu); at II intruders are slowed |
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |

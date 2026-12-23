@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/archiefkast"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/archiefkast"
+  },
+  "facing=east": {
+   "model": "hospimc:block/archiefkast",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/archiefkast",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/archiefkast",
+   "y": 270
   }
+ }
 }
