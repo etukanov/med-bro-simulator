@@ -285,7 +285,7 @@ public class RoomMenu extends ButtonMenu {
             }
             lore.add(line("Worn weapons pay less, down to half.", ChatFormatting.GRAY));
             lore.add(line("Lightly used, mostly on patients.", ChatFormatting.DARK_GRAY));
-            return icon(Items.BUNDLE, Component.literal("💶 Second-hand instruments").withStyle(ChatFormatting.GOLD), lore, false);
+            return icon(Items.CHEST, Component.literal("💶 Second-hand instruments").withStyle(ChatFormatting.GOLD), lore, false);
         }
         String why = nl.hospimc.world.Shop.weaponBlocker(viewer, owner, weapon);
         int euros = nl.hospimc.world.Shop.weaponPrice(weapon);
