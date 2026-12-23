@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "hospimc:block/waiting_bench"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "hospimc:block/waiting_bench"
+ }
 }

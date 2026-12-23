@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.menu.RoomMenu;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.world.Claims;
@@ -29,12 +30,12 @@ import java.util.UUID;
  * A room block (medicine cabinet, lab bench, ...). Placed inside a hospital that bought the matching
  * upgrade, it switches that upgrade on, as long as the blocks it needs are within 4 blocks.
  */
-public class RoomBlock extends Block implements EntityBlock {
+public class RoomBlock extends FurnitureBlock implements EntityBlock {
     public static final int RANGE = 5;
     public final Room room;
 
-    public RoomBlock(Properties props, Room room) {
-        super(props);
+    public RoomBlock(Properties props, Room room, VoxelShape shape) {
+        super(props, shape);
         this.room = room;
     }
 

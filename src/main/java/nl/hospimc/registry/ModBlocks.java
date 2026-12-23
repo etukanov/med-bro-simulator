@@ -8,6 +8,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.HospiMC;
 import nl.hospimc.block.HospitalCoreBlock;
 import nl.hospimc.block.SupplyCrateBlock;
@@ -15,17 +17,19 @@ import nl.hospimc.item.GearTier;
 
 import java.util.function.Function;
 
+import static nl.hospimc.block.FurnitureBlock.box;
+
 public final class ModBlocks {
-    public static final Block RECEPTION_DESK = register("reception_desk", HospitalCoreBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(5f, 1200f).lightLevel(s -> 10));
+    public static final Block RECEPTION_DESK = register("reception_desk", p -> new HospitalCoreBlock(p, Shapes.or(box(0, 0, 0, 16, 13, 6), box(0, 0, 6, 16, 10, 16))),
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(5f, 1200f).lightLevel(s -> 10).noOcclusion());
     public static final Block SUPPLY_CRATE = register("supply_crate", p -> new SupplyCrateBlock(p, GearTier.COMMON),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f).lightLevel(s -> 12));
     public static final Block RARE_SUPPLY_CRATE = register("rare_supply_crate", p -> new SupplyCrateBlock(p, GearTier.RARE),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.5f).lightLevel(s -> 12));
     public static final Block LEGENDARY_SUPPLY_CRATE = register("legendary_supply_crate", p -> new SupplyCrateBlock(p, GearTier.LEGENDARY),
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(2.5f).lightLevel(s -> 14));
-    public static final Block STUDY_DESK = register("study_desk", nl.hospimc.block.StudyDeskBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f));
+    public static final Block STUDY_DESK = register("study_desk", p -> new nl.hospimc.block.StudyDeskBlock(p, box(0, 0, 0, 16, 12.5, 16)),
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).noOcclusion());
 
     /** The emergency screen where you take calls (raids). */
     public static final Block SPOEDBORD = register("spoedbord", nl.hospimc.block.SpoedbordBlock::new,
@@ -36,8 +40,8 @@ public final class ModBlocks {
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.SpoedbordBlockEntity::new, java.util.Set.of(SPOEDBORD)));
 
     /** Centraal Archief: big shared storage (180 slots) for a hospital's members. */
-    public static final Block ARCHIEFKAST = register("archiefkast", nl.hospimc.block.ArchiveBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3f, 1200f));
+    public static final Block ARCHIEFKAST = register("archiefkast", p -> new nl.hospimc.block.ArchiveBlock(p, box(0, 0, 2, 16, 16, 16)),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3f, 1200f).noOcclusion());
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.ArchiveBlock.Entity> ARCHIVE_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("archiefkast"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.ArchiveBlock.Entity::new, java.util.Set.of(ARCHIEFKAST)));
@@ -90,21 +94,33 @@ public final class ModBlocks {
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1f).lightLevel(s -> 6).noOcclusion().noCollision().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
-    public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
-    public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
-    public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN);
-    public static final Block LAB_BENCH = room("lab_bench", nl.hospimc.world.Rooms.Room.LAB, MapColor.COLOR_GRAY);
-    public static final Block ICU_MONITOR = room("icu_monitor", nl.hospimc.world.Rooms.Room.ICU, MapColor.COLOR_BLACK);
-    public static final Block OPERATING_TABLE = room("operating_table", nl.hospimc.world.Rooms.Room.OPERATING_ROOM, MapColor.COLOR_CYAN);
-    public static final Block TRAUMA_BAY = room("trauma_bay", nl.hospimc.world.Rooms.Room.EMERGENCY, MapColor.COLOR_RED);
-    public static final Block BILLING_COUNTER = room("billing_counter", nl.hospimc.world.Rooms.Room.FACTURATIE, MapColor.COLOR_YELLOW);
-    public static final Block MRI_SCANNER = room("mri_scanner", nl.hospimc.world.Rooms.Room.RADIOLOGY, MapColor.SNOW);
-    public static final Block LECTURE_PODIUM = room("lecture_podium", nl.hospimc.world.Rooms.Room.LECTURE_HALL, MapColor.COLOR_BROWN);
-    public static final Block HELIPAD_BEACON = room("helipad_beacon", nl.hospimc.world.Rooms.Room.HELIPAD, MapColor.COLOR_GRAY);
-    public static final Block AUTOPSY_TABLE = room("autopsy_table", nl.hospimc.world.Rooms.Room.PATHOLOGY, MapColor.METAL);
-    /** The PAAZ couch: the only room block with a direction, because you can lie on it. */
+    public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW,
+            box(0, 0, 3.5, 16, 16, 16));
+    public static final Block RECEPTION_BENCH = register("waiting_bench", p -> new nl.hospimc.block.WaitingBenchBlock(p, nl.hospimc.world.Rooms.Room.WAITING_ROOM,
+            Shapes.or(box(0, 0, 1, 16, 8, 13), box(1, 8, 12, 15, 16, 13.5))), roomProps(MapColor.COLOR_LIGHT_BLUE));
+    public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN,
+            Shapes.or(box(0, 0, 1, 16, 6, 16), box(2, 6, 2.5, 14, 16, 15)));
+    public static final Block LAB_BENCH = room("lab_bench", nl.hospimc.world.Rooms.Room.LAB, MapColor.COLOR_GRAY,
+            Shapes.or(box(0, 0, 1, 16, 10, 16), box(0, 10, 0, 16, 11, 16)));
+    public static final Block ICU_MONITOR = room("icu_monitor", nl.hospimc.world.Rooms.Room.ICU, MapColor.COLOR_BLACK,
+            Shapes.or(box(2, 0, 3, 14, 2, 14), box(4.5, 2, 5.5, 11.5, 8, 9), box(1, 7.5, 6, 15, 16, 10)));
+    public static final Block OPERATING_TABLE = room("operating_table", nl.hospimc.world.Rooms.Room.OPERATING_ROOM, MapColor.COLOR_CYAN,
+            Shapes.or(box(4, 0, 4, 12, 8, 13), box(1.5, 8, 0, 14.5, 11, 16)));
+    public static final Block TRAUMA_BAY = room("trauma_bay", nl.hospimc.world.Rooms.Room.EMERGENCY, MapColor.COLOR_RED,
+            box(1, 0, 0, 15, 10, 16));
+    public static final Block BILLING_COUNTER = room("billing_counter", nl.hospimc.world.Rooms.Room.FACTURATIE, MapColor.COLOR_YELLOW,
+            Shapes.or(box(0, 0, 1, 16, 10, 15), box(0, 10, 0, 16, 11, 16), box(7, 11, 5, 15, 15.5, 13)));
+    public static final Block MRI_SCANNER = room("mri_scanner", nl.hospimc.world.Rooms.Room.RADIOLOGY, MapColor.SNOW,
+            Shapes.or(box(0, 0, 5, 16, 5, 15), box(0, 5, 5, 3, 16, 15), box(13, 5, 5, 16, 16, 15), box(3, 13, 5, 13, 16, 15), box(4.5, 0, 0, 11.5, 6, 16)));
+    public static final Block LECTURE_PODIUM = room("lecture_podium", nl.hospimc.world.Rooms.Room.LECTURE_HALL, MapColor.COLOR_BROWN,
+            Shapes.or(box(2, 0, 3, 14, 1.5, 14), box(3, 1.5, 5, 13, 11, 13), box(1.5, 11, 3, 14.5, 15, 14)));
+    public static final Block HELIPAD_BEACON = room("helipad_beacon", nl.hospimc.world.Rooms.Room.HELIPAD, MapColor.COLOR_GRAY,
+            Shapes.or(box(0, 0, 0, 16, 2, 16), box(0, 2, 13.5, 2.5, 16, 16)));
+    public static final Block AUTOPSY_TABLE = room("autopsy_table", nl.hospimc.world.Rooms.Room.PATHOLOGY, MapColor.METAL,
+            Shapes.or(box(1, 8, 0, 15, 10, 16), box(2, 0, 2, 14, 8, 14)));
+    /** The PAAZ couch: two blocks long, and you can lie on it. */
     public static final Block PAAZ_COUCH = register("paaz_couch", p -> new nl.hospimc.block.PaazCouchBlock(p, nl.hospimc.world.Rooms.Room.PAAZ),
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.5f, 6f).lightLevel(st -> 4).noOcclusion());
+            roomProps(MapColor.COLOR_BROWN).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.RoomBlock.Entity> ROOM_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("room"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.RoomBlock.Entity::new,
@@ -141,8 +157,12 @@ public final class ModBlocks {
         return register(name, net.minecraft.world.level.block.SlabBlock::new, building(color));
     }
 
-    private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color) {
-        return register(name, p -> new nl.hospimc.block.RoomBlock(p, r), BlockBehaviour.Properties.of().mapColor(color).strength(2.5f, 6f).lightLevel(st -> 4));
+    private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color, VoxelShape shape) {
+        return register(name, p -> new nl.hospimc.block.RoomBlock(p, r, shape), roomProps(color));
+    }
+
+    private static BlockBehaviour.Properties roomProps(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(2.5f, 6f).lightLevel(st -> 4).noOcclusion();
     }
 
     public static void init() {}

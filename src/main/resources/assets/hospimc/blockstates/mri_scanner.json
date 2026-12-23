@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/mri_scanner"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/mri_scanner"
+  },
+  "facing=east": {
+   "model": "hospimc:block/mri_scanner",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/mri_scanner",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/mri_scanner",
+   "y": 270
   }
+ }
 }
