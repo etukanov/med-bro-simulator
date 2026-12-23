@@ -23,7 +23,7 @@ STEPS = [
     ("1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, put your loot in the top rows and close it. Done: that's **career XP**.\n\nXP is never spent."),
 ]),
 ("EXAM", "Your first exam", [
-    ("2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\nEat first. Bring a weapon."),
+    ("2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\n**Only you** can hurt them. Eat first."),
     ("2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."),
 ]),
 ("GEAR", "Weapon and coat", [
