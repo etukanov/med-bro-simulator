@@ -36,7 +36,7 @@ public class SpoedbordBlockEntity extends BlockEntity {
                 Codec.LONG.fieldOf("ends_at").forGetter(Running::endsAt), Codec.STRING.fieldOf("team").forGetter(Running::team)).apply(i, Running::new));
     }
 
-    /** hospital is empty outside a hospital. waiting is empty until somebody opens the board and today's calls are rolled. */
+    /** hospital is empty outside a hospital. waiting is empty while everybody of the hospital is offline. */
     public record Screen(String hospital, Optional<Running> running, List<Call> waiting) {
         public static final Screen NO_SIGNAL = new Screen("", Optional.empty(), List.of());
         static final Codec<Screen> CODEC = RecordCodecBuilder.create(i -> i.group(

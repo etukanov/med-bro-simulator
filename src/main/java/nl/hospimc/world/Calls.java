@@ -307,6 +307,8 @@ public final class Calls {
     private static final Map<UUID, List<Offer>> OFFERS = new HashMap<>();
     private static final Map<UUID, Long> OFFER_DAY = new HashMap<>();
     private static final Map<UUID, Integer> OFFER_ER = new HashMap<>();
+    /** Calls the screen rolled that nobody has opened yet: the rank tier of the highest colleague online at the time. */
+    private static final Map<UUID, Integer> OFFER_UNSEEN = new HashMap<>();
     /** Without a Spoedarts (Emergency Department) you only get routine Groen and Geel calls. */
     public static final Triage MAX_BASIC = Triage.GEEL;
     /** With a Spoedarts (Emergency Department level II) also Oranje; Rood and Code Zwart need level III. */
@@ -326,12 +328,40 @@ public final class Calls {
         OFFERS.clear();
         OFFER_DAY.clear();
         OFFER_ER.clear();
+        OFFER_UNSEEN.clear();
     }
 
     // ───────────────────────────── the board ─────────────────────────────
 
-    /** The calls on the board for this hospital (a fresh set every Minecraft day, or when all are taken). */
+    /**
+     * The calls on the board for this hospital (a fresh set every Minecraft day, or when all are taken). Whoever opens the board
+     * first settles them for the day: what's on it depends on the ranks that are online then.
+     */
     public static List<Offer> offers(UUID hospital) {
+        Integer unseen = OFFER_UNSEEN.remove(hospital);
+        if (unseen != null && unseen != topRankTier(hospital)) OFFERS.remove(hospital);   // rolled for somebody who has left
+        return roll(hospital);
+    }
+
+    /**
+     * The same calls for the screen, which rolls them without anybody opening the board. Until somebody does, a higher rank coming
+     * online gets a set that fits; a lower one doesn't, so that logging in and out can't be used to pick calls.
+     * Empty while everybody of the hospital is offline.
+     */
+    private static List<Offer> offersOnScreen(UUID hospital) {
+        boolean online = false;
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) online |= Claims.isMember(p, hospital);
+        boolean current = offersCurrent(hospital);
+        if (!online) return current ? OFFERS.get(hospital) : List.of();
+        int top = topRankTier(hospital);
+        if (!current || OFFER_UNSEEN.getOrDefault(hospital, top) < top) {
+            OFFERS.remove(hospital);
+            OFFER_UNSEEN.put(hospital, top);
+        }
+        return roll(hospital);
+    }
+
+    private static List<Offer> roll(UUID hospital) {
         boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
         boolean uz = Hospital.tier(hospital) == Hospital.Tier.UZ;
         List<Offer> list = OFFERS.get(hospital);
@@ -614,6 +644,7 @@ public final class Calls {
         OFFERS.remove(hospital);
         OFFER_DAY.remove(hospital);
         OFFER_ER.remove(hospital);
+        OFFER_UNSEEN.remove(hospital);
     }
 
     // ───────────────────────────── events ─────────────────────────────
@@ -1257,13 +1288,12 @@ public final class Calls {
     }
 
     /**
-     * What a Spoedbord in this hospital shows: its running call and the calls you can still take. Never rolls today's calls:
-     * what's on offer depends on who is online, so that waits until somebody opens the board.
+     * What a Spoedbord in this hospital shows: its running call and the calls you can still take.
      */
     public static SpoedbordBlockEntity.Screen screen(UUID hospital) {
         if (hospital == null || server == null) return SpoedbordBlockEntity.Screen.NO_SIGNAL;
         List<SpoedbordBlockEntity.Call> waiting = new ArrayList<>();
-        if (offersCurrent(hospital)) for (Offer o : OFFERS.get(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where
+        for (Offer o : offersOnScreen(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where
                 : o.triage.minDist + "-" + o.triage.maxDist + " m " + COMPASS[(o.bearing + 4) % 8]));
         Active a = CALLS.get(hospital);
         return new SpoedbordBlockEntity.Screen(Hospital.name(hospital), java.util.Optional.ofNullable(a == null ? null : running(a)), List.copyOf(waiting));
