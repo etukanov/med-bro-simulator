@@ -296,8 +296,8 @@ public final class Career {
 
     /** Shapeless crafting recipe of each instrument, as shown in chat (instruments are crafted, never handed out). */
     public static String recipeText(Item it) {
-        if (it == ModItems.EXAM_PENCIL) return "Stick + Coal";
-        if (it == ModItems.TONGUE_DEPRESSOR) return "2 Sticks + Planks";
+        if (it == ModItems.EXAM_PENCIL) return "2 Sticks + Coal";
+        if (it == ModItems.TONGUE_DEPRESSOR) return "2 Sticks + Wooden Slab";
         if (it == ModItems.REFLEX_HAMMER) return "Iron Ingot + Slime Ball + Stick";
         if (it == ModItems.STETHOSCOPE) return "2 Iron Ingots + 2 String + Copper Ingot";
         if (it == ModItems.SYRINGE) return "Sterile Steel + Glass Bottle + Pill Strip + Blood Sample";
