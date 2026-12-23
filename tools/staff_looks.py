@@ -400,7 +400,57 @@ def ambulancier():
     s.save('ambulancier')
 
 
+# ── the Bewakingsagent (world/GuardEntity) ──
+
+def bewakingsagent():
+    """Navy uniform, a cap, sunglasses indoors, a moustache, an earpiece, a hi-vis vest and a belly that has seen every vending machine."""
+    s = Skin(40)
+    s.person('e0ac8a', 'cc9270', '3a2618', '2a2a2a', '9a5a4a')
+    s.rect('head', 'front', 0, 8, 8, 2, 'c08e70', 5)                                                         # stubble
+    s.clothes('24304f', '18213a', '1b2236', '101114')
+    s.fill('hair', '3a2618', ('right', 'left'), 3, 3); s.fill('hair', '3a2618', ('back',), 3, 5)
+    s.fill('cap', '1b2440', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', '0e1326', 2)
+    s.art('cap', 'front', 3, 0, ['.y.', 'yWy'], {'y': 'e8b923', 'W': 'fff3b0'})                              # cap badge
+    s.fill('beard', '3a2618', ('front', 'left', 'right', 'top'), 0, 2); s.fill('beard', None, SIDES, 2, 9)     # moustache
+    s.rect('beard', 'front', 0, 0, 1, 1, None); s.rect('beard', 'front', 5, 0, 1, 1, None); s.rect('beard', 'front', 2, 1, 2, 1, None)
+    s.spectacles('0d0e12', '1a1d26'); s.rect('glasses', 'front', 1, 1, 1, 1, '55617a', 0); s.rect('glasses', 'front', 5, 1, 1, 1, '55617a', 0)
+    s.fill('phone', '101114', noise=2)                                                                    # earpiece
+    s.fill('coat', 'e6ee2e', SIDES, 0, 11); s.fill('coat', 'e6ee2e', ('top',)); s.shade('coat', 'b9c016', 10)   # vest
+    s.art('coat', 'front', 0, 0, ['..dbbd..', '..dbbd..', '...bb...', '...dd...'], {'d': 'b9c016', 'b': '24304f'})
+    s.rect('coat', 'front', 4, 4, 1, 7, 'b9c016', 2)
+    s.fill('coat', 'd8dde2', SIDES, 6, 1); s.fill('coat', 'd8dde2', SIDES, 8, 1)
+    s.art('coat', 'back', 0, 2, ['kkkkkkkk', 'kwkwwkwk', 'kkkkkkkk'], {'k': '18213a', 'w': 'f4f4f4'})        # SECURITY, from far away
+    s.fill('body', '101114', SIDES, 11, 1); s.rect('body', 'front', 3, 11, 2, 1, 'c9d2da', 0)                # belt
+    for a, side in (('r_arm', 'right'), ('l_arm', 'left')): s.art(a, side, 1, 2, ['yy', 'yr', 'yy'], {'y': 'e8b923', 'r': 'c2202c'})
+    s.badge('e8b923')
+    s.gloves('101114')
+    s.save('bewakingsagent')
+
+
+def flashlight():
+    """The model and texture of what the guard holds. Not an item of its own: a stick that looks like this."""
+    import json
+    base = os.path.join(OUT, '../../..')
+    im = Image.new('RGBA', (16, 16))
+    for (x, y, w, h), c in (((0, 0, 8, 8), '23262d'), ((8, 0, 8, 8), '3a3f4a'), ((0, 8, 8, 8), 'fff2a0'), ((8, 8, 8, 8), 'c2202c')):
+        for j in range(h):
+            for i in range(w): im.putpixel((x + i, y + j), tuple(max(0, min(255, k + (12 if (i + j) % 3 == 0 else 0))) for k in rgb(c)) + (255,))
+    for i in range(2, 6):
+        for j in range(10, 14): im.putpixel((i, j), (255, 255, 235, 255))
+    im.save(os.path.join(base, 'textures/item/flashlight.png'))
+    DARK, GREY, LENS, RED = [0, 0, 8, 8], [8, 0, 16, 8], [0, 8, 8, 16], [8, 8, 16, 16]
+    def box(frm, to, uv):
+        return {'from': frm, 'to': to, 'faces': {f: {'uv': uv, 'texture': '#t'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
+    model = {'textures': {'t': 'hospimc:item/flashlight', 'particle': 'hospimc:item/flashlight'}, 'elements': [
+        box([7, 7, 6], [9, 9, 15], DARK), box([6, 6, 2], [10, 10, 6], GREY), dict(box([6.5, 6.5, 1.8], [9.5, 9.5, 2.2], LENS), light_emission=15), box([7.5, 9, 8], [8.5, 9.5, 10], RED)],
+        'display': {h: {'rotation': [0, 0, 0], 'translation': [0, 2, -1], 'scale': [0.9, 0.9, 0.9]} for h in ('thirdperson_righthand', 'thirdperson_lefthand')}}
+    with open(os.path.join(base, 'models/item/flashlight.json'), 'w') as f: json.dump(model, f, indent=2); f.write('\n')
+    with open(os.path.join(base, 'items/flashlight.json'), 'w') as f:
+        f.write('{\n  "model": {\n    "type": "minecraft:model",\n    "model": "hospimc:item/flashlight"\n  }\n}\n')
+
+
 if __name__ == '__main__':
+    bewakingsagent(); portrait('bewakingsagent'); flashlight()
     co_assistent(); verpleegkundige(); ambulancier()
     spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
     receptionist('receptionist', False); receptionist('receptionist_patrick', True)

@@ -708,7 +708,7 @@ Three roles decide what you may do in the hospital. They are separate from your 
 | Role | Who | May do |
 |---|---|---|
 | **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, changes its settings, moves the desk and can hand the hospital over |
-| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, invite people, fire Artsen |
+| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire and fire guards, invite people, fire Artsen |
 | **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
 
 The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
@@ -720,6 +720,26 @@ If you aren't allowed to do something, the game tells you which role you need.
 Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, storage, archives and members all stay.
 If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
 someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
+
+### Bewakingsagenten (guards)
+
+A security guard with a flashlight, a hi-vis vest and one judo lesson. **🔦 Guards** in the hospital menu, at the Reception
+Desk; the owner and Ziekenhuismanagers can hire. You pay once, from the kas first and then your own wallet.
+
+| Guard | Cost | From |
+|---|---|---|
+| first | €500 | Praktijk |
+| second | €1.500 | Regionaal Ziekenhuis |
+| third | €4.000 | UZ |
+
+* They patrol inside the border, open doors with their own keys (and close them again), and fight **monsters** there. Not
+  creepers, not examiners, and endermen and the like only when those are after your staff. Their kills drop no loot and no XP.
+* An **outsider** gets a warning and **10 seconds** to leave before the guard attacks. Whoever hurts staff inside the border, or a guard,
+  gets no warning for a minute. A target in the flashlight's beam glows.
+* Players with an **open invite** are left alone. Expecting more friends? Turn on **Visiting hours** in the settings.
+* 60 health, 5 damage and 8 armor, plus 10 health and 0.5 damage per hospital tier. Staff can't hurt them. One who dies is back **the next
+  in-game day**, for free. Firing one gives nothing back.
+* With `pvpEnabled: false` they only fight monsters.
 
 ### Hospital settings
 
@@ -733,6 +753,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Taking calls** | everyone | or only managers and the Hoofdgeneesheer. An Arts can still come along |
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
+| **Visiting hours** | off | guards leave outsiders alone, unless they get violent |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 | **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
@@ -769,7 +790,7 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 
 **Hospital kas** (Kas tab of the hospital menu, or `/medbro hospital pay <euros>`): everyone who works here can pay in, from
-anywhere. Tiers, rooms and room levels are paid from the kas first and from the buyer's own wallet for the rest. Nobody can take
+anywhere. Tiers, rooms, room levels and guards are paid from the kas first and from the buyer's own wallet for the rest. Nobody can take
 euros out. The kas belongs to the hospital: it stays when someone leaves and when the hospital changes hands. Renaming,
 shops and courses are still paid from your own wallet.
 

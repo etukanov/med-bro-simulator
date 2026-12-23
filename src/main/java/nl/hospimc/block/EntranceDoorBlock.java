@@ -109,7 +109,7 @@ public class EntranceDoorBlock extends HospitalDoorBlock implements EntityBlock 
 
     private static boolean wanted(ServerLevel level, BlockPos pos, BlockState state, AABB door) {
         AABB area = door.inflate(REACH, 0.5, REACH);
-        boolean open = false;
+        boolean open = nl.hospimc.world.Guards.guardIn(level, hospitalAt(level, pos), area);
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator() || !p.isAlive() || !area.intersects(p.getBoundingBox())) continue;
             if (mayOpen(p, level, pos) || mayLeave(level, pos, state, p)) open = true;
