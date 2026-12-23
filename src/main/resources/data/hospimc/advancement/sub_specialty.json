@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:tier_5",
+  "display": {
+    "icon": {
+      "id": "hospimc:pocket_harrison"
+    },
+    "title": "Not My Department",
+    "description": "Pick a sub-specialty"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

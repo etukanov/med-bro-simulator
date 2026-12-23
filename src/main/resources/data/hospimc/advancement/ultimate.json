@@ -1,0 +1,29 @@
+{
+  "parent": "hospimc:tier_5",
+  "display": {
+    "icon": {
+      "id": "hospimc:amputation_saw"
+    },
+    "title": "Compensating for Something",
+    "description": "Own a Legendary class weapon",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hospimc:amputation_saw",
+              "hospimc:mri_magnet",
+              "hospimc:prescription_pen",
+              "hospimc:propofol_pump",
+              "hospimc:transfusion_bag"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

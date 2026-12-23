@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:phd_started",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": "Major Revisions",
+    "description": "Defeat Reviewer 2"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

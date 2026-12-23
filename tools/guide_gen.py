@@ -76,7 +76,7 @@ LOOKUP = [
     ("Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"),
     ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
     ("Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."),
-    ("Euros", "**Facturation** takes klevertjes, ores, emeralds and rotten flesh. All but klevertjes: at most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
+    ("Euros", "**Facturation** takes klevertjes, ores, emeralds, rotten flesh and old weapons. All but klevertjes: at most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
     ("Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"),
 ]),
 ("RANKS", "All ranks", [
@@ -117,7 +117,7 @@ LOOKUP = [
     ("Also strange", "**★** monsters: rare, big, worth it.\n**Potions** are gone. The Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."),
 ]),
 ("COMMANDS", "Keys and commands", [
-    ("Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack"),
+    ("Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack\n**L** advancements"),
     ("Commands", "**/medbro** your status\n**/medbro guide** this book\n**/medbro instrument** recipes\n**/medbro border** base edge\n**/medbro top** ranking\n**/call** your call\n**/medbro hospital** invite, accept, leave..."),
 ]),
 ]

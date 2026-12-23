@@ -1,0 +1,17 @@
+{
+  "parent": "hospimc:netwerk",
+  "display": {
+    "icon": {
+      "id": "hospimc:helipad_beacon"
+    },
+    "title": "UZ or It Didn't Happen",
+    "description": "Work in a UZ",
+    "frame": "challenge",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

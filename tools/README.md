@@ -6,5 +6,6 @@
 - `boss_looks.py` paints every boss (needs Pillow). Their boxes are in `assets/hospimc/boss_shapes.txt`; run it again after changing those.
 - `door_assets.py` paints the SPOED, hospital and entrance doors and writes their models, recipes, loot tables and tags (needs Pillow).
 - `held_weapons.py` turns the syringe and exam pencil around in the hand, so the tip points forward. All weapons are held at vanilla size.
+- `advancements.py` writes the advancements (texts, icons, tree). Edit the list in it, then run it; `--list` prints them.
 - `mod_icon.py` paints the mod icon that launchers show (needs Pillow).
 - The wiki page is built with `python3 wiki/build_wiki.py <folder with README.md>`.

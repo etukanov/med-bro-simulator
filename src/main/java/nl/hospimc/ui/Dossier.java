@@ -514,7 +514,9 @@ public final class Dossier {
 
     /**
      * Lays the ranks out as a top-down tree, built from Rank.values() and next() so new ranks show up by themselves:
-     * one row per tier, and within a tier each rank sits under the rank it comes from.
+     * one row per tier, and within a tier each rank sits under the rank it comes from. A rank that splits up sits above
+     * the middle of the ranks it leads to, so the lines of two classes never run into each other (ASO above the
+     * specialists, HAIO straight above Huisarts).
      */
     private static Map<Rank, int[]> treeLayout() {
         Map<Rank, int[]> pos = new HashMap<>();
@@ -539,6 +541,27 @@ public final class Dossier {
             row.sort((x, y) -> want.get(x) != want.get(y).intValue() ? Integer.compare(want.get(x), want.get(y)) : Integer.compare(x.ordinal(), y.ordinal()));
             int start = row.size() == 1 ? want.get(row.get(0)) : Math.max(0, (width - row.size()) / 2);
             for (int i = 0; i < row.size(); i++) pos.put(row.get(i), new int[]{start + i, t});
+        }
+        // Bottom-up: move the ranks of every narrower row above what they lead to; ranks that lead nowhere lower take what is left.
+        for (int t = maxTier - 1; t >= 0; t--) {
+            Map<Rank, Double> want = new HashMap<>();
+            List<Rank> row = new ArrayList<>();
+            for (Rank r : Rank.values()) {
+                if (r.tier != t) continue;
+                row.add(r);
+                r.next().stream().filter(n -> n.tier > r.tier).mapToInt(n -> pos.get(n)[0]).average().ifPresent(w -> want.put(r, w));
+            }
+            if (row.size() == width) continue;
+            row.sort(java.util.Comparator.comparing((Rank r) -> !want.containsKey(r)));
+            java.util.Set<Integer> taken = new java.util.HashSet<>();
+            for (Rank r : row) {
+                double w = want.getOrDefault(r, width / 2.0 - 0.5);
+                int best = -1;
+                for (int c = 0; c < width; c++)
+                    if (!taken.contains(c) && (best < 0 || Math.abs(c - w) < Math.abs(best - w))) best = c;
+                taken.add(best);
+                pos.get(r)[0] = best;
+            }
         }
         return pos;
     }
@@ -659,14 +682,16 @@ public final class Dossier {
             Component desc = t("Tier " + r.tier + (r.xpRequired > 0 ? " · " + r.xpRequired + " XP" : ""));
             tiles.add(new PanelData.Tile(pos[0], pos[1], stack(rankIcon(r)), t(shortName(r)), desc, status, color, hl, dim, action, tip));
         }
-        List<PanelData.Link> links = new ArrayList<>();
+        // Your own path goes last, so it is drawn on top of the other lines.
+        List<PanelData.Link> links = new ArrayList<>(), path = new ArrayList<>();
         for (Rank r : order) {
             for (Rank n : r.next()) {
                 if (n.tier <= r.tier) continue; // ANIOS → ASO/HAIO is in the tooltip
                 boolean done = (passed(cur, r) || r == cur) && (passed(cur, n) || n == cur);
-                links.add(new PanelData.Link(r.ordinal(), n.ordinal(), done ? GREEN : 0xFF8A7A66));
+                (done ? path : links).add(new PanelData.Link(r.ordinal(), n.ordinal(), done ? GREEN : 0xFF8A7A66));
             }
         }
+        links.addAll(path);
         List<PanelData.Button> buttons = new ArrayList<>();
         List<Component> phdTip = new ArrayList<>();
         for (String l : nl.hospimc.career.Phd.statusLines(p)) phdTip.add(t(l));

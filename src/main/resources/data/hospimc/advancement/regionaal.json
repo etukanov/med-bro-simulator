@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:kliniek",
+  "display": {
+    "icon": {
+      "id": "hospimc:waiting_bench"
+    },
+    "title": "Parking: €4 per Hour",
+    "description": "Work in a Regionaal Ziekenhuis",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
