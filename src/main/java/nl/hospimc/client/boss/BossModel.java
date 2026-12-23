@@ -136,7 +136,7 @@ public class BossModel extends HumanoidModel<BossRenderState> {
                 body.xRot = -0.12f * in;
             }
             case RAISE -> {   // both arms in the air
-                rightArm.xRot = Mth.lerp(in, rightArm.xRot, (pole ? -1f : -2.8f) + shake);   // a scythe would end up upside down
+                rightArm.xRot = Mth.lerp(in, rightArm.xRot, (pole ? -1f : -2.8f) + shake);   // a pole would end up upside down
                 leftArm.xRot = Mth.lerp(in, leftArm.xRot, -2.8f - shake);
             }
             case THROW -> {   // the right arm drawn back
@@ -154,6 +154,18 @@ public class BossModel extends HumanoidModel<BossRenderState> {
                 rightArm.xRot = Mth.sin(s.ageInTicks * 0.9f) * 1.6f - 1f;
                 leftArm.xRot = Mth.cos(s.ageInTicks * 0.9f) * 1.6f - 1f;
                 head.zRot = shake * 4;
+            }
+            case HUSH -> {   // a finger to the lips
+                rightArm.xRot = Mth.lerp(in, rightArm.xRot, -2f);
+                rightArm.yRot = Mth.lerp(in, rightArm.yRot, -0.55f);
+            }
+            case POINT -> rightArm.xRot = leftArm.xRot = Mth.lerp(in, rightArm.xRot, -1.5f + shake);
+            case SWING -> {   // both hands at one side
+                body.yRot = 0.6f * in;
+                rightArm.xRot = Mth.lerp(in, rightArm.xRot, -1f + shake);
+                rightArm.zRot = Mth.lerp(in, rightArm.zRot, 1.3f);
+                leftArm.xRot = Mth.lerp(in, leftArm.xRot, -1f + shake);
+                leftArm.yRot = Mth.lerp(in, leftArm.yRot, 0.8f);
             }
         }
     }
