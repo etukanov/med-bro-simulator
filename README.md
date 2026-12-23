@@ -399,9 +399,10 @@ You can **look** from anywhere, but you **unlock** at a desk: exams, class switc
 upgrades at your **Reception Desk** (right-clicking it opens the hospital menu; 📦 Storage opens the shared storage).
 Players with an older version of the mod still get the old chest menus.
 
-**The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands next to every Reception Desk. Right-click
-her for the same hospital screen as the desk. She can't be hurt and goes home when the desk is broken; strangers
-get told to take a number.
+**The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands behind every Reception Desk, as seen by
+whoever placed it (beside it if there's no room, in front if there's no other way). Right-click them for the same
+hospital screen as the desk. They can't be hurt and go home when the desk is broken; strangers get told to take a number.
+The Hoofdgeneesheer can give them another name and look in the ⚙ Settings tab.
 
 ### Sub-specialties
 
@@ -761,6 +762,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
+| **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
