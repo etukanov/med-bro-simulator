@@ -10,14 +10,19 @@ import net.minecraft.world.level.material.MapColor;
 import nl.hospimc.HospiMC;
 import nl.hospimc.block.HospitalCoreBlock;
 import nl.hospimc.block.SupplyCrateBlock;
+import nl.hospimc.item.GearTier;
 
 import java.util.function.Function;
 
 public final class ModBlocks {
     public static final Block RECEPTION_DESK = register("reception_desk", HospitalCoreBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(5f, 1200f).lightLevel(s -> 10));
-    public static final Block SUPPLY_CRATE = register("supply_crate", SupplyCrateBlock::new,
+    public static final Block SUPPLY_CRATE = register("supply_crate", p -> new SupplyCrateBlock(p, GearTier.COMMON),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f).lightLevel(s -> 12));
+    public static final Block RARE_SUPPLY_CRATE = register("rare_supply_crate", p -> new SupplyCrateBlock(p, GearTier.RARE),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2.5f).lightLevel(s -> 12));
+    public static final Block LEGENDARY_SUPPLY_CRATE = register("legendary_supply_crate", p -> new SupplyCrateBlock(p, GearTier.LEGENDARY),
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(2.5f).lightLevel(s -> 14));
     public static final Block STUDY_DESK = register("study_desk", nl.hospimc.block.StudyDeskBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f));
 

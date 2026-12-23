@@ -15,22 +15,31 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import nl.hospimc.item.GearTier;
 import nl.hospimc.world.LootHooks;
 
-/** A craftable medical supply crate: open it (right-click) for a random roll of medical loot, then it is gone. Mining it keeps it closed. */
+/**
+ * A medical supply crate (Common, Rare or Legendary), found in structures: open it (right-click) for a random roll of
+ * medical loot, then it is gone. Mining it keeps it closed.
+ */
 public class SupplyCrateBlock extends Block {
-    public SupplyCrateBlock(Properties props) {
+    public final GearTier tier;
+
+    public SupplyCrateBlock(Properties props, GearTier tier) {
         super(props);
+        this.tier = tier;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         sl.removeBlock(pos, false);
-        for (ItemStack s : LootHooks.rollSupplyCrate(sl.getRandom())) Block.popResource(sl, pos, s);
+        for (ItemStack s : LootHooks.rollSupplyCrate(sl.getRandom(), tier)) Block.popResource(sl, pos, s);
         sl.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1f, 0.8f);
-        sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 30, 0.4, 0.4, 0.4, 0.2);
-        p.sendOverlayMessage(Component.literal("📦 You opened a supply crate.").withStyle(ChatFormatting.GOLD));
+        if (tier == GearTier.LEGENDARY) sl.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 0.7f, 1f);
+        sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 15 * tier.stars, 0.4, 0.4, 0.4, 0.2);
+        p.sendOverlayMessage(Component.literal("📦 You opened a " + tier.label + " supply crate.")
+                .withStyle(tier == GearTier.COMMON ? ChatFormatting.WHITE : tier.color));
         return InteractionResult.SUCCESS;
     }
 }

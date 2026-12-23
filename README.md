@@ -325,7 +325,7 @@ good structures and PvP, and can slow a career down further.
 | Pill Strip | 3 XP | chests, supply crates, pharmacy | regeneration |
 | Blood Sample | 5 XP | hostile mobs (35%) | — |
 | ECTS Credit | 10 XP | chests, supply crates | — |
-| Medical Textbook | 15 XP | chests (better in temples, shipwrecks…) | — |
+| Medical Textbook | 15 XP | chests (better in temples, shipwrecks…), supply crates | — |
 | Adrenaline Shot | 20 XP | temples, outposts, supply crates | speed + strength |
 | Patient File | 25 XP | treating sick villagers; players you kill (1 + their tier) | — |
 | Training Position / RIZIV Number | key items | rarer the better the structure; supply crates | — |
@@ -333,9 +333,36 @@ good structures and PvP, and can slow a career down further.
 
 Ancient cities, end cities, bastions, mansions, trial chambers and strongholds have the best loot.
 
-**Supply crates** are crafted, not dropped from the sky: Chest + 2 Bandages + 1 Pill Strip + 1 ECTS Credit
-(shapeless). Place it and right-click to open it for a random roll of medical loot (sometimes a key item).
-Mine it instead to pick it up unopened. Operators can still scatter crates with `/medbro admin drop`.
+### Supply crates
+
+Glowing crates hidden in structures, on top of the medical loot in the normal chests. A structure never has more than
+one. They can't be crafted and never drop on their own. The harder the structure, the better the crate:
+
+| Structures | Chance of a crate | Common | Rare | Legendary |
+|---|---|---|---|---|
+| Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
+| Nether fortress, desert pyramid, jungle temple, pillager outpost | 60% | 40% | 55% | 5% |
+| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps and other small ones | 25% | 90% | 10% | — |
+
+"Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
+ruins and nether fossils have none. Only land that is explored for the first time gets crates. The Helipad delivers
+Common crates, each with a 10% chance of being a Rare one instead.
+
+| Inside | Common | Rare | Legendary |
+|---|---|---|---|
+| Bandages | 2-5 | 2-5 | 2-5 |
+| Pill Strips | 70%: 1-3 | 70%: 1-3 | 70%: 1-3 |
+| ECTS Credits | 1-3 | 2-5 | 4-7 |
+| Medical Textbooks | 40%: 1 | 60%: 1-3 | 1-3 |
+| Adrenaline Shots | 20%: 1 | 40%: 1-2 | 1-2 |
+| White Coat | 15% | 25% | 25% |
+| Training Position | 8% | 20% | 40% |
+| RIZIV Number | — | 7% | 20% |
+| Odd armor piece | 8% | 15% | 35% |
+| Boron & Boulpaep | — | 0.5% | 2% |
+
+Right-click a crate to open it, or mine it to take it home unopened. Operators can still scatter Common crates with
+`/medbro admin drop`.
 
 ## Het Dossier and the hospital menu
 
@@ -791,7 +818,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | Facturation department | 12 purchases per day | 16 purchases per day |
 | Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
 | Lecture Hall | Bijscholing: enchant mod gear, up to level II | every Bijscholing at full level, plus Mending and Looting |
-| Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
+| Helipad | 2 Supply Crates a day (each 10% Rare) | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 | PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
 
@@ -1003,7 +1030,7 @@ One small bonus each. A full class set is still better, but these fill the gaps 
 | Heupbeschermer | ★★★★ Epic | legs | 6 (+2 toughness) | half fall damage | loot only |
 | Leftover Covid Suit | ★★★★ Epic | chest | 7 (+2 toughness) | immune to infection | loot only |
 
-Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better tiers on harder calls), and 12% of supply crates hold one.
+Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better tiers on harder calls), and some supply crates hold one (8% of Common, 15% of Rare, 35% of Legendary ones).
 
 * Each specialist set has its own look: the surgeon in a teal gown with loupes, head lamp, mask, blue gloves and a few blood stains; the internist in a navy pinstripe suit with a red tie, glasses and a stethoscope; the Huisarts in a tweed flat cap, mustard cardigan with elbow patches, corduroys and hiking boots with red laces.
 * Each class wears only its own set: Chirurg the surgeon set, Internist the medicine consultant set, Huisarts the Huisarts set, Anesthesist the anesthesia set (ceil-blue scrubs, a loud purple bouffant cap, a mask and lime crocs) and Radioloog the lead apron set (with a radiation sign, lead glasses and fluffy darkroom slippers).
@@ -1019,7 +1046,7 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 
 * call bosses that throw it (Professor Boulpaep, Skelet van de anatomieles and every Exam Week boss): 10% on Rood and Code Zwart,
   5% on Oranje, never on Groen or Geel;
-* the best structure chests (1%) and supply crates (1%);
+* the best structure chests (1%), Legendary supply crates (2%) and Rare ones (0.5%);
 * hostile mobs killed by a player (1 in 2000).
 
 You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 12 damage to
@@ -1168,7 +1195,8 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 ## Config
 
-`config/hospimc.json` on the server is created on first start: admin supply-drop count/radius,
+`config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
+(`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
 claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill, day and night length,
 stat bonus per tier and the instrument cooldown, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
