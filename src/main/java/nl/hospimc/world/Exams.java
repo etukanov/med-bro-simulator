@@ -10,12 +10,18 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.TraceableEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Rank;
 
@@ -34,9 +40,9 @@ public final class Exams {
     /** What a fight is for: a rank exam, or the PhD's Reviewer 2 and defense jury. */
     public enum Kind { RANK, REVIEWER_2, JURY }
 
-    /** target is null for PhD fights. The fight is passed when every examiner is dead; then onPass runs. */
+    /** target is null for PhD fights. The fight is passed when every examiner is dead; then onPass runs. burns: until when a mob burns because of the student. */
     private record Exam(Rank target, Kind kind, java.util.List<UUID> examiners, ServerBossEvent bar, long deadline,
-                        java.util.List<UUID> adds, boolean[] enraged, java.util.function.Consumer<ServerPlayer> onPass) {}
+                        java.util.List<UUID> adds, boolean[] enraged, Map<UUID, Long> burns, java.util.function.Consumer<ServerPlayer> onPass) {}
 
     /**
      * One examiner per tier. Tuned so a player with the best gear of the tier below wins in roughly 20-40 seconds
@@ -136,7 +142,7 @@ public final class Exams {
         ServerBossEvent bar = new ServerBossEvent(UUID.randomUUID(), Component.literal(barTitle),
                 kind == Kind.RANK ? BossEvent.BossBarColor.YELLOW : BossEvent.BossBarColor.PINK, BossEvent.BossBarOverlay.PROGRESS);
         bar.addPlayer(p);
-        EXAMS.put(p.getUUID(), new Exam(target, kind, ids, bar, level.getGameTime() + 20L * 60 * minutes, new java.util.ArrayList<>(), new boolean[3], onPass));
+        EXAMS.put(p.getUUID(), new Exam(target, kind, ids, bar, level.getGameTime() + 20L * 60 * minutes, new java.util.ArrayList<>(), new boolean[3], new HashMap<>(), onPass));
         level.playSound(null, first, SoundEvents.ANVIL_USE, SoundSource.HOSTILE, 1f, 0.6f);
         return true;
     }
@@ -362,6 +368,107 @@ public final class Exams {
         return false;
     }
 
+    // ── Only the student can hurt the examiner ──
+
+    /** Game time until which a player isn't told off again, so a pet or a fast weapon doesn't spam them. */
+    private static final Map<UUID, Long> TOLD_OFF = new HashMap<>();
+
+    /** The exam this mob is an examiner (or one of their helpers) in, with its student; null for any other mob. */
+    private static Map.Entry<UUID, Exam> examOf(Entity mob) {
+        if (EXAMS.isEmpty() || !isExaminer(mob)) return null;
+        for (Map.Entry<UUID, Exam> e : EXAMS.entrySet())
+            if (e.getValue().examiners().contains(mob.getUUID()) || e.getValue().adds().contains(mob.getUUID())) return e;
+        return null;
+    }
+
+    /** True if target is in somebody else's exam, so p can't do anything to it. */
+    public static boolean offLimits(ServerPlayer p, Entity target) {
+        var exam = examOf(target);
+        return exam != null && !exam.getKey().equals(p.getUUID());
+    }
+
+    /**
+     * Whether this damage is refused: only what the student does counts. That leaves out friends, pets (the student's own too),
+     * golems and the surroundings (lava, falls, cactus...). Poison, bleeding and the like do count, because
+     * {@link #blocksEffect} only lets the student's through. An operator's /kill always works.
+     */
+    public static boolean blocksDamage(LivingEntity victim, DamageSource source) {
+        var exam = examOf(victim);
+        if (exam == null) return false;
+        Entity by = source.getEntity(), direct = source.getDirectEntity();
+        if (by != null && by.getUUID().equals(exam.getKey())) {
+            if (direct instanceof AbstractArrow && direct.isOnFire()) markBurn(exam.getValue(), victim, 5f);   // it ignites before it hits
+            return false;
+        }
+        if (source.is(DamageTypes.FELL_OUT_OF_WORLD)) return backFromVoid(exam, victim);
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (by == null && direct == null) {
+            if (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.WITHER)) return false;
+            if (source.is(DamageTypes.ON_FIRE)) return victim.level().getGameTime() > exam.getValue().burns().getOrDefault(victim.getUUID(), -1L);
+        }
+        tellOff(by, victim);
+        return true;
+    }
+
+    /** Whether this effect is refused. Without a source it is the exam's own (the examiner's Resistance, the student's thrown blades). */
+    public static boolean blocksEffect(LivingEntity target, Entity source) {
+        if (source == null) return false;
+        var exam = examOf(target);
+        if (exam == null) return false;
+        Entity by = source instanceof TraceableEntity t && t.getOwner() != null ? t.getOwner() : source;
+        if (by.getUUID().equals(exam.getKey()) || isExaminer(by)) return false;
+        tellOff(by, target);
+        return true;
+    }
+
+    /** Sets target on fire in p's name. Use this instead of igniteForSeconds for weapons, or the fire does nothing to p's examiner. */
+    public static void ignite(ServerPlayer p, LivingEntity target, float seconds) {
+        target.igniteForSeconds(seconds);
+        litBy(p, target, seconds);
+    }
+
+    /** by has just set target on fire: if that is the student, this fire may hurt the examiner. */
+    public static void litBy(Entity by, Entity target, float seconds) {
+        var exam = by == null ? null : examOf(target);
+        if (exam != null && exam.getKey().equals(by.getUUID())) markBurn(exam.getValue(), target, seconds);
+    }
+
+    private static void markBurn(Exam exam, Entity target, float seconds) {
+        exam.burns().merge(target.getUUID(), target.level().getGameTime() + (long) (seconds * 20), Math::max);
+    }
+
+    /** An examiner who falls out of the world climbs back up next to the student; their helpers are just gone. */
+    private static boolean backFromVoid(Map.Entry<UUID, Exam> exam, LivingEntity mob) {
+        if (!exam.getValue().examiners().contains(mob.getUUID())) return false;
+        ServerPlayer p = mob.level().getServer().getPlayerList().getPlayer(exam.getKey());
+        if (p != null && p.level() == mob.level()) {
+            BlockPos at = Spawning.surfaceNear(p.level(), p.blockPosition(), 2, 4);
+            if (at == null) at = p.blockPosition();
+            mob.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            mob.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            mob.resetFallDistance();
+        }
+        return true;
+    }
+
+    /** Tells a player who (or whose pet) goes after somebody else's examiner why nothing happens. */
+    public static void tellOff(Entity by, Entity examiner) {
+        var exam = examOf(examiner);
+        if (exam == null || by == null) return;
+        ServerPlayer p = by instanceof ServerPlayer sp ? sp : by instanceof OwnableEntity pet && pet.getOwner() instanceof ServerPlayer owner ? owner : null;
+        if (p == null) return;
+        long now = p.level().getGameTime();
+        if (now < TOLD_OFF.getOrDefault(p.getUUID(), 0L)) return;
+        TOLD_OFF.put(p.getUUID(), now + 40);
+        ServerPlayer student = p.level().getServer().getPlayerList().getPlayer(exam.getKey());
+        String name = student == null ? "the student" : student == p ? "you" : student.getPlainTextName();
+        String[] lines = {"🤫 No cheating! Only " + name + " can hurt the examiner.",
+                "📝 This isn't group work. Only " + name + " can hurt the examiner.",
+                "🙄 The examiner ignores you. Only " + name + " can hurt them. You can cheer, though."};
+        p.sendOverlayMessage(Component.literal(by == p ? lines[p.getRandom().nextInt(lines.length)]
+                : "🐾 " + by.getName().getString() + " didn't study for this. Only " + name + " can hurt the examiner.").withStyle(ChatFormatting.YELLOW));
+    }
+
     /** An examiner died: when it was the last one of a fight, whoever was taking it passes. */
     public static void onDeath(LivingEntity dead, MinecraftServer server) {
         if (!dead.entityTags().contains(TAG)) return;
@@ -398,5 +505,6 @@ public final class Exams {
     public static void clear() {
         EXAMS.values().forEach(x -> x.bar().removeAllPlayers());
         EXAMS.clear();
+        TOLD_OFF.clear();
     }
 }
