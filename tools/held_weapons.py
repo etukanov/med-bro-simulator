@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Generate the oversized "held" models for the class instruments.
+"""Generate the held models for weapons whose sprite points the wrong way.
 
-Each weapon keeps its normal 16x16 sprite in the inventory, on the ground and in
-item frames, but in your hands it becomes comically large (scalpel = spear,
-amputation saw = greatsword, reflex hammer = warhammer ...).
+Weapons are held at the normal vanilla size (minecraft:item/handheld). The syringe
+and exam pencil sprites have their tip in the bottom-left corner, so for those two
+this turns the sprite around in the hand, with the pointy end facing forward.
 
-For every weapon in WEAPONS this writes:
-  models/item/<name>_large.json  same sprite, bigger first/third-person transforms
-  items/<name>.json              picks the large model when held, the normal one elsewhere
+For every weapon in FLIPPED this writes:
+  models/item/<name>_held.json  same sprite and size, turned 180 degrees in the hand
+  items/<name>.json             picks that model when held, the normal one elsewhere
 
-The transforms are computed so the grip (a point near one corner of the sprite)
-stays in the hand while the rest of the sprite grows away from it.
-
-Run from the repo root:  python3 tools/big_weapons.py
+Run from the repo root:  python3 tools/held_weapons.py
 """
 import json
 import math
@@ -20,20 +17,7 @@ import os
 
 ASSETS = "src/main/resources/assets/hospimc"
 
-# name: (third-person scale multiplier, first-person scale multiplier, flip)
-# flip=True turns the sprite around so the pointy end faces forward
-# (the pencil and syringe sprites have their tip in the bottom-left corner).
-WEAPONS = {
-    "scalpel":          (3.0, 1.7, False),  # surgical spear
-    "amputation_saw":   (3.0, 1.7, False),  # greatsword
-    "bone_saw":         (2.5, 1.6, False),
-    "syringe":          (3.0, 1.7, True),   # jousting lance
-    "exam_pencil":      (2.5, 1.6, True),   # the 2B pencil of destiny
-    "reflex_hammer":    (2.5, 1.6, False),  # warhammer
-    "tongue_depressor": (2.5, 1.6, False),  # say "aaah"
-    "suture_needle":    (2.5, 1.6, False),  # rapier
-    "prescription_pen": (2.5, 1.6, False),
-}
+FLIPPED = ["syringe", "exam_pencil"]
 
 # Vanilla minecraft:item/handheld right-hand transforms (pixels / degrees).
 HANDHELD = {
@@ -62,20 +46,18 @@ def apply(m, v):
     return [sum(m[i][k] * v[k] for k in range(3)) for i in range(3)]
 
 
-def big_transform(base, mult, flip):
-    """Scale the sprite by mult while keeping its grip where vanilla puts it."""
-    rot0 = base["rotation"]
-    rot1 = [rot0[0], rot0[1], rot0[2] + (180 if flip else 0)]
-    s0, s1 = base["scale"], base["scale"] * mult
-    g0 = [-GRIP, -GRIP, 0]
-    g1 = [GRIP, GRIP, 0] if flip else g0  # flipped: hold the top-right corner instead
-    p0 = apply(rot_matrix(rot0), [c * s0 for c in g0])
-    p1 = apply(rot_matrix(rot1), [c * s1 for c in g1])
+def flip_transform(base):
+    """Turn the sprite 180 degrees while keeping the hand on the other end of it."""
+    rot0, scale = base["rotation"], base["scale"]
+    rot1 = [rot0[0], rot0[1], rot0[2] + 180]
+    # vanilla holds the bottom-left corner; flipped, that spot is the top-right corner
+    p0 = apply(rot_matrix(rot0), [-GRIP * scale, -GRIP * scale, 0])
+    p1 = apply(rot_matrix(rot1), [GRIP * scale, GRIP * scale, 0])
     t = [base["translation"][i] + (p0[i] - p1[i]) * 16 for i in range(3)]
     return {
-        "rotation": [round(r, 2) for r in rot1],
+        "rotation": rot1,
         "translation": [round(c, 2) + 0.0 for c in t],
-        "scale": [round(s1, 3)] * 3,
+        "scale": [scale] * 3,
     }
 
 
@@ -92,10 +74,10 @@ def write(path, data):
 
 
 def main():
-    for name, (third, first, flip) in WEAPONS.items():
-        tp = big_transform(HANDHELD["thirdperson_righthand"], third, flip)
-        fp = big_transform(HANDHELD["firstperson_righthand"], first, flip)
-        write(f"{ASSETS}/models/item/{name}_large.json", {
+    for name in FLIPPED:
+        tp = flip_transform(HANDHELD["thirdperson_righthand"])
+        fp = flip_transform(HANDHELD["firstperson_righthand"])
+        write(f"{ASSETS}/models/item/{name}_held.json", {
             "parent": f"hospimc:item/{name}",
             "display": {
                 "thirdperson_righthand": tp,
@@ -111,12 +93,11 @@ def main():
                 "cases": [{
                     "when": ["thirdperson_righthand", "thirdperson_lefthand",
                              "firstperson_righthand", "firstperson_lefthand"],
-                    "model": {"type": "minecraft:model", "model": f"hospimc:item/{name}_large"},
+                    "model": {"type": "minecraft:model", "model": f"hospimc:item/{name}_held"},
                 }],
                 "fallback": {"type": "minecraft:model", "model": f"hospimc:item/{name}"},
             },
         })
-        print(f"{name}: third-person {tp['scale'][0]}x, first-person {fp['scale'][0]}x")
 
 
 if __name__ == "__main__":
