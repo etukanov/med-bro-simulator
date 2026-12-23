@@ -1,5 +1,6 @@
 {
   "entity.hospimc.helper": "Hired helper",
+  "entity.hospimc.guard": "Bewakingsagent",
   "key.hospimc.open_map": "Open the map (Kaart van de zorgregio)",
   "key.hospimc.minimap_zoom": "Minimap zoom / off",
   "key.category.hospimc.map": "Med-bro Simulator: map",
@@ -185,6 +186,7 @@
   "block.hospimc.spoed_door": "SPOED Door",
   "block.hospimc.hospital_door": "Hospital Door",
   "block.hospimc.entrance_door": "Hospital Entrance Door",
+  "block.hospimc.hospital_sign": "Hospital Sign",
   "item.hospimc.neusmasker": "Neusmasker",
   "item.hospimc.festival_wellies": "Festival First-Aid Wellies",
   "item.hospimc.steunkousen": "Steunkousen",
@@ -204,5 +206,20 @@
   "tag.item.hospimc.repairs_basic_instruments": "Repairs simple instruments",
   "tag.item.hospimc.repairs_instruments": "Repairs advanced instruments",
   "tag.item.hospimc.repairs_fabric": "Repairs coats and braces",
-  "tag.item.hospimc.repairs_bandage": "Repairs with a bandage"
+  "tag.item.hospimc.repairs_bandage": "Repairs with a bandage",
+  "block.hospimc.white_linoleum_stairs": "White Linoleum Stairs",
+  "block.hospimc.white_linoleum_slab": "White Linoleum Slab",
+  "block.hospimc.white_linoleum": "White Linoleum",
+  "block.hospimc.mint_linoleum_stairs": "Mint Green Linoleum Stairs",
+  "block.hospimc.mint_linoleum_slab": "Mint Green Linoleum Slab",
+  "block.hospimc.mint_linoleum": "Mint Green Linoleum",
+  "block.hospimc.light_blue_linoleum_stairs": "Light Blue Linoleum Stairs",
+  "block.hospimc.light_blue_linoleum_slab": "Light Blue Linoleum Slab",
+  "block.hospimc.light_blue_linoleum": "Light Blue Linoleum",
+  "block.hospimc.gray_linoleum_stairs": "Gray Linoleum Stairs",
+  "block.hospimc.gray_linoleum_slab": "Gray Linoleum Slab",
+  "block.hospimc.gray_linoleum": "Gray Linoleum",
+  "block.hospimc.kleedkast": "Kleedkast",
+  "block.hospimc.hospital_bed": "Hospital Bed",
+  "block.hospimc.tl_lamp": "TL Lamp"
 }

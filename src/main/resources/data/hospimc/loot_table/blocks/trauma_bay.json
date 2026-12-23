@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:trauma_bay",
+            "state": {
+              "part": "head"
+            }
+          },
           "name": "hospimc:trauma_bay"
         }
       ],

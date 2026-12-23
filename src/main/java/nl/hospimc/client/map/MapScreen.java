@@ -17,14 +17,16 @@ import java.util.List;
 /**
  * The big map (default key M): drag to look around, scroll to zoom, right-click to jump back to yourself.
  * The list on the right shows everything you have discovered in this dimension; click an entry to look at it.
- * Terrain only exists where your client has chunks loaded; beyond that you only see the markers.
+ * It shows all land you have explored ({@link MapMemory}); the rest stays dark, apart from the markers.
  */
 public class MapScreen extends Screen {
     private static final int LIST_W = 150, PAD = 8, TITLE_H = 18;
     private double centerX, centerZ;
     private boolean following = true;
-    private int[] colors;
-    private int sampledCols, sampledRows, sampledZoom, sampledX0, sampledZ0;
+    /** Extra terrain around the view, in pixels, so dragging doesn't need a new picture every frame. */
+    private static final int MARGIN = 32;
+    private final MapTexture terrain = new MapTexture();
+    private int sampledCols, sampledRows, sampledZoom, sampledX0, sampledZ0, sampledVersion;
     private long sampledAt;
     private static final int SETTINGS_H = 15;
     private int settingsX, settingsY, settingsW;
@@ -45,6 +47,13 @@ public class MapScreen extends Screen {
 
     @Override
     public boolean isPauseScreen() { return false; }
+
+    @Override
+    public void removed() {
+        super.removed();
+        terrain.close();
+        sampledCols = 0;
+    }
 
     private int mapX0() { return PAD; }
 
@@ -71,20 +80,22 @@ public class MapScreen extends Screen {
         long time = mc.level.getGameTime();
         int mx = g.mouseX(), my = g.mouseY();
 
-        // terrain: resample when the view moved by more than a few cells, or every two seconds
-        int wantX0 = (int) Math.floor(centerX) - w / 2 * zoom, wantZ0 = (int) Math.floor(centerZ) - h / 2 * zoom;
-        wantX0 = Math.floorDiv(wantX0, zoom) * zoom;
-        wantZ0 = Math.floorDiv(wantZ0, zoom) * zoom;
-        if (colors == null || sampledZoom != zoom || sampledCols != w || sampledRows != h || time - sampledAt > 40
-                || Math.abs(wantX0 - sampledX0) > 4 * zoom || Math.abs(wantZ0 - sampledZ0) > 4 * zoom) {
-            colors = Terrain.sample(mc.level, wantX0, wantZ0, zoom, w, h, p.getBlockY());
-            sampledCols = w;
-            sampledRows = h;
+        // terrain: a new picture when the view leaves the current one, or when there is something new to show
+        int cols = w + 2 * MARGIN, rows = h + 2 * MARGIN;
+        int wantX0 = Math.floorDiv((int) Math.floor(centerX) - cols / 2 * zoom, zoom) * zoom;
+        int wantZ0 = Math.floorDiv((int) Math.floor(centerZ) - rows / 2 * zoom, zoom) * zoom;
+        long age = time - sampledAt;
+        if (sampledZoom != zoom || sampledCols != cols || sampledRows != rows || sampledVersion != MapMemory.version() && (age < 0 || age >= 5)
+                || Math.abs(wantX0 - sampledX0) >= MARGIN * zoom || Math.abs(wantZ0 - sampledZ0) >= MARGIN * zoom) {
+            terrain.upload(MapMemory.sample(wantX0, wantZ0, zoom, cols, rows), cols, rows);
+            sampledCols = cols;
+            sampledRows = rows;
             sampledZoom = zoom;
             sampledX0 = wantX0;
             sampledZ0 = wantZ0;
+            sampledVersion = MapMemory.version();
             sampledAt = time;
-        }
+        } else MapMemory.touch(sampledX0, sampledZ0, zoom, cols, rows);
 
         // frame and title
         g.fill(x0 - 3, PAD - 3, width - PAD + 3, y1 + 3, 0xFF1C1A18);
@@ -99,7 +110,7 @@ public class MapScreen extends Screen {
         int tx = x0 + (int) Math.round((sampledX0 - (centerX - w / 2.0 * zoom)) / zoom);
         int tz = y0 + (int) Math.round((sampledZ0 - (centerZ - h / 2.0 * zoom)) / zoom);
         MapDraw.Clip clip = new MapDraw.Clip(x0, y0, x1, y1, false);
-        MapDraw.terrain(g, colors, sampledCols, sampledRows, tx, tz, clip);
+        terrain.draw(g, tx, tz);
         g.disableScissor();
 
         double cxs = x0 + w / 2.0, cys = y0 + h / 2.0;

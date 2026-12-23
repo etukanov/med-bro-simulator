@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "hospimc:block/light_blue_linoleum",
+    "side": "hospimc:block/light_blue_linoleum",
+    "top": "hospimc:block/light_blue_linoleum"
+  }
+}

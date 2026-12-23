@@ -1,0 +1,200 @@
+package nl.hospimc.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import nl.hospimc.block.SpoedbordBlock;
+import nl.hospimc.block.SpoedbordBlockEntity;
+import nl.hospimc.block.SpoedbordBlockEntity.Call;
+import nl.hospimc.block.SpoedbordBlockEntity.Running;
+import nl.hospimc.block.SpoedbordBlockEntity.Screen;
+
+import java.util.List;
+
+/** Draws what's on the Spoedbord: the running call and the calls you can still take. The screen itself is part of the block model. */
+public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEntity, SpoedbordRenderer.State> {
+    private static final int FULL_BRIGHT = 0xF000F0, LINE = 10, PAD = 4, HEADER = 13;
+    private static final int RED = 0xFFC81E20, WHITE = 0xFFF4F4F0, TEXT = 0xFFDCE8F0, DIM = 0xFF7F95A8, PANEL = 0xFF1B2C3F, TRACK = 0xFF35495E, INK = 0xFF10161E;
+    /** Blocks between two layers of the picture: enough to keep them apart from afar, too little to see from the side. */
+    private static final float LAYER = 0.003f;
+
+    private final Font font;
+
+    public SpoedbordRenderer(BlockEntityRendererProvider.Context ctx) { font = ctx.font(); }
+
+    public static class State extends BlockEntityRenderState {
+        Screen screen = Screen.NO_SIGNAL;
+        long now;
+        float yaw;
+        boolean small, standing;
+    }
+
+    @Override
+    public State createRenderState() { return new State(); }
+
+    @Override
+    public void extractRenderState(SpoedbordBlockEntity be, State s, float partial, Vec3 camera, ModelFeatureRenderer.CrumblingOverlay crumbling) {
+        BlockEntityRenderer.super.extractRenderState(be, s, partial, camera, crumbling);
+        BlockState b = be.getBlockState();
+        s.screen = be.screen();
+        s.now = be.getLevel() == null ? 0 : be.getLevel().getGameTime();
+        s.yaw = b.getValue(SpoedbordBlock.FACING).toYRot();
+        s.small = b.getValue(SpoedbordBlock.PART) == SpoedbordBlock.Part.SINGLE;
+        s.standing = b.getValue(SpoedbordBlock.STANDING);
+    }
+
+    /** The picture is much bigger than the block that draws it. */
+    @Override
+    public boolean shouldRenderOffScreen() { return true; }
+
+    @Override
+    public void submit(State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+        // Keep in step with tools/spoedbord_assets.py: a frame of 1 pixel, legs of 4 pixels, and how deep the glass sits.
+        float perPixel = s.small ? 8 : 4;
+        int w = Math.round(((s.small ? 16 : 48) - 2) * perPixel), h = Math.round(((s.small ? 16 : 32) - 2 - (s.standing ? 4 : 0)) * perPixel);
+        float unit = 1 / (16 * perPixel);
+        pose.pushPose();
+        pose.translate(0.5f, 0, 0.5f);
+        pose.rotateDegrees(Axis.YP, -s.yaw);
+        pose.translate(-w * unit / 2, (s.small ? 1 : 2) - 1 / 16f, s.standing ? 0.5f - 7.25f / 16 : 0.5f - 14.75f / 16);
+        pose.scale(unit, -unit, unit);
+        draw(new Canvas(pose, out, unit), s.screen, s.now, w, h);
+        pose.popPose();
+    }
+
+    private void draw(Canvas c, Screen s, long now, int w, int h) {
+        c.rect(0, 0, w, HEADER, RED, 1);
+        c.rect(PAD + 3, 3, PAD + 5, 10, WHITE, 2);
+        c.rect(PAD, 5, PAD + 8, 8, WHITE, 2);
+        c.text("SPOED", PAD + 12, 3, WHITE);
+        if (s.hospital().isEmpty()) {
+            c.centred("NO SIGNAL", w, h / 2 - 6, TEXT);
+            c.centred(fit("This screen is not in a hospital", w - 2 * PAD), w, h / 2 + 6, DIM);
+            return;
+        }
+        int left = PAD + 16 + font.width("SPOED");
+        c.right(fit(s.hospital(), w - PAD - left), w - PAD, 3, WHITE);
+
+        int y = HEADER + 3;
+        if (s.running().isPresent()) y = running(c, s.running().get(), now, w, y);
+        else {
+            c.centred(fit("No call running. Suspiciously quiet.", w - 2 * PAD), w, y + 3, DIM);
+            y += LINE + 8;
+        }
+        c.text("WAITING", PAD, y, DIM);
+        y += LINE;
+        List<Call> calls = s.waiting();
+        if (calls.isEmpty()) {
+            c.text(fit("Nobody on duty, no calls", w - 2 * PAD), PAD, y, TEXT);
+            return;
+        }
+        int room = h - y;
+        boolean tall = calls.size() * 2 * (LINE + 1) <= room;
+        int fits = tall ? calls.size() : Math.min(calls.size(), room / LINE);
+        if (fits < calls.size()) fits = Math.max(0, fits - 1);   // the last line says how many more there are
+        int spare = tall || fits < calls.size() ? 0 : room / LINE - fits;   // lines left for calls that don't fit on one
+        for (int i = 0; i < fits; i++) {
+            Call call = calls.get(i);
+            int x = chip(c, call, PAD, y), space = w - PAD - x;
+            boolean two = tall || spare > 0 && font.width(call.name()) + 6 + font.width(call.place()) > space;
+            if (two) {
+                c.text(fit(call.name(), space), x, y, TEXT);
+                c.text(fit(call.place(), space), x, y + LINE, DIM);
+                if (!tall) spare--;
+            } else {
+                String place = fit(call.place(), Math.max(space / 2, space - font.width(call.name()) - 6));
+                c.text(fit(call.name(), space - font.width(place) - 6), x, y, TEXT);
+                c.right(place, w - PAD, y, DIM);
+            }
+            y += tall ? 2 * (LINE + 1) : two ? 2 * LINE : LINE;
+        }
+        if (fits < calls.size()) c.text("+" + (calls.size() - fits) + " more", PAD, y, DIM);
+    }
+
+    /** The running call's box. Returns where the rest of the screen starts. */
+    private int running(Canvas c, Running r, long now, int w, int y) {
+        int color = 0xFF000000 | r.call().color(), height = 3 * LINE + 8, x = PAD + 6, end = w - PAD - 3;
+        c.rect(PAD, y, w - PAD, y + height, PANEL, 1);
+        c.rect(PAD, y, PAD + 3, y + height, color, 2);
+        y += 3;
+        int name = chip(c, r.call(), x, y);
+        String time = "";
+        if (r.endsAt() > 0) {
+            long s = Math.max(0, r.endsAt() - now) / 20;
+            time = s / 60 + ":" + (s % 60 < 10 ? "0" : "") + s % 60;
+            c.right(time, end, y, s < 120 ? 0xFFFF6B6B : TEXT);
+        }
+        c.text(fit(r.call().name(), end - name - (time.isEmpty() ? 0 : font.width(time) + 6)), name, y, WHITE);
+        y += LINE + 1;
+        c.text(fit(r.objective(), end - x), x, y, TEXT);
+        y += LINE;
+        if (r.goal() > 0) {
+            c.rect(x, y, end, y + 3, TRACK, 2);
+            c.rect(x, y, x + (end - x) * r.done() / r.goal(), y + 3, color, 3);
+        }
+        y += 5;
+        String place = fit(r.call().place(), end - x);
+        c.text(place, x, y, DIM);
+        c.right(fit(r.team(), end - x - font.width(place) - 8), end, y, DIM);
+        return y + LINE + 4;
+    }
+
+    /** The triage level on its own colour. Returns where the text after it starts. */
+    private int chip(Canvas c, Call call, int x, int y) {
+        int rgb = call.color(), w = font.width("ORANJE") + 3;   // the longest one, so the names line up
+        boolean bright = (rgb >> 16 & 255) * 3 + (rgb >> 8 & 255) * 6 + (rgb & 255) > 1500;
+        c.rect(x, y - 1, x + w, y + 8, 0xFF000000 | rgb, 2);
+        c.text(call.level(), x + (w - font.width(call.level())) / 2 + 1, y, bright ? INK : WHITE);
+        return x + w + 4;
+    }
+
+    /** The text, cut off with dots if it is wider than this. */
+    private String fit(String text, int width) {
+        if (font.width(text) <= width) return text;
+        int dots = font.width("...");
+        return width < dots ? "" : font.plainSubstrByWidth(text, width - dots).stripTrailing() + "...";
+    }
+
+    /** Draws in pixels from the top left of the screen; a higher layer lies on top. */
+    private final class Canvas {
+        private final PoseStack pose;
+        private final SubmitNodeCollector out;
+        private final float unit;
+
+        Canvas(PoseStack pose, SubmitNodeCollector out, float unit) {
+            this.pose = pose;
+            this.out = out;
+            this.unit = unit;
+        }
+
+        void rect(int x0, int y0, int x1, int y1, int color, int layer) {
+            if (x1 <= x0) return;
+            onLayer(layer, () -> out.order(layer).submitTextBackground(pose, x0, y0, x1, y1, color, Font.DisplayMode.NORMAL, FULL_BRIGHT));
+        }
+
+        void text(String text, int x, int y, int color) {
+            if (text.isEmpty()) return;
+            onLayer(4, () -> out.order(4).submitText(pose, x, y, Component.literal(text).getVisualOrderText(), false, Font.DisplayMode.NORMAL, FULL_BRIGHT, color, 0, 0));
+        }
+
+        void right(String text, int x, int y, int color) { text(text, x - font.width(text), y, color); }
+
+        void centred(String text, int width, int y, int color) { text(text, (width - font.width(text)) / 2, y, color); }
+
+        private void onLayer(int layer, Runnable draw) {
+            pose.pushPose();
+            pose.translate(0, 0, layer * LAYER / unit);
+            draw.run();
+            pose.popPose();
+        }
+    }
+}

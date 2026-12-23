@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/medicine_cabinet"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/medicine_cabinet"
+  },
+  "facing=east": {
+   "model": "hospimc:block/medicine_cabinet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/medicine_cabinet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/medicine_cabinet",
+   "y": 270
   }
+ }
 }

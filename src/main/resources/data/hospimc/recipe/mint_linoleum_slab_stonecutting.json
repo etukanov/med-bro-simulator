@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hospimc:mint_linoleum",
+  "result": {
+    "id": "hospimc:mint_linoleum_slab",
+    "count": 2
+  }
+}

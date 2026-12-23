@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/helipad_beacon"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/helipad_beacon"
+  },
+  "facing=east": {
+   "model": "hospimc:block/helipad_beacon",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/helipad_beacon",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/helipad_beacon",
+   "y": 270
   }
+ }
 }

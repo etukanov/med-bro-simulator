@@ -80,14 +80,18 @@ Most specialised gear is made from four crafted **components**: Sterile Steel (i
 You need a hospital for most of the game: it protects your stuff, heals you, sells things and gives you calls.
 
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
-- **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
+- **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, creepers and TNT can't break it, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
 - **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, a welcome message for visitors, and the name and look of your receptionist.
-- **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out.
+- **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers, rooms and guards, before the buyer's own wallet. Nobody can take euros out.
+- **Guards** (U, Guards button, at the desk): a **Bewakingsagent** (€500, once) fights monsters inside your border. Outsiders get 10 seconds to leave. Dead guards are back the next day. A second from Regionaal, a third at UZ. Friends coming over? The owner turns on **Visiting hours** in Settings.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
-- **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up.
+- **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up. They all close by themselves and push monsters out of the doorway.
+- **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
+- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning.
+- **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
 
@@ -104,7 +108,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Room | What it does |
 |---|---|
 | Pharmacy | needs an Archiefkast next to it; bandages and pills into storage; shop for coffee, throwables and medication; at II the Apotheker heals members nearby |
-| Waiting Room | bigger base; at II intruders are slowed |
+| Waiting Room | bigger base; a bench to sit on (right-click it again for the room's menu); at II intruders are slowed |
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
@@ -121,7 +125,7 @@ A raider who kills the owner inside the base knocks a room down a level.
 
 ## Calls (raids)
 
-The main way to earn euros. Craft a **Spoedbord**, hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it.
+The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running call and the calls still waiting.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.

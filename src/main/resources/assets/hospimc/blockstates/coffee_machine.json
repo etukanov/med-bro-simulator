@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/coffee_machine"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/coffee_machine"
+  },
+  "facing=east": {
+   "model": "hospimc:block/coffee_machine",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/coffee_machine",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/coffee_machine",
+   "y": 270
   }
+ }
 }

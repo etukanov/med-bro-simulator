@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hospimc:light_blue_linoleum",
+  "result": {
+    "id": "hospimc:light_blue_linoleum_stairs",
+    "count": 1
+  }
+}

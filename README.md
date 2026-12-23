@@ -489,7 +489,12 @@ of the day also brings in that day's Supply Crate (into the desk storage). Nobod
 
 The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbord** (paper, red dye, paper over
 3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**. Click a wall and it
-hangs there; click the floor and it stands on its own legs.
+hangs there; click the floor and it stands on its own legs. It needs a free space 3 blocks wide and 2 high.
+
+The Spoedbord is a digital screen, live for everyone who looks at it: the running call (triage colour, patients left or the
+mini-boss's health, time left, how far away, who is on it) and the calls still waiting. It shows the hospital it hangs in; anywhere
+else it says NO SIGNAL. Today's calls appear by themselves as soon as a colleague is online. They fit the highest rank online, and are fixed for the
+day once somebody opens the board.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too. One call per hospital at a time.
@@ -693,6 +698,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
   Colleagues count as teammates for heals, buffs and area attacks.
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
 * **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
+* **Explosions:** creepers, TNT and other explosions break no blocks inside the border. They still hurt whoever stands next to them.
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
@@ -708,7 +714,7 @@ Three roles decide what you may do in the hospital. They are separate from your 
 | Role | Who | May do |
 |---|---|---|
 | **Hoofdgeneesheer** | the owner | everything; the only one who hands out roles, fires managers, renames the hospital, changes its settings, moves the desk and can hand the hospital over |
-| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, invite people, fire Artsen |
+| **Ziekenhuismanager** | members the owner picks | buy tiers, rooms and room levels, hire and fire guards, invite people, fire Artsen |
 | **Arts** | everyone else, and every new member | build, take calls, use the rooms, shops, storage and lab |
 
 The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
@@ -720,6 +726,27 @@ If you aren't allowed to do something, the game tells you which role you need.
 Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, storage, archives and members all stay.
 If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
 someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
+
+### Bewakingsagenten (guards)
+
+A security guard with a flashlight, a hi-vis vest and one judo lesson. **🔦 Guards** in the hospital menu, at the Reception
+Desk; the owner and Ziekenhuismanagers can hire. You pay once, from the kas first and then your own wallet.
+
+| Guard | Cost | From |
+|---|---|---|
+| first | €500 | Praktijk |
+| second | €1.500 | Regionaal Ziekenhuis |
+| third | €4.000 | UZ |
+
+* They patrol inside the border, open doors with their own keys (and close them again), and fight **monsters** there. Not
+  creepers, not examiners, and endermen and the like only when those are after your staff. Their
+  kills give no euros, XP, klevertjes or other player rewards, only what the monster drops anyway.
+* An **outsider** gets a warning and **10 seconds** to leave before the guard attacks. Whoever hurts staff inside the border, or a guard,
+  gets no warning for a minute. A target in the flashlight's beam glows.
+* Players with an **open invite** are left alone. Expecting more friends? Turn on **Visiting hours** in the settings.
+* 60 health, 5 damage and 8 armor, plus 10 health and 0.5 damage per hospital tier. Staff can't hurt them. One who dies is back **the next
+  in-game day**, for free. Firing one gives nothing back.
+* With `pvpEnabled: false` they only fight monsters.
 
 ### Hospital settings
 
@@ -733,6 +760,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Taking calls** | everyone | or only managers and the Hoofdgeneesheer. An Arts can still come along |
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
+| **Visiting hours** | off | guards leave outsiders alone, unless they get violent |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 | **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
@@ -769,7 +797,7 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 
 **Hospital kas** (Kas tab of the hospital menu, or `/medbro hospital pay <euros>`): everyone who works here can pay in, from
-anywhere. Tiers, rooms and room levels are paid from the kas first and from the buyer's own wallet for the rest. Nobody can take
+anywhere. Tiers, rooms, room levels and guards are paid from the kas first and from the buyer's own wallet for the rest. Nobody can take
 euros out. The kas belongs to the hospital: it stays when someone leaves and when the hospital changes hands. Renaming,
 shops and courses are still paid from your own wallet.
 
@@ -821,13 +849,18 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
 | Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 Spoedbord | when a member has wachtdienst: +50% XP per kill (15) (Spoedarts at level II) |
-| Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lanterns or sea lanterns | regeneration II instead of I in your base |
+| Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 TL Lamps, lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 Archiefkast, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology Dept. | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
 | Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 lectern | +10% study XP; enchanting from level II |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
+
+Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front: it faces you when you place them. The
+**Waiting Room Bench** seats one: right-click to sit down, right-click again (or sneak + right-click) for the room's menu.
+Put a few side by side for a row. The **Operating Table**, **ER Trauma Bay**, **Autopsy Table**
+and **Therapy Couch** are two blocks long, like a bed: the foot end is on your side.
 
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
 Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
@@ -973,14 +1006,46 @@ or foe. Recipe: Iron – Glass Bottle – Iron / Iron Bars in the middle / Iron 
 | Door | Recipe (makes 2) | How it opens |
 |---|---|---|
 | **Hospital Entrance Door** | Iron–Redstone–Iron / 3 Glass Panes / 3 Glass Panes | glass doors that slide into the wall when you walk up, and close behind you |
-| **SPOED Door** | 2 Hospital Doors + Red Dye | right-click |
-| **Hospital Door** | 2 Glass Panes / 2 Iron / 2 Iron | right-click |
+| **SPOED Door** | 2 Hospital Doors + Red Dye | right-click; closes by itself after 3 seconds |
+| **Hospital Door** | 2 Glass Panes / 2 Iron / 2 Iron | right-click; closes by itself after 3 seconds |
+
+A door never closes on a player, villager or animal, but monsters in the doorway are pushed back outside (away from the
+reception desk) and the door shuts. One right on your heels can still slip in with you.
 
 Inside a hospital's border they only open for its staff (every role); outsiders get a message. Outside any hospital
 everyone can use them. Redstone, wind charges and mobs never open them, and zombies can't break them. A visitor who is
 already inside (under a roof, on the reception desk's side) can always leave through the entrance door.
 
-**Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
+### Floors
+
+Cheap linoleum for the hospital itself. It does nothing special, except look sterile.
+
+| Block | Recipe |
+|---|---|
+| **Linoleum** (White, Mint Green, Light Blue, Gray) | 8 Stone around White, Green, Light Blue or Gray Dye, makes 8. Dye it again the same way. Also as stairs and slabs |
+
+### Furniture
+
+| Block | Recipe | What it does |
+|---|---|---|
+| **Kleedkast** (locker) | Iron–Medical Fabric–Iron / Iron–Chest–Iron / Iron–Medical Fabric–Iron | right-click swaps your armor and both trinkets with the outfit inside |
+| **Hospital Bed** | 3 Wool / 3 Iron Ingots / Iron Nugget, empty, Iron Nugget | sleep and respawn in it like any bed; counts as a bed for the ICU and the Emergency Department |
+| **TL Lamp** | 3 Iron Ingots / Glass Pane, Redstone Torch, Glass Pane (makes 4) | hangs under a ceiling, light level 15, so no monsters spawn around it; lamps in a row form one long strip; counts as a lantern for the Operating Room |
+
+A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
+it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the
+clothes on the floor. Villagers don't claim Hospital Beds.
+
+### Hospital Signs
+
+One sign for all 13 special rooms (Pharmacy, Waiting Room, Emergency Department and so on). Recipe: Paper – Blue Dye –
+Paper / 3 Iron, makes 4. Hang it from the ceiling (two blocks wide, printed on both sides; one block where there is no space) or on a wall
+(one block). Pick the room and an arrow to the left or right in the menu that opens; right-click the sign to change it. A new sign
+starts with the closest room block within 8 blocks. The signs glow a little, so you can read them in the dark.
+
+### Raids
+
+If an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.
 
 ## Armor
@@ -1209,8 +1274,11 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
   only see colleagues, as dots.
 - **Big map** with **M**: drag to look around, scroll to zoom, right-click to jump back to yourself. The list on the
   right shows everything you've discovered in this dimension; click an entry to look at it.
-- Terrain is drawn from the chunks your client has loaded (your render distance). Markers show at any distance;
-  on the minimap, anything off the edge is pinned to the edge so you can see which way to go.
+- **Explored land**: both maps remember everything that has been within your render distance, also after you quit. Land you
+  haven't seen stays dark. It is kept per world and per dimension: a singleplayer world has it in its own folder
+  (`hospimc-map`), a server's is in `hospimc-map` in your game folder. Delete that folder to start with an empty map.
+  In the Nether you see the level you were last at.
+- Markers show at any distance; on the minimap, anything off the edge is pinned to the edge so you can see which way to go.
 - **Borders**: a square outline is a hospital's grounds (green yours, red someone else's), a filled circle is a call zone.
 
 What shows up, and when:

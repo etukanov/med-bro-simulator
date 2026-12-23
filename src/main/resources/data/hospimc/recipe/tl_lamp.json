@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone_torch"
+  },
+  "pattern": [
+    "III",
+    "GRG"
+  ],
+  "result": {
+    "id": "hospimc:tl_lamp",
+    "count": 4
+  }
+}

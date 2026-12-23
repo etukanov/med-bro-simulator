@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "hospimc:block/paaz_couch"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "hospimc:item/paaz_couch"
+ }
 }
