@@ -79,7 +79,6 @@ public final class Hospital {
 
     /** Hired staff existed up to 1.2.0. Their bonuses are part of the rooms now; the ones still around in old worlds go home in tick(). */
     public static final String STAFF_TAG = "hospimc_staff";
-    private static final String OWNER_TAG = "hospimc_owner_";
 
     private static final Codec<Map<UUID, Integer>> INT_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT);
     private static final Codec<Map<UUID, String>> STR_MAP = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.STRING);
@@ -241,13 +240,6 @@ public final class Hospital {
         if (m.remove(owner) != null) server.overworld().setAttached(type, Map.copyOf(m));
     }
 
-    private static UUID ownerTag(Entity e) {
-        for (String t : e.entityTags()) if (t.startsWith(OWNER_TAG)) {
-            try { return UUID.fromString(t.substring(OWNER_TAG.length())); } catch (IllegalArgumentException ex) { return null; }
-        }
-        return null;
-    }
-
     private static final Map<UUID, Long> RADIOLOGY_WARNED = new HashMap<>();
 
     public static void clear() { RADIOLOGY_WARNED.clear(); }
@@ -295,12 +287,7 @@ public final class Hospital {
                 if (e.entityTags().contains(STAFF_TAG)) retired.add(e);
                 else if (e.entityTags().contains(Doctors.Role.APOTHEKER.tag())) pharmacists.add(e);
             }
-            for (Entity e : retired) {
-                UUID owner = ownerTag(e);
-                Component msg = Component.literal("👋 Your " + e.getName().getString() + " has left: hired staff no longer exists, their work is now part of your rooms at level II.").withStyle(ChatFormatting.YELLOW);
-                if (owner != null) for (ServerPlayer p : s.getPlayerList().getPlayers()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
-                e.discard();
-            }
+            for (Entity e : retired) e.discard();
             for (Entity e : pharmacists) Doctors.heal(level, e);
         }
     }

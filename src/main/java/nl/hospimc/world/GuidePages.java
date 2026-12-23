@@ -69,7 +69,7 @@ final class GuidePages {
             {"The one rule", "What you carry is **gone when you die**. Loot only counts once it's home.\n\nSo: full pockets? Go home. Greed is the main cause of death in this hospital."},
             {"Two menus", "**Y**: you. Class tree, sub-specialty, settings.\n**U**: your hospital.\n**M**: the big map.\n\nPage 1 of this book always knows your next step. Reopen it when you're lost."},
             {"1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[46|What is it worth?]]"},
-            {"1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, put your loot in the top rows and close it. Done: that's **career XP**.\n\nXP is never spent."},
+            {"1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, click **Study**, put your loot in the top rows and close it. That's **career XP**, and it's never spent."},
             {"2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\nEat first. Bring a weapon."},
             {"2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."},
             {"3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."},
@@ -131,7 +131,7 @@ final class GuidePages {
             {"Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
             {"The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nNo Nether, no End.\n**Helipad III**: one free flight a day."},
             {"At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."},
-            {"Also strange", "**★** monsters: rare, big, worth it.\n**Potions** are gone. The Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."},
+            {"Also strange", "**★** monsters: rare, big, worth it.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."},
             {"Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack\n**L** advancements"},
             {"Commands", "**/medbro** your status\n**/medbro guide** this book\n**/medbro instrument** recipes\n**/medbro border** base edge\n**/medbro top** ranking\n**/call** your call\n**/medbro hospital** invite, accept, leave..."}
     };
