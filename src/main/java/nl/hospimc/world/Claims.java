@@ -396,6 +396,11 @@ public final class Claims {
         return owner == null || isMember(sp, owner);
     }
 
+    /** Inside some hospital's border, with base protection on: nothing may blow up here. */
+    public static boolean isProtected(Level level, BlockPos pos) {
+        return Config.get().protectBases && ownerAt(level, pos) != null;
+    }
+
     public static boolean isInOwnClaim(ServerPlayer p) {
         UUID owner = ownerAt(p.level(), p.blockPosition());
         return owner != null && p.getUUID().equals(ownerOf(owner));
