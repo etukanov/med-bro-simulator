@@ -24,7 +24,7 @@ STEPS = [
 ]),
 ("EXAM", "Your first exam", [
     ("2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\nEat first. Bring a weapon."),
-    ("2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."),
+    ("2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\n**Only you** can hurt them. Friends may cheer.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."),
 ]),
 ("GEAR", "Weapon and coat", [
     ("3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."),

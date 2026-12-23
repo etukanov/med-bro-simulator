@@ -7,6 +7,7 @@
     "AnvilMenuMixin",
     "EntityMixin",
     "FoodPropertiesMixin",
+    "IgniteMixin",
     "InventoryMenuMixin",
     "LivingEntityMixin",
     "MobMixin",

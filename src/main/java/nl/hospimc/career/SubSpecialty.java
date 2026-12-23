@@ -381,7 +381,7 @@ public enum SubSpecialty {
                 }
                 case KINDERANESTHESIE -> {
                     if (t % 40 == 7) for (LivingEntity m : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5),
-                            e -> e instanceof Monster || e instanceof ServerPlayer o && !o.isSpectator() && !o.isCreative() && ClassKit.mayHurt(p, o)))
+                            e -> (e instanceof Monster || e instanceof ServerPlayer o && !o.isSpectator() && !o.isCreative()) && ClassKit.mayHurt(p, e)))
                         m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 0, true, true));
                 }
                 case NEURORADIOLOGIE -> {
