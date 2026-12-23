@@ -28,7 +28,7 @@ STEPS = [
 ]),
 ("GEAR", "Weapon and coat", [
     ("3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."),
-    ("3. Get dressed", "Dress for your rank:\n**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair**: White Coat\n**Tier 4**: Reinforced Coat\n\nWorn out? Fix it on an **anvil**. The tooltip says with what."),
+    ("3. Get dressed", "Dress for your rank:\n**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair**: White Coat\n**Tier 4**: Overuren set\n\nWorn out? Fix it on an **anvil**. The tooltip says with what."),
     ("3. White Coat", "You need one to become **Co-assistent**, so make it early:\n\n6 White Wool around a **Textbook**, with an **ECTS** below it.\n\nYou keep it after the exam."),
 ]),
 ("HIRED", "Get hired", [
@@ -55,7 +55,7 @@ STEPS = [
     ("8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[ROOMS|All rooms]]"),
 ]),
 ("GROW", "Grow it", [
-    ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nBuy **Facturation** first: hand in ores and **klevertjes** (from zombies) for euros."),
+    ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."),
     ("9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: enchant your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[TIERS|Next tiers]]"),
 ]),
 ("BIG", "The big calls", [
@@ -74,9 +74,10 @@ STEPS = [
 LOOKUP = [
 ("TREASURE", "Where to find it", [
     ("Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."),
-    ("Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n\nOr buy it at **Facturation**: €240 + 4 Patient Files."),
-    ("RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nHard chest: 12%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard chests and **★** monsters. Good luck."),
-    ("Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nHard chest: 1%\nAny monster: 1 in 2000. Someone has to be lucky.\n\nNever sold, never crafted."),
+    ("Supply crates", "Glowing boxes, at most one per structure.\n\n**Hard**, monument: always, Rare or **Legendary**\n**Temple, outpost, fortress**: 60%, often Rare\n**Others**: 25%, Common"),
+    ("Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n**Crates**: 8 to 40%\n\nOr **Facturation**: €240 + 4 Patient Files."),
+    ("RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nLegendary crate: 20%\nHard chest: 12%\nRare crate: 7%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard structures and **★** monsters. Good luck."),
+    ("Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nLegendary crate: 2%\nHard chest: 1%\nAny monster: 1 in 2000\n\nNever sold, never crafted."),
     ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
     ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
     ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
@@ -86,7 +87,7 @@ LOOKUP = [
     ("Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"),
     ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
     ("Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."),
-    ("Euros", "**Facturation** takes klevertjes, ores, emeralds, rotten flesh and old weapons. All but klevertjes: at most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
+    ("Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, emeralds, rotten flesh, old weapons. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
     ("Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"),
 ]),
 ("RANKS", "All ranks", [

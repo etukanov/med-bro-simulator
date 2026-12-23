@@ -247,6 +247,108 @@ def receptionist(name, patrick):
     s.save(name)
 
 
+def receptionist_retired():
+    """Two weeks to go: a lilac cardigan, pearls, a grey perm in a bun and glasses to look over."""
+    s = Skin(30)
+    s.person('ecc9b2', 'd9b096', 'a8a8a6', '5b7a9a', 'b8425a')
+    s.rect('head', 'front', 1, 8, 1, 1, 'd9b096', 2); s.rect('head', 'front', 6, 8, 1, 1, 'd9b096', 2)
+    s.clothes('f3ece0', 'd8cdbb', '5d5470', '3a2f3f')
+    s.hair('c9c9cc', 3, 7, 8); s.fill('bun', 'bdbdc1')
+    for side in SIDES:                                                                                     # the perm
+        for y in range(0, 7, 2): s.art('hair', side, y % 4 // 2, y, ['d..d..d'], {'d': 'aeaeb4'}) if y < 3 or side != 'front' else None
+    s.coat('a98bc9', '8568a6', 14)
+    for y in (5, 8, 11): s.rect('coat', 'front', 2, y, 1, 1, 'f2e6b8', 0)
+    s.art('body', 'front', 2, 0, ['w..w', '.ww.'], {'w': 'ffffff'})
+    s.spectacles('8a2f4f')
+    s.badge('8a2f4f')
+    s.save('receptionist_retired')
+
+
+def receptionist_student():
+    """A mint hoodie, a cap, ripped jeans and earphones. Started Monday, still looking for the toilets."""
+    s = Skin(31)
+    s.person('c68f68', 'b07b56', '2a1a12', '3a2414')
+    s.clothes('58c9a5', '3a9c7d', '6f93bd', 'f4f4f4')
+    s.hair('2a1a12', 3, 6, 8); s.art('hair', 'front', 0, 3, ['hh.h..hh'], {'h': '2a1a12'})
+    s.fill('cap', 'f2a33a', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', 'c77d1c', 2); s.rect('cap', 'front', 4, 0, 2, 2, 'ffffff', 0)
+    s.art('body', 'front', 2, 0, ['d..d', 'w..w', 'w..w', 'w...'], {'d': '3a9c7d', 'w': 'f4f4f0'})
+    s.rect('body', 'front', 1, 8, 6, 3, '4ab592', 3); s.rect('body', 'front', 1, 8, 6, 1, '3a9c7d', 2)     # pouch
+    s.rect('r_leg', 'front', 1, 4, 2, 1, 'c68f68', 3); s.rect('l_leg', 'front', 0, 6, 3, 1, 'c68f68', 3)     # ripped jeans
+    s.fill('phone', 'f4f4f4', noise=2)
+    s.badge('e8b923')
+    s.save('receptionist_student')
+
+
+def receptionist_night():
+    """All black, pale as the corridor lights, with eye bags you could check in at Zaventem and coffee on the shirt."""
+    s = Skin(32)
+    s.person('dcd6d2', 'c6bebb', '1a1a22', '7a4a4a', '5a3a4a')
+    s.rect('head', 'front', 1, 6, 2, 1, '7a6a86', 2); s.rect('head', 'front', 5, 6, 2, 1, '7a6a86', 2)
+    s.clothes('2a2b33', '1b1c22', '1f2027', '0f1013')
+    s.hair('1a1a22', 3, 10, 10); s.rect('hair', 'front', 0, 3, 1, 6, '1a1a22'); s.rect('hair', 'front', 7, 3, 1, 6, '1a1a22')
+    s.rect('hair', 'front', 6, 0, 1, 4, '7a3fc0', 4); s.rect('hair', 'left', 1, 0, 2, 10, '7a3fc0', 4)       # one purple streak
+    s.coat('4a4d5c', '363845', 16)
+    s.art('body', 'front', 3, 4, ['b.', 'bb', '.b'], {'b': '6b4426'})
+    s.fill('phone', '7a3fc0', noise=2); s.fill('mic', '23262b', noise=2)
+    s.badge('7a3fc0')
+    s.save('receptionist_night')
+
+
+def receptionist_tenerife():
+    """Sunburnt, except where the sunglasses were. Hawaiian shirt, straw hat, shorts, and no intention of working."""
+    s = Skin(33)
+    s.person('e58a6a', 'd2664c', 'b8863a', '3f6f9f')
+    s.clothes('1fa7b8', '14808f', 'e9d9ae', 'e58a6a', 6, True, 'e58a6a')
+    for l in ('r_leg', 'l_leg'): s.fill(l, 'e58a6a', SIDES, 5, 6); s.fill(l, '7a4a2a', SIDES, 11, 1)         # shorts and flip-flops
+    s.hair('c99a4a', 2, 6, 7)
+    s.fill('cap', 'e8cf8a', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', 'c2402f', 2)
+    for box, side, x, y in (('body', 'front', 0, 3), ('body', 'front', 5, 5), ('body', 'front', 1, 8), ('body', 'back', 1, 1), ('body', 'back', 4, 5),
+                            ('body', 'back', 0, 8), ('r_arm', 'right', 0, 1), ('l_arm', 'left', 1, 2), ('r_arm', 'front', 1, 2), ('l_arm', 'front', 0, 1)):
+        s.art(box, side, x, y, ['.p.', 'pyp', '.p.'], {'p': 'ff7fa8', 'y': 'ffe45a'})                       # hibiscus
+    s.spectacles('17181c', '2b2e34')
+    s.badge('ff7fa8')
+    s.save('receptionist_tenerife')
+
+
+def receptionist_kerst():
+    """A Santa hat and the ugliest jumper in the building: nobody told them the party is over."""
+    s = Skin(34)
+    s.person('f0c8a8', 'e08a78', '7a3f1f', '3f7f4f')
+    s.rect('head', 'front', 0, 7, 2, 1, 'e8a08c', 3); s.rect('head', 'front', 6, 7, 2, 1, 'e8a08c', 3)     # glühwein
+    s.clothes('b5202c', '861520', '22402f', '2a1d16')
+    s.hair('7a3f1f', 3, 7, 9)
+    s.fill('cap', 'c8202c', ('front', 'right', 'left', 'back', 'top')); s.fill('cap', 'f6f6f4', SIDES, 2, 1)
+    s.fill('lamp', 'ffffff')                                                                             # pompom
+    for side in ('front', 'back'):
+        s.art('body', side, 0, 1, ['w.w.w.w.', '........', '...yy...', '...gg...', '..gggg..', '..rggy..', '.gggggg.', '.gygrgg.', '...bb...', '.w.w.w.w'],
+              {'w': 'f4f4f0', 'y': 'ffd84a', 'g': '2f9a4a', 'r': 'ff6a6a', 'b': '6b4426'})
+    for a in ('r_arm', 'l_arm'): s.fill(a, 'f4f4f0', SIDES, 4, 1); s.fill(a, '2f9a4a', SIDES, 5, 1); s.fill(a, 'f4f4f0', SIDES, 6, 1); s.fill(a, 'f0c8a8', SIDES, 11, 1)
+    s.badge('2f9a4a')
+    s.save('receptionist_kerst')
+
+
+# ── portraits: the face of a look as a menu icon ──
+
+def portrait(look):
+    """16x16, drawn from the front of the skin's own boxes, plus the small item model files that show it."""
+    skin = Image.open(os.path.join(OUT, look + '.png'))
+    im = Image.new('RGBA', (16, 16))
+    def put(box, x, y):
+        u, v, w, h, d = BOXES[box]
+        part = skin.crop((u + d, v + d, u + d + w, v + d + h)); im.alpha_composite(part, (x, y))
+    for box in ('body', 'coat'): im.alpha_composite(skin.crop(tuple(a + b for a, b in zip(Skin.face(box, 'front')[:2] * 2, (0, 0, 8, 4)))), (4, 12))
+    for box, x in (('r_arm', 1), ('r_sleeve', 1), ('l_arm', 12), ('l_sleeve', 12)):
+        fx, fy, _, _ = Skin.face(box, 'front'); im.alpha_composite(skin.crop((fx, fy, fx + 3, fy + 3)), (x, 13))
+    put('head', 4, 2); put('hair', 4, 2); put('nose', 7, 9); put('beard', 5, 10); put('cap', 3, 1); put('lamp', 6, 0); put('glasses', 3, 6)
+    base = os.path.join(OUT, '../../..')
+    for path, text in (('items/portrait', '{\n  "model": {\n    "type": "minecraft:model",\n    "model": "hospimc:item/portrait/%s"\n  }\n}\n'),
+                       ('models/item/portrait', '{\n  "parent": "minecraft:item/generated",\n  "textures": {\n    "layer0": "hospimc:item/portrait/%s"\n  }\n}\n')):
+        os.makedirs(os.path.join(base, path), exist_ok=True)
+        with open(os.path.join(base, path, look + '.json'), 'w') as f: f.write(text % look)
+    os.makedirs(os.path.join(base, 'textures/item/portrait'), exist_ok=True)
+    im.save(os.path.join(base, 'textures/item/portrait', look + '.png'))
+
+
 # ── hired helpers on a call (helper/HelperType) ──
 
 def co_assistent():
@@ -302,3 +404,5 @@ if __name__ == '__main__':
     co_assistent(); verpleegkundige(); ambulancier()
     spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
     receptionist('receptionist', False); receptionist('receptionist_patrick', True)
+    receptionist_retired(); receptionist_student(); receptionist_night(); receptionist_tenerife(); receptionist_kerst()
+    for look in ('', '_patrick', '_retired', '_student', '_night', '_tenerife', '_kerst'): portrait('receptionist' + look)   # Receptionist.Look

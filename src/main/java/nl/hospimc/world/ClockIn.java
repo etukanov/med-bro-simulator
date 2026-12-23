@@ -21,7 +21,7 @@ import java.util.UUID;
 /**
  * The prikklok: the first time each in-game day a member walks into their own hospital, they clock in.
  * Clocking in is what wakes up the Helipad: once per in-game day, the first clock-in at a hospital with a
- * Helipad brings in a Supply Crate (into the desk storage). No one at work, no helicopter.
+ * Helipad brings in a Common Supply Crate, sometimes a Rare one (into the desk storage). No one at work, no helicopter.
  */
 public final class ClockIn {
     private static final Codec<Map<UUID, Long>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG);
@@ -39,6 +39,9 @@ public final class ClockIn {
             "Someone took your favourite stethoscope again.",
             "Badge works on the third try. As always.",
             "Overtime is not paid. Overtime is character building.");
+
+    /** Chance that a delivered crate is a Rare one instead of a Common one. */
+    private static final float RARE_CRATE_CHANCE = 0.10f;
 
     private ClockIn() {}
 
@@ -75,12 +78,19 @@ public final class ClockIn {
         heli = new HashMap<>(heli);
         heli.put(owner, day);
         ow.setAttached(HELIPAD, Map.copyOf(heli));
-        Rooms.deliver(owner, new ItemStack(nl.hospimc.registry.ModBlocks.SUPPLY_CRATE, heliLevel >= 2 ? 2 : 1));
+        int rare = 0;
+        for (int i = 0; i < (heliLevel >= 2 ? 2 : 1); i++) {
+            boolean lucky = p.getRandom().nextFloat() < RARE_CRATE_CHANCE;
+            if (lucky) rare++;
+            Rooms.deliver(owner, new ItemStack(lucky ? nl.hospimc.registry.ModBlocks.RARE_SUPPLY_CRATE : nl.hospimc.registry.ModBlocks.SUPPLY_CRATE));
+        }
         if (heliLevel >= 3) nl.hospimc.career.Career.give(p, new ItemStack(nl.hospimc.registry.ModItems.ADRENALINE, 1));
         p.playSound(SoundEvents.FIREWORK_ROCKET_LAUNCH, 1f, 0.6f);
         p.sendSystemMessage(Component.literal("🚁 The helicopter saw someone actually show up for work and dropped today's Supply Crate" + (heliLevel >= 2 ? "s" : "")
                 + " in the desk storage." + (heliLevel >= 3 ? " The pilot also tossed you an adrenaline shot. \"For the commute.\"" : ""))
                 .withStyle(ChatFormatting.GOLD));
+        if (rare > 0) p.sendSystemMessage(Component.literal(rare == 1 ? "✨ " + (heliLevel >= 2 ? "One of them" : "It") + " is a Rare crate. The pilot grabbed the wrong pallet."
+                : "✨ Both are Rare crates. Someone at the depot is getting fired.").withStyle(ChatFormatting.AQUA));
     }
 
     private static Map<UUID, Long> get(ServerLevel ow, AttachmentType<Map<UUID, Long>> type) {

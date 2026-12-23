@@ -24,6 +24,7 @@ import nl.hospimc.menu.StudyMenu;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Claims;
+import nl.hospimc.world.Receptionist;
 import nl.hospimc.world.Hospital;
 import nl.hospimc.world.HospitalSettings;
 import nl.hospimc.world.Kas;
@@ -230,7 +231,7 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
-        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab);
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
@@ -238,6 +239,7 @@ public final class Dossier {
             case "invites" -> invitesPage(p, s);
             case "settings" -> settingsPage(p, s);
             case "kas" -> kasPage(p, s);
+            case "receptionist" -> receptionistPage(p, s);
             default -> s.tab.startsWith("member:") ? memberPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
@@ -424,6 +426,17 @@ public final class Dossier {
                 p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.WelcomeMenu(id, inv, s.hospital), Component.literal("Welcome message")));
                 return;
             }
+            case "receptionlook" -> {
+                Receptionist.Look look = Receptionist.Look.byName(arg);
+                if (look != null) HospitalSettings.setReceptionistLook(p, s.hospital, look);
+            }
+            case "receptionname" -> {
+                String why = s.hospital == null ? "You don't work in a hospital." : HospitalSettings.blocker(p, s.hospital);
+                if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                String now = Receptionist.nameNow(p.level().getServer(), s.hospital);
+                p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.ReceptionistNameMenu(id, inv, s.hospital, now), Component.literal("Receptionist's name")));
+                return;
+            }
             case "handover" -> {
                 UUID who = uuid(arg);
                 if (who != null) nl.hospimc.command.HospitalCommand.askHandOver(p, who, Claims.playerName(who), () -> refresh(p, s));
@@ -493,7 +506,7 @@ public final class Dossier {
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital")),
                 new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")),
                 new PanelData.Tab("tab:kas", Component.literal("💶 Kas"), s.tab.equals("kas")),
-                new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings")));
+                new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings") || s.tab.equals("receptionist")));
     }
 
     private static Component title() {
@@ -1120,11 +1133,46 @@ public final class Dossier {
         if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));
         tip.add(Component.empty());
         tip.add(why == null ? t("▶ Click to change the text", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
-        tiles.add(new PanelData.Tile(tiles.size() % 3, tiles.size() / 3, stack(Items.OAK_SIGN), t("Welcome message"),
+        tiles.add(new PanelData.Tile(tiles.size() % 4, tiles.size() / 4, stack(Items.OAK_SIGN), t("Welcome message"),
                 t(welcome.isEmpty() ? "Greet your visitors, or don't." : "“" + welcome + "”"), t(welcome.isEmpty() ? "○ None" : "● On"),
                 welcome.isEmpty() ? GRAY : GREEN, !welcome.isEmpty(), false, why == null ? "!welcome" : "", tip));
+        String name = Receptionist.nameNow(p.level().getServer(), owner);
+        Receptionist.Look look = Receptionist.lookNow(p.level().getServer(), owner);
+        tiles.add(new PanelData.Tile(tiles.size() % 4, tiles.size() / 4, portrait(look == null ? Receptionist.Look.CLASSIC : look), t("Receptionist"),
+                t(name.isEmpty() ? "Who sits at the desk?" : name), t("▶ Name and look"), YELLOW, false, false, why == null ? "tab:receptionist" : "",
+                List.of(t("Receptionist", ChatFormatting.AQUA), t("Pick a name and a look for whoever runs the desk.", ChatFormatting.GRAY), Component.empty(),
+                        why == null ? t("▶ Click to choose", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
         return new PanelData("settings", hospitalTitle(owner), t("⚙ House rules of " + Hospital.name(owner), ChatFormatting.AQUA),
-                t(why == null ? "Click a setting to change it. Everyone who works here gets told." : why), 3, 58, tabs(s), tiles, List.of(), List.of(), false);
+                t(why == null ? "Click a setting to change it. Everyone who works here gets told." : why), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
+    /** The receptionist's name and looks, behind their tile in the settings. */
+    private static PanelData receptionistPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null || HospitalSettings.blocker(p, owner) != null) return settingsPage(p, s.withTab("settings"));
+        String name = Receptionist.nameNow(p.level().getServer(), owner);
+        Receptionist.Look now = Receptionist.lookNow(p.level().getServer(), owner);
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        tiles.add(new PanelData.Tile(0, 0, stack(Items.NAME_TAG), t("Name"), t(name.isEmpty() ? "Their own" : name), t("▶ Change"), YELLOW, false, false, "!receptionname",
+                List.of(t("Name", ChatFormatting.AQUA), t("Up to " + HospitalSettings.NAME_MAX + " characters. Leave it empty and they use their own.", ChatFormatting.GRAY),
+                        Component.empty(), t("▶ Click to type a name", ChatFormatting.YELLOW))));
+        for (Receptionist.Look l : Receptionist.Look.values()) {
+            boolean on = l == now;
+            tiles.add(new PanelData.Tile(tiles.size() % 4, tiles.size() / 4, portrait(l), t(l.displayName), t(l.joke), t(on ? "● At the desk" : "○ Available"),
+                    on ? GREEN : GRAY, on, false, on ? "" : "receptionlook:" + l.name(),
+                    List.of(t(l.displayName, ChatFormatting.AQUA), t(l.joke, ChatFormatting.GRAY), Component.empty(),
+                            on ? t("✔ At the desk now", ChatFormatting.GREEN) : t("▶ Click to pick this look", ChatFormatting.YELLOW))));
+        }
+        return new PanelData("receptionist", hospitalTitle(owner), t("💁 Who runs your desk?", ChatFormatting.AQUA),
+                t("Changes right away. They keep the job, whatever you pick."), 4, 66, tabs(s), tiles, List.of(),
+                List.of(new PanelData.Button("tab:settings", t("◀ Back"), true, List.of())), false);
+    }
+
+    /** Their face as an icon (painted by tools/staff_looks.py). */
+    private static ItemStack portrait(Receptionist.Look look) {
+        ItemStack icon = stack(Items.PAPER);
+        icon.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("portrait/" + look.texture));
+        return icon;
     }
 
     private static void switchTile(List<PanelData.Tile> tiles, UUID owner, String why, HospitalSettings.Switch sw, Item icon, String question, String on, String off, String... explain) {
@@ -1134,7 +1182,7 @@ public final class Dossier {
         for (String line : explain) tip.add(t(line, ChatFormatting.GRAY));
         tip.add(Component.empty());
         tip.add(why == null ? t("▶ Click to change to: " + (now ? off : on).substring(2), ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED));
-        tiles.add(new PanelData.Tile(tiles.size() % 3, tiles.size() / 3, stack(icon), t(sw.displayName), t(question), t(now ? on : off),
+        tiles.add(new PanelData.Tile(tiles.size() % 4, tiles.size() / 4, stack(icon), t(sw.displayName), t(question), t(now ? on : off),
                 now ? GREEN : GRAY, now, false, why == null ? "setting:" + sw.name() : "", tip));
     }
 

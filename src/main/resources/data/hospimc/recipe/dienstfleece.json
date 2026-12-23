@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "hospimc:medical_fabric",
+    "D": "minecraft:diamond",
+    "P": "hospimc:patient_file"
+  },
+  "pattern": [
+    "F F",
+    "DPD",
+    "FFF"
+  ],
+  "result": {
+    "id": "hospimc:dienstfleece"
+  }
+}

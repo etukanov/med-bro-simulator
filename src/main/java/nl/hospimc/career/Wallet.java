@@ -8,8 +8,8 @@ import net.minecraft.server.level.ServerPlayer;
  * The euro (€) wallet. XP is your progress (it is banked at the Study Desk and never spent);
  * euros are what you spend, at the pharmacy and the billing counter.
  *
- * You earn euros by handing things in at the Facturation department: mostly Mutualiteit klevertjes
- * (zombies drop them, because of course the patient never brings one) and spare ores.
+ * You earn euros by handing things in in: mostly Mutualiteit klevertjes (zombies drop them, because of course
+ * the patient never brings one), to the receptionist or at the Facturation department, and spare ores at Facturation only.
  * Huisartsen and specialists bill an "ereloonsupplement" on top of every trade-in.
  */
 public final class Wallet {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "hospimc:medical_fabric",
+    "I": "minecraft:iron_ingot",
+    "S": "hospimc:sterile_steel"
+  },
+  "pattern": [
+    "FFF",
+    "ISI",
+    "F F"
+  ],
+  "result": {
+    "id": "hospimc:wachtbroek"
+  }
+}

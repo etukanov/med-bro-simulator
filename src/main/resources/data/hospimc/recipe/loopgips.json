@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "hospimc:bandage",
+    "F": "hospimc:medical_fabric",
+    "S": "hospimc:sterile_steel"
+  },
+  "pattern": [
+    "B B",
+    "FSF"
+  ],
+  "result": {
+    "id": "hospimc:loopgips"
+  }
+}

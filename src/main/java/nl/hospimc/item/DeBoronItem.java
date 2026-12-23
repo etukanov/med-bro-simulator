@@ -39,6 +39,10 @@ public class DeBoronItem extends Item {
     /** 8s: about 1.5 damage per second, far below the Legendary class weapons, because you throw it on top of your own weapon. */
     private static final int COOLDOWN = 160;
 
+    private static final GearText TEXT = GearText.of("anyone", "Medical Physiology, 1,300 pages. Nobody returns it to the library.",
+            GearText.rightClick(COOLDOWN, "throw it, 12 damage. Enemies within 3 blocks get Nausea for 5s, Slowness II for 2s and Weakness I for 3s"),
+            "Never used up: you know it by heart by now");
+
     public DeBoronItem(Properties props) {
         super(props);
     }
@@ -81,9 +85,6 @@ public class DeBoronItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(GearTier.of(this).line());
-        out.accept(Component.literal("Medical Physiology, 1,300 pages. Heavy. Very rare: nobody returns it to the library.").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY));
-        out.accept(Component.literal("Right-click: throw it (12 damage + information overload within 3 blocks: nausea, slowness, weakness)").withStyle(ChatFormatting.GRAY));
-        out.accept(Component.literal("Stays in your inventory: you know it by heart by now (8s cooldown)").withStyle(ChatFormatting.AQUA));
+        TEXT.append(stack, out);
     }
 }

@@ -35,6 +35,7 @@ WELL = (52, 122, 66); WELLd = (34, 86, 46); MUD = (104, 72, 44); MUDd = (78, 53,
 SOCK = (222, 186, 150); SOCKd = (196, 156, 120); FOAM = (236, 226, 204); FOAMd = (206, 192, 164); BLUE = (62, 104, 176)
 PAD = (206, 214, 226); PADd = (166, 176, 194); HI = (240, 240, 244); SUIT = (244, 246, 248); SUITd = (208, 214, 222)
 TAPE = (70, 140, 214); VISOR = (150, 196, 214)
+NAVY = (44, 58, 92); NAVYd = (30, 40, 66); POCKET = (62, 78, 118); BELT = (74, 52, 36); DECT = (110, 214, 130); SOLE = (58, 60, 68)
 
 
 # Neusmasker: covers mouth and chin, the nose stays proudly outside.
@@ -73,6 +74,38 @@ def stockings(face, x, y):
 def stockings_waist(face, x, y):
     if face in ('top', 'bottom') or y < 9: return None
     return WHITE if y == 9 else noise(SOCK, .02)
+
+
+# Wachtbroek: navy cargo trousers with thigh pockets, a pen and the DECT on the belt.
+def duty_legs(face, x, y):
+    if face == 'top': return None
+    if face == 'bottom': return NAVYd
+    if face in ('right', 'left') and 4 <= y <= 7:
+        if y == 4: return NAVYd
+        if (x, y) == (1, 5): return HI
+        return POCKET if x in (1, 2) else NAVYd
+    if face == 'front' and y == 6: return POCKET
+    if y == 11: return NAVYd
+    return noise(NAVY, .06)
+
+
+def duty_waist(face, x, y):
+    if face in ('top', 'bottom') or y < 8: return None
+    if y == 8: return GREY if face == 'front' and x in (3, 4) else BELT
+    if face == 'front' and x == 6: return DECT if y == 9 else BELT
+    return noise(NAVY, .06)
+
+
+# Loopgips: a plaster walking cast up to the knee, blue straps, signatures and a rubber sole.
+def cast(face, x, y):
+    if face == 'top': return None
+    if face == 'bottom': return SOLE
+    if y < 5: return None
+    if y == 11: return SOLE
+    if y in (6, 9): return BLUE
+    if (face, x, y) in {('front', 1, 7), ('front', 2, 8), ('right', 2, 7), ('left', 1, 8)}: return RED
+    if (face, x, y) in {('right', 1, 8), ('left', 2, 7), ('back', 2, 8)}: return WELL
+    return noise(WHITE, .03)
 
 
 def hip_legs(face, x, y):
@@ -116,6 +149,8 @@ WORN = {
     'steunkousen': ([], [(LEG, stockings), (BODY, stockings_waist)]),
     'heupbeschermer': ([], [(LEG, hip_legs), (BODY, hip_waist)]),
     'covid_suit': ([(BODY, suit_body), (ARM, suit_arm)], []),
+    'wachtbroek': ([], [(LEG, duty_legs), (BODY, duty_waist)]),
+    'loopgips': ([(LEG, cast)], []),
 }
 for name, layers in WORN.items():
     for folder, parts in zip(('humanoid', 'humanoid_leggings'), layers):
@@ -124,7 +159,7 @@ for name, layers in WORN.items():
         im.save(f'{A}/entity/equipment/{folder}/{name}.png')
 
 PAL = {'m': MASK, 'M': MASKd, 'w': WHITE, 'g': GREY, 'e': WELL, 'E': WELLd, 'u': MUD, 'U': MUDd, 'r': RED, 's': SOCK, 'S': SOCKd,
-       'f': FOAM, 'F': FOAMd, 'b': BLUE, 'p': PAD, 'P': PADd, 'c': SUIT, 'C': SUITd, 't': TAPE, 'y': (232, 190, 40)}
+       'f': FOAM, 'F': FOAMd, 'b': BLUE, 'p': PAD, 'P': PADd, 'c': SUIT, 'C': SUITd, 't': TAPE, 'n': NAVY, 'N': NAVYd, 'k': POCKET, 'B': BELT, 'd': DECT, 'o': SOLE, 'y': (232, 190, 40)}
 ICONS = {
 'neusmasker': """
 ................
@@ -192,6 +227,40 @@ w..MMMMMMMMMM..w
 ...ssss..ssss...
 ...SSSS..SSSS...
 ...ssss..ssss...
+................
+................""",
+'wachtbroek': """
+................
+...BBBBggBBBB...
+...nnnnNNnndn...
+...nnnnNNnndn...
+...nnnnNNnnnn...
+...nnnnNNnnnn...
+..NNNnn..nnNNN..
+..kwkNn..nNkkk..
+..kkkNn..nNkkk..
+..NNNnn..nnNNN..
+...nnnn..nnnn...
+...nnnn..nnnn...
+...nnnn..nnnn...
+...NNNN..NNNN...
+................
+................""",
+'loopgips': """
+................
+................
+..wwww....wwww..
+..wwww....wwww..
+..bbbb....bbbb..
+..wrww....wwew..
+..wwew....wrww..
+..wwww....wwww..
+..bbbb....bbbb..
+..wwwww...wwwww.
+..wrwwww..wwewww
+..wwwwww..wwwwww
+..oooooo..oooooo
+...oooo....oooo.
 ................
 ................""",
 'heupbeschermer': """
