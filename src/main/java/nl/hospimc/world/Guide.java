@@ -119,8 +119,7 @@ public final class Guide {
             chapter = GuidePages.PATH;
         } else if (xp && !hasKey) {
             now = key == ModItems.WHITE_COAT ? "Craft a White Coat." : "Find a " + itemName(key) + ".";
-            chapter = key == ModItems.WHITE_COAT ? GuidePages.GEAR : key == ModItems.TRAINING_POSITION ? GuidePages.PATH
-                    : key == ModItems.RIZIV_NUMBER ? GuidePages.CLASS : GuidePages.END;
+            chapter = key == ModItems.WHITE_COAT ? GuidePages.GEAR : GuidePages.TREASURE;
         } else if (xp) {
             now = "Finish your PhD. Beware of Reviewer 2.";
             chapter = GuidePages.END;

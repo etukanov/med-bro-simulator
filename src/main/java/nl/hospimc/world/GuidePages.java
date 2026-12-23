@@ -22,16 +22,17 @@ final class GuidePages {
     static final int GROW = 28;
     static final int BIG = 30;
     static final int END = 34;
-    static final int LOOT = 37;
-    static final int RANKS = 42;
-    static final int CLASSES = 45;
-    static final int ITEMS = 50;
-    static final int RECIPES = 51;
-    static final int ROOMS = 54;
-    static final int TIERS = 57;
-    static final int HELPERS = 59;
-    static final int WORLD = 61;
-    static final int COMMANDS = 63;
+    static final int TREASURE = 37;
+    static final int LOOT = 45;
+    static final int RANKS = 50;
+    static final int CLASSES = 53;
+    static final int ITEMS = 58;
+    static final int RECIPES = 59;
+    static final int ROOMS = 62;
+    static final int TIERS = 65;
+    static final int HELPERS = 67;
+    static final int WORLD = 69;
+    static final int COMMANDS = 71;
 
     static final Entry[] STEPS = {
             new Entry("What is this?", START),
@@ -49,6 +50,7 @@ final class GuidePages {
     };
 
     static final Entry[] LOOK_IT_UP = {
+            new Entry("Where to find it", TREASURE),
             new Entry("Loot and XP", LOOT),
             new Entry("All ranks", RANKS),
             new Entry("The five classes", CLASSES),
@@ -66,7 +68,7 @@ final class GuidePages {
             {"The short version", "You are a doctor in training.\n\n1. Loot medical stuff\n2. Bring it home **alive**\n3. Study it for **XP**\n4. Beat your **examiner**\n5. Repeat, become Professor"},
             {"The one rule", "What you carry is **gone when you die**. Loot only counts once it's home.\n\nSo: full pockets? Go home. Greed is the main cause of death in this hospital."},
             {"Two menus", "**Y**: you. Class tree, sub-specialty, settings.\n**U**: your hospital.\n**M**: the big map.\n\nPage 1 of this book always knows your next step. Reopen it when you're lost."},
-            {"1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[37|What is it worth?]]"},
+            {"1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[45|What is it worth?]]"},
             {"1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, put your loot in the top rows and close it. Done: that's **career XP**.\n\nXP is never spent."},
             {"2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\nEat first. Bring a weapon."},
             {"2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."},
@@ -79,15 +81,15 @@ final class GuidePages {
             {"5. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."},
             {"5. Get out", "Now carry the loot **home**. Ambulance chasers hunt you, and if you die it stays on the ground.\n\nStep into your hospital: you're paid.\nGot a **Casusverslag**? Study it: 40 XP."},
             {"6. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."},
-            {"6. The paper", "A **Training Position** comes from:\n\n- good structures\n- supply crates\n- rare **★** monsters\n- Oranje and Rood bosses\n- Facturation: €240 + 4 Patient Files"},
-            {"7. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale. Look in:\n\n- ancient and end cities, bastions, mansions, strongholds, trial chambers\n- supply crates\n- rare **★** monsters\n- Rood bosses"},
-            {"7. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[45|Compare them]]"},
+            {"6. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[37|Where to find it]]"},
+            {"7. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[37|Where to find it]]"},
+            {"7. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[53|Compare them]]"},
             {"7. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk, choose well."},
             {"8. Open it", "**Tier 5** only. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."},
-            {"8. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[51|Recipes]]"},
-            {"8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[54|All rooms]]"},
+            {"8. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[59|Recipes]]"},
+            {"8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[62|All rooms]]"},
             {"9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nBuy **Facturation** first: hand in ores and **klevertjes** (from zombies) for euros."},
-            {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: enchant your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[57|Next tiers]]"},
+            {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: enchant your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[65|Next tiers]]"},
             {"10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."},
             {"10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. There's no ride back.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."},
             {"10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."},
@@ -95,6 +97,14 @@ final class GuidePages {
             {"11. Tier 6 and 7", "**9000 XP**: Staflid or Praktijkhouder. Start a **Fellowship**: a second sub-specialty.\n\n**16000 XP**: Diensthoofd or Kringvoorzitter. Your hospital may become a **Netwerk**."},
             {"11. The PhD", "Start it at your Study Desk, from tier 4.\n\nWrite **3 papers**, survive **Reviewer 2**, then beat a jury of three.\n\nYou earn less meanwhile. You get **Dr.** and +2 hearts."},
             {"11. Professor", "**30000 XP**, a **PhD** and your own **Boron & Boulpaep**.\n\nThat book is very rare. Best odds: bosses who throw it at you, on Oranje calls and up."},
+            {"Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."},
+            {"Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n\nOr buy it at **Facturation**: €240 + 4 Patient Files."},
+            {"RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nHard chest: 12%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard chests and **★** monsters. Good luck."},
+            {"Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nHard chest: 1%\nAny monster: 1 in 2000. Someone has to be lucky.\n\nNever sold, never crafted."},
+            {"Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."},
+            {"Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."},
+            {"Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"},
+            {"Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"},
             {"Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"},
             {"Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."},
             {"Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."},
