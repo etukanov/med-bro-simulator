@@ -51,6 +51,10 @@ public class Config {
 
     /** Every in-game night, delirious patients attack occupied bases. */
     public boolean nightShiftEnabled = true;
+    /** Chance (0-100) that a night is a wachtdienst for one random player. 0 turns it off. */
+    public double wachtdienstChancePercent = 20;
+    /** A new world's first nights never have a wachtdienst, so everyone can settle in. */
+    public int wachtdienstFreeNights = 7;
     /** Seconds between chances for a villager near each player to fall ill. 0 turns patients off. */
     public int patientIntervalSeconds = 90;
 

@@ -443,7 +443,7 @@ Patient sometimes drops its Patient Gown (wearable, leather level).
 
 ## Wachtdienst
 
-Some nights (40% chance) one random online player has **wachtdienst** (is on call) until dawn; chat says who.
+Some nights (20% chance, and never in a world's first 7 nights) one random online player has **wachtdienst** (is on call) until dawn; chat says who.
 
 * **No sleep.** The doctor on wachtdienst can't use a bed. Because they stay awake, the night can't be skipped
   by sleeping either (with the default rule that everyone must sleep): the rest of the server stays up with them.
@@ -457,7 +457,8 @@ Some nights (40% chance) one random online player has **wachtdienst** (is on cal
   dying pays +75 XP, 2 coffees and a Patient File.
 
 Unlike the night shift (waves at everyone's base), the wachtdienst follows one player wherever they are, so
-teammates can come and help. Operators: `/medbro admin wachtdienst start|end`.
+teammates can come and help. Operators: `/medbro admin wachtdienst start|end`
+(this also works in the first week). Config: `wachtdienstChancePercent` (20, 0 turns it off) and `wachtdienstFreeNights` (7).
 
 ## Day length
 
