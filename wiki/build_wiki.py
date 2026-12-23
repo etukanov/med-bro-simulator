@@ -47,6 +47,7 @@ def block_faces(i):
 icons, cubes = {}, {}
 for i in items:
     p = os.path.join(TEX, 'item', i + '.png')
+    if i.endswith(('_stairs', '_slab')) and i in blocks: icons[i] = F.icon(os.path.join(TEX, 'block', i.rsplit('_', 1)[0] + '.png')); continue
     if os.path.exists(p): icons[i] = F.icon(p)
     elif i in blocks:
         s, t = block_faces(i)
@@ -59,6 +60,7 @@ for i in items:
 recipes = {}
 for f in sorted(glob.glob(os.path.join(RES, 'data/hospimc/recipe/*.json'))):
     d = json.load(open(f, encoding='utf-8'))
+    if d['type'] == 'minecraft:stonecutting': continue   # the crafting recipe is enough
     recipes.setdefault(d['result']['id'].split(':')[1], []).append(d)
 
 def ing(ident):

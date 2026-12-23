@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "hospimc:gray_linoleum"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "hospimc:gray_linoleum_slab",
+    "count": 6
+  }
+}
