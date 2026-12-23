@@ -32,6 +32,7 @@ public class HospiMC implements ModInitializer {
         ((nl.hospimc.mixin.RangedAttributeAccessor) net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH.value()).hospimc$setMaxValue(10_000);
         ModEffects.init();
         ModBlocks.init();
+        nl.hospimc.block.BenchSeat.init();
         ModItems.init();
         nl.hospimc.world.Bijscholing.init();
         nl.hospimc.gear.Gear.init();   // before Doctors: Bob sleutelhanger must get the first say on a death

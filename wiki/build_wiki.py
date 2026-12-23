@@ -11,6 +11,8 @@ import html, json, glob, os, re, sys
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figures as F
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import room_furniture as furniture
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -45,7 +47,12 @@ def block_faces(i):
     return None, None
 
 icons, cubes = {}, {}
+drawn = {n for n in furniture.PIECES if n in items} | {'paaz_couch'}   # blocks with a real shape: a picture of the model
 for i in items:
+    if i in drawn:
+        couch = i == 'paaz_couch'
+        icons[i] = cubes[i] = F.uri(furniture.draw(('item/' if couch else 'block/') + i, 96, (30, 45) if couch else (30, 225), .42 if couch else .6))
+        continue
     p = os.path.join(TEX, 'item', i + '.png')
     if i.endswith(('_stairs', '_slab')) and i in blocks: icons[i] = F.icon(os.path.join(TEX, 'block', i.rsplit('_', 1)[0] + '.png')); continue
     if os.path.exists(p): icons[i] = F.icon(p)
@@ -276,7 +283,10 @@ if os.path.exists(MC + '/witch/witch.png'): mobs.append(figcard(F.witch(MC + '/w
 if os.path.exists(MC + '/spider/spider.png'): mobs.append(figcard(F.face(MC + '/spider/spider.png', (40, 12, 48, 20)), 'Lab Spider', 'spider with a red cross'))
 mobs.append(figcard(F.humanoid(EQ, 'patient_gown', skin=(96,140,70,255)), 'Delirious Patient', 'zombie in a patient gown'))
 mobs_html = '<div class="figs">' + ''.join(mobs) + '</div>'
-def cube(i): s, t = cubes[i]; return f'<div class="cube"><i style="background-image:url({t})"></i><i style="background-image:url({s})"></i><i style="background-image:url({s})"></i></div>'
+def cube(i):
+    if i in drawn: return f'<img src="{cubes[i]}" alt="" style="width:96px;height:96px">'
+    s, t = cubes[i]
+    return f'<div class="cube"><i style="background-image:url({t})"></i><i style="background-image:url({s})"></i><i style="background-image:url({s})"></i></div>'
 room_html = '<div class="figs">' + ''.join(f'<a class="fig blk" href="#item-{i}">{cube(i)}<figcaption><b>{esc(items[i])}</b></figcaption></a>' for i in sorted(cubes, key=lambda i: items[i])) + '</div>'
 hero_figs = ''.join(f'<img src="{fig(F.humanoid(EQ, n))}" alt="{esc(s)}" title="{esc(s)}">' for n, _, s in [SETS[1], SETS[2], CLASS_SETS[0], CLASS_SETS[1], CLASS_SETS[3], CLASS_SETS[4]])
 

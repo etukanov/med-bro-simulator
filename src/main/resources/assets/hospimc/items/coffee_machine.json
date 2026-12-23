@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "hospimc:block/coffee_machine"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "hospimc:block/coffee_machine"
+ }
 }

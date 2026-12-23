@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/waiting_bench"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/waiting_bench"
+  },
+  "facing=east": {
+   "model": "hospimc:block/waiting_bench",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/waiting_bench",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/waiting_bench",
+   "y": 270
   }
+ }
 }

@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.career.Career;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Claims;
@@ -39,9 +40,9 @@ import java.util.UUID;
  * hospital's tier, rooms and levels stay saved (they belong to the owner, not the block). Placing the packed
  * desk again reopens the same hospital at the new spot.
  */
-public class HospitalCoreBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
-    public HospitalCoreBlock(Properties props) {
-        super(props);
+public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.world.level.block.EntityBlock {
+    public HospitalCoreBlock(Properties props, VoxelShape shape) {
+        super(props, shape);
     }
 
     @Override
