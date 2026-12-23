@@ -59,7 +59,8 @@ public final class Weapons {
     // ── Geneeskunde-aspirant: still studying for the admission exam ──
     public static class ExamPencil extends MedicalWeapon {
         public ExamPencil(Properties props) {
-            super(props, fromTier(0), "anyone", null, "cram session: speed I for 8s", 600);
+            super(props, fromTier(0), "anyone", 600, "HB only. Colour inside the circles.",
+                    rightClick(600, "cram session, Speed I for 8s"));
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 160, 0));
@@ -71,7 +72,8 @@ public final class Weapons {
     // ── Geneeskunde student: first clinical skills lab ──
     public static class ReflexHammer extends MedicalWeapon {
         public ReflexHammer(Properties props) {
-            super(props, fromTier(1), "Geneeskunde student or higher", "extra knockback, chance of slowness", null, 0);
+            super(props, fromTier(1), "Geneeskunde student or higher", 0, "Aim for the knee. The rest is assault.",
+                    hit("extra knockback, 30% chance of Slowness I for 2s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             Vec3 d = target.position().subtract(attacker.position()).normalize();
@@ -83,7 +85,9 @@ public final class Weapons {
     // ── Stagiair: on the wards ──
     public static class Stethoscope extends MedicalWeapon {
         public Stethoscope(Properties props) {
-            super(props, fromTier(2), "Stagiair or higher", null, "auscultate: players and hostile mobs within 20 blocks glow for 10s", 600);
+            super(props, fromTier(2), "Stagiair or higher", 600, "Always cold. That's not a defect.",
+                    rightClick(600, "players and hostile mobs within 20 blocks glow for 10s, and you hear how much ♥ the players have"),
+                    "Right-click a sick villager: diagnose it");
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             List<ServerPlayer> found = level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(20),
@@ -111,7 +115,9 @@ public final class Weapons {
     // ── Co-assistent: drawing blood and giving injections ──
     public static class Syringe extends MedicalWeapon {
         public Syringe(Properties props) {
-            super(props, fromTier(3), "Co-assistent or higher", "poisons", "inject yourself (+4 ♥) or a teammate (+6 ♥)", 200);
+            super(props, fromTier(3), "Co-assistent or higher", 200, "Third attempt. The vein is fine, it's you.",
+                    hit("Poison II for 3s"),
+                    rightClick(200, "+4 ♥ for you, or +6 ♥ for the teammate you click"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1), attacker);
@@ -139,8 +145,9 @@ public final class Weapons {
     // ── ASO (and both specialists) ───────────────────────────────────────
     public static class SutureNeedle extends MedicalWeapon {
         public SutureNeedle(Properties props) {
-            super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_RADIOLOGIE),
-                    "ASO or Specialist", "stitches the target up (slowness + weakness)", "stitch yourself: +6 ♥ and absorption", 400);
+            super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_RADIOLOGIE), "ASO or Specialist", 400, "One more stitch. Famous last words.",
+                    hit("Slowness II + Weakness I for 2.5s"),
+                    rightClick(400, "stitch yourself, +6 ♥ and Absorption II for 20s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1), attacker);
@@ -326,8 +333,9 @@ public final class Weapons {
     // ── HAIO (and Huisarts) ──────────────────────────────────────────────
     public static class BloodPressureCuff extends MedicalWeapon {
         public BloodPressureCuff(Properties props) {
-            super(props, EnumSet.of(Rank.HAIO, Rank.HUISARTS), "HAIO or Huisarts",
-                    "constricts (strong slowness)", "check your blood pressure: cures poison, bleeding and slowness", 300);
+            super(props, EnumSet.of(Rank.HAIO, Rank.HUISARTS), "HAIO or Huisarts", 300, "Relax your arm. No, relax. RELAX.",
+                    hit("Slowness III for 2s"),
+                    rightClick(300, "+2 ♥ for you, stops Poison, Bleeding, Slowness and Wither"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2), attacker);
@@ -371,8 +379,8 @@ public final class Weapons {
     // ── ANIOS ────────────────────────────────────────────────────────────
     public static class Pager extends MedicalWeapon {
         public Pager(Properties props) {
-            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", null,
-                    "night shift: 15s speed II, strength I and haste II, then 10s burnout", 1200);
+            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", 1200, "It only rings when you sit down.",
+                    rightClick(1200, "night shift, Speed II + Strength I + Haste II for 15s, then Weakness II + Slowness I for 10s"));
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 300, 1));
@@ -388,7 +396,7 @@ public final class Weapons {
     // ── Geneeskunde student: the cheap early-game stick ──
     public static class TongueDepressor extends MedicalWeapon {
         public TongueDepressor(Properties props) {
-            super(props, fromTier(1), "Geneeskunde student or higher", "say aah: fast jabs", null, 0);
+            super(props, fromTier(1), "Geneeskunde student or higher", 0, "Say aah.");
         }
     }
 

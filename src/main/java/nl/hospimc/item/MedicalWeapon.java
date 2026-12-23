@@ -28,7 +28,6 @@ public abstract class MedicalWeapon extends Item {
     private final Set<Rank> allowed;
     private final String requirement;
     private final GearText text;
-    private final boolean hasAbility;
     private final int abilityCooldown;
 
     /**
@@ -36,23 +35,11 @@ public abstract class MedicalWeapon extends Item {
      * effects: the lines that say what it does, made with the helpers in {@link GearText}.
      */
     protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, int abilityCooldownTicks, String joke, String... effects) {
-        this(props, allowed, requirement, abilityCooldownTicks > 0, abilityCooldownTicks, GearText.of(requirement, joke, effects));
-    }
-
-    /** Short form: at most one on-hit effect and one right-click ability (null for none), no joke. */
-    protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, String hitText, String abilityText, int abilityCooldownTicks) {
-        this(props, allowed, requirement, abilityText != null, abilityCooldownTicks, new GearText(java.util.stream.Stream.of(
-                hitText == null ? null : GearText.hit(hitText),
-                abilityText == null ? null : GearText.rightClick(abilityCooldownTicks, abilityText)).filter(java.util.Objects::nonNull).toList(), requirement, null));
-    }
-
-    private MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, boolean hasAbility, int abilityCooldownTicks, GearText text) {
         super(props);
         this.allowed = allowed;
         this.requirement = requirement;
-        this.hasAbility = hasAbility;
         this.abilityCooldown = abilityCooldownTicks;
-        this.text = text;
+        this.text = GearText.of(requirement, joke, effects);
     }
 
     public boolean canUse(ServerPlayer p) {
@@ -103,7 +90,7 @@ public abstract class MedicalWeapon extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!hasAbility) return InteractionResult.PASS;
+        if (abilityCooldown == 0) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             if (!canUse(sp)) {
