@@ -27,17 +27,32 @@ import java.util.function.Consumer;
 public abstract class MedicalWeapon extends Item {
     private final Set<Rank> allowed;
     private final String requirement;
-    private final String hitText;
-    private final String abilityText;
+    private final GearText text;
+    private final boolean hasAbility;
     private final int abilityCooldown;
 
+    /**
+     * requirement: who can use it ("Chirurg", "Stagiair or higher"). abilityCooldownTicks: 0 when right-click does nothing.
+     * effects: the lines that say what it does, made with the helpers in {@link GearText}.
+     */
+    protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, int abilityCooldownTicks, String joke, String... effects) {
+        this(props, allowed, requirement, abilityCooldownTicks > 0, abilityCooldownTicks, GearText.of(requirement, joke, effects));
+    }
+
+    /** Short form: at most one on-hit effect and one right-click ability (null for none), no joke. */
     protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, String hitText, String abilityText, int abilityCooldownTicks) {
+        this(props, allowed, requirement, abilityText != null, abilityCooldownTicks, new GearText(java.util.stream.Stream.of(
+                hitText == null ? null : GearText.hit(hitText),
+                abilityText == null ? null : GearText.rightClick(abilityCooldownTicks, abilityText)).filter(java.util.Objects::nonNull).toList(), requirement, null));
+    }
+
+    private MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, boolean hasAbility, int abilityCooldownTicks, GearText text) {
         super(props);
         this.allowed = allowed;
         this.requirement = requirement;
-        this.hitText = hitText;
-        this.abilityText = abilityText;
+        this.hasAbility = hasAbility;
         this.abilityCooldown = abilityCooldownTicks;
+        this.text = text;
     }
 
     public boolean canUse(ServerPlayer p) {
@@ -88,7 +103,7 @@ public abstract class MedicalWeapon extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (abilityText == null) return InteractionResult.PASS;
+        if (!hasAbility) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             if (!canUse(sp)) {
@@ -116,10 +131,6 @@ public abstract class MedicalWeapon extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(GearTier.of(this).line());
-        out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
-        if (hitText != null) out.accept(Component.literal((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText).withStyle(ChatFormatting.GRAY));
-        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
-        GearTier.durabilityLine(stack, out);
+        text.append(stack, out);
     }
 }

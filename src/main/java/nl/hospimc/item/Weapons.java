@@ -24,9 +24,19 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
+import static nl.hospimc.item.GearText.*;
+
 /** The class instruments. Each one is a melee weapon with an on-hit effect and/or a right-click ability. */
 public final class Weapons {
     private Weapons() {}
+
+    // Description lines shared by the weapons of one class
+    /** Radioloog: see {@link ClassKit#fluoroscopy}. */
+    private static final String FLUOROSCOPY = sneakRightClick(600, "fluoroscopy, enemies within 40 blocks glow through walls for 10s");
+    /** Huisarts: see {@link ClassKit#switchStance}. */
+    private static final String SWITCH_STANCE = sneakRightClick(0, "switch between melee and ranged");
+    /** Chirurg: see {@link ClassKit#surgicalCrit}. */
+    private static String precisionCut(int damage) { return "Precision cut: +" + damage + " damage (25% of hits, always on a jump crit)"; }
 
     public static Set<Rank> fromTier(int tier) {
         EnumSet<Rank> s = EnumSet.noneOf(Rank.class);
@@ -147,8 +157,9 @@ public final class Weapons {
     // ── Specialist Interne Geneeskunde ───────────────────────────────────
     public static class Defibrillator extends MedicalWeapon {
         public Defibrillator(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist",
-                    "electric spark, life-steal: heals you 2 HP", "shock: 7 damage to enemies within 5 blocks, teammates +6 ♥", 300);
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 300, "Everybody clear! You too, student.",
+                    hit("+1 ♥ for you"),
+                    rightClick(300, "7 damage and a shove to enemies within 5 blocks, +6 ♥ for you and your teammates"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + 1, target.getZ(), 12, 0.3, 0.5, 0.3, 0.1);
@@ -173,9 +184,9 @@ public final class Weapons {
     /** Internist ultimate: a bag of O-negative. Every hit drains the target; right-click shares it with the team. */
     public static class TransfusionBag extends MedicalWeapon {
         public TransfusionBag(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist (ultimate)",
-                    "life-steal: heals you 3 HP",
-                    "transfusion: drain 4 HP from every enemy within 6 blocks into you; you and teammates get Regeneration II + Strength I for 8s", 400);
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 400, "O-negative. Fits everyone, and nobody asks whose it was.",
+                    hit("+1.5 ♥ for you"),
+                    rightClick(400, "4 damage to enemies within 6 blocks, +2 ♥ for you per enemy (up to 8 ♥). You and your teammates get Regeneration II + Strength I for 8s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.drain(level, attacker, target, 3f);
@@ -202,9 +213,10 @@ public final class Weapons {
     /** Anesthesist tank weapon: a steel oxygen cylinder swung like a club, which taunts everyone nearby. */
     public static class OxygenTank extends MedicalWeapon {
         public OxygenTank(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist",
-                    "heavy knockback; a fully charged hit gives Slowness II + Weakness I for 3s",
-                    "code blue: enemies within 8 blocks are taunted (mobs attack you, players glow 6s + Slowness I 3s); you get Resistance I + Absorption I for 6s", 500);
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", 500, "Keep away from open flames. And from heads.",
+                    hit("extra knockback"),
+                    chargedHit("Slowness II + Weakness I for 3s"),
+                    rightClick(500, "mobs within 8 blocks attack you, enemy players glow for 6s and get Slowness I for 3s. You get Resistance I + Absorption I for 6s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             Vec3 d = target.position().subtract(attacker.position()).normalize();
@@ -232,9 +244,9 @@ public final class Weapons {
     /** Anesthesist: the laryngoscope, a steel club with a light on the end. */
     public static class Laryngoscope extends MedicalWeapon {
         public Laryngoscope(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist",
-                    "a fully charged hit gives Slowness I + Weakness I and nausea for 3s",
-                    "intubate: the enemy you look at (within 4 blocks) can't move or fight back for 2s", 300);
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", 300, "Open wide. No, wider.",
+                    chargedHit("Slowness I + Weakness I + Nausea for 3s"),
+                    rightClick(300, "intubate the enemy you look at (4 blocks), Slowness VI + Weakness IV for 2s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (!ClassKit.heavy(attacker)) return;
@@ -260,9 +272,10 @@ public final class Weapons {
     /** Anesthesist ultimate: the propofol pump. "Count back from ten..." */
     public static class PropofolPump extends MedicalWeapon {
         public PropofolPump(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist (ultimate)",
-                    "every hit slows; a fully charged hit gives Slowness IV + Weakness II + darkness for 3s",
-                    "induction: every enemy within 6 blocks gets Slowness III + Weakness II for 5s, and mobs forget you", 500);
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", 500, "Count back from ten...",
+                    hit("Slowness I for 1.5s"),
+                    chargedHit("Slowness IV + Weakness II + Darkness for 3s"),
+                    rightClick(500, "Slowness III + Weakness II for 5s to enemies within 6 blocks, and mobs forget about you"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (ClassKit.heavy(attacker)) {
@@ -288,8 +301,10 @@ public final class Weapons {
     // ── Specialist Heelkunde ─────────────────────────────────────────────
     public static class Scalpel extends MedicalWeapon {
         public Scalpel(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", "stacking bleeding (up to II); precision cuts: +4 damage",
-                    "throw it: 6 damage + bleeding, and it comes straight back to your hand", 80);
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 80, "The sharp side goes towards the patient.",
+                    hit("Bleeding for 4s, stacks up to II"),
+                    precisionCut(4),
+                    rightClick(80, "throw it, 6 damage + Bleeding I for 4s. It comes straight back"));
         }
         public static final String TAG = "hospimc_scalpel";
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
@@ -331,8 +346,10 @@ public final class Weapons {
     // ── Huisarts ─────────────────────────────────────────────────────────
     public static class DoctorsBag extends MedicalWeapon {
         public DoctorsBag(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", "Sneak + right-click: switch melee / ranged stance",
-                    "melee stance: house call, 6s Speed III and invisibility. Ranged stance: throw a pill (5 damage)", 400);
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 400, "Weighs nine kilos. Eight of those are expired samples.",
+                    melee(400, "house call, Speed III + Invisibility for 6s"),
+                    ranged(15, "throw a pill, 5 damage"),
+                    SWITCH_STANCE);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
@@ -378,7 +395,9 @@ public final class Weapons {
     // ── Specialist Heelkunde: heavy, slow, breaks shields ──
     public static class BoneSaw extends MedicalWeapon {
         public BoneSaw(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", "huge damage, disables shields for 5s, stacking bleeding (up to II); precision cuts: +6 damage", null, 0);
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 0, "Orthopaedics calls this one the gentle option.",
+                    hit("Bleeding for 3s, stacks up to II. Disables shields for 5s"),
+                    precisionCut(6));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 60, 2);
@@ -392,8 +411,8 @@ public final class Weapons {
         public static final String TAG = "hospimc_rx";
 
         public PrescriptionPad(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", null,
-                    "throw a prescription: enemies take 2 damage and get weakness + slowness II (8s, players 3s), teammates a little speed", 30);
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 30, "Nobody can read it. The pharmacist just guesses.",
+                    rightClick(30, "throw a prescription, 2 damage, Slowness II + Weakness I for 8s (players 3s). Teammates get Speed I for 5s"));
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball rx =
@@ -425,9 +444,11 @@ public final class Weapons {
     // ── Huisarts ultimate: the prescription pen, a netherite stiletto ──
     public static class PrescriptionPen extends MedicalWeapon {
         public PrescriptionPen(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts (ultimate)",
-                    "+3 damage from behind; lifesteal: heals you 1 HP per hit (2 HP from behind). Sneak + right-click: switch melee / ranged stance",
-                    "melee stance: sign a sick note, +4 ♥ and Speed I for 5s. Ranged stance: throw the pen like a dart (8 damage + 1 HP lifesteal, 0.75s)", 300);
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 300, "Mightier than the scalpel. Stolen from a drug rep.",
+                    hit("+0.5 ♥ for you. From behind: +3 damage, and +1 ♥ instead"),
+                    melee(300, "sign a sick note, +4 ♥ and Speed I for 5s"),
+                    ranged(15, "throw the pen, 8 damage and +0.5 ♥ for you"),
+                    SWITCH_STANCE);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             Vec3 look = target.getViewVector(1f);
@@ -459,8 +480,9 @@ public final class Weapons {
 
     public static class AmputationSaw extends MedicalWeapon {
         public AmputationSaw(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg (ultimate)",
-                    "massive damage, disables shields for 5s, stacking bleeding (up to III); precision cuts: +8 damage", null, 0);
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 0, "Straight from 1860. So is the bedside manner.",
+                    hit("Bleeding for 4s, stacks up to III. Disables shields for 5s"),
+                    precisionCut(8));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 80, 3);
@@ -472,8 +494,10 @@ public final class Weapons {
     // ── Specialist Interne Geneeskunde ultimate: the MRI magnet (tank) ──
     public static class MriMagnet extends MedicalWeapon {
         public MriMagnet(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog (ultimate)", "heavy hits, slowness. Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "gradient pulse: a beam that pierces every enemy in a line (15 damage) and yanks them towards you", 30);
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 30, "Any metal on you? We'll find out.",
+                    hit("Slowness I for 1.5s"),
+                    rightClick(30, "beam through every enemy in a line (40 blocks), 15 damage, and pulls them to you"),
+                    FLUOROSCOPY);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 0), attacker);
@@ -493,8 +517,9 @@ public final class Weapons {
     /** Radioloog: a portable X-ray gun. The beam goes through people, which is exactly what X-rays are for. */
     public static class XrayGun extends MedicalWeapon {
         public XrayGun(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "X-ray beam: pierces every enemy in a line within 32 blocks, 7 damage each", 20);
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 20, "It goes straight through people. That's the whole idea.",
+                    rightClick(20, "beam through every enemy in a line (32 blocks), 7 damage"),
+                    FLUOROSCOPY);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
@@ -531,8 +556,10 @@ public final class Weapons {
     /** Rare. The skin stapler: "we'll close with staples, it's quicker". */
     public static class SkinStapler extends MedicalWeapon {
         public SkinStapler(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", "bleeding I; precision cuts: +3 damage",
-                    "staple burst: fire 3 staples (2 damage each)", 40);
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 40, "We'll close with staples. It's quicker.",
+                    hit("Bleeding I for 3s"),
+                    precisionCut(3),
+                    rightClick(40, "fire 3 staples, 2 damage each"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 60, 1);
@@ -548,8 +575,10 @@ public final class Weapons {
     /** Epic. The diathermy pen: why stop the bleeding when you can set it on fire. */
     public static class CauteryPen extends MedicalWeapon {
         public CauteryPen(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", "sets the target on fire for 3s; precision cuts: +4 damage",
-                    "cauterise yourself: stops your bleeding and infection, +2 ♥", 300);
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 300, "Smells like barbecue. Nobody mentions it.",
+                    hit("Fire for 3s"),
+                    precisionCut(4),
+                    rightClick(300, "+2 ♥ for you, stops your Bleeding and Infection"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.igniteForSeconds(3f);
@@ -570,8 +599,9 @@ public final class Weapons {
     /** Rare. The glucometer: every hit is a finger prick. */
     public static class Glucometer extends MedicalWeapon {
         public Glucometer(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", "finger prick, life-steal: heals you 1 HP",
-                    "hypo! eat a sugar cube: +4 ♥ and a bit of food", 400);
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 400, "Just a little prick.",
+                    hit("+0.5 ♥ for you"),
+                    rightClick(400, "eat a sugar cube, +4 ♥ and a bit of food"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.drain(level, attacker, target, 1f);
@@ -588,8 +618,9 @@ public final class Weapons {
     /** Epic. The gastroscope, used as a whip. "Scopie van boven of van onder?" */
     public static class Endoscope extends MedicalWeapon {
         public Endoscope(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", "life-steal: heals you 2 HP",
-                    "scope: pull the enemy you look at (10 blocks) to you, 4 damage and you drain 4 HP", 200);
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 200, "Scopie van boven of van onder?",
+                    hit("+1 ♥ for you"),
+                    rightClick(200, "pull the enemy you look at (10 blocks) to you, 4 damage, +2 ♥ for you"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.drain(level, attacker, target, 2f);
@@ -614,8 +645,9 @@ public final class Weapons {
     /** Rare. The bag-valve mask. Squeeze. */
     public static class AmbuBag extends MedicalWeapon {
         public AmbuBag(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", "a fully charged hit gives Slowness I for 2s",
-                    "bag them: blows back every enemy in front of you (4 blocks) and weakens them for 3s", 240);
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", 240, "Squeeze. Release. Stop hitting people with it.",
+                    chargedHit("Slowness I for 2s"),
+                    rightClick(240, "blow back every enemy in front of you (4 blocks), Weakness I for 3s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (ClassKit.heavy(attacker)) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), attacker);
@@ -635,8 +667,9 @@ public final class Weapons {
     /** Epic. A cylinder of nitrous oxide. Everybody's laughing, nobody's fighting. */
     public static class NitrousTank extends MedicalWeapon {
         public NitrousTank(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", "a fully charged hit gives Weakness I + nausea for 3s",
-                    "laughing gas: every enemy within 5 blocks gets Slowness II + Weakness I for 4s", 400);
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", 400, "Everybody's laughing, nobody's fighting.",
+                    chargedHit("Weakness I + Nausea for 3s"),
+                    rightClick(400, "Slowness II + Weakness I for 4s to enemies within 5 blocks"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (!ClassKit.heavy(attacker)) return;
@@ -659,8 +692,9 @@ public final class Weapons {
     /** Rare. The contrast injector: shoots a blob of contrast, and suddenly the target shows up nicely. */
     public static class ContrastInjector extends MedicalWeapon {
         public ContrastInjector(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "shoot contrast: 5 damage and the target glows for 5s (0.75s)", 15);
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 15, "You'll feel warm, as if you wet yourself. That's normal.",
+                    rightClick(15, "shoot contrast, 5 damage, and the target glows for 5s"),
+                    FLUOROSCOPY);
         }
         @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), shooter);
@@ -676,8 +710,9 @@ public final class Weapons {
     /** Epic. The ultrasound probe: a short cone of sound waves ("even koud gelletje"). */
     public static class UltrasoundProbe extends MedicalWeapon {
         public UltrasoundProbe(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "ultrasound wave: every enemy in front of you within 7 blocks takes 5 damage and slows for 2s (1s)", 20);
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 20, "Even koud gelletje.",
+                    rightClick(20, "hit every enemy in front of you (7 blocks), 5 damage + Slowness I for 2s"),
+                    FLUOROSCOPY);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
@@ -696,8 +731,9 @@ public final class Weapons {
     /** Epic. The PACS mouse: scroll, scroll, scroll... click. A long-range sniper beam. */
     public static class PacsMouse extends MedicalWeapon {
         public PacsMouse(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", "Sneak + right-click: fluoroscopy (enemies within 40 blocks glow through walls for 10s, 30s)",
-                    "double-click: a 48-block beam that pierces every enemy in a line, 9 damage each, and marks them (glow 5s) (1.5s)", 30);
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 30, "Scroll, scroll, scroll... click. Clinical correlation advised.",
+                    rightClick(30, "beam through every enemy in a line (48 blocks), 9 damage, and they glow for 5s"),
+                    FLUOROSCOPY);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
@@ -713,8 +749,11 @@ public final class Weapons {
     /** Rare. The rectal thermometer. Nobody wants to be hit by it. Nobody. */
     public static class RectalThermometer extends MedicalWeapon {
         public RectalThermometer(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", "20% chance of nausea for 3s (you know where it's been). Sneak + right-click: switch melee / ranged stance",
-                    "melee stance: fever check, enemies within 4 blocks catch fire for 3s (15s). Ranged stance: throw it (4 damage, 1s)", 300);
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 300, "You don't want to know where it's been.",
+                    hit("20% chance of Nausea for 3s"),
+                    melee(300, "fever check, Fire for 3s to enemies within 4 blocks"),
+                    ranged(20, "throw it, 4 damage"),
+                    SWITCH_STANCE);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (level.getRandom().nextFloat() < 0.2f) target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 60, 0), attacker);
@@ -738,8 +777,10 @@ public final class Weapons {
     /** Epic. The coffee thermos from the house-call bag. "De koffie staat al klaar, dokter." */
     public static class CoffeeThermos extends MedicalWeapon {
         public CoffeeThermos(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", "Sneak + right-click: switch melee / ranged stance",
-                    "melee stance: drink up, +4 ♥ and shake off slowness, weakness and mining fatigue (20s). Ranged stance: throw hot coffee (5 damage + 2s fire, 1s)", 400);
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 400, "De koffie staat al klaar, dokter.",
+                    melee(400, "+4 ♥ for you, stops Slowness, Weakness and Mining Fatigue"),
+                    ranged(20, "throw hot coffee, 5 damage + Fire for 2s"),
+                    SWITCH_STANCE);
         }
         @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { target.igniteForSeconds(2f); }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {

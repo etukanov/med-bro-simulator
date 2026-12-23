@@ -123,13 +123,13 @@ public final class ArmorSets {
 
     /** The full set p wears right now, or null. */
     public static Worn worn(ServerPlayer p) {
-        if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Chirurg set", "+6 hearts, bleeding hits");
-        if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Consultant set", "+3 hearts, no poison/bleed");
-        if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 hearts, Strength I");
-        if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+2 hearts, no slow/weakness");
-        if (wearsAll(p, radiology())) return new Worn(ModItems.LEAD_APRON, "Lead apron set", "+6 hearts, X-ray +1 damage");
+        if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Surgeon set", "+6 ♥, bleeding hits");
+        if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Medicine consultant set", "+3 ♥, no poison/bleed");
+        if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 ♥, Strength I");
+        if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+2 ♥, no slow/weakness");
+        if (wearsAll(p, radiology())) return new Worn(ModItems.LEAD_APRON, "Lead apron set", "+6 ♥, X-ray +1 damage");
         if (wearsAll(p, scrubs())) return new Worn(ModItems.SCRUB_TOP, "Scrubs set", "XP items fly to you");
-        if (wearsCoatSet(p)) return new Worn(ModItems.WHITE_COAT, "White coat set", "+10% study XP");
+        if (wearsCoatSet(p)) return new Worn(ModItems.WHITE_COAT, "White Coat set", "+10% study XP");
         return null;
     }
 

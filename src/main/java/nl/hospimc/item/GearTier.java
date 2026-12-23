@@ -65,19 +65,17 @@ public enum GearTier {
         };
     }
 
-    /** "Durability 480 / 1000, repair with Sterile Steel (anvil)", for gear that can break. Unbreakable gear gets vanilla's own line. */
+    /** "Durability 480 / 1000" and "Repair on an anvil with Sterile Steel", for gear that can break. Unbreakable gear gets vanilla's own line. */
     public static void durabilityLine(ItemStack stack, Consumer<Component> out) {
         if (!stack.isDamageableItem()) return;
-        MutableComponent line = Component.literal("Durability " + (stack.getMaxDamage() - stack.getDamageValue()) + " / " + stack.getMaxDamage());
+        out.accept(Component.literal("Durability " + (stack.getMaxDamage() - stack.getDamageValue()) + " / " + stack.getMaxDamage()).withStyle(ChatFormatting.GRAY));
         var repair = stack.get(DataComponents.REPAIRABLE);
-        if (repair != null && repair.items().size() > 0) {
-            line.append(", repair with ");
-            int shown = Math.min(3, repair.items().size());
-            for (int i = 0; i < shown; i++) {
-                if (i > 0) line.append(" / ");
-                line.append(new ItemStack(repair.items().get(i)).getItemName());
-            }
-            line.append(" (anvil)");
+        if (repair == null || repair.items().size() == 0) return;
+        MutableComponent line = Component.literal("Repair on an anvil with ");
+        int shown = Math.min(3, repair.items().size());
+        for (int i = 0; i < shown; i++) {
+            if (i > 0) line.append(" / ");
+            line.append(new ItemStack(repair.items().get(i)).getItemName());
         }
         out.accept(line.withStyle(ChatFormatting.GRAY));
     }
