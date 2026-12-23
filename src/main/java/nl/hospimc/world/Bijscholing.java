@@ -143,6 +143,7 @@ public final class Bijscholing {
         if (!Wallet.spend(p, c.euros(next))) return false;
         if (!p.isCreative()) p.giveExperienceLevels(-c.xpLevels(next));
         EnchantmentHelper.updateEnchantments(stack, m -> m.set(c.holder(p), next));
+        Advancements.grant(p, "bijscholing");
         p.level().playSound(null, p.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1f, 1f);
         p.sendOverlayMessage(Component.literal("🎓 Certificate of attendance: ").append(stack.getHoverName()).append(" now has ")
                 .append(Enchantment.getFullname(c.holder(p), next)).withStyle(ChatFormatting.GREEN));

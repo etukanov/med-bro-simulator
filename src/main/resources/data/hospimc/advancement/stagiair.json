@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:student",
+  "display": {
+    "icon": {
+      "id": "hospimc:tongue_depressor"
+    },
+    "title": "Stand There, Touch Nothing",
+    "description": "Become a Stagiair"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

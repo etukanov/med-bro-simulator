@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "hospimc:mug_rugzak"
+    },
+    "title": "I Could Have Walked",
+    "description": "Ride along with the MUG or the helicopter"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

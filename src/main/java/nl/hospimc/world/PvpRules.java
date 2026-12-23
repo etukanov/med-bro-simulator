@@ -66,7 +66,10 @@ public final class PvpRules {
                     BORON_HIT.set(false);
                 }
                 nl.hospimc.item.DeBoronItem.overload(victim);
-                if (source.getEntity() instanceof ServerPlayer thrower) nl.hospimc.item.DeBoronItem.overloadAround(bl, thrower, victim);
+                if (source.getEntity() instanceof ServerPlayer thrower) {
+                    nl.hospimc.item.DeBoronItem.overloadAround(bl, thrower, victim);
+                    if (victim != thrower) Advancements.grant(thrower, "boron_hit");
+                }
                 if (victim instanceof ServerPlayer vp) vp.sendOverlayMessage(Component.literal("📕 Hit by Boron & Boulpaep (4th edition). Information overload!").withStyle(ChatFormatting.DARK_RED));
                 bl.playSound(null, victim.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1.5f, 0.7f);
                 return false;
@@ -168,7 +171,7 @@ public final class PvpRules {
                 p.sendSystemMessage(Component.literal("━━━ Welcome to Med-bro Simulator ━━━").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
                 p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Any tier can join a hospital: ask its owner for an invite. From tier 5 (specialist or huisarts) you can open your own praktijk at a Reception Desk.").withStyle(ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal("Gather resources in the world (chests, mobs, patients, supply crates) and study them at a Study Desk (book + planks) for XP.").withStyle(ChatFormatting.GRAY));
-                p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Read the Med-bro Simulator Encyclopedia in your inventory (lost it? /medbro guide).").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Not sure what to do? Open the Med-bro Survival Guide in your inventory: page 1 is always your next step (lost it? /medbro guide).").withStyle(ChatFormatting.GRAY));
             }
             Career.applyStats(p);
         });
@@ -207,6 +210,7 @@ public final class PvpRules {
     /** Killing another doctor: you take their patient files (worth XP) and sometimes their registration. */
     private static void onPlayerKill(ServerLevel level, ServerPlayer killer, ServerPlayer victim) {
         Career.set(killer, Career.get(killer).addKill());
+        Advancements.grant(killer, "rival_down");
         if (Claims.isInOwnClaim(victim) && !Claims.isMember(killer, Claims.ownedBy(victim.getUUID()))) Rooms.raid(level, victim, killer);
         Rank vr = Career.rank(victim);
         Block.popResource(level, victim.blockPosition(), new ItemStack(ModItems.PATIENT_FILE, 1 + vr.tier));

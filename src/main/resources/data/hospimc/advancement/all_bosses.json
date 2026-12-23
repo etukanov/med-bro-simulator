@@ -1,0 +1,40 @@
+{
+  "parent": "hospimc:first_boss",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": "Exit Interview",
+    "description": "Help take down all nine mini-bosses of the normal calls",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "hypochondriac": {
+      "trigger": "minecraft:impossible"
+    },
+    "drunk_student": {
+      "trigger": "minecraft:impossible"
+    },
+    "chief_resident": {
+      "trigger": "minecraft:impossible"
+    },
+    "angry_mother": {
+      "trigger": "minecraft:impossible"
+    },
+    "godelieve": {
+      "trigger": "minecraft:impossible"
+    },
+    "pharma_rep": {
+      "trigger": "minecraft:impossible"
+    },
+    "medical_director": {
+      "trigger": "minecraft:impossible"
+    },
+    "boulpaep": {
+      "trigger": "minecraft:impossible"
+    },
+    "boron": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "hospimc:regionaal",
+  "display": {
+    "icon": {
+      "id": "hospimc:billing_counter"
+    },
+    "title": "Nobody Knows Who's in Charge",
+    "description": "Work in a Ziekenhuisnetwerk",
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
