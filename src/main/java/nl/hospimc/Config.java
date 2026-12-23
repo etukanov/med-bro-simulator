@@ -11,9 +11,10 @@ import java.nio.file.Path;
 
 /** Server settings, stored in config/hospimc.json. Edit and restart the server to apply. */
 public class Config {
-    /** Minutes between supply drops. 0 turns supply drops off. */
-    public int supplyDropIntervalMinutes = 10;
-    /** How many crates fall per drop. */
+    /** How often structures hold a supply crate, times the normal chance. 0 turns them off, 2 doubles them. */
+    public double structureCrateMultiplier = 1;
+
+    /** How many crates an operator's /medbro admin drop scatters. */
     public int supplyDropCount = 3;
     /** Crates land between these distances (in blocks) from world spawn. */
     public int supplyDropMinRadius = 150;

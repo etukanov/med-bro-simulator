@@ -6,7 +6,7 @@ while you and your friends build a hospital that keeps getting bigger.
 
 ## Start here
 
-1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP.
+1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP. Look for glowing **supply crates** (Common, Rare or Legendary) hidden in structures: the harder the structure, the better the crate.
 2. **Bring it home alive.** Whatever you carry is lost when you die, so it only counts once you get back.
 3. **Study it** at a **Study Desk** (1 Book over 5 Planks, table shape). The items turn into career XP.
 4. **Pass your exam.** With enough XP, a boss fight at the Study Desk promotes you to the next class.
