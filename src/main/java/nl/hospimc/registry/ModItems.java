@@ -61,18 +61,17 @@ public final class ModItems {
             new Item.Properties().stacksTo(4).rarity(Rarity.EPIC));
 
     // ── Instruments (class weapons), in career order ──
-    // Below tier 5 each has a trick (item/Tricks). Trick included, none does more damage per second than the tier-5 Rare weapons.
-    public static final Item EXAM_PENCIL = weapon("exam_pencil", Weapons.ExamPencil::new, ToolMaterial.WOOD, 2f, -2.4f, Rarity.COMMON);
-    public static final Item REFLEX_HAMMER = weapon("reflex_hammer", Weapons.ReflexHammer::new, ToolMaterial.STONE, 2.5f, -2.8f, Rarity.COMMON);
-    public static final Item STETHOSCOPE = weapon("stethoscope", Weapons.Stethoscope::new, ToolMaterial.IRON, 1f, -2.5f, Rarity.UNCOMMON);
-    public static final Item SYRINGE = weapon("syringe", Weapons.Syringe::new, ToolMaterial.IRON, 0.5f, -2.5f, Rarity.UNCOMMON);
-    public static final Item SUTURE_NEEDLE = weapon("suture_needle", Weapons.SutureNeedle::new, ToolMaterial.DIAMOND, 0f, -2.4f, Rarity.RARE);
-    public static final Item BLOOD_PRESSURE_CUFF = weapon("blood_pressure_cuff", Weapons.BloodPressureCuff::new, ToolMaterial.DIAMOND, 0f, -2.6f, Rarity.RARE);
-    public static final Item PAGER = weapon("pager", Weapons.Pager::new, ToolMaterial.DIAMOND, 0f, -2.5f, Rarity.RARE);
+    public static final Item EXAM_PENCIL = weapon("exam_pencil", Weapons.ExamPencil::new, ToolMaterial.WOOD, 1f, -2.0f, Rarity.COMMON);
+    public static final Item REFLEX_HAMMER = weapon("reflex_hammer", Weapons.ReflexHammer::new, ToolMaterial.STONE, 3f, -2.8f, Rarity.COMMON);
+    public static final Item STETHOSCOPE = weapon("stethoscope", Weapons.Stethoscope::new, ToolMaterial.IRON, 1.5f, -2.4f, Rarity.UNCOMMON);
+    public static final Item SYRINGE = weapon("syringe", Weapons.Syringe::new, ToolMaterial.IRON, 1f, -1.8f, Rarity.UNCOMMON);
+    public static final Item SUTURE_NEEDLE = weapon("suture_needle", Weapons.SutureNeedle::new, ToolMaterial.DIAMOND, 2f, -2.3f, Rarity.RARE);
+    public static final Item BLOOD_PRESSURE_CUFF = weapon("blood_pressure_cuff", Weapons.BloodPressureCuff::new, ToolMaterial.DIAMOND, 2.5f, -2.5f, Rarity.RARE);
+    public static final Item PAGER = weapon("pager", Weapons.Pager::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
     public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 6.5f, -2.9f, Rarity.EPIC);
     public static final Item SCALPEL = weapon("scalpel", Weapons.Scalpel::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
-    public static final Item TONGUE_DEPRESSOR = weapon("tongue_depressor", Weapons.TongueDepressor::new, ToolMaterial.WOOD, 1f, -2.0f, Rarity.COMMON);
+    public static final Item TONGUE_DEPRESSOR = weapon("tongue_depressor", Weapons.TongueDepressor::new, ToolMaterial.WOOD, 1.5f, -1.4f, Rarity.COMMON);
     public static final Item BONE_SAW = register("bone_saw", Weapons.BoneSaw::new, breakable(new Item.Properties().sword(ToolMaterial.NETHERITE, 7f, -3.1f), Rarity.EPIC)
             .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f)));
     public static final Item PRESCRIPTION_PAD = weapon("prescription_pad", Weapons.PrescriptionPad::new, ToolMaterial.IRON, 1.5f, -2.4f, Rarity.EPIC);
@@ -92,14 +91,14 @@ public final class ModItems {
     // ── More tier-5 weapons: each final class has 1 Rare, 3 Epic and 1 Legendary ──
     public static final Item SKIN_STAPLER = weapon("skin_stapler", Weapons.SkinStapler::new, ToolMaterial.DIAMOND, 1f, -2.4f, Rarity.RARE);
     public static final Item CAUTERY_PEN = weapon("cautery_pen", Weapons.CauteryPen::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
-    public static final Item GLUCOMETER = weapon("glucometer", Weapons.Glucometer::new, ToolMaterial.DIAMOND, 0.5f, -2.4f, Rarity.RARE);
+    public static final Item GLUCOMETER = weapon("glucometer", Weapons.Glucometer::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
     public static final Item ENDOSCOPE = weapon("endoscope", Weapons.Endoscope::new, ToolMaterial.NETHERITE, 1.5f, -2.6f, Rarity.EPIC);
-    public static final Item AMBU_BAG = weapon("ambu_bag", Weapons.AmbuBag::new, ToolMaterial.DIAMOND, 2f, -2.8f, Rarity.RARE);
+    public static final Item AMBU_BAG = weapon("ambu_bag", Weapons.AmbuBag::new, ToolMaterial.DIAMOND, 4f, -2.8f, Rarity.RARE);
     public static final Item NITROUS_TANK = weapon("nitrous_tank", Weapons.NitrousTank::new, ToolMaterial.NETHERITE, 5.5f, -2.8f, Rarity.EPIC);
-    public static final Item CONTRAST_INJECTOR = weapon("contrast_injector", Weapons.ContrastInjector::new, ToolMaterial.IRON, 0.5f, -2.4f, Rarity.RARE);
+    public static final Item CONTRAST_INJECTOR = weapon("contrast_injector", Weapons.ContrastInjector::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.RARE);
     public static final Item ULTRASOUND_PROBE = weapon("ultrasound_probe", Weapons.UltrasoundProbe::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.EPIC);
     public static final Item PACS_MOUSE = weapon("pacs_mouse", Weapons.PacsMouse::new, ToolMaterial.IRON, 0f, -2.4f, Rarity.EPIC);
-    public static final Item RECTAL_THERMOMETER = weapon("rectal_thermometer", Weapons.RectalThermometer::new, ToolMaterial.DIAMOND, 0f, -2.4f, Rarity.RARE);
+    public static final Item RECTAL_THERMOMETER = weapon("rectal_thermometer", Weapons.RectalThermometer::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
     public static final Item COFFEE_THERMOS = weapon("coffee_thermos", Weapons.CoffeeThermos::new, ToolMaterial.NETHERITE, 4f, -2.8f, Rarity.EPIC);
 
     // ── Armor ──
