@@ -170,7 +170,8 @@ public final class Doctors {
             left.add(e);   // still at the old address after the hospital moved
         }
         left.forEach(Entity::discard);
-        BlockPos spot = Spawning.surfaceNear(level, pos, 1, 2);
+        BlockPos spot = role == Role.SPOEDARTS ? nl.hospimc.block.SpoedbordBlock.besideFront(level, pos) : null;
+        if (spot == null) spot = Spawning.surfaceNear(level, pos, 1, 2);
         if (spot == null) spot = pos.above();
         Mob doc = Spawning.spawn(level, EntityTypes.VILLAGER, spot, role.displayName, 20, TAG);
         if (doc == null) return;
@@ -182,6 +183,12 @@ public final class Doctors {
         doc.setPersistenceRequired();
         doc.setCustomName(Component.literal(role.displayName).withStyle(role.color));
         StaffLook.apply(doc);
+        if (level.getBlockState(pos).getBlock() instanceof nl.hospimc.block.SpoedbordBlock) {   // looks into the room, like the board
+            float yaw = level.getBlockState(pos).getValue(nl.hospimc.block.SpoedbordBlock.FACING).toYRot();
+            doc.setYRot(yaw);
+            doc.setYBodyRot(yaw);
+            doc.setYHeadRot(yaw);
+        }
         level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
         UUID owner = Claims.ownerAt(level, pos);
         Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + "!")).withStyle(ChatFormatting.GREEN);
