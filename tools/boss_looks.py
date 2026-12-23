@@ -669,43 +669,44 @@ def controlearts():
     s.save()
 
 
-def the_author():
-    """He wrote it. All 1,352 pages. The figures too. He wears it now."""
-    s = Boss('the_author', 220)
-    s.person('dcb89c', 'c49a7c', 'f4f4f0', 'e8c23a'); s.art('head', 'front', 1, 5, ['yY..Yy'], {'y': 'ffd23a', 'Y': 'fff6c0'})
-    s.hair('f4f4f0', 1, 8, 10); s.stripes('hair', 'd4d4ce', 2, ('back', 'left', 'right'))
-    for b in ('beard', 'beard_low', 'brows'): s.fill(b, 'f4f4f0', noise=4); s.stripes(b, 'd4d4ce', 2, SIDES)
-    s.rect('beard', 'front', 2, 1, 4, 1, '8a4f44', 0)
-    s.fill('laurel', None)
-    for side in SIDES:
-        _, _, w, _ = s.face('laurel', side)
-        for x in range(w): s.rect('laurel', side, x, x % 2, 1, 2, ('e8c23a', 'ffe680', 'c79a1a')[x % 3], 3)
-    s.clothes('f6f0dc', 'd8cfae', 'c9bd96', '640f0f')
-    s.fill('robe', 'f6f0dc', noise=3)                                                                          # the pages
-    for side in SIDES:
-        _, _, w, _ = s.face('robe', side)
-        for y in range(1, 15, 2):
-            x = 1
-            while x < w - 1:
-                n = s.rnd.choice((1, 2, 3)); s.rect('robe', side, x, y, min(n, w - 1 - x), 1, '9a9488', 3); x += n + 1
-    s.shade('robe', '961e1e', 15); s.art('robe', 'front', 3, 4, ['.rr.b', 'rRRrb', 'rRRbb', '.rRb.', '..r..'], {'r': 'c2352c', 'R': 'e8705a', 'b': '4a7fc0'})
-    s.fill('mantle', '961e1e'); s.shade('mantle', 'e6c85a', 4); s.stripes('mantle', '7a1414', 4); s.shade('mantle', 'e6c85a', 4); s.rect('mantle', 'front', 5, 0, 4, 4, 'f6f0dc', 2)
-    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, '961e1e')
-    for b in ('r_wide', 'l_wide'): s.fill(b, '961e1e'); s.shade(b, 'e6c85a', 7); s.rect(b, 'bottom', 1, 1, 4, 4, 'dcb89c', 3)
-    for b in ('cover_r', 'cover_l'):
-        s.fill(b, '961e1e', noise=4); _, _, w, h = s.face(b, 'back')
-        s.rect(b, 'back', 1, 1, w - 2, 1, 'e6c85a', 3); s.rect(b, 'back', 1, h - 2, w - 2, 1, 'e6c85a', 3); s.rect(b, 'back', 1, 1, 1, h - 2, 'e6c85a', 3); s.rect(b, 'back', w - 2, 1, 1, h - 2, 'e6c85a', 3)
-    for b, rows in (('cover_r', ['yyyy.', 'y...y', 'yyyy.', 'y...y', 'y...y', 'yyyy.']), ('cover_l', ['yyyy.', 'y...y', 'yyyy.', 'y...y', 'y...y', 'yyyy.'])): s.art(b, 'back', 5, 7, rows, {'y': 'ffe680'})
-    for b in ('pages_r', 'pages_l'):
-        s.fill(b, 'f6f0dc', noise=2)
-        for y in range(2, 18, 2): s.rect(b, 'front', 1, y, s.rnd.choice((8, 10, 11)), 1, 'a8a294', 3)
-    s.art('pages_r', 'front', 3, 6, ['.kkkkk.', 'k..r..k', 'k.rrr.k', 'k..r..k', '.kkkkk.'], {'k': '2f4f8a', 'r': 'e0303a'}); s.art('pages_l', 'front', 4, 9, ['r.....', '.r...r', '.r..r.', '..rr..'], {'r': 'e0303a'})
-    s.fill('quill', 'f0ead8'); s.fill('quill', '15171b', SIDES, 11, 3); s.fill('feather', 'f8f8f4', noise=4)
-    for side in ('left', 'right'):
-        for y in range(16): s.rect('feather', side, 2, y, 1, 1, 'c9c9c0', 2)
-        for x, y in ((0, 0), (1, 0), (4, 0), (0, 1), (0, 6), (4, 9), (0, 12), (4, 14), (0, 15), (4, 15), (1, 15)): s.rect('feather', side, x, y, 1, 1, None)
-        s.rect('feather', side, 0, 11, 5, 2, 'c2352c', 4); s.rect('feather', side, 0, 12, 1, 1, None)
-    s.fill('inkpot', '1f2a4a'); s.shade('inkpot', 'e6c85a', 0); s.fill('inkpot', '0a0c14', ('top',))
+def statistician():
+    """Knows exactly how likely you are to pass. p = 0.051 is printed on the back: not significant, so they'll run it again."""
+    s = Boss('statistician', 220)
+    s.person('e2bfa2', 'c89c7e', '9a9488', '3f7a5a', '9a5a4a')
+    s.hair('9a9488', 2, 7, 8); s.stripes('hair', '7d776c', 2, ('back', 'left', 'right')); s.fill('goatee', '9a9488', noise=4)
+    for b, c, hi in (('curve_1', '6ab4e8', 'a8d6f6'), ('curve_2', '3f7fd0', '6aa2e4'), ('curve_3', '2f5fb8', '4f82d4'), ('curve_4', 'd2303a', 'f0606a')):
+        s.fill(b, c, noise=3); s.fill(b, hi, ('top',), noise=3)
+        for side in ('front', 'back'):
+            _, _, w, h = s.face(b, side); s.rect(b, side, 0, 0, w, 1, hi, 2)
+            for x in range(0, w, 2): s.rect(b, side, x, 0, 1, h, hi, 2)                                          # the bars of the histogram
+    s.fill('glasses', None); s.art('glasses', 'front', 0, 0, ['kkkkkkkkk', 'kw.k.kw.k', 'k..k.k..k', 'kkkk.kkkk'], {'k': '1a1a1e', 'w': 'd8f0ff'})
+    for side in ('left', 'right'): s.rect('glasses', side, 0, 0, 1, 4, '1a1a1e', 0)
+    s.clothes('f4f4ee', 'd4d4cc', '5a4a3a', '2a1c12')
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, '6a5a3e'); s.stripes(a, '7d6c4c', 3); s.fill(a, '8a4a2a', ('back',), 4, 4); s.fill(a, 'f4f4ee', SIDES, 11, 1)
+    s.fill('vest', 'f6f2de', noise=3)                                                                          # a scatter plot, knitted
+    s.stripes('vest', 'dcd6bc', 3, SIDES); s.stripes('vest', 'dcd6bc', 3, SIDES, vertical=False)
+    s.art('vest', 'front', 0, 3, ['k......br', 'k....b.r.', 'k.b...rb.', 'k...br...', 'k..br..b.', 'kb.r.b...', 'k.r.b....', 'kkkkkkkkk'], {'k': '2a2a30', 'b': '2f6fd0', 'r': 'e0303a'})
+    s.fill('bow', 'd2303a'); s.art('bow', 'front', 0, 0, ['r.k.r', 'rrkrr', 'r.k.r'], {'r': 'd2303a', 'k': '8a1420'})
+    for x, y in ((1, 0), (3, 0), (1, 2), (3, 2)): s.rect('bow', 'front', x, y, 1, 1, None)
+    for b in ('jacket_r', 'jacket_l'): s.fill(b, '6a5a3e'); s.stripes(b, '7d6c4c', 3); s.shade(b, '54472f', 16)
+    s.art('jacket_l', 'front', 0, 4, ['rgb', 'kkk'], {'r': 'e0303a', 'g': '2f9a4a', 'b': '2f6fd0', 'k': '3a3020'})     # three colours of pen
+    for b in ('printout', 'printout_end'):
+        s.fill(b, 'fbfbf6', noise=2)
+        for side in ('front', 'back'):
+            _, _, w, h = s.face(b, side)
+            for y in range(1, h, 2): s.rect(b, side, 0, y, w, 1, 'dcefdc', 2)
+            for y in range(0, h, 2): s.rect(b, side, 0, y, 1, 1, 'b0b0a8', 0); s.rect(b, side, w - 1, y, 1, 1, 'b0b0a8', 0)
+    s.art('printout', 'back', 1, 2, ['....k.....', '...kkk....', '..kkkkk...', 'kkkkkkkkkk'], {'k': '2f6fd0'})
+    s.rect('printout', 'back', 1, 7, 10, 11, 'fbfbf6', 2)
+    s.art('printout', 'back', 0, 8, ['..kkk......', '..k.k..kkk.', '..kkk......', '..k....kkk.', '..k........', '..rrr.rrr.r', '..r.r.r...r', '..r.r.rrr.r', '..r.r...r.r', 'r.rrr.rrr.r'], {'k': '2a2a30', 'r': 'e0303a'})
+    s.fill('stick', '3a2414')
+    s.fill('die', 'fbfbf8', noise=2)
+    pips = {'front': ((3, 3),), 'back': ((1, 1), (5, 1), (1, 3), (5, 3), (1, 5), (5, 5)), 'right': ((1, 1), (5, 5)), 'left': ((1, 1), (5, 1), (3, 3), (1, 5), (5, 5)),
+            'top': ((1, 1), (3, 3), (5, 5)), 'bottom': ((1, 1), (5, 1), (1, 5), (5, 5))}
+    for side, ps in pips.items():
+        for x, y in ps: s.rect('die', side, x, y, 1, 1, 'e0303a' if side == 'front' else '1a1a1e', 0)
+    s.fill('calculator', '2a2c34', noise=3)
+    s.art('calculator', 'left', 1, 1, ['ggggggg', 'g.kk.kk', 'ggggggg', '.......', 'w.w.w.r', '.......', 'w.w.w.o', '.......', 'w.w.w.o', '.......', 'w.w.w.o'], {'g': 'a8c890', 'k': '2a3a20', '.': '2a2c34', 'w': 'e8e8ec', 'r': 'e0303a', 'o': 'f08a2a'})
     s.save()
 
 
@@ -797,5 +798,5 @@ if __name__ == '__main__':
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
                   private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
-                  accreditation_inspector, chairman, controlearts, the_author,
+                  accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()

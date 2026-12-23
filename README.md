@@ -32,7 +32,7 @@ below in short pages (key words in bold), starting with a clickable table of con
 | 6 | Praktijkhouder (from Huisarts) | 9000 | — | (keeps your class's) | Accreditation Inspector |
 | 7 | Diensthoofd Heelkunde / Anesthesie / Interne / Radiologie | 16000 | — | (keeps your class's) | Chairman of the Board |
 | 7 | Kringvoorzitter (from Praktijkhouder) | 16000 | — | (keeps your class's) | RIZIV Controlearts |
-| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | The Author of the Boron & Boulpaep |
+| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | Professor of Biostatistics |
 
 ### Endgame ranks (tier 6-8)
 
@@ -98,7 +98,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 | Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
 | Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 240 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
 | Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
-| Professor | The Author of the Boron & Boulpaep (wither skeleton) | a robe of pages, a crown and the open book on the back | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Multiple Choice Questions every 25 s (max 5); Speed + Strength at half health; publishes a second edition at 25% (heals 20%, once). 8 minutes, announced to the server |
+| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
 
   **Tuning check** (challenger with the best gear of the tier below; "real" assumes you hit about half the time):
 
@@ -588,7 +588,7 @@ jury attacks one at a time.
 | Accreditation Inspector | Three strips of red tape | Step off the strips | 7 each |
 | Chairman of the Board | A merger: two gold walls close in on you | Walk out between them | 19 |
 | RIZIV Controlearts | A burning beam through the magnifying glass follows you | Keep walking | 12 each, three at most |
-| The Author of the Boron & Boulpaep | Turns the page: one half is hit, then the other | Step over the white line, both times | 17 each |
+| Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times | 17 each |
 | Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 4 each |
 | Promotor | The deadline: a ring closes in on you | Jump over it | 5 |
 | Co-promotor | Takes a flight and lands next to you | Leave the circle | 6.5 |

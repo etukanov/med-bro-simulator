@@ -18,6 +18,8 @@ import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.BossMoves.Missile;
 import nl.hospimc.world.BossMoves.Move;
 
+import org.joml.Vector3f;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,7 +50,7 @@ final class ExamMoves {
             case ACCREDITATION_INSPECTOR -> new RedTape(level, boss);
             case CHAIRMAN -> new Merger(level, boss);
             case CONTROLEARTS -> new Audit(level, boss);
-            case THE_AUTHOR -> new TurnThePage(level, boss);
+            case STATISTICIAN -> new BellCurve(level, boss);
             case REVIEWER_2 -> new Comments(level, boss);
             case PROMOTOR -> new Deadline(level, boss);
             case CO_PROMOTOR -> new LateFlight(level, boss);
@@ -492,63 +494,70 @@ final class ExamMoves {
         }
     }
 
-    /** The Author turns the page: one half of the floor after the other gets the whole book. Step over the fold in time. */
-    private static final class TurnThePage extends Move {
-        static final double RADIUS = 8, HEIGHT = 10;
-        static final int FIRST = 40, NEXT = 28, PAGES = 3, FALL = 6;
-        Vec3 fold, dir;
-        int side, page, until = FIRST;
-        Entity book;
+    /** The statistician takes three samples of you. Each time a normal distribution comes up around the mean, which is you: be an outlier. */
+    private static final class BellCurve extends Move {
+        static final double[] BARS = {0.8, 1.8, 3.4, 4.4, 3.4, 1.8, 0.8};
+        static final double WIDE = BARS.length / 2.0, DEEP = 3;
+        static final int FIRST = 40, NEXT = 32, RISE = 3, STAY = 12, SAMPLES = 3;
+        Vec3 mean, dir;
+        int sample = 1, up = FIRST;
+        final List<Entity> bars = new ArrayList<>();
+        Entity label;
 
-        TurnThePage(ServerLevel l, Mob b) { super(l, b, 14, 9); }
+        BellCurve(ServerLevel l, Mob b) { super(l, b, 14, 9); }
 
         @Override
         boolean begin() {
-            dir = aim(target.position());
-            side = level.getRandom().nextBoolean() ? 1 : -1;
-            fold = onFloor(target.position().add(dir.z * side, 0, -dir.x * side));   // you stand on the first page
             pose(BossLook.Cast.RAISE);
-            warn("\"Turn to page 1,204.\" Get to the other side of the white line!");
-            open();
+            warn("\"Let's take a SAMPLE.\" You are the mean. Be an outlier, get out of the red!");
+            draw();
             return true;
         }
 
-        private Vec3 middle() { return fold.add(-dir.z * side * RADIUS / 2, 0, dir.x * side * RADIUS / 2); }
-
-        private void open() {
-            book = itemProp(ModItems.DE_BORON, middle().add(0, HEIGHT, 0), 9f, 90);
-            sound(fold, SoundEvents.BOOK_PAGE_TURN.value(), 3f, 0.5f);
+        private void draw() {
+            dir = aim(target.position());
+            mean = onFloor(target.position());
+            label = textProp(Component.literal("n = " + sample).withStyle(ChatFormatting.RED, ChatFormatting.BOLD), mean.add(0, 3, 0), 2f);
+            sound(mean, SoundEvents.NOTE_BLOCK_BIT.value(), 2f, 0.5f + 0.3f * sample);
         }
+
+        private Vec3 bar(int i, double height) { return mean.add(-dir.z * (i + 0.5 - WIDE), height, dir.x * (i + 0.5 - WIDE)); }
 
         @Override
         boolean tick(int t) {
-            Vec3 m = middle();
-            if (t < until) {
-                if ((until - t) % 6 == 0) {
-                    line(fold.subtract(dir.scale(RADIUS + 1)), dir, RADIUS * 2 + 1, 0xFFFFFF);
-                    for (double b = 0.8; b < RADIUS; b += 1.6) {
-                        double half = Math.sqrt(RADIUS * RADIUS - b * b);
-                        line(fold.add(-dir.z * side * b, 0, dir.x * side * b).subtract(dir.scale(half + 1)), dir, half * 2 + 1, RED);
-                    }
-                }
-                double y = until - t > FALL ? HEIGHT : HEIGHT * (until - t) / (double) FALL + 0.4;
-                book.setPos(m.x, m.y + y, m.z);
+            if (t < up) {
+                if ((up - t) % 5 == 0) for (int i = 0; i <= BARS.length; i++) line(bar(i, 0).add(dir.z * 0.5, 0, -dir.x * 0.5).subtract(dir.scale(DEEP)), dir, DEEP * 2, i == 0 || i == BARS.length ? RED : ORANGE);
+                if (up - t == NEXT - STAY) { bars.forEach(this::drop); bars.clear(); }   // the previous sample
                 return false;
             }
-            sound(m, SoundEvents.MACE_SMASH_GROUND_HEAVY, 3f, 0.6f);
-            particle(ParticleTypes.EXPLOSION, m.x, m.y + 0.5, m.z, 10, 2.5, 0);
-            particle(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), m.x, m.y + 0.6, m.z, 60, 2.5, 0.3);
-            for (LivingEntity v : near(fold, RADIUS)) if (beside(v.position(), fold, dir) * side > -0.25 && hit(v, 1.2)) {
-                effect(v, MobEffects.NAUSEA, 4, 0);
-                shove(v, v.position().subtract(m), 0.3, 0.4);
-                tell(v, "📕 You are now a figure in chapter 12.", ChatFormatting.RED);
+            int rise = t - up;
+            if (rise == 0) {
+                drop(label);
+                for (int i = 0; i < BARS.length; i++) {
+                    bars.add(itemProp(BARS[i] > 4 ? Items.CONCRETE.red() : BARS[i] > 1 ? Items.CONCRETE.blue() : Items.CONCRETE.lightBlue(),
+                            bar(i, -BARS[i] / 2), new Vector3f(0.98f, (float) BARS[i], (float) DEEP * 2), 0, (float) yaw(dir)));
+                }
+                sound(mean, SoundEvents.PISTON_EXTEND, 3f, 0.6f);
+                sound(mean, SoundEvents.MACE_SMASH_GROUND, 2f, 0.8f);
+                for (LivingEntity v : near(mean, WIDE + DEEP)) {
+                    if (Math.abs(beside(v.position(), mean, dir)) > WIDE + 0.2 || Math.abs(along(v.position(), mean, dir)) > DEEP + 0.2 || !hit(v, 1.2)) continue;
+                    effect(v, MobEffects.NAUSEA, 4, 0);
+                    shove(v, v.position().subtract(mean), 0.3, 0.6);
+                    tell(v, "📊 You are within the 95% confidence interval. p < 0.05.", ChatFormatting.RED);
+                }
             }
-            drop(book);
-            if (++page >= PAGES) return true;
-            side = -side;
-            until = t + NEXT;
-            warn("The other half!");
-            open();
+            if (rise <= RISE) {
+                for (int i = 0; i < BARS.length; i++) {
+                    Vec3 p = bar(i, BARS[i] * (rise / (double) RISE - 0.5));
+                    bars.get(i).setPos(p.x, p.y, p.z);
+                }
+                return false;
+            }
+            if (sample == SAMPLES) return rise >= STAY;
+            sample++;
+            up = t + NEXT;
+            warn(sample == SAMPLES ? "\"n = 3. Now it's a STUDY.\"" : "\"Not significant. Again!\"");
+            draw();
             return false;
         }
     }
