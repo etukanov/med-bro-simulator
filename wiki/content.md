@@ -26,7 +26,7 @@ Your euros are a bank account: they stay when you die. Huisartsen get a +15% and
 
 ## Career
 
-Study XP, then beat the examiner. Exams are **boss fights**: right-click your Study Desk and click the exam in the Class tree. Every examiner has a special attack: when they warn you, look at the floor and move. Win within 5 minutes to be promoted (the last ranks get 6 to 8); lose and you keep your key items. Promoting never spends your XP.
+Study XP, then beat the examiner. Exams are **boss fights**: right-click your Study Desk and click the exam in the Class tree. Every examiner has a special attack: when they warn you, look at the floor and move. Win within 5 minutes to be promoted (the last ranks get 6 to 8); lose and you keep your key items. Only you can hurt your examiner: friends and pets can't do it for you. Promoting never spends your XP.
 
 | Tier | Class | XP | Also needs |
 |---|---|---|---|

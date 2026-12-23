@@ -89,6 +89,11 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 * **Exams are boss fights.** Open a Study Desk and click the exam button in its bottom row. An examiner
   spawns next to you with a boss bar; defeat them within 5 minutes to be promoted. If you die, leave, or run out of time,
   you fail but keep your key items.
+* **Only the student can hurt the examiner** (and the residents, consultants... they call in). Hits, throws, beams and effects
+  from other players do nothing and earn them a comment about cheating; pets (your own too), golems, lava, falls and other
+  surroundings do nothing either. Friends may still heal you and cheer. An examiner who falls into the void climbs back up
+  next to you. The same goes for Reviewer 2 and the PhD jury. Code: `Exams.blocksDamage` / `blocksEffect`; a weapon that
+  sets things on fire must use `Exams.ignite`, or its fire does nothing to an examiner.
 * **Examiners** each have their own look and signature attack (see "Signature attacks" in the chapter on calls):
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
