@@ -12,7 +12,7 @@ while you and your friends build a hospital that keeps getting bigger.
 4. **Pass your exam.** With enough XP, a boss fight at the Study Desk promotes you to the next class.
 5. **Join or open a hospital.** Your hospital is your base: protection, healing, shops, and the **Spoedbord** where you take **calls** (raids) for euros.
 
-Press **Y** for your career menu, **U** for the hospital menu, **M** for the map. Everyone gets the in-game guide book on their first join (`/medbro guide` for a new one).
+Press **Y** for your career menu, **U** for the hospital menu, **M** for the map. Everyone gets the **Med-bro Survival Guide** on their first join (`/medbro guide` for a new one): open it any time and page 1 tells you what to do next.
 
 ## Three kinds of points
 
