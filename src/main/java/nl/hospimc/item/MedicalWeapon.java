@@ -27,17 +27,19 @@ import java.util.function.Consumer;
 public abstract class MedicalWeapon extends Item {
     private final Set<Rank> allowed;
     private final String requirement;
-    private final String hitText;
-    private final String abilityText;
+    private final GearText text;
     private final int abilityCooldown;
 
-    protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, String hitText, String abilityText, int abilityCooldownTicks) {
+    /**
+     * requirement: who can use it ("Chirurg", "Stagiair or higher"). abilityCooldownTicks: 0 when right-click does nothing.
+     * effects: the lines that say what it does, made with the helpers in {@link GearText}.
+     */
+    protected MedicalWeapon(Properties props, Set<Rank> allowed, String requirement, int abilityCooldownTicks, String joke, String... effects) {
         super(props);
         this.allowed = allowed;
         this.requirement = requirement;
-        this.hitText = hitText;
-        this.abilityText = abilityText;
         this.abilityCooldown = abilityCooldownTicks;
+        this.text = GearText.of(requirement, joke, effects);
     }
 
     public boolean canUse(ServerPlayer p) {
@@ -88,7 +90,7 @@ public abstract class MedicalWeapon extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (abilityText == null) return InteractionResult.PASS;
+        if (abilityCooldown == 0) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             if (!canUse(sp)) {
@@ -116,10 +118,6 @@ public abstract class MedicalWeapon extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(GearTier.of(this).line());
-        out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
-        if (hitText != null) out.accept(Component.literal((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText).withStyle(ChatFormatting.GRAY));
-        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
-        GearTier.durabilityLine(stack, out);
+        text.append(stack, out);
     }
 }

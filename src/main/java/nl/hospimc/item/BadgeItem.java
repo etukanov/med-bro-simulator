@@ -1,6 +1,5 @@
 package nl.hospimc.item;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -20,6 +19,9 @@ import java.util.function.Consumer;
 /** Hospital badge: everyone's ranged weapon. Thrown like a shuriken, used up on throw. */
 public class BadgeItem extends Item {
     public static final String TAG = "hospimc_badge";
+
+    private static final GearText TEXT = GearText.of("anyone", "Opens every door except the one you need.",
+            GearText.rightClick(6, "throw it, 3 damage"), "Used up when thrown");
 
     public BadgeItem(Properties props) {
         super(props);
@@ -42,7 +44,6 @@ public class BadgeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(GearTier.of(this).line());
-        out.accept(Component.literal("Right-click: throw it like a shuriken (3 damage)").withStyle(ChatFormatting.GRAY));
+        TEXT.append(stack, out);
     }
 }
