@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:tier_5",
+  "display": {
+    "icon": {
+      "id": "hospimc:surgeon_gown"
+    },
+    "title": "Dressed to Heal",
+    "description": "Wear the full Legendary armor set of your class",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

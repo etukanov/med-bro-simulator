@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:co_assistent",
+  "display": {
+    "icon": {
+      "id": "hospimc:training_position"
+    },
+    "title": "48 Hours a Week (on Paper)",
+    "description": "Become an ASO, HAIO or ANIOS"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

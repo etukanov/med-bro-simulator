@@ -167,6 +167,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 | M | big map |
 | N | minimap zoom / off |
 | B | open your backpack |
+| L | advancements: the mod has its own tab (just for fun, no rewards) |
 
 * `/medbro`: your rank, XP, euros, burnout and hospital
 * `/medbro guide`: a new guide book

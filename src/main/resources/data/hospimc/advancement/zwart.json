@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:rood",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": "Code Zwart, Code Brown",
+    "description": "Finish a Code Zwart call and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

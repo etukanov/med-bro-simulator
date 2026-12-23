@@ -66,6 +66,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.map.MapSync.init();
         nl.hospimc.hud.HudSync.init();
         nl.hospimc.world.Leftovers.init();
+        nl.hospimc.world.Advancements.init();
         PvpRules.init();
         nl.hospimc.world.PotionBan.init();
 
@@ -142,6 +143,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.career.SubSpecialty.tick(server);
             nl.hospimc.world.Border.tick(server);
             nl.hospimc.world.Leftovers.tick();
+            nl.hospimc.world.Advancements.tick(server);
         });
         LOGGER.info("Med-bro Simulator loaded: time to become a doctor.");
     }

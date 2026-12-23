@@ -55,6 +55,12 @@ public final class ArmorSets {
     /** Huisarts set: +3 damage when hitting from behind. */
     public static boolean huisartsSet(ServerPlayer p) { return wearsAll(p, huisarts()); }
 
+    /** A full tier 5 set (other classes can't wear one). */
+    static boolean wearsOwnClassSet(ServerPlayer p) {
+        for (ClassSet s : ClassSet.values()) if (wearsAll(p, s.items.get())) return true;
+        return false;
+    }
+
     /** Lead apron set: beams +1 damage. */
     public static boolean radioloogSet(ServerPlayer p) { return wearsAll(p, radiology()); }
 
