@@ -37,7 +37,7 @@ final class MinimapHud implements HudElement {
         // snap to the zoom so terrain doesn't shimmer while walking
         px = Math.floorDiv(px, zoom) * zoom;
         pz = Math.floorDiv(pz, zoom) * zoom;
-        colors = Terrain.sample(mc.level, px - cells / 2 * zoom, pz - cells / 2 * zoom, zoom, cells, cells, mc.player.getBlockY());
+        colors = MapMemory.sample(px - cells / 2 * zoom, pz - cells / 2 * zoom, zoom, cells, cells);
         sampleX = px;
         sampleZ = pz;
         sampleZoom = zoom;

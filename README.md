@@ -1209,8 +1209,11 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
   only see colleagues, as dots.
 - **Big map** with **M**: drag to look around, scroll to zoom, right-click to jump back to yourself. The list on the
   right shows everything you've discovered in this dimension; click an entry to look at it.
-- Terrain is drawn from the chunks your client has loaded (your render distance). Markers show at any distance;
-  on the minimap, anything off the edge is pinned to the edge so you can see which way to go.
+- **Explored land**: both maps remember everything that has been within your render distance, also after you quit. Land you
+  haven't seen stays dark. It is kept per world and per dimension: a singleplayer world has it in its own folder
+  (`hospimc-map`), a server's is in `hospimc-map` in your game folder. Delete that folder to start with an empty map.
+  In the Nether you see the level you were last at.
+- Markers show at any distance; on the minimap, anything off the edge is pinned to the edge so you can see which way to go.
 - **Borders**: a square outline is a hospital's grounds (green yours, red someone else's), a filled circle is a call zone.
 
 What shows up, and when:
