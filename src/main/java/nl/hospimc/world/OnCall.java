@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.Heightmap;
+import nl.hospimc.Config;
 import nl.hospimc.career.Career;
 import nl.hospimc.registry.ModItems;
 
@@ -27,7 +28,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Wachtdienst (on call): some nights (not every night) one random player is on call until dawn. Patients (themed
+ * Wachtdienst (on call): now and then (not in a world's first nights) one random player is on call until dawn. Patients (themed
  * hostile mobs) keep turning up around them and every monster nearby comes for them. Each kill pays XP;
  * making it to dawn without dying pays a bonus. Unlike the night shift, it follows one player wherever they go.
  * While on duty the doctor gets a red "WACHTDIENST" boss bar that counts down to dawn, and a DECT that keeps
@@ -35,7 +36,6 @@ import java.util.UUID;
  */
 public final class OnCall {
     public static final String TAG = "hospimc_oncall";
-    private static final float CHANCE_PER_NIGHT = 0.4f;
     private static final int WAVE_EVERY = 20 * 20;
     private static final int MAX_AROUND = 10;
     private static final int KILL_XP = 10, MAX_PAID_KILLS = 25;
@@ -81,7 +81,7 @@ public final class OnCall {
         ServerLevel level = s.overworld();
         boolean dark = level.isDarkOutside();
         if (wasDark == null) wasDark = dark;
-        if (dark && !wasDark && level.getRandom().nextFloat() < CHANCE_PER_NIGHT) start(s, null);
+        if (dark && !wasDark && strikes(level)) start(s, null);
         if (!dark && wasDark) end(s);
         wasDark = dark;
         if (doctor == null) return;
@@ -105,6 +105,13 @@ public final class OnCall {
             p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8f, 2f);
             p.sendOverlayMessage(Component.literal("📞 BEEP! " + n + " new patient" + (n > 1 ? "s are" : " is") + " looking for you.").withStyle(ChatFormatting.RED));
         }
+    }
+
+    /** Whether tonight becomes a wachtdienst: never in the world's first nights, after that by chance. */
+    static boolean strikes(ServerLevel level) {
+        Config c = Config.get();
+        return DayLength.dayNumber(level) >= c.wachtdienstFreeNights
+                && level.getRandom().nextDouble() * 100 < c.wachtdienstChancePercent;
     }
 
     private static void spawnPatient(ServerLevel level, ServerPlayer p) {

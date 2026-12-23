@@ -150,7 +150,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 
 - **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
 - **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**, worth euros.
-- **Wachtdienst:** some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
+- **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
 - **Clocking in:** the first visit to your hospital each day.
 - **Days are longer** (15 minutes of daylight); nights are normal.
