@@ -69,6 +69,12 @@ public final class ModItems {
     public static final Item SUTURE_NEEDLE = weapon("suture_needle", Weapons.SutureNeedle::new, ToolMaterial.DIAMOND, 2f, -2.3f, Rarity.RARE);
     public static final Item BLOOD_PRESSURE_CUFF = weapon("blood_pressure_cuff", Weapons.BloodPressureCuff::new, ToolMaterial.DIAMOND, 2.5f, -2.5f, Rarity.RARE);
     public static final Item PAGER = weapon("pager", Weapons.Pager::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
+    // Shared by ASO, HAIO and ANIOS: speed and reach of a vanilla sword, spear and axe
+    public static final Item OVERDRACHTSLIJST = weapon("overdrachtslijst", Weapons.Overdrachtslijst::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
+    public static final Item WONDHAAK = register("wondhaak", Weapons.Wondhaak::new, breakable(new Item.Properties()
+            .spear(ToolMaterial.DIAMOND, 1.05f, 1.4f, 0.5f, 3f, 10f, 6.5f, 5.1f, 10f, 4.6f).attributes(jab(9, 1.05f)), Rarity.EPIC));
+    public static final Item FIETSPOMP = register("fietspomp", Weapons.Fietspomp::new, breakable(new Item.Properties().sword(ToolMaterial.NETHERITE, 5f, -3.0f), Rarity.EPIC)
+            .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f)));
     public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 6.5f, -2.9f, Rarity.EPIC);
     public static final Item SCALPEL = weapon("scalpel", Weapons.Scalpel::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
@@ -94,6 +100,7 @@ public final class ModItems {
     public static final Item CAUTERY_PEN = weapon("cautery_pen", Weapons.CauteryPen::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
     public static final Item GLUCOMETER = weapon("glucometer", Weapons.Glucometer::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
     public static final Item ENDOSCOPE = weapon("endoscope", Weapons.Endoscope::new, ToolMaterial.NETHERITE, 1.5f, -2.6f, Rarity.EPIC);
+    public static final Item DIALYSIS_FILTER = weapon("dialysis_filter", Weapons.DialysisFilter::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item AMBU_BAG = weapon("ambu_bag", Weapons.AmbuBag::new, ToolMaterial.DIAMOND, 4f, -2.8f, Rarity.RARE);
     public static final Item NITROUS_TANK = weapon("nitrous_tank", Weapons.NitrousTank::new, ToolMaterial.NETHERITE, 5.5f, -2.8f, Rarity.EPIC);
     public static final Item CONTRAST_INJECTOR = weapon("contrast_injector", Weapons.ContrastInjector::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.RARE);
@@ -152,6 +159,12 @@ public final class ModItems {
     public static final Item REINFORCED_COAT = armor("reinforced_coat", REINFORCED_MATERIAL, ArmorType.CHESTPLATE, Rarity.RARE,
             GearText.of("anyone", "Made for residents. The pockets hold two DECTs and a sandwich.", "Weapon abilities recharge 25% faster (DECT clip)"));
 
+    // Overuren set: Epic, for everyone from tier 4 up
+    public static final ArmorMaterial OVERUREN_MATERIAL = material(60, 3, 7, 6, 3, 10, 2f, "repairs_fabric", "overuren");
+    public static final Item SLAAPMASKER = armor("slaapmasker", OVERUREN_MATERIAL, ArmorType.HELMET, Rarity.EPIC, OVERUREN_LINES());
+    public static final Item DIENSTFLEECE = armor("dienstfleece", OVERUREN_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, OVERUREN_LINES());
+    public static final Item PYJAMABROEK = armor("pyjamabroek", OVERUREN_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, OVERUREN_LINES());
+    public static final Item ANTISLIPSOKKEN = armor("antislipsokken", OVERUREN_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, OVERUREN_LINES());
     // Specialist sets (diamond level, class-locked)
     public static final Item SURGEON_LOUPES = classArmor("surgeon_loupes", SURGEON_MATERIAL, ArmorType.HELMET, SURGEON_LINES());
     public static final Item SURGEON_GOWN = classArmor("surgeon_gown", SURGEON_MATERIAL, ArmorType.CHESTPLATE, SURGEON_LINES());
@@ -187,6 +200,12 @@ public final class ModItems {
     public static final Item HALSKRAAG = oddArmor("halskraag", material(40, 2, 6, 5, 2, 10, 1f, "repairs_fabric", "halskraag"), ArmorType.HELMET, Rarity.RARE,
             GearText.of("anyone", "You can't look back, only forward. Very inspiring.", "30% less knockback"),
             net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
+    public static final Item WACHTBROEK = oddArmor("wachtbroek", material(40, 2, 6, 5, 2, 10, 1f, "repairs_fabric", "wachtbroek"), ArmorType.LEGGINGS, Rarity.RARE,
+            GearText.of("anyone", "Eleven pockets, and the DECT is always in the last one.", "Sneak twice as fast"),
+            net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED, 0.3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
+    public static final Item LOOPGIPS = oddArmor("loopgips", material(40, 2, 6, 5, 2, 10, 1f, "repairs_fabric", "loopgips"), ArmorType.BOOTS, Rarity.RARE,
+            GearText.of("anyone", "Six weeks, both feet. The whole ski class signed it.", "Step up full blocks without jumping"),
+            net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT, 0.4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
     public static final Item HEUPBESCHERMER = oddArmor("heupbeschermer", material(60, 3, 7, 6, 3, 10, 2f, "repairs_fabric", "heupbeschermer"), ArmorType.LEGGINGS, Rarity.EPIC,
             GearText.of("anyone", "Property of woonzorgcentrum Avondrust, room 12. The geriatrician insists.", "50% less fall damage"),
             net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER, -0.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -401,6 +420,7 @@ public final class ModItems {
         lines.addAll(List.of(extra));
         return new GearText(lines, "anyone", "Look busy, walk fast, carry paper. Nobody will stop you.");
     }
+    private static GearText OVERUREN_LINES() { return GearText.of("ASO, HAIO, ANIOS or higher", "Your shift ended four hours ago.", "Full Overuren set:", " +2 ♥ max health", " Weapon abilities recharge 25% faster"); }
     // Every class set reads the same: which set, its stats, its special, who may wear it and a joke.
     private static GearText SURGEON_LINES() { return classSet("Chirurg", "Surgeon set", "+6 ♥ max health, Strength I, Haste II", "On hit: Bleeding I for 3s", "Often wrong, never in doubt."); }
     private static GearText CONSULTANT_LINES() { return classSet("Internist", "Medicine consultant set", "+3 ♥ max health, Resistance I, 40% less knockback", "Stops Poison, Bleeding and Infection within 2s", "Rounds until two, then a differential of 37 items."); }
@@ -449,6 +469,17 @@ public final class ModItems {
 
     private static Item weapon(String name, Function<Item.Properties, Item> factory, ToolMaterial mat, float dmg, float speed, Rarity rarity) {
         return register(name, factory, breakable(new Item.Properties().sword(mat, dmg, speed), rarity));
+    }
+
+    /** Jab damage and seconds per jab of a spear: the vanilla ones only do 3 to 5 per jab, too little next to our other weapons. */
+    private static net.minecraft.world.item.component.ItemAttributeModifiers jab(double damage, float seconds) {
+        var add = net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        Item.BASE_ATTACK_DAMAGE_ID, damage - 1, add), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        Item.BASE_ATTACK_SPEED_ID, 1 / seconds - 4, add), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .build();
     }
 
     /** Durability by tier. Common and Uncommon instruments are repaired with iron, Rare and Epic ones with Sterile Steel. */

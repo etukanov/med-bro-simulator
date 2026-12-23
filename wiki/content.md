@@ -67,7 +67,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 **Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work for the right class: anyone else does no damage and can't use the ability. Left click hits, **right click** uses the ability.
 
 - Every weapon has a **rarity**: ★ Common to ★★★★★ Legendary. Each tier 5 class has one Rare, three Epic and one Legendary weapon. The Legendary ones are the ultimates (netherite + RIZIV Numbers), or drop from Code Zwart bosses.
-- **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
+- **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, the Epic Overuren set, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
 - **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
 - **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the settings: **Y**, then **Settings**).
 - **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "hospimc:circuit_board",
+    "hospimc:sterile_steel",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:glass_bottle",
+    "minecraft:charcoal",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:dialysis_filter"
+  }
+}

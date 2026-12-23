@@ -393,6 +393,81 @@ public final class Weapons {
         }
     }
 
+    // ── ASO, HAIO and ANIOS: three Epic weapons they share. One handles like a sword, one like a spear, one like an axe ──
+    private static final Set<Rank> RESIDENTS = EnumSet.of(Rank.ASO, Rank.HAIO, Rank.ANIOS);
+
+    /** The sword. The handover list never ends, so it also hits whoever stands next to your target. */
+    public static class Overdrachtslijst extends MedicalWeapon {
+        public Overdrachtslijst(Properties props) {
+            super(props, RESIDENTS, "ASO, HAIO or ANIOS", 300, "Bed 12 is stable. Don't ask about bed 13.",
+                    chargedHit("2 damage to other enemies within 2 blocks of the target"),
+                    rightClick(300, "handover, the enemy you look at (6 blocks) gets all your bad effects (up to 10s), plus Slowness I + Weakness I for 3s"));
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            if (!ClassKit.heavy(attacker)) return;
+            boolean any = false;
+            for (LivingEntity e : enemiesNear(level, attacker, 6)) {
+                if (e == target || e.distanceToSqr(target) > 4) continue;
+                ClassKit.bonusDamage(level, attacker, e, 2f);
+                any = true;
+            }
+            if (any) level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + 1, target.getZ(), 1, 0, 0, 0, 0);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            LivingEntity t = lookTarget(p, 6);
+            if (t == null) {
+                p.sendOverlayMessage(Component.literal("Nobody here to hand over to. You stay until someone shows up.").withStyle(ChatFormatting.GRAY));
+                return false;
+            }
+            t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), p);
+            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), p);
+            int n = 0;
+            for (MobEffectInstance e : List.copyOf(p.getActiveEffects())) {
+                if (e.getEffect().value().getCategory() != net.minecraft.world.effect.MobEffectCategory.HARMFUL || e.isInfiniteDuration()) continue;
+                p.removeEffect(e.getEffect());
+                t.addEffect(new MobEffectInstance(e.getEffect(), Math.min(200, e.getDuration()), Math.min(1, e.getAmplifier())), p);
+                n++;
+            }
+            level.sendParticles(ParticleTypes.ENCHANT, t.getX(), t.getY() + 1.5, t.getZ(), 25, 0.4, 0.5, 0.4, 0.2);
+            level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.5f, 0.8f);
+            p.sendOverlayMessage(Component.literal(n == 0 ? "Handover done: \"quiet shift, nothing special.\"" : "Handover done. Your " + (n == 1 ? "problem is" : n + " problems are") + " theirs now.")
+                    .withStyle(ChatFormatting.AQUA));
+            return true;
+        }
+    }
+
+    /** The spear: vanilla jab and charge (see MedicalWeapon.use), so no separate right-click trick. */
+    public static class Wondhaak extends MedicalWeapon {
+        public Wondhaak(Properties props) {
+            super(props, RESIDENTS, "ASO, HAIO or ANIOS", 0, "Hold this for me. For three hours.",
+                    hit("goes through every enemy in line, up to 4.5 blocks away"),
+                    "Hold right-click: charge like a spear, more damage the faster you run + Bleeding II for 4s");
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            if (attacker.isUsingItem() && ClassKit.mayHurt(attacker, target)) target.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 80, 1), attacker);
+        }
+    }
+
+    /** The axe: slow and heavy, and it knocks shields down. */
+    public static class Fietspomp extends MedicalWeapon {
+        public Fietspomp(Properties props) {
+            super(props, RESIDENTS, "ASO, HAIO or ANIOS", 240, "For the bike in the basement. Or a flat patient.",
+                    hit("disables shields for 5s"),
+                    rightClick(240, "3 damage and strong knockback to enemies in front of you (5 blocks)"));
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            for (LivingEntity e : cone(level, p, 5)) {
+                ClassKit.bonusDamage(level, p, e, 3f);
+                Vec3 d = e.position().subtract(p.position()).normalize();
+                e.knockback(1.4, -d.x, -d.z, level.damageSources().playerAttack(p), 1.4f);
+            }
+            Vec3 dir = p.getViewVector(1f), at = p.getEyePosition().add(dir);
+            for (int i = 0; i < 20; i++) level.sendParticles(ParticleTypes.CLOUD, at.x, at.y - 0.3, at.z, 0, dir.x + p.getRandom().nextGaussian() * 0.25, dir.y, dir.z + p.getRandom().nextGaussian() * 0.25, 0.5);
+            level.playSound(null, p.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1f, 1.3f);
+            return true;
+        }
+    }
+
     // ── Geneeskunde student: the cheap early-game stick ──
     public static class TongueDepressor extends MedicalWeapon {
         public TongueDepressor(Properties props) {
@@ -646,6 +721,53 @@ public final class Weapons {
             ClassKit.drain(level, p, t, 4f);
             level.playSound(null, p.blockPosition(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 1f, 0.8f);
             return true;
+        }
+    }
+
+    /** Epic. Runs someone else's blood through a filter and keeps whatever good stuff was in it. */
+    public static class DialysisFilter extends MedicalWeapon {
+        private static final List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> WANTED = List.of(
+                MobEffects.STRENGTH, MobEffects.RESISTANCE, MobEffects.REGENERATION, MobEffects.ABSORPTION, MobEffects.SPEED);
+        /** Longer buffs are part of who you are (bosses' own Resistance), not something in the blood. */
+        private static final int LONGEST = 20 * 60 * 10;
+
+        public DialysisFilter(Properties props) {
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 400, "Three times a week, four hours. Bring a book.",
+                    hit("+1 ♥ for you"),
+                    rightClick(400, "steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage and +2 ♥ for you"));
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            ClassKit.drain(level, attacker, target, 2f);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            LivingEntity t = lookTarget(p, 6);
+            if (t == null) {
+                p.sendOverlayMessage(Component.literal("Nobody to dialyse. Come back Monday, Wednesday or Friday.").withStyle(ChatFormatting.GRAY));
+                return false;
+            }
+            MobEffectInstance buff = bestBuff(t);
+            if (buff != null) {   // before the damage, so a stolen Resistance no longer softens it
+                t.removeEffect(buff.getEffect());
+                p.addEffect(new MobEffectInstance(buff.getEffect(), 160, Math.min(1, buff.getAmplifier())), p);
+                p.sendOverlayMessage(Component.literal("Filtered out: ").append(buff.getEffect().value().getDisplayName())
+                        .append(". Yours now.").withStyle(ChatFormatting.BLUE));
+            } else {
+                p.sendOverlayMessage(Component.literal("Nothing useful in the filter. Just urea.").withStyle(ChatFormatting.GRAY));
+            }
+            ClassKit.bonusDamage(level, p, t, 4f);
+            ClassKit.drain(level, p, t, 4f);
+            level.playSound(null, p.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 1f, 0.8f);
+            return true;
+        }
+        /** The buff worth stealing most, or null. */
+        private static MobEffectInstance bestBuff(LivingEntity t) {
+            return t.getActiveEffects().stream()
+                    .filter(e -> e.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.BENEFICIAL
+                            && !e.isInfiniteDuration() && e.getDuration() <= LONGEST)
+                    .min(java.util.Comparator.comparingInt(e -> {
+                        int i = WANTED.indexOf(e.getEffect());
+                        return i < 0 ? WANTED.size() : i;
+                    })).orElse(null);
         }
     }
 
