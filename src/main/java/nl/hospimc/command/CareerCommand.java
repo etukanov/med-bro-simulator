@@ -166,7 +166,10 @@ public final class CareerCommand {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         Career.promote(p, r, true);
         Claims.rememberTier(p);
-        c.getSource().sendSuccess(() -> Component.literal(p.getPlainTextName() +  " is now " + r.displayName), true);
+        // promote() already tells every player in chat; only the console, RCON and command blocks need their own confirmation
+        if (!c.getSource().isPlayer()) {
+            c.getSource().sendSuccess(() -> Component.literal("Rank of " + p.getPlainTextName() + " set to " + r.displayName), false);
+        }
         return 1;
     }
 
