@@ -1046,11 +1046,16 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 |---|---|
 | ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
 | ★★ Uncommon | Stethoscope, Syringe |
-| ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors |
-| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne); and the Boron & Boulpaep, for everyone |
+| ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors, and one weapon per final class |
+| ★★★★ Epic | three weapons per final class (see the tier 5 arsenal above) |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
+
+**Descriptions** of weapons, throwables and armor all read the same, top to bottom: the tier, what it does (gold, one line per
+effect), who it is *for* (gray), one joke in quotes, and the durability with its repair item. Damage is a plain number, healing is
+in hearts, and the seconds behind a button are its cooldown: `Right-click (15s): ...`. A **charged hit** is a hit with a full
+attack bar. For developers: `GearText` holds the rules.
 
 **Drop lock**: the drop key (**Q**) needs two presses within 2 seconds for anything Legendary and for the Boron &
 Boulpaep, in your hand or with the mouse over it in an inventory. The first press only warns you; holding the key doesn't

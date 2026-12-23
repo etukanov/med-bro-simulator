@@ -28,6 +28,9 @@ public class ScissorsItem extends Item {
     public static final String TAG = "hospimc_scissors";
     public static final float DAMAGE = 2.5f;
 
+    private static final GearText TEXT = GearText.of("Chirurg", "There were four pairs at the start of the operation.",
+            GearText.rightClick(30, "throw 3 blades, 2.5 damage + Bleeding I for 2s each"), "Used up when thrown");
+
     public ScissorsItem(Properties props) {
         super(props);
     }
@@ -55,9 +58,6 @@ public class ScissorsItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
-        out.accept(GearTier.of(this).line());
-        out.accept(Component.literal("Qualification: Specialist Heelkunde").withStyle(ChatFormatting.GOLD));
-        out.accept(Component.literal("Right-click: throw a fan of 3 blades, 2.5 damage + Bleeding each (1.5s)").withStyle(ChatFormatting.AQUA));
-        out.accept(Component.literal("Used up on throw").withStyle(ChatFormatting.GRAY));
+        TEXT.append(stack, out);
     }
 }
