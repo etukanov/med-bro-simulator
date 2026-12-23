@@ -91,9 +91,9 @@ public final class ClassKit {
     /** Server stopped: forget everything that belonged to that world. */
     public static void clear() { LAST_CHARGE.clear(); SCAN_READY.clear(); }
 
-    /** PvP toggle and teams: may this player hurt that entity? */
+    /** PvP toggle, teams and somebody else's exam: may this player hurt that entity? */
     public static boolean mayHurt(ServerPlayer p, LivingEntity target) {
-        if (target == p || target.isAlliedTo(p)) return false;
+        if (target == p || target.isAlliedTo(p) || nl.hospimc.world.Exams.offLimits(p, target)) return false;
         return !(target instanceof Player) || Config.get().pvpEnabled;
     }
 
@@ -198,7 +198,9 @@ public final class ClassKit {
         if (wall.getType() != HitResult.Type.MISS) to = wall.getLocation();
         final Vec3 end = to;
         List<LivingEntity> hit = level.getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(1),
-                        e -> e != p && e.isAlive() && mayHurt(p, e) && e.getBoundingBox().inflate(0.3).clip(from, end).isPresent());
+                        e -> e != p && e.isAlive() && e.getBoundingBox().inflate(0.3).clip(from, end).isPresent());
+        for (LivingEntity e : hit) if (nl.hospimc.world.Exams.offLimits(p, e)) nl.hospimc.world.Exams.tellOff(p, e);
+        hit.removeIf(e -> !mayHurt(p, e));
         hit.sort(Comparator.comparingDouble(e -> e.distanceToSqr(p)));
         if (nl.hospimc.world.ArmorSets.radioloogSet(p)) damage += 1f;
         for (LivingEntity e : hit) {
