@@ -1,5 +1,6 @@
 {
   "entity.hospimc.helper": "Hired helper",
+  "entity.hospimc.guard": "Bewakingsagent",
   "key.hospimc.open_map": "Open the map (Kaart van de zorgregio)",
   "key.hospimc.minimap_zoom": "Minimap zoom / off",
   "key.category.hospimc.map": "Med-bro Simulator: map",

@@ -23,6 +23,13 @@ public class StaffModel extends HumanoidModel<StaffRenderState> {
         super(root);
     }
 
+    /** The guard holds the flashlight up, always. */
+    @Override
+    public void setupAnim(StaffRenderState state) {
+        super.setupAnim(state);
+        if (state.look.equals(GuardRenderer.LOOK)) rightArm.xRot = rightArm.xRot * 0.5f - 1.1f;
+    }
+
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();

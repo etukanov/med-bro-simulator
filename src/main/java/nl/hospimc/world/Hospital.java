@@ -215,7 +215,7 @@ public final class Hospital {
     }
 
     /**
-     * Admin: wipes owner's hospital for good: desk binding, area, members, roles, tier, name, rooms, kas and its running call.
+     * Admin: wipes owner's hospital for good: desk binding, area, members, roles, tier, name, rooms, kas, guards and its running call.
      * Every block and item stays where it is, the desk storage included; the desk is a fresh one again.
      */
     public static void reset(UUID owner) {
@@ -229,6 +229,7 @@ public final class Hospital {
         Rooms.forget(owner);
         HospitalSettings.forget(owner);
         Kas.forget(owner);
+        Guards.forget(owner);
         MugRide.forget(server, owner);
         drop(TIERS, owner);
         drop(TIER_IDS, owner);
