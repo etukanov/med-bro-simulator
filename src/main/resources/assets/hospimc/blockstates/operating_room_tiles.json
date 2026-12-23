@@ -1,0 +1,197 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "hospimc:block/operating_room_tiles"
+      }
+    },
+    {
+      "when": {
+        "line": "red"
+      },
+      "apply": {
+        "model": "hospimc:block/red_line_middle"
+      }
+    },
+    {
+      "when": {
+        "line": "red",
+        "north": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/red_line_side"
+      }
+    },
+    {
+      "when": {
+        "line": "red",
+        "east": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/red_line_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "line": "red",
+        "south": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/red_line_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "line": "red",
+        "west": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/red_line_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "line": "blue"
+      },
+      "apply": {
+        "model": "hospimc:block/blue_line_middle"
+      }
+    },
+    {
+      "when": {
+        "line": "blue",
+        "north": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/blue_line_side"
+      }
+    },
+    {
+      "when": {
+        "line": "blue",
+        "east": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/blue_line_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "line": "blue",
+        "south": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/blue_line_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "line": "blue",
+        "west": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/blue_line_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "line": "yellow"
+      },
+      "apply": {
+        "model": "hospimc:block/yellow_line_middle"
+      }
+    },
+    {
+      "when": {
+        "line": "yellow",
+        "north": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/yellow_line_side"
+      }
+    },
+    {
+      "when": {
+        "line": "yellow",
+        "east": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/yellow_line_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "line": "yellow",
+        "south": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/yellow_line_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "line": "yellow",
+        "west": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/yellow_line_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "line": "green"
+      },
+      "apply": {
+        "model": "hospimc:block/green_line_middle"
+      }
+    },
+    {
+      "when": {
+        "line": "green",
+        "north": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/green_line_side"
+      }
+    },
+    {
+      "when": {
+        "line": "green",
+        "east": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/green_line_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "line": "green",
+        "south": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/green_line_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "line": "green",
+        "west": "true"
+      },
+      "apply": {
+        "model": "hospimc:block/green_line_side",
+        "y": 270
+      }
+    }
+  ]
+}

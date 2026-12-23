@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/white_wall_tiles",
+    "side": "hospimc:block/striped_wall_tiles"
+  }
+}

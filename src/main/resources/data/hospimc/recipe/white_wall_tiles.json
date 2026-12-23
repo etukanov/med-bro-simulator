@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:white_concrete",
+    "X": "minecraft:clay_ball"
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "id": "hospimc:white_wall_tiles",
+    "count": 8
+  }
+}

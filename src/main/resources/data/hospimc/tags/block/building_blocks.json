@@ -1,0 +1,18 @@
+{
+  "values": [
+    "hospimc:white_linoleum",
+    "hospimc:mint_linoleum",
+    "hospimc:light_blue_linoleum",
+    "hospimc:lab_tiles",
+    "hospimc:operating_room_tiles",
+    "hospimc:white_wall_tiles",
+    "hospimc:mint_wall_tiles",
+    "hospimc:striped_wall_tiles",
+    "hospimc:white_linoleum_stairs",
+    "hospimc:mint_linoleum_stairs",
+    "hospimc:light_blue_linoleum_stairs",
+    "hospimc:white_linoleum_slab",
+    "hospimc:mint_linoleum_slab",
+    "hospimc:light_blue_linoleum_slab"
+  ]
+}
