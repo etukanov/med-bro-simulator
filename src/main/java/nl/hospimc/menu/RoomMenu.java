@@ -201,7 +201,7 @@ public class RoomMenu extends ButtonMenu {
         }
         List<Component> how = new ArrayList<>();
         how.add(line("Each click adds one level to the chosen item.", ChatFormatting.GRAY));
-        how.add(line("Nothing sharper: the ethics committee said no.", ChatFormatting.DARK_GRAY));
+        how.add(line("Now with damage. The ethics committee was on holiday.", ChatFormatting.DARK_GRAY));
         if (Rooms.level(owner, room) < 2) how.add(line("✖ Needs a level II Lecture Hall.", ChatFormatting.RED));
         icons.setItem(COURSE_START - 1, icon(Items.ENCHANTED_BOOK, Component.literal("📚 " + Bijscholing.NAME + " →").withStyle(ChatFormatting.LIGHT_PURPLE), how, false));
         if (chosen.isEmpty()) {
@@ -221,6 +221,7 @@ public class RoomMenu extends ButtonMenu {
         String why = Bijscholing.blocker(viewer, owner, stack, c);
         List<Component> lore = new ArrayList<>();
         lore.add(line(c.joke, ChatFormatting.DARK_GRAY));
+        if (c.effect != null) lore.add(line(c.effect, ChatFormatting.AQUA));
         lore.add(line("For: " + stack.getHoverName().getString() + " (now level " + now + " of " + c.maxLevel + ")", ChatFormatting.GRAY));
         if (!done) lore.add(line("Price: " + nl.hospimc.career.Wallet.format(c.euros(next)) + " + " + c.xpLevels(next) + " XP levels", ChatFormatting.GOLD));
         lore.add(Component.empty());
