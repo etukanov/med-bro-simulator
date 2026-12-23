@@ -60,7 +60,7 @@ public final class CareerCommand {
                 .then(Commands.literal("menu").executes(c -> {
                     var p = c.getSource().getPlayerOrException();
                     if (!nl.hospimc.ui.Dossier.openMedbro(p))
-                        c.getSource().sendFailure(Component.literal("Your game doesn't have the menu yet: update the mod."));
+                        c.getSource().sendFailure(Component.literal("Your game can't show the menu: install the same version of the mod as the server."));
                     return 1;
                 }))
                 .then(HospitalCommand.node())

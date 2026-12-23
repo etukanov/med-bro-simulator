@@ -22,20 +22,9 @@ EQ = os.path.join(TEX, 'entity/equipment')
 MC = os.path.join(RES, 'assets/minecraft/textures/entity')
 SKIP = {'Building', 'Pacing (how long things take)', 'Config'}
 NAME = 'Med-bro Simulator'
-# Designer-side text players don't need: (start pattern, end pattern) pairs cut from the README before parsing.
-DROP = [(r'\n  \*\*Tuning check\*\*', r'trade hits\.[^\n]*\n'),
-        (r'\n\*\*Tier 5 balance check\*\*', r'\n## '),
-        (r'\n\*\*Balance changes in this version:\*\*', r'\n## ')]
 
 readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
-for a, b in DROP:
-    m = re.search(a, readme)
-    if m:
-        e = re.search(b, readme[m.end():])
-        end = m.end() + e.start() + (1 if b.startswith(r'\n') else len(e.group(0))) if e else len(readme)
-        if b == r'\n## ': end = m.end() + e.start()
-        readme = readme[:m.start()] + '\n' + readme[end:]
-readme = readme.replace('HospiMC', NAME).replace('Facturation department', 'Facturatie').replace('Facturatie', 'Facturation department')
+readme = readme.replace('Facturation department', 'Facturatie').replace('Facturatie', 'Facturation department')
 lang = json.load(open(os.path.join(RES, 'assets/hospimc/lang/en_us.json'), encoding='utf-8'))
 esc = lambda s: html.escape(str(s), quote=True)
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
@@ -193,13 +182,13 @@ for sec, tl in tables.items():
 EXTRA = {
     'ereloonnota': 'Call loot (unpaid invoice): filed as euros when you stand in your own hospital.',
     'casusverslag': 'Call loot (case report): study it for 40 XP. The Klinisch bioloog also makes them from 6 Blood Samples.',
-    'klevertje': 'Dropped by zombies (50%). Hand it in at the Facturation department for euros.',
+    'klevertje': 'Dropped by zombies (50%). Right-click your hospital receptionist with them for €3 each.',
     'eastpak': 'Backpack (open with B). Sold at the Pharmacy.',
     'orgaankoelbox': 'Bigger backpack (open with B). Mini-bosses of Geel calls and up (15%).',
     'mug_rugzak': 'Biggest backpack (open with B). Rood (10%) and Code Zwart (30%) mini-bosses.',
     'de_boron': 'Very rare loot only: bosses who throw it on Oranje calls and up (5 to 10%), the best structure chests (1%), Legendary supply crates (2%) and Rare ones (0.5%), player-killed monsters (1 in 2000). Stays in your hand when thrown.',
-    'huismiddeltje': 'What an old potion turns into when it has no medication match.',
-    'volle_bedpan': 'What an old thrown potion turns into when it has no medication match.',
+    'huismiddeltje': 'What a vanilla potion turns into when it has no medication match.',
+    'volle_bedpan': 'What a vanilla thrown potion turns into when it has no medication match.',
     'vervallen_dafalgan': 'Thrown by witches only, never sold.',
     'vaccine': 'Pandemic finale only: the vaccine button on a working Lab Bench (3 Blood Samples, 2 Textbooks, 1 Adrenaline Shot, 4 ECTS from the shared storage) makes 3.',
     'patient_gown': 'Sometimes dropped by an Escaped Patient (rare zombie variant). Leather level.',
@@ -247,7 +236,7 @@ def kind(i):
     return 'Misc'
 for i in items:
     if kind(i) == 'Trinket' and i != 'decaansring': add(i, 'Trinket slot. Drops from call patients and mini-bosses; rarer ones on harder calls.')
-    if kind(i) == 'Medication' and not src[i]: add(i, 'Medication (replaces potions): Pharmacy, loot, or thrown by witches.')
+    if kind(i) == 'Medication' and not src[i]: add(i, 'Medication, the mod\'s potions: Pharmacy, loot, or thrown by witches.')
 add('decaansring', 'Trinket slot. Only from Code Zwart calls.')
 KINDS = ['XP resource','Key item','Component','Instrument','Throwable','Ultimate','Armor','Trinket','Backpack','Medication','Block','Misc']
 

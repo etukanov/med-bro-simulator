@@ -8,7 +8,7 @@ while you and your friends build a hospital that keeps getting bigger.
 
 1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP. Look for glowing **supply crates** (Common, Rare or Legendary) hidden in structures: the harder the structure, the better the crate.
 2. **Bring it home alive.** Whatever you carry is lost when you die, so it only counts once you get back.
-3. **Study it** at a **Study Desk** (1 Book over 5 Planks, table shape). The items turn into career XP.
+3. **Study it** at a **Study Desk** (1 Book over 5 Planks, table shape). Right-click it, click **📚 Study**, put the items in and close the menu: they turn into career XP.
 4. **Pass your exam.** With enough XP, a boss fight at the Study Desk promotes you to the next class.
 5. **Join or open a hospital.** Your hospital is your base: protection, healing, shops, and the **Spoedbord** where you take **calls** (raids) for euros.
 
@@ -98,8 +98,6 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology |
 | Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |
 | UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day |
-
-**Coming from 1.2.0?** The Pharmacy, Emergency and Facturation stop until you place an Archiefkast or Spoedbord next to them. Their levels are kept.
 
 **Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
 
