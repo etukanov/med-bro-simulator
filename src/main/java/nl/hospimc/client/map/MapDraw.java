@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import nl.hospimc.map.MapMarkers;
 
-/** Drawing bits shared by the minimap and the full map. Plain fills only, so no textures are needed. */
+/** Drawing bits shared by the minimap and the full map. Plain fills, except for the big map's terrain ({@link MapTexture}). */
 public final class MapDraw {
     static final int BLACK = 0xFF000000, WHITE = 0xFFFFFFFF, CROSS = 0xFFE02424, BACKGROUND = 0xFF15120F;
 
