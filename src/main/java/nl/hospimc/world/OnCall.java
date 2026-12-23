@@ -36,8 +36,9 @@ import java.util.UUID;
  */
 public final class OnCall {
     public static final String TAG = "hospimc_oncall";
-    private static final int WAVE_EVERY = 20 * 20;
-    private static final int MAX_AROUND = 10;
+    private static final int WAVE_EVERY = 20 * 30, MAX_WAVE = 2;
+    /** No new wave while this many monsters are within COUNT_RANGE; those within CHASE_RANGE come for the doctor. */
+    private static final int MAX_AROUND = 7, COUNT_RANGE = 32, CHASE_RANGE = 24;
     private static final int KILL_XP = 10, MAX_PAID_KILLS = 25;
     private static final List<EntityType<? extends Mob>> TYPES = List.of(
             EntityTypes.ZOMBIE, EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER, EntityTypes.HUSK);
@@ -69,7 +70,7 @@ public final class OnCall {
             boolean ed = Rooms.active(h, Rooms.Room.EMERGENCY);
             int xp = ed ? KILL_XP * 3 / 2 : KILL_XP;
             Career.set(killer, Career.get(killer).addXp(xp));
-            killer.sendOverlayMessage(Component.literal("📞 Patient treated: +" + xp + " XP" + (ed ? " (ED bonus)" : "") + "  [" + Math.min(kills, MAX_PAID_KILLS) + "/" + MAX_PAID_KILLS + "]")
+            NurseCalls.say(killer, Component.literal("📞 Patient treated: +" + xp + " XP" + (ed ? " (ED bonus)" : "") + "  [" + Math.min(kills, MAX_PAID_KILLS) + "/" + MAX_PAID_KILLS + "]")
                     .withStyle(ChatFormatting.GREEN));
         });
     }
@@ -89,22 +90,28 @@ public final class OnCall {
         ServerPlayer p = s.getPlayerList().getPlayer(doctor);
         if (p == null) { end(s); return; }
         remind(s, p);
-        if (!(p.level() instanceof ServerLevel pl) || pl != level || p.isSpectator() || p.isCreative()) return;
+        // Every 30 seconds the nurse phones, and usually she has new patients too.
+        boolean rings = s.getTickCount() % WAVE_EVERY == 0;
+        int patients = 0;
+        if (p.level() == level && !p.isSpectator() && !p.isCreative()) patients = haunt(level, p, rings);
+        if (rings) NurseCalls.ring(s.getTickCount(), p, patients);
+        else NurseCalls.tick(s.getTickCount(), p);
+    }
 
+    /** Sends the monsters nearby, and on a wave also new patients, after the doctor. Returns how many patients are new. */
+    private static int haunt(ServerLevel level, ServerPlayer p, boolean wave) {
         UUID h = Claims.hospitalOf(p);
         if (Rooms.working(h, Rooms.Room.EMERGENCY) >= 2) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 0, true, false, true));
 
-        // Every monster within 32 blocks comes for the doctor on call.
-        List<Monster> near = level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(32), Monster::isAlive);
-        for (Monster m : near) if (m.getTarget() == null) m.setTarget(p);
+        // Every monster close by comes for the doctor on call.
+        List<Monster> near = level.getEntitiesOfClass(Monster.class, p.getBoundingBox().inflate(COUNT_RANGE), Monster::isAlive);
+        for (Monster m : near) if (m.getTarget() == null && m.closerThan(p, CHASE_RANGE)) m.setTarget(p);
 
-        // A new wave of patients every 20 seconds, unless plenty are already around.
-        if (s.getTickCount() % WAVE_EVERY == 0 && near.size() < MAX_AROUND) {
-            int n = 1 + level.getRandom().nextInt(3);
-            for (int i = 0; i < n; i++) spawnPatient(level, p);
-            p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8f, 2f);
-            p.sendOverlayMessage(Component.literal("📞 BEEP! " + n + " new patient" + (n > 1 ? "s are" : " is") + " looking for you.").withStyle(ChatFormatting.RED));
-        }
+        // A new wave of patients, unless plenty are already around.
+        int spawned = 0;
+        if (wave && near.size() < MAX_AROUND)
+            for (int i = 1 + level.getRandom().nextInt(MAX_WAVE); i > 0; i--) if (spawnPatient(level, p)) spawned++;
+        return spawned;
     }
 
     /** Whether tonight becomes a wachtdienst: never in the world's first nights, after that by chance. */
@@ -114,7 +121,7 @@ public final class OnCall {
                 && level.getRandom().nextDouble() * 100 < c.wachtdienstChancePercent;
     }
 
-    private static void spawnPatient(ServerLevel level, ServerPlayer p) {
+    private static boolean spawnPatient(ServerLevel level, ServerPlayer p) {
         var r = level.getRandom();
         for (int tries = 0; tries < 8; tries++) {
             double a = r.nextDouble() * Math.PI * 2;
@@ -125,14 +132,15 @@ public final class OnCall {
             if (Math.abs(top.getY() - p.getBlockY()) > 10 || !level.getBlockState(top).isAir()
                     || !level.getBlockState(top.below()).getFluidState().isEmpty()) continue;
             Mob mob = TYPES.get(r.nextInt(TYPES.size())).create(level, EntitySpawnReason.EVENT);
-            if (mob == null) return;
+            if (mob == null) return false;
             mob.snapTo(top.getX() + 0.5, top.getY(), top.getZ() + 0.5);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(top), EntitySpawnReason.EVENT, null);
             level.addFreshEntity(mob);   // gets its hospital theme (and maybe a rare variant) here
             mob.addTag(TAG);
             mob.setTarget(p);
-            return;
+            return true;
         }
+        return false;
     }
 
     /** The ongoing on-duty reminder: a countdown boss bar for the doctor and a ringing DECT over their head. */
@@ -152,20 +160,7 @@ public final class OnCall {
         // The DECT never stops: a little note pops out above their head every second, visible to everyone.
         if (p.level() instanceof ServerLevel pl && !p.isSpectator())
             pl.sendParticles(ParticleTypes.NOTE, p.getX(), p.getY() + p.getBbHeight() + 0.6, p.getZ(), 1, 0.2, 0.1, 0.2, 1.0);
-        // And every 30 seconds the DECT rings in their face, in case they "forgot".
-        if (s.getTickCount() % (20 * 30) == 0) {
-            p.playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 0.6f, 1.8f);
-            p.sendOverlayMessage(Component.literal(PAGES.get(p.getRandom().nextInt(PAGES.size()))).withStyle(ChatFormatting.GOLD));
-        }
     }
-
-    private static final List<String> PAGES = List.of(
-            "📞 Reminder: you have wachtdienst. Bed is not an option.",
-            "📞 Nurse: \"Dokter, kamer 12 vraagt naar u.\"",
-            "📞 Nurse: \"Sorry to wake you... oh wait, you weren't allowed to sleep.\"",
-            "📞 Nurse: \"Patient wants a second opinion. Yours.\"",
-            "📞 Nurse: \"Paracetamol for bed 4? Just confirming. Again.\"",
-            "📞 Still on wachtdienst. Coffee is a food group now.");
 
     /** Puts someone on call (random online player if p is null). */
     public static void start(MinecraftServer s, ServerPlayer p) {
@@ -178,6 +173,7 @@ public final class OnCall {
         doctor = p.getUUID();
         kills = 0;
         died = false;
+        NurseCalls.begin();
         p.playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 1f, 1.5f);
         p.sendSystemMessage(Component.literal("📞 You have WACHTDIENST tonight: no sleep, and patients and monsters will come looking for you until dawn. Survive and treat them!")
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));

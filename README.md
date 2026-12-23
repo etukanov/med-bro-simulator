@@ -447,12 +447,13 @@ Some nights (20% chance, and never in a world's first 7 nights) one random onlin
 
 * **No sleep.** The doctor on wachtdienst can't use a bed. Because they stay awake, the night can't be skipped
   by sleeping either (with the default rule that everyone must sleep): the rest of the server stays up with them.
-* **Patients come to you.** Every 20 seconds 1–3 patients (themed zombies, skeletons, spiders, husks)
-  turn up 14–25 blocks away, and every monster within 32 blocks goes for the doctor on wachtdienst. New waves
-  stop while 10 or more monsters are already around. They can be rare variants too.
+* **Patients come to you.** Every 30 seconds 1 or 2 patients (themed zombies, skeletons, spiders, husks)
+  turn up 14–25 blocks away, and every monster within 24 blocks goes for the doctor on wachtdienst. New waves
+  stop while 7 or more monsters are already around. They can be rare variants too.
 * **You can't forget it.** While on duty the doctor has a red `📞 WACHTDIENST: no sleep, extra monsters` bar at
   the top of the screen that counts down to dawn, a DECT that keeps ringing (music notes above their head, so
-  teammates can find them) and, every 30 seconds, a DECT call from a nurse who "just wants to check something".
+  teammates can find them) and the night nurse, who phones every 30 seconds above
+  the hotbar with a joke and the number of new patients. No joke repeats until all 54 have been used.
 * **Rewards.** Every monster the doctor kills pays +10 XP (up to 25 kills). Surviving until dawn without
   dying pays +75 XP, 2 coffees and a Patient File.
 
