@@ -114,8 +114,8 @@ lists the recipes of your new instruments; `/medbro instrument` shows them again
 
 | Instrument | Tier | Recipe |
 |---|---|---|
-| Exam Pencil | 0 | Stick + Coal |
-| Tongue Depressor | 1 | 2 Sticks + Planks |
+| Exam Pencil | 0 | 2 Sticks + Coal |
+| Tongue Depressor | 1 | 2 Sticks + Wooden Slab |
 | Reflex Hammer | 1 | Iron Ingot + Slime Ball + Stick |
 | Stethoscope | 2 | 2 Iron Ingots + 2 String + Copper Ingot |
 | Syringe | 3 | Sterile Steel + Glass Bottle + Pill Strip + Blood Sample |

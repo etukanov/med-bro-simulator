@@ -4,7 +4,7 @@
   "ingredients": [
     "minecraft:stick",
     "minecraft:stick",
-    "#minecraft:planks"
+    "#minecraft:wooden_slabs"
   ],
   "result": {
     "id": "hospimc:tongue_depressor"
