@@ -83,6 +83,7 @@ public final class Burnout {
         int before = stage(get(p));
         set(p, get(p) + Config.get().burnoutPerCall);
         int now = stage(get(p));
+        if (now >= 3) Advancements.grant(p, "burnout");
         if (now > before) p.sendSystemMessage(Component.literal(switch (now) {
             case 1 -> "🥱 Burnout I: another call already? You're getting slower.";
             case 2 -> "😵 Burnout II: you just called a zombie \"collega\".";

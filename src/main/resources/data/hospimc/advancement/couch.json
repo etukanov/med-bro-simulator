@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "hospimc:xanax"
+    },
+    "title": "And How Does That Make You Feel?",
+    "description": "Clear your burnout on the PAAZ couch"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "hospimc:de_boron"
+    },
+    "title": "1,300 Pages, 0 Read",
+    "description": "Own a Boron & Boulpaep",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hospimc:de_boron"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

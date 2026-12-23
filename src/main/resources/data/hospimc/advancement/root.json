@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "hospimc:stethoscope"
+    },
+    "title": "Med-bro Simulator",
+    "description": "Welcome to med school. Your social life has been discharged.",
+    "background": "minecraft:block/white_concrete",
+    "announce_to_chat": false,
+    "show_toast": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

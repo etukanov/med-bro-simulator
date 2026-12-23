@@ -190,6 +190,7 @@ public final class OnCall {
         ServerPlayer p = s.getPlayerList().getPlayer(doctor);
         if (p != null) {
             if (!died) {
+                Advancements.grant(p, "wachtdienst");
                 Career.set(p, Career.get(p).addXp(75));
                 Career.give(p, new ItemStack(ModItems.COFFEE, 2));
                 Career.give(p, new ItemStack(ModItems.PATIENT_FILE));

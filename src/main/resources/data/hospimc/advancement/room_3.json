@@ -1,0 +1,17 @@
+{
+  "parent": "hospimc:room_2",
+  "display": {
+    "icon": {
+      "id": "hospimc:mri_scanner"
+    },
+    "title": "Where the Budget Went",
+    "description": "Work in a hospital with a level III room",
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

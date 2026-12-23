@@ -1080,6 +1080,83 @@ XP levels, a quarter per item, and its tooltip shows the durability and what to 
 | Reinforced Coat, Halskraag, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
 | Neusmasker, Festival First-Aid Wellies, Steunkousen | Bandage |
 
+## Advancements
+
+The mod has its own tab in the vanilla advancements screen (**L**). They give no rewards, only bragging rights: the
+server is told in chat, except about the ones a whole hospital gets at the same moment (hospital tiers and room levels).
+Hidden ones only show up once you have them. Rank, hospital and wallet are checked every two seconds, so joining a
+hospital that is already a UZ counts. For a call you must have been in the zone; a mini-boss counts for every colleague
+in the zone when it goes down. `/medbro admin reset` clears them.
+
+Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.java` hands them out.
+
+- **Med-bro Simulator**: Welcome to med school. Your social life has been discharged.
+
+**Career**
+
+- **Survived the Toelatingsexamen**: Become a Geneeskunde student
+- **Stand There, Touch Nothing**: Become a Stagiair
+- **The Coat Is the Salary**: Become a Co-assistent
+- **48 Hours a Week (on Paper)**: Become an ASO, HAIO or ANIOS
+- **Mama, I Made It**: Become a specialist or huisarts. She has already told the whole village *(goal)*
+- **With My Experience...**: Become a Staflid or Praktijkhouder *(goal)*
+- **This Meeting Could Have Been a Consult**: Become a Diensthoofd or Kringvoorzitter *(goal)*
+- **Next Slide, Please**: Become a Professor *(challenge)*
+- **Not My Department**: Pick a sub-specialty
+- **Still Not Done Studying**: Start a Fellowship (a second sub-specialty)
+- **Identity Crisis**: Retrain to another class. Your parents are "fine" with it
+- **It's Only a Few Papers**: Start a PhD
+- **Major Revisions**: Defeat Reviewer 2
+- **Trust Me, I'm a Doctor**: Defend your PhD. The free sandwiches were the real reward *(goal)*
+- **Tweede Zit**: Fail an exam. There goes your summer *(hidden)*
+
+**Gear and habits**
+
+- **Breakfast of Champions**: Drink a Hospital Coffee
+- **Coffee Is Not a Personality**: Drink three coffees within 5 minutes and get the shakes *(hidden)*
+- **1,300 Pages, 0 Read**: Own a Boron & Boulpaep *(goal)*
+- **Applied Physiology**: Hit someone with the Boron & Boulpaep
+- **Have You Tried Dafalgan?**: Cure a sick villager
+- **Compensating for Something**: Own a Legendary class weapon *(goal)*
+- **Dressed to Heal**: Wear the full Legendary armor set of your class *(goal)*
+- **Ereloonsupplement Included**: Have €10.000 in your own wallet *(goal)*
+- **Professional Disagreement**: Take down another doctor
+
+**Hospital**
+
+- **Your Badge Doesn't Work Yet**: Join a hospital, or open your own
+- **We're Not Taking New Patients**: Open your own praktijk
+- **For the Greater Good**: Put euros in the hospital kas. You will never see them again
+- **Now With a Second Toilet**: Work in a Kliniek
+- **Parking: €4 per Hour**: Work in a Regionaal Ziekenhuis
+- **Nobody Knows Who's in Charge**: Work in a Ziekenhuisnetwerk *(goal)*
+- **UZ or It Didn't Happen**: Work in a UZ *(challenge)*
+- **Somebody Actually Works Here**: Work in a hospital with a level II room
+- **Where the Budget Went**: Work in a hospital with a level III room *(goal)*
+- **Only Came for the Sandwiches**: Follow a Bijscholing at the Lecture Podium
+- **Sleep Is for the Patients**: Survive a wachtdienst *(goal)*
+
+**Calls**
+
+- **Wee-Woo**: Finish a call and get home alive
+- **I Could Have Walked**: Ride along with the MUG or the helicopter
+- **Delegating Is a Skill**: Take a hired helper on a call
+- **HR Would Like a Word**: Lose a hired helper on the job *(hidden)*
+- **Multidisciplinary Meeting**: Finish a call that at least three colleagues showed up for
+- **Auscultating a Tree**: Reach Burnout III *(hidden)*
+- **And How Does That Make You Feel?**: Clear your burnout on the PAAZ couch
+- **This Is Fine**: Finish an Oranje call and get home alive
+- **Not Covered by Insurance**: Finish a Rood call and get home alive *(goal)*
+- **Code Zwart, Code Brown**: Finish a Code Zwart call and get home alive *(goal)*
+- **The Grand Rounds**: Finish all six Code Zwart calls *(challenge)*
+
+**Mini-bosses**
+
+- **Discharged Against Medical Advice**: Help take down a mini-boss
+- **I Am the Manager**: Help take down the Patient's Angry Mother
+- **Chapter 37, Page 1,104**: Help take down Professor Boulpaep *(goal)*
+- **Exit Interview**: Help take down all nine mini-bosses of the normal calls *(challenge)*
+
 ## Rank HUD
 
 A bar at the top of your screen shows your class, XP, progress to the next exam, and "(ready!)"
@@ -1167,7 +1244,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
 * Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
-  * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties and burnout back to zero.
+  * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties, burnout and advancements back to zero.
     They keep their items and their hospital. The player has to be online.
   * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, members), also while they're offline.
     Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.

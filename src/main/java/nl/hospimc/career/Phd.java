@@ -154,7 +154,10 @@ public final class Phd {
             return;
         }
         p.sendSystemMessage(Component.literal("📨 Your paper went out for review... and Reviewer 2 picked it up.").withStyle(ChatFormatting.GOLD));
-        nl.hospimc.world.Exams.startReviewer2(p, pl -> acceptPaper(pl, "✅ Reviewer 2 grudgingly accepts your paper (\"but cite my work\")."));
+        nl.hospimc.world.Exams.startReviewer2(p, pl -> {
+            nl.hospimc.world.Advancements.grant(pl, "reviewer_2");
+            acceptPaper(pl, "✅ Reviewer 2 grudgingly accepts your paper (\"but cite my work\").");
+        });
     }
 
     private static void acceptPaper(ServerPlayer p, String message) {

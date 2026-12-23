@@ -63,6 +63,7 @@ public final class Kas {
         }
         if (!Wallet.spend(p, euros)) return false;
         set(hospital, balance(hospital) + euros);
+        Advancements.grant(p, "kas");
         HospitalSettings.tellMembers(hospital, Component.literal("💶 " + p.getPlainTextName() + " put " + Wallet.format(euros) + " in the hospital kas (now "
                 + Wallet.format(balance(hospital)) + ").").withStyle(ChatFormatting.GOLD));
         return true;

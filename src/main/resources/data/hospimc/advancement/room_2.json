@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:lab_bench"
+    },
+    "title": "Somebody Actually Works Here",
+    "description": "Work in a hospital with a level II room",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

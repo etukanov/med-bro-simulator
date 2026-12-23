@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:tier_4",
+  "display": {
+    "icon": {
+      "id": "hospimc:student_pass"
+    },
+    "title": "Identity Crisis",
+    "description": "Retrain to another class. Your parents are \"fine\" with it"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

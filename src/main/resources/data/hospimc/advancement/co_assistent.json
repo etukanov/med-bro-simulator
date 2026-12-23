@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:stagiair",
+  "display": {
+    "icon": {
+      "id": "hospimc:white_coat"
+    },
+    "title": "The Coat Is the Salary",
+    "description": "Become a Co-assistent"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

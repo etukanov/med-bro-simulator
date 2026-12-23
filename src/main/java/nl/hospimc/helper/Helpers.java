@@ -227,8 +227,10 @@ public final class Helpers {
         SHIFTS.remove(id);
         earned(id);
         ServerPlayer p = online(id);
-        if (p != null) p.sendSystemMessage(Component.literal("☠ Your " + s.type.displayName + " went down. The " + Wallet.format(s.type.euros)
+        if (p == null) return;
+        p.sendSystemMessage(Component.literal("☠ Your " + s.type.displayName + " went down. The " + Wallet.format(s.type.euros)
                 + " is gone, and HR would like a word.").withStyle(ChatFormatting.RED));
+        nl.hospimc.world.Advancements.grant(p, "helper_lost");
     }
 
     public static void tick(MinecraftServer srv) {
@@ -273,7 +275,10 @@ public final class Helpers {
         boolean first = s.health < 0;
         e.hire(p, s.hospital, s.type, s.triage, s.health);
         level.addFreshEntity(e);
-        if (first) e.say(p);
+        if (first) {
+            e.say(p);
+            nl.hospimc.world.Advancements.grant(p, "helper");
+        }
         return e;
     }
 
