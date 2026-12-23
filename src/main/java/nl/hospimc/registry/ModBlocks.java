@@ -23,7 +23,7 @@ public final class ModBlocks {
 
     /** The emergency board where you take calls (raids). */
     public static final Block SPOEDBORD = register("spoedbord", nl.hospimc.block.SpoedbordBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f, 6f).lightLevel(s -> 7));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f, 6f).lightLevel(s -> 7).noOcclusion());
 
     /** Centraal Archief: big shared storage (180 slots) for a hospital's members. */
     public static final Block ARCHIEFKAST = register("archiefkast", nl.hospimc.block.ArchiveBlock::new,

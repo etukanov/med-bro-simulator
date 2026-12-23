@@ -123,7 +123,7 @@ A raider who kills the owner inside the base knocks a room down a level.
 
 ## Calls (raids)
 
-The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and right-click it.
+The main way to earn euros. Craft a **Spoedbord**, hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.
