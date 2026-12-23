@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootTable;
+import nl.hospimc.item.GearTier;
 import nl.hospimc.registry.ModItems;
 
 import java.util.ArrayList;
@@ -57,19 +58,44 @@ public final class LootHooks {
         }
     }
 
-    /** What's inside a supply-drop crate: always worth the trip, sometimes jackpot. */
-    public static List<ItemStack> rollSupplyCrate(RandomSource r) {
+    /**
+     * What's inside a supply crate: roughly two to three normal chests from the kind of structure it comes from.
+     * RIZIV Numbers and the Boron are only in Rare and Legendary crates.
+     */
+    public static List<ItemStack> rollSupplyCrate(RandomSource r, GearTier tier) {
         List<ItemStack> out = new ArrayList<>();
         out.add(new ItemStack(ModItems.BANDAGE, 2 + r.nextInt(4)));
-        out.add(new ItemStack(ModItems.ECTS, 2 + r.nextInt(4)));
         chance(out, r, 0.7f, ModItems.PILL_STRIP, 1, 3);
-        chance(out, r, 0.6f, ModItems.TEXTBOOK, 1, 3);
-        chance(out, r, 0.4f, ModItems.ADRENALINE, 1, 2);
-        chance(out, r, 0.25f, ModItems.WHITE_COAT, 1, 1);
-        chance(out, r, 0.20f, ModItems.TRAINING_POSITION, 1, 1);
-        chance(out, r, 0.07f, ModItems.RIZIV_NUMBER, 1, 1);
-        chance(out, r, 0.01f, ModItems.DE_BORON, 1, 1);
-        if (r.nextFloat() < 0.12f) out.add(new ItemStack(nl.hospimc.gear.Gear.rollOddArmor(r, 2)));
+        switch (tier) {
+            case LEGENDARY -> {
+                chance(out, r, 1f, ModItems.ECTS, 4, 7);
+                chance(out, r, 1f, ModItems.TEXTBOOK, 1, 3);
+                chance(out, r, 1f, ModItems.ADRENALINE, 1, 2);
+                chance(out, r, 0.25f, ModItems.WHITE_COAT, 1, 1);
+                chance(out, r, 0.40f, ModItems.TRAINING_POSITION, 1, 1);
+                chance(out, r, 0.20f, ModItems.RIZIV_NUMBER, 1, 1);
+                chance(out, r, 0.02f, ModItems.DE_BORON, 1, 1);
+                if (r.nextFloat() < 0.35f) out.add(new ItemStack(nl.hospimc.gear.Gear.rollOddArmor(r, 3)));
+            }
+            case RARE, EPIC -> {
+                chance(out, r, 1f, ModItems.ECTS, 2, 5);
+                chance(out, r, 0.6f, ModItems.TEXTBOOK, 1, 3);
+                chance(out, r, 0.4f, ModItems.ADRENALINE, 1, 2);
+                chance(out, r, 0.25f, ModItems.WHITE_COAT, 1, 1);
+                chance(out, r, 0.20f, ModItems.TRAINING_POSITION, 1, 1);
+                chance(out, r, 0.07f, ModItems.RIZIV_NUMBER, 1, 1);
+                chance(out, r, 0.005f, ModItems.DE_BORON, 1, 1);
+                if (r.nextFloat() < 0.15f) out.add(new ItemStack(nl.hospimc.gear.Gear.rollOddArmor(r, 2)));
+            }
+            default -> {
+                chance(out, r, 1f, ModItems.ECTS, 1, 3);
+                chance(out, r, 0.4f, ModItems.TEXTBOOK, 1, 1);
+                chance(out, r, 0.2f, ModItems.ADRENALINE, 1, 1);
+                chance(out, r, 0.15f, ModItems.WHITE_COAT, 1, 1);
+                chance(out, r, 0.08f, ModItems.TRAINING_POSITION, 1, 1);
+                if (r.nextFloat() < 0.08f) out.add(new ItemStack(nl.hospimc.gear.Gear.rollOddArmor(r, 1)));
+            }
+        }
         return out;
     }
 }
