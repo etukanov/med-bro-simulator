@@ -983,6 +983,14 @@ Inside a hospital's border they only open for its staff (every role); outsiders 
 everyone can use them. Redstone, wind charges and mobs never open them, and zombies can't break them. A visitor who is
 already inside (under a roof, on the reception desk's side) can always leave through the entrance door.
 
+### Floors
+
+Cheap linoleum for the hospital itself. It does nothing special, except look sterile.
+
+| Block | Recipe |
+|---|---|
+| **Linoleum** (White, Mint Green, Light Blue, Gray) | 8 Stone around White, Green, Light Blue or Gray Dye, makes 8. Dye it again the same way. Also as stairs and slabs |
+
 **Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.
 

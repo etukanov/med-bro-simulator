@@ -2,6 +2,7 @@
   "values": [
     "hospimc:spoed_door",
     "hospimc:hospital_door",
-    "hospimc:entrance_door"
+    "hospimc:entrance_door",
+    "#hospimc:building_blocks"
   ]
 }
