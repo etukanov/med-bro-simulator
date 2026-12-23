@@ -1,0 +1,7 @@
+{
+ "parent": "hospimc:block/hospital_sign/hanging",
+ "textures": {
+  "front": "hospimc:block/hospital_sign/cafeteria_wide_left",
+  "back": "hospimc:block/hospital_sign/cafeteria_wide_right"
+ }
+}

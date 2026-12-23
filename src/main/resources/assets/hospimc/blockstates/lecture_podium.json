@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/lecture_podium"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/lecture_podium"
+  },
+  "facing=east": {
+   "model": "hospimc:block/lecture_podium",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/lecture_podium",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/lecture_podium",
+   "y": 270
   }
+ }
 }

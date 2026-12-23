@@ -10,12 +10,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.menu.StudyMenu;
 
 /** Personal study desk: opens Het Dossier, where you take exams, claim your sub-specialty and study XP items. */
-public class StudyDeskBlock extends Block {
-    public StudyDeskBlock(Properties props) {
-        super(props);
+public class StudyDeskBlock extends FurnitureBlock {
+    public StudyDeskBlock(Properties props, VoxelShape shape) {
+        super(props, shape);
     }
 
     @Override

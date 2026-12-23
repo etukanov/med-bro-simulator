@@ -3,12 +3,16 @@ package nl.hospimc.block;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -23,7 +27,9 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import nl.hospimc.world.Claims;
 
@@ -32,10 +38,12 @@ import java.util.UUID;
 /**
  * SPOED and hospital doors. Two of them side by side are a pair and open together. Inside a hospital's border only its
  * members can open them; elsewhere everyone can. Redstone, wind charges and mobs never open them.
+ * They close by themselves, and push monsters out of the doorway when they do.
  */
 public class HospitalDoorBlock extends DoorBlock {
     /** The other leaf stands next to this one (the lettering runs over both leaves). */
     public static final BooleanProperty PAIRED = BooleanProperty.create("paired");
+    private static final int STAY_OPEN_TICKS = 60, RETRY_TICKS = 10;
 
     public HospitalDoorBlock(Properties props) {
         super(BlockSetType.IRON, props);   // iron: zombies can't break it and mobs can't open it
@@ -121,6 +129,83 @@ public class HospitalDoorBlock extends DoorBlock {
         level.playSound(null, pos, open ? type().doorOpen() : type().doorClose(), SoundSource.BLOCKS, 0.8f, 1.15f + level.getRandom().nextFloat() * 0.1f);
         level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
         return InteractionResult.SUCCESS;
+    }
+
+    /** However it got opened, the lower half closes it again after a while. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+        if (!(level instanceof ServerLevel sl) || state.getValue(HALF) != DoubleBlockHalf.LOWER) return;
+        if (!state.getValue(OPEN) || old.is(this) && old.getValue(OPEN)) return;
+        sl.getBlockTicks().clearArea(new BoundingBox(pos));   // left over from the previous time it was open
+        sl.scheduleTick(pos, this, STAY_OPEN_TICKS);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(OPEN)) return;
+        BlockPos op = partnerPos(pos, state);
+        BlockState other = level.getBlockState(op);
+        boolean both = isPartner(state, other) && other.getValue(OPEN);
+        if (!clearDoorway(level, pos, state, both)) {
+            level.scheduleTick(pos, this, RETRY_TICKS);
+            return;
+        }
+        level.setBlock(pos, state.setValue(OPEN, false), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        if (both) level.setBlock(op, other.setValue(OPEN, false), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        level.playSound(null, pos, type().doorClose(), SoundSource.BLOCKS, 0.8f, 1.15f + random.nextFloat() * 0.1f);
+        level.gameEvent(null, GameEvent.BLOCK_CLOSE, pos);
+    }
+
+    /** The whole opening: both blocks of this leaf (pos = the lower one), and of the other leaf too if asked. */
+    static AABB doorway(BlockPos pos, BlockState state, boolean both) {
+        AABB door = new AABB(pos).expandTowards(0, 1, 0);
+        return both ? door.minmax(new AABB(partnerPos(pos, state))) : door;
+    }
+
+    /** Pushes monsters out of the doorway. True if nobody else is in it, so the door can close. */
+    static boolean clearDoorway(ServerLevel level, BlockPos pos, BlockState state, boolean both) {
+        AABB door = doorway(pos, state, both);
+        boolean clear = true;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, door, e -> e.isAlive() && !e.isSpectator())) {
+            if (e instanceof Enemy) pushOut(level, pos, state, door, e.getRootVehicle());
+            else if (!(e.getFirstPassenger() instanceof Enemy)) clear = false;   // a jockey's mount goes with its rider
+        }
+        return clear;
+    }
+
+    /** Away from the reception desk; without a hospital, to the side it is already on. */
+    private static void pushOut(ServerLevel level, BlockPos pos, BlockState state, AABB door, Entity e) {
+        if (e instanceof Player) return;
+        Direction.Axis axis = state.getValue(FACING).getAxis();
+        double middle = pos.get(axis) + 0.5;
+        UUID h = hospitalAt(level, pos);
+        GlobalPos desk = h == null ? null : Claims.coreOf(h);
+        boolean up = desk == null ? e.position().get(axis) >= middle : desk.pos().get(axis) + 0.5 < middle;
+        AABB box = e.getBoundingBox();
+        double shift = up ? door.max(axis) - box.min(axis) + 0.05 : door.min(axis) - box.max(axis) - 0.05;
+        if (up == shift < 0) return;   // it is out already
+        double dx = axis == Direction.Axis.X ? shift : 0, dz = axis == Direction.Axis.Z ? shift : 0;
+        for (double dy = 0; dy <= 1; dy += 0.5) {   // there may be a step outside
+            if (!level.noCollision(e, box.move(dx, dy, dz).deflate(1e-3))) continue;
+            e.teleportTo(e.getX() + dx, e.getY() + dy, e.getZ() + dz);
+            e.setDeltaMovement(Math.signum(dx) * 0.4, 0.1, Math.signum(dz) * 0.4);
+            e.needsSync = true;
+            return;
+        }
+    }
+
+    /** A security guard opens or closes this door (any kind but the entrance, which does it by itself). False if there was nothing to do. */
+    public static boolean staffDoor(Level level, BlockPos pos, boolean open) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof DoorBlock door) || door instanceof EntranceDoorBlock || state.getValue(OPEN) == open) return false;
+        // Somebody still in the doorway? Then it closes by itself once they're gone (see tick).
+        if (!open && door instanceof HospitalDoorBlock && level instanceof ServerLevel sl && !clearDoorway(sl, pos, state, state.getValue(PAIRED))) return false;
+        level.setBlock(pos, state.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        BlockPos op = partnerPos(pos, state);
+        BlockState other = level.getBlockState(op);
+        if (door instanceof HospitalDoorBlock h && h.isPartner(state, other)) level.setBlock(op, other.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+        level.playSound(null, pos, open ? door.type().doorOpen() : door.type().doorClose(), SoundSource.BLOCKS, 0.8f, 1.2f);
+        return true;
     }
 
     /** Mobs and wind charges come through here: staff only. */

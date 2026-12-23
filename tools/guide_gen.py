@@ -52,7 +52,7 @@ STEPS = [
 ("OWN", "Open your hospital", [
     ("8. Open it", "**Tier 5** only. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
     ("8. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
-    ("8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[ROOMS|All rooms]]"),
+    ("8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[ROOMS|All rooms]]"),
 ]),
 ("GROW", "Grow it", [
     ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."),
@@ -106,8 +106,11 @@ LOOKUP = [
     ("Gear rules", "Rarer gear lasts longer. **Legendary** never breaks, and needs **Q** twice to drop.\n\nTwo **trinket** slots and a **backpack** slot sit next to your character. Open the backpack with **B**. All of it drops when you die."),
 ]),
 ("RECIPES", "Recipes", [
-    ("Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."),
+    ("Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below. A screen, 3 wide and 2 high.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."),
+    ("Hospital Signs", "**Hospital Sign** x4: 2 Paper, Blue Dye between; 3 Iron below.\n\nHang it from the ceiling or on a wall, then pick the room and an arrow. **Right-click** to change it."),
     ("Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"),
+    ("Floors", "**Linoleum** x8: 8 Stone around White, Green, Light Blue or Gray Dye. Also as stairs and slabs.\n\nVery sterile, until the first patient."),
+    ("Furniture", "**Kleedkast**: Chest, 2 Medical Fabric above and below, 6 Iron. Swaps your outfit.\n\n**Hospital Bed**: 3 Wool, 3 Iron, 2 Nuggets\n\n**TL Lamp** x4: 3 Iron, Redstone Torch, 2 Glass Panes"),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."),
 ]),
 ("ROOMS", "Rooms", [
@@ -118,6 +121,7 @@ LOOKUP = [
 ("TIERS", "Hospital tiers", [
     ("Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."),
     ("Who may what", "**Hoofdgeneesheer**: the owner. Everything.\n**Manager**: upgrades, invites.\n**Arts**: builds, takes calls, uses rooms.\n\nMoving? Break the desk: it packs the whole hospital."),
+    ("Guards", "**Bewakingsagent**: €500, at the desk (**U**, Guards).\n\nFights monsters inside the border. Outsiders get 10 seconds to leave.\n\nFriends over? See **Settings**."),
 ]),
 ("HELPERS", "Helpers and rides", [
     ("Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"),

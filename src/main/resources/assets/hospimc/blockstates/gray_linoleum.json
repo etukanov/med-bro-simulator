@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hospimc:block/gray_linoleum"
+      },
+      {
+        "model": "hospimc:block/gray_linoleum",
+        "y": 90
+      },
+      {
+        "model": "hospimc:block/gray_linoleum",
+        "y": 180
+      },
+      {
+        "model": "hospimc:block/gray_linoleum",
+        "y": 270
+      }
+    ]
+  }
+}

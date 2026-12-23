@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:operating_table",
+            "state": {
+              "part": "head"
+            }
+          },
           "name": "hospimc:operating_table"
         }
       ],

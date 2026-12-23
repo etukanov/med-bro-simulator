@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "hospimc:block/trauma_bay"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "hospimc:item/trauma_bay"
+ }
 }

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -44,6 +45,10 @@ public final class MapSync {
     public static final AttachmentType<List<UUID>> KNOWN_HOSPITALS = AttachmentRegistry.create(
             HospiMC.id("map_known_hospitals"), b -> b.persistent(UUIDS).copyOnDeath().initializer(List::of));
 
+    /** Made up once per world; clients keep their explored map under it. */
+    private static final AttachmentType<UUID> WORLD_ID = AttachmentRegistry.create(
+            HospiMC.id("map_world_id"), b -> b.persistent(UUIDUtil.STRING_CODEC).initializer(UUID::randomUUID));
+
     /** Who found which running call. Key: hospital + zone, so a new call of the same hospital starts undiscovered. */
     private static final Map<String, Set<UUID>> FOUND_CALLS = new HashMap<>();
     private static final Map<UUID, MapMarkers> LAST_SENT = new HashMap<>();
@@ -52,6 +57,10 @@ public final class MapSync {
 
     public static void init() {
         PayloadTypeRegistry.clientboundPlay().register(MapMarkers.TYPE, MapMarkers.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(MapWorld.TYPE, MapWorld.CODEC);
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            if (ServerPlayNetworking.canSend(handler.player, MapWorld.TYPE)) sender.sendPacket(new MapWorld(server.overworld().getAttachedOrCreate(WORLD_ID)));
+        });
     }
 
     public static void clear() {

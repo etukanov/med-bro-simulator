@@ -1,0 +1,1759 @@
+{
+ "variants": {
+  "arrow=none,facing=north,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=pharmacy": {
+   "model": "hospimc:block/hospital_sign/pharmacy_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=waiting_room": {
+   "model": "hospimc:block/hospital_sign/waiting_room_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=cafeteria": {
+   "model": "hospimc:block/hospital_sign/cafeteria_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=lab": {
+   "model": "hospimc:block/hospital_sign/lab_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=icu": {
+   "model": "hospimc:block/hospital_sign/icu_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=emergency": {
+   "model": "hospimc:block/hospital_sign/emergency_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=operating_room": {
+   "model": "hospimc:block/hospital_sign/operating_room_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=facturatie": {
+   "model": "hospimc:block/hospital_sign/facturatie_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=radiology": {
+   "model": "hospimc:block/hospital_sign/radiology_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=lecture_hall": {
+   "model": "hospimc:block/hospital_sign/lecture_hall_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=helipad": {
+   "model": "hospimc:block/hospital_sign/helipad_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=pathology": {
+   "model": "hospimc:block/hospital_sign/pathology_wall_right",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_none"
+  },
+  "arrow=none,facing=east,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_none"
+  },
+  "arrow=none,facing=east,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_none",
+   "y": 270
+  },
+  "arrow=none,facing=north,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_none"
+  },
+  "arrow=none,facing=east,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_none",
+   "y": 90
+  },
+  "arrow=none,facing=south,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_none",
+   "y": 180
+  },
+  "arrow=none,facing=west,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_none",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_left"
+  },
+  "arrow=left,facing=east,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_left"
+  },
+  "arrow=left,facing=east,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_left",
+   "y": 270
+  },
+  "arrow=left,facing=north,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_left"
+  },
+  "arrow=left,facing=east,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_left",
+   "y": 90
+  },
+  "arrow=left,facing=south,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_left",
+   "y": 180
+  },
+  "arrow=left,facing=west,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_left",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_right"
+  },
+  "arrow=right,facing=east,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_right"
+  },
+  "arrow=right,facing=east,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=hanging_small,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_hanging_small_right",
+   "y": 270
+  },
+  "arrow=right,facing=north,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_right"
+  },
+  "arrow=right,facing=east,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_right",
+   "y": 90
+  },
+  "arrow=right,facing=south,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_right",
+   "y": 180
+  },
+  "arrow=right,facing=west,mount=wall,room=paaz": {
+   "model": "hospimc:block/hospital_sign/paaz_wall_right",
+   "y": 270
+  }
+ }
+}

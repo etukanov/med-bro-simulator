@@ -172,6 +172,7 @@ public final class Doctors {
         left.forEach(Entity::discard);
         BlockPos spot = role == Role.SPOEDARTS ? nl.hospimc.block.SpoedbordBlock.besideFront(level, pos) : null;
         if (spot == null) spot = Spawning.surfaceNear(level, pos, 1, 2);
+        for (int i = 0; i < 5 && spot != null && level.getBlockState(spot.below()).getBlock() instanceof nl.hospimc.block.LongRoomBlock; i++) spot = Spawning.surfaceNear(level, pos, 1, 2);   // not on the patient
         if (spot == null) spot = pos.above();
         Mob doc = Spawning.spawn(level, EntityTypes.VILLAGER, spot, role.displayName, 20, TAG);
         if (doc == null) return;

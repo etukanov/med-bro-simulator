@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.career.Career;
 import nl.hospimc.menu.ArchiveMenu;
 import nl.hospimc.registry.ModBlocks;
@@ -42,13 +43,13 @@ import java.util.UUID;
  * than three double chests). Only placeable inside a hospital you belong to; it stays bound to that hospital.
  * Breaking it packs everything inside the item (like a shulker box), so you can move it.
  */
-public class ArchiveBlock extends Block implements EntityBlock {
+public class ArchiveBlock extends FurnitureBlock implements EntityBlock {
     public static final int PAGE = 45;
     public static final int PAGES = 4;
     public static final int SIZE = PAGE * PAGES;
 
-    public ArchiveBlock(Properties props) {
-        super(props);
+    public ArchiveBlock(Properties props, VoxelShape shape) {
+        super(props, shape);
     }
 
     @Override

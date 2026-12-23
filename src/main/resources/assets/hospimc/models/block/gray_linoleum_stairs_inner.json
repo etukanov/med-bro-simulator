@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "hospimc:block/gray_linoleum",
+    "side": "hospimc:block/gray_linoleum",
+    "top": "hospimc:block/gray_linoleum"
+  }
+}
