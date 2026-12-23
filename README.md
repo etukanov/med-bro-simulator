@@ -980,6 +980,18 @@ Inside a hospital's border they only open for its staff (every role); outsiders 
 everyone can use them. Redstone, wind charges and mobs never open them, and zombies can't break them. A visitor who is
 already inside (under a roof, on the reception desk's side) can always leave through the entrance door.
 
+### Furniture
+
+| Block | Recipe | What it does |
+|---|---|---|
+| **Kleedkast** (locker) | Iron–Medical Fabric–Iron / Iron–Chest–Iron / Iron–Medical Fabric–Iron | right-click swaps your armor and both trinkets with the outfit inside |
+| **Hospital Bed** | 3 Wool / 3 Iron Ingots / Iron Nugget, empty, Iron Nugget | sleep and respawn in it like any bed; counts as a bed for the ICU and the Emergency Department |
+| **TL Lamp** | 3 Iron Ingots / Glass Pane, Redstone Torch, Glass Pane (makes 4) | hangs under a ceiling, light level 15, so no monsters spawn around it; lamps in a row form one long strip |
+
+A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
+it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the
+clothes on the floor. Villagers don't claim Hospital Beds.
+
 **Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.
 

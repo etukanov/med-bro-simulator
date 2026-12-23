@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "hospimc:block/tl_lamp"
+    },
+    "axis=x": {
+      "model": "hospimc:block/tl_lamp",
+      "y": 90
+    }
+  }
+}

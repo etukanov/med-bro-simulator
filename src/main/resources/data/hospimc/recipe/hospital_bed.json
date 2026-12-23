@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "WWW",
+    "III",
+    "N N"
+  ],
+  "result": {
+    "id": "hospimc:hospital_bed"
+  }
+}
