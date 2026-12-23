@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "hospimc:medical_fabric",
+    "D": "minecraft:diamond"
+  },
+  "pattern": [
+    "FDF",
+    "F F"
+  ],
+  "result": {
+    "id": "hospimc:slaapmasker"
+  }
+}

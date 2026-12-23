@@ -12,25 +12,9 @@ import nl.hospimc.Config;
 import nl.hospimc.HospiMC;
 import nl.hospimc.registry.ModBlocks;
 
-/** Every few minutes, medical supply crates land somewhere in the overworld. First one there gets the loot. */
+/** The helicopter event that operators can start with /medbro admin drop: Common crates scattered around spawn. Never on its own. */
 public final class SupplyDrops {
-    private static long ticksUntilNext = -1;
-
     private SupplyDrops() {}
-
-    public static void tick(MinecraftServer server) {
-        int minutes = Config.get().supplyDropIntervalMinutes;
-        if (minutes <= 0) return;
-        if (ticksUntilNext < 0) ticksUntilNext = minutes * 1200L;
-        if (server.getPlayerList().getPlayers().isEmpty()) return;
-        if (--ticksUntilNext == 1200) {
-            server.getPlayerList().broadcastSystemMessage(Component.literal("📦 A new supply drop lands in 1 minute!").withStyle(ChatFormatting.GOLD), false);
-        }
-        if (ticksUntilNext <= 0) {
-            ticksUntilNext = minutes * 1200L;
-            drop(server, Config.get().supplyDropCount);
-        }
-    }
 
     /** Places crates now. Returns how many landed. */
     public static int drop(MinecraftServer server, int count) {

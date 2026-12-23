@@ -6,7 +6,7 @@ while you and your friends build a hospital that keeps getting bigger.
 
 ## Start here
 
-1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP.
+1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP. Look for glowing **supply crates** (Common, Rare or Legendary) hidden in structures: the harder the structure, the better the crate.
 2. **Bring it home alive.** Whatever you carry is lost when you die, so it only counts once you get back.
 3. **Study it** at a **Study Desk** (1 Book over 5 Planks, table shape). The items turn into career XP.
 4. **Pass your exam.** With enough XP, a boss fight at the Study Desk promotes you to the next class.
@@ -19,7 +19,7 @@ Press **Y** for your career menu, **U** for the hospital menu, **M** for the map
 | What | What it's for | How you get it |
 |---|---|---|
 | **Career XP** | your rank: unlocks exams and classes. Never spent | study loot at a Study Desk, calls, wachtdienst, night shifts |
-| **Euros (€)** | your hospital: tiers, rooms, room levels, shops, renaming | hand in loot at the Facturation department; call invoices and extraction bonuses |
+| **Euros (€)** | your hospital: tiers, rooms, room levels, shops, renaming | give klevertjes to your receptionist; hand in other loot at the Facturation department; call invoices and extraction bonuses |
 | **Minecraft XP** (the green bar) | your gear: repairing it on an anvil and enchanting it in the Lecture Hall | as in vanilla |
 
 Your euros are a bank account: they stay when you die. Huisartsen get a +15% and specialists a +25% **ereloonsupplement** on every hand-in.
@@ -67,7 +67,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 **Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work for the right class: anyone else does no damage and can't use the ability. Left click hits, **right click** uses the ability.
 
 - Every weapon has a **rarity**: ★ Common to ★★★★★ Legendary. Each tier 5 class has one Rare, three Epic and one Legendary weapon. The Legendary ones are the ultimates (netherite + RIZIV Numbers), or drop from Code Zwart bosses.
-- **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
+- **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, the Epic Overuren set, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
 - **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
 - **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the settings: **Y**, then **Settings**).
 - **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.
@@ -82,7 +82,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
 - **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
-- **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, and a welcome message for visitors.
+- **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, a welcome message for visitors, and the name and look of your receptionist.
 - **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
@@ -123,7 +123,7 @@ A raider who kills the owner inside the base knocks a room down a level.
 
 ## Calls (raids)
 
-The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and right-click it.
+The main way to earn euros. Craft a **Spoedbord**, hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.
@@ -149,7 +149,7 @@ The main way to earn euros. Craft a **Spoedbord**, place it in your hospital and
 ## The world
 
 - **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
-- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**, worth euros.
+- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
 - **Clocking in:** the first visit to your hospital each day.

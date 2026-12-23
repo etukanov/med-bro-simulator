@@ -1,7 +1,34 @@
 {
   "variants": {
-    "": {
+    "facing=north,standing=false": {
       "model": "hospimc:block/spoedbord"
+    },
+    "facing=north,standing=true": {
+      "model": "hospimc:block/spoedbord_standing"
+    },
+    "facing=east,standing=false": {
+      "model": "hospimc:block/spoedbord",
+      "y": 90
+    },
+    "facing=east,standing=true": {
+      "model": "hospimc:block/spoedbord_standing",
+      "y": 90
+    },
+    "facing=south,standing=false": {
+      "model": "hospimc:block/spoedbord",
+      "y": 180
+    },
+    "facing=south,standing=true": {
+      "model": "hospimc:block/spoedbord_standing",
+      "y": 180
+    },
+    "facing=west,standing=false": {
+      "model": "hospimc:block/spoedbord",
+      "y": 270
+    },
+    "facing=west,standing=true": {
+      "model": "hospimc:block/spoedbord_standing",
+      "y": 270
     }
   }
 }

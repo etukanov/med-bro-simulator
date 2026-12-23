@@ -53,6 +53,10 @@ public class HospitalCoreBlock extends Block implements net.minecraft.world.leve
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!(level instanceof ServerLevel sl) || !(placer instanceof ServerPlayer p)) return;
+        if (sl.getBlockEntity(pos) instanceof DeskBlockEntity d) {
+            d.behind = p.getDirection();
+            d.setChanged();
+        }
 
         UUID owner = packedOwner(stack);
         if (owner != null && !Claims.exists(owner)) {

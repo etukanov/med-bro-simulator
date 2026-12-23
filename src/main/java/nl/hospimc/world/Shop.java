@@ -32,6 +32,7 @@ import java.util.function.Supplier;
  *    get their ereloonsupplement (+15% / +25%) on top. No limit on klevertjes; ores,
  *    emeralds, rotten flesh and old instruments together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
  *    farms and villagers would otherwise earn far more than calls do.
+ *    The receptionist takes the klevertjes too, in every hospital ({@link #tradeKlevertjes}), so a new Praktijk earns something.
  *  - Second-hand instruments (same row): a Common, Uncommon or Rare mod weapon for a few euros, see {@link #weaponPrice}.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
@@ -119,8 +120,11 @@ public final class Shop {
             offer(() -> ModItems.PATIENT_FILE, 1, 60),
             new Offer(() -> ModItems.TRAINING_POSITION, 1, 240, List.of(new Price(() -> ModItems.PATIENT_FILE, 4))));
 
+    /** Taken at Facturation and by every receptionist, for the same price. */
+    public static final TradeIn KLEVERTJES = new TradeIn(() -> ModItems.KLEVERTJE, 1, 3, false, "The mutualiteit pays you back. Eventually.");
+
     public static final List<TradeIn> TRADE_INS = List.of(
-            new TradeIn(() -> ModItems.KLEVERTJE, 1, 3, false, "The mutualiteit pays you back. Eventually."),
+            KLEVERTJES,
             new TradeIn(() -> Items.ROTTEN_FLESH, 16, 2, true, "Sold to the anatomy lab as \"donor material\"."),
             new TradeIn(() -> Items.IRON_INGOT, 1, 3, true, "Scrap value of one old bedpan."),
             new TradeIn(() -> Items.GOLD_INGOT, 1, 10, true, "Melted-down retirement watch."),
@@ -194,7 +198,16 @@ public final class Shop {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return;
         }
-        int batches = all ? batches(p, t) : 1;
+        handIn(p, t, all ? batches(p, t) : 1);
+    }
+
+    /** At the receptionist: hands in every klevertje p carries. No Facturation needed; the caller checks the membership. */
+    public static void tradeKlevertjes(ServerPlayer p) {
+        int n = batches(p, KLEVERTJES);
+        if (n > 0) handIn(p, KLEVERTJES, n);
+    }
+
+    private static void handIn(ServerPlayer p, TradeIn t, int batches) {
         Career.removeItem(p, t.item().get(), batches * t.count());
         pay(p, batches * t.count() + "× " + t.name(), batches * t.euros(), t.limited());
     }

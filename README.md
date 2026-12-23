@@ -143,10 +143,14 @@ lists the recipes of your new instruments; `/medbro instrument` shows them again
 | Surgical Scissors ×4 | 5 | Shears + Sterile Steel + Bandage |
 | Doctor's Bag | 5 | 3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File |
 | Prescription Pad | 5 | 3 Paper + Book + Ink Sac + 2 Diamonds + Patient File |
+| Overdrachtslijst | 4 | 3 Paper + Book + Sterile Steel + 2 Diamonds + Patient File |
+| Wondhaak | 4 | Surgical Kit + Sterile Steel + 2 Diamonds + Stick + Patient File |
+| Fietspomp | 4 | 2 Iron Blocks + 2 Diamonds + Leather + Slime Ball + Patient File |
 | Skin Stapler | 5 | 2 Sterile Steel + Diamond + Iron Ingot + Bandage |
 | Diathermy Pen | 5 | Surgical Kit + Sterile Steel + 2 Diamonds + Blaze Powder + Patient File |
 | Glucometer | 5 | Circuit Board + Diamond + Sugar + Blood Sample |
 | Gastroscope | 5 | Circuit Board + 2 Sterile Steel + 2 Diamonds + String + Patient File |
+| Dialysis Filter | 5 | Circuit Board + Sterile Steel + 2 Diamonds + Glass Bottle + Charcoal + Patient File |
 | Ambu Bag | 5 | 2 Medical Fabric + Diamond + Leather + Sterile Steel |
 | Laughing Gas Cylinder | 5 | 2 Iron Blocks + Sterile Steel + 2 Diamonds + Gunpowder + Patient File |
 | Contrast Injector | 5 | Sterile Steel + Diamond + Glass Bottle + Glowstone Dust |
@@ -170,6 +174,9 @@ Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second.
 | Syringe | co-assistent+ | 4 | 2.2 | 8.8 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
 | Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
 | Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS | 6.5 | 1.6 | 10.4 | fully charged: 2 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
+| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 9 | 0.95 | 8.6 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
+| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 10 | 1.0 | 10 | disables shields for 5s | pump: 3 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
@@ -199,21 +206,22 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Bone Saw | Chirurg | Epic | 12 | 0.9 | 10.8 | stacking Bleeding (up to II); precision cut +6; disables shields 5s | — |
 | Diathermy Pen | Chirurg | Epic | 6.5 | 1.6 | 10.4 | sets the target on fire 3s; precision cut +4 | cauterise yourself: stops bleeding and infection, +2 ♥ (15s) |
 | Amputation Saw | Chirurg | Legendary | 13 | 1.0 | 13.0 | stacking Bleeding (up to III); precision cut +8; disables shields 5s | — |
-| Glucometer | Internist | Rare | 4.5 | 1.6 | 7.2 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
+| Glucometer | Internist | Rare | 6 | 1.6 | 9.6 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
 | Defibrillator | Internist | Epic | 6 | 1.6 | 9.6 | life-steal 2 HP | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
 | Gastroscope | Internist | Epic | 6.5 | 1.4 | 9.1 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
+| Dialysis Filter | Internist | Epic | 6 | 1.6 | 9.6 | life-steal 2 HP | dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage + drain 4 HP (20s). Bosses keep their own Resistance |
 | Transfusion Bag | Internist | Legendary | 7 | 1.6 | 11.2 | life-steal 3 HP | transfusion: drain 4 HP from every enemy within 6 blocks; team Regeneration II + Strength I 8s (20s) |
-| Ambu Bag | Anesthesist | Rare | 6 | 1.2 | 7.2 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
+| Ambu Bag | Anesthesist | Rare | 8 | 1.2 | 9.6 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
 | Oxygen Tank | Anesthesist | Epic | 11.5 | 1.1 | 12.7 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
 | Laryngoscope | Anesthesist | Epic | 9.5 | 1.4 | 13.3 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
 | Laughing Gas Cylinder | Anesthesist | Epic | 10.5 | 1.2 | 12.6 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
 | Propofol Pump | Anesthesist | Legendary | 11 | 1.1 | 12.1 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
-| Contrast Injector | Radioloog | Rare | 3.5 | 1.6 | 5.6 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
+| Contrast Injector | Radioloog | Rare | 4 | 1.6 | 6.4 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
 | Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 7 damage (1s) → **7 ranged DPS** |
 | Ultrasound Probe | Radioloog | Epic | 4 | 1.6 | 6.4 | — | ultrasound wave: every enemy in a cone within 7 blocks, 5 damage + Slowness I 2s (1s) → **5 DPS to each** |
 | PACS Mouse | Radioloog | Epic | 3 | 1.6 | 4.8 | — | double-click: a 48-block piercing beam, 9 damage + glow 5s (1.5s) → **6 ranged DPS** |
 | MRI Magnet | Radioloog | Legendary | 9 | 1.0 | 9.0 | slowness | gradient pulse: piercing beam, 40 blocks, 15 damage, yanks them to you (1.5s) → **10 ranged DPS** |
-| Rectal Thermometer | Huisarts | Rare | 4 | 1.6 | 6.4 | 20% nausea 3s | melee: fever check, everyone within 4 blocks burns 3s (15s). Ranged: throw it, 4 damage (1s) |
+| Rectal Thermometer | Huisarts | Rare | 6 | 1.6 | 9.6 | 20% nausea 3s | melee: fever check, everyone within 4 blocks burns 3s (15s). Ranged: throw it, 4 damage (1s) |
 | Doctor's Bag | Huisarts | Epic | 10 | 1.2 | 12.0 | — | melee: Speed III + invisibility 6s (20s). Ranged: pill, 5 damage (0.75s) |
 | Prescription Pad | Huisarts | Epic | 4.5 | 1.6 | 7.2 | — | throw a prescription: 2 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
 | House-call Coffee Thermos | Huisarts | Epic | 9 | 1.2 | 10.8 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 5 damage + fire 2s (1s) |
@@ -253,7 +261,7 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
 | 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
-**How tier 5 is balanced** (this version): each class has the same weapon ladder (Rare about 7-8 DPS, Epic about
+**How tier 5 is balanced** (this version): each class has the same weapon ladder (Rare about an iron sword, Epic about
 9-10, Legendary about 11-13 before class mechanics), and the class mechanic is what makes up the difference. The
 Chirurg gets the most raw damage (bleeding adds 1-4 DPS) but no healing; the Internist has a bit less damage but
 heals 2-5 HP per second; the Anesthesist has a bit less damage but slows, weakens and freezes; the Radioloog has the
@@ -327,7 +335,7 @@ good structures and PvP, and can slow a career down further.
 | Pill Strip | 3 XP | chests, supply crates, pharmacy | regeneration |
 | Blood Sample | 5 XP | hostile mobs (35%) | — |
 | ECTS Credit | 10 XP | chests, supply crates | — |
-| Medical Textbook | 15 XP | chests (better in temples, shipwrecks…) | — |
+| Medical Textbook | 15 XP | chests (better in temples, shipwrecks…), supply crates | — |
 | Adrenaline Shot | 20 XP | temples, outposts, supply crates | speed + strength |
 | Patient File | 25 XP | treating sick villagers; players you kill (1 + their tier) | — |
 | Training Position / RIZIV Number | key items | rarer the better the structure; supply crates | — |
@@ -335,9 +343,36 @@ good structures and PvP, and can slow a career down further.
 
 Ancient cities, end cities, bastions, mansions, trial chambers and strongholds have the best loot.
 
-**Supply crates** are crafted, not dropped from the sky: Chest + 2 Bandages + 1 Pill Strip + 1 ECTS Credit
-(shapeless). Place it and right-click to open it for a random roll of medical loot (sometimes a key item).
-Mine it instead to pick it up unopened. Operators can still scatter crates with `/medbro admin drop`.
+### Supply crates
+
+Glowing crates hidden in structures, on top of the medical loot in the normal chests. A structure never has more than
+one. They can't be crafted and never drop on their own. The harder the structure, the better the crate:
+
+| Structures | Chance of a crate | Common | Rare | Legendary |
+|---|---|---|---|---|
+| Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
+| Nether fortress, desert pyramid, jungle temple, pillager outpost | 60% | 40% | 55% | 5% |
+| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps and other small ones | 25% | 90% | 10% | — |
+
+"Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
+ruins and nether fossils have none. Only land that is explored for the first time gets crates. The Helipad delivers
+Common crates, each with a 10% chance of being a Rare one instead.
+
+| Inside | Common | Rare | Legendary |
+|---|---|---|---|
+| Bandages | 2-5 | 2-5 | 2-5 |
+| Pill Strips | 70%: 1-3 | 70%: 1-3 | 70%: 1-3 |
+| ECTS Credits | 1-3 | 2-5 | 4-7 |
+| Medical Textbooks | 40%: 1 | 60%: 1-3 | 1-3 |
+| Adrenaline Shots | 20%: 1 | 40%: 1-2 | 1-2 |
+| White Coat | 15% | 25% | 25% |
+| Training Position | 8% | 20% | 40% |
+| RIZIV Number | — | 7% | 20% |
+| Odd armor piece | 8% | 15% | 35% |
+| Boron & Boulpaep | — | 0.5% | 2% |
+
+Right-click a crate to open it, or mine it to take it home unopened. Operators can still scatter Common crates with
+`/medbro admin drop`.
 
 ## Het Dossier and the hospital menu
 
@@ -364,9 +399,10 @@ You can **look** from anywhere, but you **unlock** at a desk: exams, class switc
 upgrades at your **Reception Desk** (right-clicking it opens the hospital menu; 📦 Storage opens the shared storage).
 Players with an older version of the mod still get the old chest menus.
 
-**The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands next to every Reception Desk. Right-click
-her for the same hospital screen as the desk. She can't be hurt and goes home when the desk is broken; strangers
-get told to take a number.
+**The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands behind every Reception Desk, as seen by
+whoever placed it (beside it if there's no room, in front if there's no other way). Right-click them for the same
+hospital screen as the desk. They can't be hurt and go home when the desk is broken; strangers get told to take a number.
+The Hoofdgeneesheer can give them another name and look in the ⚙ Settings tab.
 
 ### Sub-specialties
 
@@ -480,7 +516,8 @@ of the day also brings in that day's Supply Crate (into the desk storage). Nobod
 ## Calls (raids): the extraction loop
 
 The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbord** (paper, red dye, paper over
-3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**.
+3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**. Click a wall and it
+hangs there; click the floor and it stands on its own legs.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too. One call per hospital at a time.
@@ -726,6 +763,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
+| **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
 **Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
@@ -794,7 +832,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | Facturation department | 12 purchases per day | 16 purchases per day |
 | Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
 | Lecture Hall | Bijscholing: enchant mod gear, up to level II | every Bijscholing at full level, plus Mending and Looting |
-| Helipad | 2 Supply Crates a day | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
+| Helipad | 2 Supply Crates a day (each 10% Rare) | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 | PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
 
@@ -857,7 +895,9 @@ XP is progress only: you bank it at the Study Desk and it is never spent. **Euro
 wallet is a bank account: it is kept on death and shown in the HUD and in `/medbro`.
 
 You earn euros like a hunter brings loot back to the guild: by carrying it home and handing it in at your
-hospital's **Facturation department**. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
+hospital. **Klevertjes** go to the **receptionist**, in every hospital from the first Praktijk on: right-click them with
+klevertjes in your hand and they take all the ones you carry (with anything else in your hand you get the hospital menu).
+Ores, old weapons and the rest go to the **Facturation department**, which takes klevertjes too, for the same price. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
 when a player kills them). Like everything you carry, klevertjes are lost when you die, so they are only worth
 something once you get them back to base.
 
@@ -924,7 +964,8 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 | 1 Lavement | €15 |
 
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
-one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit; ores,
+one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
+(and your receptionist takes them too, without this room); ores,
 emeralds, rotten flesh and old weapons together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
@@ -990,6 +1031,7 @@ piece on, it pops back into their inventory.
 | Student | Scrub Cap, Top, Pants, Shoes | chainmail | Light Blue Wool in the usual armor shapes | XP items within 6 blocks fly to you |
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
+| Tier 4 and up | Slaapmasker, Dienstfleece, Pyjamabroek, Antislipsokken (**Overuren set**, Epic) | just under diamond | Medical Fabric + Diamonds, Sterile Steel or a Patient File | +2 hearts, instruments recharge 25% faster (not on top of the Reinforced Coat) |
 | Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
 | Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
@@ -998,7 +1040,7 @@ piece on, it pops back into their inventory.
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
 **Armor tiers:** Hoodie, Jeans, Scrubs and Patient Gown are Common; the White Coat set and the Surgical pieces Uncommon; the Reinforced Coat
-Rare; and the five specialist and huisarts sets **Legendary**, so they never break.
+Rare; the Overuren set Epic; and the five specialist and huisarts sets **Legendary**, so they never break.
 
 ### Odd pieces (no set, anyone can wear them)
 
@@ -1010,10 +1052,12 @@ One small bonus each. A full class set is still better, but these fill the gaps 
 | Festival First-Aid Wellies | ★★ Uncommon | feet | 2 | walk faster through water | Leather–Bandage–Leather / Mud–_–Mud |
 | Steunkousen | ★★ Uncommon | legs | 4 | +5% movement speed | White Wool–String–White Wool / Bandage–_–Bandage twice |
 | Halskraag | ★★★ Rare | head | 2 (+1 toughness) | 30% less knockback | 3 Medical Fabric / Iron–Sterile Steel–Iron |
+| Wachtbroek | ★★★ Rare | legs | 5 (+1 toughness) | sneak twice as fast | 3 Medical Fabric / Iron–Sterile Steel–Iron / Medical Fabric–_–Medical Fabric |
+| Loopgips | ★★★ Rare | feet | 2 (+1 toughness) | step up full blocks without jumping | Bandage–_–Bandage / Medical Fabric–Sterile Steel–Medical Fabric |
 | Heupbeschermer | ★★★★ Epic | legs | 6 (+2 toughness) | half fall damage | loot only |
 | Leftover Covid Suit | ★★★★ Epic | chest | 7 (+2 toughness) | immune to infection | loot only |
 
-Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better tiers on harder calls), and 12% of supply crates hold one.
+Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better tiers on harder calls), and some supply crates hold one (8% of Common, 15% of Rare, 35% of Legendary ones).
 
 * Each specialist set has its own look: the surgeon in a teal gown with loupes, head lamp, mask, blue gloves and a few blood stains; the internist in a navy pinstripe suit with a red tie, glasses and a stethoscope; the Huisarts in a tweed flat cap, mustard cardigan with elbow patches, corduroys and hiking boots with red laces.
 * Each class wears only its own set: Chirurg the surgeon set, Internist the medicine consultant set, Huisarts the Huisarts set, Anesthesist the anesthesia set (ceil-blue scrubs, a loud purple bouffant cap, a mask and lime crocs) and Radioloog the lead apron set (with a radiation sign, lead glasses and fluffy darkroom slippers).
@@ -1029,7 +1073,7 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 
 * call bosses that throw it (Professor Boulpaep, Skelet van de anatomieles and every Exam Week boss): 10% on Rood and Code Zwart,
   5% on Oranje, never on Groen or Geel;
-* the best structure chests (1%) and supply crates (1%);
+* the best structure chests (1%), Legendary supply crates (2%) and Rare ones (0.5%);
 * hostile mobs killed by a player (1 in 2000).
 
 You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 12 damage to
@@ -1046,11 +1090,16 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 |---|---|
 | ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
 | ★★ Uncommon | Stethoscope, Syringe |
-| ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors |
-| ★★★★ Epic | Defibrillator, Oxygen Tank, Scalpel, Bone Saw, Doctor's Bag, Prescription Pad |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), MRI Magnet (Specialist Interne); and the Boron & Boulpaep, for everyone |
+| ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors, and one weapon per final class |
+| ★★★★ Epic | three weapons per final class (see the tier 5 arsenal above) |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
+
+**Descriptions** of weapons, throwables and armor all read the same, top to bottom: the tier, what it does (gold, one line per
+effect), who it is *for* (gray), one joke in quotes, and the durability with its repair item. Damage is a plain number, healing is
+in hearts, and the seconds behind a button are its cooldown: `Right-click (15s): ...`. A **charged hit** is a hit with a full
+attack bar. For developers: `GearText` holds the rules.
 
 **Drop lock**: the drop key (**Q**) needs two presses within 2 seconds for anything Legendary and for the Boron &
 Boulpaep, in your hand or with the mouse over it in an inventory. The first press only warns you; holding the key doesn't
@@ -1080,7 +1129,7 @@ XP levels, a quarter per item, and its tooltip shows the durability and what to 
 | Scrubs | Light Blue Wool |
 | Name Badge, White Coat, Hospital Clogs | White Wool |
 | Surgical Cap, Gown, Drapes, Clogs | Cyan Wool |
-| Reinforced Coat, Halskraag, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
+| Reinforced Coat, Overuren set, Halskraag, Wachtbroek, Loopgips, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
 | Neusmasker, Festival First-Aid Wellies, Steunkousen | Bandage |
 
 ## Advancements
@@ -1255,7 +1304,8 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 ## Config
 
-`config/hospimc.json` on the server is created on first start: admin supply-drop count/radius,
+`config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
+(`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
 claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill, day and night length,
 stat bonus per tier and the instrument cooldown, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
