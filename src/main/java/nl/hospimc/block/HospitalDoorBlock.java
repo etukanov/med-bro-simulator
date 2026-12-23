@@ -198,6 +198,8 @@ public class HospitalDoorBlock extends DoorBlock {
     public static boolean staffDoor(Level level, BlockPos pos, boolean open) {
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof DoorBlock door) || door instanceof EntranceDoorBlock || state.getValue(OPEN) == open) return false;
+        // Somebody still in the doorway? Then it closes by itself once they're gone (see tick).
+        if (!open && door instanceof HospitalDoorBlock && level instanceof ServerLevel sl && !clearDoorway(sl, pos, state, state.getValue(PAIRED))) return false;
         level.setBlock(pos, state.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
         BlockPos op = partnerPos(pos, state);
         BlockState other = level.getBlockState(op);
