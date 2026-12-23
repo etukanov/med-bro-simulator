@@ -66,7 +66,7 @@ public final class CareerCommand {
                 .then(HospitalCommand.node())
                 .then(Commands.literal("guide").executes(c -> {
                     nl.hospimc.world.Guide.give(c.getSource().getPlayerOrException());
-                    c.getSource().sendSuccess(() -> Component.literal("📖 Here is your Med-bro Simulator Encyclopedia."), false);
+                    c.getSource().sendSuccess(() -> Component.literal("📖 Here is your Med-bro Survival Guide. Page 1 knows what you should do next."), false);
                     return 1;
                 }))
                 .then(Commands.literal("hud").executes(c -> {

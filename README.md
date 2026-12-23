@@ -9,8 +9,10 @@ You start as a *Geneeskunde-aspirant* and work your way up to Specialist or Huis
 resources out in the world and bringing them home safely ("extraction"): whatever you carry is lost
 when you die, and only resources you study at a Study Desk count towards your career.
 
-Every player gets the **Med-bro Simulator Encyclopedia** (a written book) on their first join. It explains everything
-below in short pages (key words in bold), starting with a clickable table of contents; every page has a "◀ Contents" button back to it. Lost it? `/medbro guide` gives a new copy.
+Every player gets the **Med-bro Survival Guide** (a written book) on their first join. Page 1 is a checklist for your next rank with
+the one thing to do now, page 2 the same for your hospital; both update every time you open the book. Then comes a step-by-step
+walkthrough from your first loot to Professor, and a short part to look things up. Lost it? `/medbro guide` gives a new copy.
+An old Encyclopedia turns into the guide when you open it. The text lives in `tools/guide_gen.py`.
 
 ## Career ladder
 
@@ -451,12 +453,13 @@ Some nights (20% chance, and never in a world's first 7 nights) one random onlin
 
 * **No sleep.** The doctor on wachtdienst can't use a bed. Because they stay awake, the night can't be skipped
   by sleeping either (with the default rule that everyone must sleep): the rest of the server stays up with them.
-* **Patients come to you.** Every 20 seconds 1–3 patients (themed zombies, skeletons, spiders, husks)
-  turn up 14–25 blocks away, and every monster within 32 blocks goes for the doctor on wachtdienst. New waves
-  stop while 10 or more monsters are already around. They can be rare variants too.
+* **Patients come to you.** Every 30 seconds 1 or 2 patients (themed zombies, skeletons, spiders, husks)
+  turn up 14–25 blocks away, and every monster within 24 blocks goes for the doctor on wachtdienst. New waves
+  stop while 7 or more monsters are already around. They can be rare variants too.
 * **You can't forget it.** While on duty the doctor has a red `📞 WACHTDIENST: no sleep, extra monsters` bar at
   the top of the screen that counts down to dawn, a DECT that keeps ringing (music notes above their head, so
-  teammates can find them) and, every 30 seconds, a DECT call from a nurse who "just wants to check something".
+  teammates can find them) and the night nurse, who phones every 30 seconds above
+  the hotbar with a joke and the number of new patients. No joke repeats until all 54 have been used.
 * **Rewards.** Every monster the doctor kills pays +10 XP (up to 25 kills). Surviving until dawn without
   dying pays +75 XP, 2 coffees and a Patient File.
 
@@ -926,7 +929,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit; ores,
-emeralds and rotten flesh together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+emeralds, rotten flesh and old weapons together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
 | You hand in | You get |
@@ -938,6 +941,13 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
+| 1 Common weapon | €1 |
+| 1 Uncommon weapon | €5 |
+| 1 Rare weapon | €20 |
+
+**Second-hand instruments** (last button of that row): click an old weapon in your inventory to choose it, then click the
+button to sell it. A worn weapon pays less, down to half. Epic and Legendary weapons can't be sold. Apart from the Common
+ones, a weapon pays less than its materials cost, so crafting to sell makes no profit.
 
 **Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
 Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
@@ -1077,6 +1087,83 @@ XP levels, a quarter per item, and its tooltip shows the durability and what to 
 | Reinforced Coat, Halskraag, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
 | Neusmasker, Festival First-Aid Wellies, Steunkousen | Bandage |
 
+## Advancements
+
+The mod has its own tab in the vanilla advancements screen (**L**). They give no rewards, only bragging rights: the
+server is told in chat, except about the ones a whole hospital gets at the same moment (hospital tiers and room levels).
+Hidden ones only show up once you have them. Rank, hospital and wallet are checked every two seconds, so joining a
+hospital that is already a UZ counts. For a call you must have been in the zone; a mini-boss counts for every colleague
+in the zone when it goes down. `/medbro admin reset` clears them.
+
+Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.java` hands them out.
+
+- **Med-bro Simulator**: Welcome to med school. Your social life has been discharged.
+
+**Career**
+
+- **Survived the Toelatingsexamen**: Become a Geneeskunde student
+- **Stand There, Touch Nothing**: Become a Stagiair
+- **The Coat Is the Salary**: Become a Co-assistent
+- **48 Hours a Week (on Paper)**: Become an ASO, HAIO or ANIOS
+- **Mama, I Made It**: Become a specialist or huisarts. She has already told the whole village *(goal)*
+- **With My Experience...**: Become a Staflid or Praktijkhouder *(goal)*
+- **This Meeting Could Have Been a Consult**: Become a Diensthoofd or Kringvoorzitter *(goal)*
+- **Next Slide, Please**: Become a Professor *(challenge)*
+- **Not My Department**: Pick a sub-specialty
+- **Still Not Done Studying**: Start a Fellowship (a second sub-specialty)
+- **Identity Crisis**: Retrain to another class. Your parents are "fine" with it
+- **It's Only a Few Papers**: Start a PhD
+- **Major Revisions**: Defeat Reviewer 2
+- **Trust Me, I'm a Doctor**: Defend your PhD. The free sandwiches were the real reward *(goal)*
+- **Tweede Zit**: Fail an exam. There goes your summer *(hidden)*
+
+**Gear and habits**
+
+- **Breakfast of Champions**: Drink a Hospital Coffee
+- **Coffee Is Not a Personality**: Drink three coffees within 5 minutes and get the shakes *(hidden)*
+- **1,300 Pages, 0 Read**: Own a Boron & Boulpaep *(goal)*
+- **Applied Physiology**: Hit someone with the Boron & Boulpaep
+- **Have You Tried Dafalgan?**: Cure a sick villager
+- **Compensating for Something**: Own a Legendary class weapon *(goal)*
+- **Dressed to Heal**: Wear the full Legendary armor set of your class *(goal)*
+- **Ereloonsupplement Included**: Have €10.000 in your own wallet *(goal)*
+- **Professional Disagreement**: Take down another doctor
+
+**Hospital**
+
+- **Your Badge Doesn't Work Yet**: Join a hospital, or open your own
+- **We're Not Taking New Patients**: Open your own praktijk
+- **For the Greater Good**: Put euros in the hospital kas. You will never see them again
+- **Now With a Second Toilet**: Work in a Kliniek
+- **Parking: €4 per Hour**: Work in a Regionaal Ziekenhuis
+- **Nobody Knows Who's in Charge**: Work in a Ziekenhuisnetwerk *(goal)*
+- **UZ or It Didn't Happen**: Work in a UZ *(challenge)*
+- **Somebody Actually Works Here**: Work in a hospital with a level II room
+- **Where the Budget Went**: Work in a hospital with a level III room *(goal)*
+- **Only Came for the Sandwiches**: Follow a Bijscholing at the Lecture Podium
+- **Sleep Is for the Patients**: Survive a wachtdienst *(goal)*
+
+**Calls**
+
+- **Wee-Woo**: Finish a call and get home alive
+- **I Could Have Walked**: Ride along with the MUG or the helicopter
+- **Delegating Is a Skill**: Take a hired helper on a call
+- **HR Would Like a Word**: Lose a hired helper on the job *(hidden)*
+- **Multidisciplinary Meeting**: Finish a call that at least three colleagues showed up for
+- **Auscultating a Tree**: Reach Burnout III *(hidden)*
+- **And How Does That Make You Feel?**: Clear your burnout on the PAAZ couch
+- **This Is Fine**: Finish an Oranje call and get home alive
+- **Not Covered by Insurance**: Finish a Rood call and get home alive *(goal)*
+- **Code Zwart, Code Brown**: Finish a Code Zwart call and get home alive *(goal)*
+- **The Grand Rounds**: Finish all six Code Zwart calls *(challenge)*
+
+**Mini-bosses**
+
+- **Discharged Against Medical Advice**: Help take down a mini-boss
+- **I Am the Manager**: Help take down the Patient's Angry Mother
+- **Chapter 37, Page 1,104**: Help take down Professor Boulpaep *(goal)*
+- **Exit Interview**: Help take down all nine mini-bosses of the normal calls *(challenge)*
+
 ## Rank HUD
 
 A bar at the top of your screen shows your class, XP, progress to the next exam, and "(ready!)"
@@ -1151,7 +1238,7 @@ cures everyone.
 Gameplay happens in the desk menus, so chat commands are information only:
 
 * `/medbro`: your class, XP and next exam; your hospital, its XP, upgrades and members online
-* `/medbro guide`: a new copy of the Med-bro Simulator Encyclopedia
+* `/medbro guide`: a new copy of the Med-bro Survival Guide
 * `/medbro hud`: show or hide the rank bar
 * `/medbro border`: show the edge of the base you're in (or your own) with particles for 30 seconds
 * `/medbro messages`: turn the "Entering / Leaving <hospital>" messages on or off (just for you; saved)
@@ -1164,7 +1251,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
 * Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
-  * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties and burnout back to zero.
+  * `/medbro admin reset <player>`: rank, Career XP, euros, kills, deaths, PhD, sub-specialties, burnout and advancements back to zero.
     They keep their items and their hospital. The player has to be online.
   * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, members), also while they're offline.
     Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.

@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "hospimc:name_badge"
+    },
+    "title": "Your Badge Doesn't Work Yet",
+    "description": "Join a hospital, or open your own"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

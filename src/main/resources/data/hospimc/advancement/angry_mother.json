@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_boss",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": "I Am the Manager",
+    "description": "Help take down the Patient's Angry Mother"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

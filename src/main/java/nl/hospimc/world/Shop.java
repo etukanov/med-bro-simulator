@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.item.GearTier;
 import nl.hospimc.item.Medication;
 import nl.hospimc.registry.ModItems;
 
@@ -29,8 +30,9 @@ import java.util.function.Supplier;
  * Facturation department (billing counter), two rows:
  *  - Terugbetaling (trade-in): hand in Mutualiteit klevertjes, ores and junk for euros. Huisartsen and specialists
  *    get their ereloonsupplement (+15% / +25%) on top. No limit on klevertjes; ores,
- *    emeralds and rotten flesh together pay at most {@link #TRADE_LIMIT} per player per in-game day, because farms and
- *    villagers would otherwise earn far more than calls do.
+ *    emeralds, rotten flesh and old instruments together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
+ *    farms and villagers would otherwise earn far more than calls do.
+ *  - Second-hand instruments (same row): a Common, Uncommon or Rare mod weapon for a few euros, see {@link #weaponPrice}.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
@@ -38,7 +40,7 @@ import java.util.function.Supplier;
  */
 public final class Shop {
     public static final int DAILY_LIMIT = 8;
-    /** Euros per player per in-game day for vanilla items (see {@link TradeIn#limited}), before the ereloonsupplement. */
+    /** Euros per player per in-game day for vanilla items (see {@link TradeIn#limited}) and old instruments, before the ereloonsupplement. */
     public static final int TRADE_LIMIT = 100;
 
     /** Player -> [in-game day, euros they got for limited trade-ins that day]. */
@@ -50,7 +52,7 @@ public final class Shop {
 
     private static long today(ServerPlayer p) { return DayLength.dayNumber(p.level().getServer().overworld()); }
 
-    /** Euros p can still get today for ores, emeralds and rotten flesh. */
+    /** Euros p can still get today for ores, emeralds, rotten flesh and old instruments. */
     public static int tradeLeft(ServerPlayer p) {
         List<Long> t = p.getAttached(TRADED);
         return t == null || t.size() != 2 || t.get(0) != today(p) ? TRADE_LIMIT : (int) Math.max(0, TRADE_LIMIT - t.get(1));
@@ -170,9 +172,13 @@ public final class Shop {
     public static String tradeInBlocker(ServerPlayer p, UUID owner, TradeIn t) {
         if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
         if (Career.countItem(p, t.item().get()) < t.count()) return "You need " + t.count() + "× " + t.name() + " in your inventory.";
-        if (t.limited() && tradeLeft(p) < t.euros()) return "The fiscus is watching: ores, emeralds and rotten flesh pay at most " + Wallet.format(TRADE_LIMIT)
-                + " a day (" + Wallet.format(tradeLeft(p)) + " left). Klevertjes and calls have no limit.";
+        if (t.limited() && tradeLeft(p) < t.euros()) return limitText(p);
         return null;
+    }
+
+    private static String limitText(ServerPlayer p) {
+        return "The fiscus is watching: ores, emeralds, rotten flesh and old instruments pay at most " + Wallet.format(TRADE_LIMIT)
+                + " a day (" + Wallet.format(tradeLeft(p)) + " left). Klevertjes and calls have no limit.";
     }
 
     /** How many batches p can hand in right now: what they carry, and for limited items what the daily limit still allows. */
@@ -190,13 +196,68 @@ public final class Shop {
         }
         int batches = all ? batches(p, t) : 1;
         Career.removeItem(p, t.item().get(), batches * t.count());
-        int base = batches * t.euros();
-        if (t.limited()) p.setAttached(TRADED, List.of(today(p), (long) TRADE_LIMIT - tradeLeft(p) + base));
+        pay(p, batches * t.count() + "× " + t.name(), batches * t.euros(), t.limited());
+    }
+
+    /** Pays base euros plus the ereloonsupplement for what was just handed in, and counts it towards the daily limit if limited. */
+    private static void pay(ServerPlayer p, String what, int base, boolean limited) {
+        if (limited) p.setAttached(TRADED, List.of(today(p), (long) TRADE_LIMIT - tradeLeft(p) + base));
         int extra = Wallet.supplement(p, base);
         Wallet.add(p, base + extra);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.6f);
-        p.sendOverlayMessage(Component.literal("💶 " + batches * t.count() + "× " + t.name() + " → " + Wallet.format(base)
+        p.sendOverlayMessage(Component.literal("💶 " + what + " → " + Wallet.format(base)
                 + Wallet.supplementText(extra)
                 + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
+    }
+
+    // ── Second-hand instruments ──
+
+    /** What an unused weapon of this tier pays, before the ereloonsupplement; 0: can't be sold. Rare stays below the €30 of the diamond in it. */
+    public static int weaponPrice(GearTier tier) {
+        return switch (tier) {
+            case COMMON -> 1;
+            case UNCOMMON -> 5;
+            case RARE -> 20;
+            case EPIC, LEGENDARY -> 0;
+        };
+    }
+
+    /** What this very weapon pays: the more worn, the less, down to half (always at least €1). 0: can't be sold. */
+    public static int weaponPrice(ItemStack weapon) {
+        int full = isWeapon(weapon) ? weaponPrice(GearTier.of(weapon.getItem())) : 0;
+        if (full == 0 || !weapon.isDamageableItem()) return full;
+        double wear = (double) weapon.getDamageValue() / weapon.getMaxDamage();
+        return (int) Math.max(1, Math.round(full * (1 - wear / 2)));
+    }
+
+    /** One of the mod's own weapons, of any tier. */
+    public static boolean isWeapon(ItemStack stack) {
+        return Bijscholing.isGear(stack) && ModItems.gearType(stack.getItem()) == ModItems.GearType.WEAPON;
+    }
+
+    /** Why this weapon can't be sold right now, or null if it can. */
+    public static String weaponBlocker(ServerPlayer p, UUID owner, ItemStack weapon) {
+        if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
+        if (!isWeapon(weapon)) return "Only instruments (mod weapons) can be sold here.";
+        int euros = weaponPrice(weapon);
+        if (euros == 0) return GearTier.of(weapon.getItem()).label + " instruments can't be sold. The ethics committee would like a word.";
+        return tradeLeft(p) < euros ? limitText(p) : null;
+    }
+
+    /** Sells one weapon out of the player's inventory (this exact stack, not just any of the same kind). */
+    public static void sellWeapon(ServerPlayer p, UUID owner, ItemStack weapon) {
+        String why = weaponBlocker(p, owner, weapon);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return;
+        }
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            if (p.getInventory().getItem(i) != weapon) continue;
+            int euros = weaponPrice(weapon);
+            String name = weapon.getHoverName().getString();
+            p.getInventory().setItem(i, ItemStack.EMPTY);
+            pay(p, name, euros, true);
+            return;
+        }
     }
 }

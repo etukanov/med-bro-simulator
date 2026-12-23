@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:tier_5",
+  "display": {
+    "icon": {
+      "id": "hospimc:patient_file"
+    },
+    "title": "With My Experience...",
+    "description": "Become a Staflid or Praktijkhouder",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
