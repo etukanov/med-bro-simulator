@@ -51,7 +51,7 @@ public final class ModBlocks {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("entrance_door"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.EntranceDoorBlock.Sensor::new, java.util.Set.of(ENTRANCE_DOOR)));
 
-    // Building blocks: floors take a wayfinding line, linoleum also comes as stairs and slabs
+    // Hospital floors: linoleum also comes as stairs and slabs
     public static final Block WHITE_LINOLEUM = floor("white_linoleum", MapColor.SNOW);
     public static final Block WHITE_LINOLEUM_STAIRS = stairs("white_linoleum_stairs", WHITE_LINOLEUM, MapColor.SNOW);
     public static final Block WHITE_LINOLEUM_SLAB = slab("white_linoleum_slab", MapColor.SNOW);
@@ -63,9 +63,6 @@ public final class ModBlocks {
     public static final Block LIGHT_BLUE_LINOLEUM_SLAB = slab("light_blue_linoleum_slab", MapColor.COLOR_LIGHT_BLUE);
     public static final Block LAB_TILES = floor("lab_tiles", MapColor.COLOR_LIGHT_GRAY);
     public static final Block OPERATING_ROOM_TILES = floor("operating_room_tiles", MapColor.WARPED_NYLIUM);
-    public static final Block WHITE_WALL_TILES = register("white_wall_tiles", Block::new, building(MapColor.SNOW));
-    public static final Block MINT_WALL_TILES = register("mint_wall_tiles", Block::new, building(MapColor.GRASS));
-    public static final Block STRIPED_WALL_TILES = register("striped_wall_tiles", Block::new, building(MapColor.SNOW));
 
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
     public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
@@ -107,7 +104,7 @@ public final class ModBlocks {
     }
 
     private static Block floor(String name, MapColor color) {
-        return register(name, nl.hospimc.block.HospitalFloorBlock::new, building(color));
+        return register(name, Block::new, building(color));
     }
 
     private static Block stairs(String name, Block full, MapColor color) {

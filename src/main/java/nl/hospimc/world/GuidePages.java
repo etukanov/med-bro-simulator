@@ -122,7 +122,7 @@ final class GuidePages {
             {"Gear rules", "Rarer gear lasts longer. **Legendary** never breaks, and needs **Q** twice to drop.\n\nTwo **trinket** slots and a **backpack** slot sit next to your character. Open the backpack with **B**. All of it drops when you die."},
             {"Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."},
             {"Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"},
-            {"Floors and walls", "**Linoleum** x8: 8 Stone around a dye (white, green, light blue)\n**Wall tiles** x8: 8 White Concrete around a Clay Ball\n**Wayfinding Line** x8: Paper, dye. Sticks to linoleum."},
+            {"Floors", "**Linoleum** x8: 8 Stone around White, Green or Light Blue Dye. Also stairs and slabs.\n\n**Lab tiles** x8: 8 White Linoleum around Black Dye\n**Operating room tiles** x4: 2 White, 2 Mint, checkered"},
             {"Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."},
             {"Rooms: start", "**Pharmacy**: free bandages, a shop for coffee and medication\n**Waiting Room**: bigger base\n\nLevel **II** brings a colleague or a better effect, **III** the best one."},
             {"Rooms: Kliniek", "**Facturation**: euros\n**Emergency**: better calls\n**Lab**: more study XP\n**Lecture Hall**: enchanting\n**Cafeteria**: free coffee\n**PAAZ**: cures burnout"},

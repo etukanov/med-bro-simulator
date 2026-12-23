@@ -980,22 +980,15 @@ Inside a hospital's border they only open for its staff (every role); outsiders 
 everyone can use them. Redstone, wind charges and mobs never open them, and zombies can't break them. A visitor who is
 already inside (under a roof, on the reception desk's side) can always leave through the entrance door.
 
-### Floors and walls
+### Floors
 
-Cheap blocks to build the hospital itself. They do nothing special, except look sterile.
+Cheap floors for the hospital itself. They do nothing special, except look sterile.
 
 | Block | Recipe |
 |---|---|
 | **Linoleum** (White, Mint Green, Light Blue) | 8 Stone around White, Green or Light Blue Dye, makes 8. Dye it again the same way. Also as stairs and slabs |
 | **Checkered Lab Tiles** | 8 White Linoleum around Black Dye, makes 8 |
 | **Checkered Operating Room Tiles** | 2 White and 2 Mint Green Linoleum in a checker pattern, makes 4 |
-| **White Wall Tiles** | 8 White Concrete around a Clay Ball, makes 8 |
-| **Mint Green / Striped Wall Tiles** | 8 White Wall Tiles around Green / Cyan Dye, makes 8. The stripe matches the Hospital Doors |
-| **Wayfinding Line** (Red, Blue, Yellow, Green) | Paper + dye, makes 8 |
-
-**Wayfinding lines:** right-click a full block of linoleum or checkered tiles to stick a line on it. Lines of the same color next to
-each other join up by themselves. The line is part of the floor, so doors, beds and furniture can stand on it. Another color
-replaces the line, shears peel it off, and breaking the floor gives back both.
 
 **Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.
