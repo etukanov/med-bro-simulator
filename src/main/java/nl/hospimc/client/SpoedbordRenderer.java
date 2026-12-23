@@ -94,7 +94,7 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
         y += LINE;
         List<Call> calls = s.waiting();
         if (calls.isEmpty()) {
-            c.text(fit("New calls! Right-click to see them", w - 2 * PAD), PAD, y, TEXT);
+            c.text(fit("Nobody on duty, no calls", w - 2 * PAD), PAD, y, TEXT);
             return;
         }
         int room = h - y;
