@@ -1,6 +1,7 @@
 package nl.hospimc.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -29,6 +30,8 @@ public class DeskBlockEntity extends BlockEntity {
 
     /** Name from a renamed desk item, used when the praktijk is opened on this (still unbound) desk. */
     public String pendingName;
+    /** Where the receptionist stands: away from whoever placed the desk. Null for desks from before this was remembered. */
+    public Direction behind;
 
     public DeskBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.DESK_ENTITY, pos, state);
@@ -41,6 +44,7 @@ public class DeskBlockEntity extends BlockEntity {
         ContainerHelper.loadAllItems(in, storage.getItems());
         pendingName = in.getStringOr("pending_name", "");
         if (pendingName.isEmpty()) pendingName = null;
+        behind = Direction.byName(in.getStringOr("behind", ""));
     }
 
     @Override
@@ -48,6 +52,7 @@ public class DeskBlockEntity extends BlockEntity {
         super.saveAdditional(out);
         ContainerHelper.saveAllItems(out, storage.getItems());
         if (pendingName != null) out.putString("pending_name", pendingName);
+        if (behind != null) out.putString("behind", behind.getName());
     }
 
     @Override
