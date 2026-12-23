@@ -26,6 +26,8 @@
   "item.hospimc.doctors_bag": "Doctor's Bag",
   "block.hospimc.reception_desk": "Reception Desk",
   "block.hospimc.supply_crate": "Medical Supply Crate",
+  "block.hospimc.rare_supply_crate": "Rare Medical Supply Crate",
+  "block.hospimc.legendary_supply_crate": "Legendary Medical Supply Crate",
   "effect.hospimc.bleeding": "Bleeding",
   "itemGroup.hospimc": "Med-bro Simulator",
   "itemGroup.hospimc.gear": "Gear: Scrubs & Scalpels",

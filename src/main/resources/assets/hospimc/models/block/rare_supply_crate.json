@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hospimc:block/rare_supply_crate_top",
+    "side": "hospimc:block/rare_supply_crate_side"
+  }
+}

@@ -14,7 +14,6 @@ import nl.hospimc.world.Burnout;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.LootHooks;
 import nl.hospimc.world.PvpRules;
-import nl.hospimc.world.SupplyDrops;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,6 +44,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Shop.init();
         nl.hospimc.world.ClockIn.init();
         LootHooks.init();
+        nl.hospimc.world.StructureCrates.init();
         nl.hospimc.item.ClassKit.init();
         nl.hospimc.world.Rooms.init();
         nl.hospimc.world.Prefs.init();
@@ -89,6 +89,7 @@ public class HospiMC implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             nl.hospimc.world.Exams.clear();
             nl.hospimc.world.Leftovers.clear();
+            nl.hospimc.world.StructureCrates.clear();
             nl.hospimc.world.NightShift.clear();
             nl.hospimc.world.Border.clear();
             nl.hospimc.world.Hud.clear();
@@ -144,6 +145,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.career.SubSpecialty.tick(server);
             nl.hospimc.world.Border.tick(server);
             nl.hospimc.world.Leftovers.tick();
+            nl.hospimc.world.StructureCrates.tick();
             nl.hospimc.world.Advancements.tick(server);
         });
         LOGGER.info("Med-bro Simulator loaded: time to become a doctor.");

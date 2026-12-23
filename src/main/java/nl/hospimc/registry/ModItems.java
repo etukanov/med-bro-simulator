@@ -265,7 +265,10 @@ public final class ModItems {
 
     // ── Blocks ──
     public static final Item RECEPTION_DESK = blockItem(ModBlocks.RECEPTION_DESK, Rarity.RARE);
-    public static final Item SUPPLY_CRATE = blockItem(ModBlocks.SUPPLY_CRATE, Rarity.UNCOMMON);
+    public static final Item SUPPLY_CRATE = crate(ModBlocks.SUPPLY_CRATE, Rarity.COMMON, "Mostly bandages. The good stuff was already signed out.");
+    public static final Item RARE_SUPPLY_CRATE = crate(ModBlocks.RARE_SUPPLY_CRATE, Rarity.RARE, "Purchasing swears this was never ordered.");
+    public static final Item LEGENDARY_SUPPLY_CRATE = nl.hospimc.item.GearTier.set(
+            crate(ModBlocks.LEGENDARY_SUPPLY_CRATE, Rarity.EPIC, "Booked by the hospital director as \"office supplies\"."), nl.hospimc.item.GearTier.LEGENDARY);
     public static final Item STUDY_DESK = blockItem(ModBlocks.STUDY_DESK, Rarity.UNCOMMON);
     public static final Item SPOEDBORD = blockItem(ModBlocks.SPOEDBORD, Rarity.UNCOMMON);
     public static final Item AUTOPSY_TABLE = blockItem(ModBlocks.AUTOPSY_TABLE, Rarity.RARE);
@@ -471,6 +474,11 @@ public final class ModItems {
 
     private static Item blockItem(Block block, Rarity rarity) {
         return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), p -> new BlockItem(block, p),
+                new Item.Properties().useBlockDescriptionPrefix().rarity(rarity));
+    }
+
+    private static Item crate(Block block, Rarity rarity, String joke) {
+        return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), p -> new nl.hospimc.item.SupplyCrateItem(block, p, joke),
                 new Item.Properties().useBlockDescriptionPrefix().rarity(rarity));
     }
 
