@@ -1,8 +1,9 @@
 # Helper scripts
 
 - `guide_gen.py` regenerates `src/main/java/nl/hospimc/world/GuidePages.java` (the in-game guide; its first two pages are written per player in `Guide.java`). Edit the page text in it, then run `python3 tools/guide_gen.py`.
-- `specialist_armor.py`, `examiner_armor.py`, `round7_assets.py` painted the armor and block textures (need Pillow; some read vanilla textures from a local folder).
-- `paaz_assets.py` paints the PAAZ couch and the burnout icon (needs Pillow).
+- `specialist_armor.py`, `examiner_armor.py` painted the armor textures (need Pillow; some read vanilla textures from a local folder).
+- `furniture_assets.py` paints the desks, tables, machines and the therapy couch, and writes their models and blockstates (needs Pillow). `--preview FILE.png` draws them all, without the game (needs numpy). Collision boxes are in `ModBlocks.java`.
+- `paaz_assets.py` paints the burnout icon (needs Pillow).
 - `boss_looks.py` paints every boss (needs Pillow). Their boxes are in `assets/hospimc/boss_shapes.txt`; run it again after changing those.
 - `door_assets.py` paints the SPOED, hospital and entrance doors and writes their models, recipes, loot tables and tags (needs Pillow).
 - `spoedbord_assets.py` paints the Spoedbord and writes its models and blockstates (needs Pillow).

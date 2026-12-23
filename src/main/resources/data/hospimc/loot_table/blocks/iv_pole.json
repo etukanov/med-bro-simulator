@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:iv_pole",
+            "state": {
+              "half": "lower"
+            }
+          },
           "name": "hospimc:iv_pole"
         }
       ],

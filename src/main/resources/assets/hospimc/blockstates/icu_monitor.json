@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/icu_monitor"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/icu_monitor"
+  },
+  "facing=east": {
+   "model": "hospimc:block/icu_monitor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/icu_monitor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/icu_monitor",
+   "y": 270
   }
+ }
 }

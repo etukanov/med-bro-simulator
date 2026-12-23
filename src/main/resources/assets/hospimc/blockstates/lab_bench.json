@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/lab_bench"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/lab_bench"
+  },
+  "facing=east": {
+   "model": "hospimc:block/lab_bench",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/lab_bench",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/lab_bench",
+   "y": 270
   }
+ }
 }

@@ -8,6 +8,13 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:paaz_couch",
+            "state": {
+              "part": "head"
+            }
+          },
           "name": "hospimc:paaz_couch"
         }
       ],

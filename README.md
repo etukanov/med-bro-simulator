@@ -829,6 +829,10 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
 
+Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front: it faces you when you place them. The
+**Waiting Room Bench** seats one: right-click to sit down, right-click again (or sneak + right-click) for the room's menu.
+Put a few side by side for a row. The **Therapy Couch** is two blocks long, like a bed.
+
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
 Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
 *Chronisch slaaptekort* (Night Vision), *Olifantenhuid* (Absorption I: 2 extra hearts until they're gone) and

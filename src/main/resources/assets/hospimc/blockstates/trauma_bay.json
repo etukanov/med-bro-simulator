@@ -1,7 +1,19 @@
 {
-  "variants": {
-    "": {
-      "model": "hospimc:block/trauma_bay"
-    }
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/trauma_bay"
+  },
+  "facing=east": {
+   "model": "hospimc:block/trauma_bay",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/trauma_bay",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/trauma_bay",
+   "y": 270
   }
+ }
 }
