@@ -1,19 +1,34 @@
 {
  "variants": {
-  "facing=north": {
-   "model": "hospimc:block/trauma_bay"
-  },
-  "facing=east": {
-   "model": "hospimc:block/trauma_bay",
-   "y": 90
-  },
-  "facing=south": {
-   "model": "hospimc:block/trauma_bay",
+  "facing=north,part=head": {
+   "model": "hospimc:block/trauma_bay_head",
    "y": 180
   },
-  "facing=west": {
-   "model": "hospimc:block/trauma_bay",
+  "facing=north,part=foot": {
+   "model": "hospimc:block/trauma_bay_foot",
+   "y": 180
+  },
+  "facing=east,part=head": {
+   "model": "hospimc:block/trauma_bay_head",
    "y": 270
+  },
+  "facing=east,part=foot": {
+   "model": "hospimc:block/trauma_bay_foot",
+   "y": 270
+  },
+  "facing=south,part=head": {
+   "model": "hospimc:block/trauma_bay_head"
+  },
+  "facing=south,part=foot": {
+   "model": "hospimc:block/trauma_bay_foot"
+  },
+  "facing=west,part=head": {
+   "model": "hospimc:block/trauma_bay_head",
+   "y": 90
+  },
+  "facing=west,part=foot": {
+   "model": "hospimc:block/trauma_bay_foot",
+   "y": 90
   }
  }
 }
