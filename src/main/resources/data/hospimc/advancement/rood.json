@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:oranje",
+  "display": {
+    "icon": {
+      "id": "hospimc:defibrillator"
+    },
+    "title": "Not Covered by Insurance",
+    "description": "Finish a Rood call and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

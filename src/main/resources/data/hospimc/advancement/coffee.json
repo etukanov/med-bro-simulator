@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "hospimc:coffee"
+    },
+    "title": "Breakfast of Champions",
+    "description": "Drink a Hospital Coffee"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

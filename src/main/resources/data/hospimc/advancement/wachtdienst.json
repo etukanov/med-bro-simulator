@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:pager"
+    },
+    "title": "Sleep Is for the Patients",
+    "description": "Survive a wachtdienst",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

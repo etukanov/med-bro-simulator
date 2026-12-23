@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:boron",
+  "display": {
+    "icon": {
+      "id": "hospimc:de_boron"
+    },
+    "title": "Applied Physiology",
+    "description": "Hit someone with the Boron & Boulpaep"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

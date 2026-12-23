@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "hospimc:paaz_couch"
+    },
+    "title": "Auscultating a Tree",
+    "description": "Reach Burnout III",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

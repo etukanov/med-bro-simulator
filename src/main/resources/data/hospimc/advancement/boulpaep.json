@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:first_boss",
+  "display": {
+    "icon": {
+      "id": "hospimc:de_boron"
+    },
+    "title": "Chapter 37, Page 1,104",
+    "description": "Help take down Professor Boulpaep",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

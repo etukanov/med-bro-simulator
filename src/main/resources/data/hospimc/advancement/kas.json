@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:klevertje"
+    },
+    "title": "For the Greater Good",
+    "description": "Put euros in the hospital kas. You will never see them again"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
