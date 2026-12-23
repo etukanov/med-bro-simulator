@@ -216,5 +216,8 @@
   "block.hospimc.light_blue_linoleum": "Light Blue Linoleum",
   "block.hospimc.gray_linoleum_stairs": "Gray Linoleum Stairs",
   "block.hospimc.gray_linoleum_slab": "Gray Linoleum Slab",
-  "block.hospimc.gray_linoleum": "Gray Linoleum"
+  "block.hospimc.gray_linoleum": "Gray Linoleum",
+  "block.hospimc.kleedkast": "Kleedkast",
+  "block.hospimc.hospital_bed": "Hospital Bed",
+  "block.hospimc.tl_lamp": "TL Lamp"
 }
