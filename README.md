@@ -287,6 +287,7 @@ Laughing Gas Cylinder) hit for 3 more damage, because without the Propofol Pump 
 set beat a diamond sword with Sharpness V and full Protection IV diamond. The damage course is a percentage of everything the
 weapon deals (hits, precision cuts, beams, throws), so it favours no class. The Internist's Epic weapons hit for 1 more, the
 Propofol Pump goes from 11 to 12 and the Anesthesia set from +2 to +4 hearts, because the Anesthesist lost most simulated duels.
+The six Code Zwart bosses have 50% more health, so they still take a while with trained gear.
 
 ## Crafting tree
 
@@ -649,7 +650,7 @@ with modifiers; and Oranje calls; at **level III** also Rood and Code Zwart (you
 **Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
 structure of its kind. Code Zwart patients have ×4.5 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
-knockback resistance; mini-bosses have 450–700 health, armor toughness and Resistance I. The zone is 64 blocks
+knockback resistance; mini-bosses have 675–1050 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
 around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
 In the Nether and the End you also have to get the loot back through a portal before you can extract.
