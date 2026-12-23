@@ -82,6 +82,10 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(BlockSoundSets.GLASS).lightLevel(s -> 15).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
+    /** One sign for all special rooms: click it to pick the room and the arrow. */
+    public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1f).lightLevel(s -> 6).noOcclusion().noCollision().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW);
     public static final Block RECEPTION_BENCH = room("waiting_bench", nl.hospimc.world.Rooms.Room.WAITING_ROOM, MapColor.COLOR_LIGHT_BLUE);
     public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN);

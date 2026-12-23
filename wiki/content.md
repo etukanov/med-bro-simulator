@@ -90,6 +90,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up. They all close by themselves and push monsters out of the doorway.
 - **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
 - **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning.
+- **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
 

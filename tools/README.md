@@ -7,6 +7,7 @@
 - `door_assets.py` paints the SPOED, hospital and entrance doors and writes their models, recipes, loot tables and tags (needs Pillow).
 - `building_blocks.py` paints the linoleum and writes its models, recipes, loot tables, names and tags (needs Pillow).
 - `furniture_assets.py` paints the Kleedkast, Hospital Bed and TL Lamp and writes their models, recipes, loot tables and names (needs Pillow).
+- `sign_assets.py` paints the hospital signs (one per special room) and writes their models, blockstates, recipe and loot table (needs Pillow and the font Carlito Bold).
 - `spoedbord_assets.py` paints the Spoedbord and writes its models and blockstates (needs Pillow).
 - `held_weapons.py` turns the syringe and exam pencil around in the hand, so the tip points forward. All weapons are held at vanilla size.
 - `advancements.py` writes the advancements (texts, icons, tree). Edit the list in it, then run it; `--list` prints them.
