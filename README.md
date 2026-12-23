@@ -733,7 +733,8 @@ Desk; the owner and Ziekenhuismanagers can hire. You pay once, from the kas firs
 | third | €4.000 | UZ |
 
 * They patrol inside the border, open doors with their own keys (and close them again), and fight **monsters** there. Not
-  creepers, not examiners, and endermen and the like only when those are after your staff. Their kills drop no loot and no XP.
+  creepers, not examiners, and endermen and the like only when those are after your staff. Their
+  kills give no euros, XP, klevertjes or other player rewards, only what the monster drops anyway.
 * An **outsider** gets a warning and **10 seconds** to leave before the guard attacks. Whoever hurts staff inside the border, or a guard,
   gets no warning for a minute. A target in the flashlight's beam glows.
 * Players with an **open invite** are left alone. Expecting more friends? Turn on **Visiting hours** in the settings.
