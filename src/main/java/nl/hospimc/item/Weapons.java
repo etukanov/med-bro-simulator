@@ -318,6 +318,7 @@ public final class Weapons {
             net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball blade =
                     new net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball(level, p, stack.copyWithCount(1));
             blade.addTag(TAG);
+            ClassKit.markThrown(level, blade, stack);
             blade.shootFromRotation(p, p.getXRot(), p.getYRot(), 0f, 2.2f, 0.3f);
             level.addFreshEntity(blade);
             level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.8f, 1.6f);
@@ -501,6 +502,7 @@ public final class Weapons {
             net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball rx =
                     new net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball(level, p, new ItemStack(nl.hospimc.registry.ModItems.PRESCRIPTION));
             rx.addTag(TAG);
+            ClassKit.markThrown(level, rx, stack);
             rx.shootFromRotation(p, p.getXRot(), p.getYRot(), 0f, 1.4f, 0.5f);
             level.addFreshEntity(rx);
             level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1.4f);

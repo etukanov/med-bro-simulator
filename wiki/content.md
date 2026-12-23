@@ -47,7 +47,7 @@ Training Positions and RIZIV Numbers are rare loot (good structures, rare ★ mo
 | Class | Plays as | Special trick | Full set bonus |
 |---|---|---|---|
 | **Chirurg** | melee damage | precision cuts (crits) and stacking bleeding | +6 hearts, Strength, Haste, every hit bleeds |
-| **Anesthesist** | tank, crowd control | heavy swings slow and weaken | +2 hearts, Resistance, immune to slowness and weakness |
+| **Anesthesist** | tank, crowd control | heavy swings slow and weaken | +4 hearts, Resistance, immune to slowness and weakness |
 | **Internist** | sustain | life-steal on every hit, team heals | +3 hearts, Resistance, immune to poison, bleeding, infection |
 | **Radioloog** | ranged damage | piercing X-ray beams; sneak + right-click to see enemies through walls | +6 hearts, Resistance, Night Vision, Speed, stronger beams |
 | **Huisarts** | all-rounder | sneak + right-click switches melee/ranged stance | +8 hearts, Resistance, Strength, Speed II, no fall damage, +3 from behind |
@@ -111,7 +111,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
 | Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh and old weapons up to Rare: at most €100 a day each player); buy XP items (limited per day) |
-| Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP |
+| Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP: up to +50% damage on a weapon, Protection on armor, and more |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |
 | Operating Room | stronger regeneration in your base |

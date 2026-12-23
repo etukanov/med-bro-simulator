@@ -79,7 +79,7 @@ public final class ArmorSets {
         OVERUREN("overuren_set_health", 4, false, ArmorSets::overuren),
         SURGEON("surgeon_set_health", 12, false, ArmorSets::surgeon),
         CONSULTANT("consultant_set_health", 6, true, ArmorSets::consultant),
-        ANESTHESIA("anesthesia_set_health", 4, true, ArmorSets::anesthesia),
+        ANESTHESIA("anesthesia_set_health", 8, true, ArmorSets::anesthesia),
         RADIOLOGY("radiology_set_health", 12, true, ArmorSets::radiology),
         HUISARTS("huisarts_set_health", 16, true, ArmorSets::huisarts);
 
@@ -134,7 +134,7 @@ public final class ArmorSets {
         if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Surgeon set", "+6 ♥, bleeding hits");
         if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Medicine consultant set", "+3 ♥, no poison/bleed");
         if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 ♥, Strength I");
-        if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+2 ♥, no slow/weakness");
+        if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+4 ♥, no slow/weakness");
         if (wearsAll(p, radiology())) return new Worn(ModItems.LEAD_APRON, "Lead apron set", "+6 ♥, X-ray +1 damage");
         if (wearsAll(p, overuren())) return new Worn(ModItems.DIENSTFLEECE, "Overuren set", "+2 ♥, faster recharge");
         if (wearsAll(p, scrubs())) return new Worn(ModItems.SCRUB_TOP, "Scrubs set", "XP items fly to you");
