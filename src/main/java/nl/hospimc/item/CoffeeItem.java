@@ -42,7 +42,9 @@ public class CoffeeItem extends Item {
         Deque<Long> cups = CUPS.computeIfAbsent(p.getUUID(), k -> new ArrayDeque<>());
         while (!cups.isEmpty() && now - cups.peekFirst() > WINDOW) cups.pollFirst();
         cups.addLast(now);
+        nl.hospimc.world.Advancements.grant(p, "coffee");
         if (cups.size() >= 3) {
+            nl.hospimc.world.Advancements.grant(p, "shakes");
             p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600, 0));
             p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 600, 1));

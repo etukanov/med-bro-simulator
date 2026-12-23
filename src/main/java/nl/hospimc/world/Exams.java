@@ -217,6 +217,7 @@ public final class Exams {
                 discardAdds(exam, server);
                 if (p != null) p.sendSystemMessage(Component.literal("❌ " + (exam.kind() == Kind.REVIEWER_2 ? "Paper rejected: " : "Exam failed: ") + fail
                         + " Your items were not used; try again.").withStyle(ChatFormatting.RED));
+                if (p != null && exam.kind() == Kind.RANK) Advancements.grant(p, "tweede_zit");
                 it.remove();
             }
         }

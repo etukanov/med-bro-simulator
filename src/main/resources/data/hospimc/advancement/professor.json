@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:tier_7",
+  "display": {
+    "icon": {
+      "id": "hospimc:lecture_podium"
+    },
+    "title": "Next Slide, Please",
+    "description": "Become a Professor",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
