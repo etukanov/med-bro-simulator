@@ -124,7 +124,7 @@ public final class Guide {
             new String[]{"Burnout", "Every call adds burnout. At **45 / 70 / 90** you get a bit slower and weaker.\nIt fades by itself between calls; sleep or the **PAAZ** couch clears it."},
             new String[]{"Going home", "**Voorschrift Liggend Vervoer** (paper + klevertje + redstone): stand still 10 s and the ambulance takes you home.\nNot on a call, not with call loot, once per 10 minutes."},
             new String[]{"Nights", "**Night shift**: patients march on the bases of players at home. Kill them for XP."},
-            new String[]{"Nights (cont.)", "**Wachtdienst**: some nights one player is on call: no sleeping, monsters come to them. Survive till dawn for a big reward."},
+            new String[]{"Nights (cont.)", "**Wachtdienst**: after the first week, one player is sometimes on call: no sleeping, monsters come to them. Survive till dawn for a big reward."},
             new String[]{"Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."},
             new String[]{"Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."},
             new String[]{"Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."},
