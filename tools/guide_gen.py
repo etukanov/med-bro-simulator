@@ -42,10 +42,10 @@ STEPS = [
 ]),
 ("PATH", "Pick your path", [
     ("6. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),
-    ("6. The paper", "A **Training Position** comes from:\n\n- good structures\n- supply crates\n- rare **★** monsters\n- Oranje and Rood bosses\n- Facturation: €240 + 4 Patient Files"),
+    ("6. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[TREASURE|Where to find it]]"),
 ]),
 ("CLASS", "The real deal", [
-    ("7. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale. Look in:\n\n- ancient and end cities, bastions, mansions, strongholds, trial chambers\n- supply crates\n- rare **★** monsters\n- Rood bosses"),
+    ("7. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[TREASURE|Where to find it]]"),
     ("7. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[CLASSES|Compare them]]"),
     ("7. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk, choose well."),
 ]),
@@ -72,6 +72,16 @@ STEPS = [
 ]
 
 LOOKUP = [
+("TREASURE", "Where to find it", [
+    ("Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."),
+    ("Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n\nOr buy it at **Facturation**: €240 + 4 Patient Files."),
+    ("RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nHard chest: 12%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard chests and **★** monsters. Good luck."),
+    ("Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nHard chest: 1%\nAny monster: 1 in 2000. Someone has to be lucky.\n\nNever sold, never crafted."),
+    ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
+    ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
+    ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
+    ("Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"),
+]),
 ("LOOT", "Loot and XP", [
     ("Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"),
     ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
