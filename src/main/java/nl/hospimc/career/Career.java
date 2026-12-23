@@ -313,7 +313,7 @@ public final class Career {
         if (it == ModItems.DOCTORS_BAG) return "3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File";
         if (it == ModItems.PRESCRIPTION_PAD) return "3 Paper + Book + Ink Sac + 2 Diamonds + Patient File";
         for (Recipe r : NEW_RECIPES) if (r.item().get() == it) return r.text();
-        return "see the encyclopedia";
+        return "see the guide book";
     }
 
     private record Recipe(java.util.function.Supplier<Item> item, String text) {}
