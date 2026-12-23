@@ -10,9 +10,9 @@ import nl.hospimc.HospiMC;
 import java.util.Locale;
 
 /**
- * The call bosses with a look of their own. On the server they stay the vanilla mob they always were; which look and which
+ * The call bosses, examiners and PhD bosses with a look of their own. On the server they stay the vanilla mob they always were; which look and which
  * pose is sent to the client, which draws them with client/boss/* (shapes: assets/hospimc/boss_shapes.txt, textures:
- * tools/boss_looks.py). What each one does in a fight: {@link BossMoves}.
+ * tools/boss_looks.py). What each one does in a fight: {@link BossMoves} and {@link ExamMoves}.
  */
 public enum BossLook {
     HYPOCHONDRIAC("The Hypochondriac"),
@@ -24,10 +24,31 @@ public enum BossLook {
     MEDICAL_DIRECTOR("The Medical Director"),
     PROFESSOR_BOULPAEP("Professor Boulpaep"),
     PROFESSOR_BORON("Professor Boron"),
-    MAGERE_HEIN("Magere Hein");
+    ANATOMY_SKELETON("Skelet van de anatomieles"),
+    PRIVATE_CLINIC_CEO("The CEO of the Private Clinic"),
+    BURNS_UNIT_HEAD("The Head of the Burns Unit"),
+    CLOSED_WARD_NURSE("The Head Nurse of the Closed Ward"),
+    DECOMPRESSION_CHAMBER("The Decompression Chamber"),
+    BIG_PHARMA_CEO("The Big Pharma CEO"),
+    // exams, see Exams
+    EXAM_PROCTOR("Admission Exam Proctor"),
+    ANATOMY_PROFESSOR("Professor of Anatomy"),
+    CLINICAL_EXAMINER("Clinical Skills Examiner"),
+    HEAD_OF_DEPARTMENT("Head of Department"),
+    RIZIV_EXAMINER("RIZIV Board Examiner"),
+    HOOFDGENEESHEER("Hoofdgeneesheer"),
+    ACCREDITATION_INSPECTOR("Accreditation Inspector"),
+    CHAIRMAN("Chairman of the Board"),
+    CONTROLEARTS("RIZIV Controlearts"),
+    THE_AUTHOR("The Author of the Boron & Boulpaep"),
+    // PhD
+    REVIEWER_2("Reviewer 2"),
+    PROMOTOR("Promotor"),
+    CO_PROMOTOR("Co-promotor"),
+    EXTERNAL_JURY_MEMBER("External Jury Member");
 
     /** The pose of a boss that is busy with its signature attack. */
-    public enum Cast { NONE, SNEEZE, RAISE, THROW, SPREAD, CHARGE, FALLEN }
+    public enum Cast { NONE, SNEEZE, RAISE, THROW, SPREAD, CHARGE, FALLEN, HUSH, POINT, SWING }
 
     /** Neither is saved: a boss that loads again gets its look back from its name, and starts its attack over. */
     private static final AttachmentType<String> LOOK = AttachmentRegistry.create(HospiMC.id("boss_look"),
@@ -36,7 +57,7 @@ public enum BossLook {
     private static final AttachmentType<Long> CAST = AttachmentRegistry.create(HospiMC.id("boss_cast"),
             b -> b.syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.all()));
 
-    /** The boss's name in {@link Calls}. */
+    /** The boss's name in {@link Calls} or {@link Exams}. */
     public final String bossName;
 
     BossLook(String bossName) { this.bossName = bossName; }
@@ -50,6 +71,11 @@ public enum BossLook {
         for (BossLook l : values()) if (l.bossName.equals(bossName)) return l;
         return null;
     }
+
+    /** An exam is between one player and their examiner: the attacks of these bosses hit nobody else. */
+    boolean isExaminer() { return ordinal() >= EXAM_PROCTOR.ordinal(); }
+
+    boolean isJury() { return this == PROMOTOR || this == CO_PROMOTOR || this == EXTERNAL_JURY_MEMBER; }
 
     public static BossLook of(Entity e) {
         String id = e.getAttached(LOOK);

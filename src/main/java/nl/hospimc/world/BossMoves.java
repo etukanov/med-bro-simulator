@@ -32,6 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Guardian;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -54,7 +55,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * The signature attacks of the call bosses, on top of what their mob does by itself. Each boss with a {@link BossLook} has one.
+ * The signature attacks of the call bosses (those of the examiners: {@link ExamMoves}), on top of what their mob does by itself. Each boss with a {@link BossLook} has one.
  * It always warns first: a pose, a line of text and particles where it will land, long enough to walk out of it. The boss
  * stands still while it is busy, so whoever dodges gets a few free hits.
  *
@@ -69,7 +70,7 @@ public final class BossMoves {
     private static final float HELPER_DAMAGE = 0.5f;
     private static final String PROP_TAG = "hospimc_bossprop";
 
-    private static final int RED = 0xE02020, ORANGE = 0xFF8A1E, GREEN = 0x35C05A, YELLOW = 0xF2D23A, CYAN = 0x7FF0FF;
+    static final int RED = 0xE02020, ORANGE = 0xFF8A1E, GREEN = 0x35C05A, YELLOW = 0xF2D23A, CYAN = 0x7FF0FF;
 
     private static final Map<UUID, Fight> FIGHTS = new HashMap<>();
     /** Props that belong to a running attack; any other one is left over from a crash. */
@@ -96,7 +97,7 @@ public final class BossMoves {
         ServerEntityEvents.ENTITY_LOAD.register((e, level) -> {
             if (e instanceof Display && e.entityTags().contains(PROP_TAG) && !PROPS.contains(e.getUUID())) STRAY_PROPS.add(e);
             // A boss whose chunk was unloaded for a while: it lost its look, which isn't saved, and maybe its freedom to move.
-            if (e instanceof Mob m && m.entityTags().contains(Calls.BOSS_TAG) && m.getCustomName() != null) start(m, m.getCustomName().getString().replace("☠ ", ""));
+            if (e instanceof Mob m && (m.entityTags().contains(Calls.BOSS_TAG) || m.entityTags().contains(Exams.TAG)) && m.getCustomName() != null) start(m, m.getCustomName().getString().replace("☠ ", ""));
         });
     }
 
@@ -134,11 +135,14 @@ public final class BossMoves {
                 continue;
             }
             if (!level.isPositionEntityTicking(f.boss.blockPosition())) continue;   // nobody near: it waits
+            showBeam(level, f);
             if (f.move == null) {
                 if (level.getGameTime() < f.next || !f.boss.onGround() && !f.boss.isInWater() || f.boss.isPassenger()) continue;
                 Move m = move(f.look, level, f.boss);
                 LivingEntity target = f.boss.getTarget();
                 if (target == null || !canBeHit(target) || f.boss.distanceTo(target) > m.range || !f.boss.hasLineOfSight(target)) continue;
+                if (f.look.isExaminer() && target.hasEffect(MobEffects.SLOWNESS)) continue;   // some examiners slow you down by themselves
+                if (f.look.isJury() && !juryTurn(f, level)) continue;
                 m.target = target;
                 if (!m.begin()) {
                     f.next = level.getGameTime() + 20;
@@ -165,8 +169,40 @@ public final class BossMoves {
             case MEDICAL_DIRECTOR -> new BudgetCuts(level, boss);
             case PROFESSOR_BOULPAEP -> new Chapter37(level, boss);
             case PROFESSOR_BORON -> new PopQuiz(level, boss);
-            case MAGERE_HEIN -> new DeathCertificate(level, boss);
+            case ANATOMY_SKELETON -> new Volunteer(level, boss);
+            case PRIVATE_CLINIC_CEO -> new Invoices(level, boss);
+            case BURNS_UNIT_HEAD -> new Sterilisation(level, boss);
+            case CLOSED_WARD_NURSE -> new Hush(level, boss);
+            case DECOMPRESSION_CHAMBER -> new DecompressionStop(level, boss);
+            case BIG_PHARMA_CEO -> new PillWave(level, boss);
+            default -> ExamMoves.move(look, level, boss);
         };
+    }
+
+    /** The jury attacks one at a time, with a breather in between. */
+    private static boolean juryTurn(Fight me, ServerLevel level) {
+        for (Fight f : FIGHTS.values()) {
+            if (f == me || !f.look.isJury() || f.boss.getTarget() != me.boss.getTarget()) continue;
+            if (f.move != null) {
+                me.next = level.getGameTime() + 50;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** The Decompression Chamber is still an elder guardian, but without the vanilla renderer its laser would be invisible. */
+    private static void showBeam(ServerLevel level, Fight f) {
+        if (f.move != null || !(f.boss instanceof Guardian g) || !g.hasActiveAttackTarget() || level.getGameTime() % 2 != 0) return;
+        LivingEntity target = g.getActiveAttackTarget();
+        if (target == null) return;
+        Vec3 from = g.getEyePosition(), to = target.position().add(0, target.getBbHeight() / 2, 0);
+        int n = (int) Math.max(1, from.distanceTo(to) * 2);
+        float loaded = g.getAttackAnimationScale(0);
+        for (int i = 1; i < n; i++) {
+            Vec3 p = from.lerp(to, i / (double) n);
+            level.sendParticles(new DustParticleOptions(loaded > 0.7f ? RED : YELLOW, 0.6f + loaded), true, true, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+        }
     }
 
     // ───────────────────────────── what they share ─────────────────────────────
@@ -176,7 +212,7 @@ public final class BossMoves {
     }
 
     /** One attack, from warning to end. */
-    private abstract static class Move {
+    abstract static class Move {
         final ServerLevel level;
         final Mob boss;
         /** The target must be this close to start, and in sight. */
@@ -194,6 +230,12 @@ public final class BossMoves {
             this.boss = boss;
             this.range = range;
             this.pause = pauseSeconds * 20;
+        }
+
+        /** Whether this attack may hit them: examiners only bother their own student. */
+        boolean mayHit(Entity e) {
+            BossLook look = BossLook.of(boss);
+            return canBeHit(e) && (look == null || !look.isExaminer() || e == target);
         }
 
         /** Aims and warns. False: this is not a good moment, and then it must not have done anything yet. */
@@ -260,7 +302,7 @@ public final class BossMoves {
         /** Everyone the attack can hit within a flat distance of a point, on about the same height. */
         List<LivingEntity> near(Vec3 center, double radius) {
             return level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(radius + 1, 3, radius + 1),
-                    e -> canBeHit(e) && flat(e.position().subtract(center)) <= radius);
+                    e -> mayHit(e) && flat(e.position().subtract(center)) <= radius);
         }
 
         // particles: always sent far, or a player with few particles wouldn't see where it lands
@@ -296,6 +338,17 @@ public final class BossMoves {
             }
             return y;
         }
+
+        /** True if somebody can stand here, on about the height of y. */
+        boolean isFree(Vec3 v, double y) {
+            BlockPos p = BlockPos.containing(v.x, v.y + 0.1, v.z);
+            return Math.abs(v.y - y) <= 2 && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty();
+        }
+
+        /** How far v is from the line through "from", counted to one side; negative on the other. */
+        static double beside(Vec3 v, Vec3 from, Vec3 dir) { return (v.z - from.z) * dir.x - (v.x - from.x) * dir.z; }
+
+        static double along(Vec3 v, Vec3 from, Vec3 dir) { return (v.x - from.x) * dir.x + (v.z - from.z) * dir.z; }
 
         Vec3 onFloor(Vec3 v) { return new Vec3(v.x, floor(v.x, v.y, v.z), v.z); }
 
@@ -341,14 +394,14 @@ public final class BossMoves {
         }
     }
 
-    private static double flat(Vec3 v) { return Math.sqrt(v.x * v.x + v.z * v.z); }
+    static double flat(Vec3 v) { return Math.sqrt(v.x * v.x + v.z * v.z); }
 
-    private static double yaw(Vec3 dir) { return Math.toDegrees(Math.atan2(-dir.x, dir.z)); }
+    static double yaw(Vec3 dir) { return Math.toDegrees(Math.atan2(-dir.x, dir.z)); }
 
-    private static Vec3 turn(Vec3 dir, double degrees) { return dir.yRot((float) Math.toRadians(degrees)); }
+    static Vec3 turn(Vec3 dir, double degrees) { return dir.yRot((float) Math.toRadians(degrees)); }
 
     /** Something thrown in a straight line at chest height; it stops at walls. */
-    private static final class Missile {
+    static final class Missile {
         final Entity prop;
         final Vec3 dir;
         Vec3 pos;
@@ -373,8 +426,8 @@ public final class BossMoves {
             Vec3 from = pos;
             Vec3 end = to;
             LivingEntity hit = m.level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(width + 0.5, 1, width + 0.5),
-                    e -> canBeHit(e) && e.getBoundingBox().inflate(width - 0.3, 0.3, width - 0.3).clip(from, end).isPresent()
-                            || canBeHit(e) && e.getBoundingBox().inflate(width - 0.3, 0.3, width - 0.3).contains(from)).stream().findFirst().orElse(null);
+                    e -> m.mayHit(e) && e.getBoundingBox().inflate(width - 0.3, 0.3, width - 0.3).clip(from, end).isPresent()
+                            || m.mayHit(e) && e.getBoundingBox().inflate(width - 0.3, 0.3, width - 0.3).contains(from)).stream().findFirst().orElse(null);
             pos = to;
             left -= speed;
             if (hit != null) left = 0;
@@ -813,7 +866,7 @@ public final class BossMoves {
             Vec3 side = turn(toBoss.normalize(), 90).scale(APART);
             yes = onFloor(at.add(side));
             no = onFloor(at.subtract(side));
-            if (!reachable(yes) || !reachable(no)) return false;
+            if (!isFree(yes, target.getY()) || !isFree(no, target.getY())) return false;   // no answers in a ravine or inside a wall
             for (LivingEntity v : near(at, CLASSROOM)) if (v instanceof ServerPlayer) students.add(v.getUUID());
             if (students.isEmpty()) return false;   // it is busy with a helper, and interns don't take exams
             textProp(Component.literal("TRUE").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD), yes.add(0, 1.5, 0), 2.2f);
@@ -827,12 +880,6 @@ public final class BossMoves {
             warn("Green circle for TRUE, red for FALSE!");
             sound(boss.position(), SoundEvents.BELL_BLOCK, 3f, 1f);
             return true;
-        }
-
-        /** No quiz with an answer in a ravine or inside a wall. */
-        private boolean reachable(Vec3 v) {
-            BlockPos p = BlockPos.containing(v.x, v.y + 0.1, v.z);
-            return Math.abs(v.y - target.getY()) <= 2 && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty();
         }
 
         @Override
@@ -863,28 +910,28 @@ public final class BossMoves {
 
     // ───────────────────────────── Code Zwart ─────────────────────────────
 
-    /** Magere Hein fills in a death certificate. The circle follows you, stops, and that is where the scythe comes down. */
-    private static final class DeathCertificate extends Move {
+    /** The Skelet van de anatomieles needs a volunteer. The circle follows you, stops, and that is where all 206 bones come down. */
+    private static final class Volunteer extends Move {
         static final double RADIUS = 3.2;
         static final int FOLLOW = 40, STRIKE = 26, REST = 16;
         Vec3 spot;
 
-        DeathCertificate(ServerLevel l, Mob b) { super(l, b, 24, 8); }
+        Volunteer(ServerLevel l, Mob b) { super(l, b, 24, 8); }
 
         @Override
         boolean begin() {
             aim(target.position());
             spot = onFloor(target.position());
             pose(BossLook.Cast.SPREAD);
-            warn("Death certificate for " + (target instanceof HelperEntity ? "your helper" : target.getName().getString()) + ". Run when the circle stops!");
-            sound(boss.position(), SoundEvents.BELL_BLOCK, 3f, 0.5f);
+            warn("\"I need a VOLUNTEER. You there!\" Run when the circle stops!");
+            sound(boss.position(), SoundEvents.SKELETON_AMBIENT, 3f, 0.5f);
             return true;
         }
 
         @Override
         boolean tick(int t) {
             if (t < FOLLOW) {
-                if (!target.isAlive() || target.level() != level || target.distanceToSqr(boss) > 40 * 40) return true;   // it was too late anyway
+                if (!target.isAlive() || target.level() != level || target.distanceToSqr(boss) > 40 * 40) return true;   // skipped class
                 spot = onFloor(target.position());
                 if (t % 4 == 0) ring(spot, RADIUS, CYAN);
                 if (t % 10 == 0) sound(spot, SoundEvents.NOTE_BLOCK_BELL.value(), 1.5f, 0.5f);
@@ -900,10 +947,10 @@ public final class BossMoves {
                 boss.setPos(to.x, to.y, to.z);
                 boss.resetFallDistance();
                 aim(target.position());
-                particle(ParticleTypes.SOUL, to.x, to.y + 1, to.z, 30, 0.5, 0.05);
+                particle(new ItemParticleOption(ParticleTypes.ITEM, Items.BONE), to.x, to.y + 1, to.z, 30, 0.5, 0.1);
                 pose(BossLook.Cast.RAISE);
                 warn("NOW!");
-                sound(spot, SoundEvents.WARDEN_SONIC_CHARGE, 2f, 1.4f);
+                sound(spot, SoundEvents.SKELETON_HORSE_AMBIENT, 2f, 1.4f);
             }
             if (t < FOLLOW + STRIKE) {
                 if (t % 4 == 0) { ring(spot, RADIUS, RED); ring(spot, RADIUS / 2, RED); }
@@ -913,18 +960,276 @@ public final class BossMoves {
                 pose(BossLook.Cast.NONE);
                 boss.swing(net.minecraft.world.InteractionHand.MAIN_HAND, boss.getMainHandItem().getInteractAnimation(), true);
                 sound(spot, SoundEvents.PLAYER_ATTACK_SWEEP, 3f, 0.5f);
-                sound(spot, SoundEvents.WITHER_SPAWN, 0.4f, 1.6f);
+                sound(spot, SoundEvents.SKELETON_DEATH, 3f, 0.6f);
                 for (int i = 0; i < 16; i++) {
                     double a = i * Math.PI / 8;
                     particle(ParticleTypes.SWEEP_ATTACK, spot.x + Math.cos(a) * 2.4, spot.y + 1, spot.z + Math.sin(a) * 2.4, 1, 0, 0);
-                    particle(ParticleTypes.SOUL_FIRE_FLAME, spot.x + Math.cos(a) * RADIUS, spot.y + 0.3, spot.z + Math.sin(a) * RADIUS, 2, 0.1, 0.02);
+                    particle(new ItemParticleOption(ParticleTypes.ITEM, Items.BONE), spot.x + Math.cos(a) * 2, spot.y + 0.8, spot.z + Math.sin(a) * 2, 5, 0.4, 0.2);
                 }
                 for (LivingEntity v : near(spot, RADIUS)) if (hit(v, 1.5)) {
                     effect(v, MobEffects.WITHER, 4, 1);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🦴 You are now a teaching aid.").withStyle(ChatFormatting.RED));
                     shove(v, v.position().subtract(spot), 0.5, 0.3);
                 }
             }
             return t >= FOLLOW + STRIKE + REST;
+        }
+    }
+
+    /** The CEO of the Private Clinic sends two invoices after you. They are a little slower than you are, and expire after a while. */
+    private static final class Invoices extends Move {
+        static final double SPEED = 0.17;
+        static final int WARNING = 24, VALID = 95;
+        final List<Entity> invoices = new ArrayList<>();
+
+        Invoices(ServerLevel l, Mob b) { super(l, b, 16, 9); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            pose(BossLook.Cast.THROW);
+            warn("\"You haven't paid yet.\" Keep walking, the invoices follow you!");
+            sound(boss.position(), SoundEvents.VILLAGER_TRADE, 2f, 0.7f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            if (t < WARNING) return false;
+            if (t == WARNING) {
+                Vec3 dir = aim(target.position());
+                for (int side = -1; side <= 1; side += 2) invoices.add(itemProp(Items.PAPER, boss.position().add(turn(dir, side * 50).scale(1.6)).add(0, 1, 0), 1.8f, 60));
+                pose(BossLook.Cast.POINT);
+                sound(boss.position(), SoundEvents.BOOK_PAGE_TURN.value(), 2f, 0.6f);
+            }
+            for (Entity bill : List.copyOf(invoices)) {
+                Vec3 at = bill.position(), d = target.position().add(0, 1, 0).subtract(at);
+                Vec3 to = at.add(d.lengthSqr() < 0.01 ? Vec3.ZERO : d.normalize().scale(SPEED));
+                boolean torn = level.clip(new ClipContext(at, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, boss)).getType() != HitResult.Type.MISS;
+                bill.setPos(to.x, to.y, to.z);
+                bill.setYRot(t * 12);
+                if (t % 2 == 0) dust(RED, to.x, to.y - 0.3, to.z);
+                LivingEntity v = level.getEntitiesOfClass(LivingEntity.class, new AABB(to, to).inflate(0.45), this::mayHit).stream().findFirst().orElse(null);
+                if (v != null && hit(v, 1.2)) {
+                    effect(v, MobEffects.WEAKNESS, 4, 0);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🧾 Invoiced. The supplement hurts the most.").withStyle(ChatFormatting.RED));
+                }
+                if (v == null && !torn && t < WARNING + VALID) continue;
+                particle(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), to.x, to.y, to.z, 12, 0.3, 0.1);
+                sound(to, SoundEvents.BOOK_PAGE_TURN.value(), 1.5f, 1.4f);
+                drop(bill);
+                invoices.remove(bill);
+            }
+            return invoices.isEmpty() || !target.isAlive() || target.level() != level;
+        }
+    }
+
+    /** The Head of the Burns Unit sterilises the room: four jets of fire that turn around. Walk along with them, or stay out of reach. */
+    private static final class Sterilisation extends Move {
+        static final double REACH = 7, DEGREES = 1.7;
+        static final int WARNING = 28, TURNING = 52, JETS = 4;
+        Vec3 dir;
+        boolean clockwise;
+        final Map<UUID, Integer> burnt = new HashMap<>();
+
+        Sterilisation(ServerLevel l, Mob b) { super(l, b, 7, 8); }
+
+        @Override
+        boolean begin() {
+            dir = turn(aim(target.position()), 45);   // you start between two of them
+            clockwise = level.getRandom().nextBoolean();
+            pose(BossLook.Cast.SPREAD);
+            warn("\"We're going to sterilise this.\" Walk along with the flames!");
+            sound(boss.position(), SoundEvents.FIRECHARGE_USE, 2f, 0.6f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            Vec3 c = boss.position();
+            if (t < WARNING) {
+                if (t % 5 == 0) for (int i = 0; i < JETS; i++) {
+                    line(c, turn(dir, i * 90), REACH, ORANGE);
+                    // Which way it will turn.
+                    line(c.add(turn(dir, i * 90).scale(REACH - 1)), turn(dir, i * 90 + (clockwise ? -90 : 90)), 2.5, YELLOW);
+                }
+                return false;
+            }
+            dir = turn(dir, clockwise ? -DEGREES : DEGREES);
+            face(yaw(dir));
+            for (int i = 0; i < JETS; i++) {
+                Vec3 jet = turn(dir, i * 90);
+                if (t % 2 == 0) for (double d = 0.8; d < REACH; d += 0.6) particle(ParticleTypes.FLAME, c.x + jet.x * d, c.y + 0.6, c.z + jet.z * d, 2, 0.12, 0.01);
+                for (LivingEntity v : near(c, REACH)) {
+                    double far = along(v.position(), c, jet);
+                    if (far < 0.4 || Math.abs(beside(v.position(), c, jet)) > 0.65 || t < burnt.getOrDefault(v.getUUID(), 0)) continue;
+                    burnt.put(v.getUUID(), t + 20);
+                    if (hit(v, 1)) v.igniteForSeconds(3);
+                }
+            }
+            if (t % 8 == 0) sound(c, SoundEvents.BLAZE_SHOOT.value(), 1f, 0.7f);
+            return t >= WARNING + TURNING;
+        }
+    }
+
+    /** The Head Nurse of the Closed Ward wants SILENCE. The wave only finds those who don't crouch. */
+    private static final class Hush extends Move {
+        static final double REACH = 17, SPEED = 0.7;
+        static final int WARNING = 44;
+
+        Hush(ServerLevel l, Mob b) { super(l, b, 14, 9); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            pose(BossLook.Cast.HUSH);
+            warn("\"SHHHHHH.\" Crouch, and stay down!");
+            sound(boss.position(), SoundEvents.WARDEN_LISTENING_ANGRY, 3f, 0.7f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            Vec3 c = boss.position();
+            if (t < WARNING) {
+                if (t % 11 == 0) { ring(c, 1.5 + t * 0.03, CYAN); sound(c, SoundEvents.WARDEN_HEARTBEAT, 3f, 0.8f); }
+                if (t == 22) warn("CROUCH!");
+                return false;
+            }
+            if (t == WARNING) {
+                pose(BossLook.Cast.SPREAD);
+                sound(c, SoundEvents.WARDEN_SONIC_BOOM, 2f, 0.6f);
+            }
+            double r = 1 + (t - WARNING) * SPEED;
+            ring(c, r, CYAN);
+            for (LivingEntity v : near(c, r + SPEED / 2)) {
+                if (!(v instanceof ServerPlayer p) || flat(v.position().subtract(c)) < r - SPEED * 1.5 || p.isShiftKeyDown()) continue;   // helpers know the rules of the ward
+                if (!hitOnce(p, 0.6)) continue;
+                shove(p, p.position().subtract(c), 0.9, 0.35);
+                effect(p, MobEffects.SLOWNESS, 3, 1);
+                p.sendSystemMessage(Component.literal("🤫 She heard you.").withStyle(ChatFormatting.DARK_AQUA));
+            }
+            return r >= REACH;
+        }
+    }
+
+    /** The Decompression Chamber calls a decompression stop: whoever moves before it is over gets the bends. */
+    private static final class DecompressionStop extends Move {
+        static final double REACH = 18, SLACK = 1.4;
+        static final int WARNING = 40, STOP = 50;
+        /** Where everybody was when the bell rang, and where they were a tick ago. */
+        final Map<UUID, Vec3> divers = new HashMap<>(), before = new HashMap<>();
+
+        DecompressionStop(ServerLevel l, Mob b) { super(l, b, 16, 9); }
+
+        @Override
+        boolean begin() {
+            pose(BossLook.Cast.POINT);
+            warn("DECOMPRESSION STOP. Hold still when the bell rings!");
+            sound(boss.position(), SoundEvents.CONDUIT_ACTIVATE, 3f, 0.6f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            Vec3 c = boss.position().add(0, 1, 0);
+            particle(ParticleTypes.BUBBLE, c.x, c.y + 1, c.z, 6, 1, 0.1);
+            if (t < WARNING) return false;
+            if (t == WARNING) {
+                for (ServerPlayer p : level.players()) if (mayHit(p) && p.distanceToSqr(boss) < REACH * REACH) divers.put(p.getUUID(), p.position());
+                sound(c, SoundEvents.BELL_BLOCK, 4f, 0.8f);
+            }
+            if ((t - WARNING) % 10 == 0) warn("DON'T MOVE! " + (int) Math.ceil((WARNING + STOP - t) / 20.0));
+            for (UUID id : List.copyOf(divers.keySet())) {
+                if (!(level.getPlayerByUUID(id) instanceof ServerPlayer p) || !mayHit(p)) {
+                    divers.remove(id);
+                    continue;
+                }
+                Vec3 moved = p.position().subtract(before.getOrDefault(id, p.position()));
+                before.put(id, p.position());
+                if (p.hurtTime > 0) divers.computeIfPresent(id, (k, at) -> at.add(moved));   // knocked away, not their fault
+                Vec3 at = divers.get(id), d = p.position().subtract(at);
+                if (t % 4 == 0) for (int i = 0; i < 16; i++) dust(CYAN, at.x + Math.cos(i * Math.PI / 8) * SLACK, p.getY() + 0.3, at.z + Math.sin(i * Math.PI / 8) * SLACK);
+                if (flat(d) < SLACK && d.y < SLACK) continue;   // sinking is fine
+                divers.remove(id);
+                if (hit(p, 1.6)) effect(p, MobEffects.NAUSEA, 5, 0);
+                particle(ParticleTypes.BUBBLE_POP, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.2);
+                sound(p.position(), SoundEvents.GENERIC_EXPLODE.value(), 1f, 1.6f);
+                p.sendSystemMessage(Component.literal("🫧 You came up too fast. That's the bends.").withStyle(ChatFormatting.AQUA));
+            }
+            return t >= WARNING + STOP;
+        }
+    }
+
+    /** The Big Pharma CEO opens the bottle: two waves of pills, each with one gap to stand in. */
+    private static final class PillWave extends Move {
+        static final double WIDTH = 7.5, GAP = 1.7, SPEED = 0.35, LENGTH = 18;
+        static final int WARNING = 40, BETWEEN = 36;
+        Vec3 from, dir;
+        final double[] gap = new double[2];
+        final List<List<Entity>> pills = List.of(new ArrayList<>(), new ArrayList<>());
+        final List<Set<UUID>> overdosed = List.of(new HashSet<>(), new HashSet<>());
+
+        PillWave(ServerLevel l, Mob b) { super(l, b, 13, 8); }
+
+        @Override
+        boolean begin() {
+            dir = aim(target.position());
+            from = boss.position();
+            int side = level.getRandom().nextBoolean() ? 1 : -1;
+            gap[0] = side * (1.8 + level.getRandom().nextDouble() * 1.4);
+            gap[1] = -side * (1 + level.getRandom().nextDouble() * 1.4);
+            pose(BossLook.Cast.RAISE);
+            warn("\"One pill three times a day? Take them ALL.\" Stand between the green lines!");
+            sound(from, SoundEvents.RAVAGER_ROAR, 1.5f, 1.3f);
+            return true;
+        }
+
+        private Vec3 point(double along, double beside) { return from.add(dir.scale(along)).add(-dir.z * beside, 0, dir.x * beside); }
+
+        @Override
+        boolean tick(int t) {
+            boolean busy = false;
+            for (int i = 0; i < 2; i++) {
+                int s = t - WARNING - i * BETWEEN;
+                double at = 1.5 + s * SPEED;
+                if (at > LENGTH) {
+                    for (Entity pill : List.copyOf(pills.get(i))) drop(pill);
+                    pills.get(i).clear();
+                    continue;
+                }
+                busy = true;
+                if (s < -BETWEEN && i == 1) continue;   // one gap at a time
+                if (t % 5 == 0) for (int side = -1; side <= 1; side += 2) line(point(Math.max(0, at), gap[i] + side * GAP), dir, LENGTH - Math.max(0, at), GREEN);
+                if (s < 0) {
+                    if (i == 0 && t % 5 == 0) for (double b = -WIDTH; b <= WIDTH; b += 0.5) if (Math.abs(b - gap[i]) > GAP) {
+                        Vec3 p = point(1.5, b);
+                        dust(RED, p.x, floor(p.x, p.y, p.z) + 0.15, p.z);
+                    }
+                    continue;
+                }
+                if (s == 0) {
+                    for (double b = -WIDTH; b <= WIDTH; b++) if (Math.abs(b - gap[i]) > GAP) pills.get(i).add(itemProp(ModItems.PILL_STRIP, point(1.5, b).add(0, 0.8, 0), 1.3f, 0));
+                    sound(from, SoundEvents.CROSSBOW_SHOOT, 2f, 0.5f);
+                }
+                int k = 0;
+                for (double b = -WIDTH; b <= WIDTH; b++) if (Math.abs(b - gap[i]) > GAP) {
+                    Vec3 p = onFloor(point(at, b));
+                    Entity pill = pills.get(i).get(k++);
+                    pill.setPos(p.x, p.y + 0.8 + Math.sin(s * 0.6 + b) * 0.35, p.z);
+                    pill.setYRot(s * 25);
+                    if (t % 2 == 0) dust(k % 2 == 0 ? RED : 0xF4F4F0, p.x, p.y + 0.3, p.z);
+                }
+                for (LivingEntity v : near(from, LENGTH + 1)) {
+                    double lateral = beside(v.position(), from, dir);
+                    if (Math.abs(along(v.position(), from, dir) - at) > 0.6 || Math.abs(lateral) > WIDTH + 0.5 || Math.abs(lateral - gap[i]) < GAP || !overdosed.get(i).add(v.getUUID())) continue;
+                    if (!hit(v, 1.1)) continue;
+                    shove(v, dir, 0.6, 0.3);
+                    effect(v, level.getRandom().nextBoolean() ? MobEffects.NAUSEA : MobEffects.SLOWNESS, 4, 0);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("💊 Side effects may include: this.").withStyle(ChatFormatting.RED));
+                }
+            }
+            return !busy;
         }
     }
 }
