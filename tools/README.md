@@ -1,6 +1,6 @@
 # Helper scripts
 
-- `guide_gen.py` regenerates `src/main/java/nl/hospimc/world/Guide.java` (the in-game encyclopedia). Edit the page text in it, then run `python3 tools/guide_gen.py`.
+- `guide_gen.py` regenerates `src/main/java/nl/hospimc/world/GuidePages.java` (the in-game guide; its first two pages are written per player in `Guide.java`). Edit the page text in it, then run `python3 tools/guide_gen.py`.
 - `specialist_armor.py`, `examiner_armor.py`, `round7_assets.py` painted the armor and block textures (need Pillow; some read vanilla textures from a local folder).
 - `paaz_assets.py` paints the PAAZ couch and the burnout icon (needs Pillow).
 - `boss_looks.py` paints every boss (needs Pillow). Their boxes are in `assets/hospimc/boss_shapes.txt`; run it again after changing those.
