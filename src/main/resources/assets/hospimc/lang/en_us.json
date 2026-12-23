@@ -185,6 +185,7 @@
   "block.hospimc.spoed_door": "SPOED Door",
   "block.hospimc.hospital_door": "Hospital Door",
   "block.hospimc.entrance_door": "Hospital Entrance Door",
+  "block.hospimc.hospital_sign": "Hospital Sign",
   "item.hospimc.neusmasker": "Neusmasker",
   "item.hospimc.festival_wellies": "Festival First-Aid Wellies",
   "item.hospimc.steunkousen": "Steunkousen",

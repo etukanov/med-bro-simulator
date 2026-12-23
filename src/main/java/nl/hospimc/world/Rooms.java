@@ -34,7 +34,7 @@ import java.util.function.Supplier;
  * They form a small tree (each may need a parent upgrade) and cost euros plus items (there is no hospital XP). If the owner is killed by an enemy inside their own base, one upgrade is raided.
  */
 public final class Rooms {
-    public enum Room {
+    public enum Room implements net.minecraft.util.StringRepresentable {
         PHARMACY("Pharmacy", null, 0, "every 5 minutes: 2 bandages + 1 pill strip in the desk storage",
                 new Cost(() -> ModItems.BANDAGE, 8), new Cost(() -> ModItems.PILL_STRIP, 8)),
         WAITING_ROOM("Waiting Room", null, 0, "+4 blocks of base radius",
@@ -78,6 +78,9 @@ public final class Rooms {
         }
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
+
+        /** Its name in block states (the hospital signs). */
+        @Override public String getSerializedName() { return id(); }
 
         public String costText() { return Rooms.costText(costs); }
 

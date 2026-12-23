@@ -980,6 +980,11 @@ Inside a hospital's border they only open for its staff (every role); outsiders 
 everyone can use them. Redstone, wind charges and mobs never open them, and zombies can't break them. A visitor who is
 already inside (under a roof, on the reception desk's side) can always leave through the entrance door.
 
+**Hospital Signs:** one sign for all 13 special rooms (Pharmacy, Waiting Room, Emergency Department and so on). Recipe: Paper – Blue Dye –
+Paper / 3 Iron, makes 4. Hang it from the ceiling (two blocks wide, printed on both sides; one block where there is no space) or on a wall
+(one block). Pick the room and an arrow to the left or right in the menu that opens; right-click the sign to change it. A new sign
+starts with the closest room block within 8 blocks. The signs glow a little, so you can read them in the dark.
+
 **Raids:** if an enemy kills you inside your own base, they wreck one random upgrade (plus anything built
 on top of it) and half its materials drop for them.
 
