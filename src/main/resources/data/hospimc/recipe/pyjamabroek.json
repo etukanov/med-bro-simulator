@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "hospimc:medical_fabric",
+    "D": "minecraft:diamond",
+    "S": "hospimc:sterile_steel"
+  },
+  "pattern": [
+    "FDF",
+    "S S",
+    "F F"
+  ],
+  "result": {
+    "id": "hospimc:pyjamabroek"
+  }
+}

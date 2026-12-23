@@ -1,6 +1,7 @@
 package nl.hospimc.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -61,9 +62,10 @@ public abstract class MedicalWeapon extends Item {
     /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
     protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
 
-    /** Starts an ability cooldown (shared by all radioloog weapons, and by Huisarts throws): 25% shorter in a Reinforced Coat, 20% shorter on Hospital Coffee, 10% with Interventionele radiologie. */
+    /** Starts an ability cooldown (shared by all radioloog weapons, and by Huisarts throws): 25% shorter in a Reinforced Coat or the Overuren set, 20% shorter on Hospital Coffee, 10% with Interventionele radiologie. */
     protected static void startCooldown(ServerPlayer p, ItemStack stack, int ticks) {
-        if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT)) ticks = ticks * 3 / 4;
+        if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(nl.hospimc.registry.ModItems.REINFORCED_COAT)
+                || nl.hospimc.world.ArmorSets.overurenSet(p)) ticks = ticks * 3 / 4;
         if (p.hasEffect(nl.hospimc.registry.ModEffects.WIDE_AWAKE)) ticks = ticks * 4 / 5;
         ticks = nl.hospimc.career.SubSpecialty.recharge(p, ticks);
         p.getCooldowns().addCooldown(stack, ticks);
@@ -90,6 +92,13 @@ public abstract class MedicalWeapon extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (abilityText == null) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
+        if (stack.has(DataComponents.KINETIC_WEAPON)) {   // handles like a vanilla spear: holding right-click is the charge
+            if (player instanceof ServerPlayer sp && !canUse(sp)) {
+                denyMessage(sp);
+                return InteractionResult.FAIL;
+            }
+            return super.use(level, player, hand);
+        }
         if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             if (!canUse(sp)) {
                 denyMessage(sp);
@@ -119,7 +128,7 @@ public abstract class MedicalWeapon extends Item {
         out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
         if (hitText != null) out.accept(Component.literal((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText).withStyle(ChatFormatting.GRAY));
-        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
+        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + (abilityCooldown > 0 ? " (" + (abilityCooldown / 20) + "s)" : "")).withStyle(ChatFormatting.AQUA));
         GearTier.durabilityLine(stack, out);
     }
 }

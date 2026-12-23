@@ -68,6 +68,12 @@ public final class ModItems {
     public static final Item SUTURE_NEEDLE = weapon("suture_needle", Weapons.SutureNeedle::new, ToolMaterial.DIAMOND, 2f, -2.3f, Rarity.RARE);
     public static final Item BLOOD_PRESSURE_CUFF = weapon("blood_pressure_cuff", Weapons.BloodPressureCuff::new, ToolMaterial.DIAMOND, 2.5f, -2.5f, Rarity.RARE);
     public static final Item PAGER = weapon("pager", Weapons.Pager::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
+    // Shared by ASO, HAIO and ANIOS: speed and reach of a vanilla sword, spear and axe
+    public static final Item OVERDRACHTSLIJST = weapon("overdrachtslijst", Weapons.Overdrachtslijst::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
+    public static final Item WONDHAAK = register("wondhaak", Weapons.Wondhaak::new, breakable(new Item.Properties()
+            .spear(ToolMaterial.DIAMOND, 1.05f, 1.4f, 0.5f, 3f, 10f, 6.5f, 5.1f, 10f, 4.6f).attributes(jab(9, 1.05f)), Rarity.EPIC));
+    public static final Item FIETSPOMP = register("fietspomp", Weapons.Fietspomp::new, breakable(new Item.Properties().sword(ToolMaterial.NETHERITE, 5f, -3.0f), Rarity.EPIC)
+            .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f)));
     public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 6.5f, -2.9f, Rarity.EPIC);
     public static final Item SCALPEL = weapon("scalpel", Weapons.Scalpel::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
@@ -153,6 +159,12 @@ public final class ModItems {
             ArmorPiece.Text.of("Between iron and diamond; made for residents", "DECT clip: your instruments recharge 25% faster"));
 
     // Specialist sets (diamond level, class-locked)
+    // Overuren set: Epic, for everyone from tier 4 up
+    public static final ArmorMaterial OVERUREN_MATERIAL = material(60, 3, 7, 6, 3, 10, 2f, "repairs_fabric", "overuren");
+    public static final Item SLAAPMASKER = armor("slaapmasker", OVERUREN_MATERIAL, ArmorType.HELMET, Rarity.EPIC, OVERUREN_LINES());
+    public static final Item DIENSTFLEECE = armor("dienstfleece", OVERUREN_MATERIAL, ArmorType.CHESTPLATE, Rarity.EPIC, OVERUREN_LINES());
+    public static final Item PYJAMABROEK = armor("pyjamabroek", OVERUREN_MATERIAL, ArmorType.LEGGINGS, Rarity.EPIC, OVERUREN_LINES());
+    public static final Item ANTISLIPSOKKEN = armor("antislipsokken", OVERUREN_MATERIAL, ArmorType.BOOTS, Rarity.EPIC, OVERUREN_LINES());
     public static final Item SURGEON_LOUPES = classArmor("surgeon_loupes", SURGEON_MATERIAL, ArmorType.HELMET, SURGEON_LINES());
     public static final Item SURGEON_GOWN = classArmor("surgeon_gown", SURGEON_MATERIAL, ArmorType.CHESTPLATE, SURGEON_LINES());
     public static final Item SURGEON_TROUSERS = classArmor("surgeon_trousers", SURGEON_MATERIAL, ArmorType.LEGGINGS, SURGEON_LINES());
@@ -400,6 +412,7 @@ public final class ModItems {
     private static ArmorPiece.Text SCRUBS_BONUS() { return ArmorPiece.Text.of("Student wear", "Full Scrubs set:", "XP items fly to you"); }
     private static ArmorPiece.Text SURGICAL_LINES() { return ArmorPiece.Text.of("Anyone can wear this. Please don't operate."); }
     private static ArmorPiece.Text COAT_BONUS() { return ArmorPiece.Text.of("Stagiair and Co-assistent wear", "Full White Coat set (badge, coat, clogs):", "+10% XP when studying"); }
+    private static ArmorPiece.Text OVERUREN_LINES() { return ArmorPiece.Text.of("ASO, HAIO, ANIOS and higher", "Full Overuren set:", "+2 hearts, instruments recharge 25% faster"); }
     private static ArmorPiece.Text SURGEON_LINES() { return classSet("Surgeon set", "+6 hearts, Strength I, Haste II", "Every melee hit makes the target bleed", "Chirurg"); }
     private static ArmorPiece.Text CONSULTANT_LINES() { return classSet("Medicine consultant set", "+3 hearts, Resistance I, hard to knock back", "Immune to poison, bleeding and infection", "Internist"); }
     private static ArmorPiece.Text HUISARTS_LINES() { return classSet("Huisarts set", "+8 hearts, Resistance I, Strength I, Speed II, Jump Boost", "No fall damage, +3 damage from behind", "Huisarts"); }
@@ -447,6 +460,17 @@ public final class ModItems {
 
     private static Item weapon(String name, Function<Item.Properties, Item> factory, ToolMaterial mat, float dmg, float speed, Rarity rarity) {
         return register(name, factory, breakable(new Item.Properties().sword(mat, dmg, speed), rarity));
+    }
+
+    /** Jab damage and seconds per jab of a spear: the vanilla ones only do 3 to 5 per jab, too little next to our other weapons. */
+    private static net.minecraft.world.item.component.ItemAttributeModifiers jab(double damage, float seconds) {
+        var add = net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        Item.BASE_ATTACK_DAMAGE_ID, damage - 1, add), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        Item.BASE_ATTACK_SPEED_ID, 1 / seconds - 4, add), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .build();
     }
 
     /** Durability by tier. Common and Uncommon instruments are repaired with iron, Rare and Epic ones with Sterile Steel. */

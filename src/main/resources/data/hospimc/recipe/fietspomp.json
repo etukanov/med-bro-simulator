@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_block",
+    "minecraft:iron_block",
+    "minecraft:diamond",
+    "minecraft:diamond",
+    "minecraft:leather",
+    "minecraft:slime_ball",
+    "hospimc:patient_file"
+  ],
+  "result": {
+    "id": "hospimc:fietspomp"
+  }
+}
