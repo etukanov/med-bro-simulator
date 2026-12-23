@@ -666,7 +666,7 @@ public final class Weapons {
                     rightClick(300, "+2 ♥ for you, stops your Bleeding and Infection"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            target.igniteForSeconds(3f);
+            nl.hospimc.world.Exams.ignite(attacker, target, 3f);
             ClassKit.surgicalCrit(level, attacker, target, 4f);
             level.sendParticles(ParticleTypes.SMOKE, target.getX(), target.getY() + 1, target.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
         }
@@ -896,7 +896,7 @@ public final class Weapons {
                 ClassKit.dart(level, p, stack, stack, 4f, 1.8f);
                 return true;
             }
-            for (LivingEntity e : enemiesNear(level, p, 4)) if (ClassKit.mayHurt(p, e)) e.igniteForSeconds(3f);
+            for (LivingEntity e : enemiesNear(level, p, 4)) if (ClassKit.mayHurt(p, e)) nl.hospimc.world.Exams.ignite(p, e, 3f);
             level.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 1, p.getZ(), 30, 2, 0.5, 2, 0.02);
             p.sendOverlayMessage(Component.literal("🌡 39.8°C. Everybody here has a fever. Literally.").withStyle(ChatFormatting.GOLD));
             return true;
@@ -914,7 +914,7 @@ public final class Weapons {
                     ranged(20, "throw hot coffee, 5 damage + Fire for 2s"),
                     SWITCH_STANCE);
         }
-        @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { target.igniteForSeconds(2f); }
+        @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { nl.hospimc.world.Exams.ignite(shooter, target, 2f); }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
