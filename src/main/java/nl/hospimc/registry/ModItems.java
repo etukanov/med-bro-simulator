@@ -303,7 +303,7 @@ public final class ModItems {
     public static final Item HOSPITAL_BED = furniture(ModBlocks.HOSPITAL_BED, Rarity.COMMON, "Goes up, goes down, never the way you want.",
             "Sleep and respawn in it, like any bed", "Counts as a bed for the ICU and the Emergency Department");
     public static final Item TL_LAMP = furniture(ModBlocks.TL_LAMP, Rarity.COMMON, "Makes everyone look ill. Handy for diagnoses.",
-            "Hangs under a ceiling", "Bright enough to keep monsters from spawning");
+            "Hangs under a ceiling", "Bright enough to keep monsters from spawning", "Counts as a lantern for the Operating Room");
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);

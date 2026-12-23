@@ -167,8 +167,8 @@ public final class Rooms {
                         new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
                         new Need("Spoedbord", 1, s -> s.is(nl.hospimc.registry.ModBlocks.SPOEDBORD)));
                 case OPERATING_ROOM -> List.of(new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
-                        new Need("lantern or sea lantern", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.LanternBlock
-                                || s.is(net.minecraft.world.level.block.Blocks.SEA_LANTERN)));
+                        new Need("TL lamp, lantern or sea lantern", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.LanternBlock
+                                || s.is(net.minecraft.world.level.block.Blocks.SEA_LANTERN) || s.is(nl.hospimc.registry.ModBlocks.TL_LAMP)));
                 case FACTURATIE -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)),
                         new Need("cartography table", 1, s -> s.is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE)));
                 case RADIOLOGY -> List.of(new Need("iron block", 3, s -> s.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK)),
