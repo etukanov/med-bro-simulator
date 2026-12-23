@@ -19,7 +19,7 @@ import java.util.Map;
 
 /**
  * Hospital furniture: a block with a real shape and a front. FACING is where the front looks: at whoever places it.
- * The models come from tools/furniture_assets.py.
+ * The models come from tools/room_furniture.py.
  */
 public class FurnitureBlock extends Block {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
