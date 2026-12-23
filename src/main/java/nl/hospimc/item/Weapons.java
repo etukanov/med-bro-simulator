@@ -368,6 +368,77 @@ public final class Weapons {
         }
     }
 
+    // ── ASO, HAIO and ANIOS: three Epic weapons they share. One handles like a sword, one like a spear, one like an axe ──
+    private static final Set<Rank> RESIDENTS = EnumSet.of(Rank.ASO, Rank.HAIO, Rank.ANIOS);
+
+    /** The sword. The handover list never ends, so it also hits whoever stands next to your target. */
+    public static class Overdrachtslijst extends MedicalWeapon {
+        public Overdrachtslijst(Properties props) {
+            super(props, RESIDENTS, "ASO, HAIO or ANIOS", "a fully charged hit also does 2 damage to enemies within 2 blocks of the target",
+                    "handover: the enemy you look at (6 blocks) gets all your bad effects (10s at most), plus Slowness I + Weakness I for 3s", 300);
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            if (!ClassKit.heavy(attacker)) return;
+            boolean any = false;
+            for (LivingEntity e : enemiesNear(level, attacker, 6)) {
+                if (e == target || e.distanceToSqr(target) > 4) continue;
+                ClassKit.bonusDamage(level, attacker, e, 2f);
+                any = true;
+            }
+            if (any) level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + 1, target.getZ(), 1, 0, 0, 0, 0);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            LivingEntity t = lookTarget(p, 6);
+            if (t == null) {
+                p.sendOverlayMessage(Component.literal("Nobody here to hand over to. You stay until someone shows up.").withStyle(ChatFormatting.GRAY));
+                return false;
+            }
+            t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), p);
+            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), p);
+            int n = 0;
+            for (MobEffectInstance e : List.copyOf(p.getActiveEffects())) {
+                if (e.getEffect().value().getCategory() != net.minecraft.world.effect.MobEffectCategory.HARMFUL || e.isInfiniteDuration()) continue;
+                p.removeEffect(e.getEffect());
+                t.addEffect(new MobEffectInstance(e.getEffect(), Math.min(200, e.getDuration()), Math.min(1, e.getAmplifier())), p);
+                n++;
+            }
+            level.sendParticles(ParticleTypes.ENCHANT, t.getX(), t.getY() + 1.5, t.getZ(), 25, 0.4, 0.5, 0.4, 0.2);
+            level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.5f, 0.8f);
+            p.sendOverlayMessage(Component.literal(n == 0 ? "Handover done: \"quiet shift, nothing special.\"" : "Handover done. Your " + (n == 1 ? "problem is" : n + " problems are") + " theirs now.")
+                    .withStyle(ChatFormatting.AQUA));
+            return true;
+        }
+    }
+
+    /** The spear: vanilla jab and charge (see MedicalWeapon.use), so no separate right-click trick. */
+    public static class Wondhaak extends MedicalWeapon {
+        public Wondhaak(Properties props) {
+            super(props, RESIDENTS, "ASO, HAIO or ANIOS", "long reach, goes through every enemy in line",
+                    "hold to charge like a spear: the faster you run, the harder it hits. A charge hit gives Bleeding II for 4s", 0);
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            if (attacker.isUsingItem() && ClassKit.mayHurt(attacker, target)) target.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 80, 1), attacker);
+        }
+    }
+
+    /** The axe: slow and heavy, and it knocks shields down. */
+    public static class Fietspomp extends MedicalWeapon {
+        public Fietspomp(Properties props) {
+            super(props, RESIDENTS, "ASO, HAIO or ANIOS", "disables shields for 5s", "pump: 3 damage and strong knockback to enemies in front of you (5 blocks)", 240);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            for (LivingEntity e : cone(level, p, 5)) {
+                ClassKit.bonusDamage(level, p, e, 3f);
+                Vec3 d = e.position().subtract(p.position()).normalize();
+                e.knockback(1.4, -d.x, -d.z, level.damageSources().playerAttack(p), 1.4f);
+            }
+            Vec3 dir = p.getViewVector(1f), at = p.getEyePosition().add(dir);
+            for (int i = 0; i < 20; i++) level.sendParticles(ParticleTypes.CLOUD, at.x, at.y - 0.3, at.z, 0, dir.x + p.getRandom().nextGaussian() * 0.25, dir.y, dir.z + p.getRandom().nextGaussian() * 0.25, 0.5);
+            level.playSound(null, p.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1f, 1.3f);
+            return true;
+        }
+    }
+
     // ── Geneeskunde student: the cheap early-game stick ──
     public static class TongueDepressor extends MedicalWeapon {
         public TongueDepressor(Properties props) {

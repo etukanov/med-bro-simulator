@@ -143,6 +143,9 @@ lists the recipes of your new instruments; `/medbro instrument` shows them again
 | Surgical Scissors ×4 | 5 | Shears + Sterile Steel + Bandage |
 | Doctor's Bag | 5 | 3 Leather + Medical Fabric + Surgical Kit + 2 Diamonds + Patient File |
 | Prescription Pad | 5 | 3 Paper + Book + Ink Sac + 2 Diamonds + Patient File |
+| Overdrachtslijst | 4 | 3 Paper + Book + Sterile Steel + 2 Diamonds + Patient File |
+| Wondhaak | 4 | Surgical Kit + Sterile Steel + 2 Diamonds + Stick + Patient File |
+| Fietspomp | 4 | 2 Iron Blocks + 2 Diamonds + Leather + Slime Ball + Patient File |
 | Skin Stapler | 5 | 2 Sterile Steel + Diamond + Iron Ingot + Bandage |
 | Diathermy Pen | 5 | Surgical Kit + Sterile Steel + 2 Diamonds + Blaze Powder + Patient File |
 | Glucometer | 5 | Circuit Board + Diamond + Sugar + Blood Sample |
@@ -171,6 +174,9 @@ Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second.
 | Syringe | co-assistent+ | 4 | 2.2 | 8.8 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
 | Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
 | Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS | 6.5 | 1.6 | 10.4 | fully charged: 2 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
+| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 9 | 0.95 | 8.6 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
+| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 10 | 1.0 | 10 | disables shields for 5s | pump: 3 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
@@ -992,6 +998,7 @@ piece on, it pops back into their inventory.
 | Student | Scrub Cap, Top, Pants, Shoes | chainmail | Light Blue Wool in the usual armor shapes | XP items within 6 blocks fly to you |
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
+| Tier 4 and up | Slaapmasker, Dienstfleece, Pyjamabroek, Antislipsokken (**Overuren set**, Epic) | just under diamond | Medical Fabric + Diamonds, Sterile Steel or a Patient File | +2 hearts, instruments recharge 25% faster (not on top of the Reinforced Coat) |
 | Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
 | Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
@@ -1000,7 +1007,7 @@ piece on, it pops back into their inventory.
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
 **Armor tiers:** Hoodie, Jeans, Scrubs and Patient Gown are Common; the White Coat set and the Surgical pieces Uncommon; the Reinforced Coat
-Rare; and the five specialist and huisarts sets **Legendary**, so they never break.
+Rare; the Overuren set Epic; and the five specialist and huisarts sets **Legendary**, so they never break.
 
 ### Odd pieces (no set, anyone can wear them)
 
@@ -1084,7 +1091,7 @@ XP levels, a quarter per item, and its tooltip shows the durability and what to 
 | Scrubs | Light Blue Wool |
 | Name Badge, White Coat, Hospital Clogs | White Wool |
 | Surgical Cap, Gown, Drapes, Clogs | Cyan Wool |
-| Reinforced Coat, Halskraag, Wachtbroek, Loopgips, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
+| Reinforced Coat, Overuren set, Halskraag, Wachtbroek, Loopgips, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
 | Neusmasker, Festival First-Aid Wellies, Steunkousen | Bandage |
 
 ## Advancements
