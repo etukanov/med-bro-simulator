@@ -922,7 +922,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit; ores,
-emeralds and rotten flesh together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+emeralds, rotten flesh and old weapons together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
 | You hand in | You get |
@@ -934,6 +934,13 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
+| 1 Common weapon | €1 |
+| 1 Uncommon weapon | €5 |
+| 1 Rare weapon | €20 |
+
+**Second-hand instruments** (last button of that row): click an old weapon in your inventory to choose it, then click the
+button to sell it. A worn weapon pays less, down to half. Epic and Legendary weapons can't be sold. Apart from the Common
+ones, a weapon pays less than its materials cost, so crafting to sell makes no profit.
 
 **Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
 Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
