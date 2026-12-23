@@ -93,6 +93,7 @@ public final class ModItems {
     public static final Item CAUTERY_PEN = weapon("cautery_pen", Weapons.CauteryPen::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
     public static final Item GLUCOMETER = weapon("glucometer", Weapons.Glucometer::new, ToolMaterial.DIAMOND, 0.5f, -2.4f, Rarity.RARE);
     public static final Item ENDOSCOPE = weapon("endoscope", Weapons.Endoscope::new, ToolMaterial.NETHERITE, 1.5f, -2.6f, Rarity.EPIC);
+    public static final Item DIALYSIS_FILTER = weapon("dialysis_filter", Weapons.DialysisFilter::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item AMBU_BAG = weapon("ambu_bag", Weapons.AmbuBag::new, ToolMaterial.DIAMOND, 2f, -2.8f, Rarity.RARE);
     public static final Item NITROUS_TANK = weapon("nitrous_tank", Weapons.NitrousTank::new, ToolMaterial.NETHERITE, 5.5f, -2.8f, Rarity.EPIC);
     public static final Item CONTRAST_INJECTOR = weapon("contrast_injector", Weapons.ContrastInjector::new, ToolMaterial.IRON, 0.5f, -2.4f, Rarity.RARE);
@@ -186,6 +187,12 @@ public final class ModItems {
     public static final Item HALSKRAAG = oddArmor("halskraag", material(40, 2, 6, 5, 2, 10, 1f, "repairs_fabric", "halskraag"), ArmorType.HELMET, Rarity.RARE,
             ArmorPiece.Text.of("You can't look back, only forward. Very inspiring.", "30% less knockback"),
             net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
+    public static final Item WACHTBROEK = oddArmor("wachtbroek", material(40, 2, 6, 5, 2, 10, 1f, "repairs_fabric", "wachtbroek"), ArmorType.LEGGINGS, Rarity.RARE,
+            ArmorPiece.Text.of("Eleven pockets, and the DECT is always in the last one", "Sneak twice as fast (don't wake the ward)"),
+            net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED, 0.3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
+    public static final Item LOOPGIPS = oddArmor("loopgips", material(40, 2, 6, 5, 2, 10, 1f, "repairs_fabric", "loopgips"), ArmorType.BOOTS, Rarity.RARE,
+            ArmorPiece.Text.of("Six weeks, both feet. The whole ski class signed it.", "Step up full blocks without jumping"),
+            net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT, 0.4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
     public static final Item HEUPBESCHERMER = oddArmor("heupbeschermer", material(60, 3, 7, 6, 3, 10, 2f, "repairs_fabric", "heupbeschermer"), ArmorType.LEGGINGS, Rarity.EPIC,
             ArmorPiece.Text.of("Property of woonzorgcentrum Avondrust, room 12", "Half fall damage (the geriatrician insists)"),
             net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER, -0.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE);

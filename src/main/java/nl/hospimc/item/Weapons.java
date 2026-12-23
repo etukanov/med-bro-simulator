@@ -610,6 +610,52 @@ public final class Weapons {
         }
     }
 
+    /** Epic. Runs someone else's blood through a filter and keeps whatever good stuff was in it. */
+    public static class DialysisFilter extends MedicalWeapon {
+        private static final List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> WANTED = List.of(
+                MobEffects.STRENGTH, MobEffects.RESISTANCE, MobEffects.REGENERATION, MobEffects.ABSORPTION, MobEffects.SPEED);
+        /** Longer buffs are part of who you are (bosses' own Resistance), not something in the blood. */
+        private static final int LONGEST = 20 * 60 * 10;
+
+        public DialysisFilter(Properties props) {
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", "life-steal: heals you 2 HP",
+                    "dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage and you drain 4 HP (+2 ♥)", 400);
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            ClassKit.drain(level, attacker, target, 2f);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            LivingEntity t = lookTarget(p, 6);
+            if (t == null) {
+                p.sendOverlayMessage(Component.literal("Nobody to dialyse. Come back Monday, Wednesday or Friday.").withStyle(ChatFormatting.GRAY));
+                return false;
+            }
+            MobEffectInstance buff = bestBuff(t);
+            if (buff != null) {   // before the damage, so a stolen Resistance no longer softens it
+                t.removeEffect(buff.getEffect());
+                p.addEffect(new MobEffectInstance(buff.getEffect(), 160, Math.min(1, buff.getAmplifier())), p);
+                p.sendOverlayMessage(Component.literal("Filtered out: ").append(buff.getEffect().value().getDisplayName())
+                        .append(". Yours now.").withStyle(ChatFormatting.BLUE));
+            } else {
+                p.sendOverlayMessage(Component.literal("Nothing useful in the filter. Just urea.").withStyle(ChatFormatting.GRAY));
+            }
+            ClassKit.bonusDamage(level, p, t, 4f);
+            ClassKit.drain(level, p, t, 4f);
+            level.playSound(null, p.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 1f, 0.8f);
+            return true;
+        }
+        /** The buff worth stealing most, or null. */
+        private static MobEffectInstance bestBuff(LivingEntity t) {
+            return t.getActiveEffects().stream()
+                    .filter(e -> e.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.BENEFICIAL
+                            && !e.isInfiniteDuration() && e.getDuration() <= LONGEST)
+                    .min(java.util.Comparator.comparingInt(e -> {
+                        int i = WANTED.indexOf(e.getEffect());
+                        return i < 0 ? WANTED.size() : i;
+                    })).orElse(null);
+        }
+    }
+
     // ── Anesthesist ─────────────────────────────────────────────────────
     /** Rare. The bag-valve mask. Squeeze. */
     public static class AmbuBag extends MedicalWeapon {
