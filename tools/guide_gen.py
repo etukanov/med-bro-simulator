@@ -1,174 +1,227 @@
+"""Writes src/main/java/nl/hospimc/world/GuidePages.java: the text of the in-game guide book.
+
+The book is a walkthrough: the STEPS, in the order a new player needs them, then a short LOOK IT UP part.
+The first two pages ("Your next step" and "Your hospital") are not here: Guide.java writes them for each player.
+
+A chapter is (KEY, contents label, [(page title, text), ...]).
+  **bold**           key words
+  [[KEY|label]]      a link to a chapter (or to NEXT / CONTENTS), on a line of its own
+Text that doesn't fit on one book page is flowed onto a "(cont.)" page and reported, so you can shorten it.
+Run it from anywhere: python3 tools/guide_gen.py
+"""
 import os
-# Generates nl/hospimc/world/Guide.java from the page list below.
-pages = [
-("Basics", "You are a doctor in training. Go out, loot medical stuff and **bring it home alive**.\n\nWhatever you carry is **lost when you die**. It only counts once you are back."),
-("How to play", "1. Loot: kill monsters, open chests, cure sick villagers.\n2. Get home alive.\n3. **Study** the loot at a **Study Desk** (Book over 5 Planks) for career XP.\n4. Enough XP? Take your **exam**.\n5. Join a **hospital** and take **calls** for euros."),
-("Three points", "**Career XP**: your rank. Never spent.\n**Euros**: your hospital (upgrades, rooms, shops).\n**Minecraft XP** (green bar): your gear (anvil repairs, enchanting).\n\nEuros are a bank account: you keep them when you die."),
-("Keys", "**Y**: Het Dossier (class tree, sub-specialties, **Settings** button)\n**U**: hospital menu (upgrades, members, kas, settings)\n**M**: big map\n**N**: minimap zoom\n**B**: open your backpack\n**L**: advancements, the mod has its own tab"),
-("Career ladder", "**0 Aspirant**: start\n**1 Student**: 100 XP\n**2 Stagiair**: 350 XP\n**3 Co-assistent**: 900 XP + a White Coat\n**4 ASO / HAIO**: 2000 XP + Training Position\n**4 ANIOS**: 1500 XP"),
-("Career ladder 2", "**5** (4500 XP + RIZIV Number):\nfrom ASO: **Chirurg**, **Anesthesist**, **Internist** or **Radioloog**\nfrom HAIO: **Huisarts**\n\nTraining Positions and RIZIV Numbers are rare loot, used up when you pass."),
-("Endgame ranks", "**6** (9000 XP): **Staflid** / **Praktijkhouder**: **Fellowship**.\n**7** (16000): **Diensthoofd** / **Kringvoorzitter**.\n**8** (30000 + a Boron & Boulpaep + PhD): **Professor** of your branch.\n\nRanks give no buffs: your gear does."),
-("Exams", "Right-click your **Study Desk** and click the exam in the class tree.\n\nAn **examiner** spawns: beat them within **5 minutes**. Each has a special attack: when they warn you, move. Lose and you keep your key items. Promoting never spends XP."),
-("Switching class", "Tier 4 and 5 can retrain within their tier at the Study Desk, **no exam**.\n**Tier 4**: 6 Patient Files.\n**Tier 5**: 1 Training Position + 6 Patient Files.\nYou need the XP of the new class."),
-("PhD", "Optional, from tier 4: the **PhD** button on the Study Desk. Write **3 papers** (beware **Reviewer 2**), then defend before a jury of 3.\nWhile enrolled you earn less.\nReward: **Dr.**, +2 hearts. Professor needs it."),
-("Sub-specialties", "At tier 5, pick **one** perk from your class's list (Y, 🩺 tab, at your Study Desk). From tier 6 you can start a **Fellowship**: a 2nd perk.\n\nE.g. **Pijnkliniek**: 10% less damage. **Cardiologie**: +2 hearts. **Stagemeester**: +20% study XP, +10% euros."),
-("Chirurg", "**Melee damage.**\nPrecision cuts: a jump crit, or 25% of hits, deal bonus damage. Bleeding stacks.\n**Surgeon set**: +6 hearts, Strength, Haste, every hit bleeds.\nUltimate: **Amputation Saw**."),
-("Anesthesist", "**Tank, crowd control.**\nFully charged swings slow and weaken.\n**Anesthesia set**: +2 hearts, Resistance, immune to slowness and weakness.\nUltimate: **Propofol Pump**."),
-("Internist", "**Sustain.**\nLife-steal on every hit, team heals.\n**Medicine consultant set**: +3 hearts, Resistance, immune to poison, bleeding and infection.\nUltimate: **Transfusion Bag**."),
-("Radioloog", "**Ranged damage.**\nX-ray beams pierce every enemy in a line. Sneak + right-click: enemies glow through walls. Your weapons share one recharge.\n**Lead apron set**: +6 hearts, Resistance, Night Vision, Speed, stronger beams.\nUltimate: **MRI Magnet**."),
-("Huisarts", "**All-rounder.**\nSneak + right-click switches your weapon between melee and ranged. Throws share one recharge.\n**Huisarts set**: +8 hearts, Resistance, Strength, Speed II, no fall damage, +3 from behind.\nUltimate: **Prescription Pen**."),
-("Instruments", "Class weapons. You **craft** them (recipes: **/medbro instrument**), but they only work for their class.\n**Left-click**: hit. **Right-click**: ability.\nRarity: Common, Uncommon, Rare, Epic, **Legendary**. Each tier 5 class: 1 Rare, 3 Epic, 1 Legendary."),
-("Ultimates", "The **Legendary** class weapons, one per tier 5 class: 2 Netherite, 2 RIZIV Numbers, a Training Position, 2 Patient Files and two items of their own. Code Zwart bosses can drop them.\nDropping Legendary gear with **Q** takes two presses."),
-("Boron & Boulpaep", "The infamous physiology book. **Legendary**, very rare loot, never crafted. The best throwable: 12 damage + information overload for every enemy within 3 blocks, every 8 s. It stays in your hand.\nBest odds: bosses who throw it, on Oranje calls and up (5-10%).\nA Professor needs one, and keeps it."),
-("Armor", "**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair+**: White Coat set\n**Tier 4**: Reinforced Coat\n**Tier 5**: your class's Legendary set (only your class can wear it).\nOdd pieces (Halskraag, Steunkousen...) fit anywhere."),
-("Durability", "Rarer gear lasts longer. **Legendary** gear and the Boron never break.\nRepair the rest on an **anvil** for Minecraft XP levels. The tooltip says with what."),
-("Trinkets", "Next to your character: two **trinket slots** and a **backpack slot**.\nTrinkets give a small bonus; call patients and bosses drop them.\nBackpacks open with **B**: Eastpak (Pharmacy), Orgaankoelbox and MUG-rugzak (call bosses).\nThey drop when you die."),
-("Components", "**Sterile Steel** x2: 2 Iron + Pill Strip + Coal\n**Medical Fabric** x2: 2 White Wool + Bandage + String\n**Surgical Kit**: 2 Sterile Steel + 2 Bandages + Leather\n**Circuit Board**: 2 Redstone + Gold + Sterile Steel"),
-("Loot", "**Bandage** 2 XP, **Pill Strip** 3, **Blood Sample** 5, **ECTS** 10, **Textbook** 15, **Adrenaline** 20, **Patient File** 25.\nBest chests: ancient cities, end cities, bastions, mansions, trial chambers, strongholds."),
-("Patients", "Sick villagers glow. A **Stagiair+** diagnoses them with the Stethoscope; anyone cures them with the right item for **2 Patient Files**."),
-("Your hospital", "Any rank can join one after an invite: **/medbro hospital accept**.\n**Tier 5** can open one: craft a **Reception Desk** (3 White Wool / Planks-Bandage-Planks / 3 Planks), place it, right-click, **Yes**.\nOutsiders can't build inside; members get regeneration."),
-("Hospital roles", "**Hoofdgeneesheer** (owner): everything; hands out roles, can hand the hospital over.\n**Ziekenhuismanager**: buys upgrades, invites.\n**Arts**: builds, takes calls, uses rooms, shops and storage. Everyone starts here."),
-("Hospital settings", "**U**, **Settings** tab, owner only: hitting colleagues, who may use the **Archiefkast** and take **calls**, intruder alert, slowing visitors, welcome message."),
-("Colleagues", "**/medbro hospital invite <player>**\n**/medbro hospital accept** / **decline**\n**/medbro hospital kick <player>**\n**/medbro hospital handover <player>**\n**/medbro hospital leave**\n**/medbro hospital info**"),
-("Hospital tiers", "Paid in **euros** + items from the desk storage.\n**Praktijk**: start\n**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000, a tier 7 member\n**UZ**: €30.000, a Professor\nEvery room of your tier must work first."),
-("Hospital kas", "**U**, **Kas** tab: everyone who works here can pay euros in. It pays for tiers and rooms, before the buyer's own wallet. Nobody can take euros out."),
-("Rooms", "Buy a room in the hospital menu: you get its **room block**. Place it in your base next to the blocks it needs (right-click it to see what's missing): an **Archiefkast** for the Pharmacy and Facturation, a **Spoedbord** for Emergency...\nRooms level **I → II → III** for euros. II: a department doctor. III: the best feature."),
-("Room list", "**Pharmacy**: free bandages, shop, healing\n**Waiting Room**: bigger base\n**Cafeteria**: free coffee\n**Lab**: more study XP\n**Emergency**: real calls\n**Facturation**: euros\n**Lecture Hall**: enchanting\n**PAAZ**: burnout cure"),
-("Room list 2", "From Regionaal:\n**ICU**: respawn buffed\n**Operating Room**: better regen\n**Radiology Dept.**: intruders glow\n**Pathology**: saves loot of members who die on calls\nNetwerk: **Helipad**: a supply crate a day"),
-("Storage", "The **desk storage** only takes upgrade materials. For everything else, build an **Archiefkast** (180 slots, members only).\nBreaking the desk packs the whole hospital: place it elsewhere to move."),
-("Doors", "**Entrance**, **SPOED** and **Hospital Doors**: place two side by side. Inside a hospital they only open for its staff.\nThe entrance slides open when you walk up. Visitors who are inside can always leave through it."),
-("Euros", "Zombies drop **Mutualiteit klevertjes**. Hand them, ores and call invoices in at the **Facturation department** for euros.\nHuisartsen get **+15%**, specialists **+25%** (ereloonsupplement).\nOres, emeralds, rotten flesh and old weapons (up to Rare) pay at most **€100 a day**. Klevertjes and calls: no limit."),
-("Shops", "**Pharmacy**: coffee, badges, scissors, medication, the Eastpak.\n**Facturation**: buy XP items with euros (limited per day). RIZIV Numbers are never sold."),
-("Bijscholing", "Lecture Hall **II+**: right-click the podium, pick your mod gear and a course. Costs euros + Minecraft XP levels. The only way to enchant mod gear."),
-("Calls", "Craft a **Spoedbord**, place it in your hospital, right-click it.\n1. Pick a call; colleagues within 16 blocks come.\n2. Follow the smoke, kill patients, then the **mini-boss**: when it warns you, look at the floor and move. More colleagues, more patients.\n3. Carry the loot **home** and step inside to extract."),
-("Helpers", "With 1 or 2 of you? Hire one each at the **Spoedbord**, for one call.\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal\nThey die: euros gone. A third colleague joins: euros back."),
-("MUG", "Took a call? Call the **MUG** at the **Spoedbord**: €25 for the whole team, **Code Zwart** €100. After 10 s it drops everyone nearby just outside the zone. Sneak to stay.\nNo Nether or End, no ride back.\n**Helipad III**: one free flight a day."),
-("Call loot", "**Ereloonnota**: euros, filed when you're home.\n**Casusverslag**: study for 40 XP.\nDie and the loot stays on the ground. Ambulance chasers hunt you on the way back."),
-("Triage", "**Groen**: anyone\n**Geel**: Student\n**Oranje**: Co-assistent\n**Rood**: tier 4\n**Code Zwart**: a real structure, a tier 5 online.\nOranje needs **Emergency II**, Rood and Code Zwart **III**."),
-("Burnout", "Every call adds burnout. At **45 / 70 / 90** you get a bit slower and weaker.\nIt fades by itself between calls; sleep or the **PAAZ** couch clears it."),
-("Going home", "**Voorschrift Liggend Vervoer** (paper + klevertje + redstone): stand still 10 s and the ambulance takes you home.\nNot on a call, not with call loot, once per 10 minutes."),
-("Nights", "**Night shift**: patients march on the bases of players at home. Kill them for XP.\n**Wachtdienst**: after the first week, one player is sometimes on call: no sleeping, monsters come to them. Survive till dawn for a big reward."),
-("Monsters", "Every monster has a hospital name. Rare **★** variants are bigger and drop Patient Files, sometimes a Training Position or RIZIV Number."),
-("Medication", "No potions: brewing stands are closed. Buy **medication** at the Pharmacy; found potions turn into medication. Witches throw it at you."),
-("Coffee", "**Hospital Coffee**: 2 Cocoa + Sugar + Bottle. Speed, Haste and faster weapon abilities.\nA third cup within 5 minutes gives you **the shakes**."),
-("PvP", "PvP is on, but colleagues only if the owner allows it. A kill drops **Patient Files**.\nKill an owner in their own base: one of their rooms drops a level."),
-("Commands", "**/medbro**: your status\n**/medbro guide**: this book\n**/medbro instrument**: recipes\n**/medbro border**: base edge\n**/medbro top**: leaderboard\n**/call**: your call\n\nGood luck, doctor!"),
+import re
+
+STEPS = [
+("START", "What is this?", [
+    ("The short version", "You are a doctor in training.\n\n1. Loot medical stuff\n2. Bring it home **alive**\n3. Study it for **XP**\n4. Beat your **examiner**\n5. Repeat, become Professor"),
+    ("The one rule", "What you carry is **gone when you die**. Loot only counts once it's home.\n\nSo: full pockets? Go home. Greed is the main cause of death in this hospital."),
+    ("Two menus", "**Y**: you. Class tree, sub-specialty, settings.\n**U**: your hospital.\n**M**: the big map.\n\nPage 1 of this book always knows your next step. Reopen it when you're lost."),
+]),
+("STUDY", "Loot and study", [
+    ("1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[LOOT|What is it worth?]]"),
+    ("1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, put your loot in the top rows and close it. Done: that's **career XP**.\n\nXP is never spent."),
+]),
+("EXAM", "Your first exam", [
+    ("2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\nEat first. Bring a weapon."),
+    ("2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."),
+]),
+("GEAR", "Weapon and coat", [
+    ("3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."),
+    ("3. Get dressed", "Dress for your rank:\n**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair**: White Coat\n**Tier 4**: Reinforced Coat\n\nWorn out? Fix it on an **anvil**. The tooltip says with what."),
+    ("3. White Coat", "You need one to become **Co-assistent**, so make it early:\n\n6 White Wool around a **Textbook**, with an **ECTS** below it.\n\nYou keep it after the exam."),
+]),
+("HIRED", "Get hired", [
+    ("4. Get hired", "A hospital protects your stuff, heals you and gives you **calls**. Any rank can join.\n\nAsk its owner for an invite, then type\n**/medbro hospital accept**"),
+    ("4. No hospital?", "Then nobody is **tier 5** yet: only they can open one.\n\nKeep looting and studying, and make sure it's you. The first boss always gets the parking spot.\n[[OWN|How to open one]]"),
+]),
+("CALL", "Your first call", [
+    ("5. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
+    ("5. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."),
+    ("5. Get out", "Now carry the loot **home**. Ambulance chasers hunt you, and if you die it stays on the ground.\n\nStep into your hospital: you're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
+]),
+("PATH", "Pick your path", [
+    ("6. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),
+    ("6. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[TREASURE|Where to find it]]"),
+]),
+("CLASS", "The real deal", [
+    ("7. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[TREASURE|Where to find it]]"),
+    ("7. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[CLASSES|Compare them]]"),
+    ("7. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk, choose well."),
+]),
+("OWN", "Open your hospital", [
+    ("8. Open it", "**Tier 5** only. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
+    ("8. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
+    ("8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[ROOMS|All rooms]]"),
+]),
+("GROW", "Grow it", [
+    ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nBuy **Facturation** first: hand in ores and **klevertjes** (from zombies) for euros."),
+    ("9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: enchant your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[TIERS|Next tiers]]"),
+]),
+("BIG", "The big calls", [
+    ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
+    ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. There's no ride back.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
+    ("10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."),
+    ("10. Code Zwart", "A real structure full of patients. Bring friends and a **full armor set**.\n\nIts bosses can drop **Legendary** weapons.\n\nNormal people call this a disaster. You call it Tuesday."),
+]),
+("END", "Road to Professor", [
+    ("11. Tier 6 and 7", "**9000 XP**: Staflid or Praktijkhouder. Start a **Fellowship**: a second sub-specialty.\n\n**16000 XP**: Diensthoofd or Kringvoorzitter. Your hospital may become a **Netwerk**."),
+    ("11. The PhD", "Start it at your Study Desk, from tier 4.\n\nWrite **3 papers**, survive **Reviewer 2**, then beat a jury of three.\n\nYou earn less meanwhile. You get **Dr.** and +2 hearts."),
+    ("11. Professor", "**30000 XP**, a **PhD** and your own **Boron & Boulpaep**.\n\nThat book is very rare. Best odds: bosses who throw it at you, on Oranje calls and up."),
+]),
 ]
-import textwrap
-W, H = 20, 14   # about 20 characters per line, 14 lines per page
-HW = 15
-CH = [("Basics","Start here"),("Three points","XP, euros, keys"),("Career ladder","Career ladder"),("Exams","Exams, PhD"),("Sub-specialties","Tier 5 classes"),
-      ("Instruments","Weapons"),("Armor","Armor and gear"),("Components","Crafting, loot"),("Your hospital","Your hospital"),("Rooms","Rooms"),
-      ("Storage","Storage, euros"),("Calls","Calls"),("Nights","The world"),("Commands","Commands")]
-def est(paras): return sum(max(1, len(textwrap.wrap(p.replace('**', ''), W))) for p in paras)
-def room(head): return H - len(textwrap.wrap(head, HW)) - 1 - 2   # header, blank, body, blank, back button
-flowed = []
-for h, b in pages:
-    first = True
-    def hd(): return h if first else h + " (cont.)"
-    cur = []
-    for p in b.split("\n"):
-        if est(cur + [p]) <= room(hd()):
-            cur.append(p); continue
-        while cur and cur[-1] == "": cur.pop()
-        if cur:
-            flowed.append((hd(), "\n".join(cur))); first = False; cur = []
-        if p == "": continue
-        words = p.split(" "); line = ""
-        while words and est([(line + " " + words[0]).strip()]) <= room(hd()):
-            line = (line + " " + words.pop(0)).strip()
-        if words:
-            flowed.append((hd(), line)); first = False
-            cur = [" ".join(words)]
-        else:
-            cur = [line]
-    while cur and cur[-1] == "": cur.pop()
-    if cur: flowed.append((hd(), "\n".join(cur)))
-PER_TOC = H - 3   # title, blank, entries, last line hint
-toc_pages = -(-len(CH) // PER_TOC)
-toc = []
-for key, label in CH:
-    idx = next(i for i, (hh, _) in enumerate(flowed) if hh == key)
-    toc.append((label, idx + 1 + toc_pages))
-for label, pg in toc:
-    if len(label) + 4 > W + 3: print("TOC LONG", label)
-def esc(t): return t.replace("\\","\\\\").replace('"','\\"').replace("\n","\\n")
-lines=",\n".join(f'            new String[]{{"{esc(h)}", "{esc(b)}"}}' for h,b in flowed)
-tocl=",\n".join(f'            new Object[]{{"{esc(l)}", {p}}}' for l,p in toc)
-java=f'''package nl.hospimc.world;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.Filterable;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.WrittenBookContent;
-import nl.hospimc.career.Career;
+LOOKUP = [
+("TREASURE", "Where to find it", [
+    ("Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."),
+    ("Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n\nOr buy it at **Facturation**: €240 + 4 Patient Files."),
+    ("RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nHard chest: 12%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard chests and **★** monsters. Good luck."),
+    ("Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nHard chest: 1%\nAny monster: 1 in 2000. Someone has to be lucky.\n\nNever sold, never crafted."),
+    ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
+    ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
+    ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
+    ("Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"),
+]),
+("LOOT", "Loot and XP", [
+    ("Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"),
+    ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
+    ("Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."),
+    ("Euros", "**Facturation** takes klevertjes, ores, emeralds, rotten flesh and old weapons. All but klevertjes: at most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
+    ("Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"),
+]),
+("RANKS", "All ranks", [
+    ("Ranks 0 to 4", "**Aspirant**: start\n**Student**: 100 XP\n**Stagiair**: 350\n**Co-assistent**: 900 + White Coat\n**ASO** / **HAIO**: 2000 + Training Position\n**ANIOS**: 1500"),
+    ("Ranks 5 to 8", "**5** your class: 4500 + RIZIV Number\n**6** Staflid, Praktijkhouder: 9000\n**7** Diensthoofd, Kringvoorzitter: 16000\n**8** Professor: 30000 + PhD + Boron"),
+    ("Switching", "In tier 4 and 5 you can retrain at the Study Desk, no exam.\n\n**Tier 4**: 6 Patient Files.\n**Tier 5**: a Training Position + 6 Patient Files."),
+]),
+("CLASSES", "The five classes", [
+    ("Chirurg", "**Melee damage.** Jump crits and stacking bleeding.\n\n**Full set**: +6 hearts, Strength, Haste, every hit bleeds.\n\n**Ultimate**: Amputation Saw."),
+    ("Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +2 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimate**: Propofol Pump."),
+    ("Internist", "**Sustain.** Every hit heals you. Heals the team too.\n\n**Full set**: +3 hearts, Resistance, immune to poison, bleeding, infection.\n\n**Ultimate**: Transfusion Bag."),
+    ("Radioloog", "**Ranged.** Beams pierce. Sneak + right-click: see through walls.\n\n**Full set**: +6 hearts, Resistance, Speed, Night Vision, stronger beams.\n\n**Ultimate**: MRI Magnet."),
+    ("Huisarts", "**All-rounder.** Sneak + right-click: melee or ranged.\n\n**Full set**: +8 hearts, Resistance, Strength, Speed II, no fall damage.\n\n**Ultimate**: Prescription Pen."),
+]),
+("ITEMS", "Gear rules", [
+    ("Gear rules", "Rarer gear lasts longer. **Legendary** never breaks, and needs **Q** twice to drop.\n\nTwo **trinket** slots and a **backpack** slot sit next to your character. Open the backpack with **B**. All of it drops when you die."),
+]),
+("RECIPES", "Recipes", [
+    ("Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."),
+    ("Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"),
+    ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."),
+]),
+("ROOMS", "Rooms", [
+    ("Rooms: start", "**Pharmacy**: free bandages, a shop for coffee and medication\n**Waiting Room**: bigger base\n\nLevel **II** brings a colleague or a better effect, **III** the best one."),
+    ("Rooms: Kliniek", "**Facturation**: euros\n**Emergency**: better calls\n**Lab**: more study XP\n**Lecture Hall**: enchanting\n**Cafeteria**: free coffee\n**PAAZ**: cures burnout"),
+    ("Rooms: bigger", "From Regionaal:\n**ICU**: respawn buffs\n**Operating Room**: healing\n**Radiology**: intruders glow\n**Pathology**: saves call loot\n\nFrom Netwerk:\n**Helipad**: daily crate"),
+]),
+("TIERS", "Hospital tiers", [
+    ("Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."),
+    ("Who may what", "**Hoofdgeneesheer**: the owner. Everything.\n**Manager**: upgrades, invites.\n**Arts**: builds, takes calls, uses rooms.\n\nMoving? Break the desk: it packs the whole hospital."),
+]),
+("HELPERS", "Helpers and rides", [
+    ("Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"),
+    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nNo Nether, no End.\n**Helipad III**: one free flight a day."),
+]),
+("WORLD", "Strange things", [
+    ("At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."),
+    ("Also strange", "**★** monsters: rare, big, worth it.\n**Potions** are gone. The Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."),
+]),
+("COMMANDS", "Keys and commands", [
+    ("Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack\n**L** advancements"),
+    ("Commands", "**/medbro** your status\n**/medbro guide** this book\n**/medbro instrument** recipes\n**/medbro border** base edge\n**/medbro top** ranking\n**/call** your call\n**/medbro hospital** invite, accept, leave..."),
+]),
+]
 
-import java.util.ArrayList;
-import java.util.List;
+# ── measuring: a book page is 114 pixels wide and 14 lines high ──
+PAGE_W, PAGE_H = 114, 14
+W = {c: 6 for c in map(chr, range(33, 127))}
+for px, chars in {2: "!',.:;i|", 3: "`l", 4: " I[]t\"()*{}", 5: "<>fk", 7: "@~"}.items():
+    for c in chars: W[c] = px
 
-/**
- * The in-game encyclopedia: a written book everyone gets on first join and with /medbro guide.
- * Clickable table of contents up front; every page has a button back to it. Generated by tools/guide_gen.py.
- */
-public final class Guide {{
-    private Guide() {{}}
+def width(text, bold=False):
+    return sum(W.get(c, 6 if ord(c) < 0x2000 or c == "€" else 9) + bold for c in text)
 
-    private static final int TOC_PER_PAGE = {PER_TOC};
+def lines(text, bold=False):
+    """How many lines this text takes when Minecraft wraps it at spaces (** toggles bold)."""
+    n = 0
+    for para in text.split("\n"):
+        n += 1
+        x = 0
+        for word in re.findall(r"\S+\s*", re.sub(r"\[\[\w+\|(.*?)\]\]", r"▶ \1", para)):
+            w, b = 0, bold
+            for i, part in enumerate(word.rstrip().split("**")):
+                if i: b = not b
+                w += width(part, b)
+            bold = b
+            if x and x + w > PAGE_W: n, x = n + 1, 0
+            x += w + (4 + bold if word != word.rstrip() else 0)
+    return n
 
-    private static final Object[][] TOC = {{
-{tocl}
+def room(title): return PAGE_H - lines(title, True) - 1 - 1   # title, blank line, ..., contents button
+
+def flow(title, text):
+    """The text as one page, or as several if it's too long."""
+    out, cur = [], []
+    for para in text.split("\n"):
+        t = title if not out else title + " (cont.)"
+        if cur and lines("\n".join(cur + [para])) > room(t):
+            out.append((t, "\n".join(cur).strip("\n")))
+            cur = []
+        if cur or para: cur.append(para)
+    out.append((title if not out else title + " (cont.)", "\n".join(cur).strip("\n")))
+    for t, b in out:
+        if lines(b) > room(t): raise SystemExit(f"Too long for one page, split the paragraph: {t}")
+    if len(out) > 1: print("spills onto", len(out), "pages:", title)
+    return out
+
+LIVE = 2                  # Guide.java's own pages in front: your next step, your hospital
+FIRST = LIVE + 1          # then two contents pages
+number = {"NEXT": 1, "CONTENTS": FIRST}
+pages, toc = [], []
+for part in (STEPS, LOOKUP):
+    entries = []
+    for key, label, chapter in part:
+        number[key] = FIRST + 2 + len(pages)
+        entries.append((key, label))
+        for title, text in chapter: pages += flow(title, text)
+        if width("▶ " + label) > PAGE_W: print("contents label too wide:", label)
+    toc.append(entries)
+
+def esc(t): return t.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+def link(m):
+    if m[1] not in number: raise SystemExit("link to unknown chapter " + m[1])
+    return f"[[{number[m[1]]}|{m[2]}]]"
+body = ",\n".join(f'            {{"{esc(t)}", "{esc(re.sub(r"\[\[(\w+)\|(.*?)\]\]", link, b))}"}}' for t, b in pages)
+consts = "\n".join(f"    static final int {k} = {n};" for k, n in number.items())
+def toc_java(entries): return ",\n".join(f'            new Entry("{esc(l)}", {k})' for k, l in entries)
+
+java = f'''package nl.hospimc.world;
+
+/** The text of the guide book. Generated by tools/guide_gen.py: change it there, not here. */
+final class GuidePages {{
+    private GuidePages() {{}}
+
+    /** A line in the contents. */
+    record Entry(String label, int page) {{}}
+
+    // page numbers of the chapters
+{consts}
+
+    static final Entry[] STEPS = {{
+{toc_java(toc[0])}
     }};
 
-    private static final String[][] PAGES = {{
-{lines}
+    static final Entry[] LOOK_IT_UP = {{
+{toc_java(toc[1])}
     }};
 
-    public static ItemStack book() {{
-        List<Filterable<Component>> pages = new ArrayList<>();
-        for (int start = 0; start < TOC.length; start += TOC_PER_PAGE) {{
-            MutableComponent page = Component.literal(start == 0 ? "Med-bro Simulator Encyclopedia\\n" : "Contents (cont.)\\n")
-                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
-            for (int i = start; i < Math.min(TOC.length, start + TOC_PER_PAGE); i++) {{
-                String label = (String) TOC[i][0];
-                int target = (Integer) TOC[i][1];
-                page.append(Component.literal("\\n▶ " + label).withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_BLUE)
-                        .withClickEvent(new ClickEvent.ChangePage(target))
-                        .withHoverEvent(new HoverEvent.ShowText(Component.literal("Go to page " + target)))));
-            }}
-            if (start + TOC_PER_PAGE >= TOC.length)
-                page.append(Component.literal("\\n\\nClick a chapter. Lost the book? /medbro guide").withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_GRAY)));
-            pages.add(Filterable.passThrough(page));
-        }}
-        for (String[] p : PAGES) {{
-            MutableComponent page = Component.literal(p[0] + "\\n\\n").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
-            String[] parts = p[1].split("\\\\*\\\\*", -1);
-            for (int i = 0; i < parts.length; i++) {{
-                boolean bold = i % 2 == 1;
-                page.append(Component.literal(parts[i]).withStyle(s -> s.withBold(bold).withColor(ChatFormatting.BLACK)));
-            }}
-            page.append(Component.literal("\\n\\n◀ Contents").withStyle(s -> s.withBold(false).withColor(ChatFormatting.DARK_BLUE)
-                    .withClickEvent(new ClickEvent.ChangePage(1))
-                    .withHoverEvent(new HoverEvent.ShowText(Component.literal("Back to the table of contents")))));
-            pages.add(Filterable.passThrough(page));
-        }}
-        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT,
-                new WrittenBookContent(Filterable.passThrough("Med-bro Simulator Encyclopedia"), "Faculty of Medicine", 0, pages, true));
-        return book;
-    }}
-
-    public static void give(ServerPlayer p) {{
-        Career.give(p, book());
-    }}
+    /** Title and text; **bold**, and [[page|label]] is a link. */
+    static final String[][] PAGES = {{
+{body}
+    }};
 }}
 '''
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/java/nl/hospimc/world/Guide.java'),"w").write(java)
-print(len(flowed) + toc_pages, "pages,", toc_pages, "contents pages")
-for l,p in toc: print(p, l)
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "..", "src/main/java/nl/hospimc/world/GuidePages.java"), "w", encoding="utf-8") as f: f.write(java)
+    print(len(pages) + FIRST + 1, "pages")

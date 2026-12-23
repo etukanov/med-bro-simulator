@@ -9,8 +9,10 @@ You start as a *Geneeskunde-aspirant* and work your way up to Specialist or Huis
 resources out in the world and bringing them home safely ("extraction"): whatever you carry is lost
 when you die, and only resources you study at a Study Desk count towards your career.
 
-Every player gets the **Med-bro Simulator Encyclopedia** (a written book) on their first join. It explains everything
-below in short pages (key words in bold), starting with a clickable table of contents; every page has a "◀ Contents" button back to it. Lost it? `/medbro guide` gives a new copy.
+Every player gets the **Med-bro Survival Guide** (a written book) on their first join. Page 1 is a checklist for your next rank with
+the one thing to do now, page 2 the same for your hospital; both update every time you open the book. Then comes a step-by-step
+walkthrough from your first loot to Professor, and a short part to look things up. Lost it? `/medbro guide` gives a new copy.
+An old Encyclopedia turns into the guide when you open it. The text lives in `tools/guide_gen.py`.
 
 ## Career ladder
 
@@ -1236,7 +1238,7 @@ cures everyone.
 Gameplay happens in the desk menus, so chat commands are information only:
 
 * `/medbro`: your class, XP and next exam; your hospital, its XP, upgrades and members online
-* `/medbro guide`: a new copy of the Med-bro Simulator Encyclopedia
+* `/medbro guide`: a new copy of the Med-bro Survival Guide
 * `/medbro hud`: show or hide the rank bar
 * `/medbro border`: show the edge of the base you're in (or your own) with particles for 30 seconds
 * `/medbro messages`: turn the "Entering / Leaving <hospital>" messages on or off (just for you; saved)
