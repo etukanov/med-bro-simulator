@@ -516,7 +516,8 @@ of the day also brings in that day's Supply Crate (into the desk storage). Nobod
 ## Calls (raids): the extraction loop
 
 The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbord** (paper, red dye, paper over
-3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**.
+3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**. Click a wall and it
+hangs there; click the floor and it stands on its own legs.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too. One call per hospital at a time.
