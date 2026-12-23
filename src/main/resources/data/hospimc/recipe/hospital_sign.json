@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "P": "minecraft:paper",
+  "B": "minecraft:blue_dye",
+  "I": "minecraft:iron_ingot"
+ },
+ "pattern": [
+  "PBP",
+  "III"
+ ],
+ "result": {
+  "id": "hospimc:hospital_sign",
+  "count": 4
+ }
+}

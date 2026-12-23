@@ -298,6 +298,8 @@ public final class ModItems {
     public static final Item ENTRANCE_DOOR = door(ModBlocks.ENTRANCE_DOOR, "glass doors that slide open when you walk up", "The only thing in this hospital that happens automatically.");
     public static final Item SPOED_DOOR = door(ModBlocks.SPOED_DOOR, "both open together", "Hurry through, then wait four hours.");
     public static final Item HOSPITAL_DOOR = door(ModBlocks.HOSPITAL_DOOR, "both open together", "Wide enough for a bed. Tested with a student in it.");
+    public static final Item HOSPITAL_SIGN = register("hospital_sign", p -> new nl.hospimc.item.HospitalSignItem(ModBlocks.HOSPITAL_SIGN, p),
+            new Item.Properties().useBlockDescriptionPrefix());
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
     public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);

@@ -1,0 +1,7 @@
+{
+ "parent": "hospimc:block/hospital_sign/wall",
+ "textures": {
+  "front": "hospimc:block/hospital_sign/lecture_hall_square_right",
+  "back": "hospimc:block/hospital_sign/lecture_hall_square_left"
+ }
+}

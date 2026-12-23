@@ -1,0 +1,7 @@
+{
+ "parent": "hospimc:block/hospital_sign/hanging_small",
+ "textures": {
+  "front": "hospimc:block/hospital_sign/facturatie_square_none",
+  "back": "hospimc:block/hospital_sign/facturatie_square_none"
+ }
+}
