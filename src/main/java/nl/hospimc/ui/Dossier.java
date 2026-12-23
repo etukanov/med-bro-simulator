@@ -995,7 +995,7 @@ public final class Dossier {
             tip.add(t(name, ChatFormatting.AQUA));
             tip.add(t("Role: " + role.displayName, ChatFormatting.GOLD));
             for (String line : role.can) tip.add(t(line, ChatFormatting.GRAY));
-            tip.add(t("Rank: " + (rank == null ? "unknown (not seen online since this update)" : rank.displayName + " · tier " + rank.tier), ChatFormatting.GRAY));
+            tip.add(t("Rank: " + (rank == null ? "unknown (not seen online yet)" : rank.displayName + " · tier " + rank.tier), ChatFormatting.GRAY));
             String desc = rank == null ? "rank unknown" : rank.displayName;
             boolean onCall = m != null && nl.hospimc.world.Calls.onCall(m);
             if (m != null) {

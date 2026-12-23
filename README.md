@@ -3,7 +3,7 @@
 A Fabric mod for Minecraft **26.4.1** (Fabric Loader 0.20.1+, Fabric API 0.170.0+26.4.1, Java 25).
 Everyone on the server needs the mod and Fabric API installed, since it adds new items and blocks.
 
-(Formerly HospiMC. The internal mod id and namespace stay `hospimc`, so existing worlds, items and commands keep working.)
+(The mod id and namespace are `hospimc`.)
 
 You start as a *Geneeskunde-aspirant* and work your way up to Specialist or Huisarts by gathering
 resources out in the world and bringing them home safely ("extraction"): whatever you carry is lost
@@ -11,8 +11,7 @@ when you die, and only resources you study at a Study Desk count towards your ca
 
 Every player gets the **Med-bro Survival Guide** (a written book) on their first join. Page 1 is a checklist for your next rank with
 the one thing to do now, page 2 the same for your hospital; both update every time you open the book. Then comes a step-by-step
-walkthrough from your first loot to Professor, and a short part to look things up. Lost it? `/medbro guide` gives a new copy.
-An old Encyclopedia turns into the guide when you open it. The text lives in `tools/guide_gen.py`.
+walkthrough from your first loot to Professor, and a short part to look things up. Lost it? `/medbro guide` gives a new copy. The text lives in `tools/guide_gen.py`.
 
 ## Career ladder
 
@@ -22,26 +21,21 @@ An old Encyclopedia turns into the guide when you open it. The text lives in `to
 | 1 | Geneeskunde student | 100 | — | Reflex Hammer, Tongue Depressor | Admission Exam Proctor |
 | 2 | Stagiair | 350 | — | Stethoscope | Professor of Anatomy |
 | 3 | Co-assistent | 900 | White Coat | Syringe | Clinical Skills Examiner |
-| 4 | ASO | 2000 | Training Position | Suture Needle | Head of Department |
-| 4 | HAIO | 2000 | Training Position | Blood Pressure Cuff | Head of Department |
-| 4 | ANIOS (special class) | 1500 | — | DECT | Head of Department |
-| 5 | Chirurg (from ASO): melee DPS, crits and stacking bleeding | 4500 | RIZIV Number | Scalpel, Bone Saw, Surgical Scissors | RIZIV Board Examiner |
-| 5 | Anesthesist (from ASO): frontline bruiser and crowd control | 4500 | RIZIV Number | Oxygen Tank | RIZIV Board Examiner |
-| 5 | Internist (from ASO): sustain and life-steal | 4500 | RIZIV Number | Defibrillator | RIZIV Board Examiner |
-| 5 | Radioloog (from ASO): ranged DPS, sees through walls | 4500 | RIZIV Number | MRI Magnet | RIZIV Board Examiner |
-| 5 | Huisarts (from HAIO): versatile melee/ranged all-rounder | 4500 | RIZIV Number | Doctor's Bag, Prescription Pad | RIZIV Board Examiner |
+| 4 | ASO | 2000 | Training Position | Suture Needle, the three tier 4 Epics | Head of Department |
+| 4 | HAIO | 2000 | Training Position | Blood Pressure Cuff, the three tier 4 Epics | Head of Department |
+| 4 | ANIOS (special class) | 1500 | — | DECT, the three tier 4 Epics | Head of Department |
+| 5 | Chirurg (from ASO): melee DPS, crits and stacking bleeding | 4500 | RIZIV Number | the five Chirurg weapons, Surgical Scissors | RIZIV Board Examiner |
+| 5 | Anesthesist (from ASO): frontline bruiser and crowd control | 4500 | RIZIV Number | the five Anesthesist weapons | RIZIV Board Examiner |
+| 5 | Internist (from ASO): sustain and life-steal | 4500 | RIZIV Number | the five Internist weapons | RIZIV Board Examiner |
+| 5 | Radioloog (from ASO): ranged DPS, sees through walls | 4500 | RIZIV Number | the five Radioloog weapons | RIZIV Board Examiner |
+| 5 | Huisarts (from HAIO): versatile melee/ranged all-rounder | 4500 | RIZIV Number | the five Huisarts weapons | RIZIV Board Examiner |
 | 6 | Staflid Heelkunde / Anesthesie / Interne / Radiologie | 9000 | — | (keeps your class's) | Hoofdgeneesheer |
 | 6 | Praktijkhouder (from Huisarts) | 9000 | — | (keeps your class's) | Accreditation Inspector |
 | 7 | Diensthoofd Heelkunde / Anesthesie / Interne / Radiologie | 16000 | — | (keeps your class's) | Chairman of the Board |
 | 7 | Kringvoorzitter (from Praktijkhouder) | 16000 | — | (keeps your class's) | RIZIV Controlearts |
-| 8 | **Professor** (same final rank for everyone) | 30000 | own a De Boron (kept) + PhD | (keeps your class's) | Professor of Biostatistics |
+| 8 | **Professor** (one per branch) | 30000 | own a Boron & Boulpaep (kept) + PhD | (keeps your class's) | Professor of Biostatistics |
 
 ### Endgame ranks (tier 6-8)
-
-**Final classes rework (in progress):** the tier-5 classes are now Chirurg, Anesthesist, Internist and Radioloog (all
-from ASO) and Huisarts (from HAIO). The class names, ladder and perks are in; the new class weapon mechanics (huisarts
-melee/ranged switch, chirurg crits, anesthesist slow/weaken, internist life-steal, radioloog wall-vision and piercing
-shots) still have to be built. For now the Anesthesist uses the Oxygen Tank and the Radioloog the MRI Magnet.
 
 Once you are a specialist or huisarts there is still something to climb. Every branch gets three more ranks, and
 **tier 8 is its own Professor rank for each of the five branches** (Professor Heelkunde, Interne, Anesthesie,
@@ -49,9 +43,9 @@ Radiologie, Huisartsgeneeskunde), each in its branch colour. An endgame rank sti
 your instruments, armor set and ultimate keep working (a Professor Heelkunde still throws scalpels). There are **no
 new weapons or gear for tiers 6-8**.
 
-**Ranks give no buffs.** Reaching a tier no longer adds hearts or damage (only tier 1 still gives +1 heart and +0.5
-damage; config `rankStatMaxTier`), and the endgame ranks have no stat, XP or euro bonuses. You get stronger through
-your weapons, armor sets (their potion effects stay) and sub-specialties.
+**Ranks give no buffs.** Only tier 1 gives +1 heart and +0.5 damage (config `rankStatMaxTier`); the other ranks have no
+stat, XP or euro bonuses. You get stronger through
+your weapons, armor sets and sub-specialties.
 
 | Rank | Unlocks |
 |---|---|
@@ -63,11 +57,10 @@ your weapons, armor sets (their potion effects stay) and sub-specialties.
 
 ### PhD (optional side quest)
 
-From ASO / HAIO / ANIOS up you can enroll for a PhD with the **PhD button** on a Study Desk (top row, second slot).
+From ASO / HAIO / ANIOS up you can enroll for a PhD with the **PhD button** in Het Dossier, at a Study Desk.
 The same button then does whatever comes next:
 
-1. **Write 3 papers.** Each paper needs research data: 6 Blood Samples + 2 Patient Files (a stand-in until calls bring
-   casusverslagen and the Klinisch bioloog). 35% of papers are accepted straight away ("Reviewer 2 was on holiday");
+1. **Write 3 papers.** Each paper needs research data: 6 Blood Samples + 2 Patient Files. 35% of papers are accepted straight away ("Reviewer 2 was on holiday");
    otherwise **Reviewer 2** shows up: a zombie with a book and quill (60 + 25×tier HP), "Major revisions" every 15 s
    (Slowness II 3 s) and asks for additional experiments at half health (heals 15% once). 4 minutes. The data is only
    handed in when the paper is accepted.
@@ -85,9 +78,8 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 * XP is lifetime XP; promoting does not spend it. Training Positions and RIZIV Numbers are used up when you pass;
   the White Coat is armor you keep (you just need to own one).
 * ANIOS is cheaper and needs no training position. An ANIOS can later still become ASO or HAIO.
-* Each tier adds +1 heart of max health and +0.5 melee damage (configurable).
-* **Exams are boss fights.** Open a Study Desk and click the exam button in its bottom row. An examiner
-  spawns next to you with a boss bar; defeat them within 5 minutes to be promoted. If you die, leave, or run out of time,
+* **Exams are boss fights.** Right-click a Study Desk and click the exam in the Class tree. An examiner
+  spawns next to you with a boss bar; defeat them within 5 minutes (6 to 8 for the endgame ranks) to be promoted. If you die, leave, or run out of time,
   you fail but keep your key items.
 * **Examiners** each have their own look and signature attack (see "Signature attacks" in the chapter on calls):
 
@@ -102,20 +94,9 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 | Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
 | Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
 
-  **Tuning check** (challenger with the best gear of the tier below; "real" assumes you hit about half the time):
-
-| Exam | Challenger | Your DPS | Your HP / armor | Kill time pure → real | Damage you take |
-|---|---|---|---|---|---|
-| Student | Aspirant, Exam Pencil, Hoodie + Jeans | 4 | 20 / 5 | 13 s → ~30 s | ~1.6 per hit; with a full food bar you can still just about trade hits |
-| Stagiair | Student, Tongue Depressor, Scrubs | 7.8 | 22 / 12 | 8 s → ~22 s | ~2.1 per hit; standing still and trading hits usually loses |
-| Co-assistent | Stagiair, Stethoscope, White Coat set | 9 | 24 / 14 | 9 s → ~18 s | ~2.2 per hit, about 20 of 24 HP |
-| Tier 4 | Co-assistent, Syringe (+ self-heal 4 ♥/10 s), White Coat set | 12 | 26 / 14 | 12 s → ~22 s | ~3.1 per hit; ~15–20 of 26 HP after heals, plus the residents |
-| Tier 5 | Tier 4 class, Suture Needle (+ stitch), Reinforced Coat | 13.6 | 28 / 15 | 17 s → ~30 s | ~2.8 per hit plus wither; you need your heals, bandages or coffee |
-
-  Every exam should be won with a little health left if you fight well, and lost if you just stand still and trade hits.
-* **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Study Desk
-  (the 🔄 buttons bottom right), without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; Surgeon ↔ Internist ↔
-  Huisarts costs 1 Training Position + 6 Patient Files (instead of a RIZIV Number and an exam). You still need the
+* **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Class tree at your Study
+  Desk, without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; switching between the five
+  tier 5 classes costs 1 Training Position + 6 Patient Files (instead of a RIZIV Number and an exam). You still need the
   XP of the new class (for example 2000 to go from ANIOS to ASO). You can then craft and use the new class's instruments; armor from your old class comes off.
 
 ## Instruments (class weapons)
@@ -178,7 +159,7 @@ Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second.
 | Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 9 | 0.95 | 8.6 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
 | Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 10 | 1.0 | 10 | disables shields for 5s | pump: 3 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
 | DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
-| Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
+| Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
 Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 12 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
@@ -243,7 +224,7 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 
 ## Class balance overview
 
-Reaching a tier gives no stat buffs any more: only tier 1 adds +1 heart and +0.5 melee damage, so everyone from
+Reaching a tier gives no stat buffs: only tier 1 adds +1 heart and +0.5 melee damage, so everyone from
 Student up has 11 hearts before armor. Within a tier the classes are roughly equal but strong in different ways.
 
 | Tier | Class | Melee DPS | Best armor (bonus) | Strength | Weakness |
@@ -256,38 +237,20 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
 | 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
-| 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
-| 5 | Anesthesist (bruiser, control) | 7–13 + slow/weaken | Anesthesia set (+4 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
-| 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
-| 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
+| 5 | Internist (sustain) | 10–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
+| 5 | Anesthesist (bruiser, control) | 10–13 + slow/weaken | Anesthesia set (+4 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | slow swings, short range |
+| 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (+6 hearts, Resistance I, Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
+| 5 | Huisarts (all-rounder) | 7–12 melee or 4–11 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
-**How tier 5 is balanced** (this version): each class has the same weapon ladder (Rare about an iron sword, Epic about
-9-10, Legendary about 11-13 before class mechanics), and the class mechanic is what makes up the difference. The
-Chirurg gets the most raw damage (bleeding adds 1-4 DPS) but no healing; the Internist has a bit less damage but
-heals 2-5 HP per second; the Anesthesist has a bit less damage but slows, weakens and freezes; the Radioloog has the
-lowest single-target damage but does it from 30+ blocks to every enemy in a line; the Huisarts is in the middle and
-picks melee or ranged per fight. Changes: Scalpel 2.0 → 1.6 attacks/s, Bone Saw 0.7 → 0.9, Amputation Saw 14 → 13
-damage (but 1.0 attacks/s), Defibrillator 7 → 6, Laryngoscope 7 → 6.5, Oxygen Tank a bit faster, Propofol Pump 10 → 11,
-Transfusion Bag 8 → 7 and no more Regeneration on every hit, Prescription Pen 2.4 → 2.0 attacks/s, Prescription Pad
-3 → 4.5 (its throw now also does 2 damage), Doctor's Bag pill 4 → 5, X-ray Gun 7 → 8 damage every 1s (was 1.25s),
-MRI Magnet pulse 12 → 14 every 1.5s (was 4s). Code Zwart bosses now drop all five ultimates (before: only three, one
-of them the Epic Doctor's Bag).
+**How tier 5 is balanced:** each class has the same weapon ladder (one Rare, three Epic, one Legendary), and the class mechanic
+makes up the difference in damage. The Chirurg gets the most raw damage (bleeding adds 1-4 DPS) but no healing; the Internist
+does less damage but heals 2-5 HP per second; the Anesthesist swings slowly but slows, weakens and freezes; the Radioloog
+has the lowest single-target damage but does it from 30+ blocks to every enemy in a line; the Huisarts is in the middle and
+picks melee or ranged per fight.
 
-**1.1.1**, after simulated duels in full sets: the Huisarts set also gives Strength II and the Prescription Pen throws for
-8 (was 6) but swings at 1.6 attacks/s (was 2.0). The Lead apron set adds 1 damage per beam (was 3), all radioloog weapons
-share one recharge, X-ray Gun 8 → 7, Ultrasound Probe 7 → 5, PACS Mouse 11 → 9, MRI Magnet pulse 14 → 15.
-
-**1.2.0**: thrown weapons now hit other players (vanilla used to drop those hits, so darts, scalpels, scissors, badges and
-prescriptions did nothing in PvP), and coffee and contrast now give their fire and glow. Retuned for that: the Huisarts set
-gives Strength I instead of II, Huisarts throws share one recharge, a prescription slows players for 3s instead of 8s,
-Doctor's Bag 8.5 → 10 and Coffee Thermos 7.5 → 9 melee damage. The Anesthesist's Epic weapons (Oxygen Tank, Laryngoscope,
-Laughing Gas Cylinder) hit for 3 more damage, because without the Propofol Pump they lost nearly every simulated duel.
-
-**After 1.5.0**: the Lecture Hall teaches damage and Protection (see Bijscholing), so a fully trained Legendary weapon and class
-set beat a diamond sword with Sharpness V and full Protection IV diamond. The damage course is a percentage of everything the
-weapon deals (hits, precision cuts, beams, throws), so it favours no class. The Internist's Epic weapons hit for 1 more, the
-Propofol Pump goes from 11 to 12 and the Anesthesia set from +2 to +4 hearts, because the Anesthesist lost most simulated duels.
-The six Code Zwart bosses have 50% more health, so they still take a while with trained gear.
+A fully trained Legendary weapon and class set (see [Bijscholing](#upgrades-and-room-blocks)) beat a diamond sword with Sharpness V and full
+Protection IV diamond. The damage course is a percentage of everything the weapon deals (hits, precision cuts, beams, throws), so
+it favours no class.
 
 ## Crafting tree
 
@@ -329,7 +292,7 @@ There is no hospital XP: hospital tiers, rooms, room levels and renaming cost **
 whoever clicks) plus items from the desk storage.
 
 Every room of the current tier must be built and working before the next upgrade, rooms of
-older tiers must be expanded to level II (the Praktijk rooms to level III for a UZ), each tier costs euros, and
+earlier tiers must be expanded to level II (the Praktijk rooms to level III for a UZ), each tier costs euros, and
 the last two tiers need a high-ranked member, so a UZ takes a long time. Facturation department can turn euros (from klevertjes and spare ores) into a few hundred XP per hour at most. Key items (Training Positions, RIZIV Numbers) come from rare mobs,
 good structures and PvP, and can slow a career down further.
 
@@ -377,7 +340,7 @@ Common crates, each with a 10% chance of being a Rare one instead.
 | Odd armor piece | 8% | 15% | 35% |
 | Boron & Boulpaep | — | 0.5% | 2% |
 
-Right-click a crate to open it, or mine it to take it home unopened. Operators can still scatter Common crates with
+Right-click a crate to open it, or mine it to take it home unopened. Operators can scatter Common crates with
 `/medbro admin drop`.
 
 ## Het Dossier and the hospital menu
@@ -390,8 +353,7 @@ The mod has two menus, custom screens in the style of a perk menu: a framed pane
 
 The tabs:
 
-* **🌳 Class tree**: every class from Aspirant to Professor as a top-down tree (built from the rank list, so new ranks
-  appear by themselves), with your place, passed classes, the next exam and class switches. Hover a tile for its XP,
+* **🌳 Class tree**: every class from Aspirant to Professor as a top-down tree with your place, passed classes, the next exam and class switches. Hover a tile for its XP,
   key item, instruments and perks.
 * **🩺 Sub-specialty**: the perk grid (see below).
 * **🏥 Hospital**: the hospital upgrades as an upgrade screen, one column per hospital tier, with the tier upgrade on
@@ -401,9 +363,8 @@ The tabs:
 * **⚙ Settings**: the house rules of your hospital (see Hospital settings below).
 
 You can **look** from anywhere, but you **unlock** at a desk: exams, class switches, the PhD and sub-specialties at your
-**Study Desk** (right-clicking it opens the Dossier; the 📚 Study button opens the old study slots), and hospital
+**Study Desk** (right-clicking it opens the Dossier; the 📚 Study button opens the study slots), and hospital
 upgrades at your **Reception Desk** (right-clicking it opens the hospital menu; 📦 Storage opens the shared storage).
-Players with an older version of the mod still get the old chest menus.
 
 **The Receptionist** (Ingrid, Martine, Chantal, Patrick or Nadia) stands behind every Reception Desk, as seen by
 whoever placed it (beside it if there's no room, in front if there's no other way). Right-click them for the same
@@ -414,7 +375,7 @@ The Hoofdgeneesheer can give them another name and look in the ⚙ Settings tab.
 
 On reaching **Chirurg**, **Anesthesist**, **Internist**, **Radioloog** or **Huisarts** you
 claim **one** sub-specialty from that class's own list: click it, then *Confirm Selection*, at your Study Desk.
-From Staflid / Praktijkhouder you can start a **Fellowship**: a second sub-specialty from the same list (more work, same pay). Choices stay with that class: if you retrain, your old pick
+From Staflid / Praktijkhouder you can start a **Fellowship**: a second sub-specialty from the same list (more work, same pay). Choices stay with that class: if you retrain, that pick
 sleeps until you switch back.
 
 | Class | Sub-specialty | Motto | Effect |
@@ -441,14 +402,13 @@ sleeps until you switch back.
 | Huisarts | Huisbezoek | "De koffie staat al klaar, dokter." | heal half a heart every 6 seconds |
 
 **How they are balanced:** a combat perk is worth roughly 10-15% in a fight, or a little less when it also has a utility
-side. Mind the armor: against a full tier 5 set, +15% damage really dealt about 20% more and +3 armor blocked 23-38% of
-what got through, which is why those two went down after 1.0.0. The "less damage" and "+8%" perks count before armor.
+side. The "less damage" and "+8%" perks count before armor.
 
 ## Study Desk (your career XP)
 
-Crafted from 1 Book over 5 Planks (table shape: ` B ` / `PPP` / `P P`). Right-click it, put your XP items
+Crafted from 1 Book over 5 Planks (table shape: ` B ` / `PPP` / `P P`). Right-click it, click **📚 Study**, put your XP items
 in the top two rows, and close the menu: the items turn into career XP. Other items are handed back. Bonuses: +25% with a working Lab,
-+5% in a Ziekenhuisnetwerk, +10% in a UZ, +10% with the White Coat set. The bottom row shows your class and XP, a button for each exam you can take next, and at tier 4 and 5 the buttons to switch class.
++5% in a Ziekenhuisnetwerk, +10% in a UZ, +10% with the White Coat set. The bottom row also has buttons for your next exams, the PhD and, at tier 4 and 5, switching class.
 
 ## Coffee
 
@@ -475,7 +435,7 @@ gets 2 Patient Files, so rivals can steal a patient you diagnosed. Untreated vil
 
 Every hostile overworld mob gets a hospital name when it first appears (you see it when you look at it):
 zombies are *Delirious Patients*, skeletons *Bone Density Cases*, creepers *Code Red*, spiders *Lab
-Spiders*, witches *Quack Doctors*, endermen *Sleepwalkers*, phantoms *Insomniacs*, pillagers *Pharma
+Spiders*, witches *Quack Doctors*, endermen *Sleepwalkers*, pillagers *Pharma
 Reps*, and so on. Zombies wear patient gowns, some skeletons too. Creepers, spiders and witches have new
 skins (a creeper in a gown, a spider with a red cross, a witch in a white nurse's outfit).
 
@@ -502,7 +462,8 @@ Some nights (20% chance, and never in a world's first 7 nights) one random onlin
   dying pays +75 XP, 2 coffees and a Patient File.
 
 Unlike the night shift (waves at everyone's base), the wachtdienst follows one player wherever they are, so
-teammates can come and help. Operators: `/medbro admin wachtdienst start|end`
+teammates can come and help. There are no phantoms (config
+`disablePhantoms`), because staying awake would bring them every night. Operators: `/medbro admin wachtdienst start|end`
 (this also works in the first week). Config: `wachtdienstChancePercent` (20, 0 turns it off) and `wachtdienstFreeNights` (7).
 
 ## Day length
@@ -645,7 +606,7 @@ Code: `world/BossMoves.java` and `world/ExamMoves.java` (attacks), `world/BossLo
 
 **Specialised calls need the Emergency Department.** Without level II the board only has routine Groen and Geel
 calls (no modifiers). At **Emergency level II** a **Spoedarts** takes post at the Spoedbord and hands out calls
-with modifiers; and Oranje calls; at **level III** also Rood and Code Zwart (your rank still decides what you may take).
+with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your rank still decides what you may take).
 
 **Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
@@ -724,8 +685,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * **Members:** the owner or a Ziekenhuismanager invites colleagues with `/medbro hospital invite <player>` (online; valid 5 minutes); they
   answer with `/medbro hospital accept` or `decline` (clickable in chat). `/medbro hospital kick <player>` (see the roles),
   `/medbro hospital leave` (members) and `/medbro hospital info` (who works here). One hospital per player.
-  Colleagues count as teammates for heals, buffs and area attacks. Old worlds: the owner's vanilla `/team` mates
-  became members automatically.
+  Colleagues count as teammates for heals, buffs and area attacks.
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
 * **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
@@ -748,7 +708,7 @@ Three roles decide what you may do in the hospital. They are separate from your 
 
 The owner clicks a colleague in the **👥 Members** tab to pick their role or fire them, or uses
 `/medbro hospital role <player> manager|arts` (also for offline members). Someone who leaves and comes back starts as Arts.
-If you aren't allowed to do something, the game tells you which role you need. Members from before this update are all Arts.
+If you aren't allowed to do something, the game tells you which role you need.
 
 **Handing over the hospital:** the owner clicks a colleague in the **👥 Members** tab and picks **🔑 Hand over**, or uses
 `/medbro hospital handover <player>` (also for offline members). After an "are you sure?" the colleague is the new
@@ -772,17 +732,15 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
 Level III rooms and the top hospital tiers still need a high enough rank in the house.
 
-**Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks the hospital
-info icon (top left) in the desk menu: an anvil screen opens to type the new name; clicking the
+**Name it:** rename the desk in an anvil before placing it (free). To rename later, the owner clicks **✏ Rename** in the
+hospital menu at the desk: an anvil screen opens to type the new name; clicking the
 result pays **€150** from their wallet. The tier is
 always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 
-**Right-click the desk** (owner and teammates) for the hospital menu. The top row has the hospital info
-(the owner clicks it to rename), seven rooms and the tier upgrade. The second row has six more rooms and
-the *Show base border* button. The 36 slots below are **shared storage** that every
-member sees; everything is paid from there. It only takes **hospital-upgrade items** (whatever a tier, room, room
-level or the vaccine brew costs, plus room blocks); deliveries such as coffee, supply crates and call
-loot still land there, but you can't put other stuff back. For everything else, build an **Archiefkast**.
+**Right-click the desk** (everyone who works there) for the hospital menu. **📦 Storage** opens its 36 slots of **shared
+storage**, which every member sees and which pays the items for every upgrade. It only takes **hospital-upgrade items**
+(whatever a tier, room, room level or the vaccine brew costs, plus room blocks). Deliveries such as coffee, supply crates and
+call loot land there too, but you can't put other stuff back. For everything else, build an **Archiefkast**.
 
 ### Archiefkast (Centraal Archief)
 
@@ -811,9 +769,8 @@ euros out. The kas belongs to the hospital: it stays when someone leaves and whe
 shops and courses are still paid from your own wallet.
 
 **Tier rules:** you can only upgrade once **every room of your current tier is built and working**. From the
-Regionaal Ziekenhuis on, rooms of older tiers must also be at **level II** (Regionaal: the Praktijk rooms;
+Regionaal Ziekenhuis on, rooms of earlier tiers must also be at **level II** (Regionaal: the Praktijk rooms;
 Ziekenhuisnetwerk: Praktijk and Kliniek rooms; UZ: everything up to Regionaal, and the Praktijk rooms at **level III**).
-Hospitals from before the Ziekenhuisnetwerk existed keep their tier (an old UZ stays a UZ).
 
 ### Room levels
 
@@ -842,7 +799,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 | PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
 
-A raider who kills the owner in their base knocks one room down a level (a level I room is lost, as before).
+A raider who kills the owner in their base knocks one room down a level (a level I room is lost).
 
 ### Upgrades and room blocks
 
@@ -866,12 +823,6 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs, 1 lightning rod | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
-
-**Hired staff is gone in 1.3.0.** What the Nurse, Barista, Lab Technician, Paramedic and Security Guard did is part of level II of
-the Pharmacy, Cafeteria, Lab, Emergency Department and Waiting Room. In older worlds they leave by themselves.
-
-**Changed in 1.3.0:** the Pharmacy and Facturation need an Archiefkast instead of chests or a barrel, and the Emergency
-Department a Spoedbord instead of a bell. In an older world those rooms stop until you place one (you get a chat message).
 
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
 Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
@@ -909,20 +860,20 @@ Ores, old weapons and the rest go to the **Facturation department**, which takes
 when a player kills them). Like everything you carry, klevertjes are lost when you die, so they are only worth
 something once you get them back to base.
 
-**Ereloonsupplement**: huisartsen get **+15%** and specialists (Interne, Heelkunde) **+25%** on top of every
+**Ereloonsupplement**: huisartsen get **+15%** and specialists **+25%** on top of every
 trade-in. Everyone else is "geconventioneerd" and gets the official tariff.
 
 Admins: `/medbro admin addeuros <player> <amount>`.
 
 ### Medication (no more potions)
 
-HospiMC replaces vanilla potions with **medication**. It works exactly like potions (same effects), but every
+The mod replaces vanilla potions with **medication**. It works exactly like potions (same effects), but every
 item is a pill box, infusion or puffer with a joke on the label. With `disableVanillaPotions` on (the default, in
 `config/hospimc.json`):
 
 - **Brewing stands are closed** ("Brewing without a pharmacist's licence? The FAGG says no."). Buy medication at the Pharmacy.
 - **Potions in loot** (chests, mob drops, fishing) come out as medication.
-- **A potion you still have** (creative, villagers, old worlds) is relabelled as medication when you try to use it.
+- **Any potion you get another way** (creative, villagers) is relabelled as medication when you try to use it.
 - **Witches throw medication** (Xanax, Statines, Lavement, Vervallen Dafalgan) instead of splash potions.
 - Water bottles stay water bottles.
 
@@ -995,7 +946,7 @@ button to sell it. A worn weapon pays less, down to half. Epic and Legendary wea
 ones, a weapon pays less than its materials cost, so crafting to sell makes no profit.
 
 **Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
-Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
+Prices follow the trade-in rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
 few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers are never sold.
 
 | You get | Price | XP value |
@@ -1029,7 +980,7 @@ on top of it) and half its materials drop for them.
 
 ## Armor
 
-The armor follows the career. Only the specialist sets are locked, each to its own class; if someone else puts a
+The armor follows the career. The five class sets are locked, each to its own class, and the Overuren set needs tier 4; if someone else puts a
 piece on, it pops back into their inventory.
 
 | Career stage | Pieces | Level | Recipe | Set bonus |
@@ -1040,11 +991,11 @@ piece on, it pops back into their inventory.
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
 | Tier 4 and up | Slaapmasker, Dienstfleece, Pyjamabroek, Antislipsokken (**Overuren set**, Epic) | just under diamond | Medical Fabric + Diamonds, Sterile Steel or a Patient File | +2 hearts, instruments recharge 25% faster (not on top of the Reinforced Coat) |
-| Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
-| Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
-| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
-| Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +4 hearts, Resistance I; immune to slowness and weakness |
-| Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +1 damage |
+| Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
+| Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
+| Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
+| Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | +4 hearts, Resistance I; immune to slowness and weakness |
+| Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +1 damage |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 
 **Armor tiers:** Hoodie, Jeans, Scrubs and Patient Gown are Common; the White Coat set and the Surgical pieces Uncommon; the Reinforced Coat
@@ -1072,7 +1023,7 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 * Specialist recipes use the diamond armor shapes with the set's item in the middle (helmet `DXD/D D`,
   chest `D D/DXD/DDD`, legs `DDD/DXD/D D`, boots `D D/X X`).
 * White Coat: 6 White Wool + 1 Medical Textbook (middle) + 1 ECTS Credit (bottom middle), chestplate shape.
-  It is still the key item for Co-assistent.
+  It is the key item for Co-assistent.
 
 ## Boron & Boulpaep 4th edition
 
@@ -1088,7 +1039,7 @@ You need to own one to become Professor, but the promotion doesn't use it up. Ri
 the enemy you hit, and "information overload" (nausea 5s, Slowness II 2s, Weakness 3s) for every enemy within 3 blocks of
 them, 8s cooldown. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
 can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
-afterwards. A used copy still sells for €1 at the billing counter.
+afterwards. A used copy sells for €1 at the billing counter.
 
 ## Weapon tiers
 
@@ -1099,8 +1050,8 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 | ★ Common | Exam Pencil, Tongue Depressor, Reflex Hammer, Hospital Badge |
 | ★★ Uncommon | Stethoscope, Syringe |
 | ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors, and one weapon per final class |
-| ★★★★ Epic | three weapons per final class (see the tier 5 arsenal above) |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Specialist Heelkunde), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog); and the Boron & Boulpaep, for everyone |
+| ★★★★ Epic | Overdrachtslijst, Wondhaak and Fietspomp (tier 4), and three weapons per final class (see the tier 5 arsenal above) |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Chirurg), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
 
@@ -1290,7 +1241,7 @@ cures everyone.
 
 Gameplay happens in the desk menus, so chat commands are information only:
 
-* `/medbro`: your class, XP and next exam; your hospital, its XP, upgrades and members online
+* `/medbro`: your class, XP and next exam; your burnout; your hospital, its upgrades and members online
 * `/medbro guide`: a new copy of the Med-bro Survival Guide
 * `/medbro hud`: show or hide the rank bar
 * `/medbro border`: show the edge of the base you're in (or your own) with particles for 30 seconds
@@ -1298,8 +1249,9 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/medbro instrument`: show the recipes of your class's instruments
 * `/medbro top`: leaderboard
 * `/medbro menu`: open Het Dossier (same as the Y key)
-* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `handover`, `leave`, `info`: see Your hospital
-* Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`,
+* `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `handover`, `leave`, `info`, `pay`: see Your hospital
+* Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`, `/medbro admin addeuros <player> <amount>`,
+  `/medbro admin burnout <player> <0-100>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
@@ -1314,8 +1266,8 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off, how often villagers fall ill, day and night length,
-stat bonus per tier and the instrument cooldown, whether creative players skip instrument qualifications
+claim size, base protection, PvP on/off, night shift on/off, wachtdienst, burnout, phantoms, vanilla potions, how often
+villagers fall ill, day and night length, the tier needed to open a praktijk, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).
 

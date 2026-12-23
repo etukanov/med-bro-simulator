@@ -20,7 +20,7 @@ STEPS = [
 ]),
 ("STUDY", "Loot and study", [
     ("1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[LOOT|What is it worth?]]"),
-    ("1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, put your loot in the top rows and close it. Done: that's **career XP**.\n\nXP is never spent."),
+    ("1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, click **Study**, put your loot in the top rows and close it. That's **career XP**, and it's never spent."),
 ]),
 ("EXAM", "Your first exam", [
     ("2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\nEat first. Bring a weapon."),
@@ -125,7 +125,7 @@ LOOKUP = [
 ]),
 ("WORLD", "Strange things", [
     ("At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."),
-    ("Also strange", "**★** monsters: rare, big, worth it.\n**Potions** are gone. The Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."),
+    ("Also strange", "**★** monsters: rare, big, worth it.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."),
 ]),
 ("COMMANDS", "Keys and commands", [
     ("Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack\n**L** advancements"),
