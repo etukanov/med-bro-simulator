@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "W": "hospimc:white_linoleum",
-    "M": "hospimc:mint_linoleum"
+    "#": "hospimc:gray_linoleum"
   },
   "pattern": [
-    "WM",
-    "MW"
+    "#  ",
+    "## ",
+    "###"
   ],
   "result": {
-    "id": "hospimc:operating_room_tiles",
+    "id": "hospimc:gray_linoleum_stairs",
     "count": 4
   }
 }

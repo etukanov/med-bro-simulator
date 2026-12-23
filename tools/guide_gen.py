@@ -108,7 +108,7 @@ LOOKUP = [
 ("RECIPES", "Recipes", [
     ("Your base", "**Spoedbord**: 2 Paper, Red Dye between; 5 Planks as a table below.\n\n**Archiefkast**: Patient File in the middle, 4 Chests around, Iron in the corners. 180 slots."),
     ("Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"),
-    ("Floors", "**Linoleum** x8: 8 Stone around White, Green or Light Blue Dye. Also stairs and slabs.\n\n**Lab tiles** x8: 8 White Linoleum around Black Dye\n**Operating room tiles** x4: 2 White, 2 Mint, checkered"),
+    ("Floors", "**Linoleum** x8: 8 Stone around White, Green, Light Blue or Gray Dye. Also as stairs and slabs.\n\nVery sterile, until the first patient."),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."),
 ]),
 ("ROOMS", "Rooms", [

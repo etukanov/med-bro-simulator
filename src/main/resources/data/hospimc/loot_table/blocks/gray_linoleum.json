@@ -8,11 +8,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hospimc:lab_tiles"
+          "name": "hospimc:gray_linoleum"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "hospimc:blocks/lab_tiles"
+  "random_sequence": "hospimc:blocks/gray_linoleum"
 }

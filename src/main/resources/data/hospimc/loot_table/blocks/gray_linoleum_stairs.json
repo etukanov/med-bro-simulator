@@ -8,11 +8,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hospimc:operating_room_tiles"
+          "name": "hospimc:gray_linoleum_stairs"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "hospimc:blocks/operating_room_tiles"
+  "random_sequence": "hospimc:blocks/gray_linoleum_stairs"
 }

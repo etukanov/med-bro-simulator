@@ -1,13 +1,13 @@
-"""Paints the linoleum and checkered tiles, and writes their models, blockstates, recipes,
+"""Paints the linoleum and writes its models, blockstates, recipes,
 loot tables, names and tags. Run: python3 tools/building_blocks.py (needs Pillow)"""
 import json, os, random
-from PIL import Image, ImageDraw
+from PIL import Image
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/resources')
 A, D = os.path.join(R, 'assets/hospimc'), os.path.join(R, 'data')
 LINOLEUM = {'white': ('White', (226, 229, 228), 'white'), 'mint': ('Mint Green', (174, 214, 192), 'green'),
-            'light_blue': ('Light Blue', (166, 200, 222), 'light_blue')}   # name, color, dye
-FLOORS = [f'{c}_linoleum' for c in LINOLEUM] + ['lab_tiles', 'operating_room_tiles']
+            'light_blue': ('Light Blue', (166, 200, 222), 'light_blue'), 'gray': ('Gray', (108, 114, 120), 'gray')}   # name, color, dye
+FLOORS = [f'{c}_linoleum' for c in LINOLEUM]
 
 def write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -27,15 +27,6 @@ def linoleum(base, seed):
         for cx in range(4):
             for tone in rnd.sample([-22, -13, -13, 9, 14], 3):
                 im.putpixel((cx * 4 + rnd.randrange(4), cy * 4 + rnd.randrange(4)), shift(base, tone))
-    return im
-
-def checkered(a, b):
-    im = Image.new('RGB', (16, 16)); d = ImageDraw.Draw(im)
-    for i, (x, y) in enumerate([(0, 0), (8, 0), (0, 8), (8, 8)]):
-        c = a if i in (0, 3) else b
-        d.rectangle([x, y, x + 7, y + 7], fill=c)
-        d.line([x, y + 7, x + 7, y + 7], fill=shift(c, -16)); d.line([x + 7, y, x + 7, y + 7], fill=shift(c, -16))
-        d.line([x + 1, y + 1, x + 2, y + 1], fill=shift(c, 18)); d.point([x + 1, y + 2], fill=shift(c, 18))
     return im
 
 # ---------- models and data ----------
@@ -63,7 +54,7 @@ def cut(result, count, source):
 def floor_state(name):
     base = {"model": f'hospimc:block/{name}'}
     # linoleum is laid in four random directions, so the flecks don't line up
-    v = [dict(base, y=y) if y else base for y in (0, 90, 180, 270)] if 'linoleum' in name else base
+    v = [dict(base, y=y) if y else base for y in (0, 90, 180, 270)]
     write(f'{A}/blockstates/{name}.json', {"variants": {"": v}})
 
 def stair_state(name):
@@ -102,10 +93,6 @@ if __name__ == '__main__':
             item(b, f'block/{b}'); drop(b); lang[f'block.hospimc.{b}'] = f'{label} Linoleum{s}'
         lang[f'block.hospimc.{n}'] = f'{label} Linoleum'
 
-    save(checkered((232, 234, 234), (74, 80, 88)), 'block/lab_tiles'); lang['block.hospimc.lab_tiles'] = 'Checkered Lab Tiles'
-    save(checkered((226, 236, 232), (92, 168, 154)), 'block/operating_room_tiles'); lang['block.hospimc.operating_room_tiles'] = 'Checkered Operating Room Tiles'
-    ring('lab_tiles', 'hospimc:white_linoleum', 'minecraft:black_dye')
-    shaped('operating_room_tiles', 'operating_room_tiles', 4, ['WM', 'MW'], {"W": "hospimc:white_linoleum", "M": "hospimc:mint_linoleum"})
     for n in FLOORS: cube(n); floor_state(n); item(n, f'block/{n}'); drop(n)
 
     lin = [f'hospimc:{c}_linoleum' for c in LINOLEUM]; stairs, slabs = [n + '_stairs' for n in lin], [n + '_slab' for n in lin]
