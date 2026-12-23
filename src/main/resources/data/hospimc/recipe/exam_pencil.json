@@ -3,6 +3,7 @@
   "category": "equipment",
   "ingredients": [
     "minecraft:stick",
+    "minecraft:stick",
     "minecraft:coal"
   ],
   "result": {
