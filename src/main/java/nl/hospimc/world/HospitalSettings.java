@@ -40,8 +40,10 @@ public final class HospitalSettings {
     /** As long as an anvil lets you type. */
     public static final int WELCOME_MAX = 50;
     private static final String WELCOME = "welcome";
+    public static final int NAME_MAX = 32;
+    private static final String RECEPTIONIST_NAME = "receptionist_name", RECEPTIONIST_LOOK = "receptionist_look";
 
-    /** Hospital id → setting → value: a Switch name → "on", or "welcome" → the text. */
+    /** Hospital id → setting → value: a Switch name → "on", or "welcome", "receptionist_name" → the text, "receptionist_look" → a Look name. */
     private static final Codec<Map<UUID, Map<String, String>>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.unboundedMap(Codec.STRING, Codec.STRING));
     public static final AttachmentType<Map<UUID, Map<String, String>>> DATA = AttachmentRegistry.create(
             HospiMC.id("hospital_settings"), b -> b.persistent(CODEC).initializer(Map::of));
@@ -79,10 +81,24 @@ public final class HospitalSettings {
     }
 
     /** Text as it will be saved: no color codes or control characters, and not too long. */
-    public static String clean(String text) {
+    public static String clean(String text) { return clean(text, WELCOME_MAX); }
+
+    public static String clean(String text, int max) {
         String s = StringUtil.filterText(text == null ? "" : text).strip();
-        return s.length() <= WELCOME_MAX ? s : s.substring(0, WELCOME_MAX).strip();
+        return s.length() <= max ? s : s.substring(0, max).strip();
     }
+
+    /** The receptionist's chosen name, or "" to let them use their own. */
+    public static String receptionistName(UUID hospital) {
+        return hospital == null ? "" : all().getOrDefault(hospital, Map.of()).getOrDefault(RECEPTIONIST_NAME, "");
+    }
+
+    /** The receptionist's chosen look, or null. */
+    public static Receptionist.Look receptionistLook(UUID hospital) {
+        return hospital == null ? null : Receptionist.Look.byName(all().getOrDefault(hospital, Map.of()).getOrDefault(RECEPTIONIST_LOOK, ""));
+    }
+
+    static void keepReceptionistLook(UUID hospital, Receptionist.Look look) { put(hospital, RECEPTIONIST_LOOK, look.name()); }
 
     /** Why p may not change the settings, or null if they may. */
     public static String blocker(ServerPlayer p, UUID hospital) {
@@ -104,6 +120,25 @@ public final class HospitalSettings {
         String s = clean(text);
         put(hospital, WELCOME, s.isEmpty() ? null : s);
         p.sendSystemMessage(Component.literal(s.isEmpty() ? "⚙ Visitors don't get a welcome message any more." : "⚙ Visitors now read: “" + s + "”").withStyle(ChatFormatting.AQUA));
+        return true;
+    }
+
+    /** Names the receptionist; empty lets them use their own name again. */
+    public static boolean setReceptionistName(ServerPlayer p, UUID hospital, String text) {
+        if (refused(p, hospital)) return false;
+        String s = clean(text, NAME_MAX);
+        put(hospital, RECEPTIONIST_NAME, s.isEmpty() ? null : s);
+        Receptionist.refresh(server, hospital);
+        String now = Receptionist.nameNow(server, hospital);
+        tellMembers(hospital, Component.literal("⚙ " + (now.isEmpty() ? "The receptionist uses their own name again." : "Say hello to " + now + " at the desk.")).withStyle(ChatFormatting.AQUA));
+        return true;
+    }
+
+    public static boolean setReceptionistLook(ServerPlayer p, UUID hospital, Receptionist.Look look) {
+        if (refused(p, hospital)) return false;
+        put(hospital, RECEPTIONIST_LOOK, look.name());
+        Receptionist.refresh(server, hospital);
+        p.sendOverlayMessage(Component.literal("💁 New look: " + look.displayName).withStyle(ChatFormatting.AQUA));
         return true;
     }
 

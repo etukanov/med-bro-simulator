@@ -40,7 +40,7 @@ public final class StaffLook {
             look = role.name().toLowerCase(Locale.ROOT);
             held = role.held.get();
         } else if (v.entityTags().contains(Receptionist.TAG)) {
-            look = v.getName().getString().contains("Patrick") ? "receptionist_patrick" : "receptionist";
+            look = Receptionist.dress(v).texture;
             held = ModItems.PAGER;   // the DECT
         } else return;
         v.setAttached(LOOK, look);
