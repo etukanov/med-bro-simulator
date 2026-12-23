@@ -19,7 +19,7 @@ Press **Y** for your career menu, **U** for the hospital menu, **M** for the map
 | What | What it's for | How you get it |
 |---|---|---|
 | **Career XP** | your rank: unlocks exams and classes. Never spent | study loot at a Study Desk, calls, wachtdienst, night shifts |
-| **Euros (€)** | your hospital: tiers, rooms, room levels, shops, renaming | hand in loot at the Facturation department; call invoices and extraction bonuses |
+| **Euros (€)** | your hospital: tiers, rooms, room levels, shops, renaming | give klevertjes to your receptionist; hand in other loot at the Facturation department; call invoices and extraction bonuses |
 | **Minecraft XP** (the green bar) | your gear: repairing it on an anvil and enchanting it in the Lecture Hall | as in vanilla |
 
 Your euros are a bank account: they stay when you die. Huisartsen get a +15% and specialists a +25% **ereloonsupplement** on every hand-in.
@@ -149,7 +149,7 @@ The main way to earn euros. Craft a **Spoedbord**, hang it on a wall in your hos
 ## The world
 
 - **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
-- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**, worth euros.
+- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
 - **Clocking in:** the first visit to your hospital each day.

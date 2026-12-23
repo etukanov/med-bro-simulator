@@ -55,7 +55,7 @@ STEPS = [
     ("8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[ROOMS|All rooms]]"),
 ]),
 ("GROW", "Grow it", [
-    ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nBuy **Facturation** first: hand in ores and **klevertjes** (from zombies) for euros."),
+    ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."),
     ("9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: enchant your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[TIERS|Next tiers]]"),
 ]),
 ("BIG", "The big calls", [
@@ -87,7 +87,7 @@ LOOKUP = [
     ("Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"),
     ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
     ("Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."),
-    ("Euros", "**Facturation** takes klevertjes, ores, emeralds, rotten flesh and old weapons. All but klevertjes: at most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
+    ("Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, emeralds, rotten flesh, old weapons. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
     ("Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"),
 ]),
 ("RANKS", "All ranks", [

@@ -17,7 +17,10 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.phys.AABB;
 import nl.hospimc.block.DeskBlockEntity;
+import nl.hospimc.career.Career;
+import nl.hospimc.career.Wallet;
 import nl.hospimc.registry.ModBlocks;
+import nl.hospimc.registry.ModItems;
 import nl.hospimc.ui.Dossier;
 
 import java.util.List;
@@ -67,6 +70,11 @@ public final class Receptionist {
             "De RIZIV heeft gebeld. Ik heb gezegd dat u in operatie was.",
             "Uw volgende afspraak is om 9u. Het is 9u45.",
             "Iemand heeft weer de printer kapot gemaakt."};
+    private static final String[] KLEVERTJE_LINES = {
+            "Eindelijk, iemand die zijn klevertjes wél bij heeft.",
+            "Klevertje plakken, stempel erop, volgende!",
+            "De mutualiteit betaalt terug. Ik schiet het wel voor.",
+            "Deze plakt niet meer. Allez, voor deze keer."};
     private static final String[] STRANGER_LINES = {
             "Heeft u een afspraak? Nee? Neem een nummertje.",
             "Uw identiteitskaart en klevertje, alstublieft. …Nee, u mag niet binnen.",
@@ -91,7 +99,15 @@ public final class Receptionist {
                 return InteractionResult.SUCCESS;
             }
             sl.playSound(null, entity.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1.1f);
-            sp.sendOverlayMessage(Component.literal("\"" + MEMBER_LINES[random.nextInt(MEMBER_LINES.length)] + "\"").withStyle(ChatFormatting.AQUA));
+            if (sp.getMainHandItem().is(ModItems.KLEVERTJE)) { // klevertjes in hand: cash them in, also without Facturation
+                sp.sendSystemMessage(Component.literal("\"" + KLEVERTJE_LINES[random.nextInt(KLEVERTJE_LINES.length)] + "\"").withStyle(ChatFormatting.AQUA));
+                Shop.tradeKlevertjes(sp);
+                return InteractionResult.SUCCESS;
+            }
+            String line = Career.countItem(sp, ModItems.KLEVERTJE) > 0
+                    ? "Zijn dat klevertjes? Take them in your hand and give them to me: " + Wallet.format(Shop.KLEVERTJES.euros()) + " each."
+                    : MEMBER_LINES[random.nextInt(MEMBER_LINES.length)];
+            sp.sendOverlayMessage(Component.literal("\"" + line + "\"").withStyle(ChatFormatting.AQUA));
             if (!Dossier.open(sp, Dossier.Source.RECEPTION_DESK, desk, owner, "hospital") && sl.getBlockEntity(desk) instanceof DeskBlockEntity d) {
                 sp.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new nl.hospimc.menu.DeskMenu(id, inv, d, owner),
                         Component.literal(Claims.baseName(owner))));

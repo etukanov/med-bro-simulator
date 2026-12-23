@@ -246,7 +246,7 @@ public class RoomMenu extends ButtonMenu {
         int pct = nl.hospimc.career.Wallet.ereloonsupplementPct(nl.hospimc.career.Career.rank(viewer));
         List<Component> lore = new ArrayList<>();
         lore.add(line("Earn euros by handing in Mutualiteit klevertjes", ChatFormatting.GRAY));
-        lore.add(line("(zombies drop them) at the Facturation department.", ChatFormatting.GRAY));
+        lore.add(line("(zombies drop them) to your receptionist or at Facturation.", ChatFormatting.GRAY));
         lore.add(pct > 0 ? line("Ereloonsupplement: +" + pct + "% on every trade-in", ChatFormatting.GOLD)
                 : line("Ereloonsupplement: none yet (geconventioneerd)", ChatFormatting.DARK_GRAY));
         return icon(Items.GOLD_NUGGET, Component.literal("💶 Wallet: " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(viewer)))
