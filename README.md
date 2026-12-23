@@ -145,6 +145,7 @@ lists the recipes of your new instruments; `/medbro instrument` shows them again
 | Diathermy Pen | 5 | Surgical Kit + Sterile Steel + 2 Diamonds + Blaze Powder + Patient File |
 | Glucometer | 5 | Circuit Board + Diamond + Sugar + Blood Sample |
 | Gastroscope | 5 | Circuit Board + 2 Sterile Steel + 2 Diamonds + String + Patient File |
+| Dialysis Filter | 5 | Circuit Board + Sterile Steel + 2 Diamonds + Glass Bottle + Charcoal + Patient File |
 | Ambu Bag | 5 | 2 Medical Fabric + Diamond + Leather + Sterile Steel |
 | Laughing Gas Cylinder | 5 | 2 Iron Blocks + Sterile Steel + 2 Diamonds + Gunpowder + Patient File |
 | Contrast Injector | 5 | Sterile Steel + Diamond + Glass Bottle + Glowstone Dust |
@@ -200,6 +201,7 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Glucometer | Internist | Rare | 4.5 | 1.6 | 7.2 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
 | Defibrillator | Internist | Epic | 6 | 1.6 | 9.6 | life-steal 2 HP | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
 | Gastroscope | Internist | Epic | 6.5 | 1.4 | 9.1 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
+| Dialysis Filter | Internist | Epic | 6 | 1.6 | 9.6 | life-steal 2 HP | dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage + drain 4 HP (20s). Bosses keep their own Resistance |
 | Transfusion Bag | Internist | Legendary | 7 | 1.6 | 11.2 | life-steal 3 HP | transfusion: drain 4 HP from every enemy within 6 blocks; team Regeneration II + Strength I 8s (20s) |
 | Ambu Bag | Anesthesist | Rare | 6 | 1.2 | 7.2 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
 | Oxygen Tank | Anesthesist | Epic | 11.5 | 1.1 | 12.7 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
@@ -1008,6 +1010,8 @@ One small bonus each. A full class set is still better, but these fill the gaps 
 | Festival First-Aid Wellies | ★★ Uncommon | feet | 2 | walk faster through water | Leather–Bandage–Leather / Mud–_–Mud |
 | Steunkousen | ★★ Uncommon | legs | 4 | +5% movement speed | White Wool–String–White Wool / Bandage–_–Bandage twice |
 | Halskraag | ★★★ Rare | head | 2 (+1 toughness) | 30% less knockback | 3 Medical Fabric / Iron–Sterile Steel–Iron |
+| Wachtbroek | ★★★ Rare | legs | 5 (+1 toughness) | sneak twice as fast | 3 Medical Fabric / Iron–Sterile Steel–Iron / Medical Fabric–_–Medical Fabric |
+| Loopgips | ★★★ Rare | feet | 2 (+1 toughness) | step up full blocks without jumping | Bandage–_–Bandage / Medical Fabric–Sterile Steel–Medical Fabric |
 | Heupbeschermer | ★★★★ Epic | legs | 6 (+2 toughness) | half fall damage | loot only |
 | Leftover Covid Suit | ★★★★ Epic | chest | 7 (+2 toughness) | immune to infection | loot only |
 
@@ -1078,7 +1082,7 @@ XP levels, a quarter per item, and its tooltip shows the durability and what to 
 | Scrubs | Light Blue Wool |
 | Name Badge, White Coat, Hospital Clogs | White Wool |
 | Surgical Cap, Gown, Drapes, Clogs | Cyan Wool |
-| Reinforced Coat, Halskraag, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
+| Reinforced Coat, Halskraag, Wachtbroek, Loopgips, Heupbeschermer, Leftover Covid Suit | Medical Fabric |
 | Neusmasker, Festival First-Aid Wellies, Steunkousen | Bandage |
 
 ## Advancements

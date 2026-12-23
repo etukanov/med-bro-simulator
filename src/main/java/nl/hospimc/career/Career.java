@@ -285,7 +285,7 @@ public final class Career {
             case ASO -> List.of(ModItems.SUTURE_NEEDLE);
             case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF);
             case ANIOS -> List.of(ModItems.PAGER);
-            case SPECIALIST_INTERNE -> List.of(ModItems.GLUCOMETER, ModItems.DEFIBRILLATOR, ModItems.ENDOSCOPE);
+            case SPECIALIST_INTERNE -> List.of(ModItems.GLUCOMETER, ModItems.DEFIBRILLATOR, ModItems.ENDOSCOPE, ModItems.DIALYSIS_FILTER);
             case SPECIALIST_ANESTHESIE -> List.of(ModItems.AMBU_BAG, ModItems.OXYGEN_TANK, ModItems.LARYNGOSCOPE, ModItems.NITROUS_TANK);
             case SPECIALIST_RADIOLOGIE -> List.of(ModItems.CONTRAST_INJECTOR, ModItems.XRAY_GUN, ModItems.ULTRASOUND_PROBE, ModItems.PACS_MOUSE);
             case SPECIALIST_HEELKUNDE -> List.of(ModItems.SKIN_STAPLER, ModItems.SCALPEL, ModItems.BONE_SAW, ModItems.CAUTERY_PEN);
@@ -323,6 +323,7 @@ public final class Career {
             new Recipe(() -> ModItems.CAUTERY_PEN, "Surgical Kit + Sterile Steel + 2 Diamonds + Blaze Powder + Patient File"),
             new Recipe(() -> ModItems.GLUCOMETER, "Circuit Board + Diamond + Sugar + Blood Sample"),
             new Recipe(() -> ModItems.ENDOSCOPE, "Circuit Board + 2 Sterile Steel + 2 Diamonds + String + Patient File"),
+            new Recipe(() -> ModItems.DIALYSIS_FILTER, "Circuit Board + Sterile Steel + 2 Diamonds + Glass Bottle + Charcoal + Patient File"),
             new Recipe(() -> ModItems.AMBU_BAG, "2 Medical Fabric + Diamond + Leather + Sterile Steel"),
             new Recipe(() -> ModItems.NITROUS_TANK, "2 Iron Blocks + Sterile Steel + 2 Diamonds + Gunpowder + Patient File"),
             new Recipe(() -> ModItems.CONTRAST_INJECTOR, "Sterile Steel + Diamond + Glass Bottle + Glowstone Dust"),
