@@ -91,11 +91,11 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
 |---|---|---|---|---|---|---|
-| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 50 | 2 | 0 | — |
-| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 65 | 4 | 2 | fast |
+| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 70 | 2 | 0 | — |
+| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 80 | 4 | 2 | fast |
 | Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 70 | 5 | 4 | hard to knock back |
-| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
-| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
+| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 85 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
+| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 120 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
 | Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 240 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
 | Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
 | Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
@@ -104,11 +104,11 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam | Challenger | Your DPS | Your HP / armor | Kill time pure → real | Damage you take |
 |---|---|---|---|---|---|
-| Student | Aspirant, Exam Pencil, Hoodie + Jeans | 4 | 20 / 5 | 13 s → ~30 s | ~1.6 per hit; with a full food bar you can still just about trade hits |
-| Stagiair | Student, Tongue Depressor, Scrubs | 7.8 | 22 / 12 | 8 s → ~22 s | ~2.1 per hit; standing still and trading hits usually loses |
-| Co-assistent | Stagiair, Stethoscope, White Coat set | 9 | 24 / 14 | 9 s → ~18 s | ~2.2 per hit, about 20 of 24 HP |
-| Tier 4 | Co-assistent, Syringe (+ self-heal 4 ♥/10 s), White Coat set | 12 | 26 / 14 | 12 s → ~22 s | ~3.1 per hit; ~15–20 of 26 HP after heals, plus the residents |
-| Tier 5 | Tier 4 class, Suture Needle (+ stitch), Reinforced Coat | 13.6 | 28 / 15 | 17 s → ~30 s | ~2.8 per hit plus wither; you need your heals, bandages or coffee |
+| Student | Aspirant, Exam Pencil, Hoodie + Jeans | 4.9 | 20 / 5 | 14 s → ~32 s | ~1.6 per hit; with a full food bar you can still just about trade hits |
+| Stagiair | Student, Tongue Depressor, Scrubs | 7 | 22 / 12 | 12 s → ~27 s | ~2.1 per hit; the femur hurts, so sidestep it |
+| Co-assistent | Stagiair, Stethoscope, White Coat set | 6.8 | 22 / 14 | 12 s → ~30 s | ~2.2 per hit, about 20 of 22 HP |
+| Tier 4 | Co-assistent, Syringe (+ self-heal 4 ♥/10 s), White Coat set | 6.9 | 22 / 14 | 18 s → ~35 s | ~3.1 per hit; standing still and trading hits loses |
+| Tier 5 | Tier 4 class, Suture Needle (+ stitch), Reinforced Coat | 7.2 | 22 / 15 | 26 s → ~42 s | ~2.8 per hit plus wither; you need your heals, bandages or coffee |
 
   Every exam should be won with a little health left if you fight well, and lost if you just stand still and trade hits.
 * **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Study Desk
@@ -159,16 +159,20 @@ netherite and RIZIV Numbers). Instruments are dropped on death like everything e
 
 Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second. The tier 5 weapons have their own table below.
 
+**Every weapon below tier 5 has a trick** (bold), which only counts on fully charged hits. With its trick, none of them does more
+damage to one target than the weakest tier 5 Rare weapon (measured in game: 4.8 to 6.2 per second, against 6.2 to 11.8 for the Rares).
+Vanilla swords still hit harder: an iron sword does 9.6.
+
 | Instrument | Who | Damage | Speed | DPS | On hit | Right-click (cooldown) |
 |---|---|---|---|---|---|---|
-| Exam Pencil | everyone | 2 | 2.0 | 4 | — | cram session: Speed I 8s (30s) |
-| Tongue Depressor | student+ | 2.5 | 2.6 | 6.5 | — (fast jabs) | — |
-| Reflex Hammer | student+ | 5 | 1.2 | 6 | extra knockback, 30% slowness | — |
-| Stethoscope | stagiair+ | 4.5 | 1.6 | 7.2 | — | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
-| Syringe | co-assistent+ | 4 | 2.2 | 8.8 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
-| Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
-| Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
-| DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
+| Exam Pencil | everyone | 3 | 1.6 | 4.8 | **multiple choice**: every 4th hit is A) double damage, B) Slowness II 3s, C) +1 ♥ for you or D) none of the above | cram session: Speed I 8s (30s) |
+| Tongue Depressor | student+ | 2 | 2.0 | 4 → 6 | **say aah**: +0.5 damage per jab in a row on the same target, up to +1 | gag reflex: the enemy you look at (4 blocks) drops its attack and its melee hits do nothing for 1.5s; players get Weakness I (12s) |
+| Reflex Hammer | student+ | 4.5 | 1.2 | 5.4 | extra knockback; **knee-jerk**: a fully charged hit launches the target about 6 blocks up, and landing costs it about 2 HP (once per 3s per target, less with knockback resistance) | — |
+| Stethoscope | stagiair+ | 4 | 1.5 | 6 | **auscultation**: your first hit on a glowing enemy does +3 (once per glow, at most every 10s) | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
+| Syringe | co-assistent+ | 3.5 | 1.5 | 5.3 | Poison I 4s; **overdose**: the 5th hit in a row on the same target bursts the poison for +3 (also on the undead) | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
+| Suture Needle | ASO + specialists | 4 | 1.6 | 6.4 | slowness II + weakness 2.5s | **stitch together**: ties the enemy you look at (8 blocks) to the nearest other one for 5s: Slowness II, and 30% of what the needle does to one also hits the other. Sneak: stitch yourself, +6 ♥ and Absorption II (20s, shared) |
+| Blood Pressure Cuff | HAIO + Huisarts | 4 | 1.4 | 5.6 | Slowness III 2s; **inflate**: the 4th hit in a row on the same target squeezes for +2.5 and holds it for 1s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| DECT | ANIOS | 4 | 1.5 | 6 | **conference call**: every 4th hit it rings, and every other enemy within 4 blocks takes 1 damage and Slowness II | night shift: 15s Speed II and Haste II, and it rings every 2nd hit; then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Specialist Heelkunde | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
 Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 12 damage + information overload, see below) and the
@@ -238,13 +242,13 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 
 | Tier | Class | Melee DPS | Best armor (bonus) | Strength | Weakness |
 |---|---|---|---|---|---|
-| 0 | Aspirant | 4 | Hoodie + Jeans, leather (Student Pass: Speed I) | fast, cheap | weakest at everything |
-| 1 | Student | 6–6.5 | Scrubs, chainmail (XP items fly to you) | choice of fast stick or knockback hammer | no healing |
-| 2 | Stagiair | 7.2 | White Coat set, iron (+10% study XP) | finds players and monsters within 20 blocks | low damage for the tier |
-| 3 | Co-assistent | 8.8 | White Coat set, iron (+10% study XP) | poison and heals (self and team) | short range only |
-| 4 | ASO | 10.2 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
-| 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
-| 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
+| 0 | Aspirant | 5 | Hoodie + Jeans, leather (Student Pass: Speed I) | fast, cheap | weakest at everything |
+| 1 | Student | 5.5–6 | Scrubs, chainmail (XP items fly to you) | choice of fast stick or launching hammer | no healing |
+| 2 | Stagiair | 6 | White Coat set, iron (+10% study XP) | finds players and monsters within 20 blocks | low damage for the tier |
+| 3 | Co-assistent | 6 | White Coat set, iron (+10% study XP) | poison and heals (self and team) | short range only |
+| 4 | ASO | 6 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
+| 4 | HAIO | 6 | Reinforced Coat | hard slowness, cures debuffs | no big heal |
+| 4 | ANIOS | 6 (more against groups) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
 | 5 | Anesthesist (bruiser, control) | 7–13 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |

@@ -52,6 +52,19 @@ public abstract class MedicalWeapon extends Item {
     /** Extra effect on a melee hit. Runs on the server only. */
     protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {}
 
+    /**
+     * Extra damage that is part of a fully charged melee hit (one bigger hit, so armor and the hurt cooldown treat it normally).
+     * damage is what the hit does without it. Called before the hit lands, so change streaks and other state in onHit instead.
+     */
+    protected float trickDamage(ServerPlayer attacker, LivingEntity target, float damage) { return 0; }
+
+    @Override
+    public float getAttackDamageBonus(net.minecraft.world.entity.Entity target, float damage, net.minecraft.world.damagesource.DamageSource source) {
+        float base = super.getAttackDamageBonus(target, damage, source);
+        return source.getDirectEntity() instanceof ServerPlayer p && target instanceof LivingEntity le && ClassKit.heavy(p) && canUse(p)
+                ? base + trickDamage(p, le, damage) : base;
+    }
+
     /** Extra effect when a dart thrown with this weapon (ClassKit.dart showing this item) hits. Server only. */
     public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) {}
 
@@ -114,12 +127,27 @@ public abstract class MedicalWeapon extends Item {
         return GearTier.name(this, super.getName(stack));
     }
 
+    /** Tooltips don't wrap by themselves: split long lines between words. */
+    private static void wrap(String text, ChatFormatting color, Consumer<Component> out) {
+        StringBuilder line = new StringBuilder();
+        for (String word : text.split(" ")) {
+            if (line.length() + word.length() > 60) {
+                out.accept(Component.literal(line.toString()).withStyle(color));
+                line.setLength(0);
+                line.append(" ");
+            }
+            if (!line.isEmpty()) line.append(' ');
+            line.append(word);
+        }
+        out.accept(Component.literal(line.toString()).withStyle(color));
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(GearTier.of(this).line());
         out.accept(Component.literal("Qualification: " + requirement).withStyle(ChatFormatting.GOLD));
-        if (hitText != null) out.accept(Component.literal((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText).withStyle(ChatFormatting.GRAY));
-        if (abilityText != null) out.accept(Component.literal("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)").withStyle(ChatFormatting.AQUA));
+        if (hitText != null) wrap((hitText.startsWith("Sneak") ? "" : "On hit: ") + hitText, ChatFormatting.GRAY, out);
+        if (abilityText != null) wrap("Right-click: " + abilityText + " (" + (abilityCooldown / 20) + "s)", ChatFormatting.AQUA, out);
         GearTier.durabilityLine(stack, out);
     }
 }

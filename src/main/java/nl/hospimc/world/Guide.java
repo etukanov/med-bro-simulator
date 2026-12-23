@@ -32,14 +32,14 @@ public final class Guide {
             new Object[]{"Exams, PhD", 15},
             new Object[]{"Tier 5 classes", 21},
             new Object[]{"Weapons", 31},
-            new Object[]{"Armor and gear", 37},
-            new Object[]{"Crafting, loot", 42},
-            new Object[]{"Your hospital", 47},
-            new Object[]{"Rooms", 58},
-            new Object[]{"Storage, euros", 64},
-            new Object[]{"Calls", 72},
-            new Object[]{"The world", 83},
-            new Object[]{"Commands", 89}
+            new Object[]{"Armor and gear", 40},
+            new Object[]{"Crafting, loot", 45},
+            new Object[]{"Your hospital", 50},
+            new Object[]{"Rooms", 61},
+            new Object[]{"Storage, euros", 67},
+            new Object[]{"Calls", 75},
+            new Object[]{"The world", 86},
+            new Object[]{"Commands", 92}
     };
 
     private static final String[][] PAGES = {
@@ -73,6 +73,9 @@ public final class Guide {
             new String[]{"Huisarts (cont.)", "**Huisarts set**: +8 hearts, Resistance, Strength, Speed II, no fall damage, +3 from behind.\nUltimate: **Prescription Pen**."},
             new String[]{"Instruments", "Class weapons. You **craft** them (recipes: **/medbro instrument**), but they only work for their class.\n**Left-click**: hit. **Right-click**: ability."},
             new String[]{"Instruments (cont.)", "Rarity: Common, Uncommon, Rare, Epic, **Legendary**. Each tier 5 class: 1 Rare, 3 Epic, 1 Legendary."},
+            new String[]{"Early weapons", "Each has a trick:\n**Pencil**: every 4th hit is multiple choice\n**Tongue Depressor**: fast jabs add up, right-click gags\n**Reflex Hammer**: launches"},
+            new String[]{"Early weapons (cont.)", "**Stethoscope**: crits glowing enemies\n**Syringe**: 5th hit bursts\n**Suture Needle**: ties two enemies\n**Cuff**: 4th hit squeezes"},
+            new String[]{"Early weapons (cont.)", "**DECT**: rings at groups"},
             new String[]{"Ultimates", "The **Legendary** class weapons, one per tier 5 class: 2 Netherite, 2 RIZIV Numbers, a Training Position, 2 Patient Files and two items of their own. Code Zwart bosses can drop them."},
             new String[]{"Ultimates (cont.)", "Dropping Legendary gear with **Q** takes two presses."},
             new String[]{"Boron & Boulpaep", "The infamous physiology book. **Legendary**, very rare loot, never crafted. The best throwable: 12 damage + information overload for every enemy within 3 blocks,"},
