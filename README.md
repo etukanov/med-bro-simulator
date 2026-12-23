@@ -1110,6 +1110,7 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
   right shows everything you've discovered in this dimension; click an entry to look at it.
 - Terrain is drawn from the chunks your client has loaded (your render distance). Markers show at any distance;
   on the minimap, anything off the edge is pinned to the edge so you can see which way to go.
+- **Borders**: a square outline is a hospital's grounds (green yours, red someone else's), a filled circle is a call zone.
 
 What shows up, and when:
 

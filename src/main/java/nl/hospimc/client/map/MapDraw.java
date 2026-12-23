@@ -46,7 +46,7 @@ public final class MapDraw {
         }
     }
 
-    /** A filled disc (the zone of a call or a claim), clipped to the map. */
+    /** A filled disc (the zone of a call), clipped to the map. */
     static void disc(GuiGraphicsExtractor g, int cx, int cy, int radius, int argb, Clip clip) {
         if (radius <= 0) return;
         for (int dy = -radius; dy <= radius; dy++) {
@@ -66,6 +66,18 @@ public final class MapDraw {
             double a = i * Math.PI * 2 / steps;
             int px = cx + (int) Math.round(Math.cos(a) * radius), py = cy + (int) Math.round(Math.sin(a) * radius);
             if (clip.contains(px, py)) g.fill(px, py, px + 1, py + 1, argb);
+        }
+    }
+
+    /** The border of a hospital, which is a square: from the outer edge of its first block to that of its last. */
+    static void square(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int argb, Clip clip) {
+        for (int x = Math.max(x0, clip.x0); x <= Math.min(x1, clip.x1 - 1); x++) {
+            if (clip.contains(x, y0)) g.fill(x, y0, x + 1, y0 + 1, argb);
+            if (clip.contains(x, y1)) g.fill(x, y1, x + 1, y1 + 1, argb);
+        }
+        for (int y = Math.max(y0 + 1, clip.y0); y <= Math.min(y1 - 1, clip.y1 - 1); y++) {
+            if (clip.contains(x0, y)) g.fill(x0, y, x0 + 1, y + 1, argb);
+            if (clip.contains(x1, y)) g.fill(x1, y, x1 + 1, y + 1, argb);
         }
     }
 
