@@ -65,10 +65,12 @@ public final class ModBlocks {
             Shapes.or(box(0, 0, 1, 16, 10, 16), box(0, 10, 0, 16, 11, 16)));
     public static final Block ICU_MONITOR = room("icu_monitor", nl.hospimc.world.Rooms.Room.ICU, MapColor.COLOR_BLACK,
             Shapes.or(box(2, 0, 3, 14, 2, 14), box(4.5, 2, 5.5, 11.5, 8, 9), box(1, 7.5, 6, 15, 16, 10)));
-    public static final Block OPERATING_TABLE = room("operating_table", nl.hospimc.world.Rooms.Room.OPERATING_ROOM, MapColor.COLOR_CYAN,
-            Shapes.or(box(4, 0, 4, 12, 8, 13), box(1.5, 8, 0, 14.5, 11, 16)));
-    public static final Block TRAUMA_BAY = room("trauma_bay", nl.hospimc.world.Rooms.Room.EMERGENCY, MapColor.COLOR_RED,
-            box(1, 0, 0, 15, 10, 16));
+    public static final Block OPERATING_TABLE = longRoom("operating_table", nl.hospimc.world.Rooms.Room.OPERATING_ROOM, MapColor.COLOR_CYAN,
+            Shapes.or(box(4, 0, 8, 12, 8, 16), box(1.5, 8, 0, 14.5, 11, 16)),
+            Shapes.or(box(4, 0, 0, 12, 8, 8), box(1.5, 8, 0, 14.5, 11, 16)));
+    public static final Block TRAUMA_BAY = longRoom("trauma_bay", nl.hospimc.world.Rooms.Room.EMERGENCY, MapColor.COLOR_RED,
+            box(1, 0, 0, 15, 10, 16),
+            Shapes.or(box(1, 0, 0, 15, 10, 16), box(2, 10, 8, 14, 14, 16)));
     public static final Block BILLING_COUNTER = room("billing_counter", nl.hospimc.world.Rooms.Room.FACTURATIE, MapColor.COLOR_YELLOW,
             Shapes.or(box(0, 0, 1, 16, 10, 15), box(0, 10, 0, 16, 11, 16), box(7, 11, 5, 15, 15.5, 13)));
     public static final Block MRI_SCANNER = room("mri_scanner", nl.hospimc.world.Rooms.Room.RADIOLOGY, MapColor.SNOW,
@@ -76,9 +78,10 @@ public final class ModBlocks {
     public static final Block LECTURE_PODIUM = room("lecture_podium", nl.hospimc.world.Rooms.Room.LECTURE_HALL, MapColor.COLOR_BROWN,
             Shapes.or(box(2, 0, 3, 14, 1.5, 14), box(3, 1.5, 5, 13, 11, 13), box(1.5, 11, 3, 14.5, 15, 14)));
     public static final Block HELIPAD_BEACON = room("helipad_beacon", nl.hospimc.world.Rooms.Room.HELIPAD, MapColor.COLOR_GRAY,
-            Shapes.or(box(0, 0, 0, 16, 2, 16), box(0, 2, 13.5, 2.5, 16, 16)));
-    public static final Block AUTOPSY_TABLE = room("autopsy_table", nl.hospimc.world.Rooms.Room.PATHOLOGY, MapColor.METAL,
-            Shapes.or(box(1, 8, 0, 15, 10, 16), box(2, 0, 2, 14, 8, 14)));
+            Shapes.or(box(3, 0, 3, 13, 3, 13), box(6, 3, 6, 10, 9, 10), box(4.5, 9, 4.5, 11.5, 16, 11.5)));
+    public static final Block AUTOPSY_TABLE = longRoom("autopsy_table", nl.hospimc.world.Rooms.Room.PATHOLOGY, MapColor.METAL,
+            Shapes.or(box(2, 0, 2, 14, 8, 16), box(1, 8, 0, 15, 10, 16)),
+            Shapes.or(box(2, 0, 0, 14, 8, 14), box(1, 8, 0, 15, 10, 16)));
     /** The PAAZ couch: two blocks long, and you can lie on it. */
     public static final Block PAAZ_COUCH = register("paaz_couch", p -> new nl.hospimc.block.PaazCouchBlock(p, nl.hospimc.world.Rooms.Room.PAAZ),
             roomProps(MapColor.COLOR_BROWN).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
@@ -104,6 +107,11 @@ public final class ModBlocks {
 
     private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color, VoxelShape shape) {
         return register(name, p -> new nl.hospimc.block.RoomBlock(p, r, shape), roomProps(color));
+    }
+
+    /** Two blocks long, see LongRoomBlock. */
+    private static Block longRoom(String name, nl.hospimc.world.Rooms.Room r, MapColor color, VoxelShape foot, VoxelShape head) {
+        return register(name, p -> new nl.hospimc.block.LongRoomBlock(p, r, foot, head), roomProps(color).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     }
 
     private static BlockBehaviour.Properties roomProps(MapColor color) {

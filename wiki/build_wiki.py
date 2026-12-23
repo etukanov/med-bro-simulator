@@ -47,11 +47,10 @@ def block_faces(i):
     return None, None
 
 icons, cubes = {}, {}
-drawn = {n for n in furniture.PIECES if n in items} | {'paaz_couch'}   # blocks with a real shape: a picture of the model
+drawn = {n for n in furniture.PIECES if n in items} | {'paaz_couch', *furniture.LONG}   # blocks with a real shape: a picture of the model
 for i in items:
     if i in drawn:
-        couch = i == 'paaz_couch'
-        icons[i] = cubes[i] = F.uri(furniture.draw(('item/' if couch else 'block/') + i, 96, (30, 45) if couch else (30, 225), .42 if couch else .6))
+        icons[i] = cubes[i] = F.uri(furniture.picture(i, 96))
         continue
     p = os.path.join(TEX, 'item', i + '.png')
     if os.path.exists(p): icons[i] = F.icon(p)

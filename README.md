@@ -831,7 +831,8 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 
 Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front: it faces you when you place them. The
 **Waiting Room Bench** seats one: right-click to sit down, right-click again (or sneak + right-click) for the room's menu.
-Put a few side by side for a row. The **Therapy Couch** is two blocks long, like a bed.
+Put a few side by side for a row. The **Operating Table**, **ER Trauma Bay**, **Autopsy Table**
+and **Therapy Couch** are two blocks long, like a bed: the foot end is on your side.
 
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
 Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
