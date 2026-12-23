@@ -201,7 +201,7 @@ public class RoomMenu extends ButtonMenu {
         }
         List<Component> how = new ArrayList<>();
         how.add(line("Each click adds one level to the chosen item.", ChatFormatting.GRAY));
-        how.add(line("Now with damage. The ethics committee was on holiday.", ChatFormatting.DARK_GRAY));
+        how.add(line("Damage included. The ethics committee was on holiday.", ChatFormatting.DARK_GRAY));
         if (Rooms.level(owner, room) < 2) how.add(line("✖ Needs a level II Lecture Hall.", ChatFormatting.RED));
         icons.setItem(COURSE_START - 1, icon(Items.ENCHANTED_BOOK, Component.literal("📚 " + Bijscholing.NAME + " →").withStyle(ChatFormatting.LIGHT_PURPLE), how, false));
         if (chosen.isEmpty()) {
