@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -77,6 +76,10 @@ public class EntranceDoorBlock extends HospitalDoorBlock implements EntityBlock 
         return InteractionResult.PASS;
     }
 
+    /** It has its own timer, see tick. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {}
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER ? new Sensor(pos, state) : null;
@@ -93,15 +96,14 @@ public class EntranceDoorBlock extends HospitalDoorBlock implements EntityBlock 
         long now = l.getGameTime();
         if (now % 2 != 0 || !(l instanceof ServerLevel level)) return;
         // Both leaves look at the same area, so they always move together.
-        AABB door = new AABB(pos).expandTowards(0, 1, 0);
-        if (state.getValue(PAIRED)) door = door.minmax(new AABB(partnerPos(pos, state)));
+        AABB door = doorway(pos, state, state.getValue(PAIRED));
         if (now % 4 == 0 && wanted(level, pos, state, door)) be.openUntil = now + STAY_OPEN_TICKS;
 
         int slide = state.getValue(SLIDE), next = now < be.openUntil ? Math.min(3, slide + 1) : Math.max(0, slide - 1);
         if (next == slide) return;
         boolean opening = next > slide;
-        // Don't close on somebody (a zombie in the doorway keeps it open too).
-        if (slide == 3 && !opening && !level.getEntitiesOfClass(LivingEntity.class, door, e -> !e.isSpectator()).isEmpty()) return;
+        // Don't close on somebody. Monsters get pushed out, also while it is closing.
+        if (!opening && !clearDoorway(level, pos, state, state.getValue(PAIRED)) && slide == 3) return;
         level.setBlock(pos, state.setValue(SLIDE, next).setValue(OPEN, next == 3), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
         if ((slide == 0 || slide == 3) && (!state.getValue(PAIRED) || state.getValue(HINGE) == DoorHingeSide.LEFT))
             level.playSound(null, pos, opening ? SoundEvents.PISTON_EXTEND : SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.2f, 1.6f);
