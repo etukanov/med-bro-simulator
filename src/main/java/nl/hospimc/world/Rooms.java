@@ -102,7 +102,7 @@ public final class Rooms {
                 case RADIOLOGY -> three ? "intruders also get slowness and weakness (radiation is good for you, trust me)"
                         : "a Radiologisch technoloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
                 case LECTURE_HALL -> three ? "every Bijscholing at full level, plus Mending and Looting (the good courses, with sandwiches)"
-                        : "Bijscholing at the podium: enchant mod gear with Unbreaking, Respiration, Feather Falling and more, up to level II";
+                        : "Bijscholing at the podium: enchant mod gear with extra damage, Protection, Unbreaking and more, up to level II";
                 case HELIPAD -> three ? "the daily delivery is 2 Supply Crates and an adrenaline shot for whoever clocks in, and once a day the helicopter flies your team to a call for free" : "the daily delivery is 2 Supply Crates";
                 case PATHOLOGY -> three ? "the autopsy recovers ALL Ereloonnota's and Casusverslagen of a member who dies on a call"
                         : "an Anatoom-patholoog moves in: the autopsy recovers half the call loot";

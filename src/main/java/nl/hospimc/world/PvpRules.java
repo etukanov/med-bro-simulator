@@ -99,7 +99,8 @@ public final class PvpRules {
                     if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
                     BORON_HIT.set(true);
                     try {
-                        victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), badge ? 3f : 6f);
+                        nl.hospimc.item.ClassKit.with(nl.hospimc.item.ClassKit.thrownFactor(proj),
+                                () -> victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), badge ? 3f : 6f));
                     } finally {
                         BORON_HIT.set(false);
                     }
@@ -111,7 +112,10 @@ public final class PvpRules {
             if (source.getDirectEntity() != null && source.getDirectEntity().entityTags().contains(nl.hospimc.item.Weapons.PrescriptionPad.TAG)
                     && victim.level() instanceof ServerLevel rl && source.getEntity() instanceof ServerPlayer doc) {
                 source.getDirectEntity().removeTag(nl.hospimc.item.Weapons.PrescriptionPad.TAG);
-                nl.hospimc.item.Weapons.PrescriptionPad.prescribe(rl, doc, victim);
+                nl.hospimc.item.ClassKit.with(nl.hospimc.item.ClassKit.thrownFactor(source.getDirectEntity()), () -> {
+                    nl.hospimc.item.Weapons.PrescriptionPad.prescribe(rl, doc, victim);
+                    return true;
+                });
                 return false;
             }
             // Colleagues can't hurt each other (swords, fists, arrows, TNT...), unless their hospital allows it in its settings.

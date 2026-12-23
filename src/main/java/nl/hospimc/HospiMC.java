@@ -28,6 +28,8 @@ public class HospiMC implements ModInitializer {
     @Override
     public void onInitialize() {
         Config.load();
+        // Vanilla stops at 1024 max health; the toughest Code Zwart boss passes that, above all with colleagues around
+        ((nl.hospimc.mixin.RangedAttributeAccessor) net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH.value()).hospimc$setMaxValue(10_000);
         ModEffects.init();
         ModBlocks.init();
         ModItems.init();

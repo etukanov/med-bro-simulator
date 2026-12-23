@@ -75,7 +75,7 @@ public final class ModItems {
             .spear(ToolMaterial.DIAMOND, 1.05f, 1.4f, 0.5f, 3f, 10f, 6.5f, 5.1f, 10f, 4.6f).attributes(jab(9, 1.05f)), Rarity.EPIC));
     public static final Item FIETSPOMP = register("fietspomp", Weapons.Fietspomp::new, breakable(new Item.Properties().sword(ToolMaterial.NETHERITE, 5f, -3.0f), Rarity.EPIC)
             .component(DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(1, 5f)));
-    public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
+    public static final Item DEFIBRILLATOR = weapon("defibrillator", Weapons.Defibrillator::new, ToolMaterial.NETHERITE, 2f, -2.4f, Rarity.EPIC);
     public static final Item OXYGEN_TANK = weapon("oxygen_tank", Weapons.OxygenTank::new, ToolMaterial.NETHERITE, 6.5f, -2.9f, Rarity.EPIC);
     public static final Item SCALPEL = weapon("scalpel", Weapons.Scalpel::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
     public static final Item TONGUE_DEPRESSOR = weapon("tongue_depressor", Weapons.TongueDepressor::new, ToolMaterial.WOOD, 1.5f, -1.4f, Rarity.COMMON);
@@ -92,15 +92,15 @@ public final class ModItems {
     // ── Final-class additions: Anesthesist, Internist and Radioloog ──
     public static final Item LARYNGOSCOPE = weapon("laryngoscope", Weapons.Laryngoscope::new, ToolMaterial.DIAMOND, 5.5f, -2.6f, Rarity.EPIC);
     public static final Item XRAY_GUN = weapon("xray_gun", Weapons.XrayGun::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.EPIC);
-    public static final Item PROPOFOL_PUMP = ultimate("propofol_pump", Weapons.PropofolPump::new, ToolMaterial.NETHERITE, 6f, -2.9f);
+    public static final Item PROPOFOL_PUMP = ultimate("propofol_pump", Weapons.PropofolPump::new, ToolMaterial.NETHERITE, 7f, -2.9f);
     public static final Item TRANSFUSION_BAG = ultimate("transfusion_bag", Weapons.TransfusionBag::new, ToolMaterial.NETHERITE, 2f, -2.4f);
     public static final Item DOCTORS_BAG = weapon("doctors_bag", Weapons.DoctorsBag::new, ToolMaterial.NETHERITE, 5f, -2.8f, Rarity.EPIC);
     // ── More tier-5 weapons: each final class has 1 Rare, 3 Epic and 1 Legendary ──
     public static final Item SKIN_STAPLER = weapon("skin_stapler", Weapons.SkinStapler::new, ToolMaterial.DIAMOND, 1f, -2.4f, Rarity.RARE);
     public static final Item CAUTERY_PEN = weapon("cautery_pen", Weapons.CauteryPen::new, ToolMaterial.NETHERITE, 1.5f, -2.4f, Rarity.EPIC);
     public static final Item GLUCOMETER = weapon("glucometer", Weapons.Glucometer::new, ToolMaterial.DIAMOND, 2f, -2.4f, Rarity.RARE);
-    public static final Item ENDOSCOPE = weapon("endoscope", Weapons.Endoscope::new, ToolMaterial.NETHERITE, 1.5f, -2.6f, Rarity.EPIC);
-    public static final Item DIALYSIS_FILTER = weapon("dialysis_filter", Weapons.DialysisFilter::new, ToolMaterial.NETHERITE, 1f, -2.4f, Rarity.EPIC);
+    public static final Item ENDOSCOPE = weapon("endoscope", Weapons.Endoscope::new, ToolMaterial.NETHERITE, 2.5f, -2.6f, Rarity.EPIC);
+    public static final Item DIALYSIS_FILTER = weapon("dialysis_filter", Weapons.DialysisFilter::new, ToolMaterial.NETHERITE, 2f, -2.4f, Rarity.EPIC);
     public static final Item AMBU_BAG = weapon("ambu_bag", Weapons.AmbuBag::new, ToolMaterial.DIAMOND, 4f, -2.8f, Rarity.RARE);
     public static final Item NITROUS_TANK = weapon("nitrous_tank", Weapons.NitrousTank::new, ToolMaterial.NETHERITE, 5.5f, -2.8f, Rarity.EPIC);
     public static final Item CONTRAST_INJECTOR = weapon("contrast_injector", Weapons.ContrastInjector::new, ToolMaterial.IRON, 1f, -2.4f, Rarity.RARE);
@@ -425,7 +425,7 @@ public final class ModItems {
     private static GearText SURGEON_LINES() { return classSet("Chirurg", "Surgeon set", "+6 ♥ max health, Strength I, Haste II", "On hit: Bleeding I for 3s", "Often wrong, never in doubt."); }
     private static GearText CONSULTANT_LINES() { return classSet("Internist", "Medicine consultant set", "+3 ♥ max health, Resistance I, 40% less knockback", "Stops Poison, Bleeding and Infection within 2s", "Rounds until two, then a differential of 37 items."); }
     private static GearText HUISARTS_LINES() { return classSet("Huisarts", "Huisarts set", "+8 ♥ max health, Resistance I, Strength I, Speed II, Jump Boost I", "No fall damage, +3 damage from behind", "Take a paracetamol and come back in two weeks."); }
-    private static GearText ANESTHESIA_LINES() { return classSet("Anesthesist", "Anesthesia set", "+2 ♥ max health, Resistance I", "Stops Slowness and Weakness within 2s", "The crossword is part of the uniform."); }
+    private static GearText ANESTHESIA_LINES() { return classSet("Anesthesist", "Anesthesia set", "+4 ♥ max health, Resistance I", "Stops Slowness and Weakness within 2s", "The crossword is part of the uniform."); }
     private static GearText RADIOLOGY_LINES() { return classSet("Radioloog", "Lead apron set", "+6 ♥ max health, Resistance I, Speed I, Night Vision", "X-ray beams and ultrasound: +1 damage", "Hasn't seen daylight since residency."); }
 
     private static GearText classSet(String wearer, String set, String stats, String special, String joke) {

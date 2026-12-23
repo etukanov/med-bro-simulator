@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.registry.ModItems;
@@ -30,8 +31,9 @@ import java.util.UUID;
 /**
  * "Bijscholing": enchanting mod gear at the Lecture Hall's podium (level II and III).
  * Only the courses below exist, and the podium is the only way to put an enchantment on mod gear: enchanting tables,
- * books and /enchant refuse it. Damage and protection enchantments are left out on purpose, because they would undo
- * the balance between the five final classes. Paid in euros plus vanilla XP levels (Minecraft XP is for gear; career XP is for your rank).
+ * books and /enchant refuse it. Vanilla Sharpness is left out: it adds the same few points to every swing, which favours fast
+ * weapons and skips beams and throws. {@link #DAMAGE} is a percentage of everything a weapon does instead, so every class
+ * gets the same out of it. Paid in euros plus vanilla XP levels (Minecraft XP is for gear; career XP is for your rank).
  */
 public final class Bijscholing {
     /** What the courses are called in the menu. */
@@ -40,8 +42,18 @@ public final class Bijscholing {
     /** Course levels a level II Lecture Hall can teach; level III goes up to the maximum. */
     private static final int LEVEL_2_CAP = 2;
 
+    /** Our own damage enchantment (data/hospimc/enchantment). The game does nothing with it; {@link #damageFactor} does. */
+    public static final ResourceKey<Enchantment> DAMAGE = ResourceKey.create(Registries.ENCHANTMENT, HospiMC.id("evidence_based"));
+    /** Extra damage per level of {@link #DAMAGE}. */
+    private static final float DAMAGE_PER_LEVEL = 0.10f;
+
     /** Prices are per enchantment level: level 3 costs 3 times as much as level 1. */
     public enum Course {
+        DAMAGE(Bijscholing.DAMAGE, 5, 2, 200, 5, "Proven to hurt in three randomised trials.",
+                "+" + Math.round(DAMAGE_PER_LEVEL * 100) + "% damage per level: hits, beams and throws"),
+        // Stops at III: a full class set then just beats full Protection IV diamond, and bosses still hurt
+        PROTECTION(Enchantments.PROTECTION, 3, 2, 200, 5, "Defensive medicine. Order every test, just in case.",
+                "4% less damage taken per level, on every piece"),
         UNBREAKING(Enchantments.UNBREAKING, 3, 2, 150, 5, "Lasts longer. So does the course."),
         MENDING(Enchantments.MENDING, 1, 3, 1500, 30, "XP orbs repair it. Self-care, but for equipment."),
         RESPIRATION(Enchantments.RESPIRATION, 3, 2, 150, 5, "Breathe longer under water. Pneumologie hates this trick."),
@@ -57,14 +69,21 @@ public final class Bijscholing {
         private final int euros;
         private final int xpLevels;
         public final String joke;
+        /** What it does, for courses that need explaining; null for the well-known ones. */
+        public final String effect;
 
         Course(ResourceKey<Enchantment> key, int maxLevel, int hallLevel, int euros, int xpLevels, String joke) {
+            this(key, maxLevel, hallLevel, euros, xpLevels, joke, null);
+        }
+
+        Course(ResourceKey<Enchantment> key, int maxLevel, int hallLevel, int euros, int xpLevels, String joke, String effect) {
             this.key = key;
             this.maxLevel = maxLevel;
             this.hallLevel = hallLevel;
             this.euros = euros;
             this.xpLevels = xpLevels;
             this.joke = joke;
+            this.effect = effect;
         }
 
         public int euros(int level) { return euros * level; }
@@ -83,7 +102,8 @@ public final class Bijscholing {
                 case UNBREAKING, MENDING -> stack.isDamageableItem();
                 case RESPIRATION, AQUA_AFFINITY -> slot == EquipmentSlot.HEAD;
                 case FEATHER_FALLING, DEPTH_STRIDER -> slot == EquipmentSlot.FEET;
-                case LOOTING -> ModItems.gearType(stack.getItem()) == ModItems.GearType.WEAPON;
+                case PROTECTION -> slot != null;
+                case DAMAGE, LOOTING -> ModItems.gearType(stack.getItem()) == ModItems.GearType.WEAPON;
             };
         }
     }
@@ -93,7 +113,15 @@ public final class Bijscholing {
     public static void init() {
         // The enchanting table shows nothing for mod gear; the event also refuses books on an anvil and /enchant.
         DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(Bijscholing::fromMod, (builder, item) -> builder.set(DataComponents.ENCHANTABLE, null)));
-        EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) -> fromMod(target.getItem()) ? TriState.FALSE : TriState.DEFAULT);
+        EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) ->
+                fromMod(target.getItem()) || enchantment.is(DAMAGE) ? TriState.FALSE : TriState.DEFAULT);
+    }
+
+    /** What the damage course does to everything this weapon deals: 1 without it, 1.5 at level V. */
+    public static float damageFactor(Level level, ItemStack weapon) {
+        if (weapon.isEmpty() || !fromMod(weapon.getItem()) || !weapon.isEnchanted()) return 1f;
+        return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(DAMAGE)
+                .map(e -> 1f + DAMAGE_PER_LEVEL * EnchantmentHelper.getItemEnchantmentLevel(e, weapon)).orElse(1f);
     }
 
     public static boolean fromMod(Item item) {

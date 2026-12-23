@@ -108,7 +108,7 @@ public abstract class MedicalWeapon extends Item {
             }
             boolean sneaking = sp.isShiftKeyDown();
             boolean ranged = ClassKit.ranged(stack);
-            if (ability(sl, sp, stack)) {
+            if (ClassKit.with(nl.hospimc.world.Bijscholing.damageFactor(sl, stack), () -> ability(sl, sp, stack))) {
                 int cd = cooldownTicks(sp, stack, sneaking);
                 if (cd > 0) startCooldown(sp, stack, cd);
                 // Switching stance is free. Melee hits wear it too, through the WEAPON component.
