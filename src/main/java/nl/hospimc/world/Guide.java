@@ -109,7 +109,7 @@ public final class Guide {
             new String[]{"Doors", "**Entrance**, **SPOED** and **Hospital Doors**: place two side by side. Inside a hospital they only open for its staff."},
             new String[]{"Doors (cont.)", "The entrance slides open when you walk up. Visitors who are inside can always leave through it."},
             new String[]{"Euros", "Zombies drop **Mutualiteit klevertjes**. Hand them, ores and call invoices in at the **Facturation department** for euros."},
-            new String[]{"Euros (cont.)", "Huisartsen get **+15%**, specialists **+25%** (ereloonsupplement).\nOres, emeralds and rotten flesh pay at most **€100 a day**. Klevertjes and calls: no limit."},
+            new String[]{"Euros (cont.)", "Huisartsen get **+15%**, specialists **+25%** (ereloonsupplement).\nOres, emeralds, rotten flesh and old weapons (up to Rare) pay at most **€100 a day**. Klevertjes and calls: no limit."},
             new String[]{"Shops", "**Pharmacy**: coffee, badges, scissors, medication, the Eastpak.\n**Facturation**: buy XP items with euros (limited per day). RIZIV Numbers are never sold."},
             new String[]{"Bijscholing", "Lecture Hall **II+**: right-click the podium, pick your mod gear and a course. Costs euros + Minecraft XP levels. The only way to enchant mod gear."},
             new String[]{"Calls", "Craft a **Spoedbord**, place it in your hospital, right-click it.\n1. Pick a call; colleagues within 16 blocks come."},
