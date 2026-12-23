@@ -91,8 +91,8 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
 |---|---|---|---|---|---|---|
-| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 35 | 2 | 0 | — |
-| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 55 | 4 | 2 | fast |
+| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 50 | 2 | 0 | — |
+| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 65 | 4 | 2 | fast |
 | Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 70 | 5 | 4 | hard to knock back |
 | ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
 | Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
@@ -104,8 +104,8 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam | Challenger | Your DPS | Your HP / armor | Kill time pure → real | Damage you take |
 |---|---|---|---|---|---|
-| Student | Aspirant, Exam Pencil, Hoodie + Jeans | 4 | 20 / 5 | 9 s → ~20 s | ~1.6 per hit, about 16 of 20 HP |
-| Stagiair | Student, Tongue Depressor, Scrubs | 7.8 | 22 / 12 | 7 s → ~15 s | ~2.1 per hit, about 16 of 22 HP |
+| Student | Aspirant, Exam Pencil, Hoodie + Jeans | 4 | 20 / 5 | 13 s → ~30 s | ~1.6 per hit; with a full food bar you can still just about trade hits |
+| Stagiair | Student, Tongue Depressor, Scrubs | 7.8 | 22 / 12 | 8 s → ~22 s | ~2.1 per hit; standing still and trading hits usually loses |
 | Co-assistent | Stagiair, Stethoscope, White Coat set | 9 | 24 / 14 | 9 s → ~18 s | ~2.2 per hit, about 20 of 24 HP |
 | Tier 4 | Co-assistent, Syringe (+ self-heal 4 ♥/10 s), White Coat set | 12 | 26 / 14 | 12 s → ~22 s | ~3.1 per hit; ~15–20 of 26 HP after heals, plus the residents |
 | Tier 5 | Tier 4 class, Suture Needle (+ stitch), Reinforced Coat | 13.6 | 28 / 15 | 17 s → ~30 s | ~2.8 per hit plus wither; you need your heals, bandages or coffee |
