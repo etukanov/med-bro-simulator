@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/spear_in_hand",
+  "textures": {
+    "layer0": "hospimc:item/wondhaak_in_hand"
+  }
+}

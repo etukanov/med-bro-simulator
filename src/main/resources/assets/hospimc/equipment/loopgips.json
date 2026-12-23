@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hospimc:loopgips"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hospimc:loopgips"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hospimc:loopgips"
+      }
+    ]
+  }
+}

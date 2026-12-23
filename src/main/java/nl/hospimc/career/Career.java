@@ -282,10 +282,10 @@ public final class Career {
             case STUDENT -> List.of(ModItems.REFLEX_HAMMER, ModItems.TONGUE_DEPRESSOR);
             case STAGIAIR -> List.of(ModItems.STETHOSCOPE);
             case CO_ASSISTENT -> List.of(ModItems.SYRINGE);
-            case ASO -> List.of(ModItems.SUTURE_NEEDLE);
-            case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF);
-            case ANIOS -> List.of(ModItems.PAGER);
-            case SPECIALIST_INTERNE -> List.of(ModItems.GLUCOMETER, ModItems.DEFIBRILLATOR, ModItems.ENDOSCOPE);
+            case ASO -> List.of(ModItems.SUTURE_NEEDLE, ModItems.OVERDRACHTSLIJST, ModItems.WONDHAAK, ModItems.FIETSPOMP);
+            case HAIO -> List.of(ModItems.BLOOD_PRESSURE_CUFF, ModItems.OVERDRACHTSLIJST, ModItems.WONDHAAK, ModItems.FIETSPOMP);
+            case ANIOS -> List.of(ModItems.PAGER, ModItems.OVERDRACHTSLIJST, ModItems.WONDHAAK, ModItems.FIETSPOMP);
+            case SPECIALIST_INTERNE -> List.of(ModItems.GLUCOMETER, ModItems.DEFIBRILLATOR, ModItems.ENDOSCOPE, ModItems.DIALYSIS_FILTER);
             case SPECIALIST_ANESTHESIE -> List.of(ModItems.AMBU_BAG, ModItems.OXYGEN_TANK, ModItems.LARYNGOSCOPE, ModItems.NITROUS_TANK);
             case SPECIALIST_RADIOLOGIE -> List.of(ModItems.CONTRAST_INJECTOR, ModItems.XRAY_GUN, ModItems.ULTRASOUND_PROBE, ModItems.PACS_MOUSE);
             case SPECIALIST_HEELKUNDE -> List.of(ModItems.SKIN_STAPLER, ModItems.SCALPEL, ModItems.BONE_SAW, ModItems.CAUTERY_PEN);
@@ -317,12 +317,16 @@ public final class Career {
     }
 
     private record Recipe(java.util.function.Supplier<Item> item, String text) {}
-    /** Recipes of the second wave of tier-5 weapons (Rare: 1 diamond, Epic: 2 diamonds + a Patient File). */
+    /** Recipes of the tier 4 Epics and the second wave of tier-5 weapons (Rare: 1 diamond, Epic: 2 diamonds + a Patient File). */
     private static final List<Recipe> NEW_RECIPES = List.of(
+            new Recipe(() -> ModItems.OVERDRACHTSLIJST, "3 Paper + Book + Sterile Steel + 2 Diamonds + Patient File"),
+            new Recipe(() -> ModItems.WONDHAAK, "Surgical Kit + Sterile Steel + 2 Diamonds + Stick + Patient File"),
+            new Recipe(() -> ModItems.FIETSPOMP, "2 Iron Blocks + 2 Diamonds + Leather + Slime Ball + Patient File"),
             new Recipe(() -> ModItems.SKIN_STAPLER, "2 Sterile Steel + Diamond + Iron Ingot + Bandage"),
             new Recipe(() -> ModItems.CAUTERY_PEN, "Surgical Kit + Sterile Steel + 2 Diamonds + Blaze Powder + Patient File"),
             new Recipe(() -> ModItems.GLUCOMETER, "Circuit Board + Diamond + Sugar + Blood Sample"),
             new Recipe(() -> ModItems.ENDOSCOPE, "Circuit Board + 2 Sterile Steel + 2 Diamonds + String + Patient File"),
+            new Recipe(() -> ModItems.DIALYSIS_FILTER, "Circuit Board + Sterile Steel + 2 Diamonds + Glass Bottle + Charcoal + Patient File"),
             new Recipe(() -> ModItems.AMBU_BAG, "2 Medical Fabric + Diamond + Leather + Sterile Steel"),
             new Recipe(() -> ModItems.NITROUS_TANK, "2 Iron Blocks + Sterile Steel + 2 Diamonds + Gunpowder + Patient File"),
             new Recipe(() -> ModItems.CONTRAST_INJECTOR, "Sterile Steel + Diamond + Glass Bottle + Glowstone Dust"),
