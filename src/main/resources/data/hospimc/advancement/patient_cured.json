@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "hospimc:bandage"
+    },
+    "title": "Have You Tried Dafalgan?",
+    "description": "Cure a sick villager"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

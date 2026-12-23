@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:helper",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": "HR Would Like a Word",
+    "description": "Lose a hired helper on the job",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

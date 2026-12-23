@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "hospimc:scrub_top"
+    },
+    "title": "Multidisciplinary Meeting",
+    "description": "Finish a call that at least three colleagues showed up for"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

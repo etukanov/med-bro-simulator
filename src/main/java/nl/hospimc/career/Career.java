@@ -199,6 +199,7 @@ public final class Career {
         if (target.tier >= 5) removeItem(p, ModItems.TRAINING_POSITION, 1);
         p.sendSystemMessage(Component.literal("🔄 You retrained as " + target.fullName() + ".").withStyle(ChatFormatting.AQUA));
         applyPromotion(p, target);
+        nl.hospimc.world.Advancements.grant(p, "retrained");
         return true;
     }
 
@@ -268,6 +269,7 @@ public final class Career {
         nl.hospimc.world.Burnout.reset(p);
         nl.hospimc.world.Shop.reset(p);
         nl.hospimc.helper.Helpers.forget(p);
+        nl.hospimc.world.Advancements.reset(p);
         applyStats(p);
         Claims.rememberTier(p);
         Claims.rememberRank(p);

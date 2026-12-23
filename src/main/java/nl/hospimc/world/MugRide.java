@@ -215,6 +215,7 @@ public final class MugRide {
             float yaw = (float) Math.toDegrees(Math.atan2(x - call.zone().getX() - 0.5, call.zone().getZ() + 0.5 - z));
             p.teleportTo(level, x, at.getY(), z, Set.of(), yaw, 0, true);
             p.resetFallDistance();
+            Advancements.grant(p, "mug_ride");
             p.sendSystemMessage(Component.literal((w.ride == Ride.MUG ? "🚑 The MUG drops you off just outside the zone" : "🚁 The helicopter drops you off just outside the zone")
                     + (wet ? ", in the water. \"You can swim, right?\"" : ". \"This is as close as my insurance lets me go.\"")
                     + (p == caller && price > 0 ? " (-" + Wallet.format(price) + ")" : "") + " The way home is on foot.").withStyle(ChatFormatting.GREEN));

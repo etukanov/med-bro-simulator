@@ -1,0 +1,31 @@
+{
+  "parent": "hospimc:zwart",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "The Grand Rounds",
+    "description": "Finish all six Code Zwart calls",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "privekliniek": {
+      "trigger": "minecraft:impossible"
+    },
+    "brandwondencentrum": {
+      "trigger": "minecraft:impossible"
+    },
+    "psychiatrie": {
+      "trigger": "minecraft:impossible"
+    },
+    "hyperbare_geneeskunde": {
+      "trigger": "minecraft:impossible"
+    },
+    "farmalobby": {
+      "trigger": "minecraft:impossible"
+    },
+    "palliatieve_zorg": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

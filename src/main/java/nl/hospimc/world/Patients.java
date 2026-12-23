@@ -85,6 +85,7 @@ public final class Patients {
             }
             if (!sp.isCreative()) held.shrink(1);
             cure(v);
+            Advancements.grant(sp, "patient_cured");
             nl.hospimc.career.Career.give(sp, new ItemStack(ModItems.PATIENT_FILE, 2));
             sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 1.5, v.getZ(), 15, 0.4, 0.4, 0.4, 0);
             sl.playSound(null, v.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.NEUTRAL, 0.6f, 1.5f);

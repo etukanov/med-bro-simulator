@@ -90,7 +90,7 @@ final class ResetCommand {
         UUID id = t.getUUID();
         return ask(c, "reset " + name, ModItems.EXAM_PENCIL, "You sure you want to reset " + name + "?", List.of(
                 Component.literal("Now: " + Career.rank(t).displayName + ", " + Career.get(t).xp() + " XP, " + Wallet.format(Wallet.balance(t)) + "."),
-                Component.literal("Rank, XP, euros, kills, deaths, PhD, sub-specialties and burnout go back to zero. This can't be undone!").withStyle(ChatFormatting.RED),
+                Component.literal("Rank, XP, euros, kills, deaths, PhD, sub-specialties, burnout and advancements go back to zero. This can't be undone!").withStyle(ChatFormatting.RED),
                 Component.literal("Their items and their hospital stay.").withStyle(ChatFormatting.GREEN)),
                 "Back to med school", () -> resetPlayer(c.getSource(), id));
     }

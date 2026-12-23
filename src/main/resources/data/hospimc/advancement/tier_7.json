@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:tier_6",
+  "display": {
+    "icon": {
+      "id": "hospimc:klikpen"
+    },
+    "title": "This Meeting Could Have Been a Consult",
+    "description": "Become a Diensthoofd or Kringvoorzitter",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

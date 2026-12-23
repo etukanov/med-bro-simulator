@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "hospimc:exam_pencil"
+    },
+    "title": "Survived the Toelatingsexamen",
+    "description": "Become a Geneeskunde student"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

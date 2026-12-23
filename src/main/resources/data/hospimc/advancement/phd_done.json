@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:phd_started",
+  "display": {
+    "icon": {
+      "id": "hospimc:scrub_cap"
+    },
+    "title": "Trust Me, I'm a Doctor",
+    "description": "Defend your PhD. The free sandwiches were the real reward",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

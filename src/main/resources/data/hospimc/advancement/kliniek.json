@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:medicine_cabinet"
+    },
+    "title": "Now With a Second Toilet",
+    "description": "Work in a Kliniek",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
