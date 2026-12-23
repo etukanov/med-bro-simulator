@@ -49,28 +49,7 @@ public final class Weapons {
     // ── Geneeskunde-aspirant: still studying for the admission exam ──
     public static class ExamPencil extends MedicalWeapon {
         public ExamPencil(Properties props) {
-            super(props, fromTier(0), "anyone", "multiple choice, every 4th charged hit: A) double damage, B) Slowness II for 3s, C) +1 ♥ for you, or D) none of the above",
-                    "cram session: Speed I for 8s", 600);
-        }
-        @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
-            return Tricks.answer(p) == 'A' ? damage : 0;
-        }
-        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            if (!ClassKit.heavy(attacker)) return;
-            char answer = Tricks.answer(attacker);
-            Tricks.nextQuestion(attacker);
-            if (answer == 0) return;
-            String text = switch (answer) {
-                case 'A' -> "A) Double damage. Correct!";
-                case 'B' -> "B) Slowness. Partial credit.";
-                case 'C' -> "C) A snack break. +1 ♥";
-                default -> "D) None of the above. Obviously.";
-            };
-            if (answer == 'B') target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), attacker);
-            if (answer == 'C') attacker.heal(2f);
-            if (answer != 'D') level.sendParticles(answer == 'C' ? ParticleTypes.HEART : ParticleTypes.CRIT, target.getX(), target.getY() + 1, target.getZ(), 8, 0.3, 0.4, 0.3, 0.1);
-            level.playSound(null, target.blockPosition(), answer == 'D' ? SoundEvents.VILLAGER_NO : SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.5f, 1.4f);
-            attacker.sendOverlayMessage(Component.literal("✏ " + text).withStyle(answer == 'D' ? ChatFormatting.GRAY : ChatFormatting.YELLOW));
+            super(props, fromTier(0), "anyone", null, "cram session: speed I for 8s", 600);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 160, 0));
@@ -82,30 +61,19 @@ public final class Weapons {
     // ── Geneeskunde student: first clinical skills lab ──
     public static class ReflexHammer extends MedicalWeapon {
         public ReflexHammer(Properties props) {
-            super(props, fromTier(1), "Geneeskunde student or higher",
-                    "extra knockback; knee-jerk: a charged hit launches the target 6 blocks up, about 2 damage when it lands (every 3s per target)", null, 0);
+            super(props, fromTier(1), "Geneeskunde student or higher", "extra knockback, chance of slowness", null, 0);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            if (ClassKit.heavy(attacker) && Tricks.launch(level, target)) return;
             Vec3 d = target.position().subtract(attacker.position()).normalize();
             target.knockback(0.6, -d.x, -d.z, level.damageSources().playerAttack(attacker), 1f);
+            if (level.getRandom().nextFloat() < 0.3f) target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), attacker);
         }
     }
 
     // ── Stagiair: on the wards ──
     public static class Stethoscope extends MedicalWeapon {
         public Stethoscope(Properties props) {
-            super(props, fromTier(2), "Stagiair or higher", "auscultation: your first charged hit on a glowing enemy does +3 damage", "auscultate: players and hostile mobs within 20 blocks glow for 10s", 600);
-        }
-        @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
-            return Tricks.unheard(p, target) ? 3f : 0;
-        }
-        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            if (!ClassKit.heavy(attacker) || !Tricks.unheard(attacker, target)) return;
-            Tricks.heard(attacker, target);
-            level.sendParticles(ParticleTypes.ENCHANTED_HIT, target.getX(), target.getY() + 1, target.getZ(), 14, 0.3, 0.4, 0.3, 0.3);
-            level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1f, 1.2f);
-            attacker.sendOverlayMessage(Component.literal("🩺 Found the murmur! +3").withStyle(ChatFormatting.AQUA));
+            super(props, fromTier(2), "Stagiair or higher", null, "auscultate: players and hostile mobs within 20 blocks glow for 10s", 600);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             List<ServerPlayer> found = level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(20),
@@ -133,23 +101,10 @@ public final class Weapons {
     // ── Co-assistent: drawing blood and giving injections ──
     public static class Syringe extends MedicalWeapon {
         public Syringe(Properties props) {
-            super(props, fromTier(3), "Co-assistent or higher", "Poison I for 4s; overdose: the 5th charged hit in a row on the same target makes the poison burst (+3 damage)", "inject yourself (+4 ♥) or a teammate (+6 ♥)", 200);
-        }
-        private static final int DOSES = 5, WINDOW = 60;
-
-        @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
-            return Tricks.streak(p, this, target, WINDOW) == DOSES - 1 ? 3f : 0;
+            super(props, fromTier(3), "Co-assistent or higher", "poisons", "inject yourself (+4 ♥) or a teammate (+6 ♥)", 200);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            if (ClassKit.heavy(attacker) && Tricks.addHit(attacker, this, target, WINDOW) == DOSES) {
-                Tricks.resetStreak(attacker);
-                target.removeEffect(MobEffects.POISON);
-                level.sendParticles(ParticleTypes.ITEM_SLIME, target.getX(), target.getY() + 1, target.getZ(), 25, 0.4, 0.5, 0.4, 0.1);
-                level.playSound(null, target.blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.PLAYERS, 1f, 0.7f);
-                attacker.sendOverlayMessage(Component.literal("💉 Overdose! +3 (wrong decimal point)").withStyle(ChatFormatting.GREEN));
-                return;
-            }
-            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0), attacker);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1), attacker);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             p.heal(8f);
@@ -175,15 +130,13 @@ public final class Weapons {
     public static class SutureNeedle extends MedicalWeapon {
         public SutureNeedle(Properties props) {
             super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_RADIOLOGIE),
-                    "ASO or Specialist", "Slowness II and Weakness I for 2.5s",
-                    "stitch together: ties the enemy you look at (8 blocks) to the nearest other one for 5s: Slowness II for both, and 30% of what your needle does to one also hits the other. Sneak + right-click: stitch yourself, +6 ♥ and Absorption II for 20s", 400);
+                    "ASO or Specialist", "stitches the target up (slowness + weakness)", "stitch yourself: +6 ♥ and absorption", 400);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1), attacker);
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50, 0), attacker);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
-            if (!p.isShiftKeyDown()) return Tricks.tie(level, p);
             p.heal(12f);
             p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 400, 1));
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1, p.getZ(), 15, 0.4, 0.6, 0.4, 0);
@@ -359,25 +312,10 @@ public final class Weapons {
     public static class BloodPressureCuff extends MedicalWeapon {
         public BloodPressureCuff(Properties props) {
             super(props, EnumSet.of(Rank.HAIO, Rank.HUISARTS), "HAIO or Huisarts",
-                    "Slowness III for 2s; inflate: the 4th charged hit in a row on the same target squeezes (+2.5 damage, stuck for 1s)", "check your blood pressure: cures poison, bleeding and slowness", 300);
-        }
-        private static final int PUMPS = 4, WINDOW = 60;
-
-        @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
-            return Tricks.streak(p, this, target, WINDOW) == PUMPS - 1 ? 2.5f : 0;
+                    "constricts (strong slowness)", "check your blood pressure: cures poison, bleeding and slowness", 300);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            int pump = ClassKit.heavy(attacker) ? Tricks.addHit(attacker, this, target, WINDOW) : 1;
-            if (pump < PUMPS) {
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2), attacker);
-                level.playSound(null, target.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_UP, SoundSource.PLAYERS, 0.5f, 0.8f + pump * 0.2f);
-                return;
-            }
-            Tricks.resetStreak(attacker);
-            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 5), attacker);
-            level.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + 1, target.getZ(), 14, 0.3, 0.4, 0.3, 0.08);
-            level.playSound(null, target.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_OUT, SoundSource.PLAYERS, 1f, 0.7f);
-            attacker.sendOverlayMessage(Component.literal("🩸 220/130! \"Just relax your arm.\"").withStyle(ChatFormatting.RED));
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2), attacker);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             p.removeEffect(MobEffects.POISON);
@@ -415,28 +353,14 @@ public final class Weapons {
 
     // ── ANIOS ────────────────────────────────────────────────────────────
     public static class Pager extends MedicalWeapon {
-        private static final int WINDOW = 100;
-
         public Pager(Properties props) {
-            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", "conference call: every 4th charged hit it rings, and every other enemy within 4 blocks has to pick up (1 damage, Slowness II for 1.5s)",
-                    "night shift: Speed II and Haste II for 15s, and it rings every 2nd charged hit; then 10s of burnout", 1200);
-        }
-        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            if (!ClassKit.heavy(attacker) || Tricks.addHit(attacker, this, null, WINDOW) < (Tricks.onNightShift(attacker) ? 2 : 4)) return;
-            Tricks.resetStreak(attacker);
-            level.playSound(null, target.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 1.8f);
-            level.sendParticles(ParticleTypes.NOTE, target.getX(), target.getY() + target.getBbHeight() + 0.3, target.getZ(), 5, 0.4, 0.2, 0.4, 0.5);
-            for (LivingEntity e : enemiesNear(level, attacker, 8)) {
-                if (e == target || e.distanceToSqr(target) > 16 || !Tricks.hostile(attacker, e)) continue;
-                ClassKit.bonusDamage(level, attacker, e, 1f);
-                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1), attacker);
-                level.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY() + e.getBbHeight() + 0.3, e.getZ(), 3, 0.3, 0.2, 0.3, 0.5);
-            }
+            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", null,
+                    "night shift: 15s speed II, strength I and haste II, then 10s burnout", 1200);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 300, 1));
+            p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 300, 0));
             p.addEffect(new MobEffectInstance(MobEffects.HASTE, 300, 1));
-            Tricks.startNightShift(p, 300);
             Burnout.schedule(p, 300);
             level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 2f);
             p.sendOverlayMessage(Component.literal("📞 DECT rings — night shift! (Belgian hospitals don't do pagers.)").withStyle(ChatFormatting.LIGHT_PURPLE));
@@ -446,35 +370,8 @@ public final class Weapons {
 
     // ── Geneeskunde student: the cheap early-game stick ──
     public static class TongueDepressor extends MedicalWeapon {
-        private static final int WINDOW = 30;
-
         public TongueDepressor(Properties props) {
-            super(props, fromTier(1), "Geneeskunde student or higher", "say aah: each charged hit in a row on the same target does +0.5 damage (up to +1)",
-                    "gag reflex: the enemy you look at (4 blocks) drops its attack and its melee hits do nothing for 1.5s (players: Weakness I for 1.5s)", 240);
-        }
-        @Override protected float trickDamage(ServerPlayer p, LivingEntity target, float damage) {
-            return Math.min(2, Tricks.streak(p, this, target, WINDOW)) * 0.5f;
-        }
-        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            if (!ClassKit.heavy(attacker)) return;
-            int jabs = Tricks.addHit(attacker, this, target, WINDOW);
-            if (jabs == 3) attacker.sendOverlayMessage(Component.literal("👅 \"Aaaaaaah\"").withStyle(ChatFormatting.YELLOW));
-        }
-        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
-            LivingEntity t = lookTarget(p, 4);
-            if (t == null) {
-                p.sendOverlayMessage(Component.literal("Nobody to say \"aah\" in front of you.").withStyle(ChatFormatting.GRAY));
-                return false;
-            }
-            t.stopUsingItem();
-            if (t instanceof net.minecraft.world.entity.Mob m) m.setTarget(null);
-            if (t instanceof net.minecraft.world.entity.monster.Creeper c) c.setSwellDir(-1);
-            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30, t instanceof Player ? 0 : 4), p);
-            level.sendParticles(ParticleTypes.SNEEZE, t.getX(), t.getEyeY(), t.getZ(), 12, 0.2, 0.1, 0.2, 0.05);
-            level.playSound(null, t.blockPosition(), SoundEvents.LLAMA_SPIT, SoundSource.PLAYERS, 1f, 0.7f);
-            p.sendOverlayMessage(Component.literal("👅 Gag reflex: present.").withStyle(ChatFormatting.GREEN));
-            if (t instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("👅 *gag* That went a bit too far back.").withStyle(ChatFormatting.DARK_PURPLE));
-            return true;
+            super(props, fromTier(1), "Geneeskunde student or higher", "say aah: fast jabs", null, 0);
         }
     }
 

@@ -28,7 +28,6 @@ STEPS = [
 ]),
 ("GEAR", "Weapon and coat", [
     ("3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."),
-    ("3. Weapon tricks", "Every early weapon has a trick. The **Pencil**: every 4th hit is multiple choice.\n\nThe tooltip explains yours. Only **full swings** count, so don't spam."),
     ("3. Get dressed", "Dress for your rank:\n**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair**: White Coat\n**Tier 4**: Reinforced Coat\n\nWorn out? Fix it on an **anvil**. The tooltip says with what."),
     ("3. White Coat", "You need one to become **Co-assistent**, so make it early:\n\n6 White Wool around a **Textbook**, with an **ECTS** below it.\n\nYou keep it after the exam."),
 ]),
