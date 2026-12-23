@@ -56,7 +56,7 @@ STEPS = [
 ]),
 ("GROW", "Grow it", [
     ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."),
-    ("9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: enchant your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[TIERS|Next tiers]]"),
+    ("9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[TIERS|Next tiers]]"),
 ]),
 ("BIG", "The big calls", [
     ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
@@ -97,7 +97,7 @@ LOOKUP = [
 ]),
 ("CLASSES", "The five classes", [
     ("Chirurg", "**Melee damage.** Jump crits and stacking bleeding.\n\n**Full set**: +6 hearts, Strength, Haste, every hit bleeds.\n\n**Ultimate**: Amputation Saw."),
-    ("Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +2 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimate**: Propofol Pump."),
+    ("Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +4 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimate**: Propofol Pump."),
     ("Internist", "**Sustain.** Every hit heals you. Heals the team too.\n\n**Full set**: +3 hearts, Resistance, immune to poison, bleeding, infection.\n\n**Ultimate**: Transfusion Bag."),
     ("Radioloog", "**Ranged.** Beams pierce. Sneak + right-click: see through walls.\n\n**Full set**: +6 hearts, Resistance, Speed, Night Vision, stronger beams.\n\n**Ultimate**: MRI Magnet."),
     ("Huisarts", "**All-rounder.** Sneak + right-click: melee or ranged.\n\n**Full set**: +8 hearts, Resistance, Strength, Speed II, no fall damage.\n\n**Ultimate**: Prescription Pen."),

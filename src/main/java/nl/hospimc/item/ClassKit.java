@@ -52,6 +52,11 @@ public final class ClassKit {
     private static final Map<UUID, Long> SCAN_READY = new HashMap<>();
     private static final ThreadLocal<Boolean> BONUS_HIT = ThreadLocal.withInitial(() -> false);
 
+    /** Damage factor of the weapon whose ability or throw is being handled right now; null during a plain swing. */
+    private static final ThreadLocal<Float> FACTOR = new ThreadLocal<>();
+    /** On a thrown weapon: the damage factor it had when it left the hand. */
+    private static final String FACTOR_TAG = "hospimc_factor";
+
     public static final String DART_TAG = "hospimc_dart";
     /** Which weapon threw the dart, for its onDartHit: the item shown in flight can be a pill or a cup of coffee. */
     private static final String DART_WEAPON_TAG = "hospimc_dart_weapon";
@@ -74,7 +79,7 @@ public final class ClassKit {
             proj.removeTag(tag);
             if (!(source.getEntity() instanceof ServerPlayer shooter) || !mayHurt(shooter, victim)) return false;
             float dmg = Float.parseFloat(tag.substring(DART_TAG.length() + 1));
-            bonusDamage(sl, shooter, victim, dmg);
+            with(thrownFactor(proj), () -> { bonusDamage(sl, shooter, victim, dmg); return true; });
             String by = proj.entityTags().stream().filter(t -> t.startsWith(DART_WEAPON_TAG + ":")).findFirst().orElse(null);
             if (by != null && net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.hospimc.HospiMC.id(by.substring(DART_WEAPON_TAG.length() + 1)))
                     instanceof MedicalWeapon w) w.onDartHit(sl, shooter, victim);
@@ -90,6 +95,37 @@ public final class ClassKit {
     public static boolean mayHurt(ServerPlayer p, LivingEntity target) {
         if (target == p || target.isAlliedTo(p)) return false;
         return !(target instanceof Player) || Config.get().pvpEnabled;
+    }
+
+    // ── The Lecture Hall's damage course (Bijscholing) ──────────────────
+    /** Runs a weapon's ability or the impact of its throw; what it deals counts for that weapon, whatever the player holds by then. */
+    public static boolean with(float factor, java.util.function.BooleanSupplier action) {
+        Float before = FACTOR.get();
+        FACTOR.set(factor);
+        try {
+            return action.getAsBoolean();
+        } finally {
+            if (before == null) FACTOR.remove(); else FACTOR.set(before);
+        }
+    }
+
+    /** Remembers the weapon's damage course on what it throws. */
+    static void markThrown(ServerLevel level, Entity projectile, ItemStack weapon) {
+        float f = nl.hospimc.world.Bijscholing.damageFactor(level, weapon);
+        if (f != 1f) projectile.addTag(FACTOR_TAG + ":" + f);
+    }
+
+    public static float thrownFactor(Entity projectile) {
+        return projectile.entityTags().stream().filter(t -> t.startsWith(FACTOR_TAG + ":")).findFirst()
+                .map(t -> Float.parseFloat(t.substring(FACTOR_TAG.length() + 1))).orElse(1f);
+    }
+
+    /** What the damage course does to this hit: the weapon being used or thrown, otherwise the one swung. */
+    public static float courseFactor(ServerLevel level, net.minecraft.world.damagesource.DamageSource source) {
+        if (!(source.getEntity() instanceof ServerPlayer p)) return 1f;
+        Float f = FACTOR.get();
+        if (f != null) return f;
+        return source.getDirectEntity() == p ? nl.hospimc.world.Bijscholing.damageFactor(level, p.getMainHandItem()) : 1f;
     }
 
     /** Extra damage on top of a hit, attributed to the player, ignoring the hurt cooldown once. */
@@ -223,6 +259,7 @@ public final class ClassKit {
         Snowball dart = new Snowball(level, p, look.copyWithCount(1));
         dart.addTag(DART_TAG + ":" + damage);
         dart.addTag(DART_WEAPON_TAG + ":" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(weapon.getItem()).getPath());
+        markThrown(level, dart, weapon);
         dart.shootFromRotation(p, p.getXRot(), p.getYRot(), 0f, speed, 0.5f);
         level.addFreshEntity(dart);
         level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.6f, 1.8f);

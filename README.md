@@ -207,15 +207,15 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Diathermy Pen | Chirurg | Epic | 6.5 | 1.6 | 10.4 | sets the target on fire 3s; precision cut +4 | cauterise yourself: stops bleeding and infection, +2 ♥ (15s) |
 | Amputation Saw | Chirurg | Legendary | 13 | 1.0 | 13.0 | stacking Bleeding (up to III); precision cut +8; disables shields 5s | — |
 | Glucometer | Internist | Rare | 6 | 1.6 | 9.6 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
-| Defibrillator | Internist | Epic | 6 | 1.6 | 9.6 | life-steal 2 HP | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
-| Gastroscope | Internist | Epic | 6.5 | 1.4 | 9.1 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
-| Dialysis Filter | Internist | Epic | 6 | 1.6 | 9.6 | life-steal 2 HP | dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage + drain 4 HP (20s). Bosses keep their own Resistance |
+| Defibrillator | Internist | Epic | 7 | 1.6 | 11.2 | life-steal 2 HP | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
+| Gastroscope | Internist | Epic | 7.5 | 1.4 | 10.5 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
+| Dialysis Filter | Internist | Epic | 7 | 1.6 | 11.2 | life-steal 2 HP | dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage + drain 4 HP (20s). Bosses keep their own Resistance |
 | Transfusion Bag | Internist | Legendary | 7 | 1.6 | 11.2 | life-steal 3 HP | transfusion: drain 4 HP from every enemy within 6 blocks; team Regeneration II + Strength I 8s (20s) |
 | Ambu Bag | Anesthesist | Rare | 8 | 1.2 | 9.6 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
 | Oxygen Tank | Anesthesist | Epic | 11.5 | 1.1 | 12.7 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
 | Laryngoscope | Anesthesist | Epic | 9.5 | 1.4 | 13.3 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
 | Laughing Gas Cylinder | Anesthesist | Epic | 10.5 | 1.2 | 12.6 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
-| Propofol Pump | Anesthesist | Legendary | 11 | 1.1 | 12.1 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
+| Propofol Pump | Anesthesist | Legendary | 12 | 1.1 | 13.2 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
 | Contrast Injector | Radioloog | Rare | 4 | 1.6 | 6.4 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
 | Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 7 damage (1s) → **7 ranged DPS** |
 | Ultrasound Probe | Radioloog | Epic | 4 | 1.6 | 6.4 | — | ultrasound wave: every enemy in a cone within 7 blocks, 5 damage + Slowness I 2s (1s) → **5 DPS to each** |
@@ -238,7 +238,7 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 | Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 1.6 | 8 | +3 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 8 damage + 1 HP lifesteal (0.75s) |
 | Amputation Saw | Chirurg | Surgical Kit, Bone Block | 13 | 1.0 | 13 | **stacking** bleeding (up to III), **precision cut** +8, disables shields 5s |
 | MRI Magnet | Radioloog | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (15 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
-| Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 11 | 1.1 | 12.1 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
+| Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 12 | 1.1 | 13.2 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
 | Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 7 | 1.6 | 11.2 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, drain 4 HP from every enemy within 6 blocks into you; you and teammates get Regeneration II + Strength I for 8s |
 
 ## Class balance overview
@@ -257,7 +257,7 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
 | 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
 | 5 | Internist (sustain) | 7–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
-| 5 | Anesthesist (bruiser, control) | 7–13 + slow/weaken | Anesthesia set (+2 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
+| 5 | Anesthesist (bruiser, control) | 7–13 + slow/weaken | Anesthesia set (+4 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | lower damage, short range |
 | 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
 | 5 | Huisarts (all-rounder) | 6–10 melee or 4–8 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
@@ -282,6 +282,12 @@ prescriptions did nothing in PvP), and coffee and contrast now give their fire a
 gives Strength I instead of II, Huisarts throws share one recharge, a prescription slows players for 3s instead of 8s,
 Doctor's Bag 8.5 → 10 and Coffee Thermos 7.5 → 9 melee damage. The Anesthesist's Epic weapons (Oxygen Tank, Laryngoscope,
 Laughing Gas Cylinder) hit for 3 more damage, because without the Propofol Pump they lost nearly every simulated duel.
+
+**After 1.5.0**: the Lecture Hall teaches damage and Protection (see Bijscholing), so a fully trained Legendary weapon and class
+set beat a diamond sword with Sharpness V and full Protection IV diamond. The damage course is a percentage of everything the
+weapon deals (hits, precision cuts, beams, throws), so it favours no class. The Internist's Epic weapons hit for 1 more, the
+Propofol Pump goes from 11 to 12 and the Anesthesia set from +2 to +4 hearts, because the Anesthesist lost most simulated duels.
+The six Code Zwart bosses have 50% more health, so they still take a while with trained gear.
 
 ## Crafting tree
 
@@ -644,7 +650,7 @@ with modifiers; and Oranje calls; at **level III** also Rood and Code Zwart (you
 **Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
 structure of its kind. Code Zwart patients have ×4.5 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
-knockback resistance; mini-bosses have 450–700 health, armor toughness and Resistance I. The zone is 64 blocks
+knockback resistance; mini-bosses have 675–1050 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
 around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
 In the Nether and the End you also have to get the loot back through a portal before you can extract.
@@ -831,7 +837,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | Operating Room | Regeneration II + Resistance in the base | Regeneration III |
 | Facturation department | 12 purchases per day | 16 purchases per day |
 | Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
-| Lecture Hall | Bijscholing: enchant mod gear, up to level II | every Bijscholing at full level, plus Mending and Looting |
+| Lecture Hall | Bijscholing: enchant mod gear (damage, Protection and more), up to level II | every Bijscholing at full level, plus Mending and Looting |
 | Helipad | 2 Supply Crates a day (each 10% Rare) | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 | PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
@@ -877,6 +883,8 @@ inventory), then a course. Each click adds one enchantment level, paid with euro
 
 | Course | For | Lecture Hall II / III | Price per level (× the new level) |
 |---|---|---|---|
+| Evidence-Based Damage: +10% damage per level (hits, beams, throws) | weapons | II / V | €200 + 5 levels |
+| Protection: 4% less damage per level, per piece | armor | II / III | €200 + 5 levels |
 | Unbreaking | gear that can break | II / III | €150 + 5 levels |
 | Mending | gear that can break | — / I | €1.500 + 30 levels |
 | Respiration | helmets | II / III | €150 + 5 levels |
@@ -885,8 +893,8 @@ inventory), then a course. Each click adds one enchantment level, paid with euro
 | Depth Strider | boots | II / III | €150 + 5 levels |
 | Looting | weapons | — / III | €400 + 10 levels |
 
-This is the only way to enchant mod gear: enchanting tables, books on an anvil and `/enchant` refuse it. Sharpness,
-Protection, Fire Aspect, Knockback and Thorns don't exist here, to keep the classes balanced. Legendary gear never breaks,
+This is the only way to enchant mod gear: enchanting tables, books on an anvil and `/enchant` refuse it. Sharpness
+(a fixed bonus, which favours fast weapons), Protection IV, Fire Aspect, Knockback and Thorns don't exist here, to keep the classes balanced. Legendary gear never breaks,
 so it has no use for Unbreaking or Mending. Vanilla gear enchants as usual.
 
 ### Euros, klevertjes and the ereloonsupplement
@@ -1035,7 +1043,7 @@ piece on, it pops back into their inventory.
 | Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | damage: +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
 | Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | tank: +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | thief: +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
-| Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +2 hearts, Resistance I; immune to slowness and weakness |
+| Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | bruiser: +4 hearts, Resistance I; immune to slowness and weakness |
 | Radioloog | Lead Glasses, Lead Apron, Lead Skirt, Darkroom Slippers | diamond | Diamonds + Iron Blocks | ranged: +6 hearts, Resistance I, Night Vision, Speed I, X-ray beams +1 damage |
 | Anyone | Surgical Cap, Gown, Drapes, Clogs | about iron | Cyan Wool (+ Bandage / Pill Strip / Leather) | — |
 

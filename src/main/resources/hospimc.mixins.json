@@ -11,7 +11,8 @@
     "LivingEntityMixin",
     "MobMixin",
     "ServerGamePacketListenerImplMixin",
-    "PlayerMixin"
+    "PlayerMixin",
+    "RangedAttributeAccessor"
   ],
   "client": [
     "client.AbstractContainerScreenMixin",
