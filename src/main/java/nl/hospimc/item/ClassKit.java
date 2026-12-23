@@ -57,6 +57,7 @@ public final class ClassKit {
     private static final String DART_WEAPON_TAG = "hospimc_dart_weapon";
 
     public static void init() {
+        Tricks.init();
         AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
             if (!level.isClientSide()) LAST_CHARGE.put(player.getUUID(), player.getAttackStrengthScale(0.5f));
             return InteractionResult.PASS;
@@ -84,7 +85,7 @@ public final class ClassKit {
     }
 
     /** Server stopped: forget everything that belonged to that world. */
-    public static void clear() { LAST_CHARGE.clear(); SCAN_READY.clear(); }
+    public static void clear() { LAST_CHARGE.clear(); SCAN_READY.clear(); Tricks.clear(); }
 
     /** PvP toggle and teams: may this player hurt that entity? */
     public static boolean mayHurt(ServerPlayer p, LivingEntity target) {
