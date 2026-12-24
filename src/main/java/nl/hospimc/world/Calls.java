@@ -147,7 +147,11 @@ public final class Calls {
         EXAM_WEEK("Boron & Boulpaep Exam Week", "Patients drop textbooks. The mini-boss throws them.", 20),
         RIZIV_AUDIT("RIZIV Audit", "An inspector checks every invoice: worth more, but the mini-boss is extra tough.", 60),
         HYPOCHONDRIAC_CONVENTION("Hypochondriac Convention", "Swarms of patients with nothing wrong (and head lice). More of them, but weaker.", 20),
-        LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers everywhere on your way home. Great bonus, if you get there.", 75);
+        LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers everywhere on your way home. Great bonus, if you get there.", 75),
+        /** Only during the {@link Kerstwacht}, never picked at random. */
+        CHIMNEY("Man Stuck in a Chimney", "He went in head first with a sack and a BMI of 41. The fire brigade says it's medical.", 50);
+
+        private static final List<Modifier> RANDOM = java.util.Arrays.stream(values()).filter(m -> m != NONE && m != CHIMNEY).toList();
 
         public final String displayName, description;
         public final int rewardPct;
@@ -280,6 +284,8 @@ public final class Calls {
         long offlineSince = -1;
         long nextChaser;
         ServerBossEvent bossBar;
+        /** Only on the Christmas call, until he's out. */
+        Chimney chimney;
         /** The building of a Longziekten call; null for every other call. */
         Bouwwerf site;
 
@@ -333,6 +339,7 @@ public final class Calls {
 
     public static void clear() {
         for (Active a : CALLS.values()) removeBars(a);
+        Chimney.clear();
         CALLS.clear();
         OFFERS.clear();
         OFFER_DAY.clear();
@@ -383,10 +390,12 @@ public final class Calls {
                 int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
                 t = Math.min(t, max + 1);   // the teaser shows what the next Emergency level would unlock
                 Triage triage = Triage.values()[t];
-                Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.values()[1 + r.nextInt(Modifier.values().length - 1)];
+                Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
                 List<Boss> bosses = BOSSES.get(triage);
                 list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
             }
+            // Takes the place of the last one, in the hardest colour somebody here can take.
+            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(OFFER_COUNT - 1, Kerstwacht.offer(Triage.values()[top], r.nextInt(8)));
             if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
                 List<Dungeon> dungeons = new ArrayList<>(List.of(Dungeon.values()));
                 for (int i = 0; i < (uz ? UZ_DUNGEONS : 1); i++) {
@@ -435,9 +444,9 @@ public final class Calls {
         return best;
     }
 
-    /** Calls with a modifier, or Oranje and Rood: they need a Spoedarts. */
+    /** Calls with a modifier, or Oranje and Rood: they need a Spoedarts. The Christmas call doesn't: nobody else picked up the phone. */
     public static boolean isSpecialised(Offer o) {
-        return o.dungeon != null || o.modifier != Modifier.NONE || o.triage.ordinal() > MAX_BASIC.ordinal();
+        return o.dungeon != null || o.modifier != Modifier.NONE && o.modifier != Modifier.CHIMNEY || o.triage.ordinal() > MAX_BASIC.ordinal();
     }
 
     /** The Spoedarts moves in at Emergency Department level II: calls with modifiers, and Oranje. */
@@ -774,6 +783,7 @@ public final class Calls {
         if (t == Triage.ZWART) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, 4), 1);
         if (t.ordinal() >= Triage.GEEL.ordinal() && r.nextFloat() < 0.15f) pop(level, boss, ModItems.ORGAANKOELBOX, 1);
         if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) pop(level, boss, ModItems.MUG_RUGZAK, 1);
+        if (a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.loot(level, boss);
         if (a.offer.dungeon != null) {
             // The best loot in the game: ultimate weapons (each still only usable by its own class) and key items.
             List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.PRESCRIPTION_PEN, ModItems.PROPOFOL_PUMP, ModItems.TRANSFUSION_BAG);
@@ -820,6 +830,7 @@ public final class Calls {
     // ───────────────────────────── tick ─────────────────────────────
 
     public static void tick(MinecraftServer s) {
+        Chimney.tickStray();
         if (CALLS.isEmpty() || s.getTickCount() % 20 != 0) return;
         for (Active a : List.copyOf(CALLS.values())) {
             ServerLevel level = s.getLevel(a.dim);
@@ -858,6 +869,10 @@ public final class Calls {
         }
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
+        if (a.offer.modifier == Modifier.CHIMNEY && (a.stage == Stage.TRAVEL || a.stage == Stage.FIGHT) && level.isPositionEntityTicking(a.zone)) {
+            if (a.chimney == null) a.chimney = new Chimney(level, a.zone);
+            a.chimney.tick(inZone);
+        }
         if (a.stage != Stage.EXTRACT) for (ServerPlayer p : inZone) if (a.showedUp.add(p.getUUID())) Burnout.onCallStarted(p);
         int before = a.killsNeeded();
         a.updateTeam(inZone, now);
@@ -979,6 +994,7 @@ public final class Calls {
         mob.addTag(OF_TAG + a.hospital);
         mob.setPersistenceRequired();
         mob.setTarget(target);
+        if (Kerstwacht.isActive() || a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.giveHat(mob);
         xray(mob, a);
     }
 
@@ -1133,6 +1149,11 @@ public final class Calls {
         BlockPos seat = a.site == null ? null : a.site.leaveSeat();
         if (seat != null) pos = seat;
         if (pos == null) pos = near.blockPosition();
+        if (a.chimney != null) {   // that's where he has been all along
+            pos = a.zone;
+            a.chimney.burst();
+            a.chimney = null;
+        }
         long team = partyOnline(a).stream().filter(p -> inZone(p, a) && Claims.isMember(p, a.hospital)).count();
         double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (1 + 0.25 * Math.max(0, team - 1));
         Mob boss = Spawning.spawn(level, spec.type.get(), pos, spec.name, hp, TAG);
@@ -1194,18 +1215,22 @@ public final class Calls {
         if ((spec.power & 1) != 0 && !a.bossEnraged && boss.getHealth() < boss.getMaxHealth() / 2) {
             a.bossEnraged = true;
             boss.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 60, 0));
+            boolean elves = a.offer.modifier == Modifier.CHIMNEY;
             for (int i = 0; i < 2 + a.offer.triage.ordinal() / 2; i++) {
                 BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, boss.blockPosition(), 2, 5) : spotNear(level, boss.blockPosition(), 2, 5);
                 if (pos == null) continue;
-                Mob intern = Spawning.spawn(level, EntityTypes.ZOMBIE, pos, "Overworked Intern", 16 * a.offer.triage.hpMult, TAG);
+                Mob intern = Spawning.spawn(level, EntityTypes.ZOMBIE, pos, elves ? "Overworked Elf" : "Overworked Intern", 16 * a.offer.triage.hpMult, TAG);
                 if (intern == null) continue;
                 if (intern instanceof Zombie z) z.setBaby(false);
-                intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(ModItems.WHITE_COAT));
+                if (elves) {
+                    scale(intern, Attributes.SCALE, 0.65);
+                    intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(ModItems.KERSTMUTS));
+                } else intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(ModItems.WHITE_COAT));
                 intern.addTag(OF_TAG + a.hospital);
                 if (boss.getTarget() != null) intern.setTarget(boss.getTarget());
             }
             for (ServerPlayer p : online) if (p.distanceToSqr(boss) < 64 * 64)
-                p.sendSystemMessage(Component.literal("☠ " + spec.name + ": \"INTERNS! Get over here!\"").withStyle(a.offer.triage.color));
+                p.sendSystemMessage(Component.literal("☠ " + spec.name + ": " + (elves ? "\"ELVES! It's overtime!\"" : "\"INTERNS! Get over here!\"")).withStyle(a.offer.triage.color));
         }
         // Power 2: throws de Boron every 3 seconds.
         if ((spec.power & 2) != 0 && !BossMoves.isBusy(boss) && level.getGameTime() / 20 % 3 == 0 && boss.getTarget() instanceof ServerPlayer t && boss.distanceToSqr(t) < 20 * 20 && boss.hasLineOfSight(t)) {
@@ -1323,6 +1348,7 @@ public final class Calls {
     private static void end(Active a, String msg, ChatFormatting color) {
         CALLS.remove(a.hospital);
         removeBars(a);
+        if (a.chimney != null) a.chimney.remove();
         Helpers.callEnded(a.hospital);
         if (a.site != null) a.site.fences(true);
         if (msg != null) for (ServerPlayer p : partyOnline(a)) p.sendSystemMessage(Component.literal(msg).withStyle(color));
@@ -1567,22 +1593,25 @@ public final class Calls {
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> hereCommand() {
         var here = Commands.literal("here");
         for (Triage t : Triage.values()) {
-            here.then(Commands.literal(t.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t) ? 1 : 0));
+            here.then(Commands.literal(t.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t, false) ? 1 : 0)
+                    .then(Commands.literal("chimney").executes(c -> testCall(c.getSource().getPlayerOrException(), t, true) ? 1 : 0)));
         }
         return here;
     }
 
     /** Operator test: a call whose zone is 30 blocks away, so you can try it without the walk. */
-    private static boolean testCall(ServerPlayer p, Triage t) {
+    private static boolean testCall(ServerPlayer p, Triage t, boolean chimney) {
         UUID h = Claims.hospitalOf(p);
         if (h == null) { p.sendSystemMessage(Component.literal("You need a hospital first: get invited to one, or open your own.").withStyle(ChatFormatting.RED)); return false; }
         Active old = CALLS.get(h);
         if (old != null) end(old, null, null);
         RandomSource r = p.getRandom();
-        Modifier mod = Modifier.values()[r.nextInt(Modifier.values().length)];
+        Modifier mod = r.nextInt(Modifier.RANDOM.size() + 1) == 0 ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
         Offer o;
-        Bouwwerf site = t == Triage.ZWART ? Bouwwerf.around(p.level(), p.blockPosition()) : null;   // you're standing at one
-        if (t == Triage.ZWART) {
+        Bouwwerf site = !chimney && t == Triage.ZWART ? Bouwwerf.around(p.level(), p.blockPosition()) : null;   // you're standing at one
+        if (chimney) {
+            o = Kerstwacht.offer(t == Triage.ZWART ? Triage.ROOD : t, 0);
+        } else if (t == Triage.ZWART) {
             Dungeon d = site != null ? Dungeon.LONGZIEKTEN : Dungeon.values()[r.nextInt(Dungeon.values().length)];
             o = new Offer(t, Modifier.NONE, d.boss, 0, d);
         } else {
@@ -1596,7 +1625,7 @@ public final class Calls {
         a.party.add(p.getUUID());
         CALLS.put(h, a);
         startHelpers(a);
-        p.sendSystemMessage(Component.literal("Test call: " + t.displayName + ", " + o.twist() + ", boss " + o.actualBoss().name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("Test call: " + o.triage.displayName + ", " + o.twist() + ", boss " + o.actualBoss().name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
         return true;
     }
 }
