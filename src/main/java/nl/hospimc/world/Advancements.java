@@ -96,8 +96,9 @@ public final class Advancements {
     /** A call's mini-boss went down with p in the zone. */
     static void bossDown(ServerPlayer p, String boss) {
         grant(p, "first_boss");
+        if (boss.equals(Kerstwacht.BOSS)) grant(p, "kerstman");
         String part = BOSSES.get(boss);
-        if (part == null) return;   // a Code Zwart boss: those count when you get home
+        if (part == null) return;   // De Kerstman, or a Code Zwart boss: those count when you get home
         grant(p, "all_bosses", part);
         if (part.equals("angry_mother") || part.equals("boulpaep")) grant(p, part);
     }

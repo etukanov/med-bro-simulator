@@ -469,6 +469,37 @@ def big_pharma_ceo():
     s.save()
 
 
+# ───────────────────────────── Kerstwacht ─────────────────────────────
+
+def kerstman():
+    """BMI 41, LDL 240, sooty from the chimney. The sack holds presents and a leaflet about statins he didn't read."""
+    s = Boss('kerstman', 206)
+    red, dark, fur, soot = 'c4202a', '921820', 'f4f1ea', ['3a3230', '5a4c48']
+    s.person('eab596', 'd8705a', 'f4f1ea', '3f6fa0', 'a0443c')
+    s.rect('head', 'front', 0, 7, 2, 2, 'e07a68', 3); s.rect('head', 'front', 6, 7, 2, 2, 'e07a68', 3); s.fill('nose', 'd2504a', noise=3)
+    s.fills('brim bobble', fur, 6)
+    for b in ('hat_1', 'hat_2', 'hat_3', 'hat_tip'): s.fill(b, red, noise=6); s.shade(b, dark, 2)
+    for b in ('beard', 'beard_tip', 'moustache', 'brows'): s.fill(b, 'f0ede4', noise=5)
+    s.stripes('beard', 'dcd8cc', 2, SIDES); s.stripes('beard_tip', 'dcd8cc', 2, SIDES); s.rect('moustache', 'front', 3, 1, 1, 1, 'dcd8cc', 0)
+    s.speckle('beard', ['c9a06a', '8a5a30'], .05)                                                              # cookie crumbs
+    s.spectacles('d5b23a')
+    s.clothes(red, dark, red, '1c1a1c')
+    for b in ('belly', 'belly_side'): s.fill(b, red, noise=6); s.shade(b, dark, 10)
+    for y in range(11): s.rect('belly', 'front', 5, y, 2, 1, fur, 5)                                           # the trim down the front
+    for x, y in ((3, 4), (8, 4)): s.rect('belly', 'front', x, y, 1, 1, dark, 0)                                # buttons that hold on for dear life
+    s.fill('belt', '201c1c'); s.fill('buckle', 'e8c23a'); s.rect('buckle', 'front', 1, 1, 1, 1, '201c1c', 0)
+    s.fills('hem r_cuff l_cuff', fur, 6)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, red, noise=6); s.fill(a, None, SIDES, 10, 2); s.fill(a, None, ('bottom',))
+    for a in ('r_arm', 'l_arm'): s.fill(a, '2a2626', SIDES, 10, 2); s.fill(a, '2a2626', ('bottom',))            # gloves
+    s.fills('r_boot l_boot r_toe l_toe', '201c1c', 4); s.fill('r_boot', fur, SIDES, 0, 1); s.fill('l_boot', fur, SIDES, 0, 1)
+    s.fill('sack', '8a6238', noise=7); s.stripes('sack', '7a5530', 4); s.shade('sack', '6a4826', 15); s.fill('sack_knot', '8a6238'); s.shade('sack_knot', 'e8c23a', 2)
+    s.rect('sack', 'back', 1, 3, 12, 13, 'f8f8f4', 2)                                                          # his file, stapled on
+    s.art('sack', 'back', 1, 4, ['kk..k...k.k', 'k.k.kk.kk.k', 'kk..k.k.k.k', 'k.k.k...k.k', 'kk..k...k.k', '...........',
+                                 '..r.r...r..', '..r.r..rr..', '..rrr...r..', '....r...r..', '....r...r..'], {'k': '2a2a30', 'r': 'd2202c'})
+    for b in ('hat_1', 'hat_2', 'belly', 'belly_side', 'r_sleeve', 'l_sleeve', 'brim', 'hem'): s.speckle(b, soot, .06, SIDES)
+    s.save()
+
+
 # ───────────────────────────── exams ─────────────────────────────
 
 def exam_proctor():
@@ -796,7 +827,7 @@ def external_jury_member():
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, kerstman,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()

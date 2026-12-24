@@ -77,6 +77,7 @@ A = [
  ("angry_mother", "first_boss", "minecraft:shield", "I Am the Manager", "Help take down the Patient's Angry Mother", {}),
  ("boulpaep", "first_boss", "de_boron", "Chapter 37, Page 1,104", "Help take down Professor Boulpaep", dict(frame="goal")),
  ("all_bosses", "first_boss", "minecraft:totem_of_undying", "Exit Interview", "Help take down all nine mini-bosses of the normal calls", dict(frame="challenge", parts=BOSSES)),
+ ("kerstman", "first_boss", "kerstmuts", "Ho Ho Hold Still", "Help take down De Kerstman over Christmas. He still won't take his statins", dict(hidden=True)),
 ]
 
 

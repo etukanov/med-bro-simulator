@@ -175,6 +175,7 @@ public final class BossMoves {
             case CLOSED_WARD_NURSE -> new Hush(level, boss);
             case DECOMPRESSION_CHAMBER -> new DecompressionStop(level, boss);
             case BIG_PHARMA_CEO -> new PillWave(level, boss);
+            case KERSTMAN -> new Presents(level, boss);
             default -> ExamMoves.move(look, level, boss);
         };
     }
@@ -442,6 +443,70 @@ public final class BossMoves {
         }
 
         boolean gone() { return left <= 0; }
+    }
+
+    // ───────────────────────────── Kerstwacht ─────────────────────────────
+
+    /** De Kerstman has something for everyone: three presents, one after the other, each on somebody's head. */
+    private static final class Presents extends Move {
+        static final double RANGE = 16, RADIUS = 2.3, TOP = 7;
+        static final int WARNING = 20, FLIGHT = 24, BETWEEN = 16, COUNT = 3;
+        private final Vec3[] spots = new Vec3[COUNT];
+        private final Entity[] presents = new Entity[COUNT];
+        private Vec3 from;
+
+        Presents(ServerLevel l, Mob b) { super(l, b, 14, 9); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            from = boss.position().add(0, 2.2, 0);
+            pose(BossLook.Cast.RAISE);
+            warn("\"HO HO HO! Something for EVERYONE!\" Get out of the circles!");
+            sound(boss.position(), SoundEvents.BELL_BLOCK, 2f, 1.2f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            boolean done = true;
+            for (int i = 0; i < COUNT; i++) {
+                int s = t - WARNING - i * BETWEEN;
+                if (s < 0) { done = false; continue; }
+                if (s == 0) launch(i);
+                if (s > FLIGHT) continue;
+                done = false;
+                double f = s / (double) FLIGHT;
+                Vec3 p = from.lerp(spots[i], f).add(0, Math.sin(f * Math.PI) * TOP, 0);
+                presents[i].setPos(p.x, p.y + 0.4, p.z);
+                if (s % 4 == 0) { ring(spots[i], RADIUS, RED); ring(spots[i], RADIUS / 2, GREEN); }
+                if (s == FLIGHT) land(i);
+            }
+            return done;
+        }
+
+        private void launch(int i) {
+            List<LivingEntity> around = near(boss.position(), RANGE);
+            LivingEntity lucky = i == 0 && mayHit(target) || around.isEmpty() ? target : around.get(level.getRandom().nextInt(around.size()));
+            spots[i] = onFloor(lucky.position());
+            aim(spots[i]);
+            presents[i] = itemProp(ModItems.KERSTCADEAU, from, 1.4f, 0);
+            sound(from, SoundEvents.SNOWBALL_THROW, 2f, 0.6f);
+        }
+
+        private void land(int i) {
+            Vec3 at = spots[i];
+            drop(presents[i]);
+            particle(ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, 2, 0.6, 0);
+            particle(new ItemParticleOption(ParticleTypes.ITEM, ModItems.KERSTCADEAU), at.x, at.y + 0.5, at.z, 25, 0.6, 0.25);
+            particle(ParticleTypes.SNOWFLAKE, at.x, at.y + 0.5, at.z, 25, 1, 0.1);
+            sound(at, SoundEvents.GENERIC_EXPLODE.value(), 1.2f, 1.4f);
+            for (LivingEntity v : near(at, RADIUS)) if (hit(v, 1.2)) {
+                shove(v, v.position().subtract(at), 0.5, 0.35);
+                effect(v, MobEffects.SLOWNESS, 3, 0);
+                if (v instanceof ServerPlayer p) p.sendSystemMessage(Component.literal("🎁 You got socks. Again.").withStyle(ChatFormatting.RED));
+            }
+        }
     }
 
     // ───────────────────────────── Groen ─────────────────────────────
