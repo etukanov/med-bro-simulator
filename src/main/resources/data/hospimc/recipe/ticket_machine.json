@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:red_dye",
+    "P": "minecraft:paper",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "DPD",
+    " I ",
+    " I "
+  ],
+  "result": {
+    "id": "hospimc:ticket_machine"
+  }
+}

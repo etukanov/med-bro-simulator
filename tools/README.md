@@ -8,6 +8,8 @@
 - `door_assets.py` paints the SPOED, hospital and entrance doors and writes their models, recipes, loot tables and tags (needs Pillow).
 - `building_blocks.py` paints the linoleum and writes its models, recipes, loot tables, names and tags (needs Pillow).
 - `furniture_assets.py` paints the Kleedkast, Hospital Bed and TL Lamp and writes their models, recipes, loot tables and names (needs Pillow).
+- `jessa_bouwwerf.py` builds the Jessa Ziekenhuis bouwwerf block by block, checks that a player can walk the whole raid and writes `data/hospimc/structure/jessa_bouwwerf.nbt`.
+- `bouwwerf_blocks.py` paints the blocks of that building (iron lung, ticket machine, number display, drawers, fences…) and writes their models, recipes, loot and names (needs Pillow). `--preview FILE.png` draws them.
 - `sign_assets.py` paints the hospital signs (one per special room) and writes their models, blockstates, recipe and loot table (needs Pillow and the font Carlito Bold).
 - `spoedbord_assets.py` paints the Spoedbord and writes its models and blockstates (needs Pillow).
 - `held_weapons.py` turns the syringe and exam pencil around in the hand, so the tip points forward. All weapons are held at vanilla size.
