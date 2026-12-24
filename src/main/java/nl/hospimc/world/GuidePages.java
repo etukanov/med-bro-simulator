@@ -135,7 +135,7 @@ final class GuidePages {
             {"Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."},
             {"Who may what", "**Hoofdgeneesheer**: the owner. Everything.\n**Manager**: upgrades, invites.\n**Arts**: builds, takes calls, uses rooms.\n\nMoving? Break the desk: it packs the whole hospital."},
             {"Guards", "**Bewakingsagent**: €500, at the desk (**U**, Guards).\n\nFights monsters inside the border. Outsiders get 10 seconds to leave.\n\nFriends over? See **Settings**."},
-            {"Rampenplan", "On some days the **Spoedbord** has a goat horn. Click it twice and patients storm your hospital.\n\nKeep them off the **desk**, then beat the minister.\n\nWin: euros for the kas."},
+            {"Rampenplan", "On some days the **Spoedbord** has a goat horn. Click it twice and patients storm your hospital.\n\nKeep them off the **desk**, then convince **Frank Vandenbroucke** to sign your budget."},
             {"Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
             {"The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nNo Nether, no End.\n**Helipad III**: one free flight a day."},
             {"At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."},
