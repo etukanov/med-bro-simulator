@@ -14,7 +14,7 @@ BOXES = {
     'head': (0, 0, 8, 10, 8), 'hair': (32, 0, 8, 10, 8), 'nose': (24, 0, 2, 4, 2), 'glasses': (64, 0, 9, 3, 1),
     'bun': (64, 4, 4, 4, 3), 'beard': (78, 4, 6, 5, 2), 'cap': (64, 12, 9, 3, 9), 'lamp': (94, 4, 3, 3, 2),
     'phone': (104, 0, 1, 3, 3), 'mic': (112, 0, 1, 1, 5), 'body': (0, 24, 8, 12, 6), 'coat': (28, 24, 8, 19, 6),
-    'apron': (56, 24, 8, 17, 6), 'badge': (84, 24, 2, 3, 1), 'r_arm': (0, 50, 4, 12, 4), 'r_sleeve': (16, 50, 4, 12, 4),
+    'apron': (56, 24, 8, 17, 6), 'badge': (84, 24, 2, 3, 1), 'pack': (96, 24, 8, 11, 4), 'r_arm': (0, 50, 4, 12, 4), 'r_sleeve': (16, 50, 4, 12, 4),
     'l_arm': (32, 50, 4, 12, 4), 'l_sleeve': (48, 50, 4, 12, 4), 'r_leg': (64, 50, 4, 12, 4), 'l_leg': (80, 50, 4, 12, 4),
 }
 SIDES = ('right', 'front', 'left', 'back')
@@ -400,6 +400,24 @@ def ambulancier():
     s.save('ambulancier')
 
 
+def stagiair():
+    """First week: pale, a little green, glasses, a short white coat with the creases still in it and a backpack with everything."""
+    s = Skin(23)
+    s.person('dfe0c0', 'c3c79c', 'b5562a', '3f6fa0', 'a9b48a')
+    s.rect('head', 'front', 0, 7, 2, 1, 'c2d0a0', 2); s.rect('head', 'front', 6, 7, 2, 1, 'c2d0a0', 2)          # green around the gills
+    s.clothes('5fb7a5', '43907f', '5fb7a5', 'f2f2f0', 12, True, 'dfe0c0')
+    s.hair('c4622d', 2, 5, 6); s.art('hair', 'front', 0, 2, ['hhh..h.h', 'h......h'], {'h': 'c4622d'}); s.art('hair', 'top', 1, 1, ['.dd..d', 'd...d.', '..dd..'], {'d': '9c4a1e'})
+    s.spectacles('2b2f38')
+    s.coat('fbfcfd', 'cfd5db', 13, 2, 9)
+    s.rect('coat', 'front', 0, 5, 1, 7, 'dfe4e9', 0); s.rect('coat', 'back', 1, 6, 6, 1, 'dfe4e9', 0)           # still folded this morning
+    s.badge('3fae5a')
+    s.fill('pack', '2f6fb5'); s.shade('pack', '1f4f86', 10); s.fill('pack', '1f4f86', ('top', 'bottom')); s.shade('pack', '1f4f86', 4)
+    s.rect('pack', 'back', 1, 5, 6, 4, '3f84cf', 3); s.rect('pack', 'back', 2, 6, 4, 1, 'e8b923', 0)              # front pocket
+    s.art('pack', 'back', 1, 1, ['rr....', 'rr.ww.'], {'r': 'c2202c', 'w': 'f4f4f0'})                             # badges
+    s.rect('coat', 'front', 1, 0, 1, 7, '1f4f86', 2); s.rect('coat', 'front', 6, 0, 1, 7, '1f4f86', 2)          # straps
+    s.save('stagiair')
+
+
 # ── the Bewakingsagent (world/GuardEntity) ──
 
 def bewakingsagent():
@@ -451,7 +469,7 @@ def flashlight():
 
 if __name__ == '__main__':
     bewakingsagent(); portrait('bewakingsagent'); flashlight()
-    co_assistent(); verpleegkundige(); ambulancier()
+    co_assistent(); verpleegkundige(); ambulancier(); stagiair()
     spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
     receptionist('receptionist', False); receptionist('receptionist_patrick', True)
     receptionist_retired(); receptionist_student(); receptionist_night(); receptionist_tenerife(); receptionist_kerst()

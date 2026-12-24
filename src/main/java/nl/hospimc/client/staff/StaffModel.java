@@ -51,7 +51,8 @@ public class StaffModel extends HumanoidModel<StaffRenderState> {
         body.addOrReplaceChild("coat", CubeListBuilder.create()
                 .texOffs(28, 24).addBox(-4, 0, -3, 8, 19, 6, new CubeDeformation(0.45f))      // coat, open in front or not
                 .texOffs(56, 24).addBox(-4, 0, -3, 8, 17, 6, new CubeDeformation(0.8f))       // apron over it
-                .texOffs(84, 24).addBox(1.2f, 3, -4.1f, 2, 3, 1), PartPose.ZERO);             // badge
+                .texOffs(84, 24).addBox(1.2f, 3, -4.1f, 2, 3, 1)                              // badge
+                .texOffs(96, 24).addBox(-4, 0.5f, 3.6f, 8, 11, 4), PartPose.ZERO);            // backpack
         arm(root, "right_arm", 0, false);
         arm(root, "left_arm", 32, true);
         root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(64, 50).addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(-2, 12, 0));
