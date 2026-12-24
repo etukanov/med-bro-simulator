@@ -90,7 +90,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up. They all close by themselves and push monsters out of the doorway.
 - **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
-- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning.
+- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. A **Ticket Machine** and a **Number Display** make your patients wait properly.
 - **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
@@ -144,7 +144,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 | Geel | Student | medium |
 | Oranje | Co-assistent + Emergency II | hard |
 | Rood | tier 4 + Emergency III | very hard |
-| Code Zwart | tier 5 online + Emergency III | a real structure (mansion, fortress, ancient city…), can drop Legendaries |
+| Code Zwart | tier 5 online + Emergency III | a real structure (mansion, fortress, ancient city, the Jessa Ziekenhuis bouwwerf…), can drop Legendaries |
 
 **Burnout.** Each call adds burnout; at 45, 70 and 90 you get a bit slower and weaker. It fades by itself between calls; sleep or the PAAZ couch clears it.
 

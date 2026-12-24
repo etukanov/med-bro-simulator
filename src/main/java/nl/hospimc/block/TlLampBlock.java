@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -23,15 +24,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** The TL lamp: two fluorescent tubes under the ceiling, running the way you look. Lamps in a row form one long strip. */
 public class TlLampBlock extends Block {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
+    /** Always on, except in a building without power. */
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final VoxelShape ALONG_X = Block.box(0, 13, 4, 16, 16, 12), ALONG_Z = Block.box(4, 13, 0, 12, 16, 16);
 
     public TlLampBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.Z));
+        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.Z).setValue(LIT, true));
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(AXIS); }
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(AXIS, LIT); }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
