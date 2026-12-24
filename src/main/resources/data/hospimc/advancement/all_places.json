@@ -1,0 +1,153 @@
+{
+  "parent": "hospimc:small_place",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": "Lonely Planet: Belgian Healthcare",
+    "description": "Visit all ten small places. Zero stars, would not get sick here again",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "wachtapotheek": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:wachtapotheek"
+            }
+          }
+        }
+      }
+    },
+    "frituur_de_bypass": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:frituur_de_bypass"
+            }
+          }
+        }
+      }
+    },
+    "mug_crash": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:mug_crash"
+            }
+          }
+        }
+      }
+    },
+    "quarantainekamp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:quarantainekamp"
+            }
+          }
+        }
+      }
+    },
+    "pesthuis": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:pesthuis"
+            }
+          }
+        }
+      }
+    },
+    "bloedmobiel": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:bloedmobiel"
+            }
+          }
+        }
+      }
+    },
+    "boomhut": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:boomhut"
+            }
+          }
+        }
+      }
+    },
+    "strandpost": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:strandpost"
+            }
+          }
+        }
+      }
+    },
+    "gipskamer": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:gipskamer"
+            }
+          }
+        }
+      }
+    },
+    "thermen": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:thermen"
+            }
+          }
+        }
+      }
+    }
+  }
+}

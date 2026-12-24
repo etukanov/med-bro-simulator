@@ -1,0 +1,54 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20261224,
+    "spacing": 20,
+    "separation": 8,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  },
+  "structures": [
+    {
+      "structure": "hospimc:wachtapotheek",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:frituur_de_bypass",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:mug_crash",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:quarantainekamp",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:pesthuis",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:bloedmobiel",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:boomhut",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:strandpost",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:gipskamer",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:thermen",
+      "weight": 1
+    }
+  ]
+}
