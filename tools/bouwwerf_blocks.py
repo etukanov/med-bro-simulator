@@ -176,7 +176,7 @@ if __name__ == '__main__':
 
     drop('iron_lung', part='head')
     for name in ('ticket_machine', 'number_display', 'morgue_drawer'): drop(name)
-    drop('waiting_patient'); drop('bouwhek', 'minecraft:iron_nugget', (2, 5))
+    drop('waiting_patient'); drop('bouwhek', 'minecraft:iron_nugget')
     I, N, P, R, G = 'minecraft:iron_ingot', 'minecraft:iron_nugget', 'minecraft:paper', 'minecraft:redstone', 'minecraft:glass_pane'
     shaped('iron_lung', ['III', 'GBP', 'III'], {'I': I, 'G': G, 'B': 'hospimc:hospital_bed', 'P': 'minecraft:piston'})
     shaped('ticket_machine', ['DPD', ' I ', ' I '], {'D': 'minecraft:red_dye', 'P': P, 'I': I})
@@ -184,7 +184,7 @@ if __name__ == '__main__':
     count = lambda a, b: {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}
     dump('loot_table/chests/jessa_bouwwerf.json', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 6}, 'entries': [
         {'type': 'minecraft:item', 'name': f'minecraft:{n}', 'weight': w, 'modifier': count(a, b)} for n, w, a, b in
-        (('bread', 10, 1, 3), ('iron_ingot', 10, 1, 5), ('brick', 8, 2, 8), ('paper', 8, 1, 6), ('gold_ingot', 5, 1, 4), ('golden_apple', 3, 1, 1), ('diamond', 2, 1, 2), ('emerald', 4, 1, 4))]}],
+        (('bread', 10, 1, 3), ('iron_ingot', 10, 1, 5), ('brick', 8, 2, 8), ('paper', 8, 1, 6), ('gold_ingot', 5, 1, 4), ('emerald', 4, 1, 3), ('diamond', 1, 1, 1))]}],
         'random_sequence': 'hospimc:chests/jessa_bouwwerf'})
     path = os.path.join(A, 'lang/en_us.json')
     lang = json.load(open(path, encoding='utf-8'))
