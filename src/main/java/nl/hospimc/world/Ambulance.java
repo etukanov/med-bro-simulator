@@ -63,6 +63,8 @@ public final class Ambulance {
         if (Calls.isHome(p, hospital)) return "You're already at your hospital.";
         if (nl.hospimc.career.Career.countItem(p, ModItems.ERELOONNOTA) > 0 || nl.hospimc.career.Career.countItem(p, ModItems.CASUSVERSLAG) > 0)
             return "Patient transport doesn't carry paperwork. Bring your ereloonnota's and casusverslagen home yourself.";
+        if (nl.hospimc.helper.Students.countItem(p, ModItems.ERELOONNOTA) > 0 || nl.hospimc.helper.Students.countItem(p, ModItems.CASUSVERSLAG) > 0)
+            return "Nice try. Your Stagiair's bag is full of paperwork, and the ambulance doesn't carry that either.";
         long left = cooldownLeft(p);
         if (left > 0) return "The mutualiteit only covers one ride per " + (COOLDOWN_TICKS / 1200) + " minutes. Next ride in " + timeText(left) + ".";
         return null;

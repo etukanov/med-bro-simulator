@@ -269,6 +269,7 @@ public final class Career {
         nl.hospimc.world.Burnout.reset(p);
         nl.hospimc.world.Shop.reset(p);
         nl.hospimc.helper.Helpers.forget(p);
+        nl.hospimc.helper.Students.forget(p);
         nl.hospimc.world.Advancements.reset(p);
         applyStats(p);
         Claims.rememberTier(p);

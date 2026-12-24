@@ -51,14 +51,19 @@ public class HelperEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> TYPE = SynchedEntityData.defineId(HelperEntity.class, EntityDataSerializers.INT);
     /** How far from their employer a helper picks fights, and from where they catch up by "taking the ambulance". */
     private static final double FIGHT_RANGE = 14, CATCH_UP = 22;
-    private static final float HEAL = 2f, FAINT_CHANCE = 0.2f;
-    private static final int HEAL_EVERY = 100, HEAL_RANGE = 10, FAINT_TICKS = 80, FAINT_PAUSE = 400,
-            TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, CATCH_BREATH = 100, LOST_SECONDS = 8;
+    /** A little further than you can click them from, or helping would stop the moment it starts. */
+    private static final double HELP_RANGE = 4.5;
+    private static final float HEAL = 2f, FAINT_CHANCE = 0.2f, STUDENT_FAINT_CHANCE = 0.12f;
+    private static final int HEAL_EVERY = 100, HEAL_RANGE = 10, FAINT_TICKS = 80, FAINT_PAUSE = 400, STUDENT_FAINT_PAUSE = 1200,
+            TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, HELP_TICKS = 50, CATCH_BREATH = 100, LOST_SECONDS = 8;
 
     private UUID employer, hospital;
     private long lastHurt, healReady, tauntReady, bossTauntReady, bossTauntUntil, faintUntil, faintReady;
     private UUID tauntedBoss;
     private int leaving = -1;
+    /** Who is getting a fainted Stagiair back on their feet, and how long they have been at it. */
+    private UUID helpedBy;
+    private int helped;
     /** Seconds without a fight and without seeing their employer: stuck in a hole or behind a wall. */
     private int outOfSight;
     private Vec3 exit;
@@ -149,6 +154,8 @@ public class HelperEntity extends PathfinderMob {
         if (leaving >= 0 || source.is(DamageTypeTags.IS_FALL)) return false;
         Entity by = source.getEntity();
         if (by instanceof HelperEntity || by instanceof ServerPlayer && (isColleague(by) || !Config.get().pvpEnabled)) return false;
+        // Out cold, a Stagiair is only worth something to somebody who wants the bag.
+        if (isStudent() && fainted() && !(by instanceof ServerPlayer) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         boolean hurt = super.hurtServer(level, source, amount);
         if (hurt) {
             lastHurt = level.getGameTime();
@@ -167,7 +174,9 @@ public class HelperEntity extends PathfinderMob {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        if (!level().isClientSide()) Helpers.onDeath(this);
+        if (level().isClientSide()) return;
+        if (isStudent()) Students.onDeath(this);
+        else Helpers.onDeath(this);
     }
 
     // ── every tick ──
@@ -258,10 +267,17 @@ public class HelperEntity extends PathfinderMob {
     @Override
     protected boolean isImmobile() { return super.isImmobile() || fainted(); }
 
-    /** A patient died nearby: that's a lot of blood for a co-assistent. */
+    private boolean isStudent() { return helperType() == HelperType.STAGIAIR; }
+
+    /** A patient died nearby: that's a lot of blood for a co-assistent, let alone a student. */
     void seeBlood() {
         long now = level().getGameTime();
-        if (helperType() != HelperType.CO_ASSISTENT || leaving >= 0 || now < faintReady || getRandom().nextFloat() >= FAINT_CHANCE) return;
+        if (helperType() != HelperType.CO_ASSISTENT && !isStudent() || leaving >= 0 || fainted() || now < faintReady
+                || getRandom().nextFloat() >= (isStudent() ? STUDENT_FAINT_CHANCE : FAINT_CHANCE)) return;
+        if (isStudent()) {
+            collapse();
+            return;
+        }
         faint(now);
     }
 
@@ -272,14 +288,65 @@ public class HelperEntity extends PathfinderMob {
         getNavigation().stop();
         setTarget(null);
         for (Mob m : level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(16), m -> m.getTarget() == this)) m.setTarget(null);
-        if (employer() instanceof ServerPlayer p)
+        updateName();
+        if (!isStudent() && employer() instanceof ServerPlayer p)
             p.sendOverlayMessage(Component.literal("💫 Your Co-assistent saw blood and fainted. Give them a moment.").withStyle(helperType().color));
     }
+
+    /** A Stagiair goes down and stays down until somebody helps. */
+    void collapse() {
+        if (fainted() || leaving >= 0) return;
+        lieDown();
+        playSound(SoundEvents.PLAYER_BIG_FALL, 0.8f, 0.9f);
+        Students.fainted(this);
+    }
+
+    void lieDown() {
+        faint(level().getGameTime());
+        faintUntil = Long.MAX_VALUE;
+        updateName();
+    }
+
+    /** A colleague helps them up: stay close until they're standing. */
+    private void helpUp(ServerLevel level) {
+        if (helpedBy == null) {
+            if (level.getGameTime() % 30 == 0) level.sendParticles(ParticleTypes.ENCHANTED_HIT, getX(), getY() + 0.7, getZ(), 3, 0.3, 0.1, 0.3, 0);
+            return;
+        }
+        ServerPlayer p = level.getServer().getPlayerList().getPlayer(helpedBy);
+        if (p == null || !p.isAlive() || p.level() != level || distanceToSqr(p) > HELP_RANGE * HELP_RANGE) {
+            helpedBy = null;
+            helped = 0;
+            if (p != null) p.sendOverlayMessage(Component.literal("You walked off. The Stagiair is still lying there.").withStyle(net.minecraft.ChatFormatting.RED));
+            return;
+        }
+        if (helped % 10 == 0) p.sendOverlayMessage(Component.literal("🖐 Legs up, deep breaths, don't look at the blood... "
+                + "■".repeat(helped / 10) + "□".repeat(HELP_TICKS / 10 - helped / 10)).withStyle(helperType().color));
+        if (++helped <= HELP_TICKS) return;
+        helpedBy = null;
+        helped = 0;
+        faintUntil = 0;
+        faintReady = level.getGameTime() + STUDENT_FAINT_PAUSE;
+        setPose(Pose.STANDING);
+        updateName();
+        playSound(SoundEvents.VILLAGER_YES, 1f, 1.3f);
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 8, 0.4, 0.6, 0.4, 0);
+        p.sendOverlayMessage(Component.literal("Stagiair: \"I was just checking the floor. The floor is fine.\"").withStyle(helperType().color));
+        Students.pickedUp(this, p);
+    }
+
+    /** Lying down they are almost flat; make them easy to click. */
+    @Override
+    public float getPickRadius() { return hasPose(Pose.SLEEPING) && isStudent() ? 0.8f : super.getPickRadius(); }
 
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide() && hasPose(Pose.SLEEPING) && !fainted()) setPose(Pose.STANDING);
+        if (!(level() instanceof ServerLevel level) || !hasPose(Pose.SLEEPING) || !isAlive()) return;
+        if (!fainted()) {
+            setPose(Pose.STANDING);
+            updateName();
+        } else if (isStudent()) helpUp(level);
     }
 
     // ── the rest ──
@@ -300,6 +367,10 @@ public class HelperEntity extends PathfinderMob {
 
     void updateName() {
         HelperType t = helperType();
+        if (isStudent() && fainted()) {
+            setCustomName(Component.literal(t.displayName).withStyle(t.color).append(Component.literal(" 💫 fainted").withStyle(net.minecraft.ChatFormatting.YELLOW)));
+            return;
+        }
         setCustomName(Component.literal(t.displayName).withStyle(t.color)
                 .append(Component.literal(" ❤ " + (int) Math.ceil(getHealth()) + "/" + (int) getMaxHealth()).withStyle(net.minecraft.ChatFormatting.RED)));
     }
@@ -311,7 +382,12 @@ public class HelperEntity extends PathfinderMob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer p && hand == InteractionHand.MAIN_HAND && leaving < 0) say(p);
+        if (!(player instanceof ServerPlayer p) || hand != InteractionHand.MAIN_HAND || leaving >= 0) return InteractionResult.SUCCESS;
+        if (isStudent() && fainted()) {
+            if (!isColleague(p)) p.sendOverlayMessage(Component.literal("Not your student. Nobody is watching that bag, though.").withStyle(net.minecraft.ChatFormatting.GRAY));
+            else if (helpedBy == null) helpedBy = p.getUUID();
+        } else if (isStudent() && p.getUUID().equals(employer)) Students.openBag(this, p);
+        else say(p);
         return InteractionResult.SUCCESS;
     }
 
