@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:first_boss",
+  "display": {
+    "icon": {
+      "id": "hospimc:kerstmuts"
+    },
+    "title": "Ho Ho Hold Still",
+    "description": "Help take down De Kerstman over Christmas. He still won't take his statins",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

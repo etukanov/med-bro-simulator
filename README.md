@@ -611,6 +611,14 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
+**Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
+skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
+One day in four, one of the calls on the board is a **Man Stuck in a Chimney** (+50%), in the hardest colour somebody in the hospital
+can take right now, with or without a Spoedarts. Once the patients are treated he gets out: **De Kerstman** (BMI 41, refuses his statins), about as tough as the other
+mini-bosses of that colour, with Overworked Elves instead of interns. He drops his **Kerstmuts** (a hat for show, also 5% from patients who
+wear one), cookies and a lump of coal, on top of the normal loot. The chimney is made of display entities, so it leaves no blocks behind.
+After the holidays it all stops by itself; the config option `kerstwacht` can force it `"on"` or `"off"`. `tools/kerst_assets.py` makes the hat and the present.
+
 **Signature attacks.** Every boss (calls, Code Zwart, exams and the PhD) has its own look and one attack of its own, about every 10 seconds.
 It always warns first with a pose, a line of text and particles where it will land, and the boss stands still meanwhile
 (except during the pop quiz). Damage is a multiple of the boss's normal hit; armor and a vanilla shield help, hired helpers take half.
@@ -627,6 +635,7 @@ It always warns first with a pose, a line of text and particles where it will la
 | Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 19 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
 | Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 24 |
+| De Kerstman | Throws three presents, each at somebody; Slowness I | Leave the circles | 1.2 × a normal hit |
 | The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 17 |
 | The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 15, and you burn |
 | The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 18 |
@@ -695,7 +704,7 @@ on top of their usual drops.
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
-call 30 blocks away; zwart picks a random structure theme, without the structure, but inside the Jessa Ziekenhuis bouwwerf it plays the real call of that building), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+call 30 blocks away; zwart picks a random structure theme, without the structure, but inside the Jessa Ziekenhuis bouwwerf it plays the real call of that building), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at
@@ -1347,6 +1356,7 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **I Am the Manager**: Help take down the Patient's Angry Mother
 - **Chapter 37, Page 1,104**: Help take down Professor Boulpaep *(goal)*
 - **Exit Interview**: Help take down all nine mini-bosses of the normal calls *(challenge)*
+- **Ho Ho Hold Still**: Help take down De Kerstman over Christmas. He still won't take his statins *(hidden)*
 
 ## Rank HUD
 
@@ -1449,7 +1459,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, how often
+claim size, base protection, PvP on/off, night shift on/off, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
 villagers fall ill, day and night length, the tier needed to open a praktijk, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).
