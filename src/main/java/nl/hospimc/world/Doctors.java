@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,11 +19,18 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import nl.hospimc.block.FurnitureBlock;
+import nl.hospimc.block.RoomBlock;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 
+import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
 
@@ -142,7 +150,8 @@ public final class Doctors {
     }
 
     private static List<Mob> near(ServerLevel level, BlockPos pos, Role role) {
-        return level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(6), m -> m.entityTags().contains(role.tag()) && pos.equals(anchorOf(m)));
+        // that high because older versions put them on the roof
+        return level.getEntitiesOfClass(Mob.class, new AABB(pos).inflate(6, 16, 6), m -> m.entityTags().contains(role.tag()) && pos.equals(anchorOf(m)));
     }
 
     private static void ensure(ServerLevel level, BlockPos pos, Role role, boolean on, ServerPlayer viewer) {
@@ -155,6 +164,11 @@ public final class Doctors {
         if (!there.isEmpty()) {
             // worlds from before a role was renamed: give the NPC its new name
             for (Mob m : there) if (m.getCustomName() == null || !m.getCustomName().getString().equals(role.displayName)) m.setCustomName(Component.literal(role.displayName).withStyle(role.color));
+            // worlds from before staff appeared indoors: fetch the NPC from the roof
+            for (Mob m : there) if (m.getY() - pos.getY() >= 2) {
+                BlockPos inside = standNear(level, pos);
+                if (inside != null) m.snapTo(inside.getX() + 0.5, inside.getY(), inside.getZ() + 0.5);
+            }
             if (viewer != null) say(viewer, role, role.lines[level.getRandom().nextInt(role.lines.length)]);
             return;
         }
@@ -171,8 +185,7 @@ public final class Doctors {
         }
         left.forEach(Entity::discard);
         BlockPos spot = role == Role.SPOEDARTS ? nl.hospimc.block.SpoedbordBlock.besideFront(level, pos) : null;
-        if (spot == null) spot = Spawning.surfaceNear(level, pos, 1, 2);
-        for (int i = 0; i < 5 && spot != null && level.getBlockState(spot.below()).getBlock() instanceof nl.hospimc.block.LongRoomBlock; i++) spot = Spawning.surfaceNear(level, pos, 1, 2);   // not on the patient
+        if (spot == null) spot = standNear(level, pos);
         if (spot == null) spot = pos.above();
         Mob doc = Spawning.spawn(level, EntityTypes.VILLAGER, spot, role.displayName, 20, TAG);
         if (doc == null) return;
@@ -194,6 +207,50 @@ public final class Doctors {
         UUID owner = Claims.ownerAt(level, pos);
         Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + "!")).withStyle(ChatFormatting.GREEN);
         if (owner != null) for (ServerPlayer p : level.players()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
+    }
+
+    /**
+     * The closest floor to stand on in the same room as the block at pos: it searches through open air only, so never behind
+     * a wall or on the roof. Not right in front of a room block if there's another place, or you can't click it. Null if walled in.
+     */
+    private static BlockPos standNear(ServerLevel level, BlockPos pos) {
+        Set<BlockPos> seen = new HashSet<>(Set.of(pos));
+        ArrayDeque<BlockPos> todo = new ArrayDeque<>(seen);
+        BlockPos inTheWay = null;
+        while (!todo.isEmpty()) {
+            BlockPos at = todo.poll();
+            if (!at.equals(pos) && canStand(level, at)) {
+                if (!blocksRoomBlock(level, at)) return at;
+                if (inTheWay == null) inTheWay = at;
+            }
+            for (Direction d : Direction.values()) {
+                BlockPos next = at.relative(d);
+                int dy = next.getY() - pos.getY();
+                if (dy < -3 || dy > 1 || next.distManhattan(pos) > 5 || !open(level, next) || !seen.add(next)) continue;
+                todo.add(next);
+            }
+        }
+        return inTheWay;
+    }
+
+    private static boolean canStand(ServerLevel level, BlockPos at) {
+        BlockState floor = level.getBlockState(at.below());
+        return open(level, at.above()) && level.getFluidState(at).isEmpty()
+                && floor.isFaceSturdy(level, at.below(), Direction.UP) && !(floor.getBlock() instanceof FurnitureBlock);   // not on the patient
+    }
+
+    /** Nothing in the way here, except maybe a carpet. */
+    private static boolean open(ServerLevel level, BlockPos at) {
+        VoxelShape shape = level.getBlockState(at).getCollisionShape(level, at);
+        return shape.isEmpty() || shape.max(Direction.Axis.Y) < 0.1;
+    }
+
+    private static boolean blocksRoomBlock(ServerLevel level, BlockPos at) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockState s = level.getBlockState(at.relative(d));
+            if (s.getBlock() instanceof RoomBlock && s.getValue(FurnitureBlock.FACING) == d.getOpposite()) return true;
+        }
+        return false;
     }
 
     /** The hospital is gone for good: its doctors leave. Those in unloaded chunks leave when their room block ticks again. */
