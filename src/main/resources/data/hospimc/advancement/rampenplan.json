@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "minecraft:goat_horn"
+    },
+    "title": "Please Take a Number",
+    "description": "Defend your hospital in a Rampenplan and get your budget signed",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

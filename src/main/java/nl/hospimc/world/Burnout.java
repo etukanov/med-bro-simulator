@@ -92,7 +92,7 @@ public final class Burnout {
     }
 
     /** True while p gets no rest: on a call, or on wachtdienst. */
-    private static boolean working(ServerPlayer p) { return Calls.onCall(p) || OnCall.isOnCall(p); }
+    private static boolean working(ServerPlayer p) { return Calls.onCall(p) || Rampenplan.isDefending(p) || OnCall.isOnCall(p); }
 
     /** One line for /medbro and the PAAZ menu. */
     public static String statusText(ServerPlayer p) {

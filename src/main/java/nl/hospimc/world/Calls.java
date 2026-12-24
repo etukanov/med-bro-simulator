@@ -516,6 +516,7 @@ public final class Calls {
         if (HospitalSettings.on(h, HospitalSettings.Switch.CALLS_MANAGERS) && !Claims.manages(h, p.getUUID()))
             return "Only a Ziekenhuismanager or the Hoofdgeneesheer takes calls here (hospital settings). You can still come along.";
         if (CALLS.containsKey(h)) return "Your hospital is already on a call. Finish it (or /call abandon) first.";
+        if (Rampenplan.isRunning(h)) return "Your own hospital is under siege. The patients come to you today.";
         if (o.dungeon != null && Career.rank(p).tier < DUNGEON_RANK_TIER) return "Code Zwart: only a huisarts or specialist can lead a structure call.";
         if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Expand the "
                 + Rooms.Room.EMERGENCY.displayName + " to level II (and keep it working).";
@@ -1456,10 +1457,11 @@ public final class Calls {
     public static SpoedbordBlockEntity.Screen screen(UUID hospital) {
         if (hospital == null || server == null) return SpoedbordBlockEntity.Screen.NO_SIGNAL;
         List<SpoedbordBlockEntity.Call> waiting = new ArrayList<>();
+        if (Rampenplan.isOffered(hospital)) waiting.add(Rampenplan.screenCall());
         for (Offer o : offersOnScreen(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where
                 : o.triage.minDist + "-" + o.triage.maxDist + " m " + COMPASS[(o.bearing + 4) % 8]));
         Active a = CALLS.get(hospital);
-        return new SpoedbordBlockEntity.Screen(Hospital.name(hospital), java.util.Optional.ofNullable(a == null ? null : running(a)), List.copyOf(waiting));
+        return new SpoedbordBlockEntity.Screen(Hospital.name(hospital), java.util.Optional.ofNullable(a == null ? Rampenplan.screenRunning(hospital) : running(a)), List.copyOf(waiting));
     }
 
     private static SpoedbordBlockEntity.Call screenCall(Offer o, String place) {
