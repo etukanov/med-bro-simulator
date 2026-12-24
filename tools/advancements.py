@@ -1,7 +1,7 @@
 """Writes the mod's advancements (data/hospimc/advancement/*.json) from the list below.
 
 Most are granted by the game code (world/Advancements.java) under the same id, so they use the "impossible" trigger;
-the few about owning an item use the vanilla inventory trigger. `python3 tools/advancements.py --list` prints the list.
+the few about owning an item or being somewhere use the vanilla triggers. `python3 tools/advancements.py --list` prints the list.
 """
 import json, os, sys
 
@@ -10,11 +10,14 @@ BACKGROUND = "minecraft:block/white_concrete"
 
 BOSSES = ["hypochondriac", "drunk_student", "chief_resident", "angry_mother", "godelieve", "pharma_rep", "medical_director", "boulpaep", "boron"]
 DUNGEONS = ["privekliniek", "brandwondencentrum", "psychiatrie", "hyperbare_geneeskunde", "farmalobby", "palliatieve_zorg", "longziekten"]
+# the small structures of tools/small_structures.py
+PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", "pesthuis", "bloedmobiel", "boomhut", "strandpost", "gipskamer", "thermen"]
 ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag"]
 
 # id, parent, icon, title, description, options:
 #   frame: task (default) / goal / challenge; hidden: a surprise, not shown until you have it; quiet: no chat message
-#   (a whole hospital gets it at the same moment); items: own one of these; parts: all of these are needed
+#   (a whole hospital gets it at the same moment); items: own one of these; parts: all of these are needed;
+#   places: be in any or in all of the small structures
 A = [
  ("root", None, "stethoscope", "Med-bro Simulator", "Welcome to med school. Your social life has been discharged.", dict(quiet=True, toast=False)),
 
@@ -44,6 +47,8 @@ A = [
  ("ultimate", "tier_5", "amputation_saw", "Compensating for Something", "Own a Legendary class weapon", dict(frame="goal", items=ULTIMATES)),
  ("class_set", "tier_5", "surgeon_gown", "Dressed to Heal", "Wear the full Legendary armor set of your class", dict(frame="goal")),
  ("rich", "tier_5", "ereloonnota", "Ereloonsupplement Included", "Have €10.000 in your own wallet", dict(frame="goal")),
+ ("small_place", "root", "minecraft:oak_sign", "Is There a Doctor in the House?", "Stumble upon an abandoned pharmacy, frituur, bath house or something worse", dict(places="any")),
+ ("all_places", "small_place", "minecraft:spyglass", "Lonely Planet: Belgian Healthcare", "Visit all ten small places. Zero stars, would not get sick here again", dict(frame="challenge", places="all")),
  ("rival_down", "root", "surgical_scissors", "Professional Disagreement", "Take down another doctor", {}),
 
  # ── hospital ──
@@ -103,10 +108,14 @@ def main():
         if o.get("toast") is False: display["show_toast"] = False
         if "items" in o:
             crit = {"done": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["hospimc:" + i for i in o["items"]]}]}}}
+        elif "places" in o:
+            crit = {p: {"trigger": "minecraft:location", "conditions": {"player": {"type": "minecraft:entity_properties", "entity": "this",
+                    "predicate": {"minecraft:location": {"structures": "hospimc:" + p}}}}} for p in PLACES}
         else:
             crit = {c: {"trigger": "minecraft:impossible"} for c in o.get("parts", ["done"])}
         adv = {"parent": "hospimc:" + parent} if parent else {}
         adv |= {"display": display, "criteria": crit}
+        if o.get("places") == "any": adv["requirements"] = [PLACES]
         with open(os.path.join(OUT, id + ".json"), "w", encoding="utf-8") as f:
             f.write(json.dumps(adv, indent=2, ensure_ascii=False) + "\n")
     print(len(A), "advancements")
