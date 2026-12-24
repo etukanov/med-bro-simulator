@@ -38,7 +38,7 @@ STEPS = [
 ("CALL", "Your first call", [
     ("5. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
     ("5. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."),
-    ("5. Get out", "Now carry the loot **home**. Ambulance chasers hunt you, and if you die it stays on the ground.\n\nStep into your hospital: you're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
+    ("5. Get out", "Grab the loot and type **/call home**: a free ride. Lawyers hunt you until you're gone.\n\nHome? You're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
 ]),
 ("PATH", "Pick your path", [
     ("6. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),
@@ -60,7 +60,7 @@ STEPS = [
 ]),
 ("BIG", "The big calls", [
     ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
-    ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. There's no ride back.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
+    ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. The ride home is free.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
     ("10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."),
     ("10. Code Zwart", "A real structure full of patients. Bring friends and a **full armor set**.\n\nIts bosses can drop **Legendary** weapons.\n\nNormal people call this a disaster. You call it Tuesday."),
     ("10. The bouwwerf", "**Jessa Ziekenhuis** (taiga, dark forest). Opens soon, since 1953.\n\n1. Take a **ticket**\n2. Power: **basement**\n3. Clear the **ward**\n4. Press **NEXT**\n5. **Number 743**"),
@@ -114,7 +114,7 @@ LOOKUP = [
     ("Floors", "**Linoleum** x8: 8 Stone around White, Green, Light Blue or Gray Dye. Also as stairs and slabs.\n\nVery sterile, until the first patient."),
     ("Furniture", "**Kleedkast**: Chest, 2 Medical Fabric above and below, 6 Iron. Swaps your outfit.\n\n**Hospital Bed**: 3 Wool, 3 Iron, 2 Nuggets\n\n**TL Lamp** x4: 3 Iron, Redstone Torch, 2 Glass Panes"),
     ("Waiting hall", "**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron. Click for the next number.\n\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
-    ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."),
+    ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not mid-call."),
 ]),
 ("ROOMS", "Rooms", [
     ("Rooms: start", "**Pharmacy**: free bandages, a shop for coffee and medication\n**Waiting Room**: bigger base\n\nLevel **II** brings a colleague or a better effect, **III** the best one."),
@@ -129,7 +129,7 @@ LOOKUP = [
 ("HELPERS", "Helpers and rides", [
     ("Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"),
     ("Stagiair", "From **ASO / HAIO / ANIOS**, free, at the Spoedbord.\n\nComes on every call with **18 extra stacks**. Right-click for the bag.\n\nFainted? Right-click and stay close."),
-    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nNo Nether, no End.\n**Helipad III**: one free flight a day."),
+    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNo Nether, no End.\n\nRide home: free.\n**Helipad III**: one free flight a day."),
 ]),
 ("WORLD", "Strange things", [
     ("At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."),

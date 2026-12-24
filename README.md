@@ -531,10 +531,13 @@ day once somebody opens the board.
    **Bigger team, more patients:** every colleague in the zone after the first adds 30% (Rood: 20 alone, 26 with two, 44 with
    five). The patients don't get tougher. Whoever leaves the zone, dies or disconnects stops counting after a minute; patients
    you already treated keep counting. Players from other hospitals never count.
-4. **Bring it home.** Everything a call pays is loot on the floor that you have to carry. Die and it lies where you
+4. **Bring it home.** Everything a call pays is loot on the floor that you have to pick up. Once the mini-boss is down, everyone
+   on the call gets a **free ride home** with all their loot: click **[Ride home]** in the chat or type `/call home` (right-clicking a
+   Voorschrift Liggend Vervoer works too, and doesn't use it up). The ambulance takes 10 seconds, in which you can keep looting; get hit
+   and you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
-   until you're back. Step inside your own hospital to **extract**.
+   until you're back, the first after 25 s. Step inside your own hospital to **extract**.
 
 **Loot.** *Ereloonnota* (unpaid invoice, €15 + ereloonsupplement): your secretary files them automatically
 whenever you stand inside your own hospital, stolen ones included. *Casusverslag* (case report): study it for
@@ -577,7 +580,7 @@ then on they come along on every call you take or join, on top of a helper and w
 - **Free.** Students don't get paid.
 - **A second bag.** They carry 18 extra stacks: right-click them to open the bag, and what doesn't fit in your own full inventory they
   pick up themselves within 5 blocks (not what you threw away). Back home they hand everything over and leave; if the call ends
-  while you're still out, they walk home with you. Invoices and reports in the bag count as call loot for the ambulance.
+  while you're still out, they walk home with you.
 - **They faint.** They don't fight, and when a patient dies within 6 blocks there's a 12% chance that they faint (at most once a minute
   after getting up). They stay down, bag shut, until you or a colleague right-clicks them and stays within 4.5 blocks for 2.5 seconds.
   The screen tells you where they lie. They also faint when you die, so the bag waits there with them.
@@ -598,13 +601,13 @@ every colleague within 16 blocks of the board, with their helpers, to just outsi
 Get hit while you wait and you miss the ride; if that happens to whoever called it, or they leave, the ride is cancelled and costs nothing.
 Only while the team is still on its way: once somebody is in the zone, latecomers walk. It stops on dry land at the surface, or on
 the water if there's nothing else (ocean monuments). It doesn't go to the Nether or the End: you'd be stuck there without a portal.
-There's no ride back, because carrying the loot home is the point.
+The ride home, once the call is cleared, is free (see above).
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
 Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
-Lawyers on Site (more chasers, +75%).
+Lawyers on Site (more chasers, the first 3 s after the mini-boss, +75%).
 
 **Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
 Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Director, Professor Boulpaep
@@ -666,7 +669,7 @@ structure of its kind. Code Zwart patients have ×4.5 health, ×3.2 damage, +16 
 knockback resistance; mini-bosses have 675–1050 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
 around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
-In the Nether and the End you also have to get the loot back through a portal before you can extract.
+You need your own portal to get to the Nether and the End; the free ride home works from there too.
 
 | Call | Structure | Theme | Mini-boss | Bonus |
 |---|---|---|---|---|
@@ -694,13 +697,12 @@ Ereloonnota's from patients they kill on a call, to make up for the smaller erel
 on top of their usual drops.
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
-Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
+Commands: `/call` (status), `/call home` (the free ride after a cleared call), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
 call 30 blocks away; zwart picks a random structure theme, without the structure, but inside the Jessa Ziekenhuis bouwwerf it plays the real call of that building), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at
-your hospital's reception desk and uses up one prescription. It can't skip the extraction risk: not usable on a call,
-not while you carry Ereloonnota's or Casusverslagen, overworld only, and one ride per 10 minutes (kept through
+your hospital's reception desk and uses up one prescription. Not usable in the middle of a call (after it, the ride home is free), overworld only, and one ride per 10 minutes (kept through
 relogs and death).
 
 ### Jessa Ziekenhuis bouwwerf
