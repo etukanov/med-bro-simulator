@@ -78,6 +78,7 @@ public final class ThemedMobs {
                 mob.setCustomNameVisible(false);
             }
             dress(mob, rare);
+            Kerstwacht.maybeGiveHat(mob);
         });
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
