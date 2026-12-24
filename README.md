@@ -321,7 +321,8 @@ Ancient cities, end cities, bastions, mansions, trial chambers and strongholds h
 
 Ten small buildings to stumble on in the overworld. Every kind of land has its own, about one per 320 by 320 blocks and never right
 next to a village. They only appear in land that nobody has explored yet. Each has two or three chests or barrels with loot that fits the
-place (on top of the usual medical loot), signs worth reading, and a few patients who never left. Everything in it can be taken home.
+place (on top of the usual medical loot), signs worth reading, and a few patients who never left. Everything in it can be taken home,
+but it is no gold mine: cheap building blocks, and less metal per chest than a dungeon.
 
 | Place | Where | Typical loot |
 |---|---|---|
