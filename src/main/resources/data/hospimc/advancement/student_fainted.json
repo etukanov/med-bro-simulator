@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_call",
+  "display": {
+    "icon": {
+      "id": "minecraft:bundle"
+    },
+    "title": "See One, Do One, Faint One",
+    "description": "Help a fainted Stagiair back on their feet"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
