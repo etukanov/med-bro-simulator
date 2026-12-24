@@ -57,6 +57,7 @@ A = [
  ("room_2", "hired", "lab_bench", "Somebody Actually Works Here", "Work in a hospital with a level II room", dict(quiet=True)),
  ("room_3", "room_2", "mri_scanner", "Where the Budget Went", "Work in a hospital with a level III room", dict(quiet=True, frame="goal")),
  ("bijscholing", "room_2", "ects", "Only Came for the Sandwiches", "Follow a Bijscholing at the Lecture Podium", {}),
+ ("rampenplan", "hired", "minecraft:goat_horn", "Please Take a Number", "Defend your hospital in a Rampenplan and send the minister home", dict(frame="goal")),
  ("wachtdienst", "hired", "pager", "Sleep Is for the Patients", "Survive a wachtdienst", dict(frame="goal")),
 
  # ── calls ──

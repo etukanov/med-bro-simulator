@@ -748,6 +748,35 @@ Desk; the owner and Ziekenhuismanagers can hire. You pay once, from the kas firs
   in-game day**, for free. Firing one gives nothing back.
 * With `pvpEnabled: false` they only fight monsters.
 
+### Rampenplan (hospital siege)
+
+Sometimes you don't have to go to the patients: all of them come to you. On some in-game days (20% chance per hospital, and at least
+3 days after the last one) the Spoedbord offers a **Rampenplan** and your colleagues hear about it in chat. Nothing happens until
+somebody clicks its goat horn twice, on a Spoedbord inside your own border, so nobody gets raided while offline.
+Whoever may take calls may start it. No calls while it lasts, and it counts as one call for burnout.
+
+* You get **30 seconds** to prepare. Then waves of patients storm in, each from one side, with 15 seconds between them: Monday Morning,
+  the School Trip, the Ski Bus, the Festival Shuttle, Everyone Who Googled It (from Kliniek) and the Complaints Department (from Regionaal).
+  After the last wave **The Minister of Health** comes to cut a ribbon. Don't stand on the ribbon.
+* Patients head for the **Reception Desk**, and fight every player or guard they meet on the way. Those who reach it with nobody
+  keeping them busy wear out **reception's patience**, the minister most of all. It recovers between waves. At 0% you lose.
+* **Closed doors** hold them up until they force them, and a door closes again by itself. Nothing breaks. Walling in the desk doesn't work:
+  patients know about the laundry chute.
+* **Guards** fight along, hired helpers don't. Every extra colleague inside the border brings 30% more patients and gives the minister 25% more health.
+* You also lose if nobody is around the hospital for a minute, or after 20 minutes. Losing only costs you the reward.
+
+| Hospital | Waves | Patients in the first wave | Minister's health | Subsidy for the kas |
+|---|---|---|---|---|
+| Praktijk | 3 | 6 | 180 | €400 |
+| Kliniek | 3 | 8 | 250 | €800 |
+| Regionaal Ziekenhuis | 4 | 8 | 320 | €1.600 |
+| Ziekenhuisnetwerk | 4 | 9 | 420 | €3.000 |
+| UZ | 5 | 10 | 550 | €5.000 |
+
+Everybody who defended for at least a minute also gets 2 to 6 **Casusverslagen**, and the minister drops loot of his own.
+Give up by clicking the horn again, twice. A server restart ends a Rampenplan without a winner; you can start it again that day.
+Operators: `/call admin rampenplan` puts one on your Spoedbord. Config: `rampenplanChancePercent` (20, 0 turns it off) and `rampenplanRestDays` (3).
+
 ### Hospital settings
 
 The **⚙ Settings** tab of the hospital menu (U). Everyone who works there can read it, only the Hoofdgeneesheer can change
@@ -1216,6 +1245,7 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Where the Budget Went**: Work in a hospital with a level III room *(goal)*
 - **Only Came for the Sandwiches**: Follow a Bijscholing at the Lecture Podium
 - **Sleep Is for the Patients**: Survive a wachtdienst *(goal)*
+- **Please Take a Number**: Defend your hospital in a Rampenplan and send the minister home *(goal)*
 
 **Calls**
 
@@ -1333,13 +1363,13 @@ Gameplay happens in the desk menus, so chat commands are information only:
     They keep their items and their hospital. The player has to be online.
   * `/medbro admin resethospital <player>`: removes the hospital they own (tier, name, rooms, members), also while they're offline.
     Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.
-* `/call`, `/call abandon`, operators `/call admin here|boss|reroll`: see Calls
+* `/call`, `/call abandon`, operators `/call admin here|boss|reroll|rampenplan`: see Calls and Rampenplan
 
 ## Config
 
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off, wachtdienst, burnout, phantoms, vanilla potions, how often
+claim size, base protection, PvP on/off, night shift on/off, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, how often
 villagers fall ill, day and night length, the tier needed to open a praktijk, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).

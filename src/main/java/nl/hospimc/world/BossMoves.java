@@ -175,6 +175,7 @@ public final class BossMoves {
             case CLOSED_WARD_NURSE -> new Hush(level, boss);
             case DECOMPRESSION_CHAMBER -> new DecompressionStop(level, boss);
             case BIG_PHARMA_CEO -> new PillWave(level, boss);
+            case MINISTER_OF_HEALTH -> new RibbonCutting(level, boss);
             default -> ExamMoves.move(look, level, boss);
         };
     }
@@ -776,6 +777,57 @@ public final class BossMoves {
                 }
             }
             return !busy;
+        }
+    }
+
+    /** The Minister of Health opens a new wing: two ribbons, one after the other. Whoever stands on one is part of the ceremony. */
+    private static final class RibbonCutting extends Move {
+        static final double LENGTH = 13, HALF_WIDTH = 1.3;
+        static final int WARNING = 28, SECOND = 20;
+        Vec3 from, dir;
+
+        RibbonCutting(ServerLevel l, Mob b) { super(l, b, 11, 9); }
+
+        @Override
+        boolean begin() {
+            roll();
+            warn("\"I now declare this wing... OPEN!\" Get off the ribbon!");
+            return true;
+        }
+
+        private void roll() {
+            from = boss.position();
+            dir = aim(target.position());
+            pose(BossLook.Cast.RAISE);
+            sound(from, SoundEvents.NOTE_BLOCK_BELL.value(), 2f, 0.8f);
+        }
+
+        @Override
+        boolean tick(int t) {
+            boolean first = t <= WARNING;
+            int s = first ? t : t - WARNING - 1, wait = first ? WARNING : SECOND;
+            if (!first && s == 0) {
+                if (!canBeHit(target)) return true;
+                roll();
+            }
+            if (s < wait) {
+                if (s % 4 == 0) for (int side = -1; side <= 1; side++) line(from.add(-dir.z * side * HALF_WIDTH, 0, dir.x * side * HALF_WIDTH), dir, LENGTH, RED);
+                return false;
+            }
+            pose(BossLook.Cast.SWING);
+            sound(from.add(dir.scale(3)), SoundEvents.SHEEP_SHEAR, 3f, 0.5f);
+            for (double d = 1; d < LENGTH; d++) {
+                Vec3 at = from.add(dir.scale(d));
+                particle(ParticleTypes.SWEEP_ATTACK, at.x, floor(at.x, at.y, at.z) + 0.8, at.z, 1, 0, 0);
+            }
+            for (LivingEntity v : near(from, LENGTH)) {
+                double along = along(v.position(), from, dir);
+                if (along < 0 || Math.abs(beside(v.position(), from, dir)) > HALF_WIDTH + 0.2 || !boss.hasLineOfSight(v)) continue;
+                if (!hit(v, 1.3)) continue;
+                shove(v, dir, 0.6, 0.35);
+                effect(v, MobEffects.WEAKNESS, 4, 0);
+            }
+            return t >= WARNING + 1 + SECOND;
         }
     }
 
