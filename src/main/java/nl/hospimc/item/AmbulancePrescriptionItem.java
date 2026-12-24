@@ -32,7 +32,7 @@ public class AmbulancePrescriptionItem extends Item {
         out.accept(Component.literal("Non-urgent patient transport, signed by a huisarts. Probably.").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY));
         out.accept(Component.literal("Right-click: call an ambulance back to your hospital").withStyle(ChatFormatting.GRAY));
         out.accept(Component.literal("Stand still for " + (Ambulance.CHANNEL_TICKS / 20) + "s; taking damage cancels it").withStyle(ChatFormatting.GRAY));
-        out.accept(Component.literal("Not on calls, not with unfiled call loot, overworld only").withStyle(ChatFormatting.GRAY));
+        out.accept(Component.literal("Not in the middle of a call, overworld only").withStyle(ChatFormatting.GRAY));
         out.accept(Component.literal("One ride per " + (Ambulance.COOLDOWN_TICKS / 1200) + " minutes (mutualiteit rules)").withStyle(ChatFormatting.GRAY));
     }
 }
