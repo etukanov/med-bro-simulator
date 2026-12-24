@@ -431,7 +431,7 @@ def thermen():
 # ---------------------------------------------------------------- loot and places
 
 # Small places are common and easy, so nothing here may beat a village: no ore, quartz or iron blocks, no room blocks (those are bought for the
-# hospital), and less metal per chest than a dungeon or a weaponsmith.
+# hospital), and about as much metal per chest as in a dungeon.
 # item: (weight, min, max). Two to four of these per chest; world/LootHooks.java adds the usual medical loot on top.
 COMMON = {'bread': (6, 1, 3), 'iron_ingot': (5, 1, 3), 'gold_ingot': (2, 1, 2), 'emerald': (1, 1, 1), 'hospimc:bandage': (6, 1, 3)}
 PLACES = {
