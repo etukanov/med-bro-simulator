@@ -138,6 +138,8 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether or the End. The ride home, once the call is cleared, is free and works from everywhere.
 
+**Rampenplan.** On some days the Spoedbord offers a siege on your own hospital: waves of patients storm the reception desk, with the Minister of Health, **Frank Vandenbroucke**, as the boss. It only starts when you click the goat horn twice. Keep them away from reception and beat the minister until he signs your budget: the kas gets a big subsidy (€400 for a Praktijk, €5.000 for a UZ). Losing costs nothing.
+
 | Triage | Needs | Danger |
 |---|---|---|
 | Groen | any rank | easy |
