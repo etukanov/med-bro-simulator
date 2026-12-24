@@ -10,8 +10,8 @@ SPACING, SEPARATION = 20, 8          # chunks: about one per 320 by 320 blocks o
 SIDES = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
 JOIN = ('glass_pane', 'iron_bars', '_fence')                     # these connect to their neighbours
 NOT_SOLID = ('carpet', 'sign', 'slab', 'stairs', 'lantern', 'torch', 'campfire', 'chain', 'button', 'ladder', 'potted', 'skull', 'head', 'cobweb', 'water',
-             'candle', 'trapdoor', 'cauldron', 'hospital_bed', 'iv_pole', 'waiting_bench', 'tl_lamp', 'medicine_cabinet', 'leaves', 'chest', 'vine', 'air', 'short_grass',
-             'icu_monitor', 'lab_bench', 'operating_table', 'poppy', 'fern', 'door', 'mushroom', 'pressure_plate', 'snow[', 'azalea', 'dead_bush', 'cake')
+             'candle', 'trapdoor', 'cauldron', '_bed', 'iv_pole', 'tl_lamp', 'shelf', 'leaves', 'chest', 'vine', 'air', 'short_grass',
+             'decorated_pot', 'composter', 'poppy', 'fern', 'door', 'mushroom', 'pressure_plate', 'snow[', 'azalea', 'dead_bush', 'cake')
 
 
 class F32:
@@ -141,21 +141,21 @@ def wachtapotheek():
     wall = ['white_concrete'] * 5 + ['calcite', 'light_gray_concrete']
     s.fill(1, 11, 0, 0, 1, 9, 'hospimc:white_linoleum'); s.fill(1, 11, 0, 0, 10, 11, ['stone_bricks', 'cracked_stone_bricks', 'mossy_stone_bricks'])
     s.walls(1, 11, 0, 0, 1, 9, 'stone_bricks')
-    s.walls(1, 11, 1, 4, 1, 9, wall); s.fill(1, 11, 5, 5, 1, 9, 'light_gray_concrete'); s.walls(1, 11, 6, 6, 1, 9, 'smooth_quartz_slab')
+    s.walls(1, 11, 1, 4, 1, 9, wall); s.fill(1, 11, 5, 5, 1, 9, 'light_gray_concrete'); s.walls(1, 11, 6, 6, 1, 9, 'smooth_stone_slab')
     s.fill(2, 4, 2, 3, 9, 9, 'glass_pane'); s.fill(8, 10, 2, 3, 9, 9, 'glass_pane'); s.set(3, 3, 9, None); s.set(9, 2, 9, 'cobweb')
     s.fill(5, 7, 1, 3, 9, 9, 'white_concrete'); s.door(6, 1, 9, 'iron', open=True); s.set(6, 0, 9, 'stone_bricks')
     s.fill(4, 8, 4, 4, 10, 10, 'green_concrete'); s.text(6.5, 4.25, 11.05, 1.1, 'WACHTAPOTHEEK', '#ffffff')
     for x in range(4, 9):                                         # the green cross on the roof
         for y in range(6, 11):
-            if x == 6 or y == 8: s.set(x, y, 8, 'sea_lantern' if x == 6 and y == 8 else 'lime_concrete')
+            if x == 6 or y == 8: s.set(x, y, 8, 'lime_concrete')
     s.sign(5, 2, 10, 'south', 'On duty tonight:', 'not us. Nearest', 'pharmacy: 47 km')
-    s.sign(7, 2, 10, 'south', 'Ring the bell.', 'It is broken.', 'Ring anyway.')
-    s.fill(2, 7, 1, 1, 5, 5, 'smooth_quartz'); s.set(4, 2, 5, 'bell[attachment=floor,facing=south]'); s.set(6, 2, 5, 'potted_dead_bush')
-    for x in (2, 3, 4, 7, 8): s.set(x, 1, 2, 'hospimc:medicine_cabinet[facing=south]')
+    s.sign(7, 2, 10, 'south', 'Ring the bell.', 'It was stolen.', 'Ring anyway.')
+    s.fill(2, 7, 1, 1, 5, 5, 'smooth_stone'); s.set(6, 2, 5, 'potted_dead_bush')
+    for x in (2, 3, 4, 7, 8): s.fill(x, x, 1, 2, 2, 2, 'birch_shelf[facing=south]')
     for x in (2, 3, 8, 9, 10): s.set(x, 3, 2, 'spruce_slab[type=top]')
     s.loot(5, 1, 2); s.loot(10, 1, 2, 'south', 'barrel'); s.set(10, 1, 3, 'barrel[facing=up]'); s.set(10, 2, 2, 'barrel[facing=up]')
     s.sign(5, 3, 2, 'south', 'Painkillers:', 'only for people', 'with pain')
-    s.set(6, 4, 4, 'hospimc:tl_lamp[axis=x]'); s.set(2, 4, 2, 'cobweb'); s.set(10, 4, 8, 'cobweb'); s.set(2, 1, 8, 'hospimc:waiting_bench[facing=east]'); s.set(2, 1, 7, 'hospimc:waiting_bench[facing=east]')
+    s.set(6, 4, 4, 'hospimc:tl_lamp[axis=x]'); s.set(2, 4, 2, 'cobweb'); s.set(10, 4, 8, 'cobweb'); s.fill(2, 2, 1, 1, 7, 8, 'birch_stairs[facing=west]')
     s.mob(8, 1, 7, 'zombie', 'Customer Without a Prescription'); s.mob(4, 1, 3, 'zombie', 'Trainee Pharmacist', chest='hospimc:white_coat')
     s.scatter(16, 1, ['short_grass', 'short_grass', 'poppy', 'fern'], 0, 0); s.scatter(8, 1, ['short_grass', 'dandelion'], 12, 12)
     return s
@@ -176,7 +176,7 @@ def frituur_de_bypass():
     s.set(3, 6, 5, 'yellow_concrete'); s.set(11, 6, 5, 'yellow_concrete'); s.text(7.5, 6.55, 6.05, 1.35, 'FRITUUR DE BYPASS', '#c0201c')
     for x, y in ((5, 8), (7, 8), (9, 8)): s.set(x, y, 5, 'yellow_concrete')                      # the fries stick out of the sign
     s.door(12, 1, 3, 'spruce', 'west', True)
-    s.fill(3, 7, 1, 1, 2, 2, 'smoker[facing=south,lit=false]'); s.set(4, 1, 2, 'cauldron'); s.set(6, 1, 2, 'cauldron'); s.set(8, 1, 2, 'smooth_quartz'); s.set(8, 2, 2, 'cake')
+    s.fill(3, 7, 1, 1, 2, 2, 'smoker[facing=south,lit=false]'); s.set(8, 1, 2, 'smooth_stone'); s.set(8, 2, 2, 'cake')
     s.loot(10, 1, 2); s.loot(9, 1, 2, 'south', 'barrel'); s.set(3, 3, 2, 'cobweb'); s.set(11, 3, 5, 'cobweb'); s.set(7, 4, 3, 'hospimc:tl_lamp[axis=x]')
     s.sign(5, 3, 2, 'south', 'Large: 1 stent', 'Family: 4 stents'); s.sign(7, 3, 2, 'south', 'Frying fat last', 'changed: 1998')
     s.sign(3, 1, 7, 'south', 'Salad?', 'Second opinion.'); s.sign(7, 1, 7, 'south', 'Sponsored by', 'Cardiologie', 'UZ. See you soon!'); s.sign(11, 1, 7, 'south', 'AED: behind', 'the mayonnaise')
@@ -192,14 +192,14 @@ def mug_crash():
     s = Build('mug_crash', 19, 9, 15)
     for x in range(3, 17):                                          # the skid mark
         for z in range(4, 11):
-            if abs(z - 7) < 3 - (x < 6) + s.r.random() - .5: s.set(x, 0, z, ['coarse_dirt', 'gravel', 'coal_block', 'coarse_dirt'])
+            if abs(z - 7) < 3 - (x < 6) + s.r.random() - .5: s.set(x, 0, z, ['coarse_dirt', 'gravel', 'black_concrete_powder', 'coarse_dirt'])
     Y, W, R = 'yellow_concrete', 'white_concrete', 'red_concrete'
     s.fill(4, 9, 1, 4, 5, 9, W); s.fill(4, 9, 2, 2, 5, 9, R); s.fill(4, 9, 4, 4, 5, 9, Y); s.fill(5, 9, 2, 3, 6, 8, None); s.fill(5, 9, 1, 1, 6, 8, 'gray_concrete')
     s.fill(3, 3, 1, 2, 5, 9, Y); s.fill(3, 3, 3, 3, 6, 8, 'black_stained_glass'); s.fill(4, 4, 3, 3, 5, 9, 'black_stained_glass'); s.fill(4, 4, 2, 2, 6, 8, 'gray_concrete'); s.set(3, 3, 7, None)
     s.fill(6, 7, 2, 3, 9, 9, None); s.fill(6, 7, 1, 1, 10, 10, 'smooth_stone_slab'); s.set(9, 4, 5, None); s.set(9, 3, 5, None); s.set(8, 4, 5, None)
     s.fill(10, 10, 1, 3, 6, 8, Y); s.set(10, 3, 6, None); s.fill(11, 11, 2, 2, 7, 7, Y)
     s.fill(13, 16, 1, 1, 9, 9, Y); s.set(14, 1, 9, W); s.fill(17, 17, 1, 3, 9, 9, R); s.set(16, 2, 9, 'iron_bars'); s.set(18, 3, 9, 'iron_bars')      # the tail came off
-    s.set(7, 5, 7, 'iron_block'); s.set(7, 6, 7, 'iron_block')
+    s.fill(7, 7, 5, 6, 7, 7, 'light_gray_concrete')
     for i in range(1, 6): s.set(7 - i, 6, 7, 'smooth_stone_slab')
     for i in range(1, 4): s.set(7, 6, 7 + i, 'smooth_stone_slab')
     s.fill(10, 15, 1, 1, 12, 12, 'smooth_stone_slab'); s.set(12, 1, 3, 'smooth_stone_slab'); s.set(13, 1, 3, 'smooth_stone_slab'); s.set(14, 1, 2, 'smooth_stone_slab')
@@ -221,20 +221,20 @@ def quarantainekamp():
             edge = x in (0, 22) or z in (0, 20)
             if edge and not (z == 20 and 10 <= x <= 12):
                 if (x + z) % 5 == 0: s.fill(x, x, 1, 3, z, z, 'yellow_concrete' if (x + z) % 2 else 'black_concrete')
-                elif s.r.random() < .9: s.fill(x, x, 1, 2, z, z, 'iron_bars')
+                elif s.r.random() < .9: s.fill(x, x, 1, 2, z, z, 'dark_oak_fence')
             elif not edge and (10 <= x <= 12 or z == 12): s.set(x, 0, z, ['gravel', 'coarse_dirt', 'packed_mud'])
     def tent(x0, z0, colour):
         s.fill(x0, x0 + 6, 0, 0, z0, z0 + 5, 'hospimc:gray_linoleum')
         for i, y in ((0, 1), (0, 2), (1, 3), (2, 4), (3, 4)):
             for x in {x0 + i, x0 + 6 - i}:
-                for z in range(z0, z0 + 6): s.set(x, y, z, colour if z not in (z0 + 2, z0 + 3) or y > 2 else 'white_wool')
+                for z in range(z0, z0 + 6): s.set(x, y, z, colour if z not in (z0 + 2, z0 + 3) or y > 2 else 'white_concrete')
         s.fill(x0 + 1, x0 + 5, 1, 2, z0, z0, colour); s.fill(x0 + 2, x0 + 4, 3, 3, z0, z0, colour)
         s.set(x0 + 3, 3, z0 + 2, 'hospimc:tl_lamp[axis=z]')
-    for x0, z0, c in ((2, 2, 'light_blue_wool'), (14, 2, 'white_wool'), (2, 13, 'lime_wool')): tent(x0, z0, c)
+    for x0, z0, c in ((2, 2, 'light_blue_concrete'), (14, 2, 'white_concrete'), (2, 13, 'lime_concrete')): tent(x0, z0, c)
     for x0, z0 in ((2, 2), (14, 2)):
-        for x in (1, 3, 5): s.bed(x0 + x, z0 + 1)
-        s.iv(x0 + 2, 1, z0 + 1)
-    s.loot(18, 1, 3); s.loot(3, 1, 14); s.loot(4, 1, 14, 'south', 'barrel'); s.set(7, 1, 14, 'hospimc:lab_bench[facing=south]'); s.set(6, 1, 14, 'hospimc:lab_bench[facing=south]'); s.set(7, 1, 16, 'hospimc:icu_monitor[facing=west]')
+        for x in (1, 3, 5): s.bed(x0 + x, z0 + 1, block='hospimc:hospital_bed' if x == 3 else 'white_bed')
+    s.iv(4, 1, 3)
+    s.loot(18, 1, 3); s.loot(3, 1, 14); s.loot(4, 1, 14, 'south', 'barrel'); s.fill(6, 7, 1, 1, 14, 14, 'smooth_stone'); s.set(6, 2, 14, 'candle[candles=2,lit=false]'); s.set(7, 2, 14, 'potted_red_mushroom')
     for x, y, z in ((15, 1, 14), (16, 1, 14), (17, 1, 14), (18, 1, 14), (15, 1, 15), (16, 1, 15), (17, 1, 15), (15, 2, 14), (16, 2, 14), (17, 2, 14), (15, 2, 15), (16, 3, 14)): s.set(x, y, z, 'white_wool')   # the national reserve of toilet paper
     s.sign(16, 1, 17, 0, 'STRATEGIC STOCK', 'Toilet paper', '1 sheet p.p.')
     s.fill(13, 14, 0, 0, 17, 18, 'smooth_stone'); s.walls(13, 15, 1, 1, 17, 19, 'yellow_concrete'); s.set(14, 1, 19, None); s.set(14, 1, 18, 'spruce_stairs[facing=south]')     # check-in
@@ -278,11 +278,11 @@ def pesthuis():
     s.sign(5, 2, 11, 'south', 'Bloodletting:', '2 for 1', 'on Tuesdays', wood='dark_oak'); s.sign(8, 2, 11, 'south', 'You have plague.', 'If not: wait.', wood='dark_oak')
     s.set(4, 1, 12, 'pumpkin'); s.fill(9, 9, 1, 2, 12, 12, 'dark_oak_fence'); s.set(9, 3, 12, 'lantern')
     for y in range(1, 6): s.set(3, y, 3, 'ladder[facing=south]')
-    s.fill(7, 9, 1, 1, 3, 3, 'dark_oak_slab[type=top]'); s.set(7, 2, 3, 'candle[candles=3,lit=true]'); s.set(9, 2, 3, 'skeleton_skull[rotation=0]'); s.set(5, 1, 3, 'cauldron'); s.set(6, 1, 3, 'brewing_stand')
+    s.fill(7, 9, 1, 1, 3, 3, 'dark_oak_slab[type=top]'); s.set(7, 2, 3, 'candle[candles=3,lit=true]'); s.set(9, 2, 3, 'skeleton_skull[rotation=0]'); s.set(5, 1, 3, 'cauldron'); s.set(6, 1, 3, 'decorated_pot')
     s.sign(8, 3, 3, 'south', 'Leeches: washed', '(once)', wood='dark_oak'); s.loot(9, 1, 5, 'west', 'barrel')
     s.set(3, 1, 9, 'hay_block'); s.set(3, 1, 8, 'red_carpet'); s.set(9, 1, 9, 'bookshelf'); s.set(9, 2, 9, 'bookshelf'); s.set(6, 4, 6, 'lantern[hanging=true]')
     for x, z in ((3, 9), (5, 9), (8, 9)): s.set(x, 6, z, 'hay_block'); s.set(x, 6, z - 1, 'white_carpet')
-    s.loot(9, 6, 3); s.set(8, 6, 3, 'bookshelf'); s.set(8, 7, 3, 'cobweb'); s.set(2, 8, 10, 'cobweb'); s.set(10, 8, 10, 'cobweb'); s.set(4, 6, 6, 'potted_wither_rose')
+    s.loot(9, 6, 3); s.set(8, 6, 3, 'bookshelf'); s.set(8, 7, 3, 'cobweb'); s.set(2, 8, 10, 'cobweb'); s.set(10, 8, 10, 'cobweb'); s.set(4, 6, 6, 'potted_dead_bush')
     s.mob(7, 1, 6, 'witch', 'Plague Doctor, Still Practising', chest=None); s.mob(5, 6, 5, 'zombie_villager', 'It Is Just a Cough'); s.mob(8, 6, 7, 'zombie_villager', 'Third Bloodletting Today'); s.mob(4, 1, 6, 'bogged')
     s.scatter(16, 1, ['brown_mushroom', 'fern', 'short_grass', 'red_mushroom'], 0, 12, 11, 12); s.scatter(10, 1, ['brown_mushroom', 'short_grass'], 0, 1)
     return s
@@ -295,11 +295,11 @@ def bloedmobiel():
     s.fill(2, 14, 2, 5, 2, 6, 'white_concrete'); s.fill(3, 13, 3, 4, 3, 5, None); s.fill(3, 13, 2, 2, 3, 5, 'hospimc:white_linoleum')
     s.fill(2, 14, 3, 3, 2, 2, 'red_concrete'); s.fill(2, 14, 3, 3, 6, 6, 'red_concrete')
     for x in (6, 7, 10, 11): s.set(x, 4, 6, 'black_stained_glass'); s.set(x, 4, 2, 'black_stained_glass')
-    s.fill(14, 14, 3, 4, 3, 5, 'black_stained_glass'); s.fill(15, 15, 2, 2, 2, 6, 'light_gray_concrete'); s.set(15, 2, 3, 'redstone_lamp'); s.set(15, 2, 5, 'redstone_lamp')
+    s.fill(14, 14, 3, 4, 3, 5, 'black_stained_glass'); s.fill(15, 15, 2, 2, 2, 6, 'light_gray_concrete'); s.set(15, 2, 3, 'yellow_concrete'); s.set(15, 2, 5, 'yellow_concrete')
     for x in (4, 12):
         for z in (2, 6): s.set(x, 1, z, 'black_concrete')
     s.set(3, 1, 6, 'black_concrete'); s.fill(5, 11, 1, 1, 3, 5, 'gray_concrete')
-    s.fill(4, 4, 3, 4, 6, 6, None); s.set(4, 2, 7, 'smooth_quartz_stairs[facing=north]'); s.set(4, 1, 7, 'smooth_quartz'); s.set(4, 1, 8, 'smooth_quartz_stairs[facing=north]')
+    s.fill(4, 4, 3, 4, 6, 6, None); s.set(4, 2, 7, 'diorite_stairs[facing=north]'); s.set(4, 1, 7, 'polished_diorite'); s.set(4, 1, 8, 'diorite_stairs[facing=north]')
     s.text(9.5, 5.1, 7.03, 1.5, 'BLOEDMOBIEL', '#8c1010')
     s.set(8, 6, 4, 'red_concrete'); s.set(8, 7, 4, 'red_concrete'); s.set(7, 6, 4, 'red_concrete'); s.set(9, 6, 4, 'red_concrete'); s.set(8, 6, 3, 'red_concrete'); s.set(8, 6, 5, 'red_concrete')     # a drop
     s.bed(6, 3, 3, facing='west'); s.iv(8, 3, 3); s.set(3, 3, 3, 'potted_poppy'); s.loot(9, 3, 3)
@@ -336,7 +336,7 @@ def boomhut():
     s.fill(4, 8, 9, 9, 11, 11, None); s.set(4, 9, 11, 'lantern'); s.set(8, 9, 11, 'lantern')
     s.text(6.5, 10.1, 10.06, .95, 'TROPISCHE GENEESKUNDE\nafdeling Boom', '#0a2410')
     s.sign(7, 2, 8, 'south', 'Institute for', 'Tropical Medicine', 'Budget cuts: up', wood='jungle'); s.sign(5, 2, 8, 'south', 'No lift.', 'Itchy? Also up.', wood='jungle')
-    s.set(3, 8, 3, 'hospimc:lab_bench[facing=south]'); s.set(4, 8, 3, 'hospimc:lab_bench[facing=south]'); s.set(5, 8, 3, 'cauldron'); s.set(5, 10, 3, 'cobweb')
+    s.fill(3, 4, 8, 8, 3, 3, 'bamboo_planks'); s.set(3, 9, 3, 'potted_red_mushroom'); s.set(4, 9, 3, 'candle[candles=2,lit=false]'); s.set(5, 8, 3, 'composter'); s.set(5, 10, 3, 'cobweb')
     s.loot(8, 8, 3); s.loot(9, 8, 3, 'south', 'barrel'); s.bed(9, 6, 8); s.set(9, 8, 5, 'potted_fern'); s.set(3, 8, 7, 'potted_bamboo'); s.set(3, 10, 5, 'lantern[hanging=true]')
     s.sign(7, 10, 3, 'south', 'Mosquito count:', '1, but BIG', wood='jungle'); s.sign(4, 10, 3, 'south', 'Do not lick', 'the samples', wood='jungle')
     s.set(6, 10, 3, 'cobweb'); s.set(9, 10, 8, 'cobweb'); s.set(3, 10, 8, 'cobweb')
@@ -359,12 +359,12 @@ def strandpost():
     s.fill(6, 6, 5, 6, 7, 7, None); s.fill(4, 4, 6, 6, 7, 7, 'glass_pane'); s.fill(8, 8, 6, 6, 7, 7, 'glass_pane'); s.set(3, 6, 4, 'glass_pane'); s.set(9, 6, 4, 'glass_pane')
     for i in range(4): s.fill(5, 7, 4 - i, 4 - i, 10 + i, 10 + i, 'birch_stairs[facing=north]')
     s.fill(5, 7, 5, 5, 9, 9, None); s.text(6.5, 7.15, 8.05, 1.1, 'STRANDPOST', '#ffffff')
-    s.loot(4, 5, 3); s.set(5, 5, 3, 'hospimc:medicine_cabinet[facing=south]'); s.bed(8, 3, 5); s.set(6, 7, 4, 'hospimc:tl_lamp[axis=x]'); s.set(4, 5, 6, 'barrel[facing=up]')
+    s.loot(4, 5, 3); s.set(5, 5, 3, 'birch_shelf[facing=south]'); s.bed(8, 3, 5); s.set(6, 7, 4, 'hospimc:tl_lamp[axis=x]'); s.set(4, 5, 6, 'barrel[facing=up]')
     s.sign(5, 6, 8, 'south', 'EHBO', 'Jellyfish sting?', 'We only have', 'pickle juice'); s.sign(7, 6, 8, 'south', 'Red flag: sea', 'Green flag: bar'); s.sign(6, 7, 3, 'south', 'Sun cream', 'factor: "inside"')
     s.fill(11, 11, 1, 9, 12, 12, 'birch_fence'); s.fill(12, 12, 8, 9, 12, 12, 'red_wool')                        # the red flag
     s.sign(9, 1, 12, 0, 'SEA CLOSED', 'Reason: wet')
     s.fill(1, 1, 1, 2, 11, 11, 'birch_fence'); s.fill(0, 2, 3, 3, 10, 12, 'yellow_wool'); s.set(1, 4, 11, 'yellow_carpet'); s.set(2, 1, 11, 'birch_stairs[facing=north]')          # parasol
-    s.loot(6, 1, 3, 'south', 'barrel'); s.set(7, 1, 3, 'barrel[facing=up]'); s.set(4, 1, 5, 'cobweb'); s.set(8, 1, 4, 'sponge')
+    s.loot(6, 1, 3, 'south', 'barrel'); s.set(7, 1, 3, 'barrel[facing=up]'); s.set(4, 1, 5, 'cobweb')
     s.mob(6, 5, 5, 'zombie', 'Lifeguard, Swimming Diploma Pending', chest=None, health=30); s.mob(5, 1, 6, 'zombie', 'Tourist, Third-Degree Pink', head='minecraft:leather_helmet', chest=None)
     return s
 
@@ -388,7 +388,7 @@ def gipskamer():
     s.text(7.5, 4.1, 10.06, 1.0, 'SKI-EHBO', '#ffffff')
     s.fill(3, 3, 1, 3, 3, 3, 'bricks'); s.set(3, 1, 3, 'campfire[lit=true,facing=south]'); s.set(3, 2, 3, None); s.set(3, 3, 3, None); s.set(4, 1, 3, 'cobblestone_slab')
     s.fill(3, 3, 0, 0, 3, 3, 'bricks')
-    for z in (3, 5, 7): s.bed(11, z, 1, facing='east')
+    for z in (3, 5, 7): s.bed(11, z, 1, 'hospimc:hospital_bed' if z == 5 else 'white_bed', 'east')
     s.set(11, 2, 4, 'cobweb'); s.iv(11, 1, 4); s.loot(7, 1, 3); s.loot(3, 1, 7, 'east', 'barrel')
     for x, y, z in ((5, 1, 3), (6, 1, 3), (5, 2, 3), (4, 1, 8)): s.set(x, y, z, 'bone_block')                       # fresh casts
     s.set(6, 2, 3, 'skeleton_skull[rotation=0]'); s.set(7, 4, 6, 'lantern[hanging=true]'); s.set(6, 1, 6, 'white_carpet'); s.set(7, 1, 6, 'red_carpet')
@@ -402,23 +402,22 @@ def gipskamer():
 def thermen():
     """The baths of Spa. Reimbursed for 0%."""
     s = Build('thermen', 19, 10, 17)
-    floor = ['smooth_quartz', 'smooth_quartz', 'quartz_bricks', 'calcite', 'mossy_cobblestone']
+    floor = ['white_concrete', 'white_concrete', 'polished_diorite', 'calcite', 'mossy_cobblestone']
     s.fill(1, 17, 0, 0, 1, 15, floor); s.fill(7, 11, 0, 0, 16, 16, floor)
-    s.walls(4, 14, 1, 1, 4, 11, 'smooth_quartz'); s.fill(5, 13, 0, 0, 5, 10, 'prismarine_bricks'); s.fill(5, 13, 1, 1, 5, 10, 'water')
-    for x, z in ((6, 7), (9, 7), (12, 7)): s.set(x, 0, z, 'sea_lantern')
-    s.fill(7, 11, 1, 1, 12, 12, 'quartz_stairs[facing=north]')
+    s.walls(4, 14, 1, 1, 4, 11, 'white_concrete'); s.fill(5, 13, 0, 0, 5, 10, ['light_blue_concrete', 'light_blue_concrete', 'cyan_concrete']); s.fill(5, 13, 1, 1, 5, 10, 'water')
+    s.fill(7, 11, 1, 1, 12, 12, 'diorite_stairs[facing=north]')
     broken = {(1, 11): 2, (17, 6): 3, (12, 15): 2, (17, 15): 1}
     for x, z in [(x, z) for x in (1, 6, 12, 17) for z in (1, 15)] + [(x, z) for x in (1, 17) for z in (6, 11)]:
         h = broken.get((x, z), 5)
-        s.fill(x, x, 1, h, z, z, 'quartz_pillar'); s.set(x, 1, z, 'chiseled_quartz_block')
-        if h == 5: s.set(x, 5, z, 'chiseled_quartz_block')
-    s.fill(1, 17, 6, 6, 1, 2, ['smooth_quartz'] * 6 + [None]); s.fill(1, 2, 6, 6, 1, 7, 'smooth_quartz'); s.fill(1, 7, 6, 6, 14, 15, ['smooth_quartz'] * 6 + [None]); s.fill(1, 7, 6, 6, 15, 15, 'smooth_quartz')
-    s.fill(4, 14, 7, 7, 1, 1, 'smooth_quartz'); s.fill(6, 12, 8, 8, 1, 1, 'smooth_quartz'); s.fill(8, 10, 9, 9, 1, 1, 'smooth_quartz'); s.fill(2, 16, 1, 5, 1, 1, ['mossy_stone_bricks', 'smooth_quartz', 'smooth_quartz', 'smooth_quartz'])
-    s.set(6, 6, 2, 'smooth_quartz'); s.text(9.5, 6.95, 2.06, 1.7, 'THERMEN VAN SPA', '#b08a2e')
-    for x in (6, 12): s.fill(x, x, 1, 5, 1, 1, 'quartz_pillar')
-    s.set(15, 1, 12, 'quartz_pillar[axis=x]'); s.set(14, 1, 13, 'quartz_pillar[axis=x]'); s.set(13, 1, 13, 'quartz_pillar[axis=x]'); s.set(16, 1, 10, 'smooth_quartz_slab')
+        s.fill(x, x, 1, h, z, z, 'polished_diorite'); s.set(x, 1, z, 'chiseled_stone_bricks')
+        if h == 5: s.set(x, 5, z, 'chiseled_stone_bricks')
+    s.fill(1, 17, 6, 6, 1, 2, ['white_concrete'] * 6 + [None]); s.fill(1, 2, 6, 6, 1, 7, 'white_concrete'); s.fill(1, 7, 6, 6, 14, 15, ['white_concrete'] * 6 + [None]); s.fill(1, 7, 6, 6, 15, 15, 'white_concrete')
+    s.fill(4, 14, 7, 7, 1, 1, 'white_concrete'); s.fill(6, 12, 8, 8, 1, 1, 'white_concrete'); s.fill(8, 10, 9, 9, 1, 1, 'white_concrete'); s.fill(2, 16, 1, 5, 1, 1, ['mossy_stone_bricks', 'white_concrete', 'white_concrete', 'white_concrete'])
+    s.set(6, 6, 2, 'white_concrete'); s.text(9.5, 6.95, 2.06, 1.7, 'THERMEN VAN SPA', '#b08a2e')
+    for x in (6, 12): s.fill(x, x, 1, 5, 1, 1, 'polished_diorite')
+    s.set(15, 1, 12, 'polished_diorite'); s.set(14, 1, 13, 'polished_diorite'); s.set(13, 1, 13, 'polished_diorite'); s.set(16, 1, 10, 'smooth_stone_slab')
     s.loot(9, 1, 2); s.loot(3, 1, 2, 'south', 'barrel'); s.set(8, 1, 2, 'potted_fern'); s.set(10, 1, 2, 'potted_fern')
-    for z in (6, 8): s.set(2, 1, z, 'hospimc:waiting_bench[facing=east]')
+    for z in (6, 8): s.set(2, 1, z, 'birch_stairs[facing=west]')
     s.set(16, 1, 3, 'white_wool'); s.set(16, 2, 3, 'light_blue_carpet'); s.set(15, 1, 3, 'white_carpet')
     s.sign(11, 3, 2, 'south', 'Healing water', 'Reimbursed: 0%', 'Heals: your', 'wallet from money'); s.sign(7, 3, 2, 'south', 'Shower first.', 'We can tell.')
     s.sign(6, 2, 16, 'south', 'Towel on a chair', '= life sentence'); s.sign(4, 2, 2, 'south', 'Temperature:', '37.0 C', '(we all pee)')
@@ -431,19 +430,21 @@ def thermen():
 
 # ---------------------------------------------------------------- loot and places
 
-# item: (weight, min, max). Three to five of these per chest; world/LootHooks.java adds the usual medical loot on top.
-COMMON = {'bread': (6, 1, 3), 'iron_ingot': (6, 1, 4), 'gold_ingot': (3, 1, 3), 'emerald': (2, 1, 2), 'hospimc:bandage': (6, 1, 3)}
+# Small places are common and easy, so nothing here may beat a village: no ore, quartz or iron blocks, no room blocks (those are bought for the
+# hospital), and less metal per chest than a dungeon or a weaponsmith.
+# item: (weight, min, max). Two to four of these per chest; world/LootHooks.java adds the usual medical loot on top.
+COMMON = {'bread': (6, 1, 3), 'iron_ingot': (5, 1, 3), 'gold_ingot': (2, 1, 2), 'emerald': (1, 1, 1), 'hospimc:bandage': (6, 1, 3)}
 PLACES = {
     wachtapotheek: (['plains', 'sunflower_plains', 'mushroom_fields'],
         {'hospimc:dafalgan': (8, 1, 2), 'hospimc:vervallen_dafalgan': (8, 1, 3), 'hospimc:placebo': (6, 1, 2), 'hospimc:oogdruppels': (5, 1, 2), 'hospimc:ventolin': (4, 1, 1), 'glass_bottle': (5, 1, 4)}),
     frituur_de_bypass: (['forest', 'dappled_forest', 'windswept_forest'],
         {'baked_potato': (14, 3, 8), 'poisonous_potato': (5, 1, 2), 'cooked_beef': (6, 1, 3), 'hospimc:statines': (8, 1, 2), 'hospimc:coffee': (5, 1, 2)}),
     mug_crash: (['desert', 'badlands', 'eroded_badlands', 'wooded_badlands'],
-        {'hospimc:perfusie': (8, 1, 2), 'hospimc:adrenaline': (4, 1, 1), 'hospimc:sterile_steel': (6, 1, 3), 'hospimc:circuit_board': (4, 1, 1), 'redstone': (6, 2, 6), 'hospimc:halskraag': (1, 1, 1)}),
+        {'hospimc:perfusie': (8, 1, 2), 'hospimc:adrenaline': (2, 1, 1), 'hospimc:sterile_steel': (5, 1, 2), 'hospimc:circuit_board': (2, 1, 1), 'redstone': (6, 2, 6), 'hospimc:halskraag': (1, 1, 1)}),
     quarantainekamp: (['savanna', 'savanna_plateau', 'windswept_savanna'],
-        {'hospimc:vaccine': (7, 1, 2), 'hospimc:neusmasker': (1, 1, 1), 'hospimc:covid_suit': (1, 1, 1), 'hospimc:medical_fabric': (7, 1, 4), 'paper': (10, 4, 12), 'hospimc:patient_file': (2, 1, 1)}),
+        {'hospimc:vaccine': (7, 1, 2), 'hospimc:neusmasker': (1, 1, 1), 'hospimc:covid_suit': (1, 1, 1), 'hospimc:medical_fabric': (7, 1, 4), 'paper': (10, 4, 12), 'hospimc:patient_file': (1, 1, 1)}),
     pesthuis: (['swamp', 'mangrove_swamp', 'dark_forest', 'pale_garden'],
-        {'hospimc:huismiddeltje': (8, 1, 2), 'hospimc:blood_sample': (8, 1, 3), 'spider_eye': (5, 1, 3), 'bone': (6, 1, 4), 'golden_apple': (2, 1, 1), 'hospimc:patient_file': (2, 1, 1), 'book': (5, 1, 2)}),
+        {'hospimc:huismiddeltje': (8, 1, 2), 'hospimc:blood_sample': (8, 1, 3), 'spider_eye': (5, 1, 3), 'bone': (6, 1, 4), 'golden_apple': (1, 1, 1), 'hospimc:patient_file': (1, 1, 1), 'book': (5, 1, 2)}),
     bloedmobiel: (['birch_forest', 'old_growth_birch_forest', 'flower_forest', 'cherry_grove', 'meadow'],
         {'hospimc:blood_sample': (12, 1, 4), 'cookie': (10, 2, 8), 'beetroot_soup': (4, 1, 1), 'hospimc:perfusie': (5, 1, 2), 'hospimc:slaapmasker': (1, 1, 1), 'red_dye': (4, 1, 4)}),
     boomhut: (['jungle', 'bamboo_jungle', 'sparse_jungle'],
@@ -470,7 +471,7 @@ if __name__ == '__main__':
         name = lambda i: i if ':' in i else 'minecraft:' + i
         entries = [{'type': 'minecraft:item', 'name': name(i), 'weight': w}
                    | ({'modifier': {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}} if hi > 1 else {}) for i, (w, lo, hi) in (loot | COMMON).items()]
-        write(f'loot_table/chests/small/{id}', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 5}, 'entries': entries}], 'random_sequence': f'hospimc:chests/small/{id}'})
+        write(f'loot_table/chests/small/{id}', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}, 'entries': entries}], 'random_sequence': f'hospimc:chests/small/{id}'})
         write(f'tags/worldgen/biome/has_structure/{id}', {'values': [name(b) for b in biomes]})
         write(f'worldgen/template_pool/small/{id}', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
             'element_type': 'minecraft:single_pool_element', 'location': f'hospimc:small/{id}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
