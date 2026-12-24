@@ -546,6 +546,22 @@ They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get h
 walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
 cancels the call and pays the helper back.
 
+**The Stagiair.** From ASO, HAIO or ANIOS you may supervise a student: click them next to the helpers on the Spoedbord, once. From
+then on they come along on every call you take or join, on top of a helper and whatever the size of your team, until you click again.
+
+- **Free.** Students don't get paid.
+- **A second bag.** They carry 18 extra stacks: right-click them to open the bag, and what doesn't fit in your own full inventory they
+  pick up themselves within 5 blocks (not what you threw away). Back home they hand everything over and leave; if the call ends
+  while you're still out, they walk home with you. Invoices and reports in the bag count as call loot for the ambulance.
+- **They faint.** They don't fight, and when a patient dies within 6 blocks there's a 12% chance that they faint (at most once a minute
+  after getting up). They stay down, bag shut, until you or a colleague right-clicks them and stays within 3 blocks for 2.5 seconds.
+  The screen tells you where they lie. They also faint when you die, so the bag waits there with them.
+- **They can be robbed.** 40 health, 4 armor, +25% health per triage colour. Patients can't hurt them while they lie there, but rivals can.
+  Knocked out for real, the bag falls on the ground and there is no new student until the next in-game day.
+- **Out of reach?** Click them twice on the Spoedbord and the faculty collects them. The bag is gone then.
+
+Logging off or a server restart loses nothing: the student and the bag come back with you.
+
 **A ride to the call: the MUG.** Once you've taken a call, the third row of the Spoedbord calls a ride. After 10 seconds it takes
 every colleague within 16 blocks of the board, with their helpers, to just outside the zone. Sneak (or walk away) to stay behind.
 
@@ -1223,6 +1239,7 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **I Could Have Walked**: Ride along with the MUG or the helicopter
 - **Delegating Is a Skill**: Take a hired helper on a call
 - **HR Would Like a Word**: Lose a hired helper on the job *(hidden)*
+- **See One, Do One, Faint One**: Help a fainted Stagiair back on their feet
 - **Multidisciplinary Meeting**: Finish a call that at least three colleagues showed up for
 - **Auscultating a Tree**: Reach Burnout III *(hidden)*
 - **And How Does That Make You Feel?**: Clear your burnout on the PAAZ couch

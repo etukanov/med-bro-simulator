@@ -125,6 +125,7 @@ LOOKUP = [
 ]),
 ("HELPERS", "Helpers and rides", [
     ("Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"),
+    ("Stagiair", "From **ASO / HAIO / ANIOS**, free, at the Spoedbord.\n\nComes on every call with **18 extra stacks**. Right-click for the bag.\n\nFainted? Right-click and stay close."),
     ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nNo Nether, no End.\n**Helipad III**: one free flight a day."),
 ]),
 ("WORLD", "Strange things", [

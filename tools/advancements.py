@@ -64,6 +64,7 @@ A = [
  ("mug_ride", "first_call", "mug_rugzak", "I Could Have Walked", "Ride along with the MUG or the helicopter", {}),
  ("helper", "first_call", "minecraft:gold_nugget", "Delegating Is a Skill", "Take a hired helper on a call", {}),
  ("helper_lost", "helper", "minecraft:bone", "HR Would Like a Word", "Lose a hired helper on the job", dict(hidden=True)),
+ ("student_fainted", "first_call", "minecraft:bundle", "See One, Do One, Faint One", "Help a fainted Stagiair back on their feet", {}),
  ("team_call", "first_call", "scrub_top", "Multidisciplinary Meeting", "Finish a call that at least three colleagues showed up for", {}),
  ("burnout", "first_call", "paaz_couch", "Auscultating a Tree", "Reach Burnout III", dict(hidden=True)),
  ("couch", "first_call", "xanax", "And How Does That Make You Feel?", "Clear your burnout on the PAAZ couch", {}),
