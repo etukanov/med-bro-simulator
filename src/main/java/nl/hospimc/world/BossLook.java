@@ -30,6 +30,7 @@ public enum BossLook {
     CLOSED_WARD_NURSE("The Head Nurse of the Closed Ward"),
     DECOMPRESSION_CHAMBER("The Decompression Chamber"),
     BIG_PHARMA_CEO("The Big Pharma CEO"),
+    NUMBER_743("Number 743"),
     // exams, see Exams
     EXAM_PROCTOR("Admission Exam Proctor"),
     ANATOMY_PROFESSOR("Professor of Anatomy"),

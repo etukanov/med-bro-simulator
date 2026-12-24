@@ -147,7 +147,6 @@ def glow(e): return {**e, 'shade_direction_override': 'up', 'light_emission': 15
 lamp = [box([4, 14.75, 0], [12, 16, 16], part='white')]
 for x in (5.25, 9): lamp += [glow(box([x, 13.25, .75], [x + 1.75, 14.75, 15.25], part='light'))] + [box([x - .15, 13.1, z], [x + 1.9, 14.75, z + .75], part='cap') for z in (0, 15.25)]
 model('tl_lamp', {'parts': 'furniture_parts'}, lamp, ambientocclusion=False)
-write(f'{A}/blockstates/tl_lamp.json', {'variants': {'axis=z': {'model': 'hospimc:block/tl_lamp'}, 'axis=x': {'model': 'hospimc:block/tl_lamp', 'y': 90}}})
 model('tl_lamp', {'parts': 'furniture_parts'}, up(lamp, -6), 'item', display={
     'gui': {'rotation': [-30, 45, 0], 'scale': [.72, .72, .72]}, 'ground': {'translation': [0, 3, 0], 'scale': [.3, .3, .3]},
     'fixed': {'rotation': [90, 0, 0], 'scale': [.6, .6, .6]},
