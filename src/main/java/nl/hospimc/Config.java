@@ -59,6 +59,11 @@ public class Config {
     /** Seconds between chances for a villager near each player to fall ill. 0 turns patients off. */
     public int patientIntervalSeconds = 90;
 
+    /** Chance (0-100) per in-game day that a hospital finds a Rampenplan (a siege of its own hospital) on its Spoedbord. 0 turns it off. */
+    public double rampenplanChancePercent = 20;
+    /** In-game days without a Rampenplan after a hospital has had one. */
+    public int rampenplanRestDays = 3;
+
     /** Burnout: every call adds to a meter (0-100); from 45 up you get slower and hit softer. Set to false to turn it off. */
     public boolean burnoutEnabled = true;
     /** How much burnout one call adds. */

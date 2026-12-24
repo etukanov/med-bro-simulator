@@ -2,6 +2,7 @@ package nl.hospimc.menu;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
@@ -21,6 +22,7 @@ import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.MugRide;
 import nl.hospimc.world.MugRide.Ride;
+import nl.hospimc.world.Rampenplan;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,11 +31,12 @@ import java.util.UUID;
 /** Spoedbord menu: how calls work, today's calls and the running call (click to abandon); below them, the helpers you can hire and the rides to a call. */
 public class SpoedbordMenu extends ButtonMenu {
     private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
+    private static final int RAMPENPLAN = 5;
     private static final int HELPER_INFO = 9;
     private static final int[] HELPER_COLS = {11, 13, 15, 17};
     private static final int RIDE_INFO = 18, MUG = 20, HELICOPTER = 24;
     private final ServerPlayer viewer;
-    private boolean confirmAbandon, confirmGiveUp;
+    private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
 
     public SpoedbordMenu(int id, Inventory inv, ServerPlayer viewer, BlockPos pos) {
         super(MenuType.GENERIC_9x3, id, inv, new SimpleContainer(0), 3, 0, 3, pos, ModBlocks.SPOEDBORD);
@@ -91,6 +94,7 @@ public class SpoedbordMenu extends ButtonMenu {
         }
         List<Calls.Offer> offers = Calls.offers(h);
         for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) icons.setItem(OFFER_COLS[i], offerIcon(offers.get(i)));
+        icons.setItem(RAMPENPLAN, rampenplanIcon(h));
         icons.setItem(HELPER_INFO, icon(Items.NAME_TAG, Component.literal("🤝 Hire a helper").withStyle(ChatFormatting.AQUA), List.of(
                 line("Short on colleagues? Book one before you take a call.", ChatFormatting.GRAY),
                 line("One per player, for one call. If they die, your euros are gone.", ChatFormatting.GRAY),
@@ -109,6 +113,41 @@ public class SpoedbordMenu extends ButtonMenu {
                 line("No ride back: you carry the loot home on foot.", ChatFormatting.RED)), false));
         icons.setItem(MUG, rideIcon(Ride.MUG));
         icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
+    }
+
+    /** A goat horn without the name of its tune in the tooltip. */
+    private static ItemStack horn(Component name, List<Component> lore, boolean glow) {
+        ItemStack stack = icon(Items.GOAT_HORN, name, lore, glow);
+        stack.remove(DataComponents.INSTRUMENT);
+        return stack;
+    }
+
+    private ItemStack rampenplanIcon(UUID h) {
+        List<Component> lore = new ArrayList<>();
+        String running = Rampenplan.statusLine(h);
+        if (running != null) {
+            lore.add(line(running, ChatFormatting.AQUA));
+            lore.add(Component.empty());
+            lore.add(confirmRampenplan ? line("⚠ Click again to really give up", ChatFormatting.RED) : line("Click: give up", ChatFormatting.DARK_GRAY));
+            return horn(Component.literal("🚨 Rampenplan").withStyle(ChatFormatting.RED), lore, true);
+        }
+        lore.add(line("This time the patients come to you:", ChatFormatting.GRAY));
+        lore.add(line(Rampenplan.waves(h) + " waves, then the minister.", ChatFormatting.GRAY));
+        lore.add(line("Keep them off the desk.", ChatFormatting.GRAY));
+        if (!Rampenplan.isOffered(h)) {
+            lore.add(Component.empty());
+            lore.add(line("Not today. Some days it's on the board.", ChatFormatting.DARK_GRAY));
+            return horn(Component.literal("Rampenplan").withStyle(ChatFormatting.GRAY), lore, false);
+        }
+        lore.add(line("Win: " + Wallet.format(Rampenplan.subsidy(h)) + " for the kas and", ChatFormatting.GOLD));
+        lore.add(line(Rampenplan.reports(h) + " Casusverslagen per defender.", ChatFormatting.GOLD));
+        lore.add(line("Lose: no reward, that's all.", ChatFormatting.GRAY));
+        lore.add(line("Only today, and only once.", ChatFormatting.GRAY));
+        lore.add(Component.empty());
+        String why = Rampenplan.blocker(viewer);
+        lore.add(why != null ? line("✖ " + why, ChatFormatting.RED) : confirmRampenplan ? line("⚠ Click again: they WILL come", ChatFormatting.RED)
+                : line("▶ Click to start it", ChatFormatting.YELLOW));
+        return horn(Component.literal("🚨 RAMPENPLAN").withStyle(why == null ? ChatFormatting.RED : ChatFormatting.GRAY), lore, why == null);
     }
 
     private ItemStack rideIcon(Ride r) {
@@ -218,6 +257,7 @@ public class SpoedbordMenu extends ButtonMenu {
             return;
         }
         confirmAbandon = false;
+        if (column != RAMPENPLAN) confirmRampenplan = false;
         if (column == HELPER_COLS[HelperType.STAGIAIR.ordinal()] && Claims.hospitalOf(player) != null) {
             if (Students.lyingAt(player) == null) Students.toggle(player);
             else if (confirmGiveUp) Students.giveUp(player);
@@ -227,6 +267,16 @@ public class SpoedbordMenu extends ButtonMenu {
         confirmGiveUp = false;
         UUID h = Claims.hospitalOf(player);
         if (h == null) return;
+        if (column == RAMPENPLAN && (Rampenplan.isRunning(h) || Rampenplan.blocker(player) == null)) {
+            if (!confirmRampenplan) {
+                confirmRampenplan = true;
+                return;
+            }
+            confirmRampenplan = false;
+            if (Rampenplan.isRunning(h)) Rampenplan.giveUp(player);
+            else if (Rampenplan.start(player)) player.closeContainer();
+            return;
+        }
         for (HelperType t : HelperType.values()) if (HELPER_COLS[t.ordinal()] == column) {
             Helpers.toggle(player, t);
             return;

@@ -25,7 +25,7 @@ public final class MobRewards {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity instanceof Enemy) || !(source.getEntity() instanceof ServerPlayer p) || !(entity.level() instanceof ServerLevel level)) return;
             var tags = entity.entityTags();
-            if (tags.contains(Calls.TAG) || tags.contains(OnCall.TAG) || tags.contains(NightShift.TAG) || tags.contains(Exams.TAG)
+            if (tags.contains(Calls.TAG) || tags.contains(Rampenplan.TAG) || tags.contains(OnCall.TAG) || tags.contains(NightShift.TAG) || tags.contains(Exams.TAG)
                     || tags.contains(Hospital.STAFF_TAG)) return;
             int xp = tags.contains(ThemedMobs.RARE) ? RARE_XP : XP;
             Career.set(p, Career.get(p).addXp(xp));
