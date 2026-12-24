@@ -9,7 +9,7 @@ import nl.hospimc.world.Hospital;
 import java.util.List;
 import java.util.function.Supplier;
 
-/** The helpers you can hire at the Spoedbord. All of them are clearly weaker than a real colleague. */
+/** Who you can take along from the Spoedbord. All of them are clearly weaker than a real colleague. */
 public enum HelperType {
     CO_ASSISTENT("Co-assistent", ChatFormatting.WHITE, 40, 40, 4, 5, Hospital.Tier.PRAKTIJK, () -> ModItems.PATIENT_FILE, () -> Items.WRITABLE_BOOK,
             List.of("Follows you and hits patients with a paper file.", "Sometimes faints when a patient dies nearby."),
@@ -22,7 +22,12 @@ public enum HelperType {
     AMBULANCIER("Ambulancier", ChatFormatting.GOLD, 150, 80, 12, 3, Hospital.Tier.REGIONAAL, () -> ModItems.ORGAANKOELBOX, () -> Items.SHIELD,
             List.of("A tank: patients nearby go for them instead of you.", "Even the mini-boss, now and then."),
             List.of("\"Over here, sir! Yes, you, with the arrows!\"", "\"I'm double-parked, so let's make this quick.\"",
-                    "\"I've had worse on a Saturday night in Leuven.\"", "\"Blue lights are on. That means MOVE.\""));
+                    "\"I've had worse on a Saturday night in Leuven.\"", "\"Blue lights are on. That means MOVE.\"")),
+    /** Not hired but supervised, next to a helper: see {@link Students}. */
+    STAGIAIR("Stagiair", ChatFormatting.GREEN, 0, 40, 4, 0, Hospital.Tier.PRAKTIJK, () -> ModItems.TEXTBOOK, () -> Items.CHEST,
+            List.of("A student who carries 18 extra stacks for you.", "Doesn't fight, and sometimes faints when a", "patient dies nearby: right-click to pick them up."),
+            List.of("\"Is all of this blood supposed to be on the outside?\"", "\"I'm fine. I had breakfast. I'm fine.\"",
+                    "\"My textbook had drawings. This is not a drawing.\"", "\"I carry bags. They said I would learn medicine.\""));
 
     public final String displayName;
     public final ChatFormatting color;

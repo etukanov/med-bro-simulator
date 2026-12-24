@@ -134,6 +134,8 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
 
+**Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
+
 **Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether or the End, and there's no ride back.
 
 **Rampenplan.** On some days the Spoedbord offers a siege on your own hospital: waves of patients storm the reception desk, with the Minister of Health, **Frank Vandenbroucke**, as the boss. It only starts when you click the goat horn twice. Keep them away from reception and beat the minister until he signs your budget: the kas gets a big subsidy (€400 for a Praktijk, €5.000 for a UZ). Losing costs nothing.

@@ -15,6 +15,7 @@ import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.helper.HelperType;
 import nl.hospimc.helper.Helpers;
+import nl.hospimc.helper.Students;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Calls;
@@ -32,10 +33,10 @@ public class SpoedbordMenu extends ButtonMenu {
     private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
     private static final int RAMPENPLAN = 5;
     private static final int HELPER_INFO = 9;
-    private static final int[] HELPER_COLS = {11, 13, 15};
+    private static final int[] HELPER_COLS = {11, 13, 15, 17};
     private static final int RIDE_INFO = 18, MUG = 20, HELICOPTER = 24;
     private final ServerPlayer viewer;
-    private boolean confirmAbandon, confirmRampenplan;
+    private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
 
     public SpoedbordMenu(int id, Inventory inv, ServerPlayer viewer, BlockPos pos) {
         super(MenuType.GENERIC_9x3, id, inv, new SimpleContainer(0), 3, 0, 3, pos, ModBlocks.SPOEDBORD);
@@ -169,7 +170,28 @@ public class SpoedbordMenu extends ButtonMenu {
                 .withStyle(why == null ? ChatFormatting.YELLOW : ChatFormatting.GRAY), lore, why == null);
     }
 
+    private ItemStack studentIcon() {
+        HelperType t = HelperType.STAGIAIR;
+        boolean out = Students.isOut(viewer), signed = Students.signed(viewer);
+        String lying = Students.lyingAt(viewer), why = out || signed ? null : Students.blocker(viewer);
+        List<Component> lore = new ArrayList<>();
+        for (String s : t.description) lore.add(line(s, ChatFormatting.GRAY));
+        lore.add(line("Price: free. Students don't get paid.", ChatFormatting.GOLD));
+        lore.add(line("Comes on top of a helper, in any size of team.", ChatFormatting.GOLD));
+        lore.add(Component.empty());
+        if (lying != null) {
+            lore.add(line("💫 Fainted at " + lying, ChatFormatting.YELLOW));
+            lore.add(confirmGiveUp ? line("⚠ Click again: the faculty collects them, the bag is LOST", ChatFormatting.RED)
+                    : line("Can't get there? Click to let the faculty collect them", ChatFormatting.DARK_GRAY));
+        } else lore.add(out ? line("✔ Out with you right now", ChatFormatting.GREEN)
+                : signed ? line("✔ Comes along on every call. Click to leave them home", ChatFormatting.GREEN)
+                : why == null ? line("▶ Click to sign their internship papers", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+        if (signed && !out && Students.blocker(viewer) != null) lore.add(line("Not today: " + Students.blocker(viewer), ChatFormatting.GOLD));
+        return icon(t.icon.get(), Component.literal(t.displayName).withStyle(why == null ? t.color : ChatFormatting.GRAY), lore, out || signed);
+    }
+
     private ItemStack helperIcon(HelperType t) {
+        if (t == HelperType.STAGIAIR) return studentIcon();
         boolean booked = Helpers.booked(viewer) == t, working = Helpers.working(viewer) == t;
         String why = booked || working ? null : Helpers.blocker(viewer, t);
         List<Component> lore = new ArrayList<>();
@@ -235,6 +257,14 @@ public class SpoedbordMenu extends ButtonMenu {
             return;
         }
         confirmAbandon = false;
+        if (column != RAMPENPLAN) confirmRampenplan = false;
+        if (column == HELPER_COLS[HelperType.STAGIAIR.ordinal()] && Claims.hospitalOf(player) != null) {
+            if (Students.lyingAt(player) == null) Students.toggle(player);
+            else if (confirmGiveUp) Students.giveUp(player);
+            confirmGiveUp = !confirmGiveUp && Students.lyingAt(player) != null;
+            return;
+        }
+        confirmGiveUp = false;
         UUID h = Claims.hospitalOf(player);
         if (h == null) return;
         if (column == RAMPENPLAN && (Rampenplan.isRunning(h) || Rampenplan.blocker(player) == null)) {
@@ -247,7 +277,6 @@ public class SpoedbordMenu extends ButtonMenu {
             else if (Rampenplan.start(player)) player.closeContainer();
             return;
         }
-        confirmRampenplan = false;
         for (HelperType t : HelperType.values()) if (HELPER_COLS[t.ordinal()] == column) {
             Helpers.toggle(player, t);
             return;
