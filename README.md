@@ -326,6 +326,7 @@ one. They can't be crafted and never drop on their own. The harder the structure
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost | 60% | 40% | 55% | 5% |
+| Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | 40% | 55% | 5% |
 | Villages, mineshafts, shipwrecks, ruined portals, igloos, camps and other small ones | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
@@ -554,7 +555,7 @@ then on they come along on every call you take or join, on top of a helper and w
   pick up themselves within 5 blocks (not what you threw away). Back home they hand everything over and leave; if the call ends
   while you're still out, they walk home with you. Invoices and reports in the bag count as call loot for the ambulance.
 - **They faint.** They don't fight, and when a patient dies within 6 blocks there's a 12% chance that they faint (at most once a minute
-  after getting up). They stay down, bag shut, until you or a colleague right-clicks them and stays within 3 blocks for 2.5 seconds.
+  after getting up). They stay down, bag shut, until you or a colleague right-clicks them and stays within 4.5 blocks for 2.5 seconds.
   The screen tells you where they lie. They also faint when you die, so the bag waits there with them.
 - **They can be robbed.** 40 health, 4 armor, +25% health per triage colour. Patients can't hurt them while they lie there, but rivals can.
   Knocked out for real, the bag falls on the ground and there is no new student until the next in-game day.
@@ -607,6 +608,7 @@ It always warns first with a pose, a line of text and particles where it will la
 | The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 18 |
 | The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 19 |
 | The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 18 each |
+| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 18 each |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
@@ -650,6 +652,7 @@ In the Nether and the End you also have to get the loot back through a portal be
 | Hyperbare geneeskunde | Ocean monument | drowned and guardians | The Decompression Chamber (elder guardian) | +70% |
 | Farmalobby | Pillager outpost | pharma reps with crossbows | The Big Pharma CEO (ravager) | +60% |
 | Palliatieve zorg | End city | endermen, shulkers | Skelet van de anatomieles (throws de Boron, calls interns) | +150% |
+| Longziekten | Jessa Ziekenhuis bouwwerf (own building, see below) | patients out of beds, iron lungs and morgue drawers | Number 743 (waiting since 1953) | +80% |
 
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so six at
 most): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
@@ -668,13 +671,31 @@ on top of their usual drops.
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
-call 30 blocks away; zwart picks a random structure theme, without the structure), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+call 30 blocks away; zwart picks a random structure theme, without the structure, but inside the Jessa Ziekenhuis bouwwerf it plays the real call of that building), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at
 your hospital's reception desk and uses up one prescription. It can't skip the extraction risk: not usable on a call,
 not while you carry Ereloonnota's or Casusverslagen, overworld only, and one ride per 10 minutes (kept through
 relogs and death).
+
+### Jessa Ziekenhuis bouwwerf
+
+A hospital that has been "nearly finished" since 1953: three floors, a basement, a roof terrace and a yellow crane you can see from
+far away. It stands in taiga and dark forest, in land that nobody has explored yet. You can walk in without a call: five barrels with
+loot, a supply crate on the roof terrace, and furniture to take home. The building itself is cheap concrete, so demolishing it won't make you rich.
+`/locate structure hospimc:jessa_bouwwerf` finds the nearest one (operators).
+
+The Longziekten call goes step by step, for the whole team together:
+
+1. **Take a ticket** at the machine in the waiting hall. You are number 744. Until then the stairs are fenced off.
+2. **Pull the power lever** in the boiler room, in the basement. It's dark, and patients come at you on the way. When the lights go
+   on, the morgue drawers open behind you.
+3. **Clear the ward** on the first floor. They get out of the beds and the iron lungs.
+4. **Press NEXT** on the director's desk, on the second floor.
+5. **Number 743** gets up in the waiting hall. At half health the skeletons on the benches decide they have waited long enough too.
+
+Stairs, lights and patients are back the way they were for the next team.
 
 ## Burnout
 
@@ -1047,6 +1068,10 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Kleedkast** (locker) | Iron–Medical Fabric–Iron / Iron–Chest–Iron / Iron–Medical Fabric–Iron | right-click swaps your armor and both trinkets with the outfit inside |
 | **Hospital Bed** | 3 Wool / 3 Iron Ingots / Iron Nugget, empty, Iron Nugget | sleep and respawn in it like any bed; counts as a bed for the ICU and the Emergency Department |
 | **TL Lamp** | 3 Iron Ingots / Glass Pane, Redstone Torch, Glass Pane (makes 4) | hangs under a ceiling, light level 15, so no monsters spawn around it; lamps in a row form one long strip; counts as a lantern for the Operating Room |
+| **Iron Lung** | 3 Iron Ingots / Glass Pane, Hospital Bed, Piston / 3 Iron Ingots | two blocks long; right-click for one breath |
+| **Ticket Machine** | Red Dye, Paper, Red Dye / Iron Ingot / Iron Ingot | right-click: take a number |
+| **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
+| **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the
@@ -1246,7 +1271,8 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **This Is Fine**: Finish an Oranje call and get home alive
 - **Not Covered by Insurance**: Finish a Rood call and get home alive *(goal)*
 - **Code Zwart, Code Brown**: Finish a Code Zwart call and get home alive *(goal)*
-- **The Grand Rounds**: Finish all six Code Zwart calls *(challenge)*
+- **Thank You for Your Patience**: Help number 743 in the Jessa Ziekenhuis bouwwerf and get home alive *(goal)*
+- **The Grand Rounds**: Finish all seven Code Zwart calls *(challenge)*
 
 **Mini-bosses**
 

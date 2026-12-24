@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:zwart",
+  "display": {
+    "icon": {
+      "id": "hospimc:ticket_machine"
+    },
+    "title": "Thank You for Your Patience",
+    "description": "Help number 743 in the Jessa Ziekenhuis bouwwerf and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

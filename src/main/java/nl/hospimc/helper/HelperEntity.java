@@ -51,6 +51,8 @@ public class HelperEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> TYPE = SynchedEntityData.defineId(HelperEntity.class, EntityDataSerializers.INT);
     /** How far from their employer a helper picks fights, and from where they catch up by "taking the ambulance". */
     private static final double FIGHT_RANGE = 14, CATCH_UP = 22;
+    /** A little further than you can click them from, or helping would stop the moment it starts. */
+    private static final double HELP_RANGE = 4.5;
     private static final float HEAL = 2f, FAINT_CHANCE = 0.2f, STUDENT_FAINT_CHANCE = 0.12f;
     private static final int HEAL_EVERY = 100, HEAL_RANGE = 10, FAINT_TICKS = 80, FAINT_PAUSE = 400, STUDENT_FAINT_PAUSE = 1200,
             TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, HELP_TICKS = 50, CATCH_BREATH = 100, LOST_SECONDS = 8;
@@ -312,7 +314,7 @@ public class HelperEntity extends PathfinderMob {
             return;
         }
         ServerPlayer p = level.getServer().getPlayerList().getPlayer(helpedBy);
-        if (p == null || !p.isAlive() || p.level() != level || distanceToSqr(p) > 9) {
+        if (p == null || !p.isAlive() || p.level() != level || distanceToSqr(p) > HELP_RANGE * HELP_RANGE) {
             helpedBy = null;
             helped = 0;
             if (p != null) p.sendOverlayMessage(Component.literal("You walked off. The Stagiair is still lying there.").withStyle(net.minecraft.ChatFormatting.RED));

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,part=head": {
+   "model": "hospimc:block/iron_lung_head",
+   "y": 180
+  },
+  "facing=north,part=foot": {
+   "model": "hospimc:block/iron_lung_foot",
+   "y": 180
+  },
+  "facing=east,part=head": {
+   "model": "hospimc:block/iron_lung_head",
+   "y": 270
+  },
+  "facing=east,part=foot": {
+   "model": "hospimc:block/iron_lung_foot",
+   "y": 270
+  },
+  "facing=south,part=head": {
+   "model": "hospimc:block/iron_lung_head"
+  },
+  "facing=south,part=foot": {
+   "model": "hospimc:block/iron_lung_foot"
+  },
+  "facing=west,part=head": {
+   "model": "hospimc:block/iron_lung_head",
+   "y": 90
+  },
+  "facing=west,part=foot": {
+   "model": "hospimc:block/iron_lung_foot",
+   "y": 90
+  }
+ }
+}
