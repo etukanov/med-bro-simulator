@@ -113,6 +113,7 @@ public final class Advancements {
             case ZWART -> grant(p, "zwart");
             default -> { }
         }
+        if (call.dungeon() == Calls.Dungeon.LONGZIEKTEN) grant(p, "bouwwerf");
         if (call.dungeon() != null) grant(p, "all_dungeons", call.dungeon().name().toLowerCase(java.util.Locale.ROOT));
     }
 }
