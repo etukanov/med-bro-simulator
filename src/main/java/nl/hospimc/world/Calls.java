@@ -72,8 +72,8 @@ import java.util.function.Supplier;
  *   <li>Everything a call pays is physical loot: Ereloonnota's (unpaid invoices, worth euros), Casusverslagen
  *       (case reports, study them for XP), klevertjes and more. It drops where you kill things, so you have to
  *       carry it. If you die, it lies where you fell, for anyone to pick up.</li>
- *   <li>Bring it home. Ambulance chasers (and rival players: the server is told roughly where you are) try to
- *       take it off you on the way. Step into your own hospital's grounds to extract: your secretary files the
+ *   <li>Bring it home: walk, or take the free ride ({@link Ambulance}). Ambulance chasers (and rival players: the
+ *       server is told roughly where you are) try to take it off you until you're gone. Step into your own hospital's grounds to extract: your secretary files the
  *       invoices (euros straight into your wallet) and you get an extraction bonus.</li>
  * </ol>
  *
@@ -147,7 +147,7 @@ public final class Calls {
         EXAM_WEEK("Boron & Boulpaep Exam Week", "Patients drop textbooks. The mini-boss throws them.", 20),
         RIZIV_AUDIT("RIZIV Audit", "An inspector checks every invoice: worth more, but the mini-boss is extra tough.", 60),
         HYPOCHONDRIAC_CONVENTION("Hypochondriac Convention", "Swarms of patients with nothing wrong (and head lice). More of them, but weaker.", 20),
-        LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers everywhere on your way home. Great bonus, if you get there.", 75),
+        LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers show up the moment the boss drops. Great bonus, if you get out.", 75),
         /** Only during the {@link Kerstwacht}, never picked at random. */
         CHIMNEY("Man Stuck in a Chimney", "He went in head first with a sack and a BMI of 41. The fire brigade says it's medical.", 50);
 
@@ -470,6 +470,12 @@ public final class Calls {
         return false;
     }
 
+    /** True if the call p is on is cleared and only the loot still has to get home: the ambulance picks them up for free. */
+    public static boolean cleared(ServerPlayer p) {
+        Active a = CALLS.get(Claims.hospitalOf(p));
+        return a != null && a.stage == Stage.EXTRACT && a.party.contains(p.getUUID()) && !a.extracted.contains(p.getUUID());
+    }
+
     public static boolean hasCall(UUID hospital) { return CALLS.containsKey(hospital); }
 
     /** A running call as the minimap sees it: where the zone is, how big, and who is on it. */
@@ -559,7 +565,7 @@ public final class Calls {
             m.sendSystemMessage(Component.literal("📍 Address: X " + zone.getX() + ", Z " + zone.getZ()
                     + (a.dim == Level.OVERWORLD ? " (" + distanceText(m, zone) + "). Follow the smoke." : " in " + o.dungeon.dimensionName() + ". Follow the smoke once you're there."))
                     .withStyle(ChatFormatting.AQUA));
-            m.sendSystemMessage(Component.literal("Everything you earn out there is loot you must carry home. Die, and it's on the floor for whoever finds it.")
+            m.sendSystemMessage(Component.literal("Everything you earn out there is loot that only counts at home. Die, and it's on the floor for whoever finds it.")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
             if (a.dim == Level.OVERWORLD) m.sendSystemMessage(Component.literal("🚑 Not in the mood to walk? Call the MUG at the Spoedbord ("
                     + Wallet.format(MugRide.price(h, MugRide.Ride.MUG)) + " for the whole team).").withStyle(ChatFormatting.AQUA));
@@ -797,18 +803,21 @@ public final class Calls {
         for (ServerPlayer m : partyOnline(a)) if (inZone(m, a)) Advancements.bossDown(m, a.bossSpec().name);
 
         a.stage = Stage.EXTRACT;
-        a.nextChaser = server.overworld().getGameTime() + 20 * 25;
+        // Lawyers on Site: they are there before the ride home is.
+        a.nextChaser = server.overworld().getGameTime() + 20 * (a.offer.modifier == Modifier.LAWYERS_ON_SITE ? 3 : 25);
         for (ServerPlayer m : partyOnline(a)) {
             title(m, Component.literal(a.offer.dungeon != null ? "CODE ZWART CLEARED" : "CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
-                    Component.literal("Grab the loot and get home alive").withStyle(ChatFormatting.YELLOW));
+                    Component.literal("Grab the loot, your ride home is free").withStyle(ChatFormatting.YELLOW));
             m.sendSystemMessage(Component.literal("✔ " + a.bossSpec().name + " is down. Pick up the loot and bring it to " + Hospital.name(a.hospital)
                     + ". Nothing counts until you're home.").withStyle(ChatFormatting.GREEN));
+            m.sendSystemMessage(Component.literal("🚑 The ambulance takes you home for free, loot and all. Ready? ").withStyle(ChatFormatting.AQUA)
+                    .append(Ambulance.homeButton()).append(Component.literal(" or /call home").withStyle(ChatFormatting.GRAY)));
         }
         // Tell the whole server: rivals can come hunting.
         int fuzz = 64;
         int ax = Math.round(a.zone.getX() / (float) fuzz) * fuzz, az = Math.round(a.zone.getZ() / (float) fuzz) * fuzz;
         level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("📡 Police scanner: a team from " + Hospital.name(a.hospital)
-                + " just cleared a " + (a.offer.dungeon != null ? a.offer.dungeon.displayName + " call (Code Zwart!)" : t.displayName + " call") + " near X " + ax + ", Z " + az + " and is carrying the loot home...").withStyle(ChatFormatting.GOLD), false);
+                + " just cleared a " + (a.offer.dungeon != null ? a.offer.dungeon.displayName + " call (Code Zwart!)" : t.displayName + " call") + " near X " + ax + ", Z " + az + " and is packing up the loot...").withStyle(ChatFormatting.GOLD), false);
     }
 
     private static void onPartyDeath(ServerPlayer p) {
@@ -1244,7 +1253,7 @@ public final class Calls {
         }
     }
 
-    /** On the way home, ambulance chasers come for the loot. */
+    /** Until you're home, ambulance chasers come for the loot. */
     private static void chasers(Active a, List<ServerPlayer> online) {
         long now = server.overworld().getGameTime();
         if (now < a.nextChaser) return;
@@ -1268,7 +1277,7 @@ public final class Calls {
                 m.setTarget(p);
                 xray(m, a);
             }
-            p.sendOverlayMessage(Component.literal("⚖ Ambulance chasers smell your loot! Run home or fight.").withStyle(ChatFormatting.GOLD));
+            p.sendOverlayMessage(Component.literal("⚖ Ambulance chasers smell your loot! Fight, or get out of here.").withStyle(ChatFormatting.GOLD));
         }
     }
 
@@ -1405,7 +1414,7 @@ public final class Calls {
                 }
                 default -> {
                     GlobalPos core = Claims.coreOf(a.hospital);
-                    text = "🏥 Bring the loot home! " + (core == null ? "" : p.level().dimension() != core.dimension() ? "(back to the overworld first)" : distanceText(p, core.pos()));
+                    text = "🏥 Bring the loot home! Free ride: /call home " + (core == null ? "" : p.level().dimension() != core.dimension() ? "(back to the overworld first)" : distanceText(p, core.pos()));
                     double total = core == null ? 1 : Math.max(1, Math.sqrt(a.zone.distSqr(core.pos())));
                     double left = core == null ? 0 : Math.sqrt(p.blockPosition().distSqr(core.pos()));
                     progress = (float) Math.max(0, Math.min(1, 1 - left / total));
@@ -1437,7 +1446,7 @@ public final class Calls {
             }
             case BOSS -> objective = "Defeat " + a.bossSpec().name;
             default -> {
-                objective = "Bring the loot home";
+                objective = "Bring the loot home (free ride: /call home)";
                 GlobalPos core = Claims.coreOf(a.hospital);
                 dim = core == null ? "" : core.dimension().identifier().toString();
                 if (core != null) to = core.pos();
@@ -1547,7 +1556,7 @@ public final class Calls {
             case TRAVEL -> "on the way, " + zoneText(p, a);
             case FIGHT -> (a.site == null ? "" : a.site.step.objective + ", ") + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + " patients treated";
             case BOSS -> "fighting " + a.bossSpec().name;
-            case EXTRACT -> a.extracted.contains(p.getUUID()) ? "you're home; waiting for the rest" : "bring the loot home";
+            case EXTRACT -> a.extracted.contains(p.getUUID()) ? "you're home; waiting for the rest" : "bring the loot home (free ride: /call home)";
         };
         return (a.offer.dungeon != null ? "Code Zwart" : a.offer.triage.displayName + " call") + ", " + a.offer.twist() + ": " + where;
     }
@@ -1560,6 +1569,10 @@ public final class Calls {
                     p.sendSystemMessage(Component.literal(s == null ? "📟 No call running. Take one at a Spoedbord in your hospital." : "📟 " + s).withStyle(ChatFormatting.AQUA));
                     return 1;
                 })
+                .then(Commands.literal("home").executes(c -> {
+                    Ambulance.rideHome(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("abandon").executes(c -> {
                     if (!abandon(c.getSource().getPlayerOrException())) {
                         c.getSource().sendFailure(Component.literal("Your hospital isn't on a call."));

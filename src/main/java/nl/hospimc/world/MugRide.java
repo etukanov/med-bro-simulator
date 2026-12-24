@@ -33,9 +33,10 @@ import java.util.UUID;
 
 /**
  * The MUG: a ride from the Spoedbord to your hospital's call, one way. After {@link #WAIT_TICKS} everyone of the hospital near the
- * board goes along (sneak to stay) and gets out just outside the zone. There is no ride back: carrying the loot home is the call.
+ * board goes along (sneak to stay) and gets out just outside the zone. The ride back, once the call is
+ * cleared, is the {@link Ambulance}'s.
  * - only while the team is still on its way, so nobody respawns and rides straight back into the fight;
- * - only within one dimension: dropped in the Nether or the End you'd have no portal home;
+ * - only within one dimension: dropped in the Nether or the End you'd have no portal home if the call goes wrong;
  * - whoever takes damage while waiting misses the ride, so it's no way out of a fight;
  * - whoever calls it pays for everyone, and only when it leaves. A level III Helipad flies one team a day for free.
  */
@@ -138,7 +139,7 @@ public final class MugRide {
         WAITING.put(h, new Wait(p.getUUID(), ride, board.immutable(), call.zone()));
         for (ServerPlayer m : near(p.level(), h, board)) m.sendSystemMessage(Component.literal((ride == Ride.MUG ? "🚑 " : "🚁 ") + p.getPlainTextName() + " called the "
                 + (ride == Ride.MUG ? "MUG" : "MUG helicopter") + ". It takes everyone within " + NEAR + " blocks of the Spoedbord to the call in " + WAIT_TICKS / 20
-                + " seconds. Not coming? Sneak or walk away. Get hit and you miss it. No ride back!").withStyle(ChatFormatting.AQUA));
+                + " seconds. Not coming? Sneak or walk away. Get hit and you miss it.").withStyle(ChatFormatting.AQUA));
         return true;
     }
 
@@ -218,7 +219,7 @@ public final class MugRide {
             Advancements.grant(p, "mug_ride");
             p.sendSystemMessage(Component.literal((w.ride == Ride.MUG ? "🚑 The MUG drops you off just outside the zone" : "🚁 The helicopter drops you off just outside the zone")
                     + (wet ? ", in the water. \"You can swim, right?\"" : ". \"This is as close as my insurance lets me go.\"")
-                    + (p == caller && price > 0 ? " (-" + Wallet.format(price) + ")" : "") + " The way home is on foot.").withStyle(ChatFormatting.GREEN));
+                    + (p == caller && price > 0 ? " (-" + Wallet.format(price) + ")" : "") + " The ride home is free, once the call is cleared.").withStyle(ChatFormatting.GREEN));
         }
         level.sendParticles(ParticleTypes.CLOUD, stop.getX() + 0.5, stop.getY() + 0.3, stop.getZ() + 0.5, 30, 1.5, 0.2, 1.5, 0.05);
         level.playSound(null, stop, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
@@ -284,7 +285,7 @@ public final class MugRide {
         return hot || !floor.isFaceSturdy(level, below, Direction.UP) ? null : at;
     }
 
-    private static boolean free(ServerLevel level, BlockPos pos) {
+    static boolean free(ServerLevel level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         return s.getFluidState().isEmpty() && s.getCollisionShape(level, pos).isEmpty()
                 && !s.is(Blocks.POWDER_SNOW) && !s.is(Blocks.FIRE) && !s.is(Blocks.SOUL_FIRE) && !s.is(Blocks.SWEET_BERRY_BUSH) && !s.is(Blocks.WITHER_ROSE);

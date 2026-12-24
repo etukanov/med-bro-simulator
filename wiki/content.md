@@ -129,14 +129,14 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.
-3. **Carry the loot home.** *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you, and if you die the loot stays on the ground for anyone.
+3. **Grab the loot and ride home.** Click **[Ride home]** in the chat or type `/call home`: 10 seconds later the ambulance takes you home for free, unless you get hit. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
 **Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
 
-**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether or the End, and there's no ride back.
+**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether or the End. The ride home, once the call is cleared, is free and works from everywhere.
 
 **Rampenplan.** On some days the Spoedbord offers a siege on your own hospital: waves of patients storm the reception desk, with the Minister of Health, **Frank Vandenbroucke**, as the boss. It only starts when you click the goat horn twice. Keep them away from reception and beat the minister until he signs your budget: the kas gets a big subsidy (€400 for a Praktijk, €5.000 for a UZ). Losing costs nothing.
 
@@ -150,7 +150,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Burnout.** Each call adds burnout; at 45, 70 and 90 you get a bit slower and weaker. It fades by itself between calls; sleep or the PAAZ couch clears it.
 
-**Voorschrift Liggend Vervoer** (paper + klevertje + redstone) takes you home in 10 seconds, but not during a call or while carrying call loot.
+**Voorschrift Liggend Vervoer** (paper + klevertje + redstone) takes you home in 10 seconds at any other time, but not in the middle of a call.
 
 ## The world
 

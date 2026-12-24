@@ -144,7 +144,7 @@ public final class HospitalCommand {
         return true;
     }
 
-    private static Component button(String label, String command, ChatFormatting color, String hover) {
+    public static Component button(String label, String command, ChatFormatting color, String hover) {
         return Component.literal(label).withStyle(s -> s.withColor(color).withBold(true)
                 .withClickEvent(new ClickEvent.RunCommand(command))
                 .withHoverEvent(new HoverEvent.ShowText(Component.literal(hover))));
