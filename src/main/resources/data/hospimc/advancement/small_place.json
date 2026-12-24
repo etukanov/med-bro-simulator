@@ -1,0 +1,166 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sign"
+    },
+    "title": "Is There a Doctor in the House?",
+    "description": "Stumble upon an abandoned pharmacy, frituur, bath house or something worse"
+  },
+  "criteria": {
+    "wachtapotheek": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:wachtapotheek"
+            }
+          }
+        }
+      }
+    },
+    "frituur_de_bypass": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:frituur_de_bypass"
+            }
+          }
+        }
+      }
+    },
+    "mug_crash": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:mug_crash"
+            }
+          }
+        }
+      }
+    },
+    "quarantainekamp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:quarantainekamp"
+            }
+          }
+        }
+      }
+    },
+    "pesthuis": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:pesthuis"
+            }
+          }
+        }
+      }
+    },
+    "bloedmobiel": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:bloedmobiel"
+            }
+          }
+        }
+      }
+    },
+    "boomhut": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:boomhut"
+            }
+          }
+        }
+      }
+    },
+    "strandpost": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:strandpost"
+            }
+          }
+        }
+      }
+    },
+    "gipskamer": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:gipskamer"
+            }
+          }
+        }
+      }
+    },
+    "thermen": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "hospimc:thermen"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wachtapotheek",
+      "frituur_de_bypass",
+      "mug_crash",
+      "quarantainekamp",
+      "pesthuis",
+      "bloedmobiel",
+      "boomhut",
+      "strandpost",
+      "gipskamer",
+      "thermen"
+    ]
+  ]
+}

@@ -82,6 +82,7 @@ public final class StructureCrates {
     public static Odds odds(Identifier structure) {
         if (structure.equals(nl.hospimc.worldgen.BouwwerfStructure.ID)) return NONE;   // puts its own on the roof, with the odds of a hard one
         String s = structure.getPath();
+        if (structure.getNamespace().equals(HospiMC.MOD_ID)) return s.equals("quarantainekamp") || s.equals("pesthuis") ? MEDIUM : EASY;   // tools/small_structures.py
         if (!structure.getNamespace().equals("minecraft")) return EASY;
         return switch (s) {
             case "ancient_city", "end_city", "bastion_remnant", "mansion", "trial_chambers", "stronghold", "monument" -> HARD;

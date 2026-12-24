@@ -317,6 +317,30 @@ good structures and PvP, and can slow a career down further.
 
 Ancient cities, end cities, bastions, mansions, trial chambers and strongholds have the best loot.
 
+### Small places
+
+Ten small buildings to stumble on in the overworld. Every kind of land has its own, about one per 320 by 320 blocks and never right
+next to a village. They only appear in land that nobody has explored yet. Each has two or three chests or barrels with loot that fits the
+place (on top of the usual medical loot), signs worth reading, and a few patients who never left. Everything in it can be taken home,
+but it is no gold mine: cheap building blocks, and about as much metal per chest as in a dungeon.
+
+| Place | Where | Typical loot |
+|---|---|---|
+| **Wachtapotheek**: the pharmacy on duty. Not on duty | plains, mushroom fields | Dafalgan, Placebo, Oogdruppels, Ventolin |
+| **Frituur De Bypass**: sponsored by Cardiologie | forest | baked potatoes, Statines, coffee |
+| **MUG helicopter**: it has landed, technically | desert, badlands | Baxter, Adrenaline, Sterile Steel, Circuit Board |
+| **Quarantainekamp**: two weeks, day 2,114 (five patients, medium loot) | savanna | Vaccine, Medical Fabric, paper, Covid Suit |
+| **Pesthuis**: the plague doctor still practises (a witch, medium loot) | swamp, dark forest, pale garden | Huismiddeltje, Blood Samples, golden apple |
+| **Bloedmobiel**: blood donation, night shifts only | birch and flower forest, cherry grove, meadow | Blood Samples, cookies, Baxter |
+| **Tropische Geneeskunde, afdeling Boom**: a tree hut on stilts | jungle | Imodium, Vaccine, melon, cocoa |
+| **Strandpost**: first aid on the beach. Sea closed, reason: wet | beaches, stony shore | Oogdruppels, expired Dafalgan, fish |
+| **Ski-EHBO**: everybody leaves with a cast | snowy land and peaks | Valium, Dafalgan, bone meal, Loopgips |
+| **Thermen van Spa**: healing water, reimbursed for 0% | taiga, windswept hills | klevertjes, Lavement, quartz |
+
+Operators: `/locate structure hospimc:pesthuis` (or `wachtapotheek`, `frituur_de_bypass`, `mug_crash`, `quarantainekamp`,
+`bloedmobiel`, `boomhut`, `strandpost`, `gipskamer`, `thermen`). `tools/small_structures.py` draws them and holds their loot, biomes and
+how often they appear.
+
 ### Supply crates
 
 Glowing crates hidden in structures, on top of the medical loot in the normal chests. A structure never has more than
@@ -325,9 +349,9 @@ one. They can't be crafted and never drop on their own. The harder the structure
 | Structures | Chance of a crate | Common | Rare | Legendary |
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
-| Nether fortress, desert pyramid, jungle temple, pillager outpost | 60% | 40% | 55% | 5% |
+| Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
 | Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | 40% | 55% | 5% |
-| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps and other small ones | 25% | 90% | 10% | — |
+| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places below | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
 ruins and nether fossils have none. Only land that is explored for the first time gets crates. The Helipad delivers
@@ -1242,6 +1266,8 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Compensating for Something**: Own a Legendary class weapon *(goal)*
 - **Dressed to Heal**: Wear the full Legendary armor set of your class *(goal)*
 - **Ereloonsupplement Included**: Have €10.000 in your own wallet *(goal)*
+- **Is There a Doctor in the House?**: Stumble upon an abandoned pharmacy, frituur, bath house or something worse
+- **Lonely Planet: Belgian Healthcare**: Visit all ten small places. Zero stars, would not get sick here again *(challenge)*
 - **Professional Disagreement**: Take down another doctor
 
 **Hospital**
