@@ -151,7 +151,7 @@ def states(name, model=lambda **s: None, **props):
 def drop(name, item=None, count=None, **state):
     entry = {'type': 'minecraft:item', 'name': item or f'hospimc:{name}'}
     if state: entry = {'type': 'minecraft:item', 'condition': {'type': 'minecraft:match_block', 'blocks': f'hospimc:{name}', 'state': state}, 'name': f'hospimc:{name}'}
-    if count: entry['functions'] = [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': count[0], 'max': count[1]}}]
+    if count: entry['modifier'] = {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': count[0], 'max': count[1]}}
     dump(f'loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [entry], 'rolls': 1}], 'random_sequence': f'hospimc:blocks/{name}'})
 
 def shaped(name, pattern, key, count=1):
@@ -176,14 +176,14 @@ if __name__ == '__main__':
 
     drop('iron_lung', part='head')
     for name in ('ticket_machine', 'number_display', 'morgue_drawer'): drop(name)
-    drop('waiting_patient', 'minecraft:bone', (1, 3)); drop('bouwhek', 'minecraft:iron_nugget', (2, 5))
+    drop('waiting_patient'); drop('bouwhek', 'minecraft:iron_nugget', (2, 5))
     I, N, P, R, G = 'minecraft:iron_ingot', 'minecraft:iron_nugget', 'minecraft:paper', 'minecraft:redstone', 'minecraft:glass_pane'
     shaped('iron_lung', ['III', 'GBP', 'III'], {'I': I, 'G': G, 'B': 'hospimc:hospital_bed', 'P': 'minecraft:piston'})
     shaped('ticket_machine', ['DPD', ' I ', ' I '], {'D': 'minecraft:red_dye', 'P': P, 'I': I})
     shaped('number_display', ['NGN', 'RRR', 'NIN'], {'N': N, 'G': G, 'R': R, 'I': I})
-    count = lambda a, b: [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}]
+    count = lambda a, b: {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}
     dump('loot_table/chests/jessa_bouwwerf.json', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 6}, 'entries': [
-        {'type': 'minecraft:item', 'name': f'minecraft:{n}', 'weight': w, 'functions': count(a, b)} for n, w, a, b in
+        {'type': 'minecraft:item', 'name': f'minecraft:{n}', 'weight': w, 'modifier': count(a, b)} for n, w, a, b in
         (('bread', 10, 1, 3), ('iron_ingot', 10, 1, 5), ('brick', 8, 2, 8), ('paper', 8, 1, 6), ('gold_ingot', 5, 1, 4), ('golden_apple', 3, 1, 1), ('diamond', 2, 1, 2), ('emerald', 4, 1, 4))]}],
         'random_sequence': 'hospimc:chests/jessa_bouwwerf'})
     path = os.path.join(A, 'lang/en_us.json')
