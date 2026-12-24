@@ -50,7 +50,7 @@ public class BouwwerfStructure extends Structure {
     private static final BlockPos BASEMENT_FROM = new BlockPos(14, 0, 4), BASEMENT_TO = new BlockPos(48, GROUND, 25);
     /** It isn't built on land that is steeper than this over the whole site. */
     private static final int MAX_SLOPE = 14;
-    private static final int LEGENDARY_PCT = 25;
+    private static final int RARE_PCT = 55, LEGENDARY_PCT = 5;   // the rest is Common: nobody guards it
 
     public BouwwerfStructure(StructureSettings settings) { super(settings); }
 
@@ -100,8 +100,11 @@ public class BouwwerfStructure extends Structure {
                     level.setBlock(at, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
                 }
         BlockPos crate = at(CRATE, piece);
-        if (chunk.isInside(crate) && random.nextFloat() < Config.get().structureCrateMultiplier)
-            level.setBlock(crate, (random.nextInt(100) < LEGENDARY_PCT ? ModBlocks.LEGENDARY_SUPPLY_CRATE : ModBlocks.RARE_SUPPLY_CRATE).defaultBlockState(), Block.UPDATE_CLIENTS);
+        if (chunk.isInside(crate) && random.nextFloat() < Config.get().structureCrateMultiplier) {
+            int roll = random.nextInt(100);
+            Block kind = roll < LEGENDARY_PCT ? ModBlocks.LEGENDARY_SUPPLY_CRATE : roll < LEGENDARY_PCT + RARE_PCT ? ModBlocks.RARE_SUPPLY_CRATE : ModBlocks.SUPPLY_CRATE;
+            level.setBlock(crate, kind.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
     }
 
     /** A place in the template, in the world. */

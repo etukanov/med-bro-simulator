@@ -346,6 +346,9 @@ for p in ('head', 'foot'):
 for c in ('white', 'mint', 'light_blue', 'gray'): STATES[c + '_linoleum'] = f'hospimc:{c}_linoleum'
 for k, v in SIDE.items(): STATES['vine_' + k] = f'vine[{v}=true]'
 
+# Nobody should get rich by demolishing the place: the drawing's costly blocks become cheap ones that look alike.
+STATES |= {'smooth_quartz': 'white_concrete', 'sea_lantern': 'shroomlight', 'iron_block': 'smooth_stone', 'waxed_copper_block': 'terracotta', 'coal_block': 'black_concrete'}
+
 JOINS = {'iron_bars', 'glass_pane'}
 THIN = JOINS | SOFT | {k for k, v in STATES.items() if v.startswith('hospimc:') and 'linoleum' not in v} | {
     'smooth_quartz_slab', 'stone_brick_slab', 'spruce_slab', 'dark_oak_top_slab', 'dark_oak_stairs_e', 'birch_stairs_e', 'quartz_stairs_e', 'quartz_stairs_w',
@@ -353,6 +356,7 @@ THIN = JOINS | SOFT | {k for k, v in STATES.items() if v.startswith('hospimc:') 
 
 def state(x, y, z):
     b = B[x, y, z]
+    if b == 'bookshelf' and (x * 7 + y * 13 + z * 5) % 4: return 'chiseled_bookshelf[facing=south]'   # three in four were emptied long ago
     if b not in JOINS: return STATES.get(b, b)
     on = [side for side, (a, c) in {'east': (1, 0), 'north': (0, -1), 'south': (0, 1), 'west': (-1, 0)}.items()
           if (n := g(x+a, y, z+c)) and (n in JOINS or n not in THIN)]

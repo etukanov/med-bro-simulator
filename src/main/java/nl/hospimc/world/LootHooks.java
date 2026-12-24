@@ -34,10 +34,10 @@ public final class LootHooks {
     /** Better structures carry better loot. Village and dungeon chests are the "common" tier. */
     private static void addChestLoot(String path, RandomSource r, List<ItemStack> out) {
         boolean rare = path.contains("ancient_city") || path.contains("end_city") || path.contains("bastion")
-                || path.contains("woodland_mansion") || path.contains("trial_chambers") || path.contains("stronghold") || path.contains("jessa_bouwwerf");
+                || path.contains("woodland_mansion") || path.contains("trial_chambers") || path.contains("stronghold");
         boolean medium = path.contains("desert_pyramid") || path.contains("jungle_temple") || path.contains("pillager")
                 || path.contains("shipwreck") || path.contains("buried_treasure") || path.contains("igloo")
-                || path.contains("nether_bridge") || path.contains("ruined_portal");
+                || path.contains("nether_bridge") || path.contains("ruined_portal") || path.contains("jessa_bouwwerf");
 
         chance(out, r, 0.6f, ModItems.BANDAGE, 1, 4);
         chance(out, r, 0.45f, ModItems.PILL_STRIP, 1, 3);

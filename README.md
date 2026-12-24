@@ -326,7 +326,7 @@ one. They can't be crafted and never drop on their own. The harder the structure
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost | 60% | 40% | 55% | 5% |
-| Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | — | 75% | 25% |
+| Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | 40% | 55% | 5% |
 | Villages, mineshafts, shipwrecks, ruined portals, igloos, camps and other small ones | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
@@ -667,7 +667,7 @@ relogs and death).
 
 A hospital that has been "nearly finished" since 1953: three floors, a basement, a roof terrace and a yellow crane you can see from
 far away. It stands in taiga and dark forest, in land that nobody has explored yet. You can walk in without a call: five barrels with
-loot, a Rare or Legendary supply crate on the roof terrace, and everything you find inside can be taken home.
+loot, a supply crate on the roof terrace, and furniture to take home. The building itself is cheap concrete, so demolishing it won't make you rich.
 `/locate structure hospimc:jessa_bouwwerf` finds the nearest one (operators).
 
 The Longziekten call goes step by step, for the whole team together:
