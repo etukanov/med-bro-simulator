@@ -63,6 +63,7 @@ STEPS = [
     ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. There's no ride back.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
     ("10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."),
     ("10. Code Zwart", "A real structure full of patients. Bring friends and a **full armor set**.\n\nIts bosses can drop **Legendary** weapons.\n\nNormal people call this a disaster. You call it Tuesday."),
+    ("10. The bouwwerf", "**Jessa Ziekenhuis** (taiga, dark forest). Opens soon, since 1953.\n\n1. Take a **ticket**\n2. Power: **basement**\n3. Clear the **ward**\n4. Press **NEXT**\n5. **Number 743**"),
 ]),
 ("END", "Road to Professor", [
     ("11. Tier 6 and 7", "**9000 XP**: Staflid or Praktijkhouder. Start a **Fellowship**: a second sub-specialty.\n\n**16000 XP**: Diensthoofd or Kringvoorzitter. Your hospital may become a **Netwerk**."),
@@ -111,6 +112,7 @@ LOOKUP = [
     ("Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"),
     ("Floors", "**Linoleum** x8: 8 Stone around White, Green, Light Blue or Gray Dye. Also as stairs and slabs.\n\nVery sterile, until the first patient."),
     ("Furniture", "**Kleedkast**: Chest, 2 Medical Fabric above and below, 6 Iron. Swaps your outfit.\n\n**Hospital Bed**: 3 Wool, 3 Iron, 2 Nuggets\n\n**TL Lamp** x4: 3 Iron, Redstone Torch, 2 Glass Panes"),
+    ("Waiting hall", "**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron. Click for the next number.\n\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not on a call."),
 ]),
 ("ROOMS", "Rooms", [

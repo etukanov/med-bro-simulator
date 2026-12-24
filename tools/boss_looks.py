@@ -501,6 +501,26 @@ def minister_of_health():
 
 # ───────────────────────────── exams ─────────────────────────────
 
+def number_743():
+    """Came in with a cough in 1953. Bald, tired, and right: it really is his turn."""
+    s = Boss('number_743', 215)
+    s.person('dcbca4', 'c49c86', 'd8d8d4', '7a92a0'); s.art('head', 'front', 0, 7, ['d......d', '.dd..dd.'], {'d': 'c49c86'}); s.speckle('head', ['c8a48c'], .06, ('top', 'back'))
+    for b in ('rim', 'moustache'): s.fill(b, 'd4d4cf'); s.stripes(b, 'b4b4ae', 2)
+    for b in ('beard_1', 'beard_2', 'beard_3', 'beard_4'): s.fill(b, 'd4d4cf'); s.stripes(b, 'b2b2ac', 2); s.stripes(b, 'e6e6e2', 5, offset=1)
+    s.speckle('beard_3', ['5f8a4a', 'b98a4a'], .08); s.speckle('beard_4', ['5f8a4a', '8a6a4a', 'b98a4a'], .14)          # what it swept up since 1953
+    s.clothes('b4d8da', '94bcc0', 'dcbca4', '3a8c7c', 5)
+    for b in ('body', 'gown', 'r_sleeve', 'l_sleeve'):
+        h = 6 if 'sleeve' in b else 99
+        s.fill(b, None); s.fill(b, 'b4d8da', SIDES, 0, h); s.fill(b, 'b4d8da', ('top',)); s.speckle(b, ['6f9ea6', '88b4ba'], .1)
+    s.rect('gown', 'back', 3, 0, 2, 99, 'dcbca4', 3); s.rect('gown', 'back', 2, 3, 4, 1, 'f4f4f0', 0)                      # open at the back, like all of them
+    for b in ('r_leg', 'l_leg'): s.fill(b, 'dcbca4', SIDES, 0, 10); s.speckle(b, ['b98a9a'], .05)
+    for b in ('r_slipper', 'l_slipper'): s.fill(b, '3a8c7c'); s.shade(b, '2c6c60', 2)
+    s.fill('bracelet', 'f4f4f0'); s.rect('bracelet', 'front', 1, 0, 2, 1, 'd03030', 0)
+    s.fill('ticket', 'f6efd6', noise=2); s.rect('ticket', 'front', 0, 0, 11, 2, 'd03030', 2)
+    s.art('ticket', 'front', 0, 3, ['kkk.k.k.kkk', '..k.k.k...k', '..k.kkk..kk', '..k...k...k', '..k...k.kkk'], {'k': '1a1a1a'})
+    s.save()
+
+
 def exam_proctor():
     """Two hours, no phones, no talking, no breathing. The clock is always five minutes fast."""
     s = Boss('exam_proctor', 211)
@@ -826,7 +846,7 @@ def external_jury_member():
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()

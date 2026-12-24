@@ -31,6 +31,7 @@ public enum BossLook {
     DECOMPRESSION_CHAMBER("The Decompression Chamber"),
     BIG_PHARMA_CEO("The Big Pharma CEO"),
     MINISTER_OF_HEALTH("The Minister of Health"),   // see Rampenplan
+    NUMBER_743("Number 743"),
     // exams, see Exams
     EXAM_PROCTOR("Admission Exam Proctor"),
     ANATOMY_PROFESSOR("Professor of Anatomy"),

@@ -176,6 +176,7 @@ public final class BossMoves {
             case DECOMPRESSION_CHAMBER -> new DecompressionStop(level, boss);
             case BIG_PHARMA_CEO -> new PillWave(level, boss);
             case MINISTER_OF_HEALTH -> new RibbonCutting(level, boss);
+            case NUMBER_743 -> new Queue(level, boss);
             default -> ExamMoves.move(look, level, boss);
         };
     }
@@ -358,10 +359,12 @@ public final class BossMoves {
         /** An item in the air. pitch: how far it is tipped over; its yaw follows the entity. */
         Entity itemProp(Item item, Vec3 at, float scale, float pitch) { return itemProp(item, at, new Vector3f(scale), pitch, 0); }
 
-        Entity itemProp(Item item, Vec3 at, Vector3f scale, float pitch, float yaw) {
+        Entity itemProp(Item item, Vec3 at, Vector3f scale, float pitch, float yaw) { return itemProp(new ItemStack(item), at, scale, pitch, yaw); }
+
+        Entity itemProp(ItemStack item, Vec3 at, Vector3f scale, float pitch, float yaw) {
             CompoundTag tag = new CompoundTag();
             var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
-            tag.store("item", ItemStack.CODEC, ops, new ItemStack(item));
+            tag.store("item", ItemStack.CODEC, ops, item);
             tag.store("transformation", com.mojang.math.Transformation.EXTENDED_CODEC, new com.mojang.math.Transformation(new Vector3f(),
                     new Quaternionf().rotationYXZ(-yaw * Mth.DEG_TO_RAD, pitch * Mth.DEG_TO_RAD, 0), scale, new Quaternionf()));
             CompoundTag light = new CompoundTag();   // always bright: some start inside the floor, or fight in the dark
@@ -1285,6 +1288,81 @@ public final class BossMoves {
                     shove(v, dir, 0.6, 0.3);
                     effect(v, level.getRandom().nextBoolean() ? MobEffects.NAUSEA : MobEffects.SLOWNESS, 4, 0);
                     if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("💊 Side effects may include: this.").withStyle(ChatFormatting.RED));
+                }
+            }
+            return !busy;
+        }
+    }
+
+    /** Number 743 has seniority: three rows of waiting patients shuffle across the room, each with one gap in the queue. */
+    private static final class Queue extends Move {
+        static final double WIDTH = 7, STEP = 1.4, GAP = 1.6, SPEED = 0.2, LENGTH = 15;
+        static final int WARNING = 45, BETWEEN = 34, ROWS = 3;
+        Vec3 from, dir;
+        final double[] gap = new double[ROWS];
+        final List<List<Entity>> rows = new ArrayList<>();
+        final List<Set<UUID>> trampled = new ArrayList<>();
+
+        Queue(ServerLevel l, Mob b) { super(l, b, 13, 9); }
+
+        @Override
+        boolean begin() {
+            dir = aim(target.position());
+            from = boss.position();
+            int side = level.getRandom().nextBoolean() ? 1 : -1;
+            for (int i = 0; i < ROWS; i++) {
+                gap[i] = side * (1 + level.getRandom().nextDouble() * 1.8);
+                side = -side;
+                rows.add(new ArrayList<>());
+                trampled.add(new HashSet<>());
+            }
+            pose(BossLook.Cast.POINT);
+            warn("\"I was here FIRST!\" The queue is coming: stand in the gap, between the green lines!");
+            sound(from, SoundEvents.NOTE_BLOCK_BELL.value(), 2f, 0.7f);
+            sound(from, SoundEvents.VILLAGER_NO, 2f, 0.5f);
+            return true;
+        }
+
+        private Vec3 point(double along, double beside) { return from.add(dir.scale(along)).add(-dir.z * beside, 0, dir.x * beside); }
+
+        @Override
+        boolean tick(int t) {
+            boolean busy = false;
+            for (int i = 0; i < ROWS; i++) {
+                int s = t - WARNING - i * BETWEEN;
+                double at = 1.5 + s * SPEED;
+                List<Entity> row = rows.get(i);
+                if (at > LENGTH) {
+                    for (Entity e : List.copyOf(row)) drop(e);
+                    row.clear();
+                    continue;
+                }
+                busy = true;
+                if (s < -BETWEEN) continue;   // one gap at a time
+                if (t % 5 == 0) for (int side = -1; side <= 1; side += 2) line(point(Math.max(0, at), gap[i] + side * GAP), dir, LENGTH - Math.max(0, at), GREEN);
+                if (s < 0) continue;
+                if (s == 0) {
+                    ItemStack patient = new ItemStack(Items.PAPER);
+                    patient.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("queue_patient"));
+                    for (double b = -WIDTH; b <= WIDTH; b += STEP) if (Math.abs(b - gap[i]) > GAP) {
+                        Entity e = itemProp(patient, point(1.5, b).add(0, 0.9, 0), new Vector3f(1), 0, 0);
+                        e.setYRot((float) yaw(dir));
+                        row.add(e);
+                    }
+                }
+                if (t % 7 == 0) sound(point(at, 0), SoundEvents.SKELETON_STEP, 1.2f, 0.7f);
+                int k = 0;
+                for (double b = -WIDTH; b <= WIDTH; b += STEP) if (Math.abs(b - gap[i]) > GAP) {
+                    Vec3 p = onFloor(point(at, b));
+                    row.get(k++).setPos(p.x, p.y + 0.9 + Math.abs(Math.sin(s * 0.35 + b * 2)) * 0.12, p.z);
+                }
+                for (LivingEntity v : near(from, LENGTH + 1)) {
+                    double lateral = beside(v.position(), from, dir);
+                    if (Math.abs(along(v.position(), from, dir) - at) > 0.6 || Math.abs(lateral) > WIDTH + 0.6 || Math.abs(lateral - gap[i]) < GAP || !trampled.get(i).add(v.getUUID())) continue;
+                    if (!hit(v, 1.1)) continue;
+                    shove(v, dir, 0.4, 0.2);
+                    effect(v, MobEffects.SLOWNESS, 4, 1);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🎫 Trampled by the queue. Take a number.").withStyle(ChatFormatting.RED));
                 }
             }
             return !busy;
