@@ -351,7 +351,7 @@ one. They can't be crafted and never drop on their own. The harder the structure
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
 | Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | 40% | 55% | 5% |
-| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places below | 25% | 90% | 10% | — |
+| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places above | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
 ruins and nether fossils have none. Only land that is explored for the first time gets crates. The Helipad delivers

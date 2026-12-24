@@ -35,7 +35,7 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 items = {}
 for k, v in lang.items():
     m = re.match(r'^(item|block)\.hospimc\.(\w+)$', k)
-    if m and not m.group(2).startswith('examiner_') and m.group(2) not in ('prescription', 'bouwhek', 'emergency_generator', 'next_button', 'number_743'):   # the last four never leave the bouwwerf
+    if m and not m.group(2).startswith('examiner_') and m.group(2) not in ('prescription', 'bouwhek', 'emergency_generator', 'next_button', 'number_743', 'kerstcadeau'):   # four never leave the bouwwerf, the last is only thrown by De Kerstman
         items[m.group(2)] = v
 blocks = {k for k in items if f'block.hospimc.{k}' in lang}
 
@@ -188,6 +188,7 @@ for sec, tl in tables.items():
             elif how is not None:
                 add(find_id(r[0]), r[how] if r[how] != 'loot only' else 'Loot only: call mini-bosses and supply crates')
 EXTRA = {
+    'kerstmuts': 'Dropped by De Kerstman, and now and then by patients who wear one (24 December to 6 January).',
     'ereloonnota': 'Call loot (unpaid invoice): filed as euros when you stand in your own hospital.',
     'casusverslag': 'Call loot (case report): study it for 40 XP. The Klinisch bioloog also makes them from 6 Blood Samples.',
     'klevertje': 'Dropped by zombies (50%). Right-click your hospital receptionist with them for €3 each.',

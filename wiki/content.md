@@ -158,6 +158,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 - **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
+- **Kerstwacht (24 December to 6 January):** patients wear Santa hats, and on some days the Spoedbord has a **Man Stuck in a Chimney** call (+50% loot). Get him out and he turns out to be **De Kerstman**, who drops his **Kerstmuts**.
 - **Clocking in:** the first visit to your hospital each day.
 - **Days are longer** (15 minutes of daylight); nights are normal.
 - **Medication replaces potions.** Brewing stands are closed; buy pills at the Pharmacy.
@@ -180,7 +181,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 * `/medbro instrument`: recipes of your class's instruments
 * `/medbro hospital invite|accept|decline|handover|leave|info`: hospital membership
 * `/medbro border`: show your base's edge
-* `/call`, `/call abandon`: your current call
+* `/call`, `/call home`, `/call abandon`: your current call, the free ride home after it, or give up
 * `/medbro top`: leaderboard
 * Operators: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first.
 
