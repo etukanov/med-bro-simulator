@@ -69,6 +69,9 @@ public final class Kas {
         return true;
     }
 
+    /** Euros the hospital earned as a whole. */
+    static void earn(UUID hospital, int euros) { set(hospital, (int) Math.min(Integer.MAX_VALUE, (long) balance(hospital) + euros)); }
+
     /** What p can spend on a tier or a room: the kas plus their own wallet. */
     public static long available(ServerPlayer p, UUID hospital) { return (long) balance(hospital) + Wallet.balance(p); }
 

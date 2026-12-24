@@ -469,6 +469,40 @@ def big_pharma_ceo():
     s.save()
 
 
+def minister_of_health():
+    """Frank Vandenbroucke: grey hair, glasses, a sober suit with a red tie, all the reforms under one arm and scissors for the budget under the other."""
+    s = Boss('minister_of_health', 230)
+    s.person('e2b294', 'c98f70', '9a9ea4', '4a6478')
+    s.rect('head', 'front', 0, 7, 1, 1, 'cf9a7c', 2); s.rect('head', 'front', 7, 7, 1, 1, 'cf9a7c', 2)            # he has read all the footnotes
+    s.hair('b4b8bd', 2, 5, 7); s.stripes('hair', '9a9ea5', 2, ('back', 'left', 'right')); s.stripes('hair', 'cdd1d5', 3, ('top',))
+    s.fill('tuft', 'bcc0c5'); s.stripes('tuft', '9fa3aa', 2, ('front', 'back', 'left', 'right')); s.stripes('tuft', 'd6d9dc', 3, ('top',))
+    s.fill('glasses', None); s.art('glasses', 'front', 0, 0, ['ffff.ffff', 'f..fff..f', 'ffff.ffff'], {'f': '3a3f48'})
+    s.fill('ears', None); s.fill('ears', 'e2b294', ('left', 'right'))
+    for side in ('front', 'back', 'top', 'bottom'): s.rect('ears', side, 0, 0, 1, 3, 'e2b294'); s.rect('ears', side, 9, 0, 1, 3, 'c98f70')
+    suit = '2b303b'
+    s.clothes(suit, '20242d', suit, '14161a')
+    for b in ('jacket', 'r_sleeve', 'l_sleeve'): s.fill(b, suit); s.speckle(b, ['333946', '262a34'], .2)
+    s.fill('jacket', None, ('bottom',)); s.rect('jacket', 'front', 3, 8, 1, 1, '101216', 0); s.rect('jacket', 'front', 3, 11, 1, 1, '101216', 0)
+    s.art('lapel', 'front', 0, 0, ['swrrws', 'swrrws', 'sswrws', '.srrs.', '.srrs.', '..rr..'], {'s': '1d212a', 'w': 'f6f8fb', 'r': 'd8202c'})
+    for side in ('left', 'right', 'top', 'bottom', 'back'): s.fill('lapel', None, (side,))
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, 'f6f8fb', SIDES, 11, 1)
+    s.fill('sash', None)
+    for side in ('front', 'back'):
+        for i, c in enumerate(('17181c', 'f2c81e', 'd0202c')): s.rect('sash', side, i, 0, 1, 18, c, 3)
+    for side, c in (('left', 'd0202c'), ('right', '17181c')): s.rect('sash', side, 0, 0, 8, 18, c, 3)
+    for l in ('r_leg', 'l_leg'): s.fill(l, '14161a', SIDES, 10, 2)
+    s.fill('dossiers', 'f1ecdc', noise=4)                                                                         # hospital reform, fee reform, reform of the reform
+    for side in ('left', 'right', 'front', 'back'):
+        w = 8 if side in ('left', 'right') else 3
+        for i, c in enumerate(('c8453a', '3f78b8', 'e0b23a')): s.rect('dossiers', side, 0, i * 3, w, 2, c, 5)
+    s.fill('loose_page', 'fbfaf4', noise=2)
+    for b in ('blade_1', 'blade_2'): s.fill(b, 'e8c23a', noise=6); s.stripes(b, 'fff0a8', 4, ('left', 'right')); s.rect(b, 'left', 3, 16, 1, 3, None); s.rect(b, 'right', 0, 16, 1, 3, None)
+    for b in ('ring_1', 'ring_2'):
+        s.fill(b, 'd0202c')
+        for side in ('left', 'right'): s.rect(b, side, 1, 1, 3, 5, '3a0a10', 0)
+    s.save()
+
+
 # ───────────────────────────── exams ─────────────────────────────
 
 def number_743():
@@ -816,7 +850,7 @@ def external_jury_member():
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, number_743,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()
