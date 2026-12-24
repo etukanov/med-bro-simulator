@@ -5,7 +5,7 @@
       "id": "minecraft:filled_map"
     },
     "title": "The Grand Rounds",
-    "description": "Finish all six Code Zwart calls",
+    "description": "Finish all seven Code Zwart calls",
     "frame": "challenge"
   },
   "criteria": {
@@ -25,6 +25,9 @@
       "trigger": "minecraft:impossible"
     },
     "palliatieve_zorg": {
+      "trigger": "minecraft:impossible"
+    },
+    "longziekten": {
       "trigger": "minecraft:impossible"
     }
   }

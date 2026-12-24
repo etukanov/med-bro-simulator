@@ -9,7 +9,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/r
 BACKGROUND = "minecraft:block/white_concrete"
 
 BOSSES = ["hypochondriac", "drunk_student", "chief_resident", "angry_mother", "godelieve", "pharma_rep", "medical_director", "boulpaep", "boron"]
-DUNGEONS = ["privekliniek", "brandwondencentrum", "psychiatrie", "hyperbare_geneeskunde", "farmalobby", "palliatieve_zorg"]
+DUNGEONS = ["privekliniek", "brandwondencentrum", "psychiatrie", "hyperbare_geneeskunde", "farmalobby", "palliatieve_zorg", "longziekten"]
 # the small structures of tools/small_structures.py
 PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", "pesthuis", "bloedmobiel", "boomhut", "strandpost", "gipskamer", "thermen"]
 ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag"]
@@ -75,7 +75,8 @@ A = [
  ("oranje", "first_call", "adrenaline", "This Is Fine", "Finish an Oranje call and get home alive", {}),
  ("rood", "oranje", "defibrillator", "Not Covered by Insurance", "Finish a Rood call and get home alive", dict(frame="goal")),
  ("zwart", "rood", "minecraft:wither_skeleton_skull", "Code Zwart, Code Brown", "Finish a Code Zwart call and get home alive", dict(frame="goal")),
- ("all_dungeons", "zwart", "minecraft:filled_map", "The Grand Rounds", "Finish all six Code Zwart calls", dict(frame="challenge", parts=DUNGEONS)),
+ ("bouwwerf", "zwart", "ticket_machine", "Thank You for Your Patience", "Help number 743 in the Jessa Ziekenhuis bouwwerf and get home alive", dict(frame="goal")),
+ ("all_dungeons", "zwart", "minecraft:filled_map", "The Grand Rounds", "Finish all seven Code Zwart calls", dict(frame="challenge", parts=DUNGEONS)),
 
  # ── bosses ──
  ("first_boss", "first_call", "minecraft:iron_sword", "Discharged Against Medical Advice", "Help take down a mini-boss", {}),
