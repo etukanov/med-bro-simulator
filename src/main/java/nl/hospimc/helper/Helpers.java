@@ -212,12 +212,15 @@ public final class Helpers {
     }
 
     private static void sendOff(Shift s) {
-        if (s.entity != null && !s.entity.isRemoved()) {
-            // Where nothing ticks (loaded, but too far from any player) they would never finish walking off.
-            if (s.entity.level() instanceof ServerLevel l && l.isPositionEntityTicking(s.entity.blockPosition())) s.entity.leave();
-            else s.entity.discard();
-        }
+        sendOff(s.entity);
         s.entity = null;
+    }
+
+    static void sendOff(HelperEntity e) {
+        if (e == null || e.isRemoved()) return;
+        // Where nothing ticks (loaded, but too far from any player) they would never finish walking off.
+        if (e.level() instanceof ServerLevel l && l.isPositionEntityTicking(e.blockPosition())) e.leave();
+        else e.discard();
     }
 
     static void onDeath(HelperEntity e) {
@@ -263,22 +266,32 @@ public final class Helpers {
     }
 
     private static HelperEntity spawn(ServerPlayer p, Shift s) {
+        boolean first = s.health < 0;
+        HelperEntity e = place(p, s.hospital, s.type, s.triage, s.health);
+        if (first && e != null) {
+            e.say(p);
+            nl.hospimc.world.Advancements.grant(p, "helper");
+        }
+        return e;
+    }
+
+    /** Puts a helper next to p; null when there's no place for one right now. */
+    static HelperEntity place(ServerPlayer p, UUID hospital, HelperType type, int triage, float health) {
         ServerLevel level = p.level();
         BlockPos spot = spotBeside(level, p);
         if (spot == null) {
             if (!p.onGround()) return null;   // flying or falling: try again in a moment
             spot = p.blockPosition();
         }
+        return place(level, spot, p, hospital, type, triage, health);
+    }
+
+    static HelperEntity place(ServerLevel level, BlockPos spot, ServerPlayer p, UUID hospital, HelperType type, int triage, float health) {
         HelperEntity e = HELPER.create(level, EntitySpawnReason.EVENT);
         if (e == null) return null;
         e.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
-        boolean first = s.health < 0;
-        e.hire(p, s.hospital, s.type, s.triage, s.health);
+        e.hire(p, hospital, type, triage, health);
         level.addFreshEntity(e);
-        if (first) {
-            e.say(p);
-            nl.hospimc.world.Advancements.grant(p, "helper");
-        }
         return e;
     }
 

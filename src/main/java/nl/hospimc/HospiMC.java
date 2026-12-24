@@ -60,6 +60,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Calls.init();
         nl.hospimc.block.SpoedbordBlock.init();
         nl.hospimc.helper.Helpers.init();
+        nl.hospimc.helper.Students.init();
         nl.hospimc.world.Guards.init();
         nl.hospimc.world.Rampenplan.init();
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
@@ -90,6 +91,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Hospital.setServer(server);
             nl.hospimc.world.Calls.setServer(server);
             nl.hospimc.helper.Helpers.setServer(server);
+            nl.hospimc.helper.Students.setServer(server);
             nl.hospimc.world.Guards.setServer(server);
             nl.hospimc.world.Rampenplan.setServer(server);
             nl.hospimc.world.Pandemic.setServer(server);
@@ -117,6 +119,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Calls.clear();
             nl.hospimc.world.BossMoves.clear();
             nl.hospimc.helper.Helpers.clear();
+            nl.hospimc.helper.Students.clear();
             nl.hospimc.world.Guards.clear();
             nl.hospimc.world.Rampenplan.clear();
             nl.hospimc.map.MapSync.clear();
@@ -125,6 +128,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.MugRide.clear();
             nl.hospimc.world.Calls.setServer(null);
             nl.hospimc.helper.Helpers.setServer(null);
+            nl.hospimc.helper.Students.setServer(null);
             nl.hospimc.world.Guards.setServer(null);
             nl.hospimc.world.Rampenplan.setServer(null);
             Claims.setServer(null);
@@ -150,6 +154,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Calls.tick(server);
             nl.hospimc.world.BossMoves.tick(server);
             nl.hospimc.helper.Helpers.tick(server);
+            nl.hospimc.helper.Students.tick(server);
             nl.hospimc.world.Guards.tick(server);
             nl.hospimc.world.Rampenplan.tick(server);
             nl.hospimc.world.Calls.tickHome(server);
