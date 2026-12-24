@@ -87,8 +87,35 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.4f).sound(BlockSoundSets.METAL).noOcclusion()
                     .bounceRestitution(0.75f).fallDistanceReduction(0.5f).pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
     public static final Block TL_LAMP = register("tl_lamp", nl.hospimc.block.TlLampBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(BlockSoundSets.GLASS).lightLevel(s -> 15).noOcclusion()
+            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(BlockSoundSets.GLASS).lightLevel(s -> s.getValue(nl.hospimc.block.TlLampBlock.LIT) ? 15 : 0).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+
+    public static final Block IRON_LUNG = register("iron_lung", nl.hospimc.block.IronLungBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final Block TICKET_MACHINE = register("ticket_machine", p -> new nl.hospimc.block.NumberBlock(p, Shapes.or(box(3, 0, 3, 13, 2, 13), box(5.5, 2, 6, 10.5, 9, 10), box(3.5, 9, 4, 12.5, 16, 12)), false),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block NUMBER_DISPLAY = register("number_display", p -> new nl.hospimc.block.NumberBlock(p, box(0, 3, 13, 16, 13, 16), true),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2f, 6f).sound(BlockSoundSets.METAL).lightLevel(s -> 5).noOcclusion());
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.NumberBlock.Entity> NUMBER_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("number"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.NumberBlock.Entity::new, java.util.Set.of(TICKET_MACHINE, NUMBER_DISPLAY)));
+
+    // Only in the Jessa Ziekenhuis bouwwerf, see tools/jessa_bouwwerf.py and world/Bouwwerf
+    public static final Block MORGUE_DRAWER = register("morgue_drawer", nl.hospimc.block.MorgueDrawerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block WAITING_PATIENT = register("waiting_patient", p -> new nl.hospimc.block.WaitingPatientBlock(p,
+                    "\"Is it my turn yet?\"", "He came in with a cough.", "She only needed a doctor's note.", "\"They said five minutes.\"", "His parking ticket expired in 1961."),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.8f).sound(BlockSoundSets.BONE_BLOCK).noOcclusion());
+    public static final Block NUMBER_743 = register("number_743", p -> new nl.hospimc.block.WaitingPatientBlock(p,
+                    "Number 743. He has been waiting since 1953.", "\"Don't even think about jumping the queue.\"", "\"Is that 744 behind me? Good. BEHIND me.\""),
+            fixed(MapColor.SNOW));
+    public static final Block EMERGENCY_GENERATOR = register("emergency_generator", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 0, 1, 16, 15, 16),
+            "Clunk. No fuel. The purchase order is from 1987."), fixed(MapColor.COLOR_ORANGE).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 9 : 0));
+    public static final Block NEXT_BUTTON = register("next_button", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(3, 0, 3, 13, 6, 13),
+            "Nobody has pressed this since 1953. Nobody is listening either."), fixed(MapColor.COLOR_RED).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 12 : 4));
+    public static final Block BOUWHEK = register("bouwhek", nl.hospimc.block.BouwhekBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(12f, 1200f).sound(BlockSoundSets.CHAIN).noOcclusion());
 
     /** One sign for all special rooms: click it to pick the room and the arrow. */
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,
@@ -142,6 +169,11 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties door(MapColor color) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(3f, 6f).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED);
+    }
+
+    /** Can't be broken: a call needs it. */
+    private static BlockBehaviour.Properties fixed(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(-1f, 3600000f).noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE);
     }
 
     private static BlockBehaviour.Properties building(MapColor color) {

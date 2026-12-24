@@ -1,0 +1,151 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "hospimc:block/morgue_drawer",
+  "particle": "hospimc:block/morgue_drawer_particle"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      0.25,
+      4.25,
+      4.25
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      4.75,
+      0.25,
+      8.75,
+      4.25
+     ],
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      9.25,
+      0.25,
+      13.0,
+      4.25
+     ],
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      4.75,
+      4.0,
+      8.75
+     ],
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      8.5,
+      8.5,
+      4.5,
+      4.75
+     ],
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      9.0,
+      4.75,
+      13.0,
+      8.5
+     ],
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    0
+   ],
+   "to": [
+    15,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      9.25,
+      3.75,
+      12.75
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      4.25,
+      9.25,
+      7.75,
+      12.75
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      8.25,
+      9.25,
+      8.5,
+      12.75
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      9.0,
+      9.25,
+      9.25,
+      12.75
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      13.25,
+      9.5,
+      9.75,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      13.25,
+      3.75,
+      13.5
+     ]
+    }
+   }
+  }
+ ]
+}

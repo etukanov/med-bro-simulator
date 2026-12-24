@@ -35,7 +35,7 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 items = {}
 for k, v in lang.items():
     m = re.match(r'^(item|block)\.hospimc\.(\w+)$', k)
-    if m and not m.group(2).startswith('examiner_') and m.group(2) != 'prescription':
+    if m and not m.group(2).startswith('examiner_') and m.group(2) not in ('prescription', 'bouwhek', 'emergency_generator', 'next_button', 'number_743'):   # the last four never leave the bouwwerf
         items[m.group(2)] = v
 blocks = {k for k in items if f'block.hospimc.{k}' in lang}
 
@@ -212,6 +212,7 @@ EXTRA = {
     'study_desk': 'Turns XP items into career XP and holds the exam buttons.',
 }
 for k, v in EXTRA.items(): add(k, v)
+for k in ('morgue_drawer', 'waiting_patient'): add(k, 'Take it home from the Jessa Ziekenhuis bouwwerf.')
 for k in items:
     if k in recipes: src[k].insert(0, 'Crafted, see the recipe.')
 

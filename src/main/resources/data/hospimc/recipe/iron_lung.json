@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "hospimc:hospital_bed",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "III",
+    "GBP",
+    "III"
+  ],
+  "result": {
+    "id": "hospimc:iron_lung"
+  }
+}
