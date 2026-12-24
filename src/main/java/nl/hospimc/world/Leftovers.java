@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Event mobs (examiners, call patients, night-shift patients) are saved with the world, but the event they belong to is not:
+ * Event mobs (examiners, call patients, Rampenplan patients, night-shift patients) are saved with the world, but the event they belong to is not:
  * after a restart, or when their chunk unloaded before the event ended, they would stand around forever.
  * So whenever one is loaded without its event, it goes home.
  */
@@ -19,7 +19,7 @@ public final class Leftovers {
     public static void init() {
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof Mob m && m.entityTags().stream().anyMatch(t ->
-                    t.startsWith(Exams.TAG) || t.equals(Calls.TAG) || t.equals(NightShift.TAG))) LOADED.add(m);
+                    t.startsWith(Exams.TAG) || t.equals(Calls.TAG) || t.equals(Rampenplan.TAG) || t.equals(NightShift.TAG))) LOADED.add(m);
         });
     }
 
@@ -34,6 +34,7 @@ public final class Leftovers {
 
     private static boolean hasEvent(Mob m) {
         if (m.entityTags().contains(Calls.TAG)) return Calls.isRunning(m);
+        if (m.entityTags().contains(Rampenplan.TAG)) return Rampenplan.isRunning(m);
         if (m.entityTags().contains(NightShift.TAG)) return NightShift.isActive();
         return Exams.isRunning(m.getUUID());
     }

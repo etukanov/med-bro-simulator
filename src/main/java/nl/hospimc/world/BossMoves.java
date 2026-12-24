@@ -83,6 +83,7 @@ public final class BossMoves {
         final Mob boss;
         final BossLook look;
         long next;
+        int attacks;
         Move move;
 
         Fight(Mob boss, BossLook look, long next) {
@@ -138,7 +139,7 @@ public final class BossMoves {
             showBeam(level, f);
             if (f.move == null) {
                 if (level.getGameTime() < f.next || !f.boss.onGround() && !f.boss.isInWater() || f.boss.isPassenger()) continue;
-                Move m = move(f.look, level, f.boss);
+                Move m = f.look == BossLook.MINISTER_OF_HEALTH ? ministerMove(f.attacks, level, f.boss) : move(f.look, level, f.boss);
                 LivingEntity target = f.boss.getTarget();
                 if (target == null || !canBeHit(target) || f.boss.distanceTo(target) > m.range || !f.boss.hasLineOfSight(target)) continue;
                 if (f.look.isExaminer() && target.hasEffect(MobEffects.SLOWNESS)) continue;   // some examiners slow you down by themselves
@@ -149,6 +150,7 @@ public final class BossMoves {
                     continue;
                 }
                 f.move = m;
+                f.attacks++;
                 if (m.rooted) f.boss.setNoAi(true);
             } else if (f.move.tick(f.move.t++)) {
                 f.move.cleanUp();
@@ -156,6 +158,22 @@ public final class BossMoves {
                 f.move = null;
             }
         }
+    }
+
+    /** The minister has three attacks and takes turns; below half health there is less time in between. */
+    private static Move ministerMove(int turn, ServerLevel level, Mob boss) {
+        int pause = boss.getHealth() < boss.getMaxHealth() / 2 ? 4 : 7;
+        return switch (turn % 3) {
+            case 0 -> new RibbonCutting(level, boss, pause);
+            case 1 -> new SupplementCap(level, boss, pause);
+            default -> new ReformPackage(level, boss, pause);
+        };
+    }
+
+    /** No more attacks from this boss. */
+    static void stop(Mob boss) {
+        Fight f = FIGHTS.remove(boss.getUUID());
+        if (f != null && f.move != null) f.move.cleanUp();
     }
 
     private static Move move(BossLook look, ServerLevel level, Mob boss) {
@@ -779,6 +797,155 @@ public final class BossMoves {
                 }
             }
             return !busy;
+        }
+    }
+
+    /** Frank Vandenbroucke opens a new wing: two ribbons, one after the other. Whoever stands on one is part of the ceremony. */
+    private static final class RibbonCutting extends Move {
+        static final double LENGTH = 13, HALF_WIDTH = 1.3;
+        static final int WARNING = 28, SECOND = 20;
+        Vec3 from, dir;
+
+        RibbonCutting(ServerLevel l, Mob b, int pause) { super(l, b, 11, pause); }
+
+        @Override
+        boolean begin() {
+            roll();
+            warn("\"I now declare this wing... OPEN!\" Get off the ribbon!");
+            return true;
+        }
+
+        private void roll() {
+            from = boss.position();
+            dir = aim(target.position());
+            pose(BossLook.Cast.RAISE);
+            sound(from, SoundEvents.NOTE_BLOCK_BELL.value(), 2f, 0.8f);
+        }
+
+        @Override
+        boolean tick(int t) {
+            boolean first = t <= WARNING;
+            int s = first ? t : t - WARNING - 1, wait = first ? WARNING : SECOND;
+            if (!first && s == 0) {
+                if (!canBeHit(target)) return true;
+                roll();
+            }
+            if (s < wait) {
+                if (s % 4 == 0) for (int side = -1; side <= 1; side++) line(from.add(-dir.z * side * HALF_WIDTH, 0, dir.x * side * HALF_WIDTH), dir, LENGTH, RED);
+                return false;
+            }
+            pose(BossLook.Cast.SWING);
+            sound(from.add(dir.scale(3)), SoundEvents.SHEEP_SHEAR, 3f, 0.5f);
+            for (double d = 1; d < LENGTH; d++) {
+                Vec3 at = from.add(dir.scale(d));
+                particle(ParticleTypes.SWEEP_ATTACK, at.x, floor(at.x, at.y, at.z) + 0.8, at.z, 1, 0, 0);
+            }
+            for (LivingEntity v : near(from, LENGTH)) {
+                double along = along(v.position(), from, dir);
+                if (along < 0 || Math.abs(beside(v.position(), from, dir)) > HALF_WIDTH + 0.2 || !boss.hasLineOfSight(v)) continue;
+                if (!hit(v, 1.3)) continue;
+                shove(v, dir, 0.6, 0.35);
+                effect(v, MobEffects.WEAKNESS, 4, 0);
+            }
+            return t >= WARNING + 1 + SECOND;
+        }
+    }
+
+    /** Frank Vandenbroucke caps the supplements: a ceiling comes down around him. Get out from under it, or make yourself small (sneak). */
+    private static final class SupplementCap extends Move {
+        static final double HALF = 6, HIGH = 6, LOW = 1.55;
+        static final int WARNING = 40, STAYS = 12;
+        Vec3 center;
+        Entity cap, label;
+
+        SupplementCap(ServerLevel l, Mob b, int pause) { super(l, b, 8, pause); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            center = boss.position();
+            pose(BossLook.Cast.RAISE);
+            warn("\"Supplements are CAPPED now.\" Get out, or sneak!");
+            sound(center, SoundEvents.PISTON_EXTEND, 2f, 0.5f);
+            cap = itemProp(Items.SMOOTH_QUARTZ_SLAB, center.add(0, HIGH, 0), new Vector3f((float) HALF * 2, 0.6f, (float) HALF * 2), 0, 0);
+            label = textProp(Component.literal("MAXIMUM").withStyle(ChatFormatting.RED, ChatFormatting.BOLD), center.add(0, HIGH + 0.6, 0), 4);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            double y = Math.max(LOW, HIGH - (HIGH - LOW) * t / WARNING);
+            cap.setPos(center.x, center.y + y, center.z);
+            label.setPos(center.x, center.y + y + 0.6, center.z);
+            if (t < WARNING) {
+                if (t % 5 == 0) {
+                    for (int side = -1; side <= 1; side += 2) {
+                        line(center.add(-HALF, 0, side * HALF), new Vec3(1, 0, 0), HALF * 2, RED);
+                        line(center.add(side * HALF, 0, -HALF), new Vec3(0, 0, 1), HALF * 2, RED);
+                    }
+                    sound(center, SoundEvents.NOTE_BLOCK_BASS.value(), 1.5f, 1.2f - t * 0.015f);
+                }
+                return false;
+            }
+            if (t == WARNING) {
+                pose(BossLook.Cast.SWING);
+                sound(center, SoundEvents.ANVIL_LAND, 1.5f, 0.6f);
+            }
+            for (LivingEntity v : near(center, HALF * 1.5)) {
+                Vec3 d = v.position().subtract(center);
+                if (Math.abs(d.x) > HALF || Math.abs(d.z) > HALF || v.isCrouching() || !hitOnce(v, 1.4)) continue;
+                effect(v, MobEffects.SLOWNESS, 3, 1);
+                if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("📉 You have been capped.").withStyle(ChatFormatting.RED));
+            }
+            return t >= WARNING + STAYS;
+        }
+    }
+
+    /** Frank Vandenbroucke presents the reforms, all of them at once: files rain down on the marked spots. */
+    private static final class ReformPackage extends Move {
+        static final double RADIUS = 1.7, HEIGHT = 9;
+        static final int ROUNDS = 4, BETWEEN = 16, WARNING = 26, FALL = 8;
+
+        private record File(Vec3 spot, int lands, Entity prop) {}
+
+        final List<File> files = new ArrayList<>();
+
+        ReformPackage(ServerLevel l, Mob b, int pause) { super(l, b, 14, pause); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            pose(BossLook.Cast.RAISE);
+            warn("\"Just a few small reforms.\" Off the marked spots!");
+            sound(boss.position(), SoundEvents.BOOK_PAGE_TURN.value(), 2f, 0.6f);
+            return true;
+        }
+
+        private void announce(Vec3 at, int t) {
+            Vec3 spot = onFloor(at);
+            files.add(new File(spot, t + WARNING, itemProp(Items.WRITTEN_BOOK, spot.add(0, HEIGHT, 0), 2.6f, 90)));
+        }
+
+        @Override
+        boolean tick(int t) {
+            if (t % BETWEEN == 0 && t / BETWEEN < ROUNDS) {
+                for (LivingEntity v : near(boss.position(), range)) if (v instanceof ServerPlayer || v == target) announce(v.position(), t);
+                for (int i = 0; i < 2; i++) announce(boss.position().add(turn(new Vec3(1, 0, 0), level.getRandom().nextInt(360)).scale(2 + level.getRandom().nextDouble() * 5)), t);
+                sound(boss.position(), SoundEvents.BOOK_PAGE_TURN.value(), 2f, 0.8f);
+            }
+            for (File f : List.copyOf(files)) {
+                int left = f.lands - t;
+                if (left % 5 == 0) ring(f.spot, RADIUS, left <= FALL ? RED : ORANGE);
+                if (left > FALL) continue;
+                f.prop.setPos(f.spot.x, f.spot.y + 0.3 + (HEIGHT - 0.3) * Math.max(0, left) / FALL, f.spot.z);
+                if (left > 0) continue;
+                for (LivingEntity v : near(f.spot, RADIUS + 0.2)) if (hit(v, 0.9)) effect(v, MobEffects.SLOWNESS, 2, 0);
+                sound(f.spot, SoundEvents.GENERIC_BIG_FALL, 1.5f, 0.7f);
+                particle(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), f.spot.x, f.spot.y + 0.5, f.spot.z, 14, 0.7, 0.15);
+                drop(f.prop);
+                files.remove(f);
+            }
+            return files.isEmpty() && t >= ROUNDS * BETWEEN;
         }
     }
 

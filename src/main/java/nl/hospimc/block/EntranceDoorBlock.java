@@ -109,6 +109,14 @@ public class EntranceDoorBlock extends HospitalDoorBlock implements EntityBlock 
             level.playSound(null, pos, opening ? SoundEvents.PISTON_EXTEND : SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.2f, 1.6f);
     }
 
+    /** Holds this door (pos = its lower block) open for a while, whoever is in front of it. */
+    public static void hold(Level level, BlockPos pos, int ticks) {
+        if (level.getBlockEntity(pos) instanceof Sensor s) s.openUntil = Math.max(s.openUntil, level.getGameTime() + ticks);
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof EntranceDoorBlock && state.getValue(PAIRED) && level.getBlockEntity(partnerPos(pos, state)) instanceof Sensor s)
+            s.openUntil = Math.max(s.openUntil, level.getGameTime() + ticks);
+    }
+
     private static boolean wanted(ServerLevel level, BlockPos pos, BlockState state, AABB door) {
         AABB area = door.inflate(REACH, 0.5, REACH);
         boolean open = nl.hospimc.world.Guards.guardIn(level, hospitalAt(level, pos), area);
