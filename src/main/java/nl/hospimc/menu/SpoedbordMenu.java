@@ -47,13 +47,13 @@ public class SpoedbordMenu extends ButtonMenu {
         List<Component> how = new ArrayList<>();
         how.add(line("1. Take a call. 2. Walk or ride to the smoke.", ChatFormatting.GRAY));
         how.add(line("3. Treat the patients, beat the mini-boss.", ChatFormatting.GRAY));
-        how.add(line("4. Carry the loot home alive.", ChatFormatting.GRAY));
+        how.add(line("4. Grab the loot. The ride home is free.", ChatFormatting.GRAY));
         how.add(Component.empty());
         how.add(line("Calls pay in loot: Ereloonnota's (" + Wallet.format(Calls.NOTA_EUROS) + " each),", ChatFormatting.GOLD));
         how.add(line("Casusverslagen (XP), klevertjes, key items...", ChatFormatting.GOLD));
         how.add(line("It only counts once you're back inside your", ChatFormatting.GOLD));
         how.add(line("hospital. Die, and it's on the floor for anyone.", ChatFormatting.RED));
-        how.add(line("Ambulance chasers hunt you on the way home.", ChatFormatting.RED));
+        how.add(line("Ambulance chasers hunt you until you leave.", ChatFormatting.RED));
         icons.setItem(0, icon(Items.BELL, Component.literal("🚑 Spoedbord").withStyle(ChatFormatting.RED), how, false));
 
         UUID h = Claims.hospitalOf(viewer);
@@ -106,7 +106,7 @@ public class SpoedbordMenu extends ButtonMenu {
                 line("It stops just outside the zone.", ChatFormatting.GRAY),
                 Component.empty(),
                 line("Get hit while you wait and you miss it.", ChatFormatting.GOLD),
-                line("No ride back: you carry the loot home on foot.", ChatFormatting.RED)), false));
+                line("The ride home is free, once the call is cleared.", ChatFormatting.GREEN)), false));
         icons.setItem(MUG, rideIcon(Ride.MUG));
         icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
     }
