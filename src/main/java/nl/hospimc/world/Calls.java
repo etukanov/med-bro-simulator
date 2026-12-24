@@ -46,6 +46,7 @@ import nl.hospimc.block.SpoedbordBlockEntity;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.helper.Helpers;
+import nl.hospimc.helper.Students;
 import nl.hospimc.registry.ModEffects;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
@@ -571,6 +572,7 @@ public final class Calls {
     /** The helpers the team booked come along, unless there are too many real colleagues. */
     private static void startHelpers(Active a) {
         Helpers.start(a.hospital, a.party, a.offer.triage.ordinal());
+        Students.start(a.party, a.offer.triage.ordinal());
         if (a.party.size() > Helpers.MAX_TEAM) Helpers.enoughHands(a.hospital);
     }
 
@@ -683,6 +685,7 @@ public final class Calls {
             ServerPlayer killer = Helpers.killer(source, entity);   // a helper's kills are their employer's
             boolean byPlayer = killer != null;
             Helpers.patientDied(entity);
+            Students.patientDied(entity);
             if (entity.entityTags().contains(BOSS_TAG)) {
                 if (a != null && entity.getUUID().equals(a.boss)) onBossDeath(level, a, entity, byPlayer);
                 return;
@@ -874,6 +877,7 @@ public final class Calls {
         a.updateTeam(inZone, now);
         if (a.stage != Stage.EXTRACT) {
             Helpers.start(a.hospital, joined, a.offer.triage.ordinal());
+            Students.start(joined, a.offer.triage.ordinal());
             if (a.teamSize() > Helpers.MAX_TEAM) Helpers.enoughHands(a.hospital);
         }
         if (a.stage == Stage.FIGHT && a.killsNeeded() != before) {
@@ -1290,6 +1294,7 @@ public final class Calls {
         a.extracted.add(p.getUUID());
         if (a.showedUp.contains(p.getUUID())) Advancements.callDone(p, a.offer, a.showedUp.size());
         Helpers.finish(p.getUUID(), "\"You're home, I'm off. Same time tomorrow?\"");
+        Students.home(p);   // before the invoices are filed: some are in the student's bag
         int notas = cashNotas(p);
         int base = extractBase(p, a);
         boolean huisbezoek = isHuisarts(p);
@@ -1440,9 +1445,9 @@ public final class Calls {
             }
         }
         long endsAt = a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0;
-        int invoices = Career.countItem(p, ModItems.ERELOONNOTA), worth = invoices * NOTA_EUROS, bonus = extractBase(p, a);
+        int invoices = Career.countItem(p, ModItems.ERELOONNOTA) + Students.countItem(p, ModItems.ERELOONNOTA), worth = invoices * NOTA_EUROS, bonus = extractBase(p, a);
         return new nl.hospimc.hud.HudState.Call(title, rgb == null ? 0xFFFFFF : rgb.getValue(), objective, done, goal, dim, to.getX(), to.getZ(), radius, arrived,
-                endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus));
+                endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG) + Students.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus));
     }
 
     /**
