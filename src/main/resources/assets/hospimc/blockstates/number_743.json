@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/number_743"
+  },
+  "facing=east": {
+   "model": "hospimc:block/number_743",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/number_743",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/number_743",
+   "y": 270
+  }
+ }
+}

@@ -26,6 +26,7 @@ public class StaffClient implements ClientModInitializer {
         BossRenderer.registerLayers();
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(Helpers.HELPER), (EntityRendererProvider<HelperEntity>) HelperRenderer::new);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, HospiMC.id("spoedbord"), (BlockEntityRendererProvider<SpoedbordBlockEntity, SpoedbordRenderer.State>) SpoedbordRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, HospiMC.id("number"), (BlockEntityRendererProvider<nl.hospimc.block.NumberBlock.Entity, nl.hospimc.client.NumberRenderer.State>) nl.hospimc.client.NumberRenderer::new);
 
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(BenchSeat.TYPE), (EntityRendererProvider<BenchSeat>) NoopRenderer::new);   // nothing to see
 

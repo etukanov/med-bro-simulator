@@ -321,6 +321,14 @@ public final class ModItems {
             "Sleep and respawn in it, like any bed", "Counts as a bed for the ICU and the Emergency Department");
     public static final Item TL_LAMP = furniture(ModBlocks.TL_LAMP, Rarity.COMMON, "Makes everyone look ill. Handy for diagnoses.",
             "Hangs under a ceiling", "Bright enough to keep monsters from spawning", "Counts as a lantern for the Operating Room");
+    public static final Item IRON_LUNG = furniture(ModBlocks.IRON_LUNG, Rarity.UNCOMMON, "Breathes for you. Still doesn't do your paperwork.",
+            "Two blocks long", "Right-click: one breath");
+    public static final Item TICKET_MACHINE = furniture(ModBlocks.TICKET_MACHINE, Rarity.COMMON, "The only fair thing in healthcare.",
+            "Right-click: take a number", "Knows whose turn it is when a Number Display hangs within 16 blocks");
+    public static final Item NUMBER_DISPLAY = furniture(ModBlocks.NUMBER_DISPLAY, Rarity.COMMON, "Skips your number the moment you go to the toilet.",
+            "Hangs on a wall", "Right-click: call the next number", "Sneak + right-click: start over");
+    public static final Item MORGUE_DRAWER = furniture(ModBlocks.MORGUE_DRAWER, Rarity.UNCOMMON, "Room temperature: ideal.", "Right-click: open or shut");
+    public static final Item WAITING_PATIENT = furniture(ModBlocks.WAITING_PATIENT, Rarity.UNCOMMON, "Average waiting time: yes.", "Decoration. Don't feed.");
     public static final Item HOSPITAL_SIGN = register("hospital_sign", p -> new nl.hospimc.item.HospitalSignItem(ModBlocks.HOSPITAL_SIGN, p),
             new Item.Properties().useBlockDescriptionPrefix());
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);

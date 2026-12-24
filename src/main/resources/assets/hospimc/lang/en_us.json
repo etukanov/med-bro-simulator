@@ -223,5 +223,14 @@
   "block.hospimc.gray_linoleum": "Gray Linoleum",
   "block.hospimc.kleedkast": "Kleedkast",
   "block.hospimc.hospital_bed": "Hospital Bed",
-  "block.hospimc.tl_lamp": "TL Lamp"
+  "block.hospimc.tl_lamp": "TL Lamp",
+  "block.hospimc.iron_lung": "Iron Lung",
+  "block.hospimc.ticket_machine": "Ticket Machine",
+  "block.hospimc.number_display": "Number Display",
+  "block.hospimc.morgue_drawer": "Morgue Drawer",
+  "block.hospimc.waiting_patient": "Waiting Patient",
+  "block.hospimc.number_743": "Number 743",
+  "block.hospimc.emergency_generator": "Emergency Generator",
+  "block.hospimc.next_button": "NEXT Button",
+  "block.hospimc.bouwhek": "Bouwhek"
 }
