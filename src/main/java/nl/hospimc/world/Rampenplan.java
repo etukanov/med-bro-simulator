@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
@@ -40,6 +41,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
@@ -73,7 +75,7 @@ import java.util.function.Supplier;
  * Rampenplan: the patients come to you. On some in-game days a hospital finds it on its Spoedbord, and decides for itself whether to
  * start it, so nobody is raided while offline. Waves of patients, each from one side, storm the hospital and walk to the reception
  * desk. Doors hold them for a while, guards and colleagues fight them. Reception loses patience for every patient at the desk: when
- * it is gone, the siege is lost. After the last wave comes the Minister of Health; beat that and the kas gets the subsidy.
+ * it is gone, the siege is lost. After the last wave comes the minister; beat him and he signs a subsidy for the kas.
  * Losing costs nothing but the reward.
  *
  * <p>Runs in memory: a server restart cancels a siege, and then the hospital may start it again the same day.
@@ -84,7 +86,7 @@ public final class Rampenplan {
     private static final int COLOR = 0xD02A2A;
 
     /** Seconds. */
-    private static final int PREPARE = 30, BREATHER = 15, TIME_LIMIT = 20 * 60, NOBODY_HOME = 60;
+    private static final int PREPARE = 30, BREATHER = 15, TIME_LIMIT = 20 * 60, NOBODY_HOME = 60, SIGN_SECONDS = 5;
     /** Blocks outside the border where a colleague still counts as defending. */
     private static final int GROUNDS = 16;
     private static final int PATIENCE = 100, AT_DESK = 4, MAX_LOSS = 3, BOSS_LOSS = 2, RECOVERY = 2;
@@ -105,11 +107,11 @@ public final class Rampenplan {
     private record Strength(int waves, int patients, double health, double damage, int armor, int bossHealth, int bossDamage, int bossArmor, int subsidy, int reports) {}
 
     private static final Map<Hospital.Tier, Strength> LEVELS = Map.of(
-            Hospital.Tier.PRAKTIJK, new Strength(3, 6, 1.7, 1.5, 5, 180, 8, 10, 400, 2),
-            Hospital.Tier.KLINIEK, new Strength(3, 8, 1.9, 1.7, 6, 250, 9, 11, 800, 3),
-            Hospital.Tier.REGIONAAL, new Strength(4, 8, 2.1, 1.9, 8, 320, 10, 12, 1600, 4),
-            Hospital.Tier.ZIEKENHUISNETWERK, new Strength(4, 9, 2.4, 2.1, 10, 420, 12, 14, 3000, 5),
-            Hospital.Tier.UZ, new Strength(5, 10, 2.8, 2.4, 12, 550, 13, 16, 5000, 6));
+            Hospital.Tier.PRAKTIJK, new Strength(3, 6, 1.7, 1.5, 5, 220, 8, 10, 400, 2),
+            Hospital.Tier.KLINIEK, new Strength(3, 8, 1.9, 1.7, 6, 300, 9, 11, 800, 3),
+            Hospital.Tier.REGIONAAL, new Strength(4, 8, 2.1, 1.9, 8, 390, 10, 12, 1600, 4),
+            Hospital.Tier.ZIEKENHUISNETWERK, new Strength(4, 9, 2.4, 2.1, 10, 510, 12, 14, 3000, 5),
+            Hospital.Tier.UZ, new Strength(5, 10, 2.8, 2.4, 12, 660, 13, 16, 5000, 6));
 
     /** Who turns up. The first wave is always Monday morning, the others are drawn. */
     private enum Wave {
@@ -132,9 +134,10 @@ public final class Rampenplan {
         }
     }
 
-    private static final String BOSS = "The Minister of Health", BOSS_QUOTE = "\"I'm only here for the photo.\"";
+    private static final String BOSS = "Frank Vandenbroucke", BOSS_TITLE = "Minister of Health",
+            BOSS_QUOTE = " \"This hospital is far too popular. We need to talk about your budget.\"";
 
-    private enum Stage { BREAK, WAVE, BOSS }
+    private enum Stage { BREAK, WAVE, BOSS, SIGNING }
 
     /** What we know about one patient. */
     private static final class Patient {
@@ -158,6 +161,7 @@ public final class Rampenplan {
         UUID boss;
         final Patient bossState = new Patient();
         float bossHealth = 1;
+        boolean halfway;
         ServerBossEvent bossBar;
 
         Siege(UUID hospital, Strength level) {
@@ -195,15 +199,21 @@ public final class Rampenplan {
         // A stray arrow would have the patients fight each other instead of storming the hospital.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> !victim.entityTags().contains(TAG)
                 || source.getEntity() == null || !source.getEntity().entityTags().contains(TAG));
+        // The minister isn't somebody you kill: at the end he gives in and signs the budget.
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            if (!(entity instanceof Mob m) || !(entity.level() instanceof ServerLevel level) || !entity.entityTags().contains(TAG)) return true;
+            Siege s = SIEGES.get(hospitalOf(entity));
+            if (s == null || !entity.getUUID().equals(s.boss)) return true;
+            if (s.stage == Stage.BOSS) giveIn(level, s, m);
+            m.setHealth(1);
+            return false;
+        });
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity.level() instanceof ServerLevel level) || !entity.entityTags().contains(TAG)) return;
             Siege s = SIEGES.get(hospitalOf(entity));
             if (s == null) return;
             boolean byPlayer = source.getEntity() instanceof ServerPlayer;
-            if (entity.getUUID().equals(s.boss)) {
-                bossLoot(level, s, entity);
-                win(level, s);
-            } else if (s.patients.remove(entity.getUUID()) != null && byPlayer) patientLoot(level, entity);
+            if (s.patients.remove(entity.getUUID()) != null && byPlayer) patientLoot(level, entity);
         });
         CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> d.register(Commands.literal("call").then(Commands.literal("admin")
                 .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
@@ -304,7 +314,7 @@ public final class Rampenplan {
         for (ServerPlayer m : colleagues(h)) {
             title(m, Component.literal("RAMPENPLAN").withStyle(ChatFormatting.RED, ChatFormatting.BOLD), Component.literal("Everybody is coming. Everybody.").withStyle(ChatFormatting.GRAY));
             m.sendSystemMessage(Component.literal("━━━ 🚨 RAMPENPLAN ━━━").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
-            m.sendSystemMessage(Component.literal(p.getPlainTextName() + " opened the doors to everyone. " + s.level.waves + " waves are coming for your reception desk, then the Minister of Health."
+            m.sendSystemMessage(Component.literal(p.getPlainTextName() + " opened the doors to everyone. " + s.level.waves + " waves are coming for your reception desk, then the Minister of Health himself."
                     + " Keep them away from it: it has only so much patience.").withStyle(ChatFormatting.GRAY));
             m.sendSystemMessage(Component.literal("First wave in " + PREPARE + " seconds, " + from(s) + ". Close the doors!").withStyle(ChatFormatting.AQUA));
         }
@@ -344,6 +354,10 @@ public final class Rampenplan {
             return;
         }
         BlockPos desk = core.pos();
+        if (s.stage == Stage.SIGNING) {
+            sign(level, s, desk);
+            return;
+        }
         s.seconds++;
         List<ServerPlayer> defending = colleagues(s.hospital).stream().filter(p -> onGrounds(p, s.hospital)).toList();
         for (ServerPlayer p : defending) if (s.defenders.merge(p.getUUID(), 1, Integer::sum) == 10) Burnout.onCallStarted(p);
@@ -405,9 +419,9 @@ public final class Rampenplan {
         level.playSound(null, core.pos(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 6f, boss ? 0.7f : 1.1f);
         for (ServerPlayer p : colleagues(s.hospital)) {
             title(p, Component.literal(boss ? "THE MINISTER" : "WAVE " + (s.wave + 1)).withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
-                    Component.literal(boss ? BOSS_QUOTE : s.current().title).withStyle(ChatFormatting.GRAY));
-            p.sendSystemMessage(Component.literal("🚨 " + (boss ? BOSS + " arrives " : s.current().title + ": " + s.size + " patients ") + from(s) + "!").withStyle(ChatFormatting.RED)
-                    .append(Component.literal(boss ? "" : " " + s.current().text).withStyle(ChatFormatting.GRAY)));
+                    Component.literal(boss ? BOSS : s.current().title).withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(Component.literal("🚨 " + (boss ? BOSS + ", " + BOSS_TITLE + ", arrives " : s.current().title + ": " + s.size + " patients ") + from(s) + "!").withStyle(ChatFormatting.RED)
+                    .append(Component.literal(boss ? BOSS_QUOTE : " " + s.current().text).withStyle(ChatFormatting.GRAY)));
         }
     }
 
@@ -570,6 +584,11 @@ public final class Rampenplan {
         if (!m.isAlive()) return 0;
         s.bossHealth = m.getHealth() / m.getMaxHealth();
         s.bossBar.setProgress(Math.clamp(s.bossHealth, 0f, 1f));
+        if (!s.halfway && s.bossHealth < 0.5f) {
+            s.halfway = true;
+            level.playSound(null, m.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 4f, 1.3f);
+            say(s, "\"The consultation round is over. From now on we do this by royal decree.\"");
+        }
         if (BossMoves.isBusy(m)) return 0;
         Map<BlockPos, Integer> knocking = new HashMap<>();
         boolean there = march(level, s, m, s.bossState, desk, knocking);
@@ -587,7 +606,7 @@ public final class Rampenplan {
         set(m, Attributes.KNOCKBACK_RESISTANCE, 0.6);
         set(m, Attributes.FOLLOW_RANGE, 24);
         m.setHealth(Math.max(1, m.getMaxHealth() * s.bossHealth));
-        m.setCustomName(Component.literal("☠ " + BOSS).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        m.setCustomName(Component.literal(BOSS).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         m.setCustomNameVisible(true);
         m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.SURGICAL_SCISSORS));
         for (EquipmentSlot slot : EquipmentSlot.values()) m.setDropChance(slot, 0f);
@@ -596,7 +615,40 @@ public final class Rampenplan {
         m.addTag(Calls.BOSS_TAG);
         glow(m, 20 * TIME_LIMIT);
         BossMoves.start(m, BOSS);
-        if (s.bossBar == null) s.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.literal("☠ " + BOSS).withStyle(ChatFormatting.RED), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
+        if (s.bossBar == null) s.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.literal(BOSS + ", " + BOSS_TITLE).withStyle(ChatFormatting.RED), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
+    }
+
+    private static void say(Siege s, String line) {
+        for (ServerPlayer p : colleagues(s.hospital)) p.sendSystemMessage(Component.literal(BOSS + ": ").withStyle(ChatFormatting.RED).append(Component.literal(line).withStyle(ChatFormatting.GRAY)));
+    }
+
+    /** Beaten: he stops fighting, his patients go home, and the paperwork begins. */
+    private static void giveIn(ServerLevel level, Siege s, Mob m) {
+        s.stage = Stage.SIGNING;
+        s.pause = SIGN_SECONDS;
+        BossMoves.stop(m);
+        m.setNoAi(true);
+        m.setTarget(null);
+        BossLook.setCast(m, BossLook.Cast.POINT);
+        s.bossBar.setProgress(0);
+        for (UUID id : s.patients.keySet()) if (level.getEntity(id) instanceof Mob patient) {
+            level.sendParticles(ParticleTypes.POOF, patient.getX(), patient.getY() + 1, patient.getZ(), 8, 0.3, 0.6, 0.3, 0.02);
+            patient.discard();
+        }
+        s.patients.clear();
+        s.toCome = 0;
+        say(s, "\"Enough! Fine. FINE. Who has a pen?\"");
+        bossLoot(level, s, m);
+    }
+
+    private static void sign(ServerLevel level, Siege s, BlockPos desk) {
+        if (level.getEntity(s.boss) instanceof Mob m) {
+            level.playSound(null, m.blockPosition(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.HOSTILE, 2f, 0.8f + s.pause * 0.1f);
+            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), m.getX(), m.getY() + 1.4, m.getZ(), 12, 0.4, 0.3, 0.4, 0.08);
+        }
+        if (--s.pause == 1) say(s, "\"Signed. Don't tell the other hospitals.\"");
+        if (s.pause <= 0) win(level, s);
+        else bars(level, s, desk);
     }
 
     // ───────────────────────────── loot and the end ─────────────────────────────
@@ -627,7 +679,7 @@ public final class Rampenplan {
         Kas.earn(s.hospital, s.level.subsidy);
         for (ServerPlayer p : colleagues(s.hospital)) {
             title(p, Component.literal("SURVIVED!").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD), Component.literal(Wallet.format(s.level.subsidy) + " for the hospital kas").withStyle(ChatFormatting.GOLD));
-            p.sendSystemMessage(Component.literal("🏆 The minister leaves with a black eye and a great photo. Your hospital gets a subsidy of " + Wallet.format(s.level.subsidy)
+            p.sendSystemMessage(Component.literal("🏆 " + BOSS + " signed the budget and went back to Brussels. Your hospital gets a subsidy of " + Wallet.format(s.level.subsidy)
                     + " in the kas (now " + Wallet.format(Kas.balance(s.hospital)) + ").").withStyle(ChatFormatting.GREEN));
             if (s.defenders.getOrDefault(p.getUUID(), 0) < MIN_SECONDS) continue;
             Career.give(p, new ItemStack(ModItems.CASUSVERSLAG, s.level.reports));
@@ -672,7 +724,8 @@ public final class Rampenplan {
         String what = switch (s.stage) {
             case BREAK -> (s.wave + 1 >= s.waves.size() ? "The minister arrives" : "Wave " + (s.wave + 2) + " of " + s.waves.size()) + " in " + s.pause + " s, " + from(s);
             case WAVE -> "Wave " + (s.wave + 1) + " of " + s.waves.size() + ": " + s.left() + (s.left() == 1 ? " patient left" : " patients left");
-            case BOSS -> "Beat the minister!";
+            case BOSS -> "Convince the minister!";
+            case SIGNING -> "The minister is signing";
         };
         s.bar.setName(Component.literal("🚨 " + what + " | Reception's patience: " + s.patience + "%").withStyle(s.patience <= 25 ? ChatFormatting.RED : ChatFormatting.GOLD));
         s.bar.setProgress(Math.clamp(s.patience / (float) PATIENCE, 0f, 1f));
@@ -704,6 +757,7 @@ public final class Rampenplan {
             case BREAK -> s.wave + 1 >= s.waves.size() ? "The minister is coming" : "Wave " + (s.wave + 2) + " is coming";
             case WAVE -> "Wave " + (s.wave + 1) + "/" + s.waves.size() + ": " + s.left() + " left";
             case BOSS -> BOSS;
+            case SIGNING -> "Signing the budget";
         };
         List<String> team = new ArrayList<>();
         for (ServerPlayer p : colleagues(hospital)) if (onGrounds(p, hospital)) team.add(p.getPlainTextName());

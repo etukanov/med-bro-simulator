@@ -802,7 +802,7 @@ Whoever may take calls may start it. No calls while it lasts, and it counts as o
 
 * You get **30 seconds** to prepare. Then waves of patients storm in, each from one side, with 15 seconds between them: Monday Morning,
   the School Trip, the Ski Bus, the Festival Shuttle, Everyone Who Googled It (from Kliniek) and the Complaints Department (from Regionaal).
-  After the last wave **The Minister of Health** comes to cut a ribbon. Don't stand on the ribbon.
+  After the last wave the Minister of Health comes in person: **Frank Vandenbroucke**, see below.
 * Patients head for the **Reception Desk**, and fight every player or guard they meet on the way. Those who reach it with nobody
   keeping them busy wear out **reception's patience**, the minister most of all. It recovers between waves. At 0% you lose.
 * **Closed doors** hold them up until they force them, and a door closes again by itself. Nothing breaks. Walling in the desk doesn't work:
@@ -812,13 +812,24 @@ Whoever may take calls may start it. No calls while it lasts, and it counts as o
 
 | Hospital | Waves | Patients in the first wave | Minister's health | Subsidy for the kas |
 |---|---|---|---|---|
-| Praktijk | 3 | 6 | 180 | €400 |
-| Kliniek | 3 | 8 | 250 | €800 |
-| Regionaal Ziekenhuis | 4 | 8 | 320 | €1.600 |
-| Ziekenhuisnetwerk | 4 | 9 | 420 | €3.000 |
-| UZ | 5 | 10 | 550 | €5.000 |
+| Praktijk | 3 | 6 | 220 | €400 |
+| Kliniek | 3 | 8 | 300 | €800 |
+| Regionaal Ziekenhuis | 4 | 8 | 390 | €1.600 |
+| Ziekenhuisnetwerk | 4 | 9 | 510 | €3.000 |
+| UZ | 5 | 10 | 660 | €5.000 |
 
-Everybody who defended for at least a minute also gets 2 to 6 **Casusverslagen**, and the minister drops loot of his own.
+**Frank Vandenbroucke, Minister of Health**, thinks your hospital is far too popular. He takes turns with three attacks, and below half
+health consultation is over and they follow each other faster:
+
+| Attack | What happens | What to do |
+|---|---|---|
+| Ribbon Cutting | he opens a new wing, twice, with very large scissors | don't stand on the red ribbon |
+| The Supplement Cap | a ceiling comes down around him | get out from under it, or sneak |
+| The Reform Package | files rain down on marked spots | keep moving |
+
+He doesn't die: when he has had enough, his patients go home and he signs your budget. A parody of the job, not of the person. None of his lines are real quotes.
+
+Everybody who defended for at least a minute also gets 2 to 6 **Casusverslagen**, and the minister leaves some loot behind.
 Give up by clicking the horn again, twice. A server restart ends a Rampenplan without a winner; you can start it again that day.
 Operators: `/call admin rampenplan` puts one on your Spoedbord. Config: `rampenplanChancePercent` (20, 0 turns it off) and `rampenplanRestDays` (3).
 
@@ -1296,7 +1307,7 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Where the Budget Went**: Work in a hospital with a level III room *(goal)*
 - **Only Came for the Sandwiches**: Follow a Bijscholing at the Lecture Podium
 - **Sleep Is for the Patients**: Survive a wachtdienst *(goal)*
-- **Please Take a Number**: Defend your hospital in a Rampenplan and send the minister home *(goal)*
+- **Please Take a Number**: Defend your hospital in a Rampenplan and get your budget signed *(goal)*
 
 **Calls**
 
