@@ -1294,7 +1294,7 @@ public final class BossMoves {
                     patient.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("queue_patient"));
                     for (double b = -WIDTH; b <= WIDTH; b += STEP) if (Math.abs(b - gap[i]) > GAP) {
                         Entity e = itemProp(patient, point(1.5, b).add(0, 0.9, 0), new Vector3f(1), 0, 0);
-                        e.setYRot((float) yaw(dir) + 180);
+                        e.setYRot((float) yaw(dir));
                         row.add(e);
                     }
                 }
