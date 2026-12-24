@@ -1,0 +1,7 @@
+{
+  "type": "hospimc:jessa_bouwwerf",
+  "biomes": "#hospimc:has_structure/jessa_bouwwerf",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

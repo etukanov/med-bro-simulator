@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "hospimc:block/bouwhek"
+  },
+  "facing=north,open=true": {
+   "model": "hospimc:block/bouwhek"
+  },
+  "facing=east,open=false": {
+   "model": "hospimc:block/bouwhek",
+   "y": 90
+  },
+  "facing=east,open=true": {
+   "model": "hospimc:block/bouwhek",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "hospimc:block/bouwhek",
+   "y": 180
+  },
+  "facing=south,open=true": {
+   "model": "hospimc:block/bouwhek",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "hospimc:block/bouwhek",
+   "y": 270
+  },
+  "facing=west,open=true": {
+   "model": "hospimc:block/bouwhek",
+   "y": 270
+  }
+ }
+}
