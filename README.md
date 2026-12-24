@@ -317,6 +317,30 @@ good structures and PvP, and can slow a career down further.
 
 Ancient cities, end cities, bastions, mansions, trial chambers and strongholds have the best loot.
 
+### Small places
+
+Ten small buildings to stumble on in the overworld. Every kind of land has its own, about one per 320 by 320 blocks and never right
+next to a village. They only appear in land that nobody has explored yet. Each has two or three chests or barrels with loot that fits the
+place (on top of the usual medical loot), signs worth reading, and a few patients who never left. Everything in it can be taken home,
+but it is no gold mine: cheap building blocks, and about as much metal per chest as in a dungeon.
+
+| Place | Where | Typical loot |
+|---|---|---|
+| **Wachtapotheek**: the pharmacy on duty. Not on duty | plains, mushroom fields | Dafalgan, Placebo, Oogdruppels, Ventolin |
+| **Frituur De Bypass**: sponsored by Cardiologie | forest | baked potatoes, Statines, coffee |
+| **MUG helicopter**: it has landed, technically | desert, badlands | Baxter, Adrenaline, Sterile Steel, Circuit Board |
+| **Quarantainekamp**: two weeks, day 2,114 (five patients, medium loot) | savanna | Vaccine, Medical Fabric, paper, Covid Suit |
+| **Pesthuis**: the plague doctor still practises (a witch, medium loot) | swamp, dark forest, pale garden | Huismiddeltje, Blood Samples, golden apple |
+| **Bloedmobiel**: blood donation, night shifts only | birch and flower forest, cherry grove, meadow | Blood Samples, cookies, Baxter |
+| **Tropische Geneeskunde, afdeling Boom**: a tree hut on stilts | jungle | Imodium, Vaccine, melon, cocoa |
+| **Strandpost**: first aid on the beach. Sea closed, reason: wet | beaches, stony shore | Oogdruppels, expired Dafalgan, fish |
+| **Ski-EHBO**: everybody leaves with a cast | snowy land and peaks | Valium, Dafalgan, bone meal, Loopgips |
+| **Thermen van Spa**: healing water, reimbursed for 0% | taiga, windswept hills | klevertjes, Lavement, quartz |
+
+Operators: `/locate structure hospimc:pesthuis` (or `wachtapotheek`, `frituur_de_bypass`, `mug_crash`, `quarantainekamp`,
+`bloedmobiel`, `boomhut`, `strandpost`, `gipskamer`, `thermen`). `tools/small_structures.py` draws them and holds their loot, biomes and
+how often they appear.
+
 ### Supply crates
 
 Glowing crates hidden in structures, on top of the medical loot in the normal chests. A structure never has more than
@@ -325,9 +349,9 @@ one. They can't be crafted and never drop on their own. The harder the structure
 | Structures | Chance of a crate | Common | Rare | Legendary |
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
-| Nether fortress, desert pyramid, jungle temple, pillager outpost | 60% | 40% | 55% | 5% |
+| Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
 | Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | 40% | 55% | 5% |
-| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps and other small ones | 25% | 90% | 10% | — |
+| Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places below | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
 ruins and nether fossils have none. Only land that is explored for the first time gets crates. The Helipad delivers
@@ -546,6 +570,22 @@ as yours, loot included. They never attack players, but rivals can attack them. 
 They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get helpers: with a third colleague at the start, or
 walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
 cancels the call and pays the helper back.
+
+**The Stagiair.** From ASO, HAIO or ANIOS you may supervise a student: click them next to the helpers on the Spoedbord, once. From
+then on they come along on every call you take or join, on top of a helper and whatever the size of your team, until you click again.
+
+- **Free.** Students don't get paid.
+- **A second bag.** They carry 18 extra stacks: right-click them to open the bag, and what doesn't fit in your own full inventory they
+  pick up themselves within 5 blocks (not what you threw away). Back home they hand everything over and leave; if the call ends
+  while you're still out, they walk home with you. Invoices and reports in the bag count as call loot for the ambulance.
+- **They faint.** They don't fight, and when a patient dies within 6 blocks there's a 12% chance that they faint (at most once a minute
+  after getting up). They stay down, bag shut, until you or a colleague right-clicks them and stays within 4.5 blocks for 2.5 seconds.
+  The screen tells you where they lie. They also faint when you die, so the bag waits there with them.
+- **They can be robbed.** 40 health, 4 armor, +25% health per triage colour. Patients can't hurt them while they lie there, but rivals can.
+  Knocked out for real, the bag falls on the ground and there is no new student until the next in-game day.
+- **Out of reach?** Click them twice on the Spoedbord and the faculty collects them. The bag is gone then.
+
+Logging off or a server restart loses nothing: the student and the bag come back with you.
 
 **A ride to the call: the MUG.** Once you've taken a call, the third row of the Spoedbord calls a ride. After 10 seconds it takes
 every colleague within 16 blocks of the board, with their helpers, to just outside the zone. Sneak (or walk away) to stay behind.
@@ -1235,6 +1275,8 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Compensating for Something**: Own a Legendary class weapon *(goal)*
 - **Dressed to Heal**: Wear the full Legendary armor set of your class *(goal)*
 - **Ereloonsupplement Included**: Have €10.000 in your own wallet *(goal)*
+- **Is There a Doctor in the House?**: Stumble upon an abandoned pharmacy, frituur, bath house or something worse
+- **Lonely Planet: Belgian Healthcare**: Visit all ten small places. Zero stars, would not get sick here again *(challenge)*
 - **Professional Disagreement**: Take down another doctor
 
 **Hospital**
@@ -1257,6 +1299,7 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **I Could Have Walked**: Ride along with the MUG or the helicopter
 - **Delegating Is a Skill**: Take a hired helper on a call
 - **HR Would Like a Word**: Lose a hired helper on the job *(hidden)*
+- **See One, Do One, Faint One**: Help a fainted Stagiair back on their feet
 - **Multidisciplinary Meeting**: Finish a call that at least three colleagues showed up for
 - **Auscultating a Tree**: Reach Burnout III *(hidden)*
 - **And How Does That Make You Feel?**: Clear your burnout on the PAAZ couch
