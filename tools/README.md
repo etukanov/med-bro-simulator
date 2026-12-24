@@ -11,6 +11,7 @@
 - `sign_assets.py` paints the hospital signs (one per special room) and writes their models, blockstates, recipe and loot table (needs Pillow and the font Carlito Bold).
 - `spoedbord_assets.py` paints the Spoedbord and writes its models and blockstates (needs Pillow).
 - `held_weapons.py` turns the syringe and exam pencil around in the hand, so the tip points forward. All weapons are held at vanilla size.
+- `small_structures.py` builds the ten small overworld structures: the buildings, their loot, biomes and how often they appear. Edit it, then run it.
 - `advancements.py` writes the advancements (texts, icons, tree). Edit the list in it, then run it; `--list` prints them.
 - `mod_icon.py` paints the mod icon that launchers show (needs Pillow).
 - The wiki page is built with `python3 wiki/build_wiki.py <folder with README.md>`.
