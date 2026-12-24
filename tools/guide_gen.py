@@ -74,7 +74,8 @@ STEPS = [
 LOOKUP = [
 ("TREASURE", "Where to find it", [
     ("Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."),
-    ("Supply crates", "Glowing boxes, at most one per structure.\n\n**Hard**, monument: always, Rare or **Legendary**\n**Temple, outpost, fortress**: 60%, often Rare\n**Others**: 25%, Common"),
+    ("Small places", "A lost pharmacy, a frituur, a crashed helicopter... Ten kinds, each in its own **biome**, only in **new land**.\n\nBest loot, worst patients: the **camp** (savanna) and **plague house** (swamp, dark forest)."),
+    ("Supply crates", "Glowing boxes, at most one per structure.\n\n**Hard**, monument: always, Rare or **Legendary**\n**Temple, outpost, fortress**, camp, plague house: 60%\n**Others**: 25%, Common"),
     ("Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n**Crates**: 8 to 40%\n\nOr **Facturation**: €240 + 4 Patient Files."),
     ("RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nLegendary crate: 20%\nHard chest: 12%\nRare crate: 7%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard structures and **★** monsters. Good luck."),
     ("Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nLegendary crate: 2%\nHard chest: 1%\nAny monster: 1 in 2000\n\nNever sold, never crafted."),

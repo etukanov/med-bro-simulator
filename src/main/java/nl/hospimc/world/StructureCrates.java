@@ -81,6 +81,7 @@ public final class StructureCrates {
     /** The harder the structure, the better the crate. Also covers structures from other mods (as easy ones). */
     public static Odds odds(Identifier structure) {
         String s = structure.getPath();
+        if (structure.getNamespace().equals(HospiMC.MOD_ID)) return s.equals("quarantainekamp") || s.equals("pesthuis") ? MEDIUM : EASY;   // tools/small_structures.py
         if (!structure.getNamespace().equals("minecraft")) return EASY;
         return switch (s) {
             case "ancient_city", "end_city", "bastion_remnant", "mansion", "trial_chambers", "stronghold", "monument" -> HARD;
