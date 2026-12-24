@@ -277,6 +277,26 @@ look big_pharma_ceo hide scale=1.1
   left_leg l_leg -0.5 5 -3 5 7 6
   drop coat
 
+# ── Rampenplan ──
+
+look minister_of_health hide scale=1.15
+  head quiff -4.5 -13 -5.5 9 4 7 at=0,0,0,-6,0,0
+  head quiff_top -3.5 -14.5 -4 7 2 5 at=0,0,0,-6,0,0
+  head ears -5 -6 -1 10 3 2
+  body jacket -4 0 -3 8 14 6 inflate=0.5
+  body sash -1.5 -9 -4 3 18 8 at=0,6,0,0,0,40
+  body rosette 2.4 7 -5 4 4 1
+  body tails_r -4.5 13 -3.6 4 5 7
+  body tails_l 0.5 13 -3.6 4 5 7
+  body lapel -3 0 -4.2 6 6 1
+  right_arm mic -2 9 -8 2 2 6
+  right_arm mic_head -2.5 8.5 -11 3 3 3
+  left_arm blade_1 -0.5 3 -1.5 1 19 4 at=1,9,-2,-58,0,6
+  left_arm blade_2 -0.5 3 -1.5 1 19 4 at=1,9,-2,-80,0,-6
+  left_arm ring_1 -1 -4 -2.5 2 7 5 at=1,9,-2,-58,0,6
+  left_arm ring_2 -1 -4 -2.5 2 7 5 at=1,9,-2,-80,0,-6
+  drop coat
+
 # ── exams ──
 
 look exam_proctor hide
