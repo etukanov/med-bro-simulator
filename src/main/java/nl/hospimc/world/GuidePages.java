@@ -106,7 +106,7 @@ final class GuidePages {
             {"Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nLegendary crate: 2%\nHard chest: 1%\nAny monster: 1 in 2000\n\nNever sold, never crafted."},
             {"Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."},
             {"Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."},
-            {"Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"},
+            {"Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"},
             {"Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Dafalgan**, **Baxter**: monsters, rarely\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"},
             {"Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"},
             {"Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."},
