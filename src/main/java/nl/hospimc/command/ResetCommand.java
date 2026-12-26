@@ -140,7 +140,7 @@ final class ResetCommand {
         Hospital.reset(h);
         HospitalCommand.forget(h);
         for (ServerPlayer p : staff) p.sendSystemMessage(Component.literal("🏚 " + name + " was closed by the inspection. "
-                + (p.getUUID().equals(who.id()) ? "You can open a new praktijk at a Reception Desk (from tier 5)." : "You are free to join another hospital.")).withStyle(ChatFormatting.GOLD));
+                + (p.getUUID().equals(who.id()) ? "You can open a new praktijk at a Reception Desk." : "You are free to join another hospital.")).withStyle(ChatFormatting.GOLD));
         s.sendSuccess(() -> Component.literal(name + " (owner: " + who.name() + ") removed."), true);
         return 1;
     }

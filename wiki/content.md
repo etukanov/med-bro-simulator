@@ -80,7 +80,7 @@ Most specialised gear is made from four crafted **components**: Sterile Steel (i
 You need a hospital for most of the game: it protects your stuff, heals you, sells things and gives you calls.
 
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
-- **Open one:** tier 5 only. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, creepers and TNT can't break it, and members get regeneration.
+- **Open one:** any rank can. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, creepers and TNT can't break it, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
 - **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, a welcome message for visitors, and the name and look of your receptionist.
 - **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers, rooms and guards, before the buyer's own wallet. Nobody can take euros out.
@@ -97,7 +97,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 
 | Tier | Cost | Needs a member of rank | New rooms |
 |---|---|---|---|
-| Praktijk | — | 5 (to open) | Pharmacy, Waiting Room |
+| Praktijk | — | — | Pharmacy, Waiting Room |
 | Kliniek | €1.000 + items | — | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall, PAAZ |
 | Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology |
 | Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |

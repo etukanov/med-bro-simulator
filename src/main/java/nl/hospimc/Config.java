@@ -30,8 +30,6 @@ public class Config {
 
     /** If true, players in creative mode may use every instrument without the qualification (handy for admins). */
     public boolean creativeIgnoresQualification = false;
-    /** Career tier needed to open your own praktijk (bind a fresh Reception Desk). Anyone can join a hospital by invite. */
-    public int minTierToOpenPraktijk = 5;
     /** If true, operators may break any hospital's reception desk; otherwise only its owner can. */
     public boolean operatorsCanBreakDesks = true;
 
