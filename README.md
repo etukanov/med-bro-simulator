@@ -427,7 +427,7 @@ sleeps until you switch back.
 | Radioloog | Echografie | "Even koud gelletje, sorry." | immune to Slowness and Mining Fatigue; 5% less damage taken |
 | Radioloog | Nucleaire geneeskunde | "Vandaag even geen baby's knuffelen." | whoever hits you within 5 blocks glows and gets Slowness II for 3 s (once every 6 s) |
 | Huisarts | Sportgeneeskunde | "Even rekken voor we beginnen." | +15% movement speed |
-| Huisarts | Tropische geneeskunde | "Malariapil niet vergeten!" | immune to Poison and Infection, permanent fire resistance; 10% less damage from monsters |
+| Huisarts | Kind & Gezin | "Malariapil niet vergeten!" | +1 heart; immune to Poison and Infection; 10% less damage from monsters |
 | Huisarts | Stagemeester | "Doe jij het maar eens." | +20% study XP; +10% ereloonsupplement |
 | Huisarts | Huisbezoek | "De koffie staat al klaar, dokter." | heal half a heart every 6 seconds |
 
