@@ -74,7 +74,7 @@ public class GuardEntity extends PathfinderMob {
     }
 
     static AttributeSupplier.Builder attributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 60).add(Attributes.MOVEMENT_SPEED, 0.32).add(Attributes.ATTACK_DAMAGE, 5)
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 60).add(Attributes.MOVEMENT_SPEED, 0.32).add(Attributes.ATTACK_DAMAGE, 6.5)
                 .add(Attributes.ARMOR, 8).add(Attributes.FOLLOW_RANGE, 20).add(Attributes.KNOCKBACK_RESISTANCE, 0.4);
     }
 
@@ -83,7 +83,7 @@ public class GuardEntity extends PathfinderMob {
         this.hospital = hospital;
         this.name = name;
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(60 + 10 * tier.ordinal());
-        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5 + 0.5 * tier.ordinal());
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6.5 + 0.6 * tier.ordinal());
         setHealth(getMaxHealth());
         ItemStack flashlight = new ItemStack(Items.STICK);
         flashlight.set(DataComponents.ITEM_MODEL, HospiMC.id("flashlight"));
