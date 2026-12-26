@@ -1033,6 +1033,7 @@ item is a pill box, infusion or puffer with a joke on the label. With `disableVa
 - **Brewing stands are closed** ("Brewing without a pharmacist's licence? The FAGG says no."). Buy medication at the Pharmacy.
 - **Potions in loot** (chests, mob drops, fishing) come out as medication.
 - **Any potion you get another way** (creative, villagers) is relabelled as medication when you try to use it.
+- **Monsters sometimes drop healing medication**: any hostile mob killed by a player has a 4% chance of a Dafalgan Forte and a 2% chance of a Baxter NaCl 0,9% (a bandage is 12%).
 - **Witches throw medication** (Xanax, Statines, Lavement, Vervallen Dafalgan) instead of splash potions.
 - Water bottles stay water bottles.
 
