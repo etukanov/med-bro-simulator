@@ -3,6 +3,14 @@
     "minecraft:swamp",
     "minecraft:mangrove_swamp",
     "minecraft:dark_forest",
-    "minecraft:pale_garden"
+    "minecraft:pale_garden",
+    {
+      "id": "terralith:ice_marsh",
+      "required": false
+    },
+    {
+      "id": "terralith:orchid_swamp",
+      "required": false
+    }
   ]
 }

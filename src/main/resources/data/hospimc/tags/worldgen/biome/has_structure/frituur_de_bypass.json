@@ -2,6 +2,18 @@
   "values": [
     "minecraft:forest",
     "minecraft:dappled_forest",
-    "minecraft:windswept_forest"
+    "minecraft:windswept_forest",
+    {
+      "id": "terralith:cloud_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:temperate_highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:yosemite_lowlands",
+      "required": false
+    }
   ]
 }
