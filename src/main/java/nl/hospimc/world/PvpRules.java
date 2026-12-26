@@ -17,11 +17,15 @@ import nl.hospimc.career.Career;
 import nl.hospimc.career.CareerData;
 import nl.hospimc.career.Rank;
 import nl.hospimc.item.MedicalWeapon;
+import nl.hospimc.item.Medication;
 import nl.hospimc.registry.ModItems;
 
 /** Combat and base rules: weapon licences, PvP toggle, kill rewards, mob drops and base protection. */
 public final class PvpRules {
     private static final ThreadLocal<Boolean> BORON_HIT = ThreadLocal.withInitial(() -> false);
+
+    /** Healing medication from any hostile mob: rarer than a bandage (12%), the stronger one rarest. */
+    private static final float DAFALGAN_CHANCE = 0.04f, BAXTER_CHANCE = 0.02f;
 
     private PvpRules() {}
 
@@ -146,13 +150,15 @@ public final class PvpRules {
                 if (source.getEntity() instanceof ServerPlayer killer && killer != victim) onPlayerKill(level, killer, victim);
                 return;
             }
-            // Hostile mobs killed by a player can drop blood samples and bandages; zombies also drop klevertjes.
+            // Hostile mobs killed by a player can drop blood samples, bandages and (rarer) healing medication; zombies also drop klevertjes.
             // On a call, what your hired helper kills drops them too.
             ServerPlayer finder = nl.hospimc.helper.Helpers.killer(source, entity);
             if (entity instanceof Enemy && finder != null) {
                 var r = level.getRandom();
                 if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
                 if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
+                if (r.nextFloat() < DAFALGAN_CHANCE) Block.popResource(level, entity.blockPosition(), Medication.DAFALGAN.stack(1));
+                if (r.nextFloat() < BAXTER_CHANCE) Block.popResource(level, entity.blockPosition(), Medication.PERFUSIE.stack(1));
                 if (r.nextFloat() < 0.04f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.ECTS));
                 // Boron & Boulpaep: very rare, only found (never crafted or bought). 1 in 2000 hostile kills.
                 if (r.nextFloat() < 0.0005f) {
