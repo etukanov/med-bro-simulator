@@ -193,7 +193,7 @@ EXTRA = {
     'casusverslag': 'Call loot (case report): study it for 40 XP. The Klinisch bioloog also makes them from 6 Blood Samples.',
     'klevertje': 'Dropped by zombies (50%). Right-click your hospital receptionist with them for €3 each.',
     'eastpak': 'Backpack (open with B). Sold at the Pharmacy.',
-    'orgaankoelbox': 'Bigger backpack (open with B). Mini-bosses of Geel calls and up (15%).',
+    'orgaankoelbox': 'Bigger backpack (open with B). Craft it, or mini-bosses of Geel calls and up (15%).',
     'mug_rugzak': 'Biggest backpack (open with B). Rood (10%) and Code Zwart (30%) mini-bosses.',
     'de_boron': 'Very rare loot only: bosses who throw it on Oranje calls and up (5 to 10%), the best structure chests (1%), Legendary supply crates (2%) and Rare ones (0.5%), player-killed monsters (1 in 2000). Stays in your hand when thrown.',
     'huismiddeltje': 'What a vanilla potion turns into when it has no medication match.',
