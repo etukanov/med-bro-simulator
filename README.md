@@ -61,11 +61,11 @@ From ASO / HAIO / ANIOS up you can enroll for a PhD with the **PhD button** in H
 The same button then does whatever comes next:
 
 1. **Write 3 papers.** Each paper needs research data: 6 Blood Samples + 2 Patient Files. 35% of papers are accepted straight away ("Reviewer 2 was on holiday");
-   otherwise **Reviewer 2** shows up: a zombie with a book and quill (80 + 35×tier HP), "Major revisions" every 15 s
+   otherwise **Reviewer 2** shows up: a zombie with a book and quill (105 + 45×tier HP), "Major revisions" every 15 s
    (Slowness II 3 s) and asks for additional experiments at half health (heals 15% once). 4 minutes. The data is only
    handed in when the paper is accepted.
-2. **Public defense.** A jury of three at once: Promotor (zombie, 110 HP), Co-promotor (skeleton, 95 HP) and the External
-   Jury Member (wither skeleton, 190 HP, Resistance I, holds a De Boron), all +15% per tier above 4. The external member asks
+2. **Public defense.** A jury of three at once: Promotor (zombie, 145 HP), Co-promotor (skeleton, 125 HP) and the External
+   Jury Member (wither skeleton, 250 HP, Resistance I, holds a De Boron), all +15% per tier above 4. The external member asks
    about your methods section every 20 s (Weakness I 4 s). 6 minutes; announced to the server.
 
 While enrolled you live on a **PhD salary**: trade-ins at the billing counter pay 30% less (this eats your ereloonsupplement
@@ -90,14 +90,14 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
 |---|---|---|---|---|---|---|
-| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 65 | 2 | 0 | — |
-| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 90 | 4 | 2 | fast |
-| Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 95 | 5 | 4 | hard to knock back |
-| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 150 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
-| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 230 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
-| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 325 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
-| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 430 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
-| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 610 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
+| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 80 | 2.5 | 0 | — |
+| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 110 | 4.5 | 2 | fast |
+| Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 125 | 6 | 4 | hard to knock back |
+| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 195 | 8 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
+| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 300 | 8 | 8 | Resistance I, wither on hit, speeds up at half health |
+| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 380 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
+| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 500 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
+| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 680 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
 
 * **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Class tree at your Study
   Desk, without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; switching between the five
@@ -152,8 +152,9 @@ netherite and RIZIV Numbers). Instruments are dropped on death like everything e
 Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second. The tier 5 weapons have their own table below.
 Except for the starter Exam Pencil and Tongue Depressor, every class weapon hits harder than a stone axe (9 per hit), and from Rare up also harder than
 a netherite axe (10), apart from four Radioloog weapons (9.5) that are made for shooting. An attack speed above 2.0 is wasted:
-a monster can only be hurt twice a second. The mod's own monsters (examiners, patients on calls, mini-bosses, chasers, the Rampenplan) have about 35%
-more health to go with it.
+a monster can only be hurt twice a second. The mod's own monsters (examiners, patients on calls, mini-bosses, chasers, the Rampenplan) have more
+health to go with it: about 35% for patients, 50 to 80% for
+bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 
 | Instrument | Who | Damage | Speed | DPS | On hit | Right-click (cooldown) |
 |---|---|---|---|---|---|---|
@@ -632,43 +633,43 @@ It always warns first with a pose, a line of text and particles where it will la
 
 | Boss | Attack | How to dodge | Damage without armor |
 |---|---|---|---|
-| The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4 |
-| Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 4.5 |
-| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 10 |
-| The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 9 |
-| Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 11 each |
-| Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 10 |
-| The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 13 each |
-| Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 19 |
+| The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4.5 |
+| Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 5 |
+| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 11.5 |
+| The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 10.5 |
+| Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 13 each |
+| Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 11.5 |
+| The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 15 each |
+| Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 22 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
-| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 24 |
+| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 28 |
 | De Kerstman | Throws three presents, each at somebody; Slowness I | Leave the circles | 1.2 × a normal hit |
-| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 17 |
-| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 15, and you burn |
-| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 18 |
-| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 19 |
-| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 18 each |
-| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 18 each |
+| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 20 |
+| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 17.5, and you burn |
+| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 20 |
+| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 22 |
+| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 21 each |
+| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 21 each |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
 
 | Boss | Attack | How to dodge | Damage without armor |
 |---|---|---|---|
-| Admission Exam Proctor | "Pencils down!" | Stop hitting until the ring is gone | 3.5 |
-| Professor of Anatomy | Throws a femur, and it comes back | Sidestep, twice | 5.5 |
-| Clinical Skills Examiner | "Next station!" | Run to the green circle before the bell | 8 |
-| Head of Department | "My office. NOW.": pulls you in, then slams the desk | Run out of the red circle | 10 |
-| RIZIV Board Examiner | A giant DENIED stamp with lines in a cross | Leave the circle along a diagonal | 15 |
+| Admission Exam Proctor | "Pencils down!" | Stop hitting until the ring is gone | 4.5 |
+| Professor of Anatomy | Throws a femur, and it comes back | Sidestep, twice | 6 |
+| Clinical Skills Examiner | "Next station!" | Run to the green circle before the bell | 9.5 |
+| Head of Department | "My office. NOW.": pulls you in, then slams the desk | Run out of the red circle | 11.5 |
+| RIZIV Board Examiner | A giant DENIED stamp with lines in a cross | Leave the circle along a diagonal | 17 |
 | Hoofdgeneesheer | "FORE!": a golf swing in front of them | Get behind them, or far away | 11 |
 | Accreditation Inspector | Three strips of red tape | Step off the strips | 7 each |
 | Chairman of the Board | A merger: two gold walls close in on you | Walk out between them | 19 |
 | RIZIV Controlearts | A burning beam through the magnifying glass follows you | Keep walking | 12 each, three at most |
 | Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times | 17 each |
-| Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 4 each |
-| Promotor | The deadline: a ring closes in on you | Jump over it | 5 |
-| Co-promotor | Takes a flight and lands next to you | Leave the circle | 6.5 |
-| External Jury Member | "More of a comment than a question", in a fan | Stand between the lines; they shift | 10 each |
+| Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 5 each |
+| Promotor | The deadline: a ring closes in on you | Jump over it | 6 |
+| Co-promotor | Takes a flight and lands next to you | Leave the circle | 7.5 |
+| External Jury Member | "More of a comment than a question", in a fan | Stand between the lines; they shift | 11.5 each |
 
 Code: `world/BossMoves.java` and `world/ExamMoves.java` (attacks), `world/BossLook.java`, `client/boss/*`; shapes in `assets/hospimc/boss_shapes.txt`, textures from `tools/boss_looks.py`.
 
@@ -679,7 +680,7 @@ with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your
 **Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
 structure of its kind. Code Zwart patients have ×6 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
-knockback resistance; mini-bosses have 910–1420 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
+knockback resistance; mini-bosses have 1180–1850 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
 around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
 You need your own portal to get to the Nether and the End; the free ride home works from there too.
@@ -852,11 +853,11 @@ Whoever may take calls may start it. No calls while it lasts, and it counts as o
 
 | Hospital | Waves | Patients in the first wave | Minister's health | Subsidy for the kas |
 |---|---|---|---|---|
-| Praktijk | 3 | 6 | 300 | €400 |
-| Kliniek | 3 | 8 | 405 | €800 |
-| Regionaal Ziekenhuis | 4 | 8 | 525 | €1.600 |
-| Ziekenhuisnetwerk | 4 | 9 | 690 | €3.000 |
-| UZ | 5 | 10 | 890 | €5.000 |
+| Praktijk | 3 | 6 | 390 | €400 |
+| Kliniek | 3 | 8 | 525 | €800 |
+| Regionaal Ziekenhuis | 4 | 8 | 680 | €1.600 |
+| Ziekenhuisnetwerk | 4 | 9 | 900 | €3.000 |
+| UZ | 5 | 10 | 1150 | €5.000 |
 
 **Frank Vandenbroucke, Minister of Health**, thinks your hospital is far too popular. He takes turns with three attacks, and below half
 health consultation is over and they follow each other faster:
