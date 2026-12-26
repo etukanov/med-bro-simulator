@@ -127,7 +127,7 @@ public final class Guide {
             now = "Open chests, kill monsters, get home and study the loot.";
             chapter = GuidePages.STUDY;
         } else if (!employed) {
-            now = "Study more loot, and get hired by a hospital.";
+            now = "Join a hospital or open your own, and study more loot.";
             chapter = GuidePages.HIRED;
         } else {
             now = "Take calls, study the loot.";
@@ -170,11 +170,9 @@ public final class Guide {
     private static Component hospital(ServerPlayer p) {
         UUID h = Claims.hospitalOf(p);
         if (h == null) {
-            boolean mayOpen = Career.rank(p).tier >= 5;
-            MutableComponent page = text(title("Your hospital"), mayOpen
-                    ? "You don't have one, and you're a real doctor now. Embarrassing.\n\n**Do this now**\nOpen your own, or join a friend's.\n"
-                    : "You're unemployed.\n\n**Do this now**\nAsk a hospital owner for an invite. Any rank can join.\n");
-            return links(page, mayOpen ? GuidePages.OWN : GuidePages.HIRED, "Show me how");
+            MutableComponent page = text(title("Your hospital"),
+                    "You're unemployed.\n\n**Do this now**\nAsk a hospital owner for an invite, or open your own. Any rank can.\n");
+            return links(page, GuidePages.HIRED, "Show me how");
         }
         Hospital.Tier tier = Hospital.tier(h), next = tier.next();
         MutableComponent page = title("Your " + shortName(tier));

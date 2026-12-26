@@ -412,7 +412,7 @@ public final class Career {
         java.util.UUID h = Claims.hospitalOf(p);
         p.sendSystemMessage(Component.literal("━━━ Your hospital ━━━").withStyle(ChatFormatting.DARK_AQUA));
         if (h == null) {
-            p.sendSystemMessage(Component.literal("None yet. At tier 5 (specialist or huisarts), place a Reception Desk and right-click it to open a Praktijk. Any tier can get invited (/medbro hospital accept).").withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(Component.literal("None yet. Place a Reception Desk and right-click it to open your own praktijk, or get invited to one (/medbro hospital accept).").withStyle(ChatFormatting.GRAY));
             return;
         }
         var core = Claims.coreOf(h);

@@ -516,7 +516,7 @@ public final class Calls {
     /** Why p can't take this call right now, or null. */
     public static String takeBlocker(ServerPlayer p, Offer o) {
         UUID h = Claims.hospitalOf(p);
-        if (h == null || Claims.coreOf(h) == null) return "You need a hospital first. Get invited to one (any tier), or open your own praktijk from tier 5 (specialist or huisarts).";
+        if (h == null || Claims.coreOf(h) == null) return "You need a hospital first. Get invited to one, or open your own praktijk at a Reception Desk.";
         if (!h.equals(Claims.ownerAt(p.level(), p.blockPosition()))) return "Calls are taken from a Spoedbord inside your own hospital.";
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
         if (HospitalSettings.on(h, HospitalSettings.Switch.CALLS_MANAGERS) && !Claims.manages(h, p.getUUID()))

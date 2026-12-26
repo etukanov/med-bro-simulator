@@ -173,7 +173,7 @@ public final class PvpRules {
                 Career.give(p, new ItemStack(ModItems.BANDAGE, 4));
                 Guide.give(p);
                 p.sendSystemMessage(Component.literal("━━━ Welcome to Med-bro Simulator ━━━").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
-                p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Any tier can join a hospital: ask its owner for an invite. From tier 5 (specialist or huisarts) you can open your own praktijk at a Reception Desk.").withStyle(ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("You start as a Geneeskunde-aspirant. Any rank can work in a hospital: ask an owner for an invite, or open your own praktijk at a Reception Desk.").withStyle(ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal("Gather resources in the world (chests, mobs, patients, supply crates) and study them at a Study Desk (book + planks) for XP.").withStyle(ChatFormatting.GRAY));
                 p.sendSystemMessage(Component.literal("Careful: whatever you carry is lost when you die! Not sure what to do? Open the Med-bro Survival Guide in your inventory: page 1 is always your next step (lost it? /medbro guide).").withStyle(ChatFormatting.GRAY));
             }
