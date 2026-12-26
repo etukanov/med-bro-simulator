@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "hospimc:sterile_steel",
+    "D": "minecraft:diamond",
+    "L": "minecraft:leather",
+    "I": "minecraft:snow_block"
+  },
+  "pattern": [
+    "SDS",
+    "LIL",
+    "SDS"
+  ],
+  "result": {
+    "id": "hospimc:orgaankoelbox"
+  }
+}
