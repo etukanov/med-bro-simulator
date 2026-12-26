@@ -86,6 +86,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers, rooms and guards, before the buyer's own wallet. Nobody can take euros out.
 - **Guards** (U, Guards button, at the desk): a **Bewakingsagent** (€500, once) fights monsters inside your border. Outsiders get 10 seconds to leave. Dead guards are back the next day. A second from Regionaal, a third at UZ. Friends coming over? The owner turns on **Visiting hours** in Settings.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
+- **Annexes** (UZ only): out of space? Buy a **Bouwvergunning** at the desk (from €5.000, 8 at most) and place it at your border. The 65×65 blocks around it join your hospital, as long as they border it. Annexes can border each other, so you can grow in any direction.
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up. They all close by themselves and push monsters out of the doorway.
@@ -101,7 +102,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Kliniek | €1.000 + items | — | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall, PAAZ |
 | Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology |
 | Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |
-| UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day |
+| UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day, and annexes |
 
 **Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
 

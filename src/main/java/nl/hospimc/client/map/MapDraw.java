@@ -69,15 +69,19 @@ public final class MapDraw {
         }
     }
 
-    /** The border of a hospital, which is a square: from the outer edge of its first block to that of its last. */
-    static void square(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int argb, Clip clip) {
-        for (int x = Math.max(x0, clip.x0); x <= Math.min(x1, clip.x1 - 1); x++) {
-            if (clip.contains(x, y0)) g.fill(x, y0, x + 1, y0 + 1, argb);
-            if (clip.contains(x, y1)) g.fill(x, y1, x + 1, y1 + 1, argb);
-        }
-        for (int y = Math.max(y0 + 1, clip.y0); y <= Math.min(y1 - 1, clip.y1 - 1); y++) {
-            if (clip.contains(x0, y)) g.fill(x0, y, x0 + 1, y + 1, argb);
-            if (clip.contains(x1, y)) g.fill(x1, y, x1 + 1, y + 1, argb);
+    /**
+     * The border around a hospital's grounds, on the inside of its outermost blocks. (cx, cy) is the screen position of the
+     * block coordinates (worldX, worldZ).
+     */
+    static void border(GuiGraphicsExtractor g, java.util.List<nl.hospimc.world.Area> areas, double cx, double cy, double worldX, double worldZ, int zoom, int argb, Clip clip) {
+        for (nl.hospimc.world.Area.Edge e : nl.hospimc.world.Area.outline(areas)) {
+            double across = e.alongX() ? cy - worldZ / zoom : cx - worldX / zoom, along = e.alongX() ? cx - worldX / zoom : cy - worldZ / zoom;
+            int line = (int) Math.round(across + (double) e.line() / zoom) - (e.far() ? 1 : 0);
+            int from = (int) Math.round(along + (double) e.from() / zoom), to = (int) Math.round(along + (double) e.to() / zoom);
+            for (int t = Math.max(from, e.alongX() ? clip.x0 : clip.y0); t < Math.min(to, e.alongX() ? clip.x1 : clip.y1); t++) {
+                int x = e.alongX() ? t : line, y = e.alongX() ? line : t;
+                if (clip.contains(x, y)) g.fill(x, y, x + 1, y + 1, argb);
+            }
         }
     }
 

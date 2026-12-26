@@ -313,9 +313,30 @@ public final class Claims {
         server.overworld().setAttached(TIERS, Map.copyOf(t));
     }
 
+    /** The square around the desk, without annexes: half its side. Grows with the tier and the Waiting Room. */
     public static int radius(UUID owner) {
         return Config.get().claimBaseRadius + Hospital.tier(owner).extraRadius
                 + 4 * Rooms.working(owner, Rooms.Room.WAITING_ROOM);
+    }
+
+    /** All the grounds of a hospital: the square around the desk first, then its connected annexes. Empty while the desk is packed up. */
+    public static java.util.List<Area> areas(UUID hospital) {
+        GlobalPos core = hospital == null ? null : coreOf(hospital);
+        return core == null ? java.util.List.of() : areasAt(hospital, core.dimension(), core.pos());
+    }
+
+    /** The grounds this hospital has, or would have, with its desk at pos. */
+    public static java.util.List<Area> areasAt(UUID hospital, net.minecraft.resources.ResourceKey<Level> dim, BlockPos pos) {
+        java.util.List<Area> out = new java.util.ArrayList<>();
+        out.add(Area.around(pos, radius(hospital)));
+        Annexes.connect(hospital, dim, out);
+        return out;
+    }
+
+    /** "89×89", or "89×89 + 2 annexes". */
+    public static String sizeText(UUID hospital) {
+        int side = 2 * radius(hospital) + 1, annexes = areas(hospital).size() - 1;
+        return side + "×" + side + (annexes > 0 ? " + " + annexes + (annexes == 1 ? " annex" : " annexes") : "");
     }
 
     /** The hospital a player belongs to: their own, else the one that invited them. Null if none. */
@@ -352,13 +373,19 @@ public final class Claims {
         if (m.values().removeIf(p -> p.equals(pos))) save(m);
     }
 
-    /** Owner of the claim that covers this position, or null. Claims are square columns (full height). */
+    /** Owner of the claim that covers this position, or null. Claims are square columns (full height), one around the desk and one per annex. */
     public static UUID ownerAt(Level level, BlockPos pos) {
         for (Map.Entry<UUID, GlobalPos> e : all().entrySet()) {
             GlobalPos c = e.getValue();
             if (!c.dimension().equals(level.dimension())) continue;
             int r = radius(e.getKey());
             if (Math.abs(c.pos().getX() - pos.getX()) <= r && Math.abs(c.pos().getZ() - pos.getZ()) <= r) return e.getKey();
+        }
+        // Then the annexes: where a hospital grew over somebody's annex, the square around the desk wins.
+        for (UUID hospital : Annexes.all().keySet()) {
+            GlobalPos c = coreOf(hospital);
+            if (c == null || !c.dimension().equals(level.dimension())) continue;
+            for (Area a : areas(hospital)) if (a.contains(pos.getX(), pos.getZ())) return hospital;
         }
         return null;
     }
@@ -370,14 +397,11 @@ public final class Claims {
         return null;
     }
 
-    /** A claim at pos (with the given radius) would overlap someone else's claim. */
-    public static UUID overlaps(Level level, BlockPos pos, int radius, UUID self) {
+    /** The hospital whose grounds these areas would overlap or touch, or null. */
+    public static UUID overlaps(Level level, java.util.List<Area> grounds, UUID self) {
         for (Map.Entry<UUID, GlobalPos> e : all().entrySet()) {
-            if (e.getKey().equals(self)) continue;
-            GlobalPos c = e.getValue();
-            if (!c.dimension().equals(level.dimension())) continue;
-            int r = radius(e.getKey()) + radius + 1;
-            if (Math.abs(c.pos().getX() - pos.getX()) <= r && Math.abs(c.pos().getZ() - pos.getZ()) <= r) return e.getKey();
+            if (e.getKey().equals(self) || !e.getValue().dimension().equals(level.dimension())) continue;
+            for (Area theirs : areas(e.getKey())) for (Area a : grounds) if (a.tooClose(theirs)) return e.getKey();
         }
         return null;
     }

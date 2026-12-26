@@ -97,7 +97,7 @@ public class GuardEntity extends PathfinderMob {
 
     String guardName() { return name; }
 
-    /** Their beat: around the desk, inside the border. Follows the hospital when it grows or moves. */
+    /** Their beat: around the desk, inside the border; they only go into an annex after someone they saw there. Follows the hospital when it grows or moves. */
     private void goHome() {
         GlobalPos core = Claims.coreOf(hospital);
         if (core != null) setHomeTo(core.pos(), Claims.radius(hospital) - 1);

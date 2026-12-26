@@ -125,6 +125,7 @@ LOOKUP = [
     ("Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."),
     ("Who may what", "**Hoofdgeneesheer**: the owner. Everything.\n**Manager**: upgrades, invites.\n**Arts**: builds, takes calls, uses rooms.\n\nMoving? Break the desk: it packs the whole hospital."),
     ("Guards", "**Bewakingsagent**: €500, at the desk (**U**, Guards).\n\nFights monsters inside the border. Outsiders get 10 seconds to leave.\n\nFriends over? See **Settings**."),
+    ("Annexes", "Only for a **UZ**: buy a **Bouwvergunning** at the desk, from €5.000.\n\nThe 65×65 blocks around it join your hospital. They must border it, or another annex."),
     ("Rampenplan", "On some days the **Spoedbord** has a goat horn. Click it twice and patients storm your hospital.\n\nKeep them off the **desk**, then convince **Frank Vandenbroucke** to sign your budget."),
 ]),
 ("HELPERS", "Helpers and rides", [
