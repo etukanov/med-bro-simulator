@@ -45,6 +45,10 @@ public class FurnitureBlock extends Block {
         return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
+    /** Nothing: the shape is simpler than the model, and MoreCulling hides the blocks next to it by this shape. */
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state) { return Shapes.empty(); }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return shapes.get(state.getValue(FACING)); }
 

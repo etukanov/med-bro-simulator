@@ -21,7 +21,7 @@ public class BadgeItem extends Item {
     public static final String TAG = "hospimc_badge";
 
     private static final GearText TEXT = GearText.of("anyone", "Opens every door except the one you need.",
-            GearText.rightClick(6, "throw it, 3 damage"), "Used up when thrown");
+            GearText.rightClick(6, "throw it, 5 damage"), "Used up when thrown");
 
     public BadgeItem(Properties props) {
         super(props);

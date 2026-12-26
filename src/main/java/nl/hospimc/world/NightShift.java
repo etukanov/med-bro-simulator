@@ -88,7 +88,7 @@ public final class NightShift {
                     pos = Spawning.surfaceNear(level, core.pos(), r + 4, r + 14);
                 if (pos != null && hospital.equals(Claims.ownerAt(level, pos))) continue;
                 if (pos == null) continue;
-                Zombie z = Spawning.spawn(level, net.minecraft.world.entity.EntityTypes.ZOMBIE, pos, "Delirious Patient", 20 + 6 * tier, TAG);
+                Zombie z = Spawning.spawn(level, net.minecraft.world.entity.EntityTypes.ZOMBIE, pos, "Delirious Patient", 27 + 8 * tier, TAG);
                 if (z != null) z.setTarget(p);
             }
         }

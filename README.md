@@ -61,11 +61,11 @@ From ASO / HAIO / ANIOS up you can enroll for a PhD with the **PhD button** in H
 The same button then does whatever comes next:
 
 1. **Write 3 papers.** Each paper needs research data: 6 Blood Samples + 2 Patient Files. 35% of papers are accepted straight away ("Reviewer 2 was on holiday");
-   otherwise **Reviewer 2** shows up: a zombie with a book and quill (60 + 25×tier HP), "Major revisions" every 15 s
+   otherwise **Reviewer 2** shows up: a zombie with a book and quill (105 + 45×tier HP), "Major revisions" every 15 s
    (Slowness II 3 s) and asks for additional experiments at half health (heals 15% once). 4 minutes. The data is only
    handed in when the paper is accepted.
-2. **Public defense.** A jury of three at once: Promotor (zombie, 80 HP), Co-promotor (skeleton, 70 HP) and the External
-   Jury Member (wither skeleton, 140 HP, Resistance I, holds a De Boron), all +15% per tier above 4. The external member asks
+2. **Public defense.** A jury of three at once: Promotor (zombie, 145 HP), Co-promotor (skeleton, 125 HP) and the External
+   Jury Member (wither skeleton, 250 HP, Resistance I, holds a De Boron), all +15% per tier above 4. The external member asks
    about your methods section every 20 s (Weakness I 4 s). 6 minutes; announced to the server.
 
 While enrolled you live on a **PhD salary**: trade-ins at the billing counter pay 30% less (this eats your ereloonsupplement
@@ -90,14 +90,14 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 
 | Exam for | Examiner | Looks like | HP | Hit | Armor | Special |
 |---|---|---|---|---|---|---|
-| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 50 | 2 | 0 | — |
-| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 65 | 4 | 2 | fast |
-| Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 70 | 5 | 4 | hard to knock back |
-| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 110 | 7 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
-| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 170 | 7 | 8 | Resistance I, wither on hit, speeds up at half health |
-| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 240 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
-| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 320 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
-| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 450 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
+| Student | Admission Exam Proctor (zombie) | purple cardigan, a stack of exams and a giant clock | 80 | 2.5 | 0 | — |
+| Stagiair | Professor of Anatomy (skeleton) | half professor, half anatomical model, a femur on the back | 110 | 4.5 | 2 | fast |
+| Co-assistent | Clinical Skills Examiner (zombie) | station number 7, headset and an oversized reflex hammer | 125 | 6 | 4 | hard to knock back |
+| ASO / HAIO / ANIOS | Head of Department (zombie) | white coat, tie, a ringing DECT and a "best boss" mug | 195 | 8 | 6 | Resistance I; pages 2 Junior Residents every 20 s (max 4) |
+| Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 300 | 8 | 8 | Resistance I, wither on hit, speeds up at half health |
+| Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 380 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
+| Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 500 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
+| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 680 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
 
 * **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Class tree at your Study
   Desk, without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; switching between the five
@@ -150,24 +150,29 @@ components at tier 4, and 2 diamonds + components + a Patient File at tier 5 (th
 netherite and RIZIV Numbers). Instruments are dropped on death like everything else, so a death costs you a re-craft.
 
 Damage is per hit (without the tier-1 +0.5); DPS = damage × attacks per second. The tier 5 weapons have their own table below.
+Except for the starter Exam Pencil and Tongue Depressor, every class weapon hits harder than a stone axe (9 per hit), and from Rare up also harder than
+a netherite axe (10), apart from four Radioloog weapons (9.5) that are made for shooting. An attack speed above 2.0 is wasted:
+a monster can only be hurt twice a second. The mod's own monsters (examiners, patients on calls, mini-bosses, chasers, the Rampenplan) have more
+health to go with it: about 35% for patients, 50 to 80% for
+bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 
 | Instrument | Who | Damage | Speed | DPS | On hit | Right-click (cooldown) |
 |---|---|---|---|---|---|---|
-| Exam Pencil | everyone | 2 | 2.0 | 4 | — | cram session: Speed I 8s (30s) |
-| Tongue Depressor | student+ | 2.5 | 2.6 | 6.5 | — (fast jabs) | — |
-| Reflex Hammer | student+ | 5 | 1.2 | 6 | extra knockback, 30% slowness | — |
-| Stethoscope | stagiair+ | 4.5 | 1.6 | 7.2 | — | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
-| Syringe | co-assistent+ | 4 | 2.2 | 8.8 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
-| Suture Needle | ASO + specialists | 6 | 1.7 | 10.2 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
-| Blood Pressure Cuff | HAIO + Huisarts | 6.5 | 1.5 | 9.8 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
-| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS | 6.5 | 1.6 | 10.4 | fully charged: 2 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
-| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 9 | 0.95 | 8.6 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
-| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 10 | 1.0 | 10 | disables shields for 5s | pump: 3 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
-| DECT | ANIOS | 6 | 1.6 | 9.6 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
-| Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 2.5 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
+| Exam Pencil | everyone | 5 | 2.0 | 10 | — | cram session: Speed I 8s (30s) |
+| Tongue Depressor | student+ | 6 | 2.0 | 12 | — (fast jabs) | — |
+| Reflex Hammer | student+ | 9.5 | 1.2 | 11.4 | extra knockback, 30% slowness | — |
+| Stethoscope | stagiair+ | 9.5 | 1.6 | 15.2 | — | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
+| Syringe | co-assistent+ | 10 | 1.6 | 16 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
+| Suture Needle | ASO + specialists | 11 | 1.7 | 18.7 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
+| Blood Pressure Cuff | HAIO + Huisarts | 11.5 | 1.5 | 17.2 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS | 12 | 1.6 | 19.2 | fully charged: 4 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
+| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 14 | 0.95 | 13.3 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
+| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 16 | 1.0 | 16 | disables shields for 5s | pump: 6 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
+| DECT | ANIOS | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
+| Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 4 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
 Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 12 damage + information overload, see below) and the
-**Hospital Badge** (shuriken, 3 damage, fast; Iron Ingot + Paper + String → 8 badges).
+**Hospital Badge** (shuriken, 5 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
 
@@ -187,31 +192,31 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 
 | Weapon | Class | Tier | Damage | Speed | Melee DPS | On hit | Right-click (cooldown) |
 |---|---|---|---|---|---|---|---|
-| Skin Stapler | Chirurg | Rare | 5 | 1.6 | 8.0 | Bleeding I; precision cut +3 | staple burst: 3 staples, 2 damage each (2s) |
-| Scalpel | Chirurg | Epic | 6 | 1.6 | 9.6 | stacking Bleeding (up to II); precision cut +4 | throw it: 6 damage + bleeding, it comes back (4s) |
-| Bone Saw | Chirurg | Epic | 12 | 0.9 | 10.8 | stacking Bleeding (up to II); precision cut +6; disables shields 5s | — |
-| Diathermy Pen | Chirurg | Epic | 6.5 | 1.6 | 10.4 | sets the target on fire 3s; precision cut +4 | cauterise yourself: stops bleeding and infection, +2 ♥ (15s) |
-| Amputation Saw | Chirurg | Legendary | 13 | 1.0 | 13.0 | stacking Bleeding (up to III); precision cut +8; disables shields 5s | — |
-| Glucometer | Internist | Rare | 6 | 1.6 | 9.6 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
-| Defibrillator | Internist | Epic | 7 | 1.6 | 11.2 | life-steal 2 HP | shock: 7 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
-| Gastroscope | Internist | Epic | 7.5 | 1.4 | 10.5 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 4 damage + drain 4 HP (10s) |
-| Dialysis Filter | Internist | Epic | 7 | 1.6 | 11.2 | life-steal 2 HP | dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage + drain 4 HP (20s). Bosses keep their own Resistance |
-| Transfusion Bag | Internist | Legendary | 7 | 1.6 | 11.2 | life-steal 3 HP | transfusion: drain 4 HP from every enemy within 6 blocks; team Regeneration II + Strength I 8s (20s) |
-| Ambu Bag | Anesthesist | Rare | 8 | 1.2 | 9.6 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
-| Oxygen Tank | Anesthesist | Epic | 11.5 | 1.1 | 12.7 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
-| Laryngoscope | Anesthesist | Epic | 9.5 | 1.4 | 13.3 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
-| Laughing Gas Cylinder | Anesthesist | Epic | 10.5 | 1.2 | 12.6 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
-| Propofol Pump | Anesthesist | Legendary | 12 | 1.1 | 13.2 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
-| Contrast Injector | Radioloog | Rare | 4 | 1.6 | 6.4 | — | shoot contrast: 5 damage + glow 5s (0.75s) → **6.7 ranged DPS** |
-| Portable X-ray Gun | Radioloog | Epic | 4 | 1.6 | 6.4 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 7 damage (1s) → **7 ranged DPS** |
-| Ultrasound Probe | Radioloog | Epic | 4 | 1.6 | 6.4 | — | ultrasound wave: every enemy in a cone within 7 blocks, 5 damage + Slowness I 2s (1s) → **5 DPS to each** |
-| PACS Mouse | Radioloog | Epic | 3 | 1.6 | 4.8 | — | double-click: a 48-block piercing beam, 9 damage + glow 5s (1.5s) → **6 ranged DPS** |
-| MRI Magnet | Radioloog | Legendary | 9 | 1.0 | 9.0 | slowness | gradient pulse: piercing beam, 40 blocks, 15 damage, yanks them to you (1.5s) → **10 ranged DPS** |
-| Rectal Thermometer | Huisarts | Rare | 6 | 1.6 | 9.6 | 20% nausea 3s | melee: fever check, everyone within 4 blocks burns 3s (15s). Ranged: throw it, 4 damage (1s) |
-| Doctor's Bag | Huisarts | Epic | 10 | 1.2 | 12.0 | — | melee: Speed III + invisibility 6s (20s). Ranged: pill, 5 damage (0.75s) |
-| Prescription Pad | Huisarts | Epic | 4.5 | 1.6 | 7.2 | — | throw a prescription: 2 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
-| House-call Coffee Thermos | Huisarts | Epic | 9 | 1.2 | 10.8 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 5 damage + fire 2s (1s) |
-| Prescription Pen | Huisarts | Legendary | 5 | 1.6 | 8.0 | +3 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 8 damage + 1 HP (0.75s) |
+| Skin Stapler | Chirurg | Rare | 11 | 1.6 | 17.6 | Bleeding I; precision cut +4 | staple burst: 3 staples, 4 damage each (2s) |
+| Scalpel | Chirurg | Epic | 14 | 1.6 | 22.4 | stacking Bleeding (up to II); precision cut +5 | throw it: 10 damage + bleeding, it comes back (4s) |
+| Bone Saw | Chirurg | Epic | 20 | 0.9 | 18 | stacking Bleeding (up to II); precision cut +8; disables shields 5s | — |
+| Diathermy Pen | Chirurg | Epic | 14.5 | 1.6 | 23.2 | sets the target on fire 3s; precision cut +5 | cauterise yourself: stops bleeding and infection, +2 ♥ (15s) |
+| Amputation Saw | Chirurg | Legendary | 22 | 1.0 | 22 | stacking Bleeding (up to III); precision cut +10; disables shields 5s | — |
+| Glucometer | Internist | Rare | 11 | 1.6 | 17.6 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
+| Defibrillator | Internist | Epic | 14 | 1.6 | 22.4 | life-steal 2 HP | shock: 8 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
+| Gastroscope | Internist | Epic | 16 | 1.4 | 22.4 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 5 damage + heal 4 HP (10s) |
+| Dialysis Filter | Internist | Epic | 14.5 | 1.6 | 23.2 | life-steal 2 HP | dialysis: steal one buff from the enemy you look at (6 blocks) for 8s, 5 damage + heal 4 HP (20s). Bosses keep their own Resistance |
+| Transfusion Bag | Internist | Legendary | 16 | 1.6 | 25.6 | life-steal 3 HP | transfusion: 5 damage to every enemy within 6 blocks, heal 4 HP for each; team Regeneration II + Strength I 8s (20s) |
+| Ambu Bag | Anesthesist | Rare | 15 | 1.2 | 18 | heavy hit: Slowness I 2s | bag them: blow back everyone in front (4 blocks), Weakness I 3s (12s) |
+| Oxygen Tank | Anesthesist | Epic | 20 | 1.1 | 22 | knockback; heavy hit: Slowness II + Weakness I 3s | code blue: taunt everyone within 8 blocks; you get Resistance I + Absorption I 6s (25s) |
+| Laryngoscope | Anesthesist | Epic | 16.5 | 1.4 | 23.1 | heavy hit: Slowness I + Weakness I + nausea 3s | intubate: the enemy in front of you is frozen 2s (15s) |
+| Laughing Gas Cylinder | Anesthesist | Epic | 19 | 1.2 | 22.8 | heavy hit: Weakness I + nausea 3s | laughing gas: everyone within 5 blocks Slowness II + Weakness I 4s (20s) |
+| Propofol Pump | Anesthesist | Legendary | 20 | 1.1 | 22 | every hit slows; heavy hit: Slowness IV + Weakness II + darkness 3s | induction: everyone within 6 blocks Slowness III + Weakness II 5s, mobs forget you (25s) |
+| Contrast Injector | Radioloog | Rare | 9.5 | 1.6 | 15.2 | — | shoot contrast: 8 damage + glow 5s (0.75s) → **10.7 ranged DPS** |
+| Portable X-ray Gun | Radioloog | Epic | 9.5 | 1.6 | 15.2 | — | X-ray beam: pierces every enemy in a line, 32 blocks, 9 damage (1s) → **9 ranged DPS** |
+| Ultrasound Probe | Radioloog | Epic | 9.5 | 1.6 | 15.2 | — | ultrasound wave: every enemy in a cone within 7 blocks, 7 damage + Slowness I 2s (1s) → **7 DPS to each** |
+| PACS Mouse | Radioloog | Epic | 9.5 | 1.6 | 15.2 | — | double-click: a 48-block piercing beam, 12 damage + glow 5s (1.5s) → **8 ranged DPS** |
+| MRI Magnet | Radioloog | Legendary | 15 | 1.0 | 15 | slowness | gradient pulse: piercing beam, 40 blocks, 21 damage, yanks them to you (1.5s) → **14 ranged DPS** |
+| Rectal Thermometer | Huisarts | Rare | 11 | 1.6 | 17.6 | 20% nausea 3s | melee: fever check, everyone within 4 blocks burns 3s (15s). Ranged: throw it, 8 damage (1s) |
+| Doctor's Bag | Huisarts | Epic | 16 | 1.2 | 19.2 | — | melee: Speed III + invisibility 6s (20s). Ranged: pill, 9 damage (0.75s) |
+| Prescription Pad | Huisarts | Epic | 11 | 1.6 | 17.6 | — | throw a prescription: 7 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
+| House-call Coffee Thermos | Huisarts | Epic | 15 | 1.2 | 18 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 8 damage + fire 2s (1s) |
+| Prescription Pen | Huisarts | Legendary | 13 | 1.6 | 20.8 | +4 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 12 damage + 1 HP (0.75s) |
 
 ### Ultimate weapons (one per final class, Legendary)
 
@@ -221,11 +226,11 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 
 | Ultimate | Who | Own items | Damage | Speed | DPS | Effect |
 |---|---|---|---|---|---|---|
-| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 5 | 1.6 | 8 | +3 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 8 damage + 1 HP lifesteal (0.75s) |
-| Amputation Saw | Chirurg | Surgical Kit, Bone Block | 13 | 1.0 | 13 | **stacking** bleeding (up to III), **precision cut** +8, disables shields 5s |
-| MRI Magnet | Radioloog | Circuit Board, Lodestone | 9 | 1.0 | 9 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (15 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
-| Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 12 | 1.1 | 13.2 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
-| Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 7 | 1.6 | 11.2 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, drain 4 HP from every enemy within 6 blocks into you; you and teammates get Regeneration II + Strength I for 8s |
+| Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 13 | 1.6 | 20.8 | +4 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 12 damage + 1 HP lifesteal (0.75s) |
+| Amputation Saw | Chirurg | Surgical Kit, Bone Block | 22 | 1.0 | 22 | **stacking** bleeding (up to III), **precision cut** +10, disables shields 5s |
+| MRI Magnet | Radioloog | Circuit Board, Lodestone | 15 | 1.0 | 15 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (21 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
+| Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 20 | 1.1 | 22 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
+| Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 16 | 1.6 | 25.6 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, 5 damage to every enemy within 6 blocks and 4 HP for you per enemy; you and teammates get Regeneration II + Strength I for 8s |
 
 ## Class balance overview
 
@@ -234,18 +239,18 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 
 | Tier | Class | Melee DPS | Best armor (bonus) | Strength | Weakness |
 |---|---|---|---|---|---|
-| 0 | Aspirant | 4 | Hoodie + Jeans, leather (Student Pass: Speed I) | fast, cheap | weakest at everything |
-| 1 | Student | 6–6.5 | Scrubs, chainmail (XP items fly to you) | choice of fast stick or knockback hammer | no healing |
-| 2 | Stagiair | 7.2 | White Coat set, iron (+10% study XP) | finds players and monsters within 20 blocks | low damage for the tier |
-| 3 | Co-assistent | 8.8 | White Coat set, iron (+10% study XP) | poison and heals (self and team) | short range only |
-| 4 | ASO | 10.2 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
-| 4 | HAIO | 9.8 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
-| 4 | ANIOS | 9.6 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
-| 5 | Chirurg (damage) | 8–13 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
-| 5 | Internist (sustain) | 10–11 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
-| 5 | Anesthesist (bruiser, control) | 10–13 + slow/weaken | Anesthesia set (+4 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | slow swings, short range |
-| 5 | Radioloog (ranged) | 5–10 at range, piercing | Lead apron set (+6 hearts, Resistance I, Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
-| 5 | Huisarts (all-rounder) | 7–12 melee or 4–11 ranged, +3 from behind | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
+| 0 | Aspirant | 10 | Hoodie + Jeans, leather (Student Pass: Speed I) | fast, cheap | weakest at everything |
+| 1 | Student | 11–12 | Scrubs, chainmail (XP items fly to you) | choice of fast stick or knockback hammer | no healing |
+| 2 | Stagiair | 15 | White Coat set, iron (+10% study XP) | finds players and monsters within 20 blocks | low damage for the tier |
+| 3 | Co-assistent | 16 | White Coat set, iron (+10% study XP) | poison and heals (self and team) | short range only |
+| 4 | ASO | 19 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
+| 4 | HAIO | 17 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
+| 4 | ANIOS | 18 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
+| 5 | Chirurg (damage) | 18–23 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
+| 5 | Internist (sustain) | 18–26 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
+| 5 | Anesthesist (bruiser, control) | 18–23 + slow/weaken | Anesthesia set (+4 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | slow swings, short range |
+| 5 | Radioloog (ranged) | 7–14 at range, piercing | Lead apron set (+6 hearts, Resistance I, Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
+| 5 | Huisarts (all-rounder) | 18–21 melee or 5–16 ranged, +4 from behind with the pen | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
 **How tier 5 is balanced:** each class has the same weapon ladder (one Rare, three Epic, one Legendary), and the class mechanic
 makes up the difference in damage. The Chirurg gets the most raw damage (bleeding adds 1-4 DPS) but no healing; the Internist
@@ -265,10 +270,18 @@ crafted **components** (they have no XP value):
 
 | Component | Recipe (shapeless) | Used for |
 |---|---|---|
-| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen |
+| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen, Orgaankoelbox |
 | Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, MRI Magnet |
+
+**Backpacks** (worn in the backpack slot, opened with B):
+
+| Backpack | Slots | Recipe | Other ways to get it |
+|---|---|---|---|
+| Eastpak | 9 | 6 Leather + 2 String + Wool | Pharmacy, €40 |
+| Orgaankoelbox | 18 | 4 Sterile Steel + 2 Diamonds + 2 Leather + Snow Block (Steel–Diamond–Steel / Leather–Snow–Leather / Steel–Diamond–Steel) | mini-bosses of Geel calls and up, 15% |
+| MUG-rugzak | 27 | not craftable | Rood boss 10%, Code Zwart boss 30% |
 
 ```
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
@@ -547,10 +560,10 @@ RIZIV Number. Extracting pays an **extraction bonus** in euros.
 
 | Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
 |---|---|---|---|---|---|---|---|
-| Groen (non-urgent) | any | 150–300 | 8 | ×1.2 / ×1.2 | +2 | 2 notas, 1 verslag | €25 |
-| Geel (urgent) | Student | 250–450 | 12 | ×1.6 / ×1.5 | +5 | 4 notas, 2 verslagen | €60 |
-| Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×2.4 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
-| Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×3.5 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
+| Groen (non-urgent) | any | 150–300 | 8 | ×1.6 / ×1.2 | +2 | 2 notas, 1 verslag | €25 |
+| Geel (urgent) | Student | 250–450 | 12 | ×2.2 / ×1.5 | +5 | 4 notas, 2 verslagen | €60 |
+| Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×3.2 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
+| Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×4.7 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
 
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
 colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
@@ -564,9 +577,9 @@ paid from your own wallet. Booked helpers show up when the call starts and leave
 
 | Helper | Price | Health | Armor | What they do |
 |---|---|---|---|---|
-| Co-assistent | €40 | 40 | 4 | melee, 5 damage; 20% chance to faint for 4 s when a patient dies within 6 blocks (at most every 24 s) |
+| Co-assistent | €40 | 40 | 4 | melee, 6.5 damage; 20% chance to faint for 4 s when a patient dies within 6 blocks (at most every 24 s) |
 | Verpleegkundige | €90 | 30 | 4 | stays behind you, heals the most wounded of the team 1 heart every 5 s; doesn't fight |
-| Ambulancier | €150, from Regionaal | 80 | 12 | 3 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
+| Ambulancier | €150, from Regionaal | 80 | 12 | 4 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
 
 Health and damage go up 25% per triage colour. Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
 as yours, loot included. They never attack players, but rivals can attack them. If they die, or you do, the euros are gone.
@@ -628,43 +641,43 @@ It always warns first with a pose, a line of text and particles where it will la
 
 | Boss | Attack | How to dodge | Damage without armor |
 |---|---|---|---|
-| The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4 |
-| Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 4.5 |
-| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 10 |
-| The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 9 |
-| Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 11 each |
-| Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 10 |
-| The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 13 each |
-| Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 19 |
+| The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4.5 |
+| Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 5 |
+| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 11.5 |
+| The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 10.5 |
+| Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 13 each |
+| Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 11.5 |
+| The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 15 each |
+| Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 22 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
-| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 24 |
+| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 28 |
 | De Kerstman | Throws three presents, each at somebody; Slowness I | Leave the circles | 1.2 × a normal hit |
-| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 17 |
-| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 15, and you burn |
-| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 18 |
-| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 19 |
-| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 18 each |
-| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 18 each |
+| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 20 |
+| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 17.5, and you burn |
+| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 20 |
+| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 22 |
+| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 21 each |
+| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 21 each |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
 
 | Boss | Attack | How to dodge | Damage without armor |
 |---|---|---|---|
-| Admission Exam Proctor | "Pencils down!" | Stop hitting until the ring is gone | 3.5 |
-| Professor of Anatomy | Throws a femur, and it comes back | Sidestep, twice | 5.5 |
-| Clinical Skills Examiner | "Next station!" | Run to the green circle before the bell | 8 |
-| Head of Department | "My office. NOW.": pulls you in, then slams the desk | Run out of the red circle | 10 |
-| RIZIV Board Examiner | A giant DENIED stamp with lines in a cross | Leave the circle along a diagonal | 15 |
+| Admission Exam Proctor | "Pencils down!" | Stop hitting until the ring is gone | 4.5 |
+| Professor of Anatomy | Throws a femur, and it comes back | Sidestep, twice | 6 |
+| Clinical Skills Examiner | "Next station!" | Run to the green circle before the bell | 9.5 |
+| Head of Department | "My office. NOW.": pulls you in, then slams the desk | Run out of the red circle | 11.5 |
+| RIZIV Board Examiner | A giant DENIED stamp with lines in a cross | Leave the circle along a diagonal | 17 |
 | Hoofdgeneesheer | "FORE!": a golf swing in front of them | Get behind them, or far away | 11 |
 | Accreditation Inspector | Three strips of red tape | Step off the strips | 7 each |
 | Chairman of the Board | A merger: two gold walls close in on you | Walk out between them | 19 |
 | RIZIV Controlearts | A burning beam through the magnifying glass follows you | Keep walking | 12 each, three at most |
 | Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times | 17 each |
-| Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 4 each |
-| Promotor | The deadline: a ring closes in on you | Jump over it | 5 |
-| Co-promotor | Takes a flight and lands next to you | Leave the circle | 6.5 |
-| External Jury Member | "More of a comment than a question", in a fan | Stand between the lines; they shift | 10 each |
+| Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 5 each |
+| Promotor | The deadline: a ring closes in on you | Jump over it | 6 |
+| Co-promotor | Takes a flight and lands next to you | Leave the circle | 7.5 |
+| External Jury Member | "More of a comment than a question", in a fan | Stand between the lines; they shift | 11.5 each |
 
 Code: `world/BossMoves.java` and `world/ExamMoves.java` (attacks), `world/BossLook.java`, `client/boss/*`; shapes in `assets/hospimc/boss_shapes.txt`, textures from `tools/boss_looks.py`.
 
@@ -674,8 +687,8 @@ with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your
 
 **Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
-structure of its kind. Code Zwart patients have ×4.5 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
-knockback resistance; mini-bosses have 675–1050 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
+structure of its kind. Code Zwart patients have ×6 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
+knockback resistance; mini-bosses have 1180–1850 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
 around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
 You need your own portal to get to the Nether and the End; the free ride home works from there too.
@@ -825,7 +838,7 @@ Desk; the owner and Ziekenhuismanagers can hire. You pay once, from the kas firs
 * An **outsider** gets a warning and **10 seconds** to leave before the guard attacks. Whoever hurts staff inside the border, or a guard,
   gets no warning for a minute. A target in the flashlight's beam glows.
 * Players with an **open invite** are left alone. Expecting more friends? Turn on **Visiting hours** in the settings.
-* 60 health, 5 damage and 8 armor, plus 10 health and 0.5 damage per hospital tier. Staff can't hurt them. One who dies is back **the next
+* 60 health, 6.5 damage and 8 armor, plus 10 health and 0.6 damage per hospital tier. Staff can't hurt them. One who dies is back **the next
   in-game day**, for free. Firing one gives nothing back.
 * With `pvpEnabled: false` they only fight monsters.
 
@@ -848,11 +861,11 @@ Whoever may take calls may start it. No calls while it lasts, and it counts as o
 
 | Hospital | Waves | Patients in the first wave | Minister's health | Subsidy for the kas |
 |---|---|---|---|---|
-| Praktijk | 3 | 6 | 220 | €400 |
-| Kliniek | 3 | 8 | 300 | €800 |
-| Regionaal Ziekenhuis | 4 | 8 | 390 | €1.600 |
-| Ziekenhuisnetwerk | 4 | 9 | 510 | €3.000 |
-| UZ | 5 | 10 | 660 | €5.000 |
+| Praktijk | 3 | 6 | 390 | €400 |
+| Kliniek | 3 | 8 | 525 | €800 |
+| Regionaal Ziekenhuis | 4 | 8 | 680 | €1.600 |
+| Ziekenhuisnetwerk | 4 | 9 | 900 | €3.000 |
+| UZ | 5 | 10 | 1150 | €5.000 |
 
 **Frank Vandenbroucke, Minister of Health**, thinks your hospital is far too popular. He takes turns with three attacks, and below half
 health consultation is over and they follow each other faster:
@@ -1033,6 +1046,7 @@ item is a pill box, infusion or puffer with a joke on the label. With `disableVa
 - **Brewing stands are closed** ("Brewing without a pharmacist's licence? The FAGG says no."). Buy medication at the Pharmacy.
 - **Potions in loot** (chests, mob drops, fishing) come out as medication.
 - **Any potion you get another way** (creative, villagers) is relabelled as medication when you try to use it.
+- **Monsters sometimes drop healing medication**: any hostile mob killed by a player has a 4% chance of a Dafalgan Forte and a 2% chance of a Baxter NaCl 0,9% (a bandage is 12%).
 - **Witches throw medication** (Xanax, Statines, Lavement, Vervallen Dafalgan) instead of splash potions.
 - Water bottles stay water bottles.
 
