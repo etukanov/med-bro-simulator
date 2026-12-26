@@ -477,6 +477,9 @@ public final class Rampenplan {
             double dx = Math.sin(a), dz = -Math.cos(a), toBorder = radius / Math.max(Math.abs(dx), Math.abs(dz));   // the border is a square
             double d = toBorder + 3 + r.nextInt(8);
             BlockPos at = BlockPos.containing(desk.getX() + dx * d, desk.getY(), desk.getZ() + dz * d);
+            for (; s.hospital.equals(Claims.ownerAt(level, at)) && d < toBorder + 100; d += 8)   // an annex on this side: from behind it
+                at = BlockPos.containing(desk.getX() + dx * (d + 8), desk.getY(), desk.getZ() + dz * (d + 8));
+            if (s.hospital.equals(Claims.ownerAt(level, at))) continue;
             if (!level.isPositionEntityTicking(at)) continue;
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at);
             if (Math.abs(top.getY() - desk.getY()) > 24 || !level.getBlockState(top.below()).getFluidState().isEmpty()) continue;

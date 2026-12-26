@@ -269,8 +269,8 @@ public final class Guards {
     static boolean inside(UUID hospital, LivingEntity e, int margin) {
         GlobalPos c = Claims.coreOf(hospital);
         if (c == null || !c.dimension().equals(e.level().dimension())) return false;
-        int r = Claims.radius(hospital) + margin;
-        return Math.abs(c.pos().getX() - e.getBlockX()) <= r && Math.abs(c.pos().getZ() - e.getBlockZ()) <= r;
+        for (Area a : Claims.areas(hospital)) if (a.near(e.getBlockX(), e.getBlockZ(), margin)) return true;
+        return false;
     }
 
     /** Is there one of this hospital's guards in this box? The entrance opens for them too. */

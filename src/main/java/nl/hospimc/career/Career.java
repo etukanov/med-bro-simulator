@@ -419,7 +419,7 @@ public final class Career {
         p.sendSystemMessage(Component.literal(Claims.baseName(h) + "  (owner: " + Claims.ownerName(h) + ")").withStyle(ChatFormatting.AQUA)
                 .append(Component.literal(core == null ? "" : "  at " + core.pos().toShortString()).withStyle(ChatFormatting.DARK_GRAY)));
         p.sendSystemMessage(Component.literal("Tier: " + nl.hospimc.world.Hospital.tier(h).prefix).withStyle(ChatFormatting.GRAY)
-                .append(Component.literal("   Area: " + (2 * Claims.radius(h) + 1) + "×" + (2 * Claims.radius(h) + 1)).withStyle(ChatFormatting.DARK_GRAY)));
+                .append(Component.literal("   Area: " + Claims.sizeText(h)).withStyle(ChatFormatting.DARK_GRAY)));
         List<String> rooms = nl.hospimc.world.Rooms.of(h).stream().map(r -> r.displayName + (nl.hospimc.world.Rooms.active(h, r) ? "" : " (not working)")).toList();
         p.sendSystemMessage(Component.literal("Upgrades: " + (rooms.isEmpty() ? "none" : String.join(", ", rooms))).withStyle(ChatFormatting.GRAY));
         List<String> online = p.level().getServer().getPlayerList().getPlayers().stream()

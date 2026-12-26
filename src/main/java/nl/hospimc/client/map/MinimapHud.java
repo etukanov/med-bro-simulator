@@ -180,8 +180,7 @@ final class MinimapHud implements HudElement {
                 MapDraw.disc(g, sx, sy, r, 0x30000000 | m.color(), clip);
                 MapDraw.ring(g, sx, sy, r, 0xC0000000 | m.color(), clip);
             } else {
-                double side = (m.radius() + 0.5) / zoom;
-                MapDraw.square(g, (int) Math.round(cx + (m.x() + 0.5 - p.getX()) / zoom - side), (int) Math.round(cy + (m.z() + 0.5 - p.getZ()) / zoom - side), (int) Math.round(cx + (m.x() + 0.5 - p.getX()) / zoom + side) - 1, (int) Math.round(cy + (m.z() + 0.5 - p.getZ()) / zoom + side) - 1, 0x90000000 | m.color(), clip);
+                MapDraw.border(g, m.areas(), cx, cy, p.getX(), p.getZ(), zoom, 0x90000000 | m.color(), clip);
             }
         }
         double half = size / 2.0 - 4;

@@ -773,6 +773,15 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * **Explosions:** creepers, TNT and other explosions break no blocks inside the border. They still hurt whoever stands next to them.
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
+* **Annexes** (UZ only): when the square around the desk isn't enough, a Hoofdgeneesheer or Ziekenhuismanager buys a
+  **Bouwvergunning** (building permit) in the hospital menu: €5.000 for the first, €1.000 more for each next one, 8 at
+  most, kas first. Place the yellow poster and the 65×65 blocks around it join the hospital, with everything the border
+  does (protection, bonuses, rooms, handing in loot). That area has to **border** the hospital or another annex, so the
+  poster itself can stand up to 33 blocks outside the border. It can't touch another hospital. Breaking the poster removes
+  its annex, and annexes that were only connected through it stop working until they're connected again. Right-click a
+  poster to see the whole border; the maps show it too. Lost the block? The menu gives you a new one for free.
+  Night-shift and Rampenplan patients still come from outside; guards patrol around the desk and go into an annex after
+  someone they saw there. Size and maximum: `annexRadius` and `annexMax` in the config.
 * One desk per hospital. **Moving:** when the owner breaks the desk, they get a *Packed Reception Desk* with the
   whole storage inside. Place it somewhere else and the same hospital reopens there: tier, rooms and their levels,
   name and storage all come along. (Move your room blocks inside the new border afterwards.)
