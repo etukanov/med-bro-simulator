@@ -68,9 +68,7 @@ public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.w
         if (owner == null) {
             // A fresh desk belongs to nobody until someone right-clicks it and opens their praktijk.
             if (stack.get(DataComponents.CUSTOM_NAME) != null && sl.getBlockEntity(pos) instanceof DeskBlockEntity d) d.pendingName = stack.get(DataComponents.CUSTOM_NAME).getString();
-            String why = adminTest(p) ? null : tierBlocker(p);
-            p.sendSystemMessage(why == null ? Component.literal("🛎 Reception Desk placed. Right-click it to open your own praktijk.").withStyle(ChatFormatting.GREEN)
-                    : Component.literal("🛎 Reception Desk placed, but it stays closed for now. " + why).withStyle(ChatFormatting.GOLD));
+            p.sendSystemMessage(Component.literal("🛎 Reception Desk placed. Right-click it to open your own praktijk.").withStyle(ChatFormatting.GREEN));
             return;
         }
         if (!Claims.ownerOf(owner).equals(p.getUUID()) && !mayOverride(p)) {
@@ -118,27 +116,11 @@ public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.w
                 && p.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
     }
 
-    /** p is testing in creative mode as an operator: the rank check is skipped. */
-    private static boolean adminTest(ServerPlayer p) {
-        return p.isCreative() && p.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER);
-    }
-
-    /** "You need to be at least a specialist or huisarts", or null if p's rank is high enough (or they already own a hospital). */
-    private static String tierBlocker(ServerPlayer p) {
-        int need = nl.hospimc.Config.get().minTierToOpenPraktijk;
-        var rank = Career.rank(p);
-        if (rank.tier >= need || Claims.ownsHospital(p.getUUID())) return null;
-        return "You need to be at least " + (need == 5 ? "a specialist or huisarts (tier 5)" : "tier " + need) + " to open your own praktijk. You are "
-                + rank.displayName + " (tier " + rank.tier + "). The RIZIV checked. Until then, work for a colleague: ask a hospital owner to invite you.";
-    }
-
     /** Why p can't open a praktijk at this desk, or null if they can. */
     public static String foundBlocker(ServerPlayer p, ServerLevel sl, BlockPos pos) {
         if (!sl.getBlockState(pos).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK)) return "The desk is gone.";
         if (Claims.ownerOfCore(sl, pos) != null) return "This desk already belongs to " + Claims.baseName(Claims.ownerOfCore(sl, pos)) + ".";
         UUID mine = Claims.hospitalOf(p);
-        if (tierBlocker(p) != null && !adminTest(p))
-            return tierBlocker(p);
         if (mine != null && !Claims.ownerOf(mine).equals(p.getUUID()))
             return "You work at " + Claims.baseName(mine) + ". Leave it first: /medbro hospital leave";
         if (mine != null) {
@@ -201,15 +183,6 @@ public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.w
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         UUID owner = Claims.ownerOfCore(sl, pos);
         if (owner == null) {
-            String tier = tierBlocker(p);
-            if (tier != null && !adminTest(p)) {
-                // Not a specialist or huisarts yet: say so straight away instead of opening a menu that only says no.
-                p.sendSystemMessage(Component.literal("🚫 " + tier).withStyle(ChatFormatting.RED));
-                p.sendOverlayMessage(Component.literal("🚫 You need to be at least a specialist or huisarts to open a praktijk").withStyle(ChatFormatting.RED));
-                sl.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 1f, 1f);
-                return InteractionResult.SUCCESS;
-            }
-            if (tier != null) p.sendSystemMessage(Component.literal("(Operator in creative mode: the rank check is skipped. In survival you would see: \"" + tier + "\")").withStyle(ChatFormatting.GRAY));
             // Nobody's desk yet: "Do you want to open your own praktijk?"
             if (!nl.hospimc.ui.Dossier.askFound(p, pos)) found(p, sl, pos);
             return InteractionResult.SUCCESS;

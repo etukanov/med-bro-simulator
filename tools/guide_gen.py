@@ -33,26 +33,26 @@ STEPS = [
 ]),
 ("HIRED", "Get hired", [
     ("4. Get hired", "A hospital protects your stuff, heals you and gives you **calls**. Any rank can join.\n\nAsk its owner for an invite, then type\n**/medbro hospital accept**"),
-    ("4. No hospital?", "Then nobody is **tier 5** yet: only they can open one.\n\nKeep looting and studying, and make sure it's you. The first boss always gets the parking spot.\n[[OWN|How to open one]]"),
-]),
-("CALL", "Your first call", [
-    ("5. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
-    ("5. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."),
-    ("5. Get out", "Grab the loot and type **/call home**: a free ride. Lawyers hunt you until you're gone.\n\nHome? You're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
-]),
-("PATH", "Pick your path", [
-    ("6. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),
-    ("6. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[TREASURE|Where to find it]]"),
-]),
-("CLASS", "The real deal", [
-    ("7. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[TREASURE|Where to find it]]"),
-    ("7. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[CLASSES|Compare them]]"),
-    ("7. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk, choose well."),
+    ("4. Or be the boss", "Nobody hiring? Open your own hospital. **Any rank** can, no diploma needed.\n\nThe first boss always gets the parking spot.\n[[OWN|How to open one]]"),
 ]),
 ("OWN", "Open your hospital", [
-    ("8. Open it", "**Tier 5** only. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
-    ("8. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
-    ("8. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[ROOMS|All rooms]]"),
+    ("5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
+    ("5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
+    ("5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[ROOMS|All rooms]]"),
+]),
+("CALL", "Your first call", [
+    ("6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
+    ("6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."),
+    ("6. Get out", "Grab the loot and type **/call home**: a free ride. Lawyers hunt you until you're gone.\n\nHome? You're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
+]),
+("PATH", "Pick your path", [
+    ("7. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),
+    ("7. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[TREASURE|Where to find it]]"),
+]),
+("CLASS", "The real deal", [
+    ("8. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[TREASURE|Where to find it]]"),
+    ("8. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[CLASSES|Compare them]]"),
+    ("8. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk, choose well."),
 ]),
 ("GROW", "Grow it", [
     ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."),

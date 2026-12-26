@@ -208,7 +208,7 @@ EXTRA = {
     'training_position': 'Also: rare mob variants (15%) and killing a tier 4+ player (25%).',
     'riziv_number': 'Also: rare mob variants (5%). Never sold.',
     'patient_file': 'Also: curing sick villagers (2 each), surviving on call, rare mob variants, players you kill.',
-    'reception_desk': 'Place it and right-click it to open your praktijk (tier 5).',
+    'reception_desk': 'Place it and right-click it to open your praktijk.',
     'exam_pencil': 'Comes in the starter kit for new players.',
     'study_desk': 'Turns XP items into career XP and holds the exam buttons.',
 }
