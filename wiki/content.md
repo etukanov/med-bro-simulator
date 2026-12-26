@@ -4,6 +4,31 @@ A Fabric mod for Minecraft 26.4.1 (Fabric Loader 0.20.1+, Fabric API, Java 25). 
 You start as a lowly *Geneeskunde-aspirant* and fight your way up to specialist, huisarts and finally Professor,
 while you and your friends build a hospital that keeps getting bigger.
 
+## Summary
+
+It's Minecraft as a doctor RPG. You go out, fight and collect medical loot, then bring it home to your hospital. If you die on the way, you drop what you carry. Early on, you can get by on normal monsters and structures. After that, **calls** are the main thing.
+
+**Your career (press Y)**
+
+- You start as a Geneeskunde-aspirant. Monsters and loot give **Career XP**, but items like ECTS Credits and textbooks only count once you study them at a **Study Desk**.
+- With enough XP you take an **exam** at that desk, and that's a boss fight. Win and you go up a rank. Lose and you keep your XP and can try again.
+- The path is Student, Stagiair, Co-assistent, then **ASO**, **HAIO** or **ANIOS**.
+- Next you pick your final class. ASO leads to Chirurg, Anesthesist, Internist or Radioloog, and HAIO leads to Huisarts. An ANIOS has to become ASO or HAIO first. Each class has its own weapons, armor and playstyle, plus a sub-specialty with a small bonus.
+- Some ranks also need a rare item, like a Training Position or a RIZIV Number. The very last rank is **Professor**.
+
+**Your hospital (press U)**
+
+- Place a **Reception Desk** to open your own praktijk, or join a friend's. You can only be in one. Outsiders can't build or open anything inside your border.
+- You grow it with **euros** and items: Praktijk, Kliniek, Regionaal Ziekenhuis, Ziekenhuisnetwerk, UZ. Each step makes your area bigger, and most unlock new rooms.
+- Every room does something. The Pharmacy makes supplies, the Lab gives more study XP, and the Emergency Department unlocks harder calls. Rooms go from level I to III.
+- You need all rooms of your current step working before the next one, and later steps want some of them at a higher level. The last two steps also need a high-ranked doctor on the team.
+
+**Calls, where it comes together**
+
+Take a call at the **Spoedbord** in your hospital, alone or with colleagues. Go to the spot, beat the patients and the mini-boss, grab the loot and get home. Calls go from Groen (easy) to Rood (very hard) and Code Zwart (the worst), and harder ones pay more. Rival players can come and steal your loot.
+
+**Don't mix these up:** Career XP is for your rank, euros are for your hospital, and Minecraft XP is for enchanting and repairing your gear.
+
 ## Start here
 
 1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP. Look for glowing **supply crates** (Common, Rare or Legendary) hidden in structures: the harder the structure, the better the crate. Ten small abandoned places (a pharmacy, a frituur, a crashed helicopter…) are scattered over the land, each in its own biome.
