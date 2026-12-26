@@ -26,10 +26,10 @@ import java.util.function.Consumer;
  */
 public class ScissorsItem extends Item {
     public static final String TAG = "hospimc_scissors";
-    public static final float DAMAGE = 2.5f;
+    public static final float DAMAGE = 4f;
 
     private static final GearText TEXT = GearText.of("Chirurg", "There were four pairs at the start of the operation.",
-            GearText.rightClick(30, "throw 3 blades, 2.5 damage + Bleeding I for 2s each"), "Used up when thrown");
+            GearText.rightClick(30, "throw 3 blades, 4 damage + Bleeding I for 2s each"), "Used up when thrown");
 
     public ScissorsItem(Properties props) {
         super(props);

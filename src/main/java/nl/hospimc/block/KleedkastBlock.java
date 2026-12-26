@@ -40,6 +40,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.gear.Gear;
 import nl.hospimc.registry.ModBlocks;
@@ -101,6 +102,9 @@ public class KleedkastBlock extends Block implements EntityBlock {
             level.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 35);
         return super.playerWillDestroy(level, pos, state, player);
     }
+
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state) { return Shapes.empty(); }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPES.get(state.getValue(FACING)); }
