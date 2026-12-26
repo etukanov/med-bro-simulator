@@ -171,32 +171,32 @@ public final class Calls {
         PRIVEKLINIEK("Privékliniek", "Woodland mansion", net.minecraft.world.level.levelgen.structure.BuiltinStructures.WOODLAND_MANSION, Level.OVERWORLD,
                 "Rich patients, rich invoices. Triple ereloonsupplement energy.", 100,
                 () -> List.of(EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.WITCH, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 910, 14, 16, () -> Items.EMERALD, 1)),
+                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 1180, 16.5, 16, () -> Items.EMERALD, 1)),
         BRANDWONDENCENTRUM("Brandwondencentrum", "Nether fortress", net.minecraft.world.level.levelgen.structure.BuiltinStructures.FORTRESS, Level.NETHER,
                 "The burns unit. Everything is on fire, including the paperwork.", 60,
                 () -> List.of(EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.MAGMA_CUBE, EntityTypes.PIGLIN_BRUTE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 1015, 15, 16, () -> Items.BLAZE_ROD, 1)),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 1320, 17.5, 16, () -> Items.BLAZE_ROD, 1)),
         PSYCHIATRIE("Psychiatrie", "Ancient city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY, Level.OVERWORLD,
                 "The closed ward. Keep your voice down, or the head nurse comes.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER),
-                new Boss(() -> EntityTypes.WARDEN, "The Head Nurse of the Closed Ward", "\"SHHHHH. Visiting hours are OVER.\"", 1215, 30, 10, null, 0)),
+                new Boss(() -> EntityTypes.WARDEN, "The Head Nurse of the Closed Ward", "\"SHHHHH. Visiting hours are OVER.\"", 1580, 33, 10, null, 0)),
         HYPERBARE_GENEESKUNDE("Hyperbare geneeskunde", "Ocean monument", net.minecraft.world.level.levelgen.structure.BuiltinStructures.OCEAN_MONUMENT, Level.OVERWORLD,
                 "Diving medicine. Bring water breathing and a sense of humour.", 70,
                 () -> List.of(EntityTypes.DROWNED, EntityTypes.DROWNED, EntityTypes.GUARDIAN),
-                new Boss(() -> EntityTypes.ELDER_GUARDIAN, "The Decompression Chamber", "\"Ascend slowly. Or don't. I'm not your mother.\"", 910, 12, 14, null, 0)),
+                new Boss(() -> EntityTypes.ELDER_GUARDIAN, "The Decompression Chamber", "\"Ascend slowly. Or don't. I'm not your mother.\"", 1180, 14, 14, null, 0)),
         FARMALOBBY("Farmalobby", "Pillager outpost", net.minecraft.world.level.levelgen.structure.BuiltinStructures.PILLAGER_OUTPOST, Level.OVERWORLD,
                 "Pharma reps with free pens, free lunches and a crossbow.", 60,
                 () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
-                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 910, 16, 14, null, 0)),
+                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 1180, 18.5, 14, null, 0)),
         PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
                 "The ultimate call. Comfort care for the end of the world.", 150,
                 () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "Skelet van de anatomieles", "\"Who pulled my arm off THIS time?\"", 1420, 16, 18, () -> Items.BONE, 3)),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "Skelet van de anatomieles", "\"Who pulled my arm off THIS time?\"", 1850, 18.5, 18, () -> Items.BONE, 3)),
         /** The only one with steps to follow, see {@link Bouwwerf}. */
         LONGZIEKTEN("Longziekten", "Jessa Ziekenhuis bouwwerf", nl.hospimc.worldgen.BouwwerfStructure.KEY, Level.OVERWORLD,
                 "The lung department, on a building site that was nearly finished in 1953. Take a number.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.HUSK, "Number 743", "\"Number 743! That's ME! Do you know how long I've been sitting here?\"", 1215, 16, 14, () -> Items.PAPER, 0));
+                new Boss(() -> EntityTypes.HUSK, "Number 743", "\"Number 743! That's ME! Do you know how long I've been sitting here?\"", 1580, 18.5, 14, () -> Items.PAPER, 0));
 
         public final String displayName, where, description;
         public final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure;
@@ -228,17 +228,17 @@ public final class Calls {
 
     private static final Map<Triage, List<Boss>> BOSSES = Map.of(
             Triage.GROEN, List.of(
-                    new Boss(() -> EntityTypes.ZOMBIE, "The Hypochondriac", "\"I googled my symptoms. It's definitely all of them.\"", 55, 3, 2, () -> Items.PAPER, 0),
-                    new Boss(() -> EntityTypes.HUSK, "Drunk Student at the ER", "\"I'm fine. I'm FINE. Who are you?\"", 60, 3, 0, () -> Items.GLASS_BOTTLE, 0)),
+                    new Boss(() -> EntityTypes.ZOMBIE, "The Hypochondriac", "\"I googled my symptoms. It's definitely all of them.\"", 70, 3.5, 2, () -> Items.PAPER, 0),
+                    new Boss(() -> EntityTypes.HUSK, "Drunk Student at the ER", "\"I'm fine. I'm FINE. Who are you?\"", 80, 3.5, 0, () -> Items.GLASS_BOTTLE, 0)),
             Triage.GEEL, List.of(
-                    new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 120, 7, 6, () -> Items.WRITABLE_BOOK, 1),
-                    new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 120, 6, 6, () -> Items.SHIELD, 1)),
+                    new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 155, 8, 6, () -> Items.WRITABLE_BOOK, 1),
+                    new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 155, 7, 6, () -> Items.SHIELD, 1)),
             Triage.ORANJE, List.of(
-                    new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 215, 9, 10, () -> ModItems.PILL_STRIP, 1),
-                    new Boss(() -> EntityTypes.PILLAGER, "Big Pharma Rep", "\"Have you heard about our new statin? Free pens!\"", 200, 9, 10, () -> Items.CROSSBOW, 1)),
+                    new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 280, 10.5, 10, () -> ModItems.PILL_STRIP, 1),
+                    new Boss(() -> EntityTypes.PILLAGER, "Big Pharma Rep", "\"Have you heard about our new statin? Free pens!\"", 260, 10.5, 10, () -> Items.CROSSBOW, 1)),
             Triage.ROOD, List.of(
-                    new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 350, 12, 14, () -> Items.TOTEM_OF_UNDYING, 1),
-                    new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boulpaep", "\"Chapter 37. Page 1,104. Know it by heart.\"", 380, 12, 14, () -> ModItems.DE_BORON, 3)));
+                    new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 455, 14, 14, () -> Items.TOTEM_OF_UNDYING, 1),
+                    new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boulpaep", "\"Chapter 37. Page 1,104. Know it by heart.\"", 490, 14, 14, () -> ModItems.DE_BORON, 3)));
 
     /** Takes over from the call's own boss during Exam Week, just as tough (Professor Boulpaep stays: also a book thrower). */
     private static Boss examWeekBoss(Boss own) {
