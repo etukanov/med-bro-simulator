@@ -33,6 +33,7 @@ public class HospiMC implements ModInitializer {
         ModEffects.init();
         ModBlocks.init();
         nl.hospimc.worldgen.BouwwerfStructure.init();
+        nl.hospimc.worldgen.Terralith.init();
         nl.hospimc.block.BenchSeat.init();
         ModItems.init();
         nl.hospimc.world.Bijscholing.init();

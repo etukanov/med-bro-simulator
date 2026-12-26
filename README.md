@@ -341,6 +341,12 @@ Operators: `/locate structure hospimc:pesthuis` (or `wachtapotheek`, `frituur_de
 `bloedmobiel`, `boomhut`, `strandpost`, `gipskamer`, `thermen`). `tools/small_structures.py` draws them and holds their loot, biomes and
 how often they appear.
 
+**Terralith:** the mod works with and without [Terralith](https://modrinth.com/mod/terralith) (3.0.0, which itself needs Lithostitched). With it, the
+places above also appear in its new biomes: each gets the place that fits, such as the thermen in Yellowstone and the plague house in the
+orchid swamp. Only the skylands have none. The Jessa bouwwerf appears in Terralith's taigas too. Install it before you create the world. Terralith 3.0.0 by
+itself can hang a new world at "Selecting global world spawn" (its issue 280); this mod prevents that by loading Terralith's buildings when
+the server starts, which takes about 10 seconds.
+
 ### Supply crates
 
 Glowing crates hidden in structures, on top of the medical loot in the normal chests. A structure never has more than

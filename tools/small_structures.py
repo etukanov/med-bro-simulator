@@ -2,7 +2,8 @@
 Usage: python3 tools/small_structures.py      (x = west-east, y = up, z = north-south, the front faces +z, the ground is y 0)
 
 Writes data/hospimc/: structure/small/*.nbt, loot_table/chests/small/*.json, worldgen/{structure,template_pool,structure_set}/ and the
-biome tags. They are plain jigsaw structures of one piece, so there is no Java behind them. Every land biome belongs to exactly one."""
+biome tags. They are plain jigsaw structures of one piece, so there is no Java behind them. Every land biome belongs to exactly one, also
+those of the Terralith mod (TERRALITH below)."""
 import gzip, json, os, random, struct
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/resources/data/hospimc')
@@ -457,6 +458,21 @@ PLACES = {
         {'hospimc:klevertje': (8, 1, 4), 'gold_nugget': (8, 3, 12), 'hospimc:lavement': (6, 1, 2), 'hospimc:steunkousen': (1, 1, 1), 'hospimc:badeendje': (1, 1, 1), 'white_wool': (5, 1, 3), 'quartz': (5, 2, 6)}),
 }
 
+# The same for the biomes of Terralith 3.0.0. They are optional in the tags, so the mod also runs without it. Left out: the skylands (floating
+# islands, a building would hang over the edge), rivers, seas and caves.
+TERRALITH = {
+    wachtapotheek: 'alpha_islands alpine_highlands blooming_plateau brushland highlands hot_shrubland lush_valley mirage_isles shrubland steppe valley_clearing',
+    frituur_de_bypass: 'cloud_forest temperate_highlands yosemite_lowlands',
+    mug_crash: 'ancient_sands bryce_canyon desert_canyon desert_oasis desert_spires lush_desert painted_mountains red_oasis sandstone_valley volcanic_crater volcanic_peaks warped_mesa white_mesa',
+    quarantainekamp: 'arid_highlands ashen_savanna fractured_savanna savanna_badlands savanna_slopes',
+    pesthuis: 'ice_marsh orchid_swamp',
+    bloedmobiel: 'birch_taiga blooming_valley lavender_forest lavender_valley moonlight_grove moonlight_valley sakura_grove sakura_valley snowy_cherry_grove',
+    boomhut: 'amethyst_canyon amethyst_rainforest jungle_mountains rocky_jungle tropical_jungle',
+    strandpost: 'basalt_cliffs frozen_cliffs granite_cliffs gravel_beach white_cliffs',
+    gipskamer: 'alpha_islands_winter alpine_grove cold_shrubland emerald_peaks glacial_chasm gravel_desert old_growth_snowy_taiga rocky_mountains rocky_shrubland scarlet_mountains snowy_badlands snowy_maple_forest snowy_shield tundra wintry_forest wintry_lowlands',
+    thermen: 'caldera forested_highlands haze_mountain shield shield_clearing siberian_grove siberian_taiga stony_spires windswept_spires yellowstone yosemite_cliffs',
+}
+
 
 def write(path, data):
     path = os.path.join(DATA, path + '.json')
@@ -472,7 +488,7 @@ if __name__ == '__main__':
         entries = [{'type': 'minecraft:item', 'name': name(i), 'weight': w}
                    | ({'modifier': {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}}} if hi > 1 else {}) for i, (w, lo, hi) in (loot | COMMON).items()]
         write(f'loot_table/chests/small/{id}', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}, 'entries': entries}], 'random_sequence': f'hospimc:chests/small/{id}'})
-        write(f'tags/worldgen/biome/has_structure/{id}', {'values': [name(b) for b in biomes]})
+        write(f'tags/worldgen/biome/has_structure/{id}', {'values': [name(b) for b in biomes] + [{'id': f'terralith:{b}', 'required': False} for b in TERRALITH[make].split()]})
         write(f'worldgen/template_pool/small/{id}', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
             'element_type': 'minecraft:single_pool_element', 'location': f'hospimc:small/{id}', 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
         write(f'worldgen/structure/{id}', {'type': 'minecraft:jigsaw', 'biomes': f'#hospimc:has_structure/{id}', 'start_pool': f'hospimc:small/{id}', 'size': 1, 'max_distance_from_center': 80,
