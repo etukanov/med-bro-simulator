@@ -90,6 +90,12 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(BlockSoundSets.GLASS).lightLevel(s -> s.getValue(nl.hospimc.block.TlLampBlock.LIT) ? 15 : 0).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
+    /** The building permit: a UZ places it to add an annex to its grounds. */
+    public static final Block BOUWVERGUNNING = register("bouwvergunning", p -> new nl.hospimc.block.BouwvergunningBlock(p,
+                    Shapes.or(box(2, 0, 7.5, 4, 16, 9.5), box(12, 0, 7.5, 14, 16, 9.5), box(1, 5, 6.5, 15, 16, 7.5))),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(2f, 1200f).sound(BlockSoundSets.WOOD).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+
     public static final Block IRON_LUNG = register("iron_lung", nl.hospimc.block.IronLungBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));

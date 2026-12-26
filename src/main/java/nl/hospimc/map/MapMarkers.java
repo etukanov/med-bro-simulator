@@ -4,6 +4,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import nl.hospimc.HospiMC;
+import nl.hospimc.world.Area;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,8 +33,11 @@ public record MapMarkers(List<Marker> markers) implements CustomPacketPayload {
     /**
      * One thing on the map. dim is the dimension id ("minecraft:overworld"), radius the zone or claim size in blocks (0 = a dot),
      * color an RGB color for the icon, label the hover / list text.
+     * areas: the grounds of a hospital, the square around the desk and its annexes; empty for everything else.
      */
-    public record Marker(Kind kind, String dim, int x, int z, int radius, int color, String label) {}
+    public record Marker(Kind kind, String dim, int x, int z, int radius, int color, String label, List<Area> areas) {
+        public Marker(Kind kind, String dim, int x, int z, int radius, int color, String label) { this(kind, dim, x, z, radius, color, label, List.of()); }
+    }
 
     @Override
     public Type<MapMarkers> type() { return TYPE; }
@@ -50,6 +54,13 @@ public record MapMarkers(List<Marker> markers) implements CustomPacketPayload {
             b.writeVarInt(k.radius);
             b.writeInt(k.color);
             b.writeUtf(k.label);
+            b.writeVarInt(k.areas.size());
+            for (Area a : k.areas) {
+                b.writeInt(a.minX());
+                b.writeInt(a.minZ());
+                b.writeInt(a.maxX());
+                b.writeInt(a.maxZ());
+            }
         }
     }
 
@@ -59,8 +70,15 @@ public record MapMarkers(List<Marker> markers) implements CustomPacketPayload {
         Kind[] kinds = Kind.values();
         for (int i = 0; i < n; i++) {
             int kind = b.readVarInt();
-            list.add(new Marker(kinds[Math.min(kind, kinds.length - 1)], b.readUtf(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readInt(), b.readUtf()));
+            list.add(new Marker(kinds[Math.min(kind, kinds.length - 1)], b.readUtf(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readInt(), b.readUtf(), readAreas(b)));
         }
         return new MapMarkers(List.copyOf(list));
+    }
+
+    private static List<Area> readAreas(RegistryFriendlyByteBuf b) {
+        int n = b.readVarInt();
+        List<Area> list = new ArrayList<>();
+        for (int i = 0; i < n; i++) list.add(new Area(b.readInt(), b.readInt(), b.readInt(), b.readInt()));
+        return List.copyOf(list);
     }
 }

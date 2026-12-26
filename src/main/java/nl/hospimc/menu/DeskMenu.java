@@ -50,7 +50,7 @@ public class DeskMenu extends ButtonMenu {
         info.add(line("Hoofdgeneesheer: " + Claims.ownerName(owner), ChatFormatting.GRAY));
         info.add(line("Tier: " + tier.prefix + " (" + (tier.ordinal() + 1) + "/" + Hospital.Tier.values().length + ")", ChatFormatting.GRAY));
         info.add(line("Upgrades: " + Rooms.of(owner).size() + "/" + ORDER.length, ChatFormatting.GRAY));
-        info.add(line("Base area: " + (2 * Claims.radius(owner) + 1) + "×" + (2 * Claims.radius(owner) + 1), ChatFormatting.GRAY));
+        info.add(line("Base area: " + Claims.sizeText(owner), ChatFormatting.GRAY));
         info.add(Component.empty());
         info.add(line("The rows below are shared storage for every member.", ChatFormatting.DARK_AQUA));
         info.add(line("Upgrades are paid from that storage.", ChatFormatting.DARK_AQUA));
@@ -79,9 +79,8 @@ public class DeskMenu extends ButtonMenu {
             up.add(why == null ? line("▶ Click to upgrade", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         }
         icons.setItem(8, icon(Items.NETHER_STAR, Component.literal("⬆ Hospital tier").withStyle(ChatFormatting.LIGHT_PURPLE), up, next == null));
-        int r = Claims.radius(owner);
         icons.setItem(15, icon(Items.SPYGLASS, Component.literal("📏 Show base border").withStyle(ChatFormatting.AQUA),
-                List.of(line("Base: " + (2 * r + 1) + "×" + (2 * r + 1) + " blocks (radius " + r + ")", ChatFormatting.GRAY),
+                List.of(line("Base: " + Claims.sizeText(owner), ChatFormatting.GRAY),
                         line("Draws the border with particles for 30 seconds.", ChatFormatting.GRAY),
                         line("Also: /medbro border", ChatFormatting.DARK_GRAY), Component.empty(),
                         line("▶ Click to show", ChatFormatting.YELLOW)), false));

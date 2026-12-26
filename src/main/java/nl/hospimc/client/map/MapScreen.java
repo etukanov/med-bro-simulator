@@ -124,8 +124,7 @@ public class MapScreen extends Screen {
                 MapDraw.disc(g, sx, sy, r, 0x30000000 | m.color(), clip);
                 MapDraw.ring(g, sx, sy, r, 0xC0000000 | m.color(), clip);
             } else {
-                double side = (m.radius() + 0.5) / zoom;
-                MapDraw.square(g, (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom - side), (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom - side), (int) Math.round(cxs + (m.x() + 0.5 - centerX) / zoom + side) - 1, (int) Math.round(cys + (m.z() + 0.5 - centerZ) / zoom + side) - 1, 0x90000000 | m.color(), clip);
+                MapDraw.border(g, m.areas(), cxs, cys, centerX, centerZ, zoom, 0x90000000 | m.color(), clip);
             }
         }
         // icons

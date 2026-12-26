@@ -27,9 +27,8 @@ public final class Border {
     /** Draw the outline of owner's base for this player for 30 seconds. */
     public static void show(ServerPlayer p, UUID owner) {
         SHOWING.put(p.getUUID(), new long[]{p.level().getGameTime() + 600, owner.getMostSignificantBits(), owner.getLeastSignificantBits()});
-        int r = Claims.radius(owner);
-        p.sendSystemMessage(Component.literal("📏 " + Hospital.name(owner) + ": base of " + (2 * r + 1) + "×" + (2 * r + 1)
-                + " blocks (radius " + r + "). The border is shown for 30 seconds.").withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("📏 " + Hospital.name(owner) + ": base of " + Claims.sizeText(owner)
+                + ". The border is shown for 30 seconds.").withStyle(ChatFormatting.AQUA));
     }
 
     public static void tick(MinecraftServer s) {
@@ -62,7 +61,7 @@ public final class Border {
             UUID owner = new UUID(show[1], show[2]);
             GlobalPos core = Claims.coreOf(owner);
             if (core == null || !core.dimension().equals(p.level().dimension())) continue;
-            outline((ServerLevel) p.level(), p, core.pos().getX(), core.pos().getZ(), Claims.radius(owner));
+            outline((ServerLevel) p.level(), p, Claims.areas(owner));
         }
     }
 
@@ -84,12 +83,11 @@ public final class Border {
         return true;
     }
 
-    private static void outline(ServerLevel level, ServerPlayer p, int cx, int cz, int r) {
+    private static void outline(ServerLevel level, ServerPlayer p, java.util.List<Area> areas) {
         double y = p.getY() + 0.2;
-        double minX = cx - r, maxX = cx + r + 1, minZ = cz - r, maxZ = cz + r + 1;
-        for (double t = 0; t <= 2 * r + 1; t += 1) {
-            dot(level, p, minX + t, y, minZ); dot(level, p, minX + t, y, maxZ);
-            dot(level, p, minX, y, minZ + t); dot(level, p, maxX, y, minZ + t);
+        for (Area.Edge e : Area.outline(areas)) for (int t = e.from(); t <= e.to(); t++) {
+            if (e.alongX()) dot(level, p, t, y, e.line());
+            else dot(level, p, e.line(), y, t);
         }
     }
 

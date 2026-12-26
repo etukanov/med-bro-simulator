@@ -84,7 +84,7 @@ public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.w
                 return;
             }
         }
-        UUID clash = Claims.overlaps(sl, pos, Claims.radius(owner), owner);
+        UUID clash = Claims.overlaps(sl, Claims.areasAt(owner, sl.dimension(), pos), owner);
         if (clash != null) {
             refuse(sl, pos, p, stack, "Too close to " + Claims.baseName(clash) + ".");
             return;
@@ -93,12 +93,11 @@ public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.w
         Claims.found(owner, Claims.ownerOf(owner));
         if (Claims.ownerOf(owner).equals(p.getUUID())) Claims.rememberTier(p);
         unpack(sl, pos, stack);
-        int r = Claims.radius(owner);
         sl.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 1.2f);
         nl.hospimc.world.Receptionist.ensure(sl, pos);
         Component msg = Component.literal("🚚 " + p.getPlainTextName() + " moved " + nl.hospimc.world.Hospital.name(owner) + " to " + pos.toShortString()
                 + ". Everything came along: tier, rooms and storage. Move your room blocks inside the new border ("
-                + (2 * r + 1) + "×" + (2 * r + 1) + ").").withStyle(ChatFormatting.GREEN);
+                + Claims.sizeText(owner) + ").").withStyle(ChatFormatting.GREEN);
         for (ServerPlayer o : sl.getServer().getPlayerList().getPlayers()) if (Claims.isMember(o, owner)) o.sendSystemMessage(msg);
     }
 
@@ -132,7 +131,7 @@ public class HospitalCoreBlock extends FurnitureBlock implements net.minecraft.w
             }
         }
         UUID id = mine != null ? mine : Claims.newHospitalId(p.getUUID());
-        UUID clash = Claims.overlaps(sl, pos, Claims.radius(id), id);
+        UUID clash = Claims.overlaps(sl, Claims.areasAt(id, sl.dimension(), pos), id);
         if (clash != null) return "Too close to " + Claims.baseName(clash) + ".";
         return null;
     }

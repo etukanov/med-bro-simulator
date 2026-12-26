@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hospimc:block/bouwvergunning"
+    },
+    "facing=east": {
+      "model": "hospimc:block/bouwvergunning",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hospimc:block/bouwvergunning",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hospimc:block/bouwvergunning",
+      "y": 270
+    }
+  }
+}

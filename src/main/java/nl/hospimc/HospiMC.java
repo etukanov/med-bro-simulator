@@ -45,6 +45,7 @@ public class HospiMC implements ModInitializer {
         Claims.init();
         nl.hospimc.world.HospitalSettings.init();
         nl.hospimc.world.Kas.init();
+        nl.hospimc.world.Annexes.init();
         nl.hospimc.world.Shop.init();
         nl.hospimc.world.ClockIn.init();
         LootHooks.init();
@@ -88,6 +89,7 @@ public class HospiMC implements ModInitializer {
             Claims.setServer(server);
             nl.hospimc.world.HospitalSettings.setServer(server);
             nl.hospimc.world.Kas.setServer(server);
+            nl.hospimc.world.Annexes.setServer(server);
             nl.hospimc.world.Rooms.setServer(server);
             nl.hospimc.world.Hospital.setServer(server);
             nl.hospimc.world.Calls.setServer(server);
@@ -135,6 +137,7 @@ public class HospiMC implements ModInitializer {
             Claims.setServer(null);
             nl.hospimc.world.HospitalSettings.setServer(null);
             nl.hospimc.world.Kas.setServer(null);
+            nl.hospimc.world.Annexes.setServer(null);
             nl.hospimc.world.Rooms.setServer(null);
             nl.hospimc.world.Hospital.setServer(null);
             nl.hospimc.world.Pandemic.setServer(null);
@@ -151,6 +154,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Patients.tick(server);
             nl.hospimc.world.Rooms.tick(server);
             nl.hospimc.world.Hospital.tick(server);
+            nl.hospimc.world.Annexes.tick(server);
             nl.hospimc.world.OnCall.tick(server);
             nl.hospimc.world.Calls.tick(server);
             nl.hospimc.world.BossMoves.tick(server);

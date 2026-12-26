@@ -78,6 +78,7 @@ public class StorageMenu extends ButtonMenu {
                 for (Rooms.Cost c : r.costs) s.add(c.item().get());
                 s.add(r.block().asItem());
             }
+            s.add(ModItems.BOUWVERGUNNING);
             // Pandemic.brewFromStorage
             s.addAll(List.of(ModItems.BLOOD_SAMPLE, ModItems.TEXTBOOK, ModItems.ADRENALINE, ModItems.ECTS));
             upgradeItems = s;

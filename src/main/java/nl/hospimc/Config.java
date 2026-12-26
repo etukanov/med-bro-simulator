@@ -25,6 +25,10 @@ public class Config {
     /** Base claim radius of a hospital reception desk; grows by claimRadiusPerTier for each career tier. */
     public int claimBaseRadius = 12;
     public int claimRadiusPerTier = 4;
+    /** An annex (Bouwvergunning, UZ only) reaches this many blocks around its permit: 32 = 65×65. */
+    public int annexRadius = 32;
+    /** How many annexes one hospital can have. 0 turns them off. */
+    public int annexMax = 8;
     /** If true, other players cannot break, place or open things inside your base, and explosions break no blocks there. */
     public boolean protectBases = true;
 

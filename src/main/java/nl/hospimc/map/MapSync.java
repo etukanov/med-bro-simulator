@@ -107,7 +107,7 @@ public final class MapSync {
         for (Map.Entry<UUID, GlobalPos> e : cores.entrySet()) {
             UUID owner = e.getKey();
             if (owner.equals(mine) || known.contains(owner)) continue;
-            if (!near(p, e.getValue(), Claims.radius(owner) + HOSPITAL_SIGHT)) continue;
+            if (!near(p, e.getValue(), Claims.radius(owner) + HOSPITAL_SIGHT) && !owner.equals(Claims.ownerAt(p.level(), p.blockPosition()))) continue;
             if (added == null) added = new ArrayList<>(known);
             added.add(owner);
             p.sendSystemMessage(Component.literal("🗺 Added to your map: " + Hospital.name(owner) + ". The competition.").withStyle(ChatFormatting.GRAY));
@@ -136,7 +136,7 @@ public final class MapSync {
             BlockPos pos = e.getValue().pos();
             out.add(new MapMarkers.Marker(own ? MapMarkers.Kind.OWN_HOSPITAL : MapMarkers.Kind.OTHER_HOSPITAL,
                     e.getValue().dimension().identifier().toString(), pos.getX(), pos.getZ(), Claims.radius(owner),
-                    own ? 0x55FF55 : 0xFF5555, Hospital.name(owner) + (own ? " (yours)" : "")));
+                    own ? 0x55FF55 : 0xFF5555, Hospital.name(owner) + (own ? " (yours)" : ""), List.copyOf(Claims.areas(owner))));
         }
         for (Calls.MapCall c : calls) {
             boolean own = c.hospital().equals(mine);

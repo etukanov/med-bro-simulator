@@ -229,6 +229,7 @@ public final class Hospital {
         Rooms.forget(owner);
         HospitalSettings.forget(owner);
         Kas.forget(owner);
+        Annexes.forget(owner);
         Guards.forget(owner);
         Rampenplan.forget(owner);
         MugRide.forget(server, owner);
