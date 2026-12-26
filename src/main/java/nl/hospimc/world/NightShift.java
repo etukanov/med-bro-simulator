@@ -84,6 +84,9 @@ public final class NightShift {
             int r = Claims.radius(hospital);
             for (int i = existing; i < Math.min(8, existing + 2 + tier / 2); i++) {
                 BlockPos pos = Spawning.surfaceNear(level, core.pos(), r + 4, r + 14);
+                for (int tries = 0; tries < 5 && pos != null && hospital.equals(Claims.ownerAt(level, pos)); tries++)   // not in an annex
+                    pos = Spawning.surfaceNear(level, core.pos(), r + 4, r + 14);
+                if (pos != null && hospital.equals(Claims.ownerAt(level, pos))) continue;
                 if (pos == null) continue;
                 Zombie z = Spawning.spawn(level, net.minecraft.world.entity.EntityTypes.ZOMBIE, pos, "Delirious Patient", 20 + 6 * tier, TAG);
                 if (z != null) z.setTarget(p);

@@ -23,6 +23,7 @@ import nl.hospimc.menu.StorageMenu;
 import nl.hospimc.menu.StudyMenu;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Annexes;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Guards;
 import nl.hospimc.world.Receptionist;
@@ -313,7 +314,7 @@ public final class Dossier {
                 nl.hospimc.world.Border.show(p, s.hospital);
                 return;
             }
-            case "room", "tier", "storage", "rename", "hireguard", "fireguard" -> {
+            case "room", "tier", "storage", "rename", "hireguard", "fireguard", "annex" -> {
                 DeskBlockEntity desk = atReceptionDesk(p, s);
                 if (desk == null) {
                     p.sendOverlayMessage(Component.literal("🏥 Go to your Reception Desk to do that.").withStyle(ChatFormatting.RED));
@@ -343,6 +344,22 @@ public final class Dossier {
                                 t(Kas.sourceText(p, owner, Guards.price(slot)), ChatFormatting.RED),
                                 t("Fights monsters and intruders inside your border. Back the next day after dying.", ChatFormatting.GREEN)), "Hire", false,
                                 () -> atDeskAgain(p, s, d -> { if (Guards.of(owner).size() == slot) Guards.hire(p, owner); }));
+                        return;
+                    }
+                    case "annex" -> {
+                        if (Annexes.missing(p, owner, desk.storage)) {
+                            Rooms.deliver(owner, new ItemStack(ModItems.BOUWVERGUNNING));
+                            p.sendOverlayMessage(Component.literal("A copy of your Bouwvergunning is in the storage.").withStyle(ChatFormatting.GREEN));
+                            break;
+                        }
+                        String why = Annexes.buyBlocker(p, owner);
+                        if (why != null) { p.sendOverlayMessage(t(why, ChatFormatting.RED)); break; }
+                        int had = Annexes.bought(owner);
+                        ask(p, ModItems.BOUWVERGUNNING, "You sure you want to buy a Bouwvergunning?", List.of(
+                                t("Costs " + nl.hospimc.career.Wallet.format(Annexes.price(had)) + "."),
+                                t(Kas.sourceText(p, owner, Annexes.price(had)), ChatFormatting.RED),
+                                t("Place it at your border for an annex of " + Annexes.size() + " blocks.", ChatFormatting.GREEN)), "Buy", false,
+                                () -> atDeskAgain(p, s, d -> { if (Annexes.bought(owner) == had) Annexes.buy(p, owner); }));
                         return;
                     }
                     case "fireguard" -> {
@@ -968,6 +985,10 @@ public final class Dossier {
             tiles.add(new PanelData.Tile(r.minTier, rowOf[r.minTier]++, stack(roomIcon(r)), t(r.displayName + (lvl > 0 ? " " + Rooms.roman(lvl) : "")),
                     t(r.perk(Math.max(1, lvl))), status, color, hl, dim, action, tip));
         }
+        if (Annexes.max() > 0) {
+            int uz = Hospital.Tier.UZ.ordinal();
+            tiles.add(annexTile(p, owner, storage, buy, manages ? "Buy it " + where : where, uz, rowOf[uz]++));
+        }
         List<PanelData.Button> buttons = new ArrayList<>();
         buttons.add(new PanelData.Button("!storage", t("📦 Storage"), desk, List.of(t("The shared desk storage. Upgrades are paid from it."),
                 t("Only hospital-upgrade items fit. The rest goes in an Archiefkast.", ChatFormatting.GRAY),
@@ -979,13 +1000,49 @@ public final class Dossier {
         buttons.add(new PanelData.Button("!rename", t("✏ Rename"), desk && renWhy == null,
                 List.of(t("Costs " + nl.hospimc.career.Wallet.format(Hospital.RENAME_COST) + " from your wallet."), renWhy != null ? t("✖ " + renWhy, ChatFormatting.RED)
                         : desk ? t("▶ Click to rename", ChatFormatting.YELLOW) : t("Rename at the Reception Desk.", ChatFormatting.YELLOW))));
-        int r = Claims.radius(owner);
         Component hint = t("🏥 " + Hospital.name(owner), ChatFormatting.AQUA)
-                .append(t("  ·  base " + (2 * r + 1) + "×" + (2 * r + 1)));
+                .append(t("  ·  base " + Claims.sizeText(owner)));
         Component footer = !manages ? t("Arts can't buy upgrades. Ask a manager.")
                 : desk ? t("Euros: kas " + nl.hospimc.career.Wallet.format(Kas.balance(owner)) + ", then your wallet " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(p)) + ". Items: desk storage.")
                 : t("Just looking? Buy upgrades at your Reception Desk.");
         return new PanelData("hospital", hospitalTitle(owner), hint, footer, tiers.length, 50, tabs(s), tiles, List.of(), buttons, false);
+    }
+
+    /** The building permits of a UZ, below the last tier. */
+    private static PanelData.Tile annexTile(ServerPlayer p, UUID owner, Container storage, boolean buy, String where, int col, int row) {
+        int bought = Annexes.bought(owner), placed = Annexes.posts(owner).size();
+        boolean unlocked = Hospital.tier(owner) == Hospital.Tier.UZ, missing = Annexes.missing(p, owner, storage), full = bought >= Annexes.max();
+        String why = Annexes.buyBlocker(Claims.manages(owner, p.getUUID()) ? p : null, owner);
+        List<Component> tip = new ArrayList<>(List.of(t("Bouwvergunning", ChatFormatting.AQUA),
+                t("A block for a UZ that is out of space.", ChatFormatting.GRAY),
+                t("The " + Annexes.size() + " blocks around it join your hospital.", ChatFormatting.GRAY),
+                t("That area must border your hospital or another annex.", ChatFormatting.GRAY),
+                t("Bought " + bought + "/" + Annexes.max() + ", placed " + placed, ChatFormatting.DARK_AQUA)));
+        if (!full) tip.add(t("Cost: " + nl.hospimc.career.Wallet.format(Annexes.price(bought)), ChatFormatting.GRAY));
+        tip.add(Component.empty());
+        Component status;
+        int color;
+        String action = "";
+        if (missing && buy) {
+            status = t("○ " + (bought - placed) + " not placed");
+            color = GOLD;
+            action = "annex";
+            tip.add(t("▶ Click for a new block if you lost it.", ChatFormatting.YELLOW));
+        } else if (full) {
+            status = t("★ " + bought + "/" + Annexes.max());
+            color = GOLD;
+        } else if (why == null) {
+            status = t(buy ? "▶ Buy" : "Affordable");
+            color = YELLOW;
+            if (buy) action = "annex";
+            tip.add(t(buy ? "▶ Click to buy (euros from the kas first, then your wallet)" : where, ChatFormatting.YELLOW));
+        } else {
+            status = t(unlocked && bought > 0 ? "✔ " + bought + "/" + Annexes.max() : "✖ Locked");
+            color = unlocked && bought > 0 ? GREEN : RED;
+            tip.add(t("✖ " + why, ChatFormatting.RED));
+        }
+        return new PanelData.Tile(col, row, stack(ModItems.BOUWVERGUNNING), t("Bouwvergunning"), t("An annex of " + Annexes.size() + " blocks"),
+                status, color, bought > 0, !unlocked, action, tip);
     }
 
     // ───────────────────────────── members ─────────────────────────────
