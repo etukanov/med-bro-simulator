@@ -265,10 +265,18 @@ crafted **components** (they have no XP value):
 
 | Component | Recipe (shapeless) | Used for |
 |---|---|---|
-| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen |
+| Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen, Orgaankoelbox |
 | Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, MRI Magnet |
+
+**Backpacks** (worn in the backpack slot, opened with B):
+
+| Backpack | Slots | Recipe | Other ways to get it |
+|---|---|---|---|
+| Eastpak | 9 | 6 Leather + 2 String + Wool | Pharmacy, €40 |
+| Orgaankoelbox | 18 | 4 Sterile Steel + 2 Diamonds + 2 Leather + Snow Block (Steel–Diamond–Steel / Leather–Snow–Leather / Steel–Diamond–Steel) | mini-bosses of Geel calls and up, 15% |
+| MUG-rugzak | 27 | not craftable | Rood boss 10%, Code Zwart boss 30% |
 
 ```
 Iron + Pill Strip ─► Sterile Steel ─┬─► Surgical Kit ─► Surgeon set, Operating Room, Amputation Saw
