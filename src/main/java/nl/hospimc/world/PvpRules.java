@@ -100,7 +100,7 @@ public final class PvpRules {
                     BORON_HIT.set(true);
                     try {
                         nl.hospimc.item.ClassKit.with(nl.hospimc.item.ClassKit.thrownFactor(proj),
-                                () -> victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), badge ? 3f : 6f));
+                                () -> victim.hurtServer(tl, tl.damageSources().thrown(proj, source.getEntity()), badge ? 5f : 10f));
                     } finally {
                         BORON_HIT.set(false);
                     }

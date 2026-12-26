@@ -64,22 +64,22 @@ public final class Exams {
         boolean gp = target.isHuisartsLine();
         return switch (target.tier) {
             case 6 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, gp ? "Accreditation Inspector" : "Hoofdgeneesheer",
-                    240, 8, 0.28, 10, 0.8, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
+                    325, 8, 0.28, 10, 0.8, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
             case 7 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, gp ? "RIZIV Controlearts" : "Chairman of the Board",
-                    320, 9, 0.28, 12, 0.9, true, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
+                    430, 9, 0.28, 12, 0.9, true, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
             case 8 -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "Professor of Biostatistics",
-                    450, 10, 0.29, 14, 1.0, true, () -> net.minecraft.world.item.Items.PAPER);
+                    610, 10, 0.29, 14, 1.0, true, () -> net.minecraft.world.item.Items.PAPER);
             default -> boss(target.tier);
         };
     }
 
     private static Boss boss(int tier) {
         return switch (tier) {
-            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 50, 2, 0.23, 0, 0, false, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
-            case 2 -> new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Professor of Anatomy", 65, 4, 0.27, 2, 0, false, () -> net.minecraft.world.item.Items.BONE);
-            case 3 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Clinical Skills Examiner", 70, 5, 0.26, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
-            case 4 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Head of Department", 110, 7, 0.27, 6, 0.6, true, () -> nl.hospimc.registry.ModItems.PRESCRIPTION);
-            default -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "RIZIV Board Examiner", 170, 7, 0.27, 8, 0.8, true, () -> nl.hospimc.registry.ModItems.RIZIV_NUMBER);
+            case 1 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Admission Exam Proctor", 65, 2, 0.23, 0, 0, false, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
+            case 2 -> new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Professor of Anatomy", 90, 4, 0.27, 2, 0, false, () -> net.minecraft.world.item.Items.BONE);
+            case 3 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Clinical Skills Examiner", 95, 5, 0.26, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE);
+            case 4 -> new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Head of Department", 150, 7, 0.27, 6, 0.6, true, () -> nl.hospimc.registry.ModItems.PRESCRIPTION);
+            default -> new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "RIZIV Board Examiner", 230, 7, 0.27, 8, 0.8, true, () -> nl.hospimc.registry.ModItems.RIZIV_NUMBER);
         };
     }
 
@@ -166,7 +166,7 @@ public final class Exams {
      */
     public static boolean startReviewer2(ServerPlayer p, java.util.function.Consumer<ServerPlayer> onPass) {
         int tier = Math.max(4, Career.rank(p).tier);
-        Boss spec = new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Reviewer 2", 60 + 25 * tier, 4 + tier / 2.0, 0.27,
+        Boss spec = new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Reviewer 2", 80 + 35 * tier, 4 + tier / 2.0, 0.27,
                 2 * tier, 0.5, true, () -> net.minecraft.world.item.Items.WRITABLE_BOOK);
         if (!startFight(p, null, Kind.REVIEWER_2, java.util.List.of(spec), java.util.List.<net.minecraft.world.item.Item[]>of(nl.hospimc.registry.ModItems.EXAMINER_OUTFITS[0]),
                 "Peer review: Reviewer 2", 4, onPass)) return false;
@@ -182,9 +182,9 @@ public final class Exams {
         double m = 1 + 0.15 * (Math.max(4, Career.rank(p).tier) - 4);
         var o = nl.hospimc.registry.ModItems.EXAMINER_OUTFITS;
         java.util.List<Boss> jury = java.util.List.of(
-                new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Promotor", 80 * m, 3 * m, 0.25, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.TEXTBOOK),
-                new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Co-promotor", 70 * m, 4 * m, 0.27, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE),
-                new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "External Jury Member", 140 * m, 7 * m, 0.27, 8, 0.7, true, () -> nl.hospimc.registry.ModItems.DE_BORON));
+                new Boss(net.minecraft.world.entity.EntityTypes.ZOMBIE, "Promotor", 110 * m, 3 * m, 0.25, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.TEXTBOOK),
+                new Boss(net.minecraft.world.entity.EntityTypes.SKELETON, "Co-promotor", 95 * m, 4 * m, 0.27, 4, 0.3, false, () -> nl.hospimc.registry.ModItems.PATIENT_FILE),
+                new Boss(net.minecraft.world.entity.EntityTypes.WITHER_SKELETON, "External Jury Member", 190 * m, 7 * m, 0.27, 8, 0.7, true, () -> nl.hospimc.registry.ModItems.DE_BORON));
         if (!startFight(p, null, Kind.JURY, jury, java.util.List.<net.minecraft.world.item.Item[]>of(o[1], o[2], o[4]), "PhD defense: the jury", 6, onPass)) return false;
         p.sendSystemMessage(Component.literal("🎓 Your public defense begins. Beat all three jury members within 6 minutes. Your family is watching.").withStyle(ChatFormatting.YELLOW));
         p.level().getServer().getPlayerList().broadcastSystemMessage(Component.literal("🎓 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
