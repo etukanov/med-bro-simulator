@@ -87,8 +87,9 @@ public enum SubSpecialty {
     // ── Huisarts ──
     SPORTGENEESKUNDE(Rank.HUISARTS, "Sportgeneeskunde", "Even rekken voor we beginnen.",
             "+15% movement speed. You actually do the exercises you prescribe.", () -> ModItems.HOSPITAL_CLOGS),
-    TROPISCHE_GENEESKUNDE(Rank.HUISARTS, "Tropische geneeskunde", "Malariapil niet vergeten!",
-            "Immune to Poison and Infection, permanent fire resistance, and 10% less damage from monsters. You've been to hotter places.", () -> Items.CACTUS),
+    // Was "Tropische geneeskunde"; the constant keeps its name because it is the id in saved worlds.
+    TROPISCHE_GENEESKUNDE(Rank.HUISARTS, "Kind & Gezin", "Malariapil niet vergeten!",
+            "+1 heart of max health, immune to Poison and Infection, and 10% less damage from monsters. Toddlers cough on you all day.", () -> Items.CACTUS),
     STAGEMEESTER(Rank.HUISARTS, "Stagemeester", "Doe jij het maar eens.",
             "+20% XP when studying and +10% ereloonsupplement. The stagiair does the work, you sign the logbook.", () -> Items.WRITABLE_BOOK),
     HUISBEZOEK(Rank.HUISARTS, "Huisbezoek", "De koffie staat al klaar, dokter.",
@@ -132,7 +133,7 @@ public enum SubSpecialty {
             case ECHOGRAFIE -> "No slow/fatigue, -5% damage taken";
             case NUCLEAIRE_GENEESKUNDE -> "Attackers glow and slow down";
             case SPORTGENEESKUNDE -> "+15% speed";
-            case TROPISCHE_GENEESKUNDE -> "No poison/fire, tough vs monsters";
+            case TROPISCHE_GENEESKUNDE -> "+1 heart, no poison, -10% mob dmg";
             case STAGEMEESTER -> "+20% study XP, +10% euros";
             case HUISBEZOEK -> "Slowly heals you";
         };
@@ -288,7 +289,7 @@ public enum SubSpecialty {
     public static void apply(ServerPlayer p) {
         List<SubSpecialty> s = active(p);
         attr(p, Attributes.ATTACK_DAMAGE, DAMAGE, s.contains(ALGEMENE_HEELKUNDE) ? 0.10 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        attr(p, Attributes.MAX_HEALTH, HEALTH, s.contains(CARDIOLOGIE) ? 4 : 0, AttributeModifier.Operation.ADD_VALUE);
+        attr(p, Attributes.MAX_HEALTH, HEALTH, s.contains(CARDIOLOGIE) ? 4 : s.contains(TROPISCHE_GENEESKUNDE) ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         attr(p, Attributes.MOVEMENT_SPEED, SPEED, s.contains(SPORTGENEESKUNDE) ? 0.15 : s.contains(PNEUMOLOGIE) ? 0.10 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         attr(p, Attributes.ATTACK_KNOCKBACK, KNOCKBACK, s.contains(ORTHOPEDIE) ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         attr(p, Attributes.KNOCKBACK_RESISTANCE, KB_RESIST, s.contains(ORTHOPEDIE) ? 0.4 : 0, AttributeModifier.Operation.ADD_VALUE);
@@ -360,7 +361,6 @@ public enum SubSpecialty {
                 case OFTALMOLOGIE -> buff(p, MobEffects.NIGHT_VISION, 400);
                 case PNEUMOLOGIE -> buff(p, MobEffects.WATER_BREATHING, 100);
                 case TROPISCHE_GENEESKUNDE -> {
-                    buff(p, MobEffects.FIRE_RESISTANCE, 100);
                     p.removeEffect(MobEffects.POISON);
                     p.removeEffect(ModEffects.INFECTION);
                 }
