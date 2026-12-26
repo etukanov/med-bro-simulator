@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.menu.HospitalSignMenu;
 import nl.hospimc.world.Rooms.Room;
@@ -125,6 +126,9 @@ public class HospitalSignBlock extends Block {
         if (!state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
         return state.getValue(MOUNT) == Mount.WALL ? state : state.setValue(MOUNT, hangingSize(state, level, pos));
     }
+
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state) { return Shapes.empty(); }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
