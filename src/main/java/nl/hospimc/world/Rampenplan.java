@@ -107,11 +107,11 @@ public final class Rampenplan {
     private record Strength(int waves, int patients, double health, double damage, int armor, int bossHealth, int bossDamage, int bossArmor, int subsidy, int reports) {}
 
     private static final Map<Hospital.Tier, Strength> LEVELS = Map.of(
-            Hospital.Tier.PRAKTIJK, new Strength(3, 6, 1.7, 1.5, 5, 220, 8, 10, 400, 2),
-            Hospital.Tier.KLINIEK, new Strength(3, 8, 1.9, 1.7, 6, 300, 9, 11, 800, 3),
-            Hospital.Tier.REGIONAAL, new Strength(4, 8, 2.1, 1.9, 8, 390, 10, 12, 1600, 4),
-            Hospital.Tier.ZIEKENHUISNETWERK, new Strength(4, 9, 2.4, 2.1, 10, 510, 12, 14, 3000, 5),
-            Hospital.Tier.UZ, new Strength(5, 10, 2.8, 2.4, 12, 660, 13, 16, 5000, 6));
+            Hospital.Tier.PRAKTIJK, new Strength(3, 6, 2.3, 1.5, 5, 300, 8, 10, 400, 2),
+            Hospital.Tier.KLINIEK, new Strength(3, 8, 2.6, 1.7, 6, 405, 9, 11, 800, 3),
+            Hospital.Tier.REGIONAAL, new Strength(4, 8, 2.8, 1.9, 8, 525, 10, 12, 1600, 4),
+            Hospital.Tier.ZIEKENHUISNETWERK, new Strength(4, 9, 3.2, 2.1, 10, 690, 12, 14, 3000, 5),
+            Hospital.Tier.UZ, new Strength(5, 10, 3.8, 2.4, 12, 890, 13, 16, 5000, 6));
 
     /** Who turns up. The first wave is always Monday morning, the others are drawn. */
     private enum Wave {

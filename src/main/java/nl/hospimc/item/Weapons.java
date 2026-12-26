@@ -166,7 +166,7 @@ public final class Weapons {
         public Defibrillator(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 300, "Everybody clear! You too, student.",
                     hit("+1 ♥ for you"),
-                    rightClick(300, "7 damage and a shove to enemies within 5 blocks, +6 ♥ for you and your teammates"));
+                    rightClick(300, "8 damage and a shove to enemies within 5 blocks, +6 ♥ for you and your teammates"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + 1, target.getZ(), 12, 0.3, 0.5, 0.3, 0.1);
@@ -174,7 +174,7 @@ public final class Weapons {
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             for (LivingEntity e : enemiesNear(level, p, 5)) {
-                e.hurtServer(level, level.damageSources().playerAttack(p), 7f);
+                e.hurtServer(level, level.damageSources().playerAttack(p), 8f);
                 Vec3 d = e.position().subtract(p.position()).normalize();
                 e.knockback(1.0, -d.x, -d.z, level.damageSources().playerAttack(p), 1f);
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), e.getY() + 1, e.getZ(), 20, 0.3, 0.6, 0.3, 0.2);
@@ -193,7 +193,7 @@ public final class Weapons {
         public TransfusionBag(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 400, "O-negative. Fits everyone, and nobody asks whose it was.",
                     hit("+1.5 ♥ for you"),
-                    rightClick(400, "4 damage to enemies within 6 blocks, +2 ♥ for you per enemy (up to 8 ♥). You and your teammates get Regeneration II + Strength I for 8s"));
+                    rightClick(400, "5 damage to enemies within 6 blocks, +2 ♥ for you per enemy (up to 8 ♥). You and your teammates get Regeneration II + Strength I for 8s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.drain(level, attacker, target, 3f);
@@ -202,7 +202,7 @@ public final class Weapons {
             float drained = 0;
             for (LivingEntity e : enemiesNear(level, p, 6)) {
                 if (!ClassKit.mayHurt(p, e)) continue;
-                ClassKit.bonusDamage(level, p, e, 4f);
+                ClassKit.bonusDamage(level, p, e, 5f);
                 ClassKit.drain(level, p, e, 0f);
                 drained += 4f;
             }
@@ -310,8 +310,8 @@ public final class Weapons {
         public Scalpel(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 80, "The sharp side goes towards the patient.",
                     hit("Bleeding for 4s, stacks up to II"),
-                    precisionCut(4),
-                    rightClick(80, "throw it, 6 damage + Bleeding I for 4s. It comes straight back"));
+                    precisionCut(5),
+                    rightClick(80, "throw it, 10 damage + Bleeding I for 4s. It comes straight back"));
         }
         public static final String TAG = "hospimc_scalpel";
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
@@ -326,7 +326,7 @@ public final class Weapons {
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 80, 2);
-            ClassKit.surgicalCrit(level, attacker, target, 4f);
+            ClassKit.surgicalCrit(level, attacker, target, 5f);
             level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY() + 1, target.getZ(), 6, 0.3, 0.4, 0.3, 0.1);
         }
     }
@@ -357,13 +357,13 @@ public final class Weapons {
         public DoctorsBag(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 400, "Weighs nine kilos. Eight of those are expired samples.",
                     melee(400, "house call, Speed III + Invisibility for 6s"),
-                    ranged(15, "throw a pill, 5 damage"),
+                    ranged(15, "throw a pill, 9 damage"),
                     SWITCH_STANCE);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, new ItemStack(nl.hospimc.registry.ModItems.PILL_STRIP), 5f, 1.6f);
+                ClassKit.dart(level, p, stack, new ItemStack(nl.hospimc.registry.ModItems.PILL_STRIP), 9f, 1.6f);
                 return true;
             }
             p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 2));
@@ -401,7 +401,7 @@ public final class Weapons {
     public static class Overdrachtslijst extends MedicalWeapon {
         public Overdrachtslijst(Properties props) {
             super(props, RESIDENTS, "ASO, HAIO or ANIOS", 300, "Bed 12 is stable. Don't ask about bed 13.",
-                    chargedHit("2 damage to other enemies within 2 blocks of the target"),
+                    chargedHit("4 damage to other enemies within 2 blocks of the target"),
                     rightClick(300, "handover, the enemy you look at (6 blocks) gets all your bad effects (up to 10s), plus Slowness I + Weakness I for 3s"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -409,7 +409,7 @@ public final class Weapons {
             boolean any = false;
             for (LivingEntity e : enemiesNear(level, attacker, 6)) {
                 if (e == target || e.distanceToSqr(target) > 4) continue;
-                ClassKit.bonusDamage(level, attacker, e, 2f);
+                ClassKit.bonusDamage(level, attacker, e, 4f);
                 any = true;
             }
             if (any) level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + 1, target.getZ(), 1, 0, 0, 0, 0);
@@ -454,11 +454,11 @@ public final class Weapons {
         public Fietspomp(Properties props) {
             super(props, RESIDENTS, "ASO, HAIO or ANIOS", 240, "For the bike in the basement. Or a flat patient.",
                     hit("disables shields for 5s"),
-                    rightClick(240, "3 damage and strong knockback to enemies in front of you (5 blocks)"));
+                    rightClick(240, "6 damage and strong knockback to enemies in front of you (5 blocks)"));
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             for (LivingEntity e : cone(level, p, 5)) {
-                ClassKit.bonusDamage(level, p, e, 3f);
+                ClassKit.bonusDamage(level, p, e, 6f);
                 Vec3 d = e.position().subtract(p.position()).normalize();
                 e.knockback(1.4, -d.x, -d.z, level.damageSources().playerAttack(p), 1.4f);
             }
@@ -481,11 +481,11 @@ public final class Weapons {
         public BoneSaw(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 0, "Orthopaedics calls this one the gentle option.",
                     hit("Bleeding for 3s, stacks up to II. Disables shields for 5s"),
-                    precisionCut(6));
+                    precisionCut(8));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 60, 2);
-            ClassKit.surgicalCrit(level, attacker, target, 6f);
+            ClassKit.surgicalCrit(level, attacker, target, 8f);
             level.playSound(null, target.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.4f, 1.8f);
         }
     }
@@ -496,7 +496,7 @@ public final class Weapons {
 
         public PrescriptionPad(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 30, "Nobody can read it. The pharmacist just guesses.",
-                    rightClick(30, "throw a prescription, 2 damage, Slowness II + Weakness I for 8s (players 3s). Teammates get Speed I for 5s"));
+                    rightClick(30, "throw a prescription, 7 damage, Slowness II + Weakness I for 8s (players 3s). Teammates get Speed I for 5s"));
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball rx =
@@ -516,7 +516,7 @@ public final class Weapons {
                 level.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1, target.getZ(), 8, 0.3, 0.5, 0.3, 0);
                 if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("📝 Dr. " + doctor.getPlainTextName() + " prescribed you a brisk walk.").withStyle(ChatFormatting.GREEN));
             } else if (ClassKit.mayHurt(doctor, target)) {
-                ClassKit.bonusDamage(level, doctor, target, 2f);
+                ClassKit.bonusDamage(level, doctor, target, 7f);
                 int ticks = target instanceof net.minecraft.world.entity.player.Player ? 60 : 160;   // 8s would lock a player down for a whole duel
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 0), doctor);
                 target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 1), doctor);
@@ -530,9 +530,9 @@ public final class Weapons {
     public static class PrescriptionPen extends MedicalWeapon {
         public PrescriptionPen(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 300, "Mightier than the scalpel. Stolen from a drug rep.",
-                    hit("+0.5 ♥ for you. From behind: +3 damage, and +1 ♥ instead"),
+                    hit("+0.5 ♥ for you. From behind: +4 damage, and +1 ♥ instead"),
                     melee(300, "sign a sick note, +4 ♥ and Speed I for 5s"),
-                    ranged(15, "throw the pen, 8 damage and +0.5 ♥ for you"),
+                    ranged(15, "throw the pen, 12 damage and +0.5 ♥ for you"),
                     SWITCH_STANCE);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -540,7 +540,7 @@ public final class Weapons {
             Vec3 toAttacker = attacker.position().subtract(target.position()).normalize();
             boolean behind = look.x * toAttacker.x + look.z * toAttacker.z < -0.3;
             if (behind) {
-                ClassKit.bonusDamage(level, attacker, target, 3f);
+                ClassKit.bonusDamage(level, attacker, target, 4f);
                 level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1, target.getZ(), 10, 0.3, 0.4, 0.3, 0.2);
             }
             attacker.heal(behind ? 2f : 1f);
@@ -550,7 +550,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, stack, 8f, 2.2f);
+                ClassKit.dart(level, p, stack, stack, 12f, 2.2f);
                 return true;
             }
             p.heal(8f);
@@ -567,11 +567,11 @@ public final class Weapons {
         public AmputationSaw(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 0, "Straight from 1860. So is the bedside manner.",
                     hit("Bleeding for 4s, stacks up to III. Disables shields for 5s"),
-                    precisionCut(8));
+                    precisionCut(10));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 80, 3);
-            ClassKit.surgicalCrit(level, attacker, target, 8f);
+            ClassKit.surgicalCrit(level, attacker, target, 10f);
             level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY() + 1, target.getZ(), 8, 0.3, 0.4, 0.3, 0.1);
         }
     }
@@ -581,7 +581,7 @@ public final class Weapons {
         public MriMagnet(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 30, "Any metal on you? We'll find out.",
                     hit("Slowness I for 1.5s"),
-                    rightClick(30, "beam through every enemy in a line (40 blocks), 15 damage, and pulls them to you"),
+                    rightClick(30, "beam through every enemy in a line (40 blocks), 21 damage, and pulls them to you"),
                     FLUOROSCOPY);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -589,7 +589,7 @@ public final class Weapons {
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            for (LivingEntity e : ClassKit.beam(level, p, 40, 15f, ParticleTypes.ELECTRIC_SPARK)) {
+            for (LivingEntity e : ClassKit.beam(level, p, 40, 21f, ParticleTypes.ELECTRIC_SPARK)) {
                 Vec3 pull = p.position().subtract(e.position());
                 e.setDeltaMovement(pull.normalize().scale(Math.min(1.4, pull.length() * 0.12)).add(0, 0.25, 0));
                 e.needsSync = true;
@@ -603,12 +603,12 @@ public final class Weapons {
     public static class XrayGun extends MedicalWeapon {
         public XrayGun(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 20, "It goes straight through people. That's the whole idea.",
-                    rightClick(20, "beam through every enemy in a line (32 blocks), 7 damage"),
+                    rightClick(20, "beam through every enemy in a line (32 blocks), 9 damage"),
                     FLUOROSCOPY);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            ClassKit.beam(level, p, 32, 7f, ParticleTypes.END_ROD);
+            ClassKit.beam(level, p, 32, 9f, ParticleTypes.END_ROD);
             return true;
         }
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return sneaking ? 0 : 20; }
@@ -643,15 +643,15 @@ public final class Weapons {
         public SkinStapler(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 40, "We'll close with staples. It's quicker.",
                     hit("Bleeding I for 3s"),
-                    precisionCut(3),
-                    rightClick(40, "fire 3 staples, 2 damage each"));
+                    precisionCut(4),
+                    rightClick(40, "fire 3 staples, 4 damage each"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 60, 1);
-            ClassKit.surgicalCrit(level, attacker, target, 3f);
+            ClassKit.surgicalCrit(level, attacker, target, 4f);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
-            for (int i = 0; i < 3; i++) ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.IRON_NUGGET), 2f, 2.0f);
+            for (int i = 0; i < 3; i++) ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.IRON_NUGGET), 4f, 2.0f);
             level.playSound(null, p.blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 0.8f, 2f);
             return true;
         }
@@ -662,12 +662,12 @@ public final class Weapons {
         public CauteryPen(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 300, "Smells like barbecue. Nobody mentions it.",
                     hit("Fire for 3s"),
-                    precisionCut(4),
+                    precisionCut(5),
                     rightClick(300, "+2 ♥ for you, stops your Bleeding and Infection"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             nl.hospimc.world.Exams.ignite(attacker, target, 3f);
-            ClassKit.surgicalCrit(level, attacker, target, 4f);
+            ClassKit.surgicalCrit(level, attacker, target, 5f);
             level.sendParticles(ParticleTypes.SMOKE, target.getX(), target.getY() + 1, target.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
@@ -705,7 +705,7 @@ public final class Weapons {
         public Endoscope(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 200, "Scopie van boven of van onder?",
                     hit("+1 ♥ for you"),
-                    rightClick(200, "pull the enemy you look at (10 blocks) to you, 4 damage, +2 ♥ for you"));
+                    rightClick(200, "pull the enemy you look at (10 blocks) to you, 5 damage, +2 ♥ for you"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.drain(level, attacker, target, 2f);
@@ -719,7 +719,7 @@ public final class Weapons {
             Vec3 pull = p.position().subtract(t.position());
             t.setDeltaMovement(pull.normalize().scale(Math.min(1.6, pull.length() * 0.18)).add(0, 0.3, 0));
             t.needsSync = true;
-            ClassKit.bonusDamage(level, p, t, 4f);
+            ClassKit.bonusDamage(level, p, t, 5f);
             ClassKit.drain(level, p, t, 4f);
             level.playSound(null, p.blockPosition(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 1f, 0.8f);
             return true;
@@ -736,7 +736,7 @@ public final class Weapons {
         public DialysisFilter(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", 400, "Three times a week, four hours. Bring a book.",
                     hit("+1 ♥ for you"),
-                    rightClick(400, "steal one buff from the enemy you look at (6 blocks) for 8s, 4 damage and +2 ♥ for you"));
+                    rightClick(400, "steal one buff from the enemy you look at (6 blocks) for 8s, 5 damage and +2 ♥ for you"));
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.drain(level, attacker, target, 2f);
@@ -756,7 +756,7 @@ public final class Weapons {
             } else {
                 p.sendOverlayMessage(Component.literal("Nothing useful in the filter. Just urea.").withStyle(ChatFormatting.GRAY));
             }
-            ClassKit.bonusDamage(level, p, t, 4f);
+            ClassKit.bonusDamage(level, p, t, 5f);
             ClassKit.drain(level, p, t, 4f);
             level.playSound(null, p.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 1f, 0.8f);
             return true;
@@ -825,7 +825,7 @@ public final class Weapons {
     public static class ContrastInjector extends MedicalWeapon {
         public ContrastInjector(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 15, "You'll feel warm, as if you wet yourself. That's normal.",
-                    rightClick(15, "shoot contrast, 5 damage, and the target glows for 5s"),
+                    rightClick(15, "shoot contrast, 8 damage, and the target glows for 5s"),
                     FLUOROSCOPY);
         }
         @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) {
@@ -833,7 +833,7 @@ public final class Weapons {
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.GLOW_INK_SAC), 5f, 2.0f);
+            ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.GLOW_INK_SAC), 8f, 2.0f);
             return true;
         }
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return sneaking ? 0 : 15; }
@@ -843,12 +843,12 @@ public final class Weapons {
     public static class UltrasoundProbe extends MedicalWeapon {
         public UltrasoundProbe(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 20, "Even koud gelletje.",
-                    rightClick(20, "hit every enemy in front of you (7 blocks), 5 damage + Slowness I for 2s"),
+                    rightClick(20, "hit every enemy in front of you (7 blocks), 7 damage + Slowness I for 2s"),
                     FLUOROSCOPY);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            float dmg = nl.hospimc.world.ArmorSets.radioloogSet(p) ? 6f : 5f;
+            float dmg = nl.hospimc.world.ArmorSets.radioloogSet(p) ? 8f : 7f;
             for (LivingEntity e : cone(level, p, 7)) {
                 ClassKit.bonusDamage(level, p, e, dmg);
                 e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), p);
@@ -864,12 +864,12 @@ public final class Weapons {
     public static class PacsMouse extends MedicalWeapon {
         public PacsMouse(Properties props) {
             super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", 30, "Scroll, scroll, scroll... click. Clinical correlation advised.",
-                    rightClick(30, "beam through every enemy in a line (48 blocks), 9 damage, and they glow for 5s"),
+                    rightClick(30, "beam through every enemy in a line (48 blocks), 12 damage, and they glow for 5s"),
                     FLUOROSCOPY);
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
-            for (LivingEntity e : ClassKit.beam(level, p, 48, 9f, ParticleTypes.ELECTRIC_SPARK))
+            for (LivingEntity e : ClassKit.beam(level, p, 48, 12f, ParticleTypes.ELECTRIC_SPARK))
                 e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), p);
             level.playSound(null, p.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 1f, 1.8f);
             return true;
@@ -884,7 +884,7 @@ public final class Weapons {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 300, "You don't want to know where it's been.",
                     hit("20% chance of Nausea for 3s"),
                     melee(300, "fever check, Fire for 3s to enemies within 4 blocks"),
-                    ranged(20, "throw it, 4 damage"),
+                    ranged(20, "throw it, 8 damage"),
                     SWITCH_STANCE);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -893,7 +893,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, stack, 4f, 1.8f);
+                ClassKit.dart(level, p, stack, stack, 8f, 1.8f);
                 return true;
             }
             for (LivingEntity e : enemiesNear(level, p, 4)) if (ClassKit.mayHurt(p, e)) nl.hospimc.world.Exams.ignite(p, e, 3f);
@@ -911,14 +911,14 @@ public final class Weapons {
         public CoffeeThermos(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", 400, "De koffie staat al klaar, dokter.",
                     melee(400, "+4 ♥ for you, stops Slowness, Weakness and Mining Fatigue"),
-                    ranged(20, "throw hot coffee, 5 damage + Fire for 2s"),
+                    ranged(20, "throw hot coffee, 8 damage + Fire for 2s"),
                     SWITCH_STANCE);
         }
         @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { nl.hospimc.world.Exams.ignite(shooter, target, 2f); }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                ClassKit.dart(level, p, stack, new ItemStack(nl.hospimc.registry.ModItems.COFFEE), 5f, 1.5f);
+                ClassKit.dart(level, p, stack, new ItemStack(nl.hospimc.registry.ModItems.COFFEE), 8f, 1.5f);
                 return true;
             }
             p.heal(8f);
