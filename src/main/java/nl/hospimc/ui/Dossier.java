@@ -842,11 +842,9 @@ public final class Dossier {
         UUID owner = s.hospital;
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No hospital yet"),
-                    t("From tier 5 (specialist or huisarts) you can open your own praktijk at a Reception Desk. Or get invited, at any tier."),
-                    t("Not founded"), GRAY, false, false, "", List.of(t("Tier 5: craft a Reception Desk, place it and right-click it."),
-                            t(Career.rank(p).tier >= nl.hospimc.Config.get().minTierToOpenPraktijk ? "✔ Your rank is high enough." : "✖ You are " + Career.rank(p).displayName + " (tier " + Career.rank(p).tier + ").",
-                                    Career.rank(p).tier >= nl.hospimc.Config.get().minTierToOpenPraktijk ? ChatFormatting.GREEN : ChatFormatting.RED),
-                            t("Any tier: let an owner invite you.", ChatFormatting.GRAY)));
+                    t("Open your own praktijk at a Reception Desk, or get invited to one. Any rank can do both."),
+                    t("Not founded"), GRAY, false, false, "", List.of(t("Your own: craft a Reception Desk, place it and right-click it."),
+                            t("Someone else's: let its owner invite you.", ChatFormatting.GRAY)));
             return new PanelData("hospital", hospitalTitle(null), t("You don't work anywhere yet. Unemployed doctor? Rare."),
                     t("Members of a hospital can see its upgrades here."), 1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
@@ -997,7 +995,7 @@ public final class Dossier {
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No colleagues"),
                     t("You don't work in a hospital yet, so nobody steals your coffee either."), t("Alone"), GRAY, false, false, "", List.of());
-            return new PanelData("members", hospitalTitle(null), t("No hospital, no colleagues."), t("Get invited by an owner (any tier), or open your own praktijk from tier 5 (specialist or huisarts)."),
+            return new PanelData("members", hospitalTitle(null), t("No hospital, no colleagues."), t("Get invited by an owner, or open your own praktijk at a Reception Desk. Any rank can."),
                     1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         net.minecraft.server.MinecraftServer server = p.level().getServer();
@@ -1109,7 +1107,7 @@ public final class Dossier {
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No kas"),
                     t("You don't work in a hospital yet. Your money is all yours, enjoy it."), t("Freelance"), GRAY, false, false, "", List.of());
-            return new PanelData("kas", hospitalTitle(null), t("No hospital, no kas."), t("Get invited by an owner (any tier), or open your own praktijk from tier 5 (specialist or huisarts)."),
+            return new PanelData("kas", hospitalTitle(null), t("No hospital, no kas."), t("Get invited by an owner, or open your own praktijk at a Reception Desk. Any rank can."),
                     1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         int wallet = nl.hospimc.career.Wallet.balance(p);
@@ -1136,7 +1134,7 @@ public final class Dossier {
         if (owner == null) {
             PanelData.Tile none = new PanelData.Tile(0, 0, stack(ModItems.RECEPTION_DESK), t("No house rules"),
                     t("You don't work in a hospital yet, so you make your own rules. Enjoy it."), t("Freelance"), GRAY, false, false, "", List.of());
-            return new PanelData("settings", hospitalTitle(null), t("No hospital, no settings."), t("Get invited by an owner (any tier), or open your own praktijk from tier 5 (specialist or huisarts)."),
+            return new PanelData("settings", hospitalTitle(null), t("No hospital, no settings."), t("Get invited by an owner, or open your own praktijk at a Reception Desk. Any rank can."),
                     1, 50, tabs(s), List.of(none), List.of(), List.of(), false);
         }
         String why = HospitalSettings.blocker(p, owner);

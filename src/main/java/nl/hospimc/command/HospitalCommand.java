@@ -90,7 +90,7 @@ public final class HospitalCommand {
     private static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         UUID h = Claims.hospitalOf(p);
-        if (h == null) return fail(c, "You don't work in a hospital. Ask an owner for an invite (any tier), or open your own praktijk at a Reception Desk from tier 5 (specialist or huisarts).");
+        if (h == null) return fail(c, "You don't work in a hospital. Ask an owner for an invite, or open your own praktijk at a Reception Desk.");
         List<UUID> all = Claims.everyone(h);
         c.getSource().sendSuccess(() -> Component.literal("🏥 " + Hospital.name(h)).withStyle(ChatFormatting.AQUA)
                 .append(Component.literal("  Hoofdgeneesheer: " + Claims.ownerName(h)).withStyle(ChatFormatting.GOLD)), false);
@@ -126,7 +126,7 @@ public final class HospitalCommand {
     /** Sends an invite with Accept/Decline buttons (the command and the Members tab). Tells p what went wrong if it can't. */
     public static boolean invite(ServerPlayer p, ServerPlayer target) {
         UUID h = Claims.hospitalOf(p);
-        if (h == null) return no(p, "You don't have a hospital yet. From tier 5 (specialist or huisarts), right-click a Reception Desk to open your praktijk.");
+        if (h == null) return no(p, "You don't have a hospital yet. Place a Reception Desk and right-click it to open your praktijk.");
         String why = Claims.managerBlocker(p, h, "invite people");
         if (why != null) return no(p, why);
         if (target == p) return no(p, "You already work here. Every day. Even weekends.");

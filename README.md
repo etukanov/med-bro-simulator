@@ -755,8 +755,8 @@ if they didn't die during the shift.
 
 ## Your hospital
 
-Opening your own praktijk is for **tier 5** doctors (specialist or huisarts; config `minTierToOpenPraktijk`).
-Every tier can work in a hospital after an invite (see Members below).
+Everyone can open their own praktijk, whatever their rank, or work in someone else's hospital after an invite (see
+Members below). Growing it is another story: the top hospital tiers and level III rooms still need high-ranked members.
 
 Craft a **Reception Desk**: 3 White Wool on top, Planks – Bandage – Planks in the middle, 3 Planks at
 the bottom. Place it and **right-click** it: *"Do you want to open your own praktijk?"* Say yes and the desk is
@@ -797,7 +797,7 @@ If you aren't allowed to do something, the game tells you which role you need.
 `/medbro hospital handover <player>` (also for offline members). After an "are you sure?" the colleague is the new
 Hoofdgeneesheer and the old owner stays on as Ziekenhuismanager. Tier, rooms, storage, archives and members all stay.
 If the owner is gone, an operator does it with `/medbro admin handover <owner> <new owner>`; the new owner may then also be
-someone who doesn't work in a hospital yet. The new owner can have any rank: tier 5 is only needed to *open* a praktijk.
+someone who doesn't work in a hospital yet. The new owner can have any rank.
 
 ### Bewakingsagenten (guards)
 
@@ -1462,7 +1462,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
 claim size, base protection, PvP on/off, night shift on/off, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
-villagers fall ill, day and night length, the tier needed to open a praktijk, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
+villagers fall ill, day and night length, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).
 

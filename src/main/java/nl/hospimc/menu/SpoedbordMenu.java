@@ -62,8 +62,8 @@ public class SpoedbordMenu extends ButtonMenu {
         UUID h = Claims.hospitalOf(viewer);
         if (h == null) {
             icons.setItem(4, icon(Items.BARRIER, Component.literal("No hospital").withStyle(ChatFormatting.RED),
-                    List.of(line("Calls go out from your hospital. Get invited to one (any tier),", ChatFormatting.GRAY),
-                            line("or open your own praktijk from tier 5 (specialist or huisarts).", ChatFormatting.GRAY)), false));
+                    List.of(line("Calls go out from your hospital. Get invited to one,", ChatFormatting.GRAY),
+                            line("or open your own praktijk at a Reception Desk.", ChatFormatting.GRAY)), false));
             return;
         }
         boolean er = Calls.hasSpoedarts(h);
