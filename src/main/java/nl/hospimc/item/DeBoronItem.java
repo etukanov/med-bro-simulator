@@ -31,16 +31,16 @@ import java.util.function.Consumer;
 public class DeBoronItem extends Item {
     public static final String TAG = "hospimc_boron";
     /** One big hit when a player throws it. */
-    public static final float DAMAGE = 12f;
+    public static final float DAMAGE = 18f;
     /** Call bosses throw one every 3 seconds, so theirs hit less hard and only the target. */
     public static final float BOSS_DAMAGE = 8f;
     /** Blocks around the target in which other enemies get the information overload too (not the damage). */
     public static final double OVERLOAD_RADIUS = 3;
-    /** 8s: about 1.5 damage per second, far below the Legendary class weapons, because you throw it on top of your own weapon. */
+    /** 8s: about 2.25 damage per second, far below the Legendary class weapons, because you throw it on top of your own weapon. */
     private static final int COOLDOWN = 160;
 
     private static final GearText TEXT = GearText.of("anyone", "Medical Physiology, 1,300 pages. Nobody returns it to the library.",
-            GearText.rightClick(COOLDOWN, "throw it, 12 damage. Enemies within 3 blocks get Nausea for 5s, Slowness II for 2s and Weakness I for 3s"),
+            GearText.rightClick(COOLDOWN, "throw it, 18 damage. Enemies within 3 blocks get Nausea for 5s, Slowness II for 2s and Weakness I for 3s"),
             "Never used up: you know it by heart by now");
 
     public DeBoronItem(Properties props) {

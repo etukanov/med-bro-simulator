@@ -171,7 +171,7 @@ bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 | DECT | ANIOS | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 4 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 12 damage + information overload, see below) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage + information overload, see below) and the
 **Hospital Badge** (shuriken, 5 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
@@ -643,7 +643,7 @@ It always warns first with a pose, a line of text and particles where it will la
 |---|---|---|---|
 | The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4.5 |
 | Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 5 |
-| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 11.5 |
+| The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 10 |
 | The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 10.5 |
 | Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 13 each |
 | Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 11.5 |
@@ -1244,7 +1244,7 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 * the best structure chests (1%), Legendary supply crates (2%) and Rare ones (0.5%);
 * hostile mobs killed by a player (1 in 2000).
 
-You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 12 damage to
+You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 18 damage to
 the enemy you hit, and "information overload" (nausea 5s, Slowness II 2s, Weakness 3s) for every enemy within 3 blocks of
 them, 8s cooldown. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
 can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
