@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.registry.ModBlocks;
 import net.minecraft.core.Direction;
@@ -83,6 +84,9 @@ public class IvPoleBlock extends Block implements EntityBlock {
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
+
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state) { return Shapes.empty(); }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
