@@ -75,11 +75,12 @@ public class RoomBlock extends FurnitureBlock implements EntityBlock {
     private static void tick(Level level, BlockPos pos, BlockState state, Entity be) {
         if (++be.ticks % 100 != 1 || !(state.getBlock() instanceof RoomBlock rb)) return;
         UUID owner = Claims.ownerAt(level, pos);
-        if (be.owner != null && !be.owner.equals(owner)) Rooms.setActive(be.owner, rb.room, false);
+        if (be.owner != null && !be.owner.equals(owner)) Rooms.blockStopped(level, pos, be.owner, rb.room, "");
         be.owner = owner;
         if (owner != null && Rooms.has(owner, rb.room)) {
             String missing = missing(level, pos, rb.room);
-            Rooms.setActive(owner, rb.room, missing.isEmpty(), missing);
+            if (missing.isEmpty()) Rooms.blockWorks(level, pos, owner, rb.room);
+            else Rooms.blockStopped(level, pos, owner, rb.room, missing);
         }
         if (level instanceof ServerLevel sl) nl.hospimc.world.Doctors.atRoom(sl, pos, rb.room, owner);
     }
@@ -114,7 +115,7 @@ public class RoomBlock extends FurnitureBlock implements EntityBlock {
 
         @Override
         public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-            if (owner != null && state.getBlock() instanceof RoomBlock rb) Rooms.setActive(owner, rb.room, false);
+            if (owner != null && state.getBlock() instanceof RoomBlock rb) Rooms.blockStopped(level, pos, owner, rb.room, "");
             if (level instanceof ServerLevel sl) nl.hospimc.world.Doctors.removeAt(sl, pos);
             super.preRemoveSideEffects(pos, state);
         }

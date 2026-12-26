@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
@@ -16,6 +17,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import nl.hospimc.HospiMC;
 import nl.hospimc.block.DeskBlockEntity;
@@ -178,8 +180,7 @@ public final class Rooms {
                         new Need("redstone lamp", 1, s -> s.is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP)));
                 case LECTURE_HALL -> List.of(new Need("stairs (seats)", 8, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
                         new Need("lectern", 1, s -> s.is(net.minecraft.world.level.block.Blocks.LECTERN)));
-                case HELIPAD -> List.of(new Need("smooth stone slab", 8, s -> s.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)),
-                        new Need("lightning rod", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock));
+                case HELIPAD -> List.of(new Need("smooth stone slab", 8, s -> s.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)));
                 case PATHOLOGY -> List.of(new Need("bone block (specimen collection)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BONE_BLOCK)),
                         new Need("soul lantern (it's a morgue)", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN)));
                 case PAAZ -> List.of(new Need("bookshelf (all Freud)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BOOKSHELF)),
@@ -211,6 +212,14 @@ public final class Rooms {
     /** Upgrades whose room block is placed in the base with everything it needs nearby. */
     public static final AttachmentType<Map<UUID, List<String>>> ACTIVE = AttachmentRegistry.create(
             HospiMC.id("rooms_active"), b -> b.persistent(CODEC).initializer(Map::of));
+
+    /**
+     * Which room block keeps each active room running. A hospital can place the same room block twice, and without this
+     * a complete one and an incomplete one would keep switching the room on and off (with a chat message every time).
+     */
+    private static final Codec<Map<UUID, Map<String, GlobalPos>>> KEEPER_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.unboundedMap(Codec.STRING, GlobalPos.CODEC));
+    public static final AttachmentType<Map<UUID, Map<String, GlobalPos>>> KEEPERS = AttachmentRegistry.create(
+            HospiMC.id("room_keepers"), b -> b.persistent(KEEPER_CODEC).initializer(Map::of));
 
     /** Room levels (I-III) per hospital: room id → level. A built room without an entry is level I. */
     private static final Codec<Map<UUID, Map<String, Integer>>> LEVEL_CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.unboundedMap(Codec.STRING, Codec.INT));
@@ -276,9 +285,43 @@ public final class Rooms {
         return switch (level) { case 1 -> "I"; case 2 -> "II"; case 3 -> "III"; default -> "-"; };
     }
 
-    public static void setActive(UUID owner, Room room, boolean on) { setActive(owner, room, on, ""); }
+    /** The room block at pos has everything it needs: the room works. */
+    public static void blockWorks(Level level, BlockPos pos, UUID owner, Room room) {
+        if (server == null || owner == null) return;
+        if (!active(owner, room) || !keptElsewhere(null, owner, room)) setKeeper(owner, room, GlobalPos.of(level.dimension(), pos));
+        setActive(owner, room, true, "");
+    }
 
-    /** missing: what a room that stops working still needs nearby ("1× Archiefkast"), or "" if that isn't the reason. */
+    /**
+     * The room block at pos is broken, moved or incomplete. The room only stops if no other room block keeps it running.
+     * missing: what it still needs nearby ("1× Archiefkast"), or "" if that isn't the reason.
+     */
+    public static void blockStopped(Level level, BlockPos pos, UUID owner, Room room, String missing) {
+        if (server == null || owner == null || keptElsewhere(GlobalPos.of(level.dimension(), pos), owner, room)) return;
+        setKeeper(owner, room, null);
+        setActive(owner, room, false, missing);
+    }
+
+    /** Another room block than the one at self keeps this room running, and it still stands inside the hospital. */
+    private static boolean keptElsewhere(GlobalPos self, UUID owner, Room room) {
+        GlobalPos k = server.overworld().getAttachedOrElse(KEEPERS, Map.of()).getOrDefault(owner, Map.of()).get(room.id());
+        if (k == null || k.equals(self)) return false;
+        ServerLevel l = server.getLevel(k.dimension());
+        if (l == null || !owner.equals(Claims.ownerAt(l, k.pos()))) return false;
+        return !l.isLoaded(k.pos()) || l.getBlockState(k.pos()).getBlock() == room.block();
+    }
+
+    private static void setKeeper(UUID owner, Room room, GlobalPos at) {
+        Map<UUID, Map<String, GlobalPos>> all = new HashMap<>(server.overworld().getAttachedOrElse(KEEPERS, Map.of()));
+        Map<String, GlobalPos> m = new HashMap<>(all.getOrDefault(owner, Map.of()));
+        if (java.util.Objects.equals(m.get(room.id()), at)) return;
+        if (at == null) m.remove(room.id());
+        else m.put(room.id(), at);
+        all.put(owner, Map.copyOf(m));
+        server.overworld().setAttached(KEEPERS, Map.copyOf(all));
+    }
+
+    /** Switches the room on or off and tells the members. Room blocks go through blockWorks and blockStopped. */
     public static void setActive(UUID owner, Room room, boolean on, String missing) {
         if (server == null || owner == null) return;
         Map<UUID, List<String>> m = new HashMap<>(server.overworld().getAttachedOrElse(ACTIVE, Map.of()));
@@ -306,6 +349,7 @@ public final class Rooms {
     static void forget(UUID owner) {
         drop(DATA, owner);
         drop(ACTIVE, owner);
+        drop(KEEPERS, owner);
         drop(LEVELS, owner);
         drop(HOSPITAL_XP, owner);
     }
