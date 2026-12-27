@@ -171,11 +171,13 @@ public final class Calls {
         PRIVEKLINIEK("Privékliniek", "Woodland mansion", net.minecraft.world.level.levelgen.structure.BuiltinStructures.WOODLAND_MANSION, Level.OVERWORLD,
                 "Rich patients, rich invoices. Triple ereloonsupplement energy.", 100,
                 () -> List.of(EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.WITCH, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 1180, 16.5, 16, () -> Items.EMERALD, 1)),
+                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 1180, 16.5, 16, () -> Items.EMERALD, 1)
+                        .carrying(() -> Items.DIAMOND, 2, 4)),
         BRANDWONDENCENTRUM("Brandwondencentrum", "Nether fortress", net.minecraft.world.level.levelgen.structure.BuiltinStructures.FORTRESS, Level.NETHER,
                 "The burns unit. Everything is on fire, including the paperwork.", 60,
                 () -> List.of(EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.MAGMA_CUBE, EntityTypes.PIGLIN_BRUTE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 1320, 17.5, 16, () -> Items.BLAZE_ROD, 1)),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 1320, 17.5, 16, () -> Items.BLAZE_ROD, 1)
+                        .carrying(() -> Items.NETHERITE_SCRAP, 1, 1)),
         PSYCHIATRIE("Psychiatrie", "Ancient city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY, Level.OVERWORLD,
                 "The closed ward. Keep your voice down, or the head nurse comes.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER),
@@ -187,7 +189,8 @@ public final class Calls {
         FARMALOBBY("Farmalobby", "Pillager outpost", net.minecraft.world.level.levelgen.structure.BuiltinStructures.PILLAGER_OUTPOST, Level.OVERWORLD,
                 "Pharma reps with free pens, free lunches and a crossbow.", 60,
                 () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
-                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 1180, 18.5, 14, null, 0)),
+                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 1180, 18.5, 14, null, 0)
+                        .carrying(() -> Items.EMERALD, 6, 10)),
         PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
                 "The ultimate call. Comfort care for the end of the world.", 150,
                 () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
@@ -222,9 +225,24 @@ public final class Calls {
         }
     }
 
-    /** A call's mini-boss. power: 0 = none, 1 = summons interns at half health, 2 = throws de Boron, 3 = both. */
+    /** Vanilla valuables a boss always leaves behind, on top of the call's own loot. */
+    public record Valuables(Supplier<Item> item, int min, int max) {}
+
+    /**
+     * A call's mini-boss. power: 0 = none, 1 = summons interns at half health, 2 = throws de Boron, 3 = both.
+     * valuables: only for the bosses who would really have money lying around, null for everybody else.
+     */
     public record Boss(Supplier<EntityType<? extends Mob>> type, String name, String quote, double hp, double damage, double armor,
-                       Supplier<Item> held, int power) {}
+                       Supplier<Item> held, int power, Valuables valuables) {
+        public Boss(Supplier<EntityType<? extends Mob>> type, String name, String quote, double hp, double damage, double armor,
+                    Supplier<Item> held, int power) {
+            this(type, name, quote, hp, damage, armor, held, power, null);
+        }
+
+        Boss carrying(Supplier<Item> item, int min, int max) {
+            return new Boss(type, name, quote, hp, damage, armor, held, power, new Valuables(item, min, max));
+        }
+    }
 
     private static final Map<Triage, List<Boss>> BOSSES = Map.of(
             Triage.GROEN, List.of(
@@ -232,12 +250,15 @@ public final class Calls {
                     new Boss(() -> EntityTypes.HUSK, "Drunk Student at the ER", "\"I'm fine. I'm FINE. Who are you?\"", 80, 3.5, 0, () -> Items.GLASS_BOTTLE, 0)),
             Triage.GEEL, List.of(
                     new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 120, 7, 6, () -> Items.WRITABLE_BOOK, 1),
-                    new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 155, 7, 6, () -> Items.SHIELD, 1)),
+                    new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 155, 7, 6, () -> Items.SHIELD, 1)
+                            .carrying(() -> Items.GOLD_INGOT, 3, 5)),
             Triage.ORANJE, List.of(
                     new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 280, 10.5, 10, () -> ModItems.PILL_STRIP, 1),
-                    new Boss(() -> EntityTypes.PILLAGER, "Big Pharma Rep", "\"Have you heard about our new statin? Free pens!\"", 260, 10.5, 10, () -> Items.CROSSBOW, 1)),
+                    new Boss(() -> EntityTypes.PILLAGER, "Big Pharma Rep", "\"Have you heard about our new statin? Free pens!\"", 260, 10.5, 10, () -> Items.CROSSBOW, 1)
+                            .carrying(() -> Items.EMERALD, 3, 5)),
             Triage.ROOD, List.of(
-                    new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 455, 14, 14, () -> Items.TOTEM_OF_UNDYING, 1),
+                    new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 455, 14, 14, () -> Items.TOTEM_OF_UNDYING, 1)
+                            .carrying(() -> Items.DIAMOND, 1, 2),
                     new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boulpaep", "\"Chapter 37. Page 1,104. Know it by heart.\"", 490, 14, 14, () -> ModItems.DE_BORON, 3)));
 
     /** Takes over from the call's own boss during Exam Week, just as tough (Professor Boulpaep stays: also a book thrower). */
@@ -782,6 +803,8 @@ public final class Calls {
         if (t.ordinal() >= Triage.ORANJE.ordinal() && t != Triage.ZWART && r.nextFloat() < 0.35f) pop(level, boss, ModItems.TRAINING_POSITION, 1);
         if (t == Triage.ROOD && r.nextFloat() < 0.20f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
         if (a.bossSpec().power >= 2 && r.nextFloat() < boronChance(t)) pop(level, boss, ModItems.DE_BORON, 1);
+        Valuables v = a.bossSpec().valuables;
+        if (v != null) pop(level, boss, v.item.get(), v.min + r.nextInt(v.max - v.min + 1));
         // Trinkets and backpacks: the boss always has something in its pockets on the harder calls.
         float[] trinketChance = {0.5f, 0.7f, 0.9f, 1f, 1f};
         if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
