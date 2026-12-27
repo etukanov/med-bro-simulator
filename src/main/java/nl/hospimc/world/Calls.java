@@ -172,65 +172,52 @@ public final class Calls {
     }
 
     /**
-     * Structure calls ("dungeons"): endgame calls into a real structure, each with its own patients, mini-boss and theme.
-     * Always Code Zwart. They need Emergency Department level III and a huisarts/specialist on the team.
+     * Structure calls ("dungeons"): endgame calls into one of our own buildings, each with its own steps ({@link Site}), patients, mini-boss and theme.
+     * Always Code Zwart. They need Emergency Department level III and a huisarts/specialist on the team. Without the call the building is locked ({@link SiteLock}).
      */
     public enum Dungeon {
-        PRIVEKLINIEK("Privékliniek", "Woodland mansion", net.minecraft.world.level.levelgen.structure.BuiltinStructures.WOODLAND_MANSION, Level.OVERWORLD,
-                "Rich patients, rich invoices. Triple ereloonsupplement energy.", 100,
-                () -> List.of(EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.WITCH, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 1180, 16.5, 16, () -> Items.EMERALD, 1)
-                        .carrying(() -> Items.DIAMOND, 3, 4).carrying(() -> Items.GOLD_INGOT, 6, 10).carrying(() -> Items.GOLDEN_APPLE, 1, 2)),
-        BRANDWONDENCENTRUM("Brandwondencentrum", "Nether fortress", net.minecraft.world.level.levelgen.structure.BuiltinStructures.FORTRESS, Level.NETHER,
-                "The burns unit. Everything is on fire, including the paperwork.", 60,
-                () -> List.of(EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.MAGMA_CUBE, EntityTypes.PIGLIN_BRUTE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 1320, 17.5, 16, () -> Items.BLAZE_ROD, 1)
-                        .carrying(() -> Items.NETHERITE_SCRAP, 1, 1).carrying(() -> Items.GOLD_INGOT, 4, 6).carrying(() -> Items.BLAZE_ROD, 3, 5)),
-        PSYCHIATRIE("Psychiatrie", "Ancient city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY, Level.OVERWORLD,
-                "The closed ward. Keep your voice down, or the head nurse comes.", 80,
-                () -> List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER),
-                new Boss(() -> EntityTypes.WARDEN, "The Head Nurse of the Closed Ward", "\"SHHHHH. Visiting hours are OVER.\"", 1580, 33, 10, null, 0)),
-        HYPERBARE_GENEESKUNDE("Hyperbare geneeskunde", "Ocean monument", net.minecraft.world.level.levelgen.structure.BuiltinStructures.OCEAN_MONUMENT, Level.OVERWORLD,
-                "Diving medicine. Bring water breathing and a sense of humour.", 70,
-                () -> List.of(EntityTypes.DROWNED, EntityTypes.DROWNED, EntityTypes.GUARDIAN),
-                new Boss(() -> EntityTypes.ELDER_GUARDIAN, "The Decompression Chamber", "\"Ascend slowly. Or don't. I'm not your mother.\"", 1180, 14, 14, null, 0)),
-        FARMALOBBY("Farmalobby", "Pillager outpost", net.minecraft.world.level.levelgen.structure.BuiltinStructures.PILLAGER_OUTPOST, Level.OVERWORLD,
-                "Pharma reps with free pens, free lunches and a crossbow.", 60,
-                () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
-                new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 1180, 18.5, 14, null, 0)
-                        .carrying(() -> Items.GOLDEN_APPLE, 2, 3).carrying(() -> Items.EXPERIENCE_BOTTLE, 8, 12).carrying(() -> Items.DIAMOND, 1, 2)),
-        PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
-                "The ultimate call. Comfort care for the end of the world.", 150,
-                () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "Skelet van de anatomieles", "\"Who pulled my arm off THIS time?\"", 1850, 18.5, 18, () -> Items.BONE, 3)),
-        /** The only one with steps to follow, see {@link Bouwwerf}. */
-        LONGZIEKTEN("Longziekten", "Jessa Ziekenhuis bouwwerf", nl.hospimc.worldgen.BouwwerfStructure.KEY, Level.OVERWORLD,
-                "The lung department, on a building site that was nearly finished in 1953. Take a number.", 80,
+        LONGZIEKTEN("Longziekten", Site.Kind.BOUWWERF, "The lung department, on a building site that was nearly finished in 1953. Take a number.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.HUSK, "Number 743", "\"Number 743! That's ME! Do you know how long I've been sitting here?\"", 1580, 18.5, 14, () -> Items.PAPER, 0));
+                new Boss(() -> EntityTypes.HUSK, "Number 743", "\"Number 743! That's ME! Do you know how long I've been sitting here?\"", 1580, 18.5, 14, () -> Items.PAPER, 0)),
+        INFECTIEZIEKTEN("Infectieziekten", Site.Kind.FERRY, "The Oostende-Dover ferry, in quarantine since the seafood buffet. Wash your hands.", 80,
+                () -> List.of(EntityTypes.ZOMBIE, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.HUSK, EntityTypes.SKELETON, EntityTypes.VINDICATOR),
+                new Boss(() -> EntityTypes.VINDICATOR, "The Ship's Cook", "\"Nobody ever got sick from MY mussels.\"", 1580, 18.5, 14, () -> Items.IRON_SHOVEL, 0)
+                        .carrying(() -> Items.GOLDEN_CARROT, 8, 12).carrying(() -> Items.GOLDEN_APPLE, 2, 3).carrying(() -> Items.DIAMOND, 1, 2)),
+        VERZEKERINGSGENEESKUNDE("Verzekeringsgeneeskunde", Site.Kind.MUTUALITEIT, "The head office of the health insurance. Of course it's down there. Bring your papers.", 100,
+                () -> List.of(EntityTypes.WITHER_SKELETON, EntityTypes.SKELETON, EntityTypes.HUSK, EntityTypes.PIGLIN_BRUTE),
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Clerk of Loket 4", "\"I'm on my break.\"", 1580, 18.5, 16, () -> Items.PAPER, 0)
+                        .carrying(() -> Items.NETHERITE_SCRAP, 1, 1).carrying(() -> Items.GOLD_INGOT, 4, 8).carrying(() -> Items.EXPERIENCE_BOTTLE, 8, 12)),
+        GERIATRIE("Geriatrie", Site.Kind.PARKING, "Three visitors went looking for their car in the hospital car park. In 2009.", 80,
+                () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.SKELETON, EntityTypes.CAVE_SPIDER),
+                new Boss(() -> EntityTypes.HUSK, "The Barrier", "\"PLEASE. INSERT. TICKET.\"", 1580, 18.5, 18, null, 0)
+                        .carrying(() -> Items.GOLD_INGOT, 5, 8).carrying(() -> Items.IRON_INGOT, 8, 12).carrying(() -> Items.DIAMOND, 2, 3));
 
         public final String displayName, where, description;
         public final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure;
         public final net.minecraft.resources.ResourceKey<Level> dimension;
         public final int rewardPct;
+        final Site.Kind kind;
         final Supplier<List<EntityType<? extends Mob>>> pool;
         public final Boss boss;
 
-        Dungeon(String displayName, String where, net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure,
-                net.minecraft.resources.ResourceKey<Level> dimension, String description, int rewardPct, Supplier<List<EntityType<? extends Mob>>> pool, Boss boss) {
+        Dungeon(String displayName, Site.Kind kind, String description, int rewardPct, Supplier<List<EntityType<? extends Mob>>> pool, Boss boss) {
             this.displayName = displayName;
-            this.where = where;
-            this.structure = structure;
-            this.dimension = dimension;
+            this.where = kind.displayName;
+            this.structure = kind.structure;
+            this.dimension = kind.dimension;
+            this.kind = kind;
             this.description = description;
             this.rewardPct = rewardPct;
             this.pool = pool;
             this.boss = boss;
         }
 
-        public String dimensionName() {
-            return dimension == Level.NETHER ? "the Nether" : dimension == Level.END ? "the End" : "the overworld";
+        static Dungeon of(Site.Kind kind) {
+            for (Dungeon d : values()) if (d.kind == kind) return d;
+            throw new IllegalArgumentException(kind.name());
         }
+
+        public String dimensionName() { return dimension == Level.NETHER ? "the Nether" : "the overworld"; }
     }
 
     /** Vanilla valuables a boss always leaves behind, on top of the call's own loot. */
@@ -295,7 +282,7 @@ public final class Calls {
     public enum Stage { TRAVEL, FIGHT, BOSS, EXTRACT }
 
     /** A running call. One per hospital. */
-    private static final class Active {
+    private static final class Active implements Site.Raid {
         final UUID hospital;
         final Offer offer;
         final BlockPos zone;
@@ -316,8 +303,8 @@ public final class Calls {
         ServerBossEvent bossBar;
         /** Only on the Christmas call, until he's out. */
         Chimney chimney;
-        /** The building of a Longziekten call; null for every other call. */
-        Bouwwerf site;
+        /** The building of a Code Zwart call; null for every other call. */
+        Site site;
 
         Active(UUID hospital, Offer offer, BlockPos zone, net.minecraft.resources.ResourceKey<Level> dim) {
             this.hospital = hospital;
@@ -330,7 +317,8 @@ public final class Calls {
 
         int timeLimit() { return offer.dungeon == null ? FIGHT_TIME_LIMIT : FIGHT_TIME_LIMIT * 3 / 2; }
 
-        int killsNeeded() {
+        @Override
+        public int killsNeeded() {
             int solo = offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? offer.triage.kills * 3 / 2 : offer.triage.kills;
             return Math.round(solo * (100 + EXTRA_PATIENTS_PCT * (teamSize() - 1)) / 100f);
         }
@@ -347,6 +335,53 @@ public final class Calls {
             if (offer.dungeon != null) return offer.dungeon.boss;
             return offer.actualBoss();
         }
+
+        // ── what the building may ask of its call ──
+
+        @Override
+        public List<ServerPlayer> team() { return partyOnline(this); }
+
+        @Override
+        public int kills() { return kills; }
+
+        @Override
+        public void waves(List<ServerPlayer> inZone) { Calls.waves(site.level, this, inZone); }
+
+        @Override
+        public void patient(ServerPlayer target, BlockPos at) { Calls.patient(site.level, this, target, at); }
+
+        @Override
+        public void ambush(ServerPlayer p, int count) {
+            for (int i = 0; i < count; i++) {
+                BlockPos at = site.inside(p.blockPosition(), 3, 9);
+                if (at != null) patient(p, at);
+            }
+        }
+
+        @Override
+        public void next(Site.Step step, String line) {
+            site.step = step;
+            say(line, ChatFormatting.AQUA);
+            for (ServerPlayer p : team()) title(p, Component.empty(), Component.literal(site.objective()).withStyle(ChatFormatting.YELLOW));
+        }
+
+        @Override
+        public void boss(ServerPlayer near) { spawnBoss(site.level, this, near); }
+
+        @Override
+        public void friend(EntityType<? extends Mob> type, String name, BlockPos at, double health, Item held, Mob boss) {
+            Mob m = Spawning.spawn(site.level, type, at, name, health * offer.triage.hpMult, TAG);
+            if (m == null) return;
+            if (m instanceof Zombie z) z.setBaby(false);
+            if (held != null) m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(held));
+            scale(m, Attributes.ATTACK_DAMAGE, offer.triage.dmgMult);
+            m.addTag(OF_TAG + hospital);
+            m.setPersistenceRequired();
+            if (boss.getTarget() != null) m.setTarget(boss.getTarget());
+        }
+
+        @Override
+        public void say(String line, ChatFormatting color) { Calls.say(team(), line, color); }
     }
 
     private static final Map<UUID, List<Offer>> OFFERS = new HashMap<>();
@@ -548,6 +583,12 @@ public final class Calls {
     public record MapCall(UUID hospital, String label, BlockPos zone, net.minecraft.resources.ResourceKey<Level> dim, int radius,
                           int color, Stage stage, Set<UUID> party) {}
 
+    /** Where the helicopter can land on the building of this hospital's call, or null. */
+    static BlockPos landing(UUID hospital) {
+        Active a = CALLS.get(hospital);
+        return a == null || a.site == null ? null : a.site.landing();
+    }
+
     /** Every running call, for the minimap. */
     public static List<MapCall> mapCalls() {
         return CALLS.values().stream().map(Calls::toMap).toList();
@@ -618,7 +659,7 @@ public final class Calls {
             return false;
         }
         Active a = new Active(h, o, zone, o.dungeon == null ? Level.OVERWORLD : o.dungeon.dimension);
-        if (o.dungeon == Dungeon.LONGZIEKTEN) a.site = Bouwwerf.around(level, zone);
+        if (o.dungeon != null) a.site = Site.around(server.getLevel(o.dungeon.dimension), zone);
         a.party.add(p.getUUID());
         for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
         CALLS.put(h, a);
@@ -628,7 +669,7 @@ public final class Calls {
         for (ServerPlayer m : partyOnline(a)) {
             m.sendSystemMessage(Component.literal("━━━ " + o.title() + " ━━━").withStyle(o.triage.color, ChatFormatting.BOLD));
             m.sendSystemMessage(Component.literal("📟 " + o.twist() + ": " + (o.dungeon == null ? o.modifier.description : o.dungeon.description)).withStyle(ChatFormatting.GRAY));
-            m.sendSystemMessage(Component.literal("📍 Address: X " + zone.getX() + ", Z " + zone.getZ()
+            m.sendSystemMessage(Component.literal("📍 Address: X " + zone.getX() + (a.dim == Level.NETHER ? ", Y " + zone.getY() : "") + ", Z " + zone.getZ()
                     + (a.dim == Level.OVERWORLD ? " (" + distanceText(m, zone) + "). Follow the smoke." : " in " + o.dungeon.dimensionName() + ". Follow the smoke once you're there."))
                     .withStyle(ChatFormatting.AQUA));
             m.sendSystemMessage(Component.literal("Everything you earn out there is loot that only counts at home. Die, and it's on the floor for whoever finds it.")
@@ -661,10 +702,9 @@ public final class Calls {
         return false;
     }
 
-    /** Where the search for a structure starts (Nether: your hospital / 8; End: the main island). */
+    /** Where the search for a structure starts (Nether: your hospital / 8). */
     private static BlockPos searchStart(BlockPos core, Dungeon d) {
-        return d.dimension == Level.NETHER ? new BlockPos(core.getX() / 8, 64, core.getZ() / 8)
-                : d.dimension == Level.END ? new BlockPos(0, 64, 0) : core;
+        return d.dimension == Level.NETHER ? new BlockPos(core.getX() / 8, 64, core.getZ() / 8) : core;
     }
 
     private static BlockPos nearestStructure(BlockPos core, Dungeon d) {
@@ -696,15 +736,9 @@ public final class Calls {
             }
         }
         if (found == null) return null;
-        // Structure starts are given at y 0: use the surface for the smoke (ancient cities: deep down, so take the player's floor later).
-        if (d == Dungeon.PSYCHIATRIE) return new BlockPos(found.getX(), -40, found.getZ());
-        if (d.dimension == Level.NETHER) return new BlockPos(found.getX(), 70, found.getZ());
-        if (d == Dungeon.LONGZIEKTEN) {   // the call is about the whole building, so aim for the middle
-            Bouwwerf site = Bouwwerf.startingAt(level, found);
-            if (site != null) found = site.centre();
-        }
-        level.getChunk(found.getX() >> 4, found.getZ() >> 4);
-        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, found);
+        // The call is about the whole building, so aim for the middle of it.
+        Site site = Site.startingAt(level, found, d.kind);
+        return site == null ? null : site.zone();
     }
 
     private static BlockPos pickZone(ServerLevel level, BlockPos core, Offer o) {
@@ -883,6 +917,10 @@ public final class Calls {
         }
 
         a.stage = Stage.EXTRACT;
+        if (a.site != null) {
+            a.site.open();
+            if (SiteLock.unlock(a.site, a.hospital)) a.say("🔓 " + a.site.kind.displayName + " is open to your hospital from now on. This one, that is.", ChatFormatting.GREEN);
+        }
         // Lawyers on Site: they are there before the ride home is.
         a.nextChaser = server.overworld().getGameTime() + 20 * (a.offer.modifier == Modifier.LAWYERS_ON_SITE ? 3 : 25);
         for (ServerPlayer m : partyOnline(a)) {
@@ -953,8 +991,7 @@ public final class Calls {
 
         // Smoke signal over the address, so you can find it.
         if (a.stage != Stage.EXTRACT && level.isLoaded(a.zone)) {
-            if (a.dim != Level.OVERWORLD || a.offer.dungeon != Dungeon.PSYCHIATRIE)
-                level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, a.zone.getX() + 0.5, a.zone.getY() + 1, a.zone.getZ() + 0.5, 4, 0.3, 2, 0.3, 0.02);
+            level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, a.zone.getX() + 0.5, a.zone.getY() + 1, a.zone.getZ() + 0.5, 4, 0.3, 2, 0.3, 0.02);
         }
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
@@ -979,15 +1016,16 @@ public final class Calls {
                     a.stage = Stage.FIGHT;
                     a.fightStart = now;
                     if (a.site != null) {
+                        a.site.rebuild();
                         a.site.reset();
-                        say(online, "🚨 You've arrived. The stairs are fenced off: nobody goes up or down without a number. Take one at the ticket machine: through the front door, then right.", ChatFormatting.RED);
+                        say(online, "🚨 You've arrived. " + a.site.arrival(), ChatFormatting.RED);
                     } else for (ServerPlayer p : online) p.sendSystemMessage(Component.literal("🚨 You've arrived. Treat " + a.killsNeeded() + " patients!").withStyle(ChatFormatting.RED));
                 }
             }
             case FIGHT -> {
                 zoneEffects(a, inZone);
                 if (!inZone.isEmpty()) {   // the mini-boss waits for somebody to come back too
-                    if (a.site != null) tickSite(level, a, inZone, now);
+                    if (a.site != null) a.site.tick(a, inZone, now);
                     else if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.getFirst());
                     else waves(level, a, inZone);
                 }
@@ -1020,8 +1058,6 @@ public final class Calls {
 
     private static void zoneEffects(Active a, List<ServerPlayer> inZone) {
         for (ServerPlayer p : inZone) {
-            if (a.offer.dungeon == Dungeon.PSYCHIATRIE) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false));
-            if (a.offer.dungeon == Dungeon.BRANDWONDENCENTRUM && p.getRandom().nextFloat() < 0.15f && !p.hasEffect(MobEffects.FIRE_RESISTANCE)) p.igniteForSeconds(3);
             switch (a.offer.modifier) {
                 case STRIKE_DAY -> p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0, true, true));
                 case POWER_OUTAGE -> p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false));
@@ -1052,8 +1088,7 @@ public final class Calls {
         int n = Math.min(cap - alive, a.offer.triage.waveSize + (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 2 : 0));
         for (int i = 0; i < n; i++) {
             ServerPlayer target = inZone.get(r.nextInt(inZone.size()));
-            BlockPos pos = a.site != null && a.site.step == Bouwwerf.Step.WARD ? a.site.wardBed(target.blockPosition(), r)
-                    : a.offer.dungeon == null ? Spawning.surfaceNear(level, target.blockPosition(), 10, 20) : spotNear(level, target.blockPosition(), 8, 16);
+            BlockPos pos = a.site != null ? a.site.patientSpot(target, r) : Spawning.surfaceNear(level, target.blockPosition(), 10, 20);
             if (pos != null) patient(level, a, target, pos);
         }
         if (n > 0) for (ServerPlayer p : inZone) p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 1.8f);
@@ -1084,105 +1119,36 @@ public final class Calls {
         xray(mob, a);
     }
 
-    // ── the Jessa Ziekenhuis bouwwerf: steps instead of just waves ──
-
-    private static final int GUARDS = 5;
+    // ── our own buildings: steps instead of just waves ──
 
     private static void say(List<ServerPlayer> to, String line, ChatFormatting color) {
         for (ServerPlayer p : to) p.sendSystemMessage(Component.literal(line).withStyle(color));
     }
 
-    private static void nextStep(Active a, Bouwwerf.Step step, String line) {
-        a.site.step = step;
-        List<ServerPlayer> team = partyOnline(a);
-        say(team, line, ChatFormatting.AQUA);
-        for (ServerPlayer p : team) title(p, Component.empty(), Component.literal(step.objective).withStyle(ChatFormatting.YELLOW));
-    }
-
-    private static void tickSite(ServerLevel level, Active a, List<ServerPlayer> inZone, long now) {
-        Bouwwerf site = a.site;
-        site.keepTicketMachine();
-        switch (site.step) {
-            case TICKET, NEXT -> { }
-            case POWER -> { if (a.kills < a.killsNeeded() / 2) waves(level, a, inZone); }   // the rest is waiting on the ward
-            case WARD -> {
-                if (a.kills < a.killsNeeded()) waves(level, a, inZone);
-                else nextStep(a, Bouwwerf.Step.NEXT, "🛏 The ward is quiet. Somebody still has to call the next patient: the director's desk is one floor up, on the red carpet.");
-            }
-            case CALLED -> {
-                site.roll(now);
-                if (now - site.calledAt >= Bouwwerf.CALL_TICKS) spawnBoss(level, a, inZone.getFirst());
-            }
-        }
-    }
-
     /**
-     * Somebody clicked one of the blocks a Longziekten call is about. False if there is no such call here: then the block does
+     * Somebody clicked one of the blocks a Code Zwart call is about. False if there is no such call here: then the block does
      * what it always does.
      */
     public static boolean useSite(ServerPlayer p, BlockPos pos, Block block) {
         Active a = null;
         for (Active c : CALLS.values()) if (c.site != null && c.dim == p.level().dimension() && c.site.box.isInside(pos) && c.stage != Stage.TRAVEL && c.stage != Stage.EXTRACT) a = c;
         if (a == null) return false;
-        String no = null;
-        Bouwwerf site = a.site;
-        ServerLevel level = p.level();
-        if (!a.party.contains(p.getUUID())) no = "This building site is taken by " + Hospital.name(a.hospital) + ". Please wait outside.";
-        else if (block == ModBlocks.TICKET_MACHINE) {
-            if (site.step != Bouwwerf.Step.TICKET || a.stage != Stage.FIGHT) no = "🎫 One ticket per patient, please.";
-            else {
-                int number = site.nextTicket();
-                site.fences(true);
-                level.playSound(null, pos, SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.BLOCKS, 1.5f, 1.5f);
-                level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 2f, 0.7f);
-                nextStep(a, Bouwwerf.Step.POWER, "🎫 " + p.getPlainTextName() + " is number " + number + ". Now serving: 0" + Bouwwerf.SERVING
-                        + ". The builders open the stairs, but there's no power: the generator is in the basement, in the boiler room.");
-            }
-        } else if (block == ModBlocks.EMERGENCY_GENERATOR) {
-            if (site.step == Bouwwerf.Step.TICKET) no = "⚡ \"Do you have a number?\" Take a ticket in the waiting hall first.";
-            else if (site.step != Bouwwerf.Step.POWER) no = "⚡ It's running. Don't touch it, nobody knows how it works.";
-            else {
-                List<BlockPos> drawers = site.power();
-                nextStep(a, Bouwwerf.Step.WARD, "⚡ Lights on! The morgue drawers were on the same circuit. They're behind you.");
-                for (int i = 0; i < Math.min(drawers.size(), a.offer.triage.waveSize + 1); i++) patient(level, a, p, drawers.get(i));
-            }
-        } else if (block == ModBlocks.NEXT_BUTTON) {
-            if (site.step.ordinal() < Bouwwerf.Step.NEXT.ordinal()) no = "🔴 Not yet: " + site.step.objective.toLowerCase(java.util.Locale.ROOT) + " first.";
-            else if (site.step == Bouwwerf.Step.NEXT) {
-                site.calledAt = level.getGameTime();
-                level.setBlock(pos, level.getBlockState(pos).setValue(nl.hospimc.block.SiteSwitchBlock.LIT, true), Block.UPDATE_ALL);
-                level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 2f, 0.6f);
-                nextStep(a, Bouwwerf.Step.CALLED, "📢 \"Number seven hundred and forty-three. Number 743, to the waiting hall, please.\" The director's secretaries want a word with you too.");
-                for (int i = 0; i < GUARDS; i++) {
-                    BlockPos at = spotNear(level, p.blockPosition(), 3, 9);
-                    if (at != null) patient(level, a, p, at);
-                }
-            }
-        } else if (block == ModBlocks.NUMBER_DISPLAY) no = "It only listens to the button on the director's desk.";
-        else if (block == ModBlocks.BOUWHEK) no = "🚧 The builders only let you through with a number: " + Bouwwerf.Step.TICKET.objective.toLowerCase(java.util.Locale.ROOT) + ".";
+        String no = !a.party.contains(p.getUUID()) ? "This one is taken by " + Hospital.name(a.hospital) + ". Please wait outside."
+                : a.stage != Stage.FIGHT ? "Not now. Look behind you." : a.site.use(a, p, pos, block);
         if (no != null) p.sendOverlayMessage(Component.literal(no).withStyle(ChatFormatting.GOLD));
         return true;
     }
 
-    /** The stairs of a building without a call stay open, also when the server stopped halfway one. */
+    /** The doors in a building without a call stay open (the building itself is locked), also when the server stopped halfway one. */
     public static void openStairs(ServerLevel level, BlockPos pos) {
-        Bouwwerf site = Bouwwerf.around(level, pos);
-        if (site != null) site.fences(true);
+        Site site = Site.around(level, pos);
+        if (site != null) site.open();
     }
 
-    /** Everybody who was still waiting stands up, right behind Number 743. */
-    private static void waitingHallStandsUp(ServerLevel level, Active a, Mob boss) {
-        List<BlockPos> up = a.site.standUp();
-        for (BlockPos pos : up) {
-            Mob m = Spawning.spawn(level, EntityTypes.SKELETON, pos, "Very Patient Patient", 10 * a.offer.triage.hpMult, TAG);
-            if (m == null) continue;
-            m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.PAPER));
-            scale(m, Attributes.ATTACK_DAMAGE, a.offer.triage.dmgMult);
-            m.addTag(OF_TAG + a.hospital);
-            m.setPersistenceRequired();
-            if (boss.getTarget() != null) m.setTarget(boss.getTarget());
-        }
-        say(partyOnline(a), up.isEmpty() ? "☠ Number 743: \"Who's with me?\" The waiting hall is empty. Awkward." : "☠ Number 743: \"They're letting people jump the QUEUE!\" The whole waiting hall stands up.", ChatFormatting.DARK_PURPLE);
+    /** True if p's hospital is on a call at this very building. */
+    static boolean mayEnter(ServerPlayer p, Site site) {
+        for (Active a : CALLS.values()) if (site.sameAs(a.site) && (a.party.contains(p.getUUID()) || Claims.isMember(p, a.hospital))) return true;
+        return false;
     }
 
     /** Radiologisch technoloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
@@ -1231,8 +1197,8 @@ public final class Calls {
 
     private static void spawnBoss(ServerLevel level, Active a, ServerPlayer near) {
         Boss spec = a.bossSpec();
-        BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : spotNear(level, near.blockPosition(), 5, 10);
-        BlockPos seat = a.site == null ? null : a.site.leaveSeat();
+        BlockPos pos = a.site == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : a.site.inside(near.blockPosition(), 5, 10);
+        BlockPos seat = a.site == null ? null : a.site.bossSpot();
         if (seat != null) pos = seat;
         if (pos == null) pos = near.blockPosition();
         if (a.chimney != null) {   // that's where he has been all along
@@ -1295,7 +1261,7 @@ public final class Calls {
         Boss spec = a.bossSpec();
         if (a.site != null && !a.bossEnraged && boss.getHealth() < boss.getMaxHealth() / 2) {
             a.bossEnraged = true;
-            waitingHallStandsUp(level, a, boss);
+            a.site.halfHealth(a, boss);
         }
         // Power 1: calls in the interns at half health.
         if ((spec.power & 1) != 0 && !a.bossEnraged && boss.getHealth() < boss.getMaxHealth() / 2) {
@@ -1303,7 +1269,7 @@ public final class Calls {
             boss.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 60, 0));
             boolean elves = a.offer.modifier == Modifier.CHIMNEY;
             for (int i = 0; i < 2 + a.offer.triage.ordinal() / 2; i++) {
-                BlockPos pos = a.offer.dungeon == null ? Spawning.surfaceNear(level, boss.blockPosition(), 2, 5) : spotNear(level, boss.blockPosition(), 2, 5);
+                BlockPos pos = a.site == null ? Spawning.surfaceNear(level, boss.blockPosition(), 2, 5) : spotNear(level, boss.blockPosition(), 2, 5);
                 if (pos == null) continue;
                 Mob intern = Spawning.spawn(level, EntityTypes.ZOMBIE, pos, elves ? "Overworked Elf" : "Overworked Intern", 16 * a.offer.triage.hpMult, TAG);
                 if (intern == null) continue;
@@ -1496,7 +1462,10 @@ public final class Calls {
         removeBars(a);
         if (a.chimney != null) a.chimney.remove();
         Helpers.callEnded(a.hospital);
-        if (a.site != null) a.site.fences(true);
+        if (a.site != null) {
+            a.site.open();
+            SiteLock.callOver(a.site, a.party, a.hospital);
+        }
         if (msg != null) for (ServerPlayer p : partyOnline(a)) p.sendSystemMessage(Component.literal(msg).withStyle(color));
         // Leftover patients go home; the boss storms off.
         ServerLevel level = server.getLevel(a.dim);
@@ -1541,7 +1510,7 @@ public final class Calls {
                     progress = 1f;
                 }
                 case FIGHT -> {
-                    text = a.site != null && !a.site.counts() ? "🚨 " + a.site.step.objective + (inZone(p, a) ? "" : " — " + zoneText(p, a)) : "🚨 Patients treated: " + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + (inZone(p, a) ? "" : " — get back to the zone! " + zoneText(p, a));
+                    text = a.site != null && !a.site.step.counts() ? "🚨 " + a.site.objective() + (inZone(p, a) ? "" : " — " + zoneText(p, a)) : "🚨 Patients treated: " + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + (inZone(p, a) ? "" : " — get back to the zone! " + zoneText(p, a));
                     progress = Math.min(1f, a.kills / (float) a.killsNeeded());
                 }
                 case BOSS -> {
@@ -1583,10 +1552,10 @@ public final class Calls {
         switch (a.stage) {
             case TRAVEL -> objective = joinable ? "Colleagues on the way" : "Go to the address";
             case FIGHT -> {
-                objective = a.site == null ? "Treat patients" : a.site.step.objective;
+                objective = a.site == null ? "Treat patients" : a.site.objective();
                 goal = a.killsNeeded();
                 done = Math.min(a.kills, goal);
-                if (a.site != null && !a.site.counts()) goal = done = 0;
+                if (a.site != null && !a.site.step.counts()) goal = done = 0;
             }
             case BOSS -> objective = "Defeat " + a.bossSpec().name;
             default -> {
@@ -1645,7 +1614,7 @@ public final class Calls {
                 goal = a.killsNeeded();
                 done = Math.min(a.kills, goal);
                 int left = goal - done;
-                objective = a.site != null && !a.site.counts() ? a.site.step.objective : left + (left == 1 ? " patient left" : " patients left");
+                objective = a.site != null && !a.site.step.counts() ? a.site.objective() : left + (left == 1 ? " patient left" : " patients left");
             }
             case BOSS -> {
                 objective = a.bossSpec().name;
@@ -1703,7 +1672,7 @@ public final class Calls {
         if (a == null) return null;
         String where = switch (a.stage) {
             case TRAVEL -> "on the way, " + zoneText(p, a);
-            case FIGHT -> (a.site == null ? "" : a.site.step.objective + ", ") + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + " patients treated";
+            case FIGHT -> (a.site == null ? "" : a.site.objective() + ", ") + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + " patients treated";
             case BOSS -> "fighting " + a.bossSpec().name;
             case EXTRACT -> "bring the loot home (free ride: /call home)";
         };
@@ -1744,10 +1713,7 @@ public final class Calls {
                             Active a = h == null ? null : CALLS.get(h);
                             if (a == null || a.stage != Stage.FIGHT) { c.getSource().sendFailure(Component.literal("No call in the fight stage.")); return 0; }
                             a.kills = a.killsNeeded();
-                            if (a.site != null) {
-                                a.site.fences(true);
-                                a.site.step = Bouwwerf.Step.CALLED;
-                            }
+                            if (a.site != null) a.site.skip(p.level().getGameTime());
                             return 1;
                         }))));
     }
@@ -1770,17 +1736,22 @@ public final class Calls {
         RandomSource r = p.getRandom();
         Modifier mod = r.nextInt(Modifier.RANDOM.size() + 1) == 0 ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
         Offer o;
-        Bouwwerf site = !chimney && t == Triage.ZWART ? Bouwwerf.around(p.level(), p.blockPosition()) : null;   // you're standing at one
+        Site site = !chimney && t == Triage.ZWART ? Site.around(p.level(), p.blockPosition()) : null;
+        if (!chimney && t == Triage.ZWART && site == null) {
+            p.sendSystemMessage(Component.literal("Code Zwart only works at one of its own buildings. Stand at the door: /locate structure hospimc:").withStyle(ChatFormatting.RED)
+                    .append(Component.literal(java.util.Arrays.stream(Dungeon.values()).map(d -> d.structure.identifier().getPath()).collect(java.util.stream.Collectors.joining(", "))).withStyle(ChatFormatting.GRAY)));
+            return false;
+        }
         if (chimney) {
             o = Kerstwacht.offer(t == Triage.ZWART ? Triage.ROOD : t, 0);
         } else if (t == Triage.ZWART) {
-            Dungeon d = site != null ? Dungeon.LONGZIEKTEN : Dungeon.values()[r.nextInt(Dungeon.values().length)];
+            Dungeon d = Dungeon.of(site.kind);
             o = new Offer(t, Modifier.NONE, d.boss, 0, d);
         } else {
             List<Boss> bosses = BOSSES.get(t);
             o = new Offer(t, mod, bosses.get(r.nextInt(bosses.size())), 0);
         }
-        BlockPos zone = site != null ? site.centre() : Spawning.surfaceNear(p.level(), p.blockPosition(), 30, 34);
+        BlockPos zone = site != null ? site.zone() : Spawning.surfaceNear(p.level(), p.blockPosition(), 30, 34);
         if (zone == null) zone = p.blockPosition();
         Active a = new Active(h, o, zone, p.level().dimension());
         a.site = site;

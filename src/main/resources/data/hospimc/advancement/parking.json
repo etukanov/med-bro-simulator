@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:zwart",
+  "display": {
+    "icon": {
+      "id": "minecraft:minecart"
+    },
+    "title": "Dude, Where's My Car?",
+    "description": "Leave the hospital car park without a valid ticket and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

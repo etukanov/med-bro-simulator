@@ -195,6 +195,9 @@ public final class BossMoves {
             case BIG_PHARMA_CEO -> new PillWave(level, boss);
             case KERSTMAN -> new Presents(level, boss);
             case NUMBER_743 -> new Queue(level, boss);
+            case SHIPS_COOK -> new SecondHelping(level, boss);
+            case CLERK_LOKET_4 -> new Refused(level, boss);
+            case BARRIER -> new BarrierSweep(level, boss);
             default -> ExamMoves.move(look, level, boss);
         };
     }
@@ -390,6 +393,13 @@ public final class BossMoves {
             light.putInt("block", 15);
             tag.put("brightness", light);
             return prop(EntityTypes.ITEM_DISPLAY, tag, at);
+        }
+
+        /** An item that only exists to show one of our models. */
+        static ItemStack model(String name) {
+            ItemStack s = new ItemStack(Items.PAPER);
+            s.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id(name));
+            return s;
         }
 
         Entity textProp(Component text, Vec3 at, float scale) {
@@ -1522,8 +1532,7 @@ public final class BossMoves {
                 if (t % 5 == 0) for (int side = -1; side <= 1; side += 2) line(point(Math.max(0, at), gap[i] + side * GAP), dir, LENGTH - Math.max(0, at), GREEN);
                 if (s < 0) continue;
                 if (s == 0) {
-                    ItemStack patient = new ItemStack(Items.PAPER);
-                    patient.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("queue_patient"));
+                    ItemStack patient = model("queue_patient");
                     for (double b = -WIDTH; b <= WIDTH; b += STEP) if (Math.abs(b - gap[i]) > GAP) {
                         Entity e = itemProp(patient, point(1.5, b).add(0, 0.9, 0), new Vector3f(1), 0, 0);
                         e.setYRot((float) yaw(dir));
@@ -1546,6 +1555,188 @@ public final class BossMoves {
                 }
             }
             return !busy;
+        }
+    }
+
+    /** The Ship's Cook serves seconds: two waves of soup over the whole deck. It isn't deep, so anything to stand on will do, and so will a good jump. */
+    private static final class SecondHelping extends Move {
+        static final double WIDTH = 8, SPEED = 0.32, LENGTH = 18, DEPTH = 0.45;
+        static final int WARNING = 40, BETWEEN = 34, WAVES = 2;
+        Vec3 from, dir;
+        final List<List<Entity>> waves = List.of(new ArrayList<>(), new ArrayList<>());
+        final List<Set<UUID>> soaked = List.of(new HashSet<>(), new HashSet<>());
+
+        SecondHelping(ServerLevel l, Mob b) { super(l, b, 14, 8); }
+
+        @Override
+        boolean begin() {
+            dir = aim(target.position());
+            from = boss.position();
+            pose(BossLook.Cast.SWING);
+            warn("\"Second helping!\" Here comes the soup: get up on something, or jump over it!");
+            sound(from, SoundEvents.BUCKET_EMPTY, 2f, 0.5f);
+            return true;
+        }
+
+        private Vec3 point(double along, double beside) { return from.add(dir.scale(along)).add(-dir.z * beside, 0, dir.x * beside); }
+
+        @Override
+        boolean tick(int t) {
+            boolean busy = false;
+            for (int i = 0; i < WAVES; i++) {
+                int s = t - WARNING - i * BETWEEN;
+                double at = 1.5 + s * SPEED;
+                List<Entity> wave = waves.get(i);
+                if (at > LENGTH) {
+                    for (Entity e : List.copyOf(wave)) drop(e);
+                    wave.clear();
+                    continue;
+                }
+                busy = true;
+                if (s < 0) {
+                    if (i == 0 && t % 5 == 0) for (double b = -WIDTH; b <= WIDTH; b += 0.5) {
+                        Vec3 p = onFloor(point(1.5, b));
+                        dust(0x9BC23A, p.x, p.y + 0.15, p.z);
+                    }
+                    continue;
+                }
+                if (s == 0) {
+                    for (double b = -WIDTH; b <= WIDTH; b++) {
+                        Entity e = itemProp(model("soup_wave"), point(1.5, b).add(0, 0.5, 0), new Vector3f(1.02f, 1, 1), 0, 0);
+                        e.setYRot((float) yaw(dir));
+                        wave.add(e);
+                    }
+                    sound(from, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 2f, 0.7f);
+                }
+                if (t % 6 == 0) sound(point(at, 0), SoundEvents.SLIME_SQUISH, 1.5f, 0.6f);
+                int k = 0;
+                for (double b = -WIDTH; b <= WIDTH; b++) {
+                    Vec3 p = point(at, b);
+                    wave.get(k++).setPos(p.x, from.y + 0.2 + Math.sin(s * 0.4 + b) * 0.1, p.z);
+                }
+                for (LivingEntity v : near(from, LENGTH + 1)) {
+                    if (Math.abs(along(v.position(), from, dir) - at) > 0.6 || Math.abs(beside(v.position(), from, dir)) > WIDTH + 0.5 || v.getY() > from.y + DEPTH || !soaked.get(i).add(v.getUUID())) continue;
+                    if (!hit(v, 1.1)) continue;
+                    shove(v, dir, 0.7, 0.2);
+                    effect(v, MobEffects.NAUSEA, 5, 0);
+                    effect(v, MobEffects.HUNGER, 8, 2);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🍲 Chef's special. Again.").withStyle(ChatFormatting.RED));
+                }
+            }
+            return !busy;
+        }
+    }
+
+    /** The Clerk of Loket 4 refuses you, five times in a row: a stamp the size of a desk comes down wherever you stand. Keep moving. */
+    private static final class Refused extends Move {
+        static final double RADIUS = 2.3, DROP = 7;
+        static final int WARNING = 30, EVERY = 20, FALL = 18, STAMPS = 5, REST = 14;
+        private record Stamp(Vec3 at, Entity prop, int from) {}
+        final List<Stamp> stamps = new ArrayList<>();
+        final List<UUID> applicants = new ArrayList<>();
+
+        Refused(ServerLevel l, Mob b) { super(l, b, 22, 8); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            for (LivingEntity v : near(boss.position(), 24)) if (v instanceof ServerPlayer) applicants.add(v.getUUID());
+            if (applicants.isEmpty()) applicants.add(target.getUUID());
+            pose(BossLook.Cast.RAISE);
+            warn("\"Wrong form. Wrong form. WRONG FORM.\" Five stamps: don't stand still!");
+            sound(boss.position(), SoundEvents.VILLAGER_NO, 2f, 0.5f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            int s = t - WARNING;
+            if (s >= 0 && s % EVERY == 0 && s / EVERY < STAMPS) for (UUID id : applicants) {
+                if (!(level.getEntity(id) instanceof LivingEntity v) || !canBeHit(v)) continue;
+                Vec3 at = onFloor(v.position());
+                stamps.add(new Stamp(at, itemProp(model("refused_stamp"), at.add(0, DROP, 0), new Vector3f((float) RADIUS * 1.6f), 0, 0), t));
+                sound(at, SoundEvents.BOOK_PAGE_TURN.value(), 2f, 0.6f);
+            }
+            for (Stamp st : List.copyOf(stamps)) {
+                int age = t - st.from;
+                if (age % 3 == 0) { ring(st.at, RADIUS, RED); ring(st.at, RADIUS * age / FALL, ORANGE); }
+                double down = Math.min(1, age / (double) FALL);
+                st.prop.setPos(st.at.x, st.at.y + RADIUS * 0.8 + DROP * (1 - down * down), st.at.z);
+                if (age < FALL) continue;
+                stamps.remove(st);
+                drop(st.prop);
+                sound(st.at, SoundEvents.ANVIL_LAND, 1.5f, 0.7f);
+                particle(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), st.at.x, st.at.y + 0.3, st.at.z, 40, 1.2, 0.1);
+                for (LivingEntity v : near(st.at, RADIUS)) {
+                    if (!hit(v, 1.2)) continue;
+                    effect(v, MobEffects.SLOWNESS, 2, 1);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("REFUSED").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+                }
+            }
+            return s >= (STAMPS - 1) * EVERY + FALL + REST;
+        }
+    }
+
+    /** The Barrier swings its arm all the way round, twice, at the height of your shins. It's a barrier: go over it. */
+    private static final class BarrierSweep extends Move {
+        static final double REACH = 9, HEIGHT = 0.6;
+        static final int WARNING = 34, TURNS = 2;
+        /** Degrees per tick, in the first and the second turn. */
+        static final double[] SPEED = {7, 9.5};
+        Vec3 center;
+        double angle, start;
+        int turn;
+        final List<Entity> arm = new ArrayList<>();
+        final List<Set<UUID>> mown = List.of(new HashSet<>(), new HashSet<>());
+
+        BarrierSweep(ServerLevel l, Mob b) { super(l, b, 9, 8); }
+
+        private Vec3 along(double degrees, double r) { return center.add(turn(new Vec3(0, 0, 1), degrees).scale(r)); }
+
+        @Override
+        boolean begin() {
+            Vec3 d = aim(target.position());
+            center = boss.position();
+            start = Math.toDegrees(Math.atan2(d.x, d.z)) + 140;   // starts behind you, so everybody sees it coming
+            angle = 0;
+            pose(BossLook.Cast.POINT);
+            warn("\"PLEASE. STAND. BACK.\" The arm comes round twice: jump over it!");
+            sound(center, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 3f, 1.4f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            if (t < WARNING) {
+                if (t % 6 == 0) { ring(center, REACH, YELLOW); line(center, turn(new Vec3(0, 0, 1), start), REACH, RED); }
+                if (t % 10 == 0) sound(center, SoundEvents.NOTE_BLOCK_BIT.value(), 2f, 1.2f);
+                return false;
+            }
+            if (t == WARNING) for (int i = 1; i <= REACH; i++) arm.add(itemProp(model("barrier_arm"), along(start, i), new Vector3f(1), 0, 0));
+            double step = SPEED[turn], before = start + angle;
+            angle += step;
+            double now = start + angle;
+            Vec3 dir = turn(new Vec3(0, 0, 1), now);
+            for (int i = 0; i < arm.size(); i++) {
+                Vec3 p = along(now, i + 1);
+                arm.get(i).setPos(p.x, center.y + 0.45, p.z);
+                arm.get(i).setYRot((float) yaw(dir) + 90);
+            }
+            face(yaw(dir));
+            if (t % 4 == 0) sound(along(now, REACH / 2), SoundEvents.PLAYER_ATTACK_SWEEP, 1.2f, 0.6f);
+            for (LivingEntity v : near(center, REACH + 0.3)) {
+                Vec3 d = v.position().subtract(center);
+                double behind = Mth.wrapDegrees(Math.toDegrees(Math.atan2(d.x, d.z)) - before);
+                if (behind < -2 || behind > step + 2 || d.y > HEIGHT || d.y < -1.5 || !mown.get(turn).add(v.getUUID()) || !hit(v, 1.2)) continue;
+                shove(v, dir.yRot((float) Math.toRadians(90)), 0.9, 0.35);
+                effect(v, MobEffects.SLOWNESS, 3, 1);
+                if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🅿 Ticket not valid.").withStyle(ChatFormatting.RED));
+            }
+            if (angle >= 360) {
+                angle -= 360;
+                turn++;
+            }
+            return turn == TURNS;
         }
     }
 }

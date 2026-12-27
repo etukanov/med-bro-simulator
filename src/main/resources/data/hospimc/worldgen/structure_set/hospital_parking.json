@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "exclusion_zone": {
+      "chunk_count": 4,
+      "other_set": "hospimc:small"
+    },
+    "type": "minecraft:random_spread",
+    "salt": 20090512,
+    "separation": 10,
+    "spacing": 28
+  },
+  "structures": [
+    {
+      "structure": "hospimc:hospital_parking",
+      "weight": 1
+    }
+  ]
+}

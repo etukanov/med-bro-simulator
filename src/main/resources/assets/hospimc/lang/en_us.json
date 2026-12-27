@@ -234,5 +234,15 @@
   "block.hospimc.emergency_generator": "Emergency Generator",
   "block.hospimc.next_button": "NEXT Button",
   "block.hospimc.bouwhek": "Bouwhek",
-  "block.hospimc.bouwvergunning": "Bouwvergunning"
+  "block.hospimc.bouwvergunning": "Bouwvergunning",
+  "block.hospimc.hand_gel": "Hand Gel Dispenser",
+  "block.hospimc.bristol_chart": "Bristol Stool Chart",
+  "block.hospimc.cabin_door": "Cabin Door",
+  "block.hospimc.quarantine_tape": "Quarantine Tape",
+  "block.hospimc.buffet": "Seafood Buffet",
+  "block.hospimc.ship_horn": "Ship's Horn",
+  "block.hospimc.loket": "Loket",
+  "block.hospimc.pay_machine": "Parking Pay Machine",
+  "block.hospimc.slagboom": "Barrier",
+  "block.hospimc.license_plate": "Somebody's Car"
 }

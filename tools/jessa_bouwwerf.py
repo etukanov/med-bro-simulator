@@ -3,7 +3,8 @@ Usage: python3 tools/jessa_bouwwerf.py      (x = west-east, y = up, z = north-so
 
 It also checks that a player can walk to every step of the raid. The game finds the blocks that matter (lever, drawers, lungs,
 benches...) back by their kind, see world/Bouwwerf.java: only the roof crate has a fixed spot there. Y0 is GROUND there."""
-import gzip, math, os, random, struct
+import math, random
+from site_file import line, save, text
 R = random.Random(743)
 W, D, Y0, Y1 = 63, 49, -8, 45
 B = {}
@@ -371,60 +372,11 @@ def is_air(x, y, z):
     return y <= 12 or y <= 32 and 3 <= x <= 59 and 3 <= z <= 32
 
 # ---- the file
-def nbt(v):
-    """(type id, bytes) of a value: str, int, float, list or dict."""
-    if isinstance(v, bool): return 1, struct.pack('>b', v)
-    if isinstance(v, int): return 3, struct.pack('>i', v)
-    if isinstance(v, float): return 6, struct.pack('>d', v)
-    if isinstance(v, str): return 8, struct.pack('>H', len(v.encode())) + v.encode()
-    if isinstance(v, F32): return 5, struct.pack('>f', v.v)
-    if isinstance(v, list):
-        items = [nbt(i) for i in v]
-        return 9, bytes([items[0][0] if items else 0]) + struct.pack('>i', len(items)) + b''.join(i[1] for i in items)
-    out = b''
-    for k, i in v.items():
-        t, data = nbt(i)
-        out += bytes([t]) + nbt(k)[1] + data
-    return 10, out + b'\0'
-
-class F32:
-    def __init__(self, v): self.v = v
-
-def text(x, y, z, size, lines, background=0):
-    """Fixed letters on a wall that looks south."""
-    f = lambda *a: [F32(i) for i in a]
-    return {'pos': [x, y - Y0, z], 'blockPos': [int(x), int(y) - Y0, int(z)], 'nbt': {
-        'id': 'minecraft:text_display', 'text': {'text': '', 'extra': lines}, 'billboard': 'fixed', 'background': background, 'line_width': 400, 'Rotation': f(0., 0.),
-        'transformation': {'translation': f(0., 0., 0.), 'left_rotation': f(0., 0., 0., 1.), 'scale': f(size, size, size), 'right_rotation': f(0., 0., 0., 1.)}}}
-
-def line(t, color, **style): return {'text': t, 'color': color, **style}
-
 ENTITIES = [
-    text(31.5, 13.9, 30.08, 4., [line('JESSA ZIEKENHUIS', '#1b5fa8', bold=True)]),
+    text(31.5, 13.9, 30.08, 4., [line('JESSA ZIEKENHUIS', '#1b5fa8', bold=True)], Y0),
     text(23.5, 2.2, 47.08, 1.6, [line('BOUWWERF\n', '#d4380d', bold=True), line('Verboden voor patiënten\n', '#222222'), line('Opening: ', '#222222'),
                                  line('1953', '#888888', strikethrough=True), line(' ', '#222222'), line('1987', '#888888', strikethrough=True), line(' ', '#222222'),
-                                 line('2004', '#888888', strikethrough=True), line(' soon', '#1f8a3b', bold=True)]),
+                                 line('2004', '#888888', strikethrough=True), line(' soon', '#1f8a3b', bold=True)], Y0),
 ]
 
-if __name__ == '__main__':
-    palette, blocks = {}, []
-    for y in range(Y0, Y1+1):
-        for z in range(D):
-            for x in range(W):
-                if (x, y, z) in B: name = state(x, y, z)
-                elif is_air(x, y, z): name = 'air'
-                else: continue
-                b = {'pos': [x, y - Y0, z], 'state': palette.setdefault(name, len(palette))}
-                if g(x, y, z) == 'loot_barrel': b['nbt'] = {'id': 'minecraft:barrel', 'LootTable': 'hospimc:chests/jessa_bouwwerf'}
-                blocks.append(b)
-    def entry(s):
-        name, _, props = s.partition('[')
-        e = {'id': name if ':' in name else 'minecraft:' + name}
-        if props: e['properties'] = dict(p.split('=') for p in props[:-1].split(','))
-        return e
-    root = {'DataVersion': 5141, 'size': [W, Y1-Y0+1, D], 'palette': [entry(s) for s in palette], 'blocks': blocks, 'entities': ENTITIES}
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/main/resources/data/hospimc/structure/jessa_bouwwerf.nbt')
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    data = b'\x0a\0\0' + nbt(root)[1]
-    with open(out, 'wb') as f: f.write(gzip.compress(data, 9, mtime=0))
-    print(len(palette), 'states,', len(blocks), 'blocks,', os.path.getsize(out) // 1024, 'KB')
+if __name__ == '__main__': save('jessa_bouwwerf', (W, D, Y0, Y1), B, state, is_air, ENTITIES)

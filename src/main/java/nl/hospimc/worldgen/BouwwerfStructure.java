@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -45,12 +46,12 @@ public class BouwwerfStructure extends Structure {
     /** Layers of the template below the grass, see Y0 in tools/jessa_bouwwerf.py. */
     public static final int GROUND = 8;
     /** The roof terrace on the west wing: where the supply crate stands. */
-    private static final BlockPos CRATE = new BlockPos(18, GROUND + 16, 14);
+    public static final BlockPos CRATE = new BlockPos(18, GROUND + 16, 14);
     /** The corners of the basement, walls included. */
     private static final BlockPos BASEMENT_FROM = new BlockPos(14, 0, 4), BASEMENT_TO = new BlockPos(48, GROUND, 25);
     /** It isn't built on land that is steeper than this over the whole site. */
     private static final int MAX_SLOPE = 14;
-    private static final int RARE_PCT = 55, LEGENDARY_PCT = 5;   // the rest is Common: nobody guards it
+    private static final int RARE_PCT = 55, LEGENDARY_PCT = 5;   // the rest is Common
 
     public BouwwerfStructure(StructureSettings settings) { super(settings); }
 
@@ -101,10 +102,14 @@ public class BouwwerfStructure extends Structure {
                 }
         BlockPos crate = at(CRATE, piece);
         if (chunk.isInside(crate) && random.nextFloat() < Config.get().structureCrateMultiplier) {
-            int roll = random.nextInt(100);
-            Block kind = roll < LEGENDARY_PCT ? ModBlocks.LEGENDARY_SUPPLY_CRATE : roll < LEGENDARY_PCT + RARE_PCT ? ModBlocks.RARE_SUPPLY_CRATE : ModBlocks.SUPPLY_CRATE;
-            level.setBlock(crate, kind.defaultBlockState(), Block.UPDATE_CLIENTS);
+            level.setBlock(crate, crate(random), Block.UPDATE_CLIENTS);
         }
+    }
+
+    /** What kind of supply crate a Code Zwart building gets. */
+    public static BlockState crate(RandomSource random) {
+        int roll = random.nextInt(100);
+        return (roll < LEGENDARY_PCT ? ModBlocks.LEGENDARY_SUPPLY_CRATE : roll < LEGENDARY_PCT + RARE_PCT ? ModBlocks.RARE_SUPPLY_CRATE : ModBlocks.SUPPLY_CRATE).defaultBlockState();
     }
 
     /** A place in the template, in the world. */

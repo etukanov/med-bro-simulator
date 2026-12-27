@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/hand_gel"
+  },
+  "facing=east": {
+   "model": "hospimc:block/hand_gel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/hand_gel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/hand_gel",
+   "y": 270
+  }
+ }
+}
