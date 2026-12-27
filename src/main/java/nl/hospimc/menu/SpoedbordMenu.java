@@ -38,6 +38,8 @@ public class SpoedbordMenu extends ButtonMenu {
     private static final int[] HELPER_COLS = {11, 13, 15, 17};
     private static final int RIDE = 18, MUG = 20, HELICOPTER = 24;
     private final ServerPlayer viewer;
+    /** The Code Zwart they clicked on without a team. */
+    private Calls.Offer confirmAlone;
     private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
     /** The ride button that was just refused and why. It's shown on the button, because the menu covers messages above the hotbar. */
     private int refusedRide = -1;
@@ -93,8 +95,8 @@ public class SpoedbordMenu extends ButtonMenu {
             List<Component> lore = new ArrayList<>();
             lore.add(line(status, ChatFormatting.AQUA));
             lore.add(Component.empty());
-            lore.add(confirmAbandon ? line(Helpers.working(viewer) == null ? "⚠ Click again to really abandon the call"
-                    : "⚠ Click again to really abandon the call (your helper keeps the euros)", ChatFormatting.RED) : line("Click: abandon the call", ChatFormatting.DARK_GRAY));
+            lore.add(confirmAbandon ? line(!Helpers.isWorking(viewer) ? "⚠ Click again to really abandon the call"
+                    : "⚠ Click again to really abandon the call (helpers keep the euros)", ChatFormatting.RED) : line("Click: abandon the call", ChatFormatting.DARK_GRAY));
             icons.setItem(8, icon(Items.RECOVERY_COMPASS, Component.literal("📟 Running call").withStyle(ChatFormatting.AQUA), lore, true));
         }
         List<Calls.Offer> offers = Calls.offers(h);
@@ -106,7 +108,10 @@ public class SpoedbordMenu extends ButtonMenu {
                 line("They fight patients, never other players.", ChatFormatting.GRAY),
                 Component.empty(),
                 line("Only for teams of 1 or 2. If a third colleague shows up,", ChatFormatting.GOLD),
-                line("helpers go home and you get your euros back.", ChatFormatting.GOLD)), false));
+                line("helpers go home and you get your euros back.", ChatFormatting.GOLD),
+                Component.empty(),
+                line("Code Zwart on your own? Then bring up to " + Helpers.MAX_ZWART + ",", ChatFormatting.LIGHT_PURPLE),
+                line("one of each. They bring better gear, too.", ChatFormatting.LIGHT_PURPLE)), false));
         for (HelperType t : HelperType.values()) icons.setItem(HELPER_COLS[t.ordinal()], helperIcon(t));
         icons.setItem(RIDE, bestRideIcon());
         icons.setItem(MUG, rideIcon(Ride.MUG));
@@ -212,15 +217,16 @@ public class SpoedbordMenu extends ButtonMenu {
 
     private ItemStack helperIcon(HelperType t) {
         if (t == HelperType.STAGIAIR) return studentIcon();
-        boolean booked = Helpers.booked(viewer) == t, working = Helpers.working(viewer) == t;
+        int place = Helpers.bookedPlace(viewer, t);
+        boolean booked = place >= 0, working = Helpers.isWorking(viewer, t);
         String why = booked || working ? null : Helpers.blocker(viewer, t);
         List<Component> lore = new ArrayList<>();
         for (String s : t.description) lore.add(line(s, ChatFormatting.GRAY));
         lore.add(line("Price: " + Wallet.format(t.euros) + ", from your own wallet", ChatFormatting.GOLD));
         lore.add(Component.empty());
         lore.add(working ? line("✔ On a call with you right now", ChatFormatting.GREEN)
-                : booked ? line("✔ Booked for your next call. Click to cancel (euros back)", ChatFormatting.GREEN)
-                : why == null ? line("▶ Click to book for your next call", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+                : booked ? line("✔ Booked for your next " + (place == 0 ? "call" : "Code Zwart") + ". Click to cancel (euros back)", ChatFormatting.GREEN)
+                : why == null ? line("▶ Click to book for your next " + (Helpers.booked(viewer) == 0 ? "call" : "Code Zwart"), ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         return icon(t.icon.get(), Component.literal(t.displayName).withStyle(why == null ? t.color : ChatFormatting.GRAY), lore, booked || working);
     }
 
@@ -242,6 +248,7 @@ public class SpoedbordMenu extends ButtonMenu {
             lore.add(line(o.dungeon().description, ChatFormatting.GRAY));
             lore.add(line("Where: the nearest one in " + o.dungeon().dimensionName() + ". Locked for everybody without this call", ChatFormatting.AQUA));
             lore.add(line("Needs a huisarts or specialist to lead it", ChatFormatting.DARK_PURPLE));
+            lore.add(line("Made for a team of " + Calls.ZWART_CREW + ", or one doctor with " + Helpers.MAX_ZWART + " helpers", ChatFormatting.LIGHT_PURPLE));
         } else {
             lore.add(line(o.modifier().displayName, ChatFormatting.WHITE));
             lore.add(line(o.modifier().description, ChatFormatting.GRAY));
@@ -249,7 +256,7 @@ public class SpoedbordMenu extends ButtonMenu {
         }
         if (o.rewardPct() > 0) lore.add(line("+" + o.rewardPct() + "% on invoices and the extraction bonus", ChatFormatting.GOLD));
         lore.add(Component.empty());
-        lore.add(line("Patients to treat: " + o.triage().kills + ", then a mini-boss", ChatFormatting.GRAY));
+        lore.add(line("Patients to treat: " + o.patients(1) + ", then a mini-boss", ChatFormatting.GRAY));
         lore.add(line("Patients are " + Math.round(o.triage().hpMult * 100) + "% tough, hit " + Math.round(o.triage().dmgMult * 100) + "% as hard", ChatFormatting.GRAY));
         lore.add(line("Extraction bonus: " + Wallet.format(o.triage().extractEuros * (100 + o.rewardPct()) / 100), ChatFormatting.GOLD));
         if (Calls.isHuisarts(viewer)) lore.add(line("🏠 Huisbezoek bonus: +" + Calls.HUISBEZOEK_EXTRACT_PCT + "% extraction bonus, +"
@@ -263,7 +270,10 @@ public class SpoedbordMenu extends ButtonMenu {
         lore.add(line("Career XP: " + o.triage().patientXp + " per patient, " + o.triage().clearXp + " for the mini-boss", ChatFormatting.GREEN));
         lore.add(line("Mini-boss loot: ~" + o.triage().bossNotas + " Ereloonnota's, " + o.triage().bossReports + " Casusverslagen", ChatFormatting.GOLD));
         lore.add(Component.empty());
-        lore.add(why == null ? line("▶ Click to take the call (members within 16 blocks come along)", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+        String alone = why == null ? Calls.aloneWarning(viewer, o) : null;
+        if (alone != null) lore.add(line("⚠ " + alone + ". That usually ends on a stretcher.", ChatFormatting.RED));
+        lore.add(alone != null && o == confirmAlone ? line("⚠ Click again to go anyway", ChatFormatting.RED)
+                : why == null ? line("▶ Click to take the call (members within 16 blocks come along)", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         if (o.dungeon() != null) lore.add(line("Loot: chance at an ultimate weapon and a RIZIV Number", ChatFormatting.LIGHT_PURPLE));
         return icon(iconFor(o.triage()), Component.literal(o.title()).withStyle(why == null ? o.triage().color : ChatFormatting.GRAY), lore, why == null);
     }
@@ -271,6 +281,8 @@ public class SpoedbordMenu extends ButtonMenu {
     @Override
     protected void onButton(int column, ServerPlayer player) {
         refusedRide = -1;
+        Calls.Offer warned = confirmAlone;
+        confirmAlone = null;
         if (column == 8 && Calls.statusLine(player) != null) {
             if (confirmAbandon) {
                 Calls.abandon(player);
@@ -314,6 +326,10 @@ public class SpoedbordMenu extends ButtonMenu {
         }
         List<Calls.Offer> offers = Calls.offers(h);
         for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) if (OFFER_COLS[i] == column) {
+            if (offers.get(i) != warned && Calls.takeBlocker(player, offers.get(i)) == null && Calls.aloneWarning(player, offers.get(i)) != null) {
+                confirmAlone = offers.get(i);
+                return;
+            }
             // The menu stays open for a ride, unless this call can't be reached by one.
             if (Calls.take(player, offers.get(i)) && Calls.mapCall(h).dim() != player.level().dimension()) player.closeContainer();
             return;

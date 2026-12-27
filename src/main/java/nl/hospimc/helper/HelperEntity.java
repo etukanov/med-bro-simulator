@@ -58,6 +58,8 @@ public class HelperEntity extends PathfinderMob {
             TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, HELP_TICKS = 50, CATCH_BREATH = 100, LOST_SECONDS = 8;
 
     private UUID employer, hospital;
+    /** What one treatment by the Verpleegkundige gives back. */
+    private float heals = HEAL;
     private long lastHurt, healReady, tauntReady, bossTauntReady, bossTauntUntil, faintUntil, faintReady;
     private UUID tauntedBoss;
     private int leaving = -1;
@@ -80,6 +82,7 @@ public class HelperEntity extends PathfinderMob {
         this.hospital = hospital;
         entityData.set(TYPE, type.ordinal());
         double scale = HelperType.scale(triage);
+        if (HelperType.isZwart(triage)) heals = HEAL * 2;
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.round(type.health * scale));
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(type.damage * scale);
         getAttribute(Attributes.ARMOR).setBaseValue(type.armor);
@@ -229,7 +232,7 @@ public class HelperEntity extends PathfinderMob {
                 .stream().min(Comparator.comparingDouble(e -> e.getHealth() / e.getMaxHealth())).orElse(null);
         if (worst == null) return;
         healReady = now + HEAL_EVERY;
-        worst.heal(HEAL);
+        worst.heal(heals);
         if (worst instanceof HelperEntity h) h.updateName();
         swing(InteractionHand.MAIN_HAND, getMainHandItem().getInteractAnimation(), false);
         level.sendParticles(ParticleTypes.HEART, worst.getX(), worst.getY() + worst.getBbHeight() + 0.2, worst.getZ(), 2, 0.3, 0.1, 0.3, 0);

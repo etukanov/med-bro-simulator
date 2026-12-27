@@ -32,24 +32,26 @@ import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 /**
  * Hired helpers for small teams. You book and pay one at the Spoedbord, they come along on your next call, and they leave when
  * you're home. One per player, one call only; if they die, the money is gone. With {@link #MAX_TEAM} colleagues at most: when
  * one more shows up in the zone, all helpers go home and everyone gets their euros back. Helpers don't count as colleagues.
+ * A Code Zwart is too much for one doctor, so whoever goes there alone may bring {@link #MAX_ZWART}, one of each kind.
  *
  * What you paid is saved on you until the helper has earned it, so a server restart (which cancels calls) gives it back.
  */
 public final class Helpers {
     /** The biggest team that may bring helpers. */
     public static final int MAX_TEAM = 2;
+    /** The most helpers one player can bring to a Code Zwart. With a colleague there it is one each, like on any other call. */
+    public static final int MAX_ZWART = 3;
     /** Helpers catch up by themselves, unless they were left somewhere that doesn't tick: from this far they are brought over. */
     private static final double LOST = 48;
 
@@ -75,10 +77,11 @@ public final class Helpers {
         }
     }
 
-    private static final Map<UUID, HelperType> BOOKED = new HashMap<>();
-    private static final Map<UUID, Shift> SHIFTS = new HashMap<>();
-    /** Players whose helper earned the money while they were offline. */
-    private static final Set<UUID> EARNED_OFFLINE = new HashSet<>();
+    /** In the order they were booked: the first one goes along on any call, the others wait for a Code Zwart. No empty lists in here or in SHIFTS. */
+    private static final Map<UUID, List<HelperType>> BOOKED = new HashMap<>();
+    private static final Map<UUID, List<Shift>> SHIFTS = new HashMap<>();
+    /** Euros that helpers earned while their employer was offline. */
+    private static final Map<UUID, Integer> EARNED_OFFLINE = new HashMap<>();
     private static MinecraftServer server;
 
     private Helpers() {}
@@ -87,8 +90,10 @@ public final class Helpers {
         FabricDefaultAttributeRegistry.register(HELPER, HelperEntity.attributes());
         ServerPlayerEvents.JOIN.register(p -> {
             UUID id = p.getUUID();
-            if (EARNED_OFFLINE.remove(id)) p.removeAttached(PAID);
-            else if (p.hasAttached(PAID) && !SHIFTS.containsKey(id) && !BOOKED.containsKey(id)) refund(p, "Your helper's call was cancelled.");
+            Integer earned = EARNED_OFFLINE.remove(id);
+            if (earned != null) pay(p, earned);
+            int busy = bookedBy(id).stream().mapToInt(t -> t.euros).sum() + shiftsOf(id).stream().mapToInt(s -> s.type.euros).sum();
+            refund(p, p.getAttachedOrElse(PAID, 0) - busy, "Your helper's call was cancelled.");
         });
     }
 
@@ -102,12 +107,19 @@ public final class Helpers {
 
     // ── booking, at the Spoedbord ──
 
-    public static HelperType booked(ServerPlayer p) { return BOOKED.get(p.getUUID()); }
+    private static List<HelperType> bookedBy(UUID player) { return BOOKED.getOrDefault(player, List.of()); }
 
-    public static HelperType working(ServerPlayer p) {
-        Shift s = SHIFTS.get(p.getUUID());
-        return s == null ? null : s.type;
-    }
+    private static List<Shift> shiftsOf(UUID player) { return SHIFTS.getOrDefault(player, List.of()); }
+
+    /** How many helpers p has booked for a next call. */
+    public static int booked(ServerPlayer p) { return bookedBy(p.getUUID()).size(); }
+
+    /** 0 = the one who goes along on any call, 1 and up = only on a Code Zwart, -1 = not booked. */
+    public static int bookedPlace(ServerPlayer p, HelperType type) { return bookedBy(p.getUUID()).indexOf(type); }
+
+    public static boolean isWorking(ServerPlayer p) { return !shiftsOf(p.getUUID()).isEmpty(); }
+
+    public static boolean isWorking(ServerPlayer p, HelperType type) { return shiftsOf(p.getUUID()).stream().anyMatch(s -> s.type == type); }
 
     /** Why p can't book this helper right now, or null. */
     public static String blocker(ServerPlayer p, HelperType type) {
@@ -115,19 +127,24 @@ public final class Helpers {
         if (h == null || Claims.coreOf(h) == null) return "You need a hospital first.";
         if (!Calls.isHome(p, h)) return "Helpers are hired at the Spoedbord inside your own hospital.";
         if (Calls.hasCall(h) || Calls.onCall(p)) return "You can't hire during a call.";
-        if (BOOKED.containsKey(p.getUUID())) return "One helper per player. Click the one you booked to cancel.";
+        int booked = booked(p);
+        if (booked > 0 && !Calls.hasTraumaCenter(h)) return "One helper per player. Click the one you booked to cancel.";
         if (Hospital.tier(h).ordinal() < type.minTier.ordinal()) return "Your hospital must be a " + type.minTier.prefix + " or bigger.";
         long here = p.level().players().stream().filter(o -> Claims.isMember(o, h) && o.distanceToSqr(p) <= 16 * 16).count();
         if (here > MAX_TEAM) return "Enough hands, no budget for interns.";
+        if (here == MAX_TEAM && booked > 0) return "With two of you it's one helper each.";
         if (Wallet.balance(p) < type.euros) return "You need " + Wallet.format(type.euros) + " and have " + Wallet.format(Wallet.balance(p)) + ".";
         return null;
     }
 
     /** Books and pays the helper, or cancels them (with the euros back) if they were booked already. */
     public static void toggle(ServerPlayer p, HelperType type) {
-        if (type == BOOKED.get(p.getUUID())) {
-            BOOKED.remove(p.getUUID());
-            refund(p, type.displayName + " cancelled.");
+        if (bookedPlace(p, type) >= 0) {
+            List<HelperType> left = new ArrayList<>(bookedBy(p.getUUID()));
+            left.remove(type);
+            if (left.isEmpty()) BOOKED.remove(p.getUUID());
+            else BOOKED.put(p.getUUID(), left);
+            refund(p, type.euros, type.displayName + " cancelled.");
             return;
         }
         String why = blocker(p, type);
@@ -135,79 +152,100 @@ public final class Helpers {
             p.sendOverlayMessage(Component.literal(why == null ? "Not enough euros." : why).withStyle(ChatFormatting.RED));
             return;
         }
-        p.setAttached(PAID, type.euros);
-        BOOKED.put(p.getUUID(), type);
+        p.setAttached(PAID, p.getAttachedOrElse(PAID, 0) + type.euros);
+        BOOKED.computeIfAbsent(p.getUUID(), k -> new ArrayList<>()).add(type);
         p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 1f, 1f);
-        p.sendSystemMessage(Component.literal("🤝 " + type.displayName + " booked for your next call (" + Wallet.format(type.euros) + ").").withStyle(ChatFormatting.GREEN));
+        p.sendSystemMessage(Component.literal("🤝 " + type.displayName + " booked for your next " + (bookedPlace(p, type) == 0 ? "call" : "Code Zwart") + " (" + Wallet.format(type.euros) + ").").withStyle(ChatFormatting.GREEN));
     }
 
     /** player doesn't work in the hospital any more, so there is no call to bring a booked helper to. Offline players get it back when they join. */
     public static void leftHospital(UUID player) {
-        HelperType type = BOOKED.remove(player);
+        List<HelperType> types = BOOKED.remove(player);
         ServerPlayer p = online(player);
-        if (type != null && p != null) refund(p, "You don't work here any more, so your " + type.displayName + " is cancelled.");
+        if (types == null || p == null) return;
+        for (HelperType type : types) refund(p, type.euros, "You don't work here any more, so your " + type.displayName + " is cancelled.");
     }
 
-    private static void refund(ServerPlayer p, String why) {
-        int euros = p.getAttachedOrElse(PAID, 0);
-        p.removeAttached(PAID);
+    private static void refund(ServerPlayer p, int euros, String why) {
+        euros = pay(p, euros);
         if (euros <= 0) return;
         Wallet.add(p, euros);
         p.sendSystemMessage(Component.literal("👋 " + why + " You get " + Wallet.format(euros) + " back.").withStyle(ChatFormatting.YELLOW));
     }
 
-    private static void earned(UUID player) {
+    /** Takes euros out of what we hold for p. Returns how much there was to take. */
+    private static int pay(ServerPlayer p, int euros) {
+        int held = p.getAttachedOrElse(PAID, 0), taken = Math.min(held, euros);
+        if (held - taken <= 0) p.removeAttached(PAID);
+        else p.setAttached(PAID, held - taken);
+        return taken;
+    }
+
+    private static void earned(UUID player, int euros) {
         ServerPlayer p = online(player);
-        if (p != null) p.removeAttached(PAID);
-        else EARNED_OFFLINE.add(player);
+        if (p != null) pay(p, euros);
+        else EARNED_OFFLINE.merge(player, euros, Integer::sum);
     }
 
     private static ServerPlayer online(UUID id) { return server == null ? null : server.getPlayerList().getPlayer(id); }
 
     // ── the call ──
 
-    /** These players are on the call from now on: whoever booked a helper gets them. */
+    /** These players are on the call from now on: whoever booked a helper gets them. Who booked more keeps those for a Code Zwart. */
     public static void start(UUID hospital, Collection<UUID> players, int triage) {
+        int most = triage == Calls.Triage.ZWART.ordinal() ? MAX_ZWART : 1;
         for (UUID id : players) {
-            HelperType type = BOOKED.remove(id);
-            if (type == null) continue;
-            SHIFTS.put(id, new Shift(hospital, type, triage));
+            List<HelperType> types = BOOKED.remove(id);
+            if (types == null) continue;
+            List<Shift> shifts = SHIFTS.computeIfAbsent(id, k -> new ArrayList<>());
+            for (HelperType t : types) {
+                if (shifts.size() < most) shifts.add(new Shift(hospital, t, triage));
+                else BOOKED.computeIfAbsent(id, k -> new ArrayList<>()).add(t);
+            }
         }
     }
 
-    /** Too many real colleagues: all helpers of this call walk off, with a refund. */
-    public static void enoughHands(UUID hospital) {
-        for (Map.Entry<UUID, Shift> e : List.copyOf(SHIFTS.entrySet())) {
-            if (!e.getValue().hospital.equals(hospital)) continue;
-            SHIFTS.remove(e.getKey());
-            sendOff(e.getValue());
-            // Offline: they still have PAID and no shift, so they get it back when they join.
-            ServerPlayer p = online(e.getKey());
-            if (p != null) refund(p, "Enough hands, so your " + e.getValue().type.displayName + " goes home.");
+    /** This many real colleagues showed up. Alone you keep everybody you brought, with two it's one helper each, with more they all go home. Refunded. */
+    public static void team(UUID hospital, int size) {
+        if (size <= 1) return;
+        int most = size > MAX_TEAM ? 0 : 1;
+        for (UUID id : List.copyOf(SHIFTS.keySet())) {
+            List<Shift> shifts = SHIFTS.get(id);
+            while (shifts.size() > most && shifts.getLast().hospital.equals(hospital)) {
+                Shift s = shifts.removeLast();
+                sendOff(s);
+                // Offline: they still have PAID and no shift, so they get it back when they join.
+                ServerPlayer p = online(id);
+                if (p != null) refund(p, s.type.euros, "Enough hands, so your " + s.type.displayName + " goes home.");
+            }
+            if (shifts.isEmpty()) SHIFTS.remove(id);
         }
     }
 
     /** p's part of the call is over (home, or dead). The helper has earned their money. */
     public static void finish(UUID player, String message) {
-        Shift s = SHIFTS.remove(player);
-        if (s == null) return;
-        sendOff(s);
-        earned(player);
+        List<Shift> shifts = SHIFTS.remove(player);
+        if (shifts == null) return;
         ServerPlayer p = online(player);
-        if (p != null) p.sendSystemMessage(Component.literal("👋 " + s.type.displayName + ": " + message).withStyle(s.type.color));
+        for (Shift s : shifts) {
+            sendOff(s);
+            earned(player, s.type.euros);
+        }
+        HelperType first = shifts.getFirst().type;
+        if (p != null) p.sendSystemMessage(Component.literal("👋 " + first.displayName + ": " + message).withStyle(first.color));
     }
 
     /** The call is over for everyone. */
     public static void callEnded(UUID hospital) {
-        for (Map.Entry<UUID, Shift> e : List.copyOf(SHIFTS.entrySet()))
-            if (e.getValue().hospital.equals(hospital)) finish(e.getKey(), "\"Call over? Then I'm off. Invoice is paid, thanks.\"");
+        for (Map.Entry<UUID, List<Shift>> e : List.copyOf(SHIFTS.entrySet()))
+            if (e.getValue().getFirst().hospital.equals(hospital)) finish(e.getKey(), "\"Call over? Then I'm off. Invoice is paid, thanks.\"");
     }
 
     /** An operator reset p's career: no helper, no refund. */
     public static void forget(ServerPlayer p) {
         BOOKED.remove(p.getUUID());
-        Shift s = SHIFTS.remove(p.getUUID());
-        if (s != null) sendOff(s);
+        List<Shift> shifts = SHIFTS.remove(p.getUUID());
+        if (shifts != null) shifts.forEach(Helpers::sendOff);
         p.removeAttached(PAID);
     }
 
@@ -225,10 +263,11 @@ public final class Helpers {
 
     static void onDeath(HelperEntity e) {
         UUID id = e.employerId();
-        Shift s = id == null ? null : SHIFTS.get(id);
-        if (s == null || s.entity != e) return;
-        SHIFTS.remove(id);
-        earned(id);
+        Shift s = id == null ? null : shiftsOf(id).stream().filter(q -> q.entity == e).findFirst().orElse(null);
+        if (s == null) return;
+        SHIFTS.get(id).remove(s);
+        if (SHIFTS.get(id).isEmpty()) SHIFTS.remove(id);
+        earned(id, s.type.euros);
         ServerPlayer p = online(id);
         if (p == null) return;
         p.sendSystemMessage(Component.literal("☠ Your " + s.type.displayName + " went down. The " + Wallet.format(s.type.euros)
@@ -237,8 +276,7 @@ public final class Helpers {
     }
 
     public static void tick(MinecraftServer srv) {
-        for (Map.Entry<UUID, Shift> en : List.copyOf(SHIFTS.entrySet())) {
-            Shift s = en.getValue();
+        for (Map.Entry<UUID, List<Shift>> en : List.copyOf(SHIFTS.entrySet())) for (Shift s : List.copyOf(en.getValue())) {
             ServerPlayer p = srv.getPlayerList().getPlayer(en.getKey());
             if (s.entity != null && s.entity.isAlive()) s.health = s.entity.getHealth();
             if (p == null) {   // logged off: the helper waits with them
@@ -295,6 +333,11 @@ public final class Helpers {
         return e;
     }
 
+    /** How many of this hospital's helpers are still standing on their call. */
+    public static int standing(UUID hospital) {
+        return (int) SHIFTS.values().stream().flatMap(List::stream).filter(s -> s.hospital.equals(hospital)).count();
+    }
+
     // ── for the call and loot rules ──
 
     /** The player a kill belongs to: the killer, or on call mobs also the employer of the helper who did it. */
@@ -308,7 +351,7 @@ public final class Helpers {
 
     /** A call patient died: any Co-assistent close by may faint. */
     public static void patientDied(Entity patient) {
-        for (Shift s : SHIFTS.values())
+        for (List<Shift> shifts : SHIFTS.values()) for (Shift s : shifts)
             if (s.entity != null && s.entity.isAlive() && s.entity.level() == patient.level() && s.entity.distanceToSqr(patient) < 36) s.entity.seeBlood();
     }
 }
