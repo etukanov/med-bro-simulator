@@ -112,7 +112,7 @@ final class GuidePages {
             {"Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"},
             {"Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."},
             {"Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."},
-            {"Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, emeralds, rotten flesh, old weapons. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."},
+            {"Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, old weapons, trinkets, medication. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."},
             {"Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"},
             {"Ranks 0 to 4", "**Aspirant**: start\n**Student**: 100 XP\n**Stagiair**: 350\n**Co-assistent**: 900 + White Coat\n**ASO** / **HAIO**: 2000 + Training Position\n**ANIOS**: 1500"},
             {"Ranks 5 to 8", "**5** your class: 4500 + RIZIV Number\n**6** Staflid, Praktijkhouder: 9000\n**7** Diensthoofd, Kringvoorzitter: 16000\n**8** Professor: 30000 + PhD + Boron"},
