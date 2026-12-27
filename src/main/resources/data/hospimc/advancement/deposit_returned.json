@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:first_boss",
+  "display": {
+    "icon": {
+      "id": "hospimc:kot_bells"
+    },
+    "title": "Deposit Returned",
+    "description": "Take the deposits back from the Landlord of a Studentenkot"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

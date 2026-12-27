@@ -13,7 +13,6 @@ import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -23,7 +22,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import nl.hospimc.Config;
 import nl.hospimc.block.BouwhekBlock;
@@ -31,9 +29,7 @@ import nl.hospimc.worldgen.BouwwerfStructure;
 import nl.hospimc.worldgen.RaidStructure;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.BiFunction;
 
 /**
@@ -41,7 +37,7 @@ import java.util.function.BiFunction;
  * Where things are comes from the building's own template. {@link Calls} runs the call and asks the building what's next;
  * {@link SiteLock} keeps everybody else out.
  */
-abstract class Site {
+abstract class Site extends Building {
     /** The buildings. closed: the part nobody gets into without the call; doorstep: where they end up instead. Both in the coordinates of the drawing in tools/. */
     enum Kind {
         BOUWWERF("Jessa Ziekenhuis bouwwerf", BouwwerfStructure.KEY, Level.OVERWORLD, BouwwerfStructure.GROUND, new BoundingBox(2, -8, 4, 60, 34, 30), new BlockPos(31, 1, 38), BouwwerfStructure.CRATE.below(BouwwerfStructure.GROUND), Bouwwerf::new),
@@ -94,20 +90,12 @@ abstract class Site {
         void say(String line, net.minecraft.ChatFormatting color);
     }
 
-    static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
-
     final Kind kind;
-    final ServerLevel level;
-    final BoundingBox box;
-    private final PoolElementStructurePiece piece;
-    private final Map<Block, List<StructureBlockInfo>> blocks = new HashMap<>();
     Step step;
 
     Site(Kind kind, ServerLevel level, PoolElementStructurePiece piece) {
+        super(level, piece, kind.structure.identifier(), kind.ground);
         this.kind = kind;
-        this.level = level;
-        this.piece = piece;
-        this.box = piece.getBoundingBox();
     }
 
     // ── finding one ──
@@ -145,33 +133,11 @@ abstract class Site {
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c);
     }
 
-    /** A place in the drawing (ground = y 0), in the world. */
-    BlockPos at(int x, int y, int z) {
-        return StructureTemplate.transform(new BlockPos(x, y + kind.ground, z), Mirror.NONE, piece.getRotation(), BlockPos.ZERO).offset(piece.getPosition());
-    }
-
-    BlockPos at(BlockPos p) { return at(p.getX(), p.getY(), p.getZ()); }
-
     /** The part that is closed without the call. */
     BoundingBox closed() {
         BoundingBox c = kind.closed;
         return BoundingBox.fromCorners(at(c.minX(), c.minY(), c.minZ()), at(c.maxX(), c.maxY(), c.maxZ()));
     }
-
-    /** Height in the drawing. */
-    int height(int y) { return y - box.minY() - kind.ground; }
-
-    int floor(int y) { return box.minY() + kind.ground + y; }
-
-    // ── its blocks ──
-
-    /** Every place in the building where this kind of block belongs, with the state it was built in. */
-    List<StructureBlockInfo> all(Block block) {
-        return blocks.computeIfAbsent(block, b -> level.getStructureTemplateManager().getOrEmpty(kind.structure.identifier())
-                .filterBlocks(piece.getPosition(), new StructurePlaceSettings().setRotation(piece.getRotation()), b));
-    }
-
-    void put(BlockPos pos, BlockState state) { if (level.getBlockState(pos) != state) level.setBlock(pos, state, QUIET); }
 
     /**
      * As good as new, whatever the last visitors broke, took or built: every block of the drawing goes back, the barrels are full again and

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/dirty_dishes"
+  },
+  "facing=east": {
+   "model": "hospimc:block/dirty_dishes",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/dirty_dishes",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/dirty_dishes",
+   "y": 270
+  }
+ }
+}

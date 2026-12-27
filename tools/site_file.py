@@ -37,8 +37,9 @@ def entry(s):
     if props: e['properties'] = dict(p.split('=') for p in props[:-1].split(','))
     return e
 
-def save(name, size, blocks_at, state, is_air, entities):
-    """blocks_at: {(x, y, z): name}; state(x, y, z): the block state to write there; is_air(x, y, z): write air where there is no block."""
+def save(name, size, blocks_at, state, is_air, entities, data={}):
+    """blocks_at: {(x, y, z): name}; state(x, y, z): the block state to write there; is_air(x, y, z): write air where there is no block;
+    data: {(x, y, z): what else the block remembers, like the lines of a sign}."""
     W, D, Y0, Y1 = size
     palette, blocks = {}, []
     for y in range(Y0, Y1+1):
@@ -49,6 +50,7 @@ def save(name, size, blocks_at, state, is_air, entities):
                 else: continue
                 b = {'pos': [x, y - Y0, z], 'state': palette.setdefault(s, len(palette))}
                 if blocks_at.get((x, y, z)) == 'loot_barrel': b['nbt'] = {'id': 'minecraft:barrel', 'LootTable': f'hospimc:chests/{name}'}
+                if (x, y, z) in data: b['nbt'] = data[x, y, z]
                 blocks.append(b)
     root = {'DataVersion': 5141, 'size': [W, Y1-Y0+1, D], 'palette': [entry(s) for s in palette], 'blocks': blocks, 'entities': entities}
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'../src/main/resources/data/hospimc/structure/{name}.nbt')

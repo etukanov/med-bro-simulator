@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/prize_table"
+  },
+  "facing=east": {
+   "model": "hospimc:block/prize_table",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/prize_table",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/prize_table",
+   "y": 270
+  }
+ }
+}

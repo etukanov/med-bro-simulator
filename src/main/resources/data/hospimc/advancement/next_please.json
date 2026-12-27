@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:root",
+  "display": {
+    "icon": {
+      "id": "hospimc:vending_machine"
+    },
+    "title": "Next, Please",
+    "description": "Get to the front of the queue in the Wachtzaal, in the End",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

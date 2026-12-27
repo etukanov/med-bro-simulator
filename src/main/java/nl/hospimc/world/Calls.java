@@ -1689,7 +1689,7 @@ public final class Calls {
         return dirs[Math.floorMod(bearing, 8)];
     }
 
-    private static void title(ServerPlayer p, Component title, Component sub) {
+    static void title(ServerPlayer p, Component title, Component sub) {
         p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
         p.connection.send(new ClientboundSetTitleTextPacket(title));
     }

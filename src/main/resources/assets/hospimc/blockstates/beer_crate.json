@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/beer_crate"
+  },
+  "facing=east": {
+   "model": "hospimc:block/beer_crate",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/beer_crate",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/beer_crate",
+   "y": 270
+  }
+ }
+}

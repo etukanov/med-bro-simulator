@@ -27,6 +27,7 @@
     "client.AbstractContainerScreenMixin",
     "client.BossHealthOverlayAccessor",
     "client.CreativeModeInventoryScreenMixin",
+    "client.EndermanRendererMixin",
     "client.EntityRenderDispatcherMixin",
     "client.EntityRenderersMixin",
     "client.InventoryScreenMixin",

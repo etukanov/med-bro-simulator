@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/armchair"
+  },
+  "facing=east": {
+   "model": "hospimc:block/armchair",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/armchair",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/armchair",
+   "y": 270
+  }
+ }
+}

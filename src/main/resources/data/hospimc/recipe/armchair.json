@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "minecraft:red_wool",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "W  ",
+    "WWW",
+    "S S"
+  ],
+  "result": {
+    "id": "hospimc:armchair"
+  }
+}
