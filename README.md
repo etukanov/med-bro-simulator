@@ -1409,8 +1409,8 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
 (it already needs to be there for the items and blocks).
 
 - **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
-  (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
-  below it. It moves down by itself when boss bars or effect icons need the space.
+  (1, 2 or 4 blocks per pixel) and then turns it off. Your X, Y (height) and Z are in the corner above it, how far
+  your call is below it. It moves down by itself when boss bars or effect icons need the space.
 - **Minimap settings**: click **Settings** in Het Dossier (**Y**) or **HUD settings** on the big map (**M**). Zoom, size
   (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
   they are saved in `config/hospimc-client.properties`.
