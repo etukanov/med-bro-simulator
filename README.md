@@ -360,7 +360,7 @@ how often they appear.
 ### Places to explore
 
 Three bigger buildings that you play without a call. They are never locked, so rivals can walk in, and the boss and the loot are there
-once per building. The Studentenkot and the Rusthuis together appear about once per 600 by 600 blocks (most are a Studentenkot), the Wachtzaal about once per 800 by 800
+once per building. The Studentenkot and the Rusthuis together appear about once per 650 by 650 blocks (most are a Studentenkot), the Wachtzaal about once per 800 by 800
 in the outer End, only in unexplored land and never close to a village or another building of the mod.
 
 | Place | Where | What to do | Reward |
