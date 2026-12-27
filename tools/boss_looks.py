@@ -505,6 +505,53 @@ def minister_of_health():
 
 # ───────────────────────────── Kerstwacht ─────────────────────────────
 
+def landlord():
+    """Vest, slippers, a ring with every key but yours. The contract is longer than the cellar."""
+    s = Boss('landlord', 225)
+    s.person('dba27e', 'c07f5e', '4a3a2c', '4a5a3a', '8a4a3e'); s.rect('head', 'front', 0, 7, 8, 3, '9a8674', 6); s.rect('head', 'front', 2, 8, 4, 1, '7a2f2a', 0)      # five o'clock, all day
+    s.fill('hair', None); s.fill('hair', '4a3a2c', ('back',)); s.rect('hair', 'left', 3, 0, 5, 6, '4a3a2c', 5); s.rect('hair', 'right', 0, 0, 5, 6, '4a3a2c', 5)
+    for x in (1, 3, 5, 7): s.rect('hair', 'top', x, 0, 1, 8, '4a3a2c', 5)                                                                        # combed over
+    s.fill('mullet', '4a3a2c', noise=8); s.stripes('mullet', '362a1e', 2)
+    s.fill('moustache', '4a3a2c', noise=6); s.fill('brows', '3a2c20'); s.rect('brows', 'front', 3, 0, 2, 1, None)
+    s.fill('cigar', '7a4a26', noise=6); s.fill('cigar', 'ff7a2a', ('front',), noise=0)
+    s.clothes('f0ece0', 'dba27e', '4a4a52', 'dba27e', 0)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, None)
+    for a in ('r_arm', 'l_arm'): s.fill(a, 'dba27e'); s.speckle(a, ['8a5a3e'], .16)
+    s.rect('body', 'front', 0, 0, 2, 3, 'dba27e', 3); s.rect('body', 'front', 6, 0, 2, 3, 'dba27e', 3); s.speckle('body', ['d8c26a', 'b8642e'], .06, ('front',))
+    s.fill('belly', 'f0ece0'); s.speckle('belly', ['d8c26a', 'b8642e', 'c22a2a'], .09); s.stripes('belly', 'dcd6c6', 2); s.rect('belly', 'front', 3, 7, 2, 2, 'dba27e', 3)
+    s.fill('chain', None); s.art('chain', 'front', 0, 0, ['y.....y', 'y.....y', '.y...y.', '..y.y..', '..yYy..'], {'y': 'f2c21a', 'Y': 'fff0a0'})
+    s.fill('belt', '3a2616'); s.rect('belt', 'front', 4, 0, 2, 2, 'f2c21a', 0)
+    for b, c in (('keys_1', 'f2c21a'), ('keys_2', 'c9d2da'), ('keys_3', 'd08a3a')): s.fill(b, c); s.rect(b, 'front', 0, 3, 1, 9, None); s.rect(b, 'back', 1, 3, 1, 9, None)
+    s.fill('contract', 'f6f2e2', noise=2); s.stripes('contract', '8a8f98', 2, ('top',), False, 1); s.fill('contract_end', 'f6f2e2', noise=2); s.stripes('contract_end', '8a8f98', 2, ('front', 'back'), False, 1); s.rect('contract_end', 'front', 4, 7, 3, 1, 'c2202c', 0)
+    s.fill('watch', 'f2c21a'); s.rect('watch', 'left', 1, 0, 3, 2, 'fbfbf8', 0)
+    s.stripes('r_leg', '5a5a64', 2); s.stripes('l_leg', '5a5a64', 2)
+    for b in ('r_slipper', 'l_slipper'): s.fill(b, '7a2f34'); s.stripes(b, 'b0906a', 2, ('top',)); s.fill(b, 'e8dcc0', ('back',))
+    s.save()
+
+
+def bingo_caller():
+    """The jacket has more sequins than the residents have teeth. The smile is painted on. The ball is not a prop."""
+    s = Boss('bingo_caller', 226)
+    s.person('f0b48a', 'd88a5e', '1c1512', '2a5a9a', 'b03a3a'); s.rect('head', 'front', 0, 6, 2, 2, 'e08a6a', 3); s.rect('head', 'front', 6, 6, 2, 2, 'e08a6a', 3)
+    s.fill('toupee', '8a4a1c', noise=8); s.stripes('toupee', '6a3410', 2); s.fill('quiff', 'a85a24', noise=8); s.stripes('quiff', '6a3410', 3)
+    s.spectacles('f2c21a'); s.fill('grin', 'ffffff', noise=0); s.stripes('grin', 'c8c8c8', 2, ('front',))
+    s.clothes('f4f4f0', 'd4d4cc', '1a1a22', '0c0c10', 12)
+    s.stripes('body', 'd8d4e4', 3, ('front',)); s.rect('body', 'front', 4, 3, 1, 1, '1a1a22', 0); s.rect('body', 'front', 4, 6, 1, 1, '1a1a22', 0)
+    s.coat('b01f6a', '7a1248', 15, 3); s.speckle('coat', ['ff9ad0', 'ffe0f0', 'e03a94', '8a1450'], .5)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, 'b01f6a'); s.speckle(a, ['ff9ad0', 'ffe0f0', 'e03a94', '8a1450'], .5); s.fill(a, 'f4f4f0', SIDES, 11, 1); s.fill(a, None, ('bottom',))
+    for b in ('collar_r', 'collar_l'): s.fill(b, '15151b')
+    for b in ('bow_r', 'bow_l'): s.fill(b, 'f2c21a'); s.speckle(b, ['c2202c'], .3)
+    s.fill('knot', 'c2202c'); s.stripes('r_leg', '3a3a48', 4, ('left', 'right')); s.stripes('l_leg', '3a3a48', 4, ('left', 'right'))
+    s.fill('mic', '1c1c20'); s.fill('mic_head', 'aeb6be'); s.speckle('mic_head', ['6a727c'], .5, SIDES + ('top', 'bottom'))
+    s.fill('ball', 'f8f4e8', noise=2)
+    for side in SIDES: s.art('ball', side, 1, 1, ['rrrrrr', 'rwwwwr', 'r2w22r', 'r2ww2r', 'r2w2wr', 'r2w22r'], {'r': 'e0202c', 'w': 'f8f4e8', '2': '1a1a22'})
+    for side in ('top', 'bottom'): s.rect('ball', side, 0, 0, 8, 8, 'e0202c', 3)
+    s.fill('card', 'fbfbf8', noise=2)
+    for x in range(1, 7, 2):
+        for y in range(1, 7, 2): s.rect('card', 'back', x, y, 1, 1, 'e0202c' if (x + y) % 4 else '1a1a22', 0)
+    s.save()
+
+
 def kerstman():
     """BMI 41, LDL 240, sooty from the chimney. The sack holds presents and a leaflet about statins he didn't read."""
     s = Boss('kerstman', 206)
@@ -967,7 +1014,7 @@ def external_jury_member():
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, giscorrectie, kerstman,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, giscorrectie, landlord, bingo_caller, kerstman,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()

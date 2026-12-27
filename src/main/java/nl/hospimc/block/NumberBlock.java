@@ -23,6 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.world.Calls;
+import nl.hospimc.world.Places;
 
 /** The two halves of every waiting room: the ticket machine, which remembers the last number it gave, and the display with the number whose turn it is. */
 public class NumberBlock extends FurnitureBlock implements EntityBlock {
@@ -38,7 +39,7 @@ public class NumberBlock extends FurnitureBlock implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(player instanceof ServerPlayer p) || Calls.useSite(p, pos, this) || !(level.getBlockEntity(pos) instanceof Entity e)) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer p) || Calls.useSite(p, pos, this) || Places.use(p, pos, this, hit) || !(level.getBlockEntity(pos) instanceof Entity e)) return InteractionResult.SUCCESS;
         if (display) {
             e.set(p.isSecondaryUseActive() ? 0 : e.number % LAST + 1);
             level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 1.5f, 1.2f);

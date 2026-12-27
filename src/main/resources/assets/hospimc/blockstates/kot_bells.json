@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/kot_bells"
+  },
+  "facing=east": {
+   "model": "hospimc:block/kot_bells",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/kot_bells",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/kot_bells",
+   "y": 270
+  }
+ }
+}

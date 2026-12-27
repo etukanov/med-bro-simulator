@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 27122026,
+    "spacing": 8,
+    "separation": 5
+  },
+  "structures": [
+    {
+      "structure": "hospimc:studentenkot",
+      "weight": 1
+    },
+    {
+      "structure": "hospimc:rusthuis",
+      "weight": 1
+    }
+  ]
+}

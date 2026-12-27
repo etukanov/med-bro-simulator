@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/pizza_box"
+  },
+  "facing=east": {
+   "model": "hospimc:block/pizza_box",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/pizza_box",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/pizza_box",
+   "y": 270
+  }
+ }
+}

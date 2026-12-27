@@ -14,7 +14,7 @@ import nl.hospimc.world.Claims;
 import nl.hospimc.world.Rooms;
 
 /** The Waiting Room's room block: right-click to sit down, right-click again (or sneak + right-click) for its menu. */
-public class WaitingBenchBlock extends RoomBlock {
+public class WaitingBenchBlock extends RoomBlock implements BenchSeat.Seat {
     public WaitingBenchBlock(Properties props, Rooms.Room room, VoxelShape shape) {
         super(props, room, shape);
     }

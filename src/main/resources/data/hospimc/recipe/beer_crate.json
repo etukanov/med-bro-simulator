@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:glass_bottle",
+    "P": "#minecraft:planks",
+    "R": "minecraft:red_dye"
+  },
+  "pattern": [
+    "BBB",
+    "PRP",
+    "PPP"
+  ],
+  "result": {
+    "id": "hospimc:beer_crate"
+  }
+}

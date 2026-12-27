@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:first_boss",
+  "display": {
+    "icon": {
+      "id": "hospimc:bingo_drum"
+    },
+    "title": "Full House",
+    "description": "Beat the Bingo Caller of Rusthuis Avondrood at their own game",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

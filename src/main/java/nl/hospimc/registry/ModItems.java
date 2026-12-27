@@ -335,6 +335,15 @@ public final class ModItems {
     public static final Item BRISTOL_CHART = furniture(ModBlocks.BRISTOL_CHART, Rarity.COMMON, "Hang it where people eat.", "Hangs on a wall", "Right-click: next type");
     public static final Item BLACKBOARD = furniture(ModBlocks.BLACKBOARD, Rarity.COMMON, "The formula stays. Nobody dares to wipe it.", "Hangs on a wall", "Right-click: next drawing");
     public static final Item SYLLABUS = furniture(ModBlocks.SYLLABUS, Rarity.COMMON, "Bought in September. Opened in January.", "Right-click: study, briefly");
+    public static final Item KOT_BELLS = furniture(ModBlocks.KOT_BELLS, Rarity.COMMON, "Eight names, three of which still live there.", "Hangs on a wall", "Right-click: everyone in the hospital hears it");
+    public static final Item BEER_CRATE = furniture(ModBlocks.BEER_CRATE, Rarity.COMMON, "Two are missing. Nobody knows anything.", "Decoration. Also a chair, a table and a bed frame.");
+    public static final Item PIZZA_BOX = furniture(ModBlocks.PIZZA_BOX, Rarity.COMMON, "The good news: there's a slice left. The bad news: 2019.", "Decoration. Don't.");
+    public static final Item ARMCHAIR = furniture(ModBlocks.ARMCHAIR, Rarity.COMMON, "Comes with a doily and a faint smell of soup.", "Right-click: sit down");
+    public static final Item BINGO_REGULAR = furniture(ModBlocks.BINGO_REGULAR, Rarity.UNCOMMON, "Hasn't missed a Thursday since 1997.", "Decoration. Don't touch her card.");
+    public static final Item ROLLATOR = furniture(ModBlocks.ROLLATOR, Rarity.COMMON, "0 to 1 km/h in nine seconds.", "Decoration");
+    public static final Item WHEELCHAIR = furniture(ModBlocks.WHEELCHAIR, Rarity.COMMON, "The good one is always on another ward.", "Right-click: sit down");
+    public static final Item BINGO_DRUM = furniture(ModBlocks.BINGO_DRUM, Rarity.UNCOMMON, "The most exciting thing on the ward since the fire drill.", "Right-click: draw a number", "Sneak + right-click: start over");
+    public static final Item VENDING_MACHINE = furniture(ModBlocks.VENDING_MACHINE, Rarity.UNCOMMON, "Has eaten more euros than the Mutualiteit.", "Right-click: insert €1", "Sometimes something falls out");
     public static final Item HOSPITAL_SIGN = register("hospital_sign", p -> new nl.hospimc.item.HospitalSignItem(ModBlocks.HOSPITAL_SIGN, p),
             new Item.Properties().useBlockDescriptionPrefix());
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);

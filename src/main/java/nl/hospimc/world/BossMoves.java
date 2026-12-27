@@ -197,6 +197,8 @@ public final class BossMoves {
             case CLERK_LOKET_4 -> new Refused(level, boss);
             case BARRIER -> new BarrierSweep(level, boss);
             case GISCORRECTIE -> new GuessCorrection(level, boss);
+            case LANDLORD -> new Indexation(level, boss);
+            case BINGO_CALLER -> new BingoCall(level, boss);
             default -> ExamMoves.move(look, level, boss);
         };
     }
@@ -522,6 +524,101 @@ public final class BossMoves {
                 effect(v, MobEffects.SLOWNESS, 3, 0);
                 if (v instanceof ServerPlayer p) p.sendSystemMessage(Component.literal("🎁 You got socks. Again.").withStyle(ChatFormatting.RED));
             }
+        }
+    }
+
+    // ───────────────────────────── the places without a call ─────────────────────────────
+
+    /** The Landlord raises the rent in three steps, each wider than the one before. Get away from him. Every hit that lands makes the next one harder, see Kot. */
+    private static final class Indexation extends Move {
+        static final int WARNING = 24, STEP = 14;
+        static final double[] RADIUS = {2.5, 4, 5.5};
+
+        Indexation(ServerLevel l, Mob b) { super(l, b, 7, 9); }
+
+        @Override
+        boolean begin() {
+            aim(target.position());
+            pose(BossLook.Cast.RAISE);
+            warn("\"INDEXATION!\" Three rises, each one wider. Back off!");
+            sound(boss.position(), SoundEvents.VILLAGER_WORK_LIBRARIAN, 2f, 0.7f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            int step = (t - WARNING + STEP) / STEP;   // 0 while it warns, 1 when the first one lands
+            if (step < RADIUS.length && t % 4 == 0) ring(boss.position(), RADIUS[step], step == 0 ? YELLOW : step == 1 ? ORANGE : RED);
+            if (t < WARNING || (t - WARNING) % STEP != 0) return t > WARNING + STEP * RADIUS.length;
+            int landed = (t - WARNING) / STEP;
+            if (landed >= RADIUS.length) return true;
+            Vec3 at = boss.position();
+            sound(at, SoundEvents.ANVIL_LAND, 0.7f, 0.8f + landed * 0.3f);
+            for (int i = 0; i < 40; i++) {
+                double a = i * Math.PI / 20, r = RADIUS[landed] * (0.4 + 0.6 * level.getRandom().nextDouble());
+                particle(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), at.x + Math.cos(a) * r, at.y + 0.3, at.z + Math.sin(a) * r, 1, 0.1, 0.1);
+            }
+            for (LivingEntity v : near(at, RADIUS[landed])) if (hit(v, 1.1)) shove(v, v.position().subtract(at), 0.5, 0.25);
+            return false;
+        }
+    }
+
+    /** The Bingo Caller reads a number: that square of the card lights up, and two seconds later it blows up. Below half health he reads two at a time. */
+    private static final class BingoCall extends Move {
+        static final int FUSE = 40;
+        private final List<Integer> squares = new ArrayList<>();
+        private Rusthuis hall;
+
+        BingoCall(ServerLevel l, Mob b) {
+            super(l, b, 24, 3);
+            rooted = false;
+        }
+
+        @Override
+        boolean begin() {
+            hall = Places.bingoOf(boss);
+            if (hall == null) return false;
+            int at = hall.squareAt(target), count = at < 0 || boss.getHealth() < boss.getMaxHealth() / 2 ? 2 : 1;
+            if (at >= 0) squares.add(at);
+            while (squares.size() < count) {
+                int s = level.getRandom().nextInt(Rusthuis.SIZE * Rusthuis.SIZE);
+                if (!squares.contains(s)) squares.add(s);
+            }
+            pose(BossLook.Cast.POINT);
+            warn("\"" + String.join("! And ", squares.stream().map(hall::name).toList()) + "!\" Get off the lit square!");
+            for (int s : squares) {
+                hall.light(s);
+                sound(hall.middle(s), SoundEvents.NOTE_BLOCK_BELL.value(), 2f, 0.7f + s % 5 * 0.15f);
+            }
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            if (t < FUSE) {
+                if (t % 5 == 0) for (int s : squares) {
+                    Vec3 c = hall.middle(s);
+                    for (double d = -1; d < 1; d += 0.25) {
+                        int color = t < FUSE / 2 ? YELLOW : RED;
+                        dust(color, c.x + d, c.y + 0.15, c.z - 1);
+                        dust(color, c.x + 1, c.y + 0.15, c.z + d);
+                        dust(color, c.x - d, c.y + 0.15, c.z + 1);
+                        dust(color, c.x - 1, c.y + 0.15, c.z - d);
+                    }
+                    if (t % 10 == 0) sound(c, SoundEvents.NOTE_BLOCK_HAT.value(), 1.5f, 1 + t / (float) FUSE);
+                }
+                return false;
+            }
+            List<ServerPlayer> inside = level.players().stream().filter(p -> p.isAlive() && hall.inHall(p)).toList();
+            for (int s : squares) {
+                Vec3 c = hall.middle(s);
+                particle(ParticleTypes.EXPLOSION, c.x, c.y + 0.5, c.z, 3, 0.7, 0);
+                particle(ParticleTypes.LAVA, c.x, c.y + 0.3, c.z, 12, 0.7, 0);
+                sound(c, SoundEvents.GENERIC_EXPLODE.value(), 1.2f, 1.3f);
+                for (LivingEntity v : near(c, 2)) if (hall.squareAt(v) == s && hitOnce(v, 1.6)) shove(v, v.position().subtract(c), 0.4, 0.45);
+                hall.mark(s, inside);
+            }
+            return true;
         }
     }
 
