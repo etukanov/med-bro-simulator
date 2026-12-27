@@ -25,11 +25,19 @@ public final class Advancements {
     private static final int RICH = 10_000;
 
     /** The mini-bosses of the normal calls, by name, and their part of "all_bosses". */
-    private static final Map<String, String> BOSSES = Map.of(
+    private static final Map<String, String> BOSSES = bosses(
             "The Hypochondriac", "hypochondriac", "Drunk Student at the ER", "drunk_student",
             "The Chief Resident", "chief_resident", "The Patient's Angry Mother", "angry_mother",
             "Head Nurse Godelieve", "godelieve", "Big Pharma Rep", "pharma_rep",
-            "The Medical Director", "medical_director", "Professor Boulpaep", "boulpaep", "Professor Boron", "boron");
+            "The Medical Director", "medical_director", "Professor Boulpaep", "boulpaep", "Professor Boron", "boron",
+            "Skelet van de anatomieles", "anatomy_skeleton", "The Decompression Chamber", "decompression_chamber", "The Big Pharma CEO", "pharma_ceo",
+            "The CEO of the Private Clinic", "clinic_ceo", "The Head of the Burns Unit", "burns_unit", "The Head Nurse of the Closed Ward", "closed_ward");
+
+    private static Map<String, String> bosses(String... namesAndParts) {
+        Map<String, String> m = new java.util.HashMap<>();
+        for (int i = 0; i < namesAndParts.length; i += 2) m.put(namesAndParts[i], namesAndParts[i + 1]);
+        return m;
+    }
 
     private Advancements() {}
 

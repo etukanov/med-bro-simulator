@@ -32,7 +32,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Guardian;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -136,7 +135,6 @@ public final class BossMoves {
                 continue;
             }
             if (!level.isPositionEntityTicking(f.boss.blockPosition())) continue;   // nobody near: it waits
-            showBeam(level, f);
             if (f.move == null) {
                 if (level.getGameTime() < f.next || !f.boss.onGround() && !f.boss.isInWater() || f.boss.isPassenger()) continue;
                 Move m = f.look == BossLook.MINISTER_OF_HEALTH ? ministerMove(f.attacks, level, f.boss) : move(f.look, level, f.boss);
@@ -213,20 +211,6 @@ public final class BossMoves {
             }
         }
         return true;
-    }
-
-    /** The Decompression Chamber is still an elder guardian, but without the vanilla renderer its laser would be invisible. */
-    private static void showBeam(ServerLevel level, Fight f) {
-        if (f.move != null || !(f.boss instanceof Guardian g) || !g.hasActiveAttackTarget() || level.getGameTime() % 2 != 0) return;
-        LivingEntity target = g.getActiveAttackTarget();
-        if (target == null) return;
-        Vec3 from = g.getEyePosition(), to = target.position().add(0, target.getBbHeight() / 2, 0);
-        int n = (int) Math.max(1, from.distanceTo(to) * 2);
-        float loaded = g.getAttackAnimationScale(0);
-        for (int i = 1; i < n; i++) {
-            Vec3 p = from.lerp(to, i / (double) n);
-            level.sendParticles(new DustParticleOptions(loaded > 0.7f ? RED : YELLOW, 0.6f + loaded), true, true, p.x, p.y, p.z, 1, 0, 0, 0, 0);
-        }
     }
 
     // ───────────────────────────── what they share ─────────────────────────────
@@ -1160,7 +1144,7 @@ public final class BossMoves {
         }
     }
 
-    // ───────────────────────────── Code Zwart ─────────────────────────────
+    // ───────────────────────────── special calls and Code Zwart ─────────────────────────────
 
     /** The Skelet van de anatomieles needs a volunteer. The circle follows you, stops, and that is where all 206 bones come down. */
     private static final class Volunteer extends Move {
