@@ -50,7 +50,7 @@ final class Mutualiteit extends Site {
 
     private List<Integer> order = List.of(1, 2, 3);
     private int stamps, waited;
-    private boolean stamping;
+    private boolean stamping, deserted;
     private long rang;
 
     Mutualiteit(ServerLevel level, PoolElementStructurePiece piece) { super(Kind.MUTUALITEIT, level, piece); }
@@ -67,7 +67,7 @@ final class Mutualiteit extends Site {
         step = Steps.FORM;
         order = shuffled(List.of(1, 2, 3), level.getRandom());
         stamps = waited = 0;
-        stamping = false;
+        stamping = deserted = false;
         gates(ModBlocks.BOUWHEK, false);
     }
 
@@ -99,10 +99,11 @@ final class Mutualiteit extends Site {
         int loket = order.get(stamps);
         StructureBlockInfo desk = all(ModBlocks.LOKET).stream().filter(i -> loket(i.pos()) == loket).toList().get(2);   // the middle of five
         if (inZone.stream().noneMatch(p -> Math.abs(p.getY() - desk.pos().getY()) < 3 && p.blockPosition().distSqr(desk.pos()) < NEAR * NEAR)) {
-            if (waited % 5 == 0) raid.say("🪟 Loket " + loket + ": \"Hello? If nobody's here I'm closing.\"", ChatFormatting.GRAY);
-            waited = waited / 5 * 5 + 1;   // you keep most of it, and hear this only once
+            if (!deserted) raid.say("🪟 Loket " + loket + ": \"Hello? If nobody's here I'm closing.\"", ChatFormatting.GRAY);
+            deserted = true;
             return;
         }
+        deserted = false;
         waited++;
         if (waited % 4 == 0) level.playSound(null, desk.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.5f, 0.8f);
         int goal = (int) Math.ceil(raid.killsNeeded() * (stamps + 1) / (STAMPS + 1.0));

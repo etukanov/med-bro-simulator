@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:zwart",
+  "display": {
+    "icon": {
+      "id": "hospimc:syllabus"
+    },
+    "title": "Guess Correction",
+    "description": "Pass the exam at the UHasselt and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

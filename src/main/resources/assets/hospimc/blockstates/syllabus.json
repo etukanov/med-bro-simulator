@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/syllabus"
+  },
+  "facing=east": {
+   "model": "hospimc:block/syllabus",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/syllabus",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/syllabus",
+   "y": 270
+  }
+ }
+}

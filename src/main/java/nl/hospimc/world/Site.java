@@ -43,7 +43,8 @@ abstract class Site extends Building {
         BOUWWERF("Jessa Ziekenhuis bouwwerf", BouwwerfStructure.KEY, Level.OVERWORLD, BouwwerfStructure.GROUND, new BoundingBox(2, -8, 4, 60, 34, 30), new BlockPos(31, 1, 38), BouwwerfStructure.CRATE.below(BouwwerfStructure.GROUND), Bouwwerf::new),
         FERRY("MS Norovirus", RaidStructure.FERRY, Level.OVERWORLD, RaidStructure.FERRY_GROUND, new BoundingBox(1, -5, 11, 88, 27, 29), new BlockPos(46, 1, 34), RaidStructure.FERRY_CRATE, Ferry::new),
         MUTUALITEIT("De Mutualiteit", RaidStructure.MUTUALITEIT, Level.NETHER, RaidStructure.MUTUALITEIT_GROUND, new BoundingBox(13, 0, 13, 39, 24, 34), new BlockPos(26, 1, 44), RaidStructure.MUTUALITEIT_CRATE, Mutualiteit::new),
-        PARKING("The hospital car park", RaidStructure.PARKING, Level.OVERWORLD, RaidStructure.PARKING_GROUND, new BoundingBox(0, -27, 4, 47, -1, 39), new BlockPos(5, 1, 1), RaidStructure.PARKING_CRATE, Parking::new);
+        PARKING("The hospital car park", RaidStructure.PARKING, Level.OVERWORLD, RaidStructure.PARKING_GROUND, new BoundingBox(0, -27, 4, 47, -1, 39), new BlockPos(5, 1, 1), RaidStructure.PARKING_CRATE, Parking::new),
+        UHASSELT("UHasselt", RaidStructure.UHASSELT, Level.OVERWORLD, RaidStructure.UHASSELT_GROUND, new BoundingBox(3, 0, 3, 80, 16, 45), new BlockPos(13, 1, 49), RaidStructure.UHASSELT_CRATE, UHasselt::new);
 
         final String displayName;
         final ResourceKey<Structure> structure;
