@@ -158,7 +158,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.
 
-**Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
+**Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
 
@@ -175,6 +175,8 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 | Code Zwart | tier 5 online + Emergency III | one of our own buildings (the Jessa Ziekenhuis bouwwerf, the ferry MS Norovirus, De Mutualiteit in the Nether, the hospital car park, the UHasselt), can drop Legendaries |
 
 **Special calls.** Many Oranje and Rood calls have their own patients, boss and twist. **Anatomy Night**: some skeletons get up again. **Diving Club Party**: you jump high and fall slowly. **Pharma Congress**: free samples with random side effects. **Private Clinic**: insured patients with extra hearts. **Burns Unit Overflow**: hits set you on fire. **Closed Ward Open Day**: don't sprint, they hear you.
+
+**Code Zwart is for a team** of three, or one doctor with three helpers. Every pair of hands you're short makes everybody there hit harder and walk faster. Alone, without Bijscholing courses on your gear? Bring a stretcher.
 
 **Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 
