@@ -156,10 +156,17 @@ public final class Calls {
         RIZIV_AUDIT("RIZIV Audit", "An inspector checks every invoice: worth more, but the mini-boss is extra tough.", 60),
         HYPOCHONDRIAC_CONVENTION("Hypochondriac Convention", "Swarms of patients with nothing wrong (and head lice). More of them, but weaker.", 20),
         LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers show up the moment the boss drops. Great bonus, if you get out.", 75),
+        // Each belongs to one colour, with its own patients and boss: see SpecialCall. Never picked at random for another call.
+        ANATOMY_NIGHT("Anatomy Night", "The teaching material got out. Some of it gets up again after you treated it.", 40),
+        DIVING_CLUB("Diving Club Party", "They rented the decompression chamber for a party. You jump high and fall slowly.", 40),
+        PHARMA_CONGRESS("Pharma Congress", "Free lunch, free crossbows, and a free sample every 20 seconds. Read the side effects.", 45),
+        PRIVATE_CLINIC("Private Clinic", "Rich patients, rich invoices. All of them are insured, so they take a lot more treatment.", 80),
+        BURNS_UNIT("Burns Unit Overflow", "The burns unit is full, so they're outside. Still burning, and it's contagious.", 65),
+        CLOSED_WARD("Closed Ward Open Day", "Somebody left the door of the closed ward open. Don't run: they hear everything.", 60),
         /** Only during the {@link Kerstwacht}, never picked at random. */
         CHIMNEY("Man Stuck in a Chimney", "He went in head first with a sack and a BMI of 41. The fire brigade says it's medical.", 50);
 
-        private static final List<Modifier> RANDOM = java.util.Arrays.stream(values()).filter(m -> m != NONE && m != CHIMNEY).toList();
+        private static final List<Modifier> RANDOM = java.util.Arrays.stream(values()).filter(m -> m != NONE && m.ordinal() < ANATOMY_NIGHT.ordinal()).toList();
 
         public final String displayName, description;
         public final int rewardPct;
@@ -483,6 +490,10 @@ public final class Calls {
                 t = Math.min(t, max + 1);   // the teaser shows what the next Emergency level would unlock
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
+                if (er && triage.ordinal() >= Triage.ORANJE.ordinal() && r.nextFloat() < SpecialCall.CHANCE) {
+                    list.add(SpecialCall.random(triage, r.nextInt(8), r));
+                    continue;
+                }
                 List<Boss> bosses = BOSSES.get(triage);
                 list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
             }
@@ -806,14 +817,20 @@ public final class Calls {
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
                     a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
             MobRewards.pay(killer, a == null ? MobRewards.XP : a.offer.triage.patientXp);
-            if (a != null && a.stage == Stage.FIGHT) a.kills++;
+            if (a != null && a.stage == Stage.FIGHT) {
+                a.kills++;
+                SpecialCall special = SpecialCall.of(a.offer.modifier);
+                if (special != null && special.getsUp(entity)) SpecialCall.gotUp(patient(level, a, killer, entity.blockPosition()));
+            }
         });
 
-        // Flu season: the patients cough on you.
+        // Flu season: the patients cough on you. On some special calls they do worse.
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
             if (blocked || taken <= 0 || !(victim instanceof ServerPlayer p) || source.getEntity() == null) return;
             UUID h = callOf(source.getEntity());
             Active a = h == null ? null : CALLS.get(h);
+            SpecialCall special = a == null ? null : SpecialCall.of(a.offer.modifier);
+            if (special != null) special.hurt(p);
             if (a != null && a.offer.modifier == Modifier.FLU_SEASON && p.getRandom().nextFloat() < 0.3f && !p.hasEffect(ModEffects.IMMUNITY))
                 p.addEffect(new MobEffectInstance(ModEffects.INFECTION, 200, 0));
         });
@@ -1031,7 +1048,12 @@ public final class Calls {
                 if (!inZone.isEmpty()) {   // the mini-boss waits for somebody to come back too
                     if (a.site != null) a.site.tick(a, inZone, now);
                     else if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.getFirst());
-                    else waves(level, a, inZone);
+                    else {
+                        SpecialCall special = SpecialCall.of(a.offer.modifier);
+                        ServerPlayer noisy = special == null ? null : special.tick(inZone, now / 20);
+                        if (noisy != null) patientNear(level, a, noisy);
+                        waves(level, a, inZone);
+                    }
                 }
                 if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The patients went to the hospital across the street.", ChatFormatting.RED);
             }
@@ -1072,6 +1094,8 @@ public final class Calls {
 
     private static List<EntityType<? extends Mob>> pool(Active a) {
         if (a.offer.dungeon != null) return a.offer.dungeon.pool.get();
+        SpecialCall special = SpecialCall.of(a.offer.modifier);
+        if (special != null) return special.pool.get();
         if (a.offer.modifier == Modifier.PEDIATRIC_OUTBREAK) return List.of(EntityTypes.ZOMBIE);
         List<EntityType<? extends Mob>> l = new ArrayList<>(List.of(EntityTypes.ZOMBIE, EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.HUSK));
         if (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION) l.addAll(List.of(EntityTypes.SILVERFISH, EntityTypes.SILVERFISH));
@@ -1091,18 +1115,21 @@ public final class Calls {
         RandomSource r = level.getRandom();
         int n = Math.min(cap - alive, a.offer.triage.waveSize + (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 2 : 0));
         for (int i = 0; i < n; i++) {
-            ServerPlayer target = inZone.get(r.nextInt(inZone.size()));
-            BlockPos pos = a.site != null ? a.site.patientSpot(target, r) : Spawning.surfaceNear(level, target.blockPosition(), 10, 20);
-            if (pos != null) patient(level, a, target, pos);
+            patientNear(level, a, inZone.get(r.nextInt(inZone.size())));
         }
         if (n > 0) for (ServerPlayer p : inZone) p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 1.8f);
     }
 
+    private static void patientNear(ServerLevel level, Active a, ServerPlayer target) {
+        BlockPos pos = a.site != null ? a.site.patientSpot(target, level.getRandom()) : Spawning.surfaceNear(level, target.blockPosition(), 10, 20);
+        if (pos != null) patient(level, a, target, pos);
+    }
+
     /** One patient of this call, as tough as its triage colour says. */
-    private static void patient(ServerLevel level, Active a, ServerPlayer target, BlockPos pos) {
+    private static Mob patient(ServerLevel level, Active a, ServerPlayer target, BlockPos pos) {
         List<EntityType<? extends Mob>> pool = pool(a);
         Mob mob = pool.get(level.getRandom().nextInt(pool.size())).create(level, EntitySpawnReason.EVENT);
-        if (mob == null) return;
+        if (mob == null) return null;
         mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
         if (mob instanceof Zombie z) z.setBaby(a.offer.modifier == Modifier.PEDIATRIC_OUTBREAK);
@@ -1120,7 +1147,10 @@ public final class Calls {
         mob.setPersistenceRequired();
         mob.setTarget(target);
         if (Kerstwacht.isActive() || a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.giveHat(mob);
+        SpecialCall special = SpecialCall.of(a.offer.modifier);
+        if (special != null) special.prepare(mob);
         xray(mob, a);
+        return mob;
     }
 
     // ── our own buildings: steps instead of just waves ──
@@ -1725,14 +1755,17 @@ public final class Calls {
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> hereCommand() {
         var here = Commands.literal("here");
         for (Triage t : Triage.values()) {
-            here.then(Commands.literal(t.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t, false) ? 1 : 0)
-                    .then(Commands.literal("chimney").executes(c -> testCall(c.getSource().getPlayerOrException(), t, true) ? 1 : 0)));
+            var colour = Commands.literal(t.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t, null) ? 1 : 0)
+                    .then(Commands.literal("chimney").executes(c -> testCall(c.getSource().getPlayerOrException(), t, Kerstwacht.offer(t == Triage.ZWART ? Triage.ROOD : t, 0)) ? 1 : 0));
+            for (SpecialCall s : SpecialCall.values()) if (s.triage == t)
+                colour.then(Commands.literal(s.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t, s.offer(0)) ? 1 : 0));
+            here.then(colour);
         }
         return here;
     }
 
-    /** Operator test: a call whose zone is 30 blocks away, so you can try it without the walk. */
-    private static boolean testCall(ServerPlayer p, Triage t, boolean chimney) {
+    /** Operator test: a call whose zone is 30 blocks away, so you can try it without the walk. offer: this one, or null for a random one of colour t. */
+    private static boolean testCall(ServerPlayer p, Triage t, Offer offer) {
         UUID h = Claims.hospitalOf(p);
         if (h == null) { p.sendSystemMessage(Component.literal("You need a hospital first: get invited to one, or open your own.").withStyle(ChatFormatting.RED)); return false; }
         Active old = CALLS.get(h);
@@ -1740,14 +1773,14 @@ public final class Calls {
         RandomSource r = p.getRandom();
         Modifier mod = r.nextInt(Modifier.RANDOM.size() + 1) == 0 ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
         Offer o;
-        Site site = !chimney && t == Triage.ZWART ? Site.around(p.level(), p.blockPosition()) : null;
-        if (!chimney && t == Triage.ZWART && site == null) {
+        Site site = offer == null && t == Triage.ZWART ? Site.around(p.level(), p.blockPosition()) : null;
+        if (offer == null && t == Triage.ZWART && site == null) {
             p.sendSystemMessage(Component.literal("Code Zwart only works at one of its own buildings. Stand at the door: /locate structure hospimc:").withStyle(ChatFormatting.RED)
                     .append(Component.literal(java.util.Arrays.stream(Dungeon.values()).map(d -> d.structure.identifier().getPath()).collect(java.util.stream.Collectors.joining(", "))).withStyle(ChatFormatting.GRAY)));
             return false;
         }
-        if (chimney) {
-            o = Kerstwacht.offer(t == Triage.ZWART ? Triage.ROOD : t, 0);
+        if (offer != null) {
+            o = offer;
         } else if (t == Triage.ZWART) {
             Dungeon d = Dungeon.of(site.kind);
             o = new Offer(t, Modifier.NONE, d.boss, 0, d);

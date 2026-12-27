@@ -5,7 +5,7 @@
       "id": "minecraft:totem_of_undying"
     },
     "title": "Exit Interview",
-    "description": "Help take down all nine mini-bosses of the normal calls",
+    "description": "Help take down all fifteen mini-bosses of the normal calls",
     "frame": "challenge"
   },
   "criteria": {
@@ -34,6 +34,24 @@
       "trigger": "minecraft:impossible"
     },
     "boron": {
+      "trigger": "minecraft:impossible"
+    },
+    "anatomy_skeleton": {
+      "trigger": "minecraft:impossible"
+    },
+    "decompression_chamber": {
+      "trigger": "minecraft:impossible"
+    },
+    "pharma_ceo": {
+      "trigger": "minecraft:impossible"
+    },
+    "clinic_ceo": {
+      "trigger": "minecraft:impossible"
+    },
+    "burns_unit": {
+      "trigger": "minecraft:impossible"
+    },
+    "closed_ward": {
       "trigger": "minecraft:impossible"
     }
   }
