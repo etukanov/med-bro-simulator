@@ -16,6 +16,7 @@ import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
 import nl.hospimc.item.GearTier;
 import nl.hospimc.item.Medication;
+import nl.hospimc.item.TrinketItem;
 import nl.hospimc.registry.ModItems;
 
 import java.util.HashMap;
@@ -30,10 +31,10 @@ import java.util.function.Supplier;
  * Facturation department (billing counter), two rows:
  *  - Terugbetaling (trade-in): hand in Mutualiteit klevertjes, ores and junk for euros. Huisartsen and specialists
  *    get their ereloonsupplement (+15% / +25%) on top. No limit on klevertjes; ores,
- *    emeralds, rotten flesh and old instruments together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
+ *    emeralds, rotten flesh and second-hand goods together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
  *    farms and villagers would otherwise earn far more than calls do.
  *    The receptionist takes the klevertjes too, in every hospital ({@link #tradeKlevertjes}), so a new Praktijk earns something.
- *  - Second-hand instruments (same row): a Common, Uncommon or Rare mod weapon for a few euros, see {@link #weaponPrice}.
+ *  - Second-hand goods (same row): a Common, Uncommon or Rare mod weapon or trinket, or medication, for a few euros, see {@link #salePrice}.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
@@ -41,7 +42,7 @@ import java.util.function.Supplier;
  */
 public final class Shop {
     public static final int DAILY_LIMIT = 8;
-    /** Euros per player per in-game day for vanilla items (see {@link TradeIn#limited}) and old instruments, before the ereloonsupplement. */
+    /** Euros per player per in-game day for vanilla items (see {@link TradeIn#limited}) and second-hand goods, before the ereloonsupplement. */
     public static final int TRADE_LIMIT = 100;
 
     /** Player -> [in-game day, euros they got for limited trade-ins that day]. */
@@ -53,7 +54,7 @@ public final class Shop {
 
     private static long today(ServerPlayer p) { return DayLength.dayNumber(p.level().getServer().overworld()); }
 
-    /** Euros p can still get today for ores, emeralds, rotten flesh and old instruments. */
+    /** Euros p can still get today for ores, emeralds, rotten flesh and second-hand goods. */
     public static int tradeLeft(ServerPlayer p) {
         List<Long> t = p.getAttached(TRADED);
         return t == null || t.size() != 2 || t.get(0) != today(p) ? TRADE_LIMIT : (int) Math.max(0, TRADE_LIMIT - t.get(1));
@@ -181,7 +182,7 @@ public final class Shop {
     }
 
     private static String limitText(ServerPlayer p) {
-        return "The fiscus is watching: ores, emeralds, rotten flesh and old instruments pay at most " + Wallet.format(TRADE_LIMIT)
+        return "The fiscus is watching: ores, emeralds, rotten flesh and second-hand goods pay at most " + Wallet.format(TRADE_LIMIT)
                 + " a day (" + Wallet.format(tradeLeft(p)) + " left). Klevertjes and calls have no limit.";
     }
 
@@ -223,10 +224,10 @@ public final class Shop {
                 + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
     }
 
-    // ── Second-hand instruments ──
+    // ── Second-hand goods: instruments, trinkets and medication ──
 
-    /** What an unused weapon of this tier pays, before the ereloonsupplement; 0: can't be sold. Rare stays below the €30 of the diamond in it. */
-    public static int weaponPrice(GearTier tier) {
+    /** What an unused weapon or a trinket of this tier pays, before the ereloonsupplement; 0: can't be sold. A Rare weapon stays below the €30 of the diamond in it. */
+    public static int gearPrice(GearTier tier) {
         return switch (tier) {
             case COMMON -> 1;
             case UNCOMMON -> 5;
@@ -235,11 +236,18 @@ public final class Shop {
         };
     }
 
-    /** What this very weapon pays: the more worn, the less, down to half (always at least €1). 0: can't be sold. */
-    public static int weaponPrice(ItemStack weapon) {
-        int full = isWeapon(weapon) ? weaponPrice(GearTier.of(weapon.getItem())) : 0;
-        if (full == 0 || !weapon.isDamageableItem()) return full;
-        double wear = (double) weapon.getDamageValue() / weapon.getMaxDamage();
+    /** What one of this medication pays: a quarter of its Pharmacy price rounded down, at least €1 (also for what the Pharmacy doesn't sell). */
+    public static int medicationPrice(Item item) {
+        for (Offer o : PHARMACY) if (o.item().get() == item) return Math.max(1, o.euros() / (4 * o.count()));
+        return 1;
+    }
+
+    /** What one item of this very stack pays; worn weapons pay less, down to half (always at least €1). 0: can't be sold. */
+    public static int salePrice(ItemStack stack) {
+        if (isMedication(stack)) return medicationPrice(stack.getItem());
+        int full = isSellable(stack) ? gearPrice(GearTier.of(stack.getItem())) : 0;
+        if (full == 0 || !stack.isDamageableItem()) return full;
+        double wear = (double) stack.getDamageValue() / stack.getMaxDamage();
         return (int) Math.max(1, Math.round(full * (1 - wear / 2)));
     }
 
@@ -248,27 +256,42 @@ public final class Shop {
         return Bijscholing.isGear(stack) && ModItems.gearType(stack.getItem()) == ModItems.GearType.WEAPON;
     }
 
-    /** Why this weapon can't be sold right now, or null if it can. */
-    public static String weaponBlocker(ServerPlayer p, UUID owner, ItemStack weapon) {
+    public static boolean isMedication(ItemStack stack) { return Medication.of(stack.getItem()) != null; }
+
+    /** What the second-hand button takes: mod weapons, trinkets and medication (some tiers are still refused, see {@link #saleBlocker}). */
+    public static boolean isSellable(ItemStack stack) {
+        return isWeapon(stack) || stack.getItem() instanceof TrinketItem || isMedication(stack);
+    }
+
+    /** Why this can't be sold right now, or null if at least one of the stack can. */
+    public static String saleBlocker(ServerPlayer p, UUID owner, ItemStack stack) {
         if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
-        if (!isWeapon(weapon)) return "Only instruments (mod weapons) can be sold here.";
-        int euros = weaponPrice(weapon);
-        if (euros == 0) return GearTier.of(weapon.getItem()).label + " instruments can't be sold. The ethics committee would like a word.";
+        if (!isSellable(stack)) return "Only instruments (mod weapons), trinkets and medication can be sold here.";
+        int euros = salePrice(stack);
+        if (euros == 0) return GearTier.of(stack.getItem()).label + (isWeapon(stack) ? " instruments" : " trinkets") + " can't be sold. The ethics committee would like a word.";
         return tradeLeft(p) < euros ? limitText(p) : null;
     }
 
-    /** Sells one weapon out of the player's inventory (this exact stack, not just any of the same kind). */
-    public static void sellWeapon(ServerPlayer p, UUID owner, ItemStack weapon) {
-        String why = weaponBlocker(p, owner, weapon);
+    /** How many of this stack p can still sell today. */
+    public static int saleCount(ServerPlayer p, ItemStack stack) {
+        int euros = salePrice(stack);
+        return euros == 0 ? 0 : Math.min(stack.getCount(), tradeLeft(p) / euros);
+    }
+
+    /** Sells one, or (all) as many as {@link #saleCount} allows, of this exact stack in the player's inventory, not just any of the same kind. */
+    public static void sell(ServerPlayer p, UUID owner, ItemStack stack, boolean all) {
+        String why = saleBlocker(p, owner, stack);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return;
         }
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
-            if (p.getInventory().getItem(i) != weapon) continue;
-            int euros = weaponPrice(weapon);
-            String name = weapon.getHoverName().getString();
-            p.getInventory().setItem(i, ItemStack.EMPTY);
+            if (p.getInventory().getItem(i) != stack) continue;
+            int count = all ? saleCount(p, stack) : 1;
+            int euros = count * salePrice(stack);
+            String name = (stack.getMaxStackSize() > 1 ? count + "× " : "") + stack.getHoverName().getString();
+            if (count == stack.getCount()) p.getInventory().setItem(i, ItemStack.EMPTY);
+            else stack.shrink(count);
             pay(p, name, euros, true);
             return;
         }
