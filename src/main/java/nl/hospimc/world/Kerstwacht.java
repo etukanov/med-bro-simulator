@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
@@ -21,6 +22,7 @@ import nl.hospimc.registry.ModItems;
 
 import java.time.LocalDate;
 import java.time.MonthDay;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -95,9 +97,9 @@ public final class Kerstwacht {
     }
 
     /** What De Kerstman leaves behind on top of a mini-boss's normal loot: his hat, his cookies, and coal for whoever deserves it. */
-    static void loot(ServerLevel level, net.minecraft.world.entity.LivingEntity boss) {
-        Block.popResource(level, boss.blockPosition(), new ItemStack(ModItems.KERSTMUTS));
-        Block.popResource(level, boss.blockPosition(), new ItemStack(Items.COOKIE, 4 + level.getRandom().nextInt(5)));
-        Block.popResource(level, boss.blockPosition(), new ItemStack(Items.COAL));
+    static void loot(List<ItemStack> loot, RandomSource random) {
+        loot.add(new ItemStack(ModItems.KERSTMUTS));
+        loot.add(new ItemStack(Items.COOKIE, 4 + random.nextInt(5)));
+        loot.add(new ItemStack(Items.COAL));
     }
 }

@@ -345,7 +345,7 @@ public final class Doctors {
         if (p.isSpectator() || p.isCreative()) return;
         UUID h = Claims.hospitalOf(p);
         int lvl = h == null ? 0 : Rooms.working(h, Rooms.Room.PATHOLOGY);
-        if (lvl == 0 || !Calls.onCall(p)) return;
+        if (lvl == 0 || !Calls.isOut(p)) return;
         // Level I: an intern (a quarter); II: the Anatoom-patholoog (half); III: everything.
         int pct = switch (lvl) { case 1 -> 25; case 2 -> 50; default -> 100; };
         int notas = nl.hospimc.career.Career.countItem(p, ModItems.ERELOONNOTA) * pct / 100;

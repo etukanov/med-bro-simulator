@@ -156,6 +156,9 @@ a monster can only be hurt twice a second. The mod's own monsters (examiners, pa
 health to go with it: about 35% for patients, 50 to 80% for
 bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 
+A weapon with a minimum tier keeps working in every higher tier. The three tier 4 class weapons (Suture Needle, Blood Pressure Cuff,
+DECT) are for their own class within tier 4 and for everyone from tier 5 up. Tier 5 weapons stay with their class.
+
 | Instrument | Who | Damage | Speed | DPS | On hit | Right-click (cooldown) |
 |---|---|---|---|---|---|---|
 | Exam Pencil | everyone | 5 | 2.0 | 10 | — | cram session: Speed I 8s (30s) |
@@ -163,12 +166,12 @@ bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 | Reflex Hammer | student+ | 9.5 | 1.2 | 11.4 | extra knockback, 30% slowness | — |
 | Stethoscope | stagiair+ | 9.5 | 1.6 | 15.2 | — | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
 | Syringe | co-assistent+ | 10 | 1.6 | 16 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
-| Suture Needle | ASO + specialists | 11 | 1.7 | 18.7 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
-| Blood Pressure Cuff | HAIO + Huisarts | 11.5 | 1.5 | 17.2 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
-| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS | 12 | 1.6 | 19.2 | fully charged: 4 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
-| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 14 | 0.95 | 13.3 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
-| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 16 | 1.0 | 16 | disables shields for 5s | pump: 6 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
-| DECT | ANIOS | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
+| Suture Needle | ASO, tier 5+ | 11 | 1.7 | 18.7 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
+| Blood Pressure Cuff | HAIO, tier 5+ | 11.5 | 1.5 | 17.2 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS, tier 5+ | 12 | 1.6 | 19.2 | fully charged: 4 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
+| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS, tier 5+ | 14 | 0.95 | 13.3 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
+| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS, tier 5+ | 16 | 1.0 | 16 | disables shields for 5s | pump: 6 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
+| DECT | ANIOS, tier 5+ | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 4 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
 Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage, 9 to enemies around the target + information overload, see below) and the
@@ -548,19 +551,25 @@ day once somebody opens the board.
    **Bigger team, more patients:** every colleague in the zone after the first adds 30% (Rood: 20 alone, 26 with two, 44 with
    five). The patients don't get tougher. Whoever leaves the zone, dies or disconnects stops counting after a minute; patients
    you already treated keep counting. Players from other hospitals never count.
-4. **Bring it home.** Everything a call pays is loot on the floor that you have to pick up. Once the mini-boss is down, everyone
+4. **Bring it home.** Everything a call pays is loot you have to carry. Patients drop it where they fall; the mini-boss leaves
+   everything it drops in a **loot chest** where it went down (sparkling, its coordinates are in the chat). Anyone can open it,
+   rivals too, and it disappears once it is empty. If there is no room for a chest nearby, the loot lies on the floor. Once the mini-boss is down, everyone
    on the call gets a **free ride home** with all their loot: click **[Ride home]** in the chat or type `/call home` (right-clicking a
-   Voorschrift Liggend Vervoer works too, and doesn't use it up). The ambulance takes 10 seconds, in which you can keep looting; get hit
-   and you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
+   Voorschrift Liggend Vervoer works too, and doesn't use it up). Pick up the loot first: the ambulance takes 10 seconds, and if you
+   move or get hit you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
-   until you're back, the first after 25 s. Step inside your own hospital to **extract**.
+   until the call is finished, the first after 25 s.
+5. **First one home finishes the call for everyone.** As soon as one colleague who went to the address steps inside your hospital, the
+   whole team gets the extraction bonus and the hospital can take the next call. Whoever is still out there keeps the free ride home for
+   **3 minutes** (with a reminder in the last one); after that they walk. Their loot still only counts once they're home. A colleague
+   who is offline at that moment gets the bonus if they're back within 5 minutes.
 
 **Loot.** *Ereloonnota* (unpaid invoice, €15 + ereloonsupplement): your secretary files them automatically
 whenever you stand inside your own hospital, stolen ones included. *Casusverslag* (case report): study it for
 40 XP. Call patients drop Ereloonnota's (30%), Casusverslagen (12%), klevertjes, bandages and ECTS; the
-mini-boss drops a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
-RIZIV Number. Extracting pays an **extraction bonus** in euros.
+mini-boss leaves a chest with a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
+RIZIV Number. Finishing the call pays everyone an **extraction bonus** in euros.
 
 | Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
 |---|---|---|---|---|---|---|---|
@@ -568,6 +577,18 @@ RIZIV Number. Extracting pays an **extraction bonus** in euros.
 | Geel (urgent) | Student | 250–450 | 12 | ×2.2 / ×1.5 | +5 | 4 notas, 2 verslagen | €60 |
 | Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×3.2 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
 | Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×4.7 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
+
+| Triage | Career XP per patient | Career XP when the mini-boss is down |
+|---|---|---|
+| Groen | 2 | 25 |
+| Geel | 4 | 50 |
+| Oranje | 6 | 75 |
+| Rood | 8 | 100 |
+| Code Zwart | 10 | 150 |
+
+**Career XP on the spot.** Whoever treats a patient gets the XP (your hired helper's patients count as yours). The mini-boss pays every
+colleague who was in the zone in the last minute, whoever lands the last hit. Interns that a mini-boss calls in pay like patients,
+ambulance chasers +1. No study bonuses apply, and you keep this XP if you die on the way home.
 
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
 colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
@@ -631,17 +652,17 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
-**Vanilla loot.** Six mini-bosses are rich enough to always leave some behind, on top of the normal loot (the call's bonus and extra colleagues don't
+**Vanilla loot.** Six mini-bosses are rich enough to always leave three kinds of it behind, on top of the normal loot (the call's bonus and extra colleagues don't
 change the amount). When Professor Boron takes over a call, there is none.
 
 | Mini-boss | Call | Drops |
 |---|---|---|
-| The Patient's Angry Mother | Geel | 3–5 gold ingots |
-| Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples) |
-| The Medical Director | Rood | 1–2 diamonds |
-| The CEO of the Private Clinic | Code Zwart, Privékliniek | 2–4 diamonds |
-| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples |
-| The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap |
+| The Patient's Angry Mother | Geel | 3–5 gold ingots, 4–6 iron ingots, 2–4 golden carrots (her packed lunch) |
+| Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples), 4–8 lapis lazuli, 1 golden apple |
+| The Medical Director | Rood | 2–3 diamonds, 4–6 gold ingots, 4–6 Bottles o' Enchanting |
+| The CEO of the Private Clinic | Code Zwart, Privékliniek | 3–4 diamonds, 6–10 gold ingots, 1–2 golden apples |
+| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples, 8–12 Bottles o' Enchanting, 1–2 diamonds |
+| The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap, 4–6 gold ingots, 3–5 blaze rods |
 
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
 skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
@@ -931,7 +952,9 @@ call loot land there too, but you can't put other stuff back. For everything els
 Big shared storage for the hospital: **180 slots** in 4 drawers of 45 (more than three double chests).
 Recipe: Iron Ingot, Chest, Iron / Chest, Patient File, Chest / Iron, Chest, Iron. Place it inside your hospital; it is
 bound to that hospital and only members (and operators, per the config) can open or break it. The bottom row flips
-between the drawers ("1987–1994" up to "Nog in te scannen"), and the hopper button merges and sorts everything.
+between the drawers ("1987–1994" up to "Nog in te scannen"), and the hopper button merges and sorts everything by
+type: weapons, armor and other gear, tools, medication, food, loot, study and key items, ores and metals, then blocks.
+Within a type it goes from Common to Legendary.
 Shift-clicking fills the other drawers once the open one is full. Breaking it packs all contents into the item,
 shulker-box style, so you can move it. Archives don't go inside archives, shulker boxes or bundles.
 
