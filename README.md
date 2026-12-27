@@ -549,8 +549,8 @@ day once somebody opens the board.
    you already treated keep counting. Players from other hospitals never count.
 4. **Bring it home.** Everything a call pays is loot on the floor that you have to pick up. Once the mini-boss is down, everyone
    on the call gets a **free ride home** with all their loot: click **[Ride home]** in the chat or type `/call home` (right-clicking a
-   Voorschrift Liggend Vervoer works too, and doesn't use it up). The ambulance takes 10 seconds, in which you can keep looting; get hit
-   and you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
+   Voorschrift Liggend Vervoer works too, and doesn't use it up). Pick up the loot first: the ambulance takes 10 seconds, and if you
+   move or get hit you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
    until you're back, the first after 25 s. Step inside your own hospital to **extract**.
