@@ -34,6 +34,7 @@ public class HospiMC implements ModInitializer {
         ModBlocks.init();
         nl.hospimc.worldgen.BouwwerfStructure.init();
         nl.hospimc.worldgen.RaidStructure.init();
+        nl.hospimc.worldgen.PlaceStructure.init();
         nl.hospimc.block.BenchSeat.init();
         ModItems.init();
         nl.hospimc.world.Bijscholing.init();
@@ -69,6 +70,7 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
         nl.hospimc.world.MugRide.init();
         nl.hospimc.world.SiteLock.init();
+        nl.hospimc.world.Places.init();
         nl.hospimc.world.MobRewards.init();
         nl.hospimc.world.Doctors.init();
         nl.hospimc.world.StaffLook.init();
@@ -124,6 +126,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Calls.clear();
             nl.hospimc.world.BossMoves.clear();
             nl.hospimc.world.SiteLock.clear();
+            nl.hospimc.world.Places.clear();
             nl.hospimc.helper.Helpers.clear();
             nl.hospimc.helper.Students.clear();
             nl.hospimc.world.Guards.clear();
@@ -171,6 +174,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Ambulance.tick(server);
             nl.hospimc.world.MugRide.tick(server);
             nl.hospimc.world.SiteLock.tick(server);
+            nl.hospimc.world.Places.tick(server);
             nl.hospimc.world.Pandemic.tick(server);
             nl.hospimc.world.Hud.tick(server);
             nl.hospimc.career.SubSpecialty.tick(server);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "minecraft:paper",
+    "W": "minecraft:wheat",
+    "B": "minecraft:beetroot"
+  },
+  "pattern": [
+    "PPP",
+    "WBW",
+    "PPP"
+  ],
+  "result": {
+    "id": "hospimc:pizza_box"
+  }
+}

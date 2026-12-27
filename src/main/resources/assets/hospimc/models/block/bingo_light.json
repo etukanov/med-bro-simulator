@@ -1,0 +1,84 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "hospimc:block/bingo_light",
+  "particle": "hospimc:block/bingo_light_particle"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      0.25,
+      4.25,
+      4.25
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      4.75,
+      0.25,
+      8.75,
+      4.25
+     ],
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      9.25,
+      0.25,
+      13.25,
+      4.25
+     ],
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      4.75,
+      4.25,
+      8.75
+     ],
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      8.75,
+      8.75,
+      4.75,
+      4.75
+     ],
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      9.25,
+      4.75,
+      13.25,
+      8.75
+     ],
+     "cullface": "down"
+    }
+   },
+   "light_emission": 12
+  }
+ ]
+}

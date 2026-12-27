@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/rollator"
+  },
+  "facing=east": {
+   "model": "hospimc:block/rollator",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/rollator",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/rollator",
+   "y": 270
+  }
+ }
+}

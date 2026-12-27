@@ -1,0 +1,13 @@
+{
+  "type": "hospimc:place",
+  "biomes": "#hospimc:has_structure/wachtzaal",
+  "place": "wachtzaal",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

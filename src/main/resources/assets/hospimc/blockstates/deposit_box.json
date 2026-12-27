@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/deposit_box"
+  },
+  "facing=east": {
+   "model": "hospimc:block/deposit_box",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/deposit_box",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/deposit_box",
+   "y": 270
+  }
+ }
+}
