@@ -28,10 +28,10 @@ import java.util.UUID;
 
 /**
  * A room block (medicine cabinet, lab bench, ...). Placed inside a hospital that bought the matching
- * upgrade, it switches that upgrade on, as long as the blocks it needs are within 4 blocks.
+ * upgrade, it switches that upgrade on, as long as the blocks it needs are within RANGE blocks.
  */
 public class RoomBlock extends FurnitureBlock implements EntityBlock {
-    public static final int RANGE = 5;
+    public static final int RANGE = 8;
     public final Room room;
 
     public RoomBlock(Properties props, Room room, VoxelShape shape) {
