@@ -69,7 +69,7 @@ import java.util.function.Supplier;
  *       a modifier ("Pediatric Ward Outbreak", "Strike Day", ...) and a mini-boss.</li>
  *   <li>Travel to the danger zone. Once you're there, patients pour in until you've treated enough of them;
  *       then the mini-boss shows up.</li>
- *   <li>Everything a call pays is physical loot: Ereloonnota's (unpaid invoices, worth euros), Casusverslagen
+ *   <li>Treating patients and beating the mini-boss give Career XP on the spot. Everything else a call pays is physical loot: Ereloonnota's (unpaid invoices, worth euros), Casusverslagen
  *       (case reports, study them for XP), klevertjes and more. It drops where you kill things, so you have to
  *       carry it. If you die, it lies where you fell, for anyone to pick up.</li>
  *   <li>Bring it home: walk, or take the free ride ({@link Ambulance}). Ambulance chasers (and rival players: the
@@ -98,12 +98,12 @@ public final class Calls {
 
     /** Difficulty, as on an emergency department's triage board. */
     public enum Triage {
-        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.6, 1.2, 2, 2, 2, 1, 25),
-        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 2.2, 1.5, 5, 3, 4, 2, 60),
-        ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120),
-        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250),
+        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.6, 1.2, 2, 2, 2, 1, 25, 2, 25),
+        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 2.2, 1.5, 5, 3, 4, 2, 60, 4, 50),
+        ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120, 6, 75),
+        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250, 8, 100),
         /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
-        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 6.0, 3.2, 16, 4, 20, 8, 600);
+        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 6.0, 3.2, 16, 4, 20, 8, 600, 10, 150);
 
         public final String displayName, meaning;
         public final ChatFormatting color;
@@ -113,9 +113,12 @@ public final class Calls {
         /** Extra armor points on every call mob (a diamond chestplate is 8). */
         public final int armorBonus;
         public final int waveSize, bossNotas, bossReports, extractEuros;
+        /** Career XP: for every patient you treat yourself, and for everyone on the team when the mini-boss is down. */
+        public final int patientXp, clearXp;
 
         Triage(String displayName, String meaning, ChatFormatting color, BossEvent.BossBarColor bar, int minRankTier, int minDist, int maxDist,
-               int kills, double hpMult, double dmgMult, int armorBonus, int waveSize, int bossNotas, int bossReports, int extractEuros) {
+               int kills, double hpMult, double dmgMult, int armorBonus, int waveSize, int bossNotas, int bossReports, int extractEuros,
+               int patientXp, int clearXp) {
             this.displayName = displayName;
             this.meaning = meaning;
             this.color = color;
@@ -131,6 +134,8 @@ public final class Calls {
             this.bossNotas = bossNotas;
             this.bossReports = bossReports;
             this.extractEuros = extractEuros;
+            this.patientXp = patientXp;
+            this.clearXp = clearXp;
         }
 
         public String label() { return "🚑 " + displayName.toUpperCase(java.util.Locale.ROOT) + " (" + meaning + ")"; }
@@ -719,9 +724,10 @@ public final class Calls {
                 return;
             }
             if (!byPlayer) return;
-            if (entity.entityTags().contains(CHASER_TAG)) { chaserLoot(level, entity); return; }
+            if (entity.entityTags().contains(CHASER_TAG)) { MobRewards.pay(killer, MobRewards.XP); chaserLoot(level, entity); return; }
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
                     a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
+            MobRewards.pay(killer, a == null ? MobRewards.XP : a.offer.triage.patientXp);
             if (a != null && a.stage == Stage.FIGHT) a.kills++;
         });
 
@@ -824,6 +830,11 @@ public final class Calls {
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, boss.getX(), boss.getY() + 1, boss.getZ(), 40, 0.6, 1, 0.6, 0.3);
 
         for (ServerPlayer m : partyOnline(a)) if (inZone(m, a)) Advancements.bossDown(m, a.bossSpec().name);
+        // Everyone who was there in the last minute, so a step outside the zone at the wrong moment costs nothing.
+        for (ServerPlayer m : partyOnline(a)) if (a.lastInZone.containsKey(m.getUUID())) {
+            Career.set(m, Career.get(m).addXp(t.clearXp));
+            m.sendSystemMessage(Component.literal("🎓 Call cleared: +" + t.clearXp + " Career XP").withStyle(ChatFormatting.GREEN));
+        }
 
         a.stage = Stage.EXTRACT;
         // Lawyers on Site: they are there before the ride home is.
