@@ -153,7 +153,7 @@ A raider who kills the owner inside the base knocks a room down a level.
 
 The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running call and the calls still waiting.
 
-1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
+1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank. Everyone else in the hospital sees the call at the top right of their screen and joins by walking into the zone, until the mini-boss is down.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
 3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.

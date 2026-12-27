@@ -542,7 +542,8 @@ else it says NO SIGNAL. Today's calls appear by themselves as soon as a colleagu
 day once somebody opens the board.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
-   come along; members who walk into the zone later join too. One call per hospital at a time.
+   come along; members who walk into the zone later join too, up to
+   the moment the mini-boss is down. Colleagues elsewhere see the running call in their call tracker, with the way there. One call per hospital at a time.
 2. **Get to the smoke**, on foot or with the MUG (see below). The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
    the top of the screen gives distance and direction.
 3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
@@ -1442,9 +1443,10 @@ Two more panels on your screen (they need the mod on your client):
 
 - **Active buffs list**: your full armor set bonus and sub-specialties first, then every effect with its icon and the time
   left. Effects that a set, room or sub-specialty keeps topping up have no timer. It replaces vanilla's effect icons.
-- **Call tracker** (only during a call): what to do now, an arrow and the distance to where you have to be, the time
+- **Call tracker** (only while your hospital is on a call): what to do now, an arrow and the distance to where you have to be, the time
   left, the loot you haven't brought home yet and the bonus waiting there. It replaces the call's bar at the top; the
-  mini-boss keeps its health bar.
+  mini-boss keeps its health bar. Not on the call yourself? Then it shows your colleagues' call: how far they are, who is on
+  it and the way to the zone, which you join by walking in. It disappears once the mini-boss is down.
 
 Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open Het Dossier (**Y**),
 click **Settings** at the top right and pick the **Buffs** or **Call** tab. A panel moves aside when something else is already in its
