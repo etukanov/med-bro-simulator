@@ -927,7 +927,9 @@ call loot land there too, but you can't put other stuff back. For everything els
 Big shared storage for the hospital: **180 slots** in 4 drawers of 45 (more than three double chests).
 Recipe: Iron Ingot, Chest, Iron / Chest, Patient File, Chest / Iron, Chest, Iron. Place it inside your hospital; it is
 bound to that hospital and only members (and operators, per the config) can open or break it. The bottom row flips
-between the drawers ("1987–1994" up to "Nog in te scannen"), and the hopper button merges and sorts everything.
+between the drawers ("1987–1994" up to "Nog in te scannen"), and the hopper button merges and sorts everything by
+type: weapons, armor and other gear, tools, medication, food, loot, study and key items, ores and metals, then blocks.
+Within a type it goes from Common to Legendary.
 Shift-clicking fills the other drawers once the open one is full. Breaking it packs all contents into the item,
 shulker-box style, so you can move it. Archives don't go inside archives, shulker boxes or bundles.
 
