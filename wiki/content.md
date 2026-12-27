@@ -155,7 +155,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.
-3. **Grab the loot and ride home.** Click **[Ride home]** in the chat or type `/call home`: 10 seconds later the ambulance takes you home for free, unless you get hit. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
+3. **Grab the loot and ride home.** Click **[Ride home]** in the chat or type `/call home`: 10 seconds later the ambulance takes you home for free, unless you get hit. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
 **Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.
