@@ -261,7 +261,7 @@ public class PanelScreen extends Screen {
         List<FooterButton> buttons = new ArrayList<>();
         for (PanelData.Button b : data.buttons()) buttons.add(new FooterButton(b.action(), b.label(), b.enabled(), b.tooltip()));
         if (data.confirm()) buttons.add(new FooterButton("#confirm", Component.literal("Confirm Selection"), selected != null,
-                List.of(Component.literal(selected == null ? "Click a sub-specialty first." : "Claim it. No take-backs!"))));
+                List.of(Component.literal(selected == null ? "Click a sub-specialty first." : "This one it is."))));
         int bxr = x0 + pw - PAD;
         int btnH = 16, btnY = fy + (FOOT_H - btnH) / 2 - 2;
         for (int i = buttons.size() - 1; i >= 0; i--) {
