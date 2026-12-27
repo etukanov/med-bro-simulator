@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.AABB;
 import nl.hospimc.Config;
 import nl.hospimc.career.Career;
@@ -100,15 +101,21 @@ public final class NightShift {
             int tier = Career.rank(p).tier;
             for (int i = waveSize(tier); i > 0 && room > 0; i--) {
                 BlockPos pos = Spawning.surfaceNear(level, core, r + 4, r + 14);
-                for (int tries = 0; tries < 5 && pos != null && hospital.equals(Claims.ownerAt(level, pos)); tries++)   // not in an annex
+                for (int tries = 0; tries < 5 && pos != null && !allowed(level, hospital, pos); tries++)
                     pos = Spawning.surfaceNear(level, core, r + 4, r + 14);
-                if (pos == null || hospital.equals(Claims.ownerAt(level, pos))) continue;
+                if (pos == null || !allowed(level, hospital, pos)) continue;
                 Zombie z = Spawning.spawn(level, net.minecraft.world.entity.EntityTypes.ZOMBIE, pos, "Delirious Patient", 27 + 8 * tier, TAG);
                 if (z == null) continue;
                 z.setTarget(p);
                 room--;
             }
         }
+    }
+
+    /** Not inside the border (an annex can reach here) and, if the config says so, not where a torch or lamp shines. */
+    private static boolean allowed(ServerLevel level, UUID hospital, BlockPos pos) {
+        if (hospital.equals(Claims.ownerAt(level, pos))) return false;
+        return !Config.get().nightShiftRespectsLight || level.getBrightness(LightLayer.BLOCK, pos) == 0;
     }
 
     /** New patients per wave for one player: 2, from tier 3 on 3. */
