@@ -45,7 +45,7 @@ final class MinimapHud implements HudElement {
         sampleDim = mc.level.dimension().identifier().toString();
     }
 
-    /** Where everything goes: the map square, and the coordinates above it on one line or two. */
+    /** Where everything goes: the map square, and the coordinates above it on one to three lines. */
     private record Layout(int x0, int y0, int size, int coordsY, List<String> coords, int callW) {}
 
     /** What vanilla draws at the top of the screen: the boss bars (the rank HUD is one) and, on the right, the effect icons. */
@@ -91,17 +91,17 @@ final class MinimapHud implements HudElement {
         boolean right = MapState.minimapRight;
         int x0 = right ? gw - MARGIN - size : MARGIN;
         List<ScreenRectangle> obstacles = obstacles(mc, gw, gh);
-        String x = "X " + mc.player.getBlockX(), z = "Z " + mc.player.getBlockZ();
-        // one line in the corner; two short ones when the rank HUD is so wide that it would run through it
-        List<String> coords = List.of(x + "  " + z);
-        int w = mc.font.width(coords.getFirst());
-        int coordsY = place(obstacles, right ? gw - MARGIN - w : MARGIN, MARGIN, w, LINE);
-        if (coordsY != MARGIN) {
-            int w2 = Math.max(mc.font.width(x), mc.font.width(z));
-            int y2 = place(obstacles, right ? gw - MARGIN - w2 : MARGIN, MARGIN, w2, 2 * LINE + 1);
-            if (y2 < coordsY) {
-                coordsY = y2;
-                coords = List.of(x, z);
+        String x = "X " + mc.player.getBlockX(), y = "Y " + mc.player.getBlockY(), z = "Z " + mc.player.getBlockZ();
+        // one line in the corner; more and shorter ones when the rank HUD is so wide that it would run through it
+        List<String> coords = null;
+        int coordsY = 0;
+        for (List<String> lines : List.of(List.of(x + "  " + y + "  " + z), List.of(x + "  " + z, y), List.of(x, y, z))) {
+            int w = 0;
+            for (String line : lines) w = Math.max(w, mc.font.width(line));
+            int at = place(obstacles, right ? gw - MARGIN - w : MARGIN, MARGIN, w, lines.size() * (LINE + 1) - 1);
+            if (coords == null || at < coordsY) {
+                coords = lines;
+                coordsY = at;
             }
         }
         int top = coordsY + coords.size() * (LINE + 1) + 1;
