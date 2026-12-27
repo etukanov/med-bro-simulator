@@ -262,5 +262,12 @@
   "block.hospimc.purple_door": "Purple Door",
   "block.hospimc.bingo_light": "Bingo Square",
   "block.hospimc.wall_clock": "Waiting Room Clock",
-  "block.hospimc.old_bench": "Old Waiting Bench"
+  "block.hospimc.old_bench": "Old Waiting Bench",
+  "block.hospimc.blackboard": "Blackboard",
+  "block.hospimc.syllabus": "Course Notes",
+  "block.hospimc.info_desk": "Info Desk",
+  "block.hospimc.entry_gate": "Student Gate",
+  "block.hospimc.projector": "Projector",
+  "block.hospimc.answer_box": "Answer Box",
+  "block.hospimc.hand_in_tray": "Dean's Tray"
 }

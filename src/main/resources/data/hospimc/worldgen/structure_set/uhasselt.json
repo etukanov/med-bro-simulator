@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "exclusion_zone": {
+      "chunk_count": 4,
+      "other_set": "hospimc:small"
+    },
+    "type": "minecraft:random_spread",
+    "salt": 19730602,
+    "separation": 10,
+    "spacing": 32
+  },
+  "structures": [
+    {
+      "structure": "hospimc:uhasselt",
+      "weight": 1
+    }
+  ]
+}

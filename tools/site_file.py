@@ -1,5 +1,5 @@
 """What the Code Zwart buildings share: writes a drawing as a structure file (data/hospimc/structure/<name>.nbt), with fixed letters on its
-walls, and checks that a player can walk to every step of the raid. Used by jessa_bouwwerf.py, ms_norovirus.py, mutualiteit.py and parking.py."""
+walls, and checks that a player can walk to every step of the raid. Used by jessa_bouwwerf.py, ms_norovirus.py, mutualiteit.py, parking.py and uhasselt.py."""
 import gzip, os, struct
 
 class F32:

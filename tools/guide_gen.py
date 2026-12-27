@@ -62,11 +62,12 @@ STEPS = [
     ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
     ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. The ride home is free.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
     ("10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."),
-    ("10. Code Zwart", "One of four buildings, each with its own steps. Bring friends.\n\n**Locked** without the call. Clear one and your hospital may enter for good.\n\nA new call repairs it."),
+    ("10. Code Zwart", "One of five buildings, each with its own steps. Bring friends.\n\n**Locked** without the call. Clear one and your hospital may enter for good.\n\nA new call repairs it."),
     ("10. The bouwwerf", "**Jessa Ziekenhuis** (taiga, dark forest). Opens soon, since 1953.\n\n1. Take a **ticket**\n2. Power: **basement**\n3. Clear the **ward**\n4. Press **NEXT**\n5. **Number 743**"),
     ("10. The ferry", "**MS Norovirus** (oceans). Don't eat anything.\n\n1. **Hand gel**, all of you\n2. Close 3 **buffets**\n3. Cabin with a **type 7**\n4. **Horn** on the bridge\n5. **The Ship's Cook**"),
     ("10. The Mutualiteit", "**De Mutualiteit** (Nether). Of course it is.\n\n1. Take a **form**\n2. 3 **stamps**: stay close\n3. **Bell** at Loket 4, top floor\n4. **The Clerk of Loket 4**"),
     ("10. The car park", "**Hospital car park** (plains, forest, desert). Look for the blue **P**.\n\n1. Take a **ticket**\n2. 3 **honking** cars\n3. **Pay** on level -5\n4. Back **up**, in the dark\n5. **The Barrier**"),
+    ("10. The UHasselt", "**UHasselt** (plains, forest). No refunds.\n\n1. **Student card**: info desk\n2. Sit out the **lecture**\n3. **Exam**: 4 points, wrong is -1\n4. Hand in: **dean**, top floor\n5. **De Giscorrectie**"),
 ]),
 ("END", "Road to Professor", [
     ("11. Tier 6 and 7", "**9000 XP**: Staflid or Praktijkhouder. Start a **Fellowship**: a second sub-specialty.\n\n**16000 XP**: Diensthoofd or Kringvoorzitter. Your hospital may become a **Netwerk**."),
@@ -89,6 +90,7 @@ LOOKUP = [
     ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
     ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
     ("Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Director**: diamonds\n**Ship's Cook**: golden apples\n**Barrier**: diamonds\n**Loket 4**: netherite"),
+    ("Special calls", "Oranje and Rood, with a twist:\n\n**Anatomy**: some get up again\n**Diving**: slow falling\n**Pharma**: side effects\n**Clinic**: extra hearts\n**Burns**: you burn\n**Closed Ward**: don't run"),
     ("Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Dafalgan**, **Baxter**: monsters, rarely\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"),
 ]),
 ("LOOT", "Loot and XP", [

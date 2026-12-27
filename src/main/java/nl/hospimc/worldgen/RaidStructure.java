@@ -36,16 +36,16 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * The three Code Zwart buildings that came after the {@link BouwwerfStructure}: a ferry at sea, a head office over the lava and a car park
- * under the grass. Each is one drawing from tools/, and only differs in where it is put.
+ * The four Code Zwart buildings that came after the {@link BouwwerfStructure}: a ferry at sea, a head office over the lava, a car park
+ * under the grass and a university on top of it. Each is one drawing from tools/, and only differs in where it is put.
  */
 public class RaidStructure extends Structure {
     /** Layers of the template below y 0 of the drawing: -Y0 in the scripts. */
-    public static final int FERRY_GROUND = 5, MUTUALITEIT_GROUND = 14, PARKING_GROUND = 27;
+    public static final int FERRY_GROUND = 5, MUTUALITEIT_GROUND = 14, PARKING_GROUND = 27, UHASSELT_GROUND = 4;
     /** Where the supply crate stands, in the drawing. */
-    public static final BlockPos FERRY_CRATE = new BlockPos(56, 14, 24), MUTUALITEIT_CRATE = new BlockPos(36, 16, 16), PARKING_CRATE = new BlockPos(45, -25, 7);
-    public static final ResourceKey<Structure> FERRY = key("ms_norovirus"), MUTUALITEIT = key("mutualiteit"), PARKING = key("hospital_parking");
-    public static final Set<Identifier> IDS = Set.of(FERRY.identifier(), MUTUALITEIT.identifier(), PARKING.identifier());
+    public static final BlockPos FERRY_CRATE = new BlockPos(56, 14, 24), MUTUALITEIT_CRATE = new BlockPos(36, 16, 16), PARKING_CRATE = new BlockPos(45, -25, 7), UHASSELT_CRATE = new BlockPos(78, 11, 5);
+    public static final ResourceKey<Structure> FERRY = key("ms_norovirus"), MUTUALITEIT = key("mutualiteit"), PARKING = key("hospital_parking"), UHASSELT = key("uhasselt");
+    public static final Set<Identifier> IDS = Set.of(FERRY.identifier(), MUTUALITEIT.identifier(), PARKING.identifier(), UHASSELT.identifier());
 
     private enum Place implements StringRepresentable {
         /** On open water, deep enough for the keel. */
@@ -53,7 +53,9 @@ public class RaidStructure extends Structure {
         /** Somewhere above the lava, in the cave it brings along. */
         NETHER(MUTUALITEIT, MUTUALITEIT_GROUND, MUTUALITEIT_CRATE),
         /** Under land that is more or less flat. */
-        LAND(PARKING, PARKING_GROUND, PARKING_CRATE);
+        LAND(PARKING, PARKING_GROUND, PARKING_CRATE),
+        /** On such land. */
+        CAMPUS(UHASSELT, UHASSELT_GROUND, UHASSELT_CRATE);
 
         static final Codec<Place> CODEC = StringRepresentable.fromEnum(Place::values);
         final Identifier template;
@@ -105,7 +107,7 @@ public class RaidStructure extends Structure {
         int ground = switch (place) {
             case NETHER -> NETHER_Y + ctx.random().nextInt(NETHER_SPREAD);
             case SEA -> sea(ctx, at);
-            case LAND -> land(ctx, at);
+            case LAND, CAMPUS -> land(ctx, at);
         };
         if (ground == Integer.MIN_VALUE) return Optional.empty();
         BlockPos pos = corner.atY(ground - place.ground);
