@@ -240,6 +240,7 @@ public class SpoedbordMenu extends ButtonMenu {
         } else {
             lore.add(line("Mini-boss: ??? (no Radiologisch technoloog to do the scan)", ChatFormatting.DARK_GRAY));
         }
+        lore.add(line("Career XP: " + o.triage().patientXp + " per patient, " + o.triage().clearXp + " for the mini-boss", ChatFormatting.GREEN));
         lore.add(line("Mini-boss loot: ~" + o.triage().bossNotas + " Ereloonnota's, " + o.triage().bossReports + " Casusverslagen", ChatFormatting.GOLD));
         lore.add(Component.empty());
         lore.add(why == null ? line("▶ Click to take the call (members within 16 blocks come along)", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
