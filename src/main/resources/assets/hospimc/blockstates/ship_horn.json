@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,lit=false": {
+   "model": "hospimc:block/ship_horn"
+  },
+  "facing=north,lit=true": {
+   "model": "hospimc:block/ship_horn_pulled"
+  },
+  "facing=east,lit=false": {
+   "model": "hospimc:block/ship_horn",
+   "y": 90
+  },
+  "facing=east,lit=true": {
+   "model": "hospimc:block/ship_horn_pulled",
+   "y": 90
+  },
+  "facing=south,lit=false": {
+   "model": "hospimc:block/ship_horn",
+   "y": 180
+  },
+  "facing=south,lit=true": {
+   "model": "hospimc:block/ship_horn_pulled",
+   "y": 180
+  },
+  "facing=west,lit=false": {
+   "model": "hospimc:block/ship_horn",
+   "y": 270
+  },
+  "facing=west,lit=true": {
+   "model": "hospimc:block/ship_horn_pulled",
+   "y": 270
+  }
+ }
+}

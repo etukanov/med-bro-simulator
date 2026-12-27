@@ -120,8 +120,29 @@ public final class ModBlocks {
             "Clunk. No fuel. The purchase order is from 1987."), fixed(MapColor.COLOR_ORANGE).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 9 : 0));
     public static final Block NEXT_BUTTON = register("next_button", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(3, 0, 3, 13, 6, 13),
             "Nobody has pressed this since 1953. Nobody is listening either."), fixed(MapColor.COLOR_RED).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 12 : 4));
-    public static final Block BOUWHEK = register("bouwhek", nl.hospimc.block.BouwhekBlock::new,
+    public static final Block BOUWHEK = register("bouwhek", p -> new nl.hospimc.block.BouwhekBlock(p, "🚧 Verboden voor onbevoegden. The builders are on a break until 2031."),
             BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(12f, 1200f).sound(BlockSoundSets.CHAIN).noOcclusion());
+
+    // From the other Code Zwart buildings, see tools/site_blocks.py and world/Site. These two you can make yourself:
+    public static final Block HAND_GEL = register("hand_gel", nl.hospimc.block.HandGelBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(1f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block BRISTOL_CHART = register("bristol_chart", nl.hospimc.block.BristolChartBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5f).sound(BlockSoundSets.WOOD).noOcclusion().noCollision());
+    // MS Norovirus
+    public static final Block CABIN_DOOR = register("cabin_door", p -> new nl.hospimc.block.BouwhekBlock(p, "🚪 \"Occupied!\""), fixed(MapColor.SNOW));
+    public static final Block QUARANTINE_TAPE = register("quarantine_tape", p -> new nl.hospimc.block.BouwhekBlock(p, "☣ Quarantine. It has been two weeks for eleven years now."), fixed(MapColor.COLOR_YELLOW));
+    public static final Block BUFFET = register("buffet", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 0, 0, 16, 12, 16), "All you can eat. You can't."), fixed(MapColor.METAL));
+    public static final Block SHIP_HORN = register("ship_horn", p -> new nl.hospimc.block.SiteSwitchBlock(p, Shapes.or(box(0, 0, 1, 16, 11, 16), box(6, 11, 7, 10, 16, 11)),
+            "Pffft. Even the horn is dehydrated."), fixed(MapColor.COLOR_GRAY));
+    // De Mutualiteit
+    public static final Block LOKET = register("loket", p -> new nl.hospimc.block.SiteSwitchBlock(p, Shapes.or(box(0, 0, 0, 16, 11, 16), box(0, 11, 8, 16, 16, 9)),
+            "Closed. The next one is closed as well."), fixed(MapColor.WOOD).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 9 : 0));
+    // The hospital car park
+    public static final Block PAY_MACHINE = register("pay_machine", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(1, 0, 3, 15, 16, 15),
+            "€2 for the first hour. €900 for the second."), fixed(MapColor.COLOR_YELLOW).lightLevel(s -> 7));
+    public static final Block SLAGBOOM = register("slagboom", p -> new nl.hospimc.block.BouwhekBlock(p, "🅿 It opens for ambulances. And for nobody else."), fixed(MapColor.COLOR_RED));
+    public static final Block LICENSE_PLATE = register("license_plate", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 4, 15, 16, 14, 16),
+            "Parked here in 2009. The ticket under the wiper is a small book."), fixed(MapColor.SNOW).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 12 : 0));
 
     /** One sign for all special rooms: click it to pick the room and the arrow. */
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "hospimc:block/quarantine_tape"
+  },
+  "facing=north,open=true": {
+   "model": "hospimc:block/quarantine_tape"
+  },
+  "facing=east,open=false": {
+   "model": "hospimc:block/quarantine_tape",
+   "y": 90
+  },
+  "facing=east,open=true": {
+   "model": "hospimc:block/quarantine_tape",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "hospimc:block/quarantine_tape",
+   "y": 180
+  },
+  "facing=south,open=true": {
+   "model": "hospimc:block/quarantine_tape",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "hospimc:block/quarantine_tape",
+   "y": 270
+  },
+  "facing=west,open=true": {
+   "model": "hospimc:block/quarantine_tape",
+   "y": 270
+  }
+ }
+}

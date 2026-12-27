@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:zwart",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": "Form 36B, in Triplicate",
+    "description": "Get served at Loket 4 of De Mutualiteit and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

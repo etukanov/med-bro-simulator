@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "B": "minecraft:glass_bottle",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " N ",
+    "NBN",
+    " I "
+  ],
+  "result": {
+    "id": "hospimc:hand_gel"
+  }
+}

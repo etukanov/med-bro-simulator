@@ -556,6 +556,68 @@ def number_743():
     s.save()
 
 
+def ships_cook():
+    """Nobody ever got sick from his mussels. Nobody who can still be reached, anyway."""
+    s = Boss('ships_cook', 216)
+    s.person('d8a282', 'c4806a', '2a2018', '4a5a3a', '7a3a34'); s.speckle('head', ['a8c46a', 'c4806a'], .08)
+    s.rect('head', 'front', 0, 7, 2, 2, 'd06a58', 3); s.rect('head', 'front', 6, 7, 2, 2, 'd06a58', 3)
+    s.fill('toque_band', 'f2f2ec'); s.stripes('toque_band', 'dcdcd2', 2); s.fill('toque', 'fafaf6'); s.stripes('toque', 'e2e2da', 3); s.speckle('toque', ['a8c23a', 'c8a03a'], .05, SIDES + ('top',))
+    s.fills('moustache chin', '2a2018'); s.stripes('moustache', '4a3a2a', 2)
+    s.clothes('f4f4ee', 'd0d0c4', '3a4a6a', '1a1a1e'); s.stripes('r_leg', 'f0f0ea', 2); s.stripes('l_leg', 'f0f0ea', 2)
+    s.coat('f4f4ee', 'd0d0c4', 14, 0)
+    s.fill('belly', 'f4f4ee'); s.art('belly', 'front', 2, 1, ['k.....k', '.......', 'k.....k'], {'k': '2a2a2e'})
+    s.fill('apron', 'e8e6da'); s.speckle('apron', ['8fae34', '7a9a2a', 'b8862a', 'a8c23a'], .3, ('front',)); s.rect('apron', 'front', 3, 6, 4, 4, '8fae34', 8)
+    s.fill('scarf', '2a4a9a'); s.stripes('scarf', 'f4f4f0', 3)
+    s.fill('ladle', '9aa2aa'); s.fill('ladle_cup', '8a929a'); s.fill('ladle_cup', '9bc23a', ('top',)); s.shade('ladle_cup', '9bc23a', 0, 2)
+    for b in ('mussel_1', 'mussel_2'): s.fill(b, '1c2030'); s.stripes(b, '3a4058', 2); s.fill(b, 'e8963a', ('front',))
+    s.save()
+
+
+def clerk_loket_4():
+    """On her break since 1987. The mug says so."""
+    s = Boss('clerk_loket_4', 217)
+    s.person('b8b4a4', '8a867a', '5a5a58', 'c23a2a', '7a2a34'); s.rect('head', 'front', 1, 6, 2, 1, '6a6470', 2); s.rect('head', 'front', 5, 6, 2, 1, '6a6470', 2)
+    s.hair('8a8a88', 3, 7, 9); s.stripes('hair', '6e6e6c', 2, ('back', 'left', 'right')); s.fill('bun', '8a8a88'); s.stripes('bun', '6e6e6c', 2); s.rect('bun', 'front', 1, 1, 3, 1, 'f2c21a', 0)       # a pencil
+    s.spectacles('b02a3a'); s.fill('chain', None)
+    for y in range(5):
+        s.rect('chain', 'front', 0 if y < 3 else y - 2, y, 1, 1, 'e0b83a', 0); s.rect('chain', 'front', 9 if y < 3 else 11 - y, y, 1, 1, 'e0b83a', 0)
+    s.clothes('e8dcc0', 'c4b898', '4a4448', '1a1618', 12)
+    s.fill('cardigan', '7a8a5a'); s.stripes('cardigan', '6a7a4c', 2); s.rect('cardigan', 'front', 3, 0, 3, 99, 'e8dcc0', 3)
+    for y in (3, 6, 9, 12): s.rect('cardigan', 'front', 2, y, 1, 1, '3a2a1c', 0)
+    for a in ('r_sleeve', 'l_sleeve'): s.fill(a, '7a8a5a'); s.stripes(a, '6a7a4c', 2); s.fill(a, None, ('bottom',)); s.rect(a, 'back', 1, 5, 2, 3, '8a5a34', 3)
+    s.fill('skirt', '6a5a4a'); s.stripes('skirt', '7a6a58', 3); s.stripes('skirt', '4f4438', 3, SIDES, False)
+    s.fill('sign', 'f6f2e2', noise=2); s.art('sign', 'front', 0, 1, ['r..r..rr..', 'rr.r.r..r.', 'r.rr.r..r.', 'r..r..rr..'], {'r': 'c2202c'})
+    s.fill('stamp_pad', 'c2202c'); s.fill('stamp_pad', 'e04a4a', ('bottom',)); s.fill('stamp_grip', '5a3a22')
+    s.fill('mug', 'f4f4f0'); s.rect('mug', 'front', 1, 1, 2, 2, 'd2202c', 0); s.fill('mug', '3a2414', ('top',)); s.fill('mug_ear', 'e0e0da')
+    s.save()
+
+
+def barrier():
+    """A car park barrier that has refused one ticket too many."""
+    s = Boss('barrier', 218)
+    s.fill('head', 'f2c81e'); s.rect('head', 'front', 1, 1, 8, 6, '16241a', 1)
+    s.art('head', 'front', 1, 2, ['.rr..rr.', '..r..r..', '........', '.rrrrrr.', 'r......r'], {'r': 'ff3a2a'}); s.rect('head', 'front', 2, 8, 6, 1, '2a2a2e', 0)
+    s.fill('visor', '2a2a2e'); s.fill('light', 'ff8a1e', noise=10); s.stripes('light', 'ffd24a', 2)
+    s.fill('body', '3a3e46'); s.fill('housing', 'f2c81e')
+    for side in SIDES:
+        _, _, w, h = s.face('housing', side)
+        for x in range(w):
+            for y in range(h - 4, h):
+                if (x + y) % 4 < 2: s.rect('housing', side, x, y, 1, 1, '1c1c20', 2)
+    s.art('housing', 'front', 4, 0, ['bbbb', 'bwwb', 'bwbb', 'bwbb'], {'b': '1f5ab0', 'w': 'f4f4f4'})
+    s.fill('slot', '1c1c20'); s.fill('ticket', 'f6f2e2'); s.rect('ticket', 'top', 1, 1, 2, 1, 'c2202c', 0)
+    for a in ('r_arm', 'l_arm'): s.fill(a, '5a606a'); s.stripes(a, '3a3e46', 3, SIDES, False)
+    for l in ('r_leg', 'l_leg'): s.fill(l, '5a606a'); s.stripes(l, '3a3e46', 2, SIDES, False)
+    for b in ('r_foot', 'l_foot'): s.fill(b, '2a2a2e'); s.rect(b, 'front', 0, 0, 5, 1, 'f2c81e', 2)
+    s.fill('boom', 'f4f4f0')
+    for side in ('left', 'right'):
+        for x in range(0, 26, 8): s.rect('boom', side, x, 0, 4, 3, 'd2202c', 3)
+    for side in ('top', 'bottom'):
+        for y in range(0, 26, 8): s.rect('boom', side, 0, y, 3, 4, 'd2202c', 3)
+    s.fill('boom_end', 'd2202c'); s.fill('boom_end', 'ffd24a', ('front',))
+    s.save()
+
+
 def exam_proctor():
     """Two hours, no phones, no talking, no breathing. The clock is always five minutes fast."""
     s = Boss('exam_proctor', 211)
@@ -881,7 +943,7 @@ def external_jury_member():
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, kerstman,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, kerstman,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()
