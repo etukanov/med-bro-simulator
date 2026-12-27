@@ -172,7 +172,8 @@ public final class Kot extends Place {
         lights(false);
         sound(boss.blockPosition(), SoundEvents.BEACON_DEACTIVATE, 2f, 0.7f);
         tell(players, "☠ The Landlord: \"Electricity is NOT included.\"", ChatFormatting.GOLD);
-        for (ServerPlayer p : players) if (p.distanceToSqr(boss) < 24 * 24) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 160, 0, false, false));
+        for (ServerPlayer p : players) if (p.distanceToSqr(boss) < 24 * 24) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0, false, false));
+        boss.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false));   // so you can still find him
     }
 
     private void lights(boolean on) {

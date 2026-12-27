@@ -179,7 +179,7 @@ public final class Wachtzaal extends Place {
 
     private void showTexts(String serving) {
         clearTexts();
-        text(33.5, mistake == upsideDown ? 5.8 : 5.2, 17.03, 2.6f, Component.literal(serving).withStyle(ChatFormatting.RED, ChatFormatting.BOLD), mistake == upsideDown ? 180 : 0);
+        text(33.5, mistake == upsideDown ? 5.5 : 4.9, 17.03, 2.6f, Component.literal(serving).withStyle(ChatFormatting.RED, ChatFormatting.BOLD), mistake == upsideDown ? 180 : 0);
         int[] at = {14, 22, 33, 43, 51};
         for (int i = 0; i < at.length; i++)
             text(at[i] + 0.5, 4.25, 14.03, 2f, Component.literal("Counter " + (mistake == counters && i == 3 ? 3 : i + 1)).withStyle(i == 2 ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_GRAY), 0);
