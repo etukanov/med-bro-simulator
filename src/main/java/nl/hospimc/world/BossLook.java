@@ -35,6 +35,8 @@ public enum BossLook {
     SHIPS_COOK("The Ship's Cook"),
     CLERK_LOKET_4("The Clerk of Loket 4"),
     BARRIER("The Barrier"),
+    LANDLORD(Kot.LANDLORD),
+    BINGO_CALLER(Rusthuis.CALLER),
     KERSTMAN(Kerstwacht.BOSS),
     // exams, see Exams
     EXAM_PROCTOR("Admission Exam Proctor"),

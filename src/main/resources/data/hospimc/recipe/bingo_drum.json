@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:iron_bars",
+    "P": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "BBB",
+    "BPB",
+    "S S"
+  ],
+  "result": {
+    "id": "hospimc:bingo_drum"
+  }
+}

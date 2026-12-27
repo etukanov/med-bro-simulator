@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IGI",
+    "IGR",
+    "IGI"
+  ],
+  "result": {
+    "id": "hospimc:vending_machine"
+  }
+}

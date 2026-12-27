@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "L": "minecraft:leather",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "N N",
+    "NLN",
+    "I I"
+  ],
+  "result": {
+    "id": "hospimc:rollator"
+  }
+}

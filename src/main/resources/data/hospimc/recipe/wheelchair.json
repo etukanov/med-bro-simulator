@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:blue_wool",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "I  ",
+    "ILI",
+    "N N"
+  ],
+  "result": {
+    "id": "hospimc:wheelchair"
+  }
+}

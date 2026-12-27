@@ -89,6 +89,9 @@ A = [
  ("boulpaep", "first_boss", "de_boron", "Chapter 37, Page 1,104", "Help take down Professor Boulpaep", dict(frame="goal")),
  ("all_bosses", "first_boss", "minecraft:totem_of_undying", "Exit Interview", "Help take down all nine mini-bosses of the normal calls", dict(frame="challenge", parts=BOSSES)),
  ("kerstman", "first_boss", "kerstmuts", "Ho Ho Hold Still", "Help take down De Kerstman over Christmas. He still won't take his statins", dict(hidden=True)),
+ ("deposit_returned", "first_boss", "kot_bells", "Deposit Returned", "Take the deposits back from the Landlord of a Studentenkot", {}),
+ ("full_house", "first_boss", "bingo_drum", "Full House", "Beat the Bingo Caller of Rusthuis Avondrood at their own game", dict(frame="goal")),
+ ("next_please", "root", "vending_machine", "Next, Please", "Get to the front of the queue in the Wachtzaal, in the End", dict(frame="challenge")),
 ]
 
 

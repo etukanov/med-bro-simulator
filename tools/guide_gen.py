@@ -79,6 +79,8 @@ LOOKUP = [
 ("TREASURE", "Where to find it", [
     ("Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."),
     ("Small places", "A lost pharmacy, a frituur, a crashed helicopter... Ten kinds, each in its own **biome**, only in **new land**.\n\nBest loot, worst patients: the **camp** (savanna) and **plague house** (swamp, dark forest)."),
+    ("Places to explore", "Three bigger ones. No call needed, no lock.\n\n**Studentenkot** (plains, forest, savanna): ring a bell, one student comes down. Leave the dishes alone. The **Landlord** lives in the cellar."),
+    ("Places to explore", "**Rusthuis Avondrood** (taiga, birch forest, meadow): turn the **drum** and it's bingo night. Lit squares blow up; five in a row wakes everybody.\n\n**Wachtzaal** (outer End): something **wrong**? Turn around. All fine? Walk on."),
     ("Supply crates", "Glowing boxes, at most one per structure.\n\n**Hard**, monument: always, Rare or **Legendary**\n**Temple, outpost, fortress**, camp, plague house: 60%\n**Others**: 25%, Common"),
     ("Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n**Crates**: 8 to 40%\n\nOr **Facturation**: €240 + 4 Patient Files."),
     ("RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nLegendary crate: 20%\nHard chest: 12%\nRare crate: 7%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard structures and **★** monsters. Good luck."),
@@ -117,6 +119,8 @@ LOOKUP = [
     ("Components", "**Sterile Steel** x2: 2 Iron, Pill Strip, Coal\n**Medical Fabric** x2: 2 White Wool, Bandage, String\n**Surgical Kit**: 2 Sterile Steel, 2 Bandages, Leather\n**Circuit Board**: 2 Redstone, Gold, Sterile Steel"),
     ("Floors", "**Linoleum** x8: 8 Stone around White, Green, Light Blue or Gray Dye. Also as stairs and slabs.\n\nVery sterile, until the first patient."),
     ("Furniture", "**Kleedkast**: Chest, 2 Medical Fabric above and below, 6 Iron. Swaps your outfit.\n\n**Hospital Bed**: 3 Wool, 3 Iron, 2 Nuggets\n\n**TL Lamp** x4: 3 Iron, Redstone Torch, 2 Glass Panes"),
+    ("Old and tired", "**Armchair**: 4 Red Wool, 2 Sticks\n**Rollator**: 2 Iron, 4 Nuggets, Leather\n**Wheelchair**: 3 Iron, 2 Nuggets, Blue Wool\n**Bingo Drum**: 5 Iron Bars, Paper, 2 Sticks\n**Vending Machine**: 5 Iron, 3 Glass Panes, Redstone"),
+    ("Student life", "**Doorbells**: 8 Stone Buttons around a Copper Ingot. The whole hospital hears them.\n**Bak Bier**: 3 Bottles, 5 Planks, Red Dye\n**Pizza Boxes**: 6 Paper, 2 Wheat, Beetroot"),
     ("Waiting hall", "**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron. Click for the next number.\n\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not mid-call."),
 ]),

@@ -357,6 +357,21 @@ Operators: `/locate structure hospimc:pesthuis` (or `wachtapotheek`, `frituur_de
 `bloedmobiel`, `boomhut`, `strandpost`, `gipskamer`, `thermen`). `tools/small_structures.py` draws them and holds their loot, biomes and
 how often they appear.
 
+### Places to explore
+
+Three bigger buildings that you play without a call. They are never locked, so rivals can walk in, and the boss and the loot are there
+once per building. The Studentenkot and the Rusthuis together appear about once per 500 by 500 blocks, the Wachtzaal about once per 24
+chunks in the outer End, only in unexplored land and never close to a village or another building of the mod.
+
+| Place | Where | What to do | Reward |
+|---|---|---|---|
+| **Studentenkot** (easy) | plains, forest, savanna | Eight doorbells: each one brings one student down. Something lives under the dishes, and the **Landlord** lives in the cellar. His **Indexation** makes every hit that lands raise the next one; at half health he cuts the electricity | the deposits in the cellar, a barrel under the dishes, barrels upstairs, a Common or Rare crate in the attic |
+| **Rusthuis Avondrood** (medium) | taiga, birch forest, meadow | Turn the drum on the stage and the hall locks for bingo night. **The Bingo Caller** calls a square: it lights up, blows up two seconds later and stays lit. Five in a row is BINGO, and then every regular gets up. Leave the seated ones alone and they leave you alone | the prize table, barrels, a Common or Rare crate in the director's office |
+| **Wachtzaal** | the outer End, on its own floating island | You are number 98,214, now serving 12. Every purple door leads back into the same hall. Is something different from the first time, turn around; is all well, walk on. Five right in a row opens the steel door at counter 3, one mistake and it's 12 again. The endermen are patients: don't stare | a Rare crate and a chest behind counter 3 |
+
+Operators: `/locate structure hospimc:studentenkot` (or `rusthuis`, `wachtzaal`). `tools/explorable_places.py` draws them and holds their
+loot, biomes and how often they appear; `world/Kot`, `Rusthuis` and `Wachtzaal` play them.
+
 ### Supply crates
 
 Glowing crates hidden in structures, on top of the medical loot in the normal chests. A structure never has more than
@@ -367,6 +382,8 @@ one. They can't be crafted and never drop on their own. The harder the structure
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
 | The Code Zwart buildings (bouwwerf, ferry, Mutualiteit, car park) | always | 40% | 55% | 5% |
+| Studentenkot, Rusthuis Avondrood | always | 65% | 35% | — |
+| Wachtzaal | when you finish it | — | 100% | — |
 | Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places above | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
@@ -1260,6 +1277,14 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
 | **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
+| **Doorbells** | 8 Stone Buttons around a Copper Ingot | eight buttons; everybody of the hospital sees which one was rung |
+| **Bak Bier** | 3 Glass Bottles / Planks, Red Dye, Planks / 3 Planks | empty, like the student |
+| **Pizza Boxes** | 3 Paper / Wheat, Beetroot, Wheat / 3 Paper | one slice left. Nobody dares |
+| **Armchair** | Red Wool / 3 Red Wool / Stick, empty, Stick | sit in it |
+| **Rollator** | Iron Nugget, empty, Iron Nugget / Iron Nugget, Leather, Iron Nugget / Iron Ingot, empty, Iron Ingot | zero to walking pace in twelve seconds |
+| **Wheelchair** | Iron Ingot / Iron Ingot, Blue Wool, Iron Ingot / Iron Nugget, empty, Iron Nugget | sit in it; the brakes are on |
+| **Bingo Drum** | 3 Iron Bars / Iron Bars, Paper, Iron Bars / Stick, empty, Stick | right-click draws a number for everybody within 24 blocks, sneak + right-click starts a new game |
+| **Vending Machine** | Iron, Glass Pane, Iron / Iron, Glass Pane, Redstone / Iron, Glass Pane, Iron | takes €1. Now and then you get a coffee for it |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the
@@ -1475,6 +1500,9 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Chapter 37, Page 1,104**: Help take down Professor Boulpaep *(goal)*
 - **Exit Interview**: Help take down all nine mini-bosses of the normal calls *(challenge)*
 - **Ho Ho Hold Still**: Help take down De Kerstman over Christmas. He still won't take his statins *(hidden)*
+- **Deposit Returned**: Take the deposits back from the Landlord of a Studentenkot
+- **Full House**: Beat the Bingo Caller of Rusthuis Avondrood at their own game *(goal)*
+- **Next, Please**: Get to the front of the queue in the Wachtzaal, in the End *(challenge)*
 
 ## Rank HUD
 

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/purple_door"
+  },
+  "facing=east": {
+   "model": "hospimc:block/purple_door",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/purple_door",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/purple_door",
+   "y": 270
+  }
+ }
+}

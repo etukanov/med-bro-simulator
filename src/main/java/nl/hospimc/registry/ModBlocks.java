@@ -144,6 +144,44 @@ public final class ModBlocks {
     public static final Block LICENSE_PLATE = register("license_plate", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 4, 15, 16, 14, 16),
             "Parked here in 2009. The ticket under the wiper is a small book."), fixed(MapColor.SNOW).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 12 : 0));
 
+    // The places you explore without a call, see tools/place_blocks.py and world/Places. These you can make yourself:
+    public static final Block KOT_BELLS = register("kot_bells", p -> new nl.hospimc.block.PlaceBlock(p, box(3, 1, 14.5, 13, 15, 16), nl.hospimc.world.Kot::ringAtHome),
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1f, 6f).sound(BlockSoundSets.METAL).noOcclusion().noCollision());
+    public static final Block BEER_CRATE = register("beer_crate", p -> new nl.hospimc.block.FurnitureBlock(p, box(0, 0, 2, 16, 10, 14)),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.8f).sound(BlockSoundSets.WOOD).noOcclusion());
+    public static final Block PIZZA_BOX = register("pizza_box", p -> new nl.hospimc.block.FurnitureBlock(p, box(1, 0, 1, 15, 5, 15)),
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.3f).sound(BlockSoundSets.WOOL).noOcclusion());
+    public static final Block ARMCHAIR = register("armchair", p -> new nl.hospimc.block.SeatBlock(p, Shapes.or(box(0, 0, 2, 16, 8, 15), box(2, 8, 12, 14, 16, 15.5)), "Nobody has ever got up from this chair on their own."),
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(1.5f).sound(BlockSoundSets.WOOD).noOcclusion());
+    public static final Block BINGO_REGULAR = register("bingo_regular", p -> new nl.hospimc.block.BingoRegularBlock(p,
+                    "\"Shhh. He's about to call.\"", "One number away since 1997.", "She has four cards. That's not allowed.", "\"Is it Thursday?\"", "Her visitors are on their way. From 2003."),
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(1.5f).sound(BlockSoundSets.BONE_BLOCK).noOcclusion());
+    public static final Block ROLLATOR = register("rollator", p -> new nl.hospimc.block.FurnitureBlock(p, box(2, 0, 1, 14, 14, 14)),
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block WHEELCHAIR = register("wheelchair", p -> new nl.hospimc.block.SeatBlock(p, Shapes.or(box(1, 0, 1, 15, 8, 14), box(3, 8, 12.5, 13, 16, 14)), "It pulls to the left. They all do."),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block BINGO_DRUM = register("bingo_drum", p -> new nl.hospimc.block.PlaceBlock(p, box(1, 0, 2.5, 15, 15, 13.5), nl.hospimc.world.Rusthuis::drawAtHome),
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(1.5f).sound(BlockSoundSets.METAL).noOcclusion());
+    /** A whole machine in one block: the model is almost two high, the block itself is one. */
+    public static final Block VENDING_MACHINE = register("vending_machine", p -> new nl.hospimc.block.PlaceBlock(p, box(0, 0, 2, 16, 16, 16), nl.hospimc.world.Wachtzaal::vend),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2.5f, 6f).sound(BlockSoundSets.METAL).lightLevel(s -> 7).noOcclusion());
+    // Studentenkot
+    public static final Block DIRTY_DISHES = register("dirty_dishes", p -> new nl.hospimc.block.PlaceBlock(p, box(1, 0, 1, 15, 9, 15), nl.hospimc.world.Places.says("They are load-bearing by now.")), fixed(MapColor.SNOW));
+    public static final Block DEPOSIT_BOX = register("deposit_box", p -> new nl.hospimc.block.PlaceBlock(p, box(0, 0, 1, 16, 16, 16),
+            nl.hospimc.world.Places.says("🔒 Eight deposits. The landlord has the key, and an explanation for every scratch.")), fixed(MapColor.COLOR_GRAY));
+    // Rusthuis Avondrood
+    public static final Block PRIZE_TABLE = register("prize_table", p -> new nl.hospimc.block.PlaceBlock(p, box(0, 0, 1, 16, 11, 16),
+            nl.hospimc.world.Places.says("🎁 First prize: a ham. You need a full card, and a dead caller.")), fixed(MapColor.COLOR_RED));
+    public static final Block BINGO_LIGHT = register("bingo_light", Block::new, fixed(MapColor.COLOR_ORANGE).lightLevel(s -> 12));
+    public static final Block ROLLER_SHUTTER = register("roller_shutter", p -> new nl.hospimc.block.BouwhekBlock(p, "Closed. It says so on the shutter."), fixed(MapColor.METAL));
+    // Wachtzaal
+    public static final Block COUNTER_DOOR = register("counter_door", p -> new nl.hospimc.block.BouwhekBlock(p, "🔒 Staff only. Take a number."), fixed(MapColor.METAL));
+    public static final Block PURPLE_DOOR = register("purple_door", p -> new nl.hospimc.block.FurnitureBlock(p, box(0, 0, 7.5, 16, 16, 8.5)), fixed(MapColor.COLOR_PURPLE).noCollision().lightLevel(s -> 11));
+    public static final Block WALL_CLOCK = register("wall_clock", nl.hospimc.block.WallClockBlock::new, fixed(MapColor.SNOW).noCollision());
+    /** Looks like the Waiting Room's bench, but that one has to be bought. */
+    public static final Block OLD_BENCH = register("old_bench", p -> new nl.hospimc.block.SeatBlock(p, box(0, 0, 1, 16, 8, 15), "Your number is 98,214. They're at 12."),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2f, 6f).noOcclusion().noLootTable());
+
     /** One sign for all special rooms: click it to pick the room and the arrow. */
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(1f).lightLevel(s -> 6).noOcclusion().noCollision().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));

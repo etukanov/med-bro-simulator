@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import nl.hospimc.HospiMC;
 
 /**
- * What you really sit on: an invisible entity on the waiting bench. It goes when you get up or the bench does.
+ * What you really sit on: an invisible entity on the waiting bench, or on any other {@link Seat}. It goes when you get up or the bench does.
  * It is only saved together with a player who logs out while sitting (the game lets nobody ride an entity type that can't be saved).
  */
 public class BenchSeat extends Entity {
@@ -33,6 +33,9 @@ public class BenchSeat extends Entity {
     public static final EntityType<BenchSeat> TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
             EntityType.Builder.<BenchSeat>of(BenchSeat::new, MobCategory.MISC).sized(0, 0).clientTrackingRange(10).noSummon().noLootTable().build(KEY));
     private static final double HEIGHT = 8 / 16.0, BACK = 0.1;
+
+    /** A block you can sit on. */
+    interface Seat {}
 
     public BenchSeat(EntityType<? extends BenchSeat> type, Level level) {
         super(type, level);
@@ -65,7 +68,7 @@ public class BenchSeat extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof WaitingBenchBlock))) {
+        if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof Seat))) {
             ejectPassengers();
             discard();
         }
