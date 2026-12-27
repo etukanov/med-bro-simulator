@@ -547,7 +547,9 @@ day once somebody opens the board.
    **Bigger team, more patients:** every colleague in the zone after the first adds 30% (Rood: 20 alone, 26 with two, 44 with
    five). The patients don't get tougher. Whoever leaves the zone, dies or disconnects stops counting after a minute; patients
    you already treated keep counting. Players from other hospitals never count.
-4. **Bring it home.** Everything a call pays is loot on the floor that you have to pick up. Once the mini-boss is down, everyone
+4. **Bring it home.** Everything a call pays is loot you have to carry. Patients drop it where they fall; the mini-boss leaves
+   everything it drops in a **loot chest** where it went down (sparkling, its coordinates are in the chat). Anyone can open it,
+   rivals too, and it disappears once it is empty. If there is no room for a chest nearby, the loot lies on the floor. Once the mini-boss is down, everyone
    on the call gets a **free ride home** with all their loot: click **[Ride home]** in the chat or type `/call home` (right-clicking a
    Voorschrift Liggend Vervoer works too, and doesn't use it up). Pick up the loot first: the ambulance takes 10 seconds, and if you
    move or get hit you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
@@ -558,7 +560,7 @@ day once somebody opens the board.
 **Loot.** *Ereloonnota* (unpaid invoice, €15 + ereloonsupplement): your secretary files them automatically
 whenever you stand inside your own hospital, stolen ones included. *Casusverslag* (case report): study it for
 40 XP. Call patients drop Ereloonnota's (30%), Casusverslagen (12%), klevertjes, bandages and ECTS; the
-mini-boss drops a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
+mini-boss leaves a chest with a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
 RIZIV Number. Extracting pays an **extraction bonus** in euros.
 
 | Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
