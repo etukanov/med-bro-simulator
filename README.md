@@ -171,7 +171,7 @@ bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 | DECT | ANIOS | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 4 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage + information overload, see below) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage, 9 to enemies around the target + information overload, see below) and the
 **Hospital Badge** (shuriken, 5 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
@@ -1245,8 +1245,8 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 * hostile mobs killed by a player (1 in 2000).
 
 You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 18 damage to
-the enemy you hit, and "information overload" (nausea 5s, Slowness II 2s, Weakness 3s) for every enemy within 3 blocks of
-them, 8s cooldown. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
+the enemy you hit, 9 to every other enemy within 3 blocks of them, and "information overload" (nausea 5s, Slowness II 2s,
+Weakness 3s) for all of them, 8s cooldown. The splash never hurts colleagues, your pets, your own hired staff or villagers. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
 can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy sells for €1 at the billing counter.
 
