@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "T": "minecraft:green_terracotta",
+    "C": "minecraft:bone_meal"
+  },
+  "pattern": [
+    "PPP",
+    "TTT",
+    "PCP"
+  ],
+  "result": {
+    "id": "hospimc:blackboard"
+  }
+}

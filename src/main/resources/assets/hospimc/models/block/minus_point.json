@@ -1,0 +1,148 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "hospimc:block/minus_point",
+  "particle": "hospimc:block/minus_point_particle"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    5
+   ],
+   "to": [
+    16,
+    4,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      9.25,
+      0.25,
+      13.25,
+      1.25
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      2.25,
+      4.25,
+      3.25
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      12.75,
+      2.25,
+      14.25,
+      3.25
+     ],
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      0.25,
+      3.75,
+      1.75,
+      4.75
+     ],
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      4.25,
+      1.75,
+      0.25,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      4.75,
+      0.25,
+      8.75,
+      1.75
+     ],
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    4,
+    6
+   ],
+   "to": [
+    15,
+    4.6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      2.25,
+      3.75,
+      5.75,
+      3.9
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      6.25,
+      3.75,
+      9.75,
+      3.9
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      10.25,
+      3.75,
+      11.25,
+      3.9
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      11.75,
+      3.75,
+      12.75,
+      3.9
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      8.25,
+      3.25,
+      4.75,
+      2.25
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      8.75,
+      2.25,
+      12.25,
+      3.25
+     ]
+    }
+   }
+  }
+ ]
+}
