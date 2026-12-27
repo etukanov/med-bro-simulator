@@ -424,6 +424,10 @@ claim **one** sub-specialty from that class's own list: click it, then *Confirm 
 From Staflid / Praktijkhouder you can start a **Fellowship**: a second sub-specialty from the same list (more work, same pay). Choices stay with that class: if you retrain, that pick
 sleeps until you switch back.
 
+**Changed your mind?** At your Study Desk, click *🔄 Switch* (or the sub-specialty you want to give up), pick another one from
+your class's list and confirm. It costs **€500** from your own wallet each time, and the menu asks "are you sure?" before you pay.
+With a Fellowship you switch one of the two at a time; the other one stays. Not possible during an exam.
+
 | Class | Sub-specialty | Motto | Effect |
 |---|---|---|---|
 | Chirurg | Algemene heelkunde | "Als je alleen een scalpel hebt…" | +10% melee damage |
