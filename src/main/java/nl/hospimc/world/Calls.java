@@ -69,9 +69,10 @@ import java.util.function.Supplier;
  *       a modifier ("Pediatric Ward Outbreak", "Strike Day", ...) and a mini-boss.</li>
  *   <li>Travel to the danger zone. Once you're there, patients pour in until you've treated enough of them;
  *       then the mini-boss shows up.</li>
- *   <li>Everything a call pays is physical loot: Ereloonnota's (unpaid invoices, worth euros), Casusverslagen
- *       (case reports, study them for XP), klevertjes and more. It drops where you kill things, so you have to
- *       carry it. If you die, it lies where you fell, for anyone to pick up.</li>
+ *   <li>Treating patients and beating the mini-boss give Career XP on the spot. Everything else a call pays is physical loot:
+ *       Ereloonnota's (unpaid invoices, worth euros), Casusverslagen
+ *       (case reports, study them for XP), klevertjes and more. Patients drop it where you kill them, the mini-boss
+ *       leaves a chest ({@link LootChest}). You have to carry it. If you die, it lies where you fell, for anyone to pick up.</li>
  *   <li>Bring it home: walk, or take the free ride ({@link Ambulance}). Ambulance chasers (and rival players: the
  *       server is told roughly where you are) try to take it off you until you're gone. Step into your own hospital's grounds: your secretary files the
  *       invoices (euros straight into your wallet).</li>
@@ -100,12 +101,12 @@ public final class Calls {
 
     /** Difficulty, as on an emergency department's triage board. */
     public enum Triage {
-        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.6, 1.2, 2, 2, 2, 1, 25),
-        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 2.2, 1.5, 5, 3, 4, 2, 60),
-        ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120),
-        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250),
+        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.6, 1.2, 2, 2, 2, 1, 25, 2, 25),
+        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 2.2, 1.5, 5, 3, 4, 2, 60, 4, 50),
+        ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120, 6, 75),
+        ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250, 8, 100),
         /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
-        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 6.0, 3.2, 16, 4, 20, 8, 600);
+        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 6.0, 3.2, 16, 4, 20, 8, 600, 10, 150);
 
         public final String displayName, meaning;
         public final ChatFormatting color;
@@ -115,9 +116,12 @@ public final class Calls {
         /** Extra armor points on every call mob (a diamond chestplate is 8). */
         public final int armorBonus;
         public final int waveSize, bossNotas, bossReports, extractEuros;
+        /** Career XP: for every patient you treat yourself, and for everyone on the team when the mini-boss is down. */
+        public final int patientXp, clearXp;
 
         Triage(String displayName, String meaning, ChatFormatting color, BossEvent.BossBarColor bar, int minRankTier, int minDist, int maxDist,
-               int kills, double hpMult, double dmgMult, int armorBonus, int waveSize, int bossNotas, int bossReports, int extractEuros) {
+               int kills, double hpMult, double dmgMult, int armorBonus, int waveSize, int bossNotas, int bossReports, int extractEuros,
+               int patientXp, int clearXp) {
             this.displayName = displayName;
             this.meaning = meaning;
             this.color = color;
@@ -133,6 +137,8 @@ public final class Calls {
             this.bossNotas = bossNotas;
             this.bossReports = bossReports;
             this.extractEuros = extractEuros;
+            this.patientXp = patientXp;
+            this.clearXp = clearXp;
         }
 
         public String label() { return "🚑 " + displayName.toUpperCase(java.util.Locale.ROOT) + " (" + meaning + ")"; }
@@ -174,12 +180,12 @@ public final class Calls {
                 "Rich patients, rich invoices. Triple ereloonsupplement energy.", 100,
                 () -> List.of(EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.WITCH, EntityTypes.ZOMBIE_VILLAGER),
                 new Boss(() -> EntityTypes.EVOKER, "The CEO of the Private Clinic", "\"Do you have a hospitalisation insurance? No? Then we're done here.\"", 1180, 16.5, 16, () -> Items.EMERALD, 1)
-                        .carrying(() -> Items.DIAMOND, 2, 4)),
+                        .carrying(() -> Items.DIAMOND, 3, 4).carrying(() -> Items.GOLD_INGOT, 6, 10).carrying(() -> Items.GOLDEN_APPLE, 1, 2)),
         BRANDWONDENCENTRUM("Brandwondencentrum", "Nether fortress", net.minecraft.world.level.levelgen.structure.BuiltinStructures.FORTRESS, Level.NETHER,
                 "The burns unit. Everything is on fire, including the paperwork.", 60,
                 () -> List.of(EntityTypes.BLAZE, EntityTypes.WITHER_SKELETON, EntityTypes.MAGMA_CUBE, EntityTypes.PIGLIN_BRUTE),
                 new Boss(() -> EntityTypes.WITHER_SKELETON, "The Head of the Burns Unit", "\"Second degree? I've seen worse. On myself.\"", 1320, 17.5, 16, () -> Items.BLAZE_ROD, 1)
-                        .carrying(() -> Items.NETHERITE_SCRAP, 1, 1)),
+                        .carrying(() -> Items.NETHERITE_SCRAP, 1, 1).carrying(() -> Items.GOLD_INGOT, 4, 6).carrying(() -> Items.BLAZE_ROD, 3, 5)),
         PSYCHIATRIE("Psychiatrie", "Ancient city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY, Level.OVERWORLD,
                 "The closed ward. Keep your voice down, or the head nurse comes.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.CAVE_SPIDER),
@@ -192,7 +198,7 @@ public final class Calls {
                 "Pharma reps with free pens, free lunches and a crossbow.", 60,
                 () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
                 new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 1180, 18.5, 14, null, 0)
-                        .carrying(() -> Items.GOLDEN_APPLE, 2, 3)),
+                        .carrying(() -> Items.GOLDEN_APPLE, 2, 3).carrying(() -> Items.EXPERIENCE_BOTTLE, 8, 12).carrying(() -> Items.DIAMOND, 1, 2)),
         PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
                 "The ultimate call. Comfort care for the end of the world.", 150,
                 () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
@@ -232,17 +238,19 @@ public final class Calls {
 
     /**
      * A call's mini-boss. power: 0 = none, 1 = summons interns at half health, 2 = throws de Boron, 3 = both.
-     * valuables: only for the bosses who would really have money lying around, null for everybody else.
+     * valuables: only for the bosses who would really have money lying around, empty for everybody else.
      */
     public record Boss(Supplier<EntityType<? extends Mob>> type, String name, String quote, double hp, double damage, double armor,
-                       Supplier<Item> held, int power, Valuables valuables) {
+                       Supplier<Item> held, int power, List<Valuables> valuables) {
         public Boss(Supplier<EntityType<? extends Mob>> type, String name, String quote, double hp, double damage, double armor,
                     Supplier<Item> held, int power) {
-            this(type, name, quote, hp, damage, armor, held, power, null);
+            this(type, name, quote, hp, damage, armor, held, power, List.of());
         }
 
         Boss carrying(Supplier<Item> item, int min, int max) {
-            return new Boss(type, name, quote, hp, damage, armor, held, power, new Valuables(item, min, max));
+            List<Valuables> all = new ArrayList<>(valuables);
+            all.add(new Valuables(item, min, max));
+            return new Boss(type, name, quote, hp, damage, armor, held, power, List.copyOf(all));
         }
     }
 
@@ -253,14 +261,14 @@ public final class Calls {
             Triage.GEEL, List.of(
                     new Boss(() -> EntityTypes.VINDICATOR, "The Chief Resident", "\"You call that a discharge letter?\"", 120, 7, 6, () -> Items.WRITABLE_BOOK, 1),
                     new Boss(() -> EntityTypes.ZOMBIE, "The Patient's Angry Mother", "\"I want to speak to the head of department.\"", 155, 7, 6, () -> Items.SHIELD, 1)
-                            .carrying(() -> Items.GOLD_INGOT, 3, 5)),
+                            .carrying(() -> Items.GOLD_INGOT, 3, 5).carrying(() -> Items.IRON_INGOT, 4, 6).carrying(() -> Items.GOLDEN_CARROT, 2, 4)),
             Triage.ORANJE, List.of(
                     new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 280, 10.5, 10, () -> ModItems.PILL_STRIP, 1),
                     new Boss(() -> EntityTypes.PILLAGER, "Big Pharma Rep", "\"Have you heard about our new statin? Free pens!\"", 260, 10.5, 10, () -> Items.CROSSBOW, 1)
-                            .carrying(() -> Items.EXPERIENCE_BOTTLE, 5, 8)),
+                            .carrying(() -> Items.EXPERIENCE_BOTTLE, 5, 8).carrying(() -> Items.LAPIS_LAZULI, 4, 8).carrying(() -> Items.GOLDEN_APPLE, 1, 1)),
             Triage.ROOD, List.of(
                     new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 455, 14, 14, () -> Items.TOTEM_OF_UNDYING, 1)
-                            .carrying(() -> Items.DIAMOND, 1, 2),
+                            .carrying(() -> Items.DIAMOND, 2, 3).carrying(() -> Items.GOLD_INGOT, 4, 6).carrying(() -> Items.EXPERIENCE_BOTTLE, 4, 6),
                     new Boss(() -> EntityTypes.WITHER_SKELETON, "Professor Boulpaep", "\"Chapter 37. Page 1,104. Know it by heart.\"", 490, 14, 14, () -> ModItems.DE_BORON, 3)));
 
     /** Takes over from the call's own boss during Exam Week, just as tough (Professor Boulpaep stays: also a book thrower). */
@@ -383,6 +391,7 @@ public final class Calls {
     public static void clear() {
         for (Active a : CALLS.values()) removeBars(a);
         Chimney.clear();
+        LootChest.clear();
         CALLS.clear();
         STRAGGLERS.clear();
         OFFERS.clear();
@@ -755,9 +764,10 @@ public final class Calls {
                 return;
             }
             if (!byPlayer) return;
-            if (entity.entityTags().contains(CHASER_TAG)) { chaserLoot(level, entity); return; }
+            if (entity.entityTags().contains(CHASER_TAG)) { MobRewards.pay(killer, MobRewards.XP); chaserLoot(level, entity); return; }
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
                     a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
+            MobRewards.pay(killer, a == null ? MobRewards.XP : a.offer.triage.patientXp);
             if (a != null && a.stage == Stage.FIGHT) a.kills++;
         });
 
@@ -824,6 +834,11 @@ public final class Calls {
         };
     }
 
+    private static void put(List<ItemStack> loot, Item item, int count) {
+        if (count > 0) loot.add(new ItemStack(item, count));
+    }
+
+    /** The mini-boss is down: everything it leaves behind goes in one chest (see {@link LootChest}). */
     private static void onBossDeath(ServerLevel level, Active a, LivingEntity boss, boolean byPlayer) {
         if (a.bossBar != null) a.bossBar.removeAllPlayers();
         a.bossBar = null;
@@ -833,41 +848,47 @@ public final class Calls {
         Triage t = a.offer.triage;
         float bonus = 1f + a.offer.rewardPct() / 100f;
         RandomSource r = level.getRandom();
-        pop(level, boss, ModItems.ERELOONNOTA, Math.round(t.bossNotas * bonus));
-        pop(level, boss, ModItems.CASUSVERSLAG, t.bossReports);
-        pop(level, boss, ModItems.PATIENT_FILE, 1 + t.ordinal());
-        if (t.ordinal() >= Triage.ORANJE.ordinal() && t != Triage.ZWART && r.nextFloat() < 0.35f) pop(level, boss, ModItems.TRAINING_POSITION, 1);
-        if (t == Triage.ROOD && r.nextFloat() < 0.20f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
-        if (a.bossSpec().power >= 2 && r.nextFloat() < boronChance(t)) pop(level, boss, ModItems.DE_BORON, 1);
-        Valuables v = a.bossSpec().valuables;
-        if (v != null) pop(level, boss, v.item.get(), v.min + r.nextInt(v.max - v.min + 1));
+        List<ItemStack> loot = new ArrayList<>();
+        put(loot, ModItems.ERELOONNOTA, Math.round(t.bossNotas * bonus));
+        put(loot, ModItems.CASUSVERSLAG, t.bossReports);
+        put(loot, ModItems.PATIENT_FILE, 1 + t.ordinal());
+        if (t.ordinal() >= Triage.ORANJE.ordinal() && t != Triage.ZWART && r.nextFloat() < 0.35f) put(loot, ModItems.TRAINING_POSITION, 1);
+        if (t == Triage.ROOD && r.nextFloat() < 0.20f) put(loot, ModItems.RIZIV_NUMBER, 1);
+        if (a.bossSpec().power >= 2 && r.nextFloat() < boronChance(t)) put(loot, ModItems.DE_BORON, 1);
+        for (Valuables v : a.bossSpec().valuables) put(loot, v.item.get(), v.min + r.nextInt(v.max - v.min + 1));
         // Trinkets and backpacks: the boss always has something in its pockets on the harder calls.
         float[] trinketChance = {0.5f, 0.7f, 0.9f, 1f, 1f};
-        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
-        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())] / 2) pop(level, boss, nl.hospimc.gear.Gear.rollOddArmor(r, t.ordinal()), 1);
-        if (t == Triage.ZWART) pop(level, boss, nl.hospimc.gear.Gear.rollTrinket(r, 4), 1);
-        if (t.ordinal() >= Triage.GEEL.ordinal() && r.nextFloat() < 0.15f) pop(level, boss, ModItems.ORGAANKOELBOX, 1);
-        if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) pop(level, boss, ModItems.MUG_RUGZAK, 1);
-        if (a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.loot(level, boss);
+        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())]) put(loot, nl.hospimc.gear.Gear.rollTrinket(r, t.ordinal()), 1);
+        if (r.nextFloat() < trinketChance[Math.min(4, t.ordinal())] / 2) put(loot, nl.hospimc.gear.Gear.rollOddArmor(r, t.ordinal()), 1);
+        if (t == Triage.ZWART) put(loot, nl.hospimc.gear.Gear.rollTrinket(r, 4), 1);
+        if (t.ordinal() >= Triage.GEEL.ordinal() && r.nextFloat() < 0.15f) put(loot, ModItems.ORGAANKOELBOX, 1);
+        if ((t == Triage.ROOD && r.nextFloat() < 0.10f) || (t == Triage.ZWART && r.nextFloat() < 0.30f)) put(loot, ModItems.MUG_RUGZAK, 1);
+        if (a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.loot(loot, r);
         if (a.offer.dungeon != null) {
             // The best loot in the game: ultimate weapons (each still only usable by its own class) and key items.
             List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.PRESCRIPTION_PEN, ModItems.PROPOFOL_PUMP, ModItems.TRANSFUSION_BAG);
-            if (r.nextFloat() < 0.15f) pop(level, boss, ultimates.get(r.nextInt(ultimates.size())), 1);
-            if (r.nextFloat() < 0.40f) pop(level, boss, ModItems.RIZIV_NUMBER, 1);
-            pop(level, boss, ModItems.TRAINING_POSITION, 1);
-            pop(level, boss, ModItems.ADRENALINE, 2 + r.nextInt(3));
+            if (r.nextFloat() < 0.15f) put(loot, ultimates.get(r.nextInt(ultimates.size())), 1);
+            if (r.nextFloat() < 0.40f) put(loot, ModItems.RIZIV_NUMBER, 1);
+            put(loot, ModItems.TRAINING_POSITION, 1);
+            put(loot, ModItems.ADRENALINE, 2 + r.nextInt(3));
         }
+        BlockPos chest = LootChest.leave(level, boss, loot);
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, boss.getX(), boss.getY() + 1, boss.getZ(), 40, 0.6, 1, 0.6, 0.3);
 
         for (ServerPlayer m : partyOnline(a)) if (inZone(m, a)) Advancements.bossDown(m, a.bossSpec().name);
+        // Everyone who was there in the last minute, so a step outside the zone at the wrong moment costs nothing.
+        for (ServerPlayer m : partyOnline(a)) if (a.lastInZone.containsKey(m.getUUID())) {
+            Career.set(m, Career.get(m).addXp(t.clearXp));
+            m.sendSystemMessage(Component.literal("🎓 Call cleared: +" + t.clearXp + " Career XP").withStyle(ChatFormatting.GREEN));
+        }
 
         a.stage = Stage.EXTRACT;
         // Lawyers on Site: they are there before the ride home is.
         a.nextChaser = server.overworld().getGameTime() + 20 * (a.offer.modifier == Modifier.LAWYERS_ON_SITE ? 3 : 25);
         for (ServerPlayer m : partyOnline(a)) {
             title(m, Component.literal(a.offer.dungeon != null ? "CODE ZWART CLEARED" : "CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
-                    Component.literal("Grab the loot, your ride home is free").withStyle(ChatFormatting.YELLOW));
-            m.sendSystemMessage(Component.literal("✔ " + a.bossSpec().name + " is down. Pick up the loot and bring it to " + Hospital.name(a.hospital)
+                    Component.literal((chest == null ? "Grab the loot" : "Empty the loot chest") + ", your ride home is free").withStyle(ChatFormatting.YELLOW));
+            m.sendSystemMessage(Component.literal("✔ " + a.bossSpec().name + " is down. " + (chest == null ? "Pick up the loot" : "Empty the chest at " + chest.getX() + ", " + chest.getY() + ", " + chest.getZ()) + " and bring the loot to " + Hospital.name(a.hospital)
                     + ". Nothing counts until you're home.").withStyle(ChatFormatting.GREEN));
             m.sendSystemMessage(Component.literal("🚑 The ambulance takes you home for free, loot and all. Ready? ").withStyle(ChatFormatting.AQUA)
                     .append(Ambulance.homeButton()).append(Component.literal(" or /call home").withStyle(ChatFormatting.GRAY)));
@@ -899,6 +920,7 @@ public final class Calls {
 
     public static void tick(MinecraftServer s) {
         Chimney.tickStray();
+        LootChest.tick(s);
         if (s.getTickCount() % 20 != 0) return;
         tickStragglers();
         for (Active a : List.copyOf(CALLS.values())) {

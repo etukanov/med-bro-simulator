@@ -89,7 +89,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 
 ## Weapons and armor
 
-**Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work for the right class: anyone else does no damage and can't use the ability. Left click hits, **right click** uses the ability.
+**Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work once you have the right class: anyone else does no damage and can't use the ability. Weapons up to tier 4 keep working in every higher tier; tier 5 weapons belong to one class. Left click hits, **right click** uses the ability.
 
 - Every weapon has a **rarity**: ★ Common to ★★★★★ Legendary. Each tier 5 class has one Rare, three Epic and one Legendary weapon. The Legendary ones are the ultimates (netherite + RIZIV Numbers), or drop from Code Zwart bosses.
 - **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, the Epic Overuren set, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.
@@ -154,8 +154,8 @@ A raider who kills the owner inside the base knocks a room down a level.
 The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running call and the calls still waiting.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
-2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.
-3. **Grab the loot and ride home.** Click **[Ride home]** in the chat or type `/call home`: 10 seconds later the ambulance takes you home for free, unless you get hit. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
+2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
+3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.
 
 **Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.

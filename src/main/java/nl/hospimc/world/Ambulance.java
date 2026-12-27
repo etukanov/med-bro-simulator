@@ -30,16 +30,16 @@ import java.util.UUID;
  * The ambulance back to your hospital, loot and all. It comes in two ways.
  *
  * <p>The free ride home, once your call is cleared ({@link Calls#cleared}): from any dimension, for everyone on the call separately,
- * and for 3 more minutes ({@link Calls#RIDE_TICKS}) once a colleague is home and the call is finished, with {@code /call home} or the button in the chat. You may walk around while you wait, so there's time to pick up the loot.
+ * and for 3 more minutes ({@link Calls#RIDE_TICKS}) once a colleague is home and the call is finished, with {@code /call home}
+ * or the button in the chat. Pick up the loot first.
  *
  * <p>"Voorschrift liggend vervoer", a prescription for non-urgent patient transport, at any other time:
  * - not usable while the call still has to be done (no way out of a fight);
  * - overworld only (no escaping the Nether or the End);
- * - you have to stand still while you wait;
  * - a cooldown of 10 minutes (one in-game day on default settings), which survives relogging and death.
  * The prescription is used up only when the ambulance actually arrives.
  *
- * <p>Either way it takes 10 seconds, and taking damage sends the ambulance away.
+ * <p>Either way it takes 10 seconds, and moving or taking damage sends the ambulance away.
  */
 public final class Ambulance {
     public static final int CHANNEL_TICKS = 200;
@@ -107,7 +107,7 @@ public final class Ambulance {
         WAITING.put(p.getUUID(), new Wait(p.level().getGameTime(), p.getX(), p.getY(), p.getZ(), p.getHealth(), free));
         String lying = free ? nl.hospimc.helper.Students.lyingAt(p) : null;
         if (lying != null) p.sendSystemMessage(Component.literal("💫 Your Stagiair is still lying at " + lying + ". They miss the ride, bag and all.").withStyle(ChatFormatting.YELLOW));
-        p.sendSystemMessage(Component.literal(free ? "🚑 Your ride home is here in " + (CHANNEL_TICKS / 20) + " seconds. Grab the loot meanwhile, and don't get hit."
+        p.sendSystemMessage(Component.literal(free ? "🚑 Your ride home is here in " + (CHANNEL_TICKS / 20) + " seconds. Stand still and don't get hit."
                 : "You call for patient transport. Stand still and don't get hit for " + (CHANNEL_TICKS / 20) + " seconds.").withStyle(ChatFormatting.AQUA));
         p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 1.4f);
     }
@@ -122,7 +122,7 @@ public final class Ambulance {
             String broke = null;
             if (w.free() && !Calls.cleared(p)) broke = Calls.isHome(p, Claims.hospitalOf(p)) ? "You're home already. The ambulance turns around." : "There's no call to pick you up from any more.";
             else if (p.getHealth() < w.health() || p.hurtTime > 0) broke = "You took damage. The ambulance turns around.";
-            else if (!w.free() && p.distanceToSqr(w.x(), w.y(), w.z()) > MAX_MOVE * MAX_MOVE) broke = "You walked off. The ambulance can't find you.";
+            else if (p.distanceToSqr(w.x(), w.y(), w.z()) > MAX_MOVE * MAX_MOVE) broke = "You walked off. The ambulance can't find you.";
             else if (!w.free() && Calls.onCall(p)) broke = "You're on a call now. The ambulance turns around.";
             if (broke != null) {
                 it.remove();
