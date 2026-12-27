@@ -22,6 +22,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.item.MedicalWeapon;
 import nl.hospimc.registry.ModItems;
 
 import java.util.Arrays;
@@ -47,10 +48,20 @@ public final class Bijscholing {
     /** Extra damage per level of {@link #DAMAGE}. */
     private static final float DAMAGE_PER_LEVEL = 0.10f;
 
+    /**
+     * Our own, weaker Sweeping Edge (data/hospimc/enchantment). Vanilla's gives 50-75% of a hit to everyone around the target,
+     * far too much on weapons that hit for up to 22. {@link nl.hospimc.item.ClassKit#sweep} does the work.
+     */
+    public static final ResourceKey<Enchantment> SWEEP = ResourceKey.create(Registries.ENCHANTMENT, HospiMC.id("sweeping_rounds"));
+    /** Part of the hit that enemies next to the target take, per level of {@link #SWEEP}. */
+    private static final float SWEEP_PER_LEVEL = 0.10f;
+
     /** Prices are per enchantment level: level 3 costs 3 times as much as level 1. */
     public enum Course {
         DAMAGE(Bijscholing.DAMAGE, 5, 2, 200, 5, "Proven to hurt in three randomised trials.",
                 "+" + Math.round(DAMAGE_PER_LEVEL * 100) + "% damage per level: hits, beams and throws"),
+        SWEEP(Bijscholing.SWEEP, 3, 2, 300, 5, "One round, the whole ward. Nobody gets a second opinion.",
+                Math.round(SWEEP_PER_LEVEL * 100) + "% of a charged hit per level to enemies next to it"),
         // Stops at III: a full class set then just beats full Protection IV diamond, and bosses still hurt
         PROTECTION(Enchantments.PROTECTION, 3, 2, 200, 5, "Defensive medicine. Order every test, just in case.",
                 "4% less damage taken per level, on every piece"),
@@ -103,6 +114,7 @@ public final class Bijscholing {
                 case RESPIRATION, AQUA_AFFINITY -> slot == EquipmentSlot.HEAD;
                 case FEATHER_FALLING, DEPTH_STRIDER -> slot == EquipmentSlot.FEET;
                 case PROTECTION -> slot != null;
+                case SWEEP -> canSweep(stack);
                 case DAMAGE, LOOTING -> ModItems.gearType(stack.getItem()) == ModItems.GearType.WEAPON;
             };
         }
@@ -114,7 +126,7 @@ public final class Bijscholing {
         // The enchanting table shows nothing for mod gear; the event also refuses books on an anvil and /enchant.
         DefaultItemComponentEvents.MODIFY.register(ctx -> ctx.modify(Bijscholing::fromMod, (builder, item) -> builder.set(DataComponents.ENCHANTABLE, null)));
         EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) ->
-                fromMod(target.getItem()) || enchantment.is(DAMAGE) ? TriState.FALSE : TriState.DEFAULT);
+                fromMod(target.getItem()) || enchantment.is(DAMAGE) || enchantment.is(SWEEP) ? TriState.FALSE : TriState.DEFAULT);
     }
 
     /** What the damage course does to everything this weapon deals: 1 without it, 1.5 at level V. */
@@ -122,6 +134,18 @@ public final class Bijscholing {
         if (weapon.isEmpty() || !fromMod(weapon.getItem()) || !weapon.isEnchanted()) return 1f;
         return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(DAMAGE)
                 .map(e -> 1f + DAMAGE_PER_LEVEL * EnchantmentHelper.getItemEnchantmentLevel(e, weapon)).orElse(1f);
+    }
+
+    /** Melee weapons: not the Radioloog's (their beams already go through everyone), nor a spear (it stabs everyone in line). */
+    private static boolean canSweep(ItemStack stack) {
+        return stack.getItem() instanceof MedicalWeapon && !stack.has(DataComponents.KINETIC_WEAPON) && !ModItems.radiologyWeapons().contains(stack.getItem());
+    }
+
+    /** Part of a hit that enemies next to the target take: 0 without the course, 0.3 at level III. */
+    public static float sweepShare(Level level, ItemStack weapon) {
+        if (!weapon.isEnchanted() || !canSweep(weapon)) return 0f;
+        return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(SWEEP)
+                .map(e -> SWEEP_PER_LEVEL * EnchantmentHelper.getItemEnchantmentLevel(e, weapon)).orElse(0f);
     }
 
     public static boolean fromMod(Item item) {
