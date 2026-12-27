@@ -32,6 +32,9 @@ public enum BossLook {
     BIG_PHARMA_CEO("The Big Pharma CEO"),
     MINISTER_OF_HEALTH("Frank Vandenbroucke"),   // see Rampenplan
     NUMBER_743("Number 743"),
+    SHIPS_COOK("The Ship's Cook"),
+    CLERK_LOKET_4("The Clerk of Loket 4"),
+    BARRIER("The Barrier"),
     KERSTMAN(Kerstwacht.BOSS),
     // exams, see Exams
     EXAM_PROCTOR("Admission Exam Proctor"),

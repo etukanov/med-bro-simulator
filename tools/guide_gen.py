@@ -62,8 +62,11 @@ STEPS = [
     ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
     ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. The ride home is free.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
     ("10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."),
-    ("10. Code Zwart", "A real structure full of patients. Bring friends and a **full armor set**.\n\nIts bosses can drop **Legendary** weapons.\n\nNormal people call this a disaster. You call it Tuesday."),
+    ("10. Code Zwart", "One of four buildings, each with its own steps. Bring friends.\n\n**Locked** without the call. Clear one and your hospital may enter for good.\n\nA new call repairs it."),
     ("10. The bouwwerf", "**Jessa Ziekenhuis** (taiga, dark forest). Opens soon, since 1953.\n\n1. Take a **ticket**\n2. Power: **basement**\n3. Clear the **ward**\n4. Press **NEXT**\n5. **Number 743**"),
+    ("10. The ferry", "**MS Norovirus** (oceans). Don't eat anything.\n\n1. **Hand gel**, all of you\n2. Close 3 **buffets**\n3. Cabin with a **type 7**\n4. **Horn** on the bridge\n5. **The Ship's Cook**"),
+    ("10. The Mutualiteit", "**De Mutualiteit** (Nether). Of course it is.\n\n1. Take a **form**\n2. 3 **stamps**: stay close\n3. **Bell** at Loket 4, top floor\n4. **The Clerk of Loket 4**"),
+    ("10. The car park", "**Hospital car park** (plains, forest, desert). Look for the blue **P**.\n\n1. Take a **ticket**\n2. 3 **honking** cars\n3. **Pay** on level -5\n4. Back **up**, in the dark\n5. **The Barrier**"),
 ]),
 ("END", "Road to Professor", [
     ("11. Tier 6 and 7", "**9000 XP**: Staflid or Praktijkhouder. Start a **Fellowship**: a second sub-specialty.\n\n**16000 XP**: Diensthoofd or Kringvoorzitter. Your hospital may become a **Netwerk**."),
@@ -83,7 +86,7 @@ LOOKUP = [
     ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
     ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
     ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
-    ("Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Pharma CEO**: golden apples\n**Director**, **Clinic CEO**: diamonds\n**Burns Unit**: netherite"),
+    ("Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Director**: diamonds\n**Ship's Cook**: golden apples\n**Barrier**: diamonds\n**Loket 4**: netherite"),
     ("Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Dafalgan**, **Baxter**: monsters, rarely\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"),
 ]),
 ("LOOT", "Loot and XP", [
@@ -132,7 +135,7 @@ LOOKUP = [
 ("HELPERS", "Helpers and rides", [
     ("Helpers", "At the Spoedbord, for one or two players, one each:\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"),
     ("Stagiair", "From **ASO / HAIO / ANIOS**, free, at the Spoedbord.\n\nComes on every call with **18 extra stacks**. Right-click for the bag.\n\nFainted? Right-click and stay close."),
-    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNo Nether, no End.\n\nRide home: free.\n**Helipad III**: one free flight a day."),
+    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNot to the Nether.\n\nRide home: free.\n**Helipad III**: one free flight a day."),
 ]),
 ("WORLD", "Strange things", [
     ("At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."),

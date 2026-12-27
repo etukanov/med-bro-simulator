@@ -309,6 +309,51 @@ look number_743 scale=1.1 hide
   right_leg r_slipper -2 9 -5 4 3 4 inflate=0.1
   left_leg l_slipper -2 9 -5 4 3 4 inflate=0.1
 
+look ships_cook hide scale=1.2
+  drop hair
+  head toque_band -4.5 -12 -4.5 9 3 9
+  head toque -5.5 -18 -5.5 11 6 11 at=0,0,0,0,0,4
+  head moustache -4.5 -2.4 -6 9 2 2
+  head chin -3.5 -1 -4.8 7 2 6
+  body belly -5.5 2 -7 11 9 6
+  body apron -5 1 -7.8 10 15 1
+  body scarf -4.5 -1 -4 9 2 8
+  right_arm ladle -1 9 -13 2 2 14
+  right_arm ladle_cup -3 8 -18 6 5 5
+  left_arm mussel_1 -2.2 9 -4 5 3 3
+  left_arm mussel_2 -1 7 -3.4 4 3 2 at=0,0,0,0,0,24
+
+look clerk_loket_4 hide scale=1.15
+  drop coat
+  head bun -2.5 -14 0 5 4 5
+  head glasses -4.5 -6 -5.3 9 3 1
+  head chain -5 -4 -4.6 10 5 1
+  body cardigan -4.5 0 -3.5 9 14 7 inflate=0.2
+  body sign -5 4 -5 10 6 1 at=0,0,0,0,0,-5
+  body skirt -4.5 11 -3.5 9 7 7 inflate=0.3
+  right_arm stamp_pad -4 13 -6 6 2 6
+  right_arm stamp_grip -2 8 -4 2 5 2
+  left_arm mug -1.5 9 -6 4 5 4
+  left_arm mug_ear 2.5 10 -5 1 3 2
+
+look barrier hide scale=1.25
+  drop hair
+  drop nose
+  drop coat
+  drop r_sleeve
+  drop l_sleeve
+  drop head
+  head head -5 -10 -4 10 10 8
+  head light -2 -14 -2 4 4 4
+  head visor -5.5 -10.5 -6 11 1 3
+  body housing -6 0 -4 12 13 8
+  body slot -3 4 -5 6 2 1
+  body ticket -2 5 -8 4 1 4
+  right_arm boom -1.5 8 -24 3 3 26
+  right_arm boom_end -2 7.5 -26 4 4 2
+  right_leg r_foot -3 9 -4 5 3 7
+  left_leg l_foot -2 9 -4 5 3 7
+
 # ── Kerstwacht ──
 
 look kerstman hide scale=1.2

@@ -162,7 +162,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
 
-**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether or the End. The ride home, once the call is cleared, is free and works from everywhere.
+**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether. The ride home, once the call is cleared, is free and works from everywhere.
 
 **Rampenplan.** On some days the Spoedbord offers a siege on your own hospital: waves of patients storm the reception desk, with the Minister of Health, **Frank Vandenbroucke**, as the boss. It only starts when you click the goat horn twice. Keep them away from reception and beat the minister until he signs your budget: the kas gets a big subsidy (€400 for a Praktijk, €5.000 for a UZ). Losing costs nothing.
 
@@ -172,7 +172,9 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 | Geel | Student | medium |
 | Oranje | Co-assistent + Emergency II | hard |
 | Rood | tier 4 + Emergency III | very hard |
-| Code Zwart | tier 5 online + Emergency III | a real structure (mansion, fortress, ancient city, the Jessa Ziekenhuis bouwwerf…), can drop Legendaries |
+| Code Zwart | tier 5 online + Emergency III | one of our own buildings (the Jessa Ziekenhuis bouwwerf, the ferry MS Norovirus, De Mutualiteit in the Nether, the hospital car park), can drop Legendaries |
+
+**Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 
 **Burnout.** Each call adds burnout; at 45, 70 and 90 you get a bit slower and weaker. It fades by itself between calls; sleep or the PAAZ couch clears it.
 

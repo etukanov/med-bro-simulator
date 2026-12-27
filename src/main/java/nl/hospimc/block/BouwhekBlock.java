@@ -21,12 +21,16 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.world.Calls;
 
-/** A panel of construction fence. An open one is out of the way: you can't see it, touch it or bump into it. */
+/** Something that bars the way in one of the Code Zwart buildings, like a panel of construction fence. An open one is out of the way: you can't see it, touch it or bump into it. */
 public class BouwhekBlock extends FurnitureBlock {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
-    public BouwhekBlock(Properties props) {
+    private final String otherwise;
+
+    /** otherwise: what it says when there is no call. */
+    public BouwhekBlock(Properties props, String otherwise) {
         super(props, box(0, 0, 7, 16, 16, 9));
+        this.otherwise = otherwise;
         registerDefaultState(defaultBlockState().setValue(OPEN, false));
     }
 
@@ -52,7 +56,7 @@ public class BouwhekBlock extends FurnitureBlock {
         if (player instanceof ServerPlayer p) {
             boolean call = Calls.useSite(p, pos, this);
             if (!call) Calls.openStairs(p.level(), pos);
-            if (!call) p.sendOverlayMessage(Component.literal("🚧 Verboden voor onbevoegden. The builders are on a break until 2031.").withStyle(ChatFormatting.GOLD));
+            if (!call) p.sendOverlayMessage(Component.literal(otherwise).withStyle(ChatFormatting.GOLD));
         }
         return InteractionResult.SUCCESS;
     }

@@ -136,7 +136,7 @@ public final class MugRide {
         }
         String why = blocker(p, ride);
         Calls.MapCall call = h == null ? null : Calls.mapCall(h);
-        if (why == null && stop(p.level(), call, board) == null) why = "The driver can't find a safe place to stop out there. Nothing was paid.";
+        if (why == null && stop(p.level(), h, ride, call, board) == null) why = "The driver can't find a safe place to stop out there. Nothing was paid.";
         if (why != null) return why;
         WAITING.put(h, new Wait(p.getUUID(), ride, board.immutable(), call.zone()));
         for (ServerPlayer m : near(p.level(), h, board)) m.sendSystemMessage(Component.literal((ride == Ride.MUG ? "🚑 " : "🚁 ") + p.getPlainTextName() + " called the "
@@ -190,7 +190,7 @@ public final class MugRide {
 
     private static void leave(ServerLevel level, UUID h, Wait w, Calls.MapCall call, ServerPlayer caller, List<ServerPlayer> near) {
         String why = rideBlocker(caller, h, call, w.ride);
-        BlockPos stop = why == null ? stop(level, call, w.board) : null;
+        BlockPos stop = why == null ? stop(level, h, w.ride, call, w.board) : null;
         if (why == null && stop == null) why = "The driver can't find a safe place to stop out there.";
         int price = price(h, w.ride);
         if (why == null && price > 0 && !Wallet.spend(caller, price)) why = "Not enough euros.";
@@ -219,7 +219,7 @@ public final class MugRide {
             p.teleportTo(level, x, at.getY(), z, Set.of(), yaw, 0, true);
             p.resetFallDistance();
             Advancements.grant(p, "mug_ride");
-            p.sendSystemMessage(Component.literal((w.ride == Ride.MUG ? "🚑 The MUG drops you off just outside the zone" : "🚁 The helicopter drops you off just outside the zone")
+            p.sendSystemMessage(Component.literal((stop.equals(Calls.landing(h)) ? "🚁 The helicopter lands on the helideck" : w.ride == Ride.MUG ? "🚑 The MUG drops you off just outside the zone" : "🚁 The helicopter drops you off just outside the zone")
                     + (wet ? ", in the water. \"You can swim, right?\"" : ". \"This is as close as my insurance lets me go.\"")
                     + (p == caller && price > 0 ? " (-" + Wallet.format(price) + ")" : "") + " The ride home is free, once the call is cleared.").withStyle(ChatFormatting.GREEN));
         }
@@ -228,6 +228,12 @@ public final class MugRide {
     }
 
     // ── where it stops ──
+
+    /** A helicopter lands on the building itself where that has a helideck. */
+    private static BlockPos stop(ServerLevel level, UUID hospital, Ride ride, Calls.MapCall call, BlockPos from) {
+        BlockPos deck = ride == Ride.HELICOPTER ? Calls.landing(hospital) : null;
+        return deck != null && surface(level, deck.getX(), deck.getZ()) != null ? deck : stop(level, call, from);
+    }
 
     /**
      * The place to get out: just outside the zone, on the hospital's side if possible, on solid ground at the surface.

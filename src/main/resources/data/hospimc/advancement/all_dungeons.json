@@ -5,29 +5,20 @@
       "id": "minecraft:filled_map"
     },
     "title": "The Grand Rounds",
-    "description": "Finish all seven Code Zwart calls",
+    "description": "Finish all four Code Zwart calls",
     "frame": "challenge"
   },
   "criteria": {
-    "privekliniek": {
-      "trigger": "minecraft:impossible"
-    },
-    "brandwondencentrum": {
-      "trigger": "minecraft:impossible"
-    },
-    "psychiatrie": {
-      "trigger": "minecraft:impossible"
-    },
-    "hyperbare_geneeskunde": {
-      "trigger": "minecraft:impossible"
-    },
-    "farmalobby": {
-      "trigger": "minecraft:impossible"
-    },
-    "palliatieve_zorg": {
-      "trigger": "minecraft:impossible"
-    },
     "longziekten": {
+      "trigger": "minecraft:impossible"
+    },
+    "infectieziekten": {
+      "trigger": "minecraft:impossible"
+    },
+    "verzekeringsgeneeskunde": {
+      "trigger": "minecraft:impossible"
+    },
+    "geriatrie": {
       "trigger": "minecraft:impossible"
     }
   }
