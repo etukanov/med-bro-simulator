@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
@@ -34,9 +36,12 @@ public class SpoedbordMenu extends ButtonMenu {
     private static final int RAMPENPLAN = 5;
     private static final int HELPER_INFO = 9;
     private static final int[] HELPER_COLS = {11, 13, 15, 17};
-    private static final int RIDE_INFO = 18, MUG = 20, HELICOPTER = 24;
+    private static final int RIDE = 18, MUG = 20, HELICOPTER = 24;
     private final ServerPlayer viewer;
     private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
+    /** The ride button that was just refused and why. It's shown on the button, because the menu covers messages above the hotbar. */
+    private int refusedRide = -1;
+    private String refusal;
 
     public SpoedbordMenu(int id, Inventory inv, ServerPlayer viewer, BlockPos pos) {
         super(MenuType.GENERIC_9x3, id, inv, new SimpleContainer(0), 3, 0, 3, pos, ModBlocks.SPOEDBORD);
@@ -103,16 +108,11 @@ public class SpoedbordMenu extends ButtonMenu {
                 line("Only for teams of 1 or 2. If a third colleague shows up,", ChatFormatting.GOLD),
                 line("helpers go home and you get your euros back.", ChatFormatting.GOLD)), false));
         for (HelperType t : HelperType.values()) icons.setItem(HELPER_COLS[t.ordinal()], helperIcon(t));
-        icons.setItem(RIDE_INFO, icon(Items.MAP, Component.literal("🚨 Ride to the call").withStyle(ChatFormatting.AQUA), List.of(
-                line("Don't feel like walking? Take a call, then call a ride.", ChatFormatting.GRAY),
-                line("It leaves after " + MugRide.WAIT_TICKS / 20 + " seconds with every colleague within " + MugRide.NEAR + " blocks,", ChatFormatting.GRAY),
-                line("helpers too. Sneak or walk away to stay here.", ChatFormatting.GRAY),
-                line("It stops just outside the zone.", ChatFormatting.GRAY),
-                Component.empty(),
-                line("Get hit while you wait and you miss it.", ChatFormatting.GOLD),
-                line("The ride home is free, once the call is cleared.", ChatFormatting.GREEN)), false));
+        icons.setItem(RIDE, bestRideIcon());
         icons.setItem(MUG, rideIcon(Ride.MUG));
         icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
+        if (refusedRide >= 0) icons.setItem(refusedRide, icon(Items.BARRIER, Component.literal("✖ " + refusal).withStyle(ChatFormatting.RED),
+                List.of(line("Click to try again", ChatFormatting.DARK_GRAY)), false));
     }
 
     /** A goat horn without the name of its tune in the tooltip. */
@@ -148,6 +148,26 @@ public class SpoedbordMenu extends ButtonMenu {
         lore.add(why != null ? line("✖ " + why, ChatFormatting.RED) : confirmRampenplan ? line("⚠ Click again: they WILL come", ChatFormatting.RED)
                 : line("▶ Click to start it", ChatFormatting.YELLOW));
         return horn(Component.literal("🚨 RAMPENPLAN").withStyle(why == null ? ChatFormatting.RED : ChatFormatting.GRAY), lore, why == null);
+    }
+
+    /** Calls whichever ride suits best, for who doesn't care which one. */
+    private ItemStack bestRideIcon() {
+        Ride r = MugRide.best(viewer);
+        boolean called = MugRide.called(viewer, r);
+        String why = called ? null : MugRide.blocker(viewer, r);
+        return icon(Items.MAP, Component.literal("🚨 Ride to the call").withStyle(why == null ? ChatFormatting.AQUA : ChatFormatting.GRAY), List.of(
+                line("Don't feel like walking? Take a call, then call a ride.", ChatFormatting.GRAY),
+                line("It leaves after " + MugRide.WAIT_TICKS / 20 + " seconds with every colleague within " + MugRide.NEAR + " blocks,", ChatFormatting.GRAY),
+                line("helpers too. Sneak or walk away to stay here.", ChatFormatting.GRAY),
+                line("It stops just outside the zone.", ChatFormatting.GRAY),
+                Component.empty(),
+                line("Get hit while you wait and you miss it.", ChatFormatting.GOLD),
+                line("The ride home is free, once the call is cleared.", ChatFormatting.GREEN),
+                Component.empty(),
+                called ? line("✔ On its way. Click to cancel (nothing paid yet)", ChatFormatting.GREEN)
+                        : why != null ? line("✖ " + why, ChatFormatting.RED)
+                        : line(r == Ride.HELICOPTER ? "▶ Click to call the helicopter (free)"
+                        : "▶ Click to call the MUG (" + Wallet.format(MugRide.price(Claims.hospitalOf(viewer), r)) + ")", ChatFormatting.YELLOW)), why == null);
     }
 
     private ItemStack rideIcon(Ride r) {
@@ -249,6 +269,7 @@ public class SpoedbordMenu extends ButtonMenu {
 
     @Override
     protected void onButton(int column, ServerPlayer player) {
+        refusedRide = -1;
         if (column == 8 && Calls.statusLine(player) != null) {
             if (confirmAbandon) {
                 Calls.abandon(player);
@@ -281,8 +302,13 @@ public class SpoedbordMenu extends ButtonMenu {
             Helpers.toggle(player, t);
             return;
         }
-        if (column == MUG || column == HELICOPTER) {
-            if (MugRide.toggle(player, column == MUG ? Ride.MUG : Ride.HELICOPTER, pos)) player.closeContainer();
+        if (column == RIDE || column == MUG || column == HELICOPTER) {
+            Ride ride = column == RIDE ? MugRide.best(player) : column == MUG ? Ride.MUG : Ride.HELICOPTER;
+            refusal = MugRide.toggle(player, ride, pos);
+            if (refusal != null) {
+                refusedRide = column;
+                player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.6f, 1f);
+            } else if (MugRide.called(player, ride)) player.closeContainer();
             return;
         }
         List<Calls.Offer> offers = Calls.offers(h);
