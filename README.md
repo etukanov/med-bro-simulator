@@ -624,11 +624,15 @@ paid from your own wallet. Booked helpers show up when the call starts and leave
 | Verpleegkundige | €90 | 30 | 4 | stays behind you, heals the most wounded of the team 1 heart every 5 s; doesn't fight |
 | Ambulancier | €150, from Regionaal | 80 | 12 | 4 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
 
-Health and damage go up 25% per triage colour. Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
+Health and damage go up 25% per triage colour, and are three times as high on a Code Zwart (where the Verpleegkundige also heals 2 hearts at a time). Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
 as yours, loot included. They never attack players, but rivals can attack them. If they die, or you do, the euros are gone.
 They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get helpers: with a third colleague at the start, or
 walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
 cancels the call and pays the helper back.
+
+**Code Zwart on your own?** Then bring up to **three helpers, one of each** (€280). The first one you book goes along on any call, the second and
+third only on a Code Zwart: take another call first and they stay booked. When a colleague walks in, it's one helper each again and the
+others go home with a refund. You can book a second helper once the Emergency Department is at level III.
 
 **The Stagiair.** From ASO, HAIO or ANIOS you may supervise a student: click them next to the helpers on the Spoedbord, once. From
 then on they come along on every call you take or join, on top of a helper and whatever the size of your team, until you click again.
@@ -763,7 +767,7 @@ with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your
 **Code Zwart.** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different buildings) that sends you into one of
 the mod's own buildings, the nearest of its kind. Code Zwart patients have ×6 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
-knockback resistance; mini-bosses have 1580 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
+knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
 You need your own portal to get to the Nether; the free ride home works from there too.
@@ -775,6 +779,12 @@ You need your own portal to get to the Nether; the free ride home works from the
 | Verzekeringsgeneeskunde | De Mutualiteit, the head office | the Nether | The Clerk of Loket 4 | +100% |
 | Geriatrie | The hospital car park, down to level -5 | under plains, forests, deserts and savannas | The Barrier | +80% |
 | Studentengeneeskunde | UHasselt, a small campus | plains, forests, meadows, savannas | De Giscorrectie | +80% |
+
+**Made for a team.** A Code Zwart counts on a **team of 3**, or one doctor with helpers. With fewer colleagues you still get the patients and the
+mini-boss for three (38 patients); from the fourth colleague on it grows as usual. And it notices when it's **understaffed**: for every
+pair of hands short of three, everybody there hits 30% harder and walks 5% faster. Helpers count as hands for as long as they're standing,
+a Stagiair doesn't. Going alone isn't forbidden: the Spoedbord warns you and asks for a second click. Without courses on your weapon
+and armor (see [Bijscholing](#upgrades-and-room-blocks)) you'll most likely come home on a stretcher.
 
 Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.
 

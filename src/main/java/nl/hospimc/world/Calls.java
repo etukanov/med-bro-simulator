@@ -92,6 +92,8 @@ public final class Calls {
     private static final int OFFLINE_LIMIT = 20 * 60 * 5;           // everybody gone for 5 minutes = call over
     /** Every colleague in the zone after the first brings this many percent more patients (the patients themselves stay the same). */
     public static final int EXTRA_PATIENTS_PCT = 30;
+    /** A Code Zwart is made for a team, or for one doctor with a few helpers: with fewer colleagues it is as hard as for this many. */
+    public static final int ZWART_CREW = 3;
     private static final int AWAY_LIMIT = 20 * 60;                  // out of the zone for a minute = your share of the patients goes
     private static final int ZONE_GAP = 48;                         // blocks between the zones of two running calls, so patients don't mix
     private static final int OFFER_COUNT = 3;
@@ -288,6 +290,15 @@ public final class Calls {
         public String twist() { return dungeon == null ? modifier.displayName : dungeon.displayName + " (" + dungeon.where + ")"; }
 
         public int rewardPct() { return modifier.rewardPct + (dungeon == null ? 0 : dungeon.rewardPct); }
+
+        /** How many people it is made for, with this many colleagues there: a Code Zwart always expects at least {@link #ZWART_CREW}. */
+        int crew(int colleagues) { return Math.max(dungeon == null ? 1 : ZWART_CREW, colleagues); }
+
+        /** How many patients this many colleagues have to treat. */
+        public int patients(int colleagues) {
+            int solo = modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? triage.kills * 3 / 2 : triage.kills;
+            return Math.round(solo * (100 + EXTRA_PATIENTS_PCT * (crew(colleagues) - 1)) / 100f);
+        }
     }
 
     public enum Stage { TRAVEL, FIGHT, BOSS, EXTRACT }
@@ -309,6 +320,8 @@ public final class Calls {
         long fightStart;
         UUID boss;
         boolean bossEnraged;
+        /** What the patients were last told about the size of the team. */
+        int understaffed;
         long offlineSince = -1;
         long nextChaser;
         ServerBossEvent bossBar;
@@ -330,11 +343,14 @@ public final class Calls {
 
         @Override
         public int killsNeeded() {
-            int solo = offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? offer.triage.kills * 3 / 2 : offer.triage.kills;
-            return Math.round(solo * (100 + EXTRA_PATIENTS_PCT * (teamSize() - 1)) / 100f);
+            return offer.patients(teamSize());
         }
 
+        /** The colleagues who are really there. */
         int teamSize() { return Math.max(1, lastInZone.size()); }
+
+        /** How many pairs of hands this Code Zwart is short of. Helpers count for as long as they're standing. */
+        int missingHands() { return offer.dungeon == null ? 0 : Math.max(0, ZWART_CREW - teamSize() - Helpers.standing(hospital)); }
 
         /** Colleagues count from the moment they are in the zone until they have been gone for {@link #AWAY_LIMIT}. */
         void updateTeam(List<ServerPlayer> inZone, long now) {
@@ -655,6 +671,14 @@ public final class Calls {
         return null;
     }
 
+    /** What p should know before taking o, or null: they'd go to a Code Zwart with less than a team. */
+    public static String aloneWarning(ServerPlayer p, Offer o) {
+        UUID h = Claims.hospitalOf(p);
+        if (o.dungeon == null || h == null) return null;
+        long colleagues = p.level().players().stream().filter(m -> Claims.isMember(m, h) && m.distanceToSqr(p) <= 16 * 16).count();
+        return colleagues > 1 || Helpers.booked(p) >= ZWART_CREW - 1 ? null : Helpers.booked(p) == 0 ? "You're going ALONE" : "You're going with ONE helper";
+    }
+
     /** Takes a call: rolls the zone, signs up every hospital member within 16 blocks. */
     public static boolean take(ServerPlayer p, Offer o) {
         String why = takeBlocker(p, o);
@@ -702,7 +726,7 @@ public final class Calls {
     private static void startHelpers(Active a) {
         Helpers.start(a.hospital, a.party, a.offer.triage.ordinal());
         Students.start(a.party, a.offer.triage.ordinal());
-        if (a.party.size() > Helpers.MAX_TEAM) Helpers.enoughHands(a.hospital);
+        if (a.party.size() > Helpers.MAX_TEAM) Helpers.team(a.hospital, a.party.size());   // two nearby: who knows if the other one comes along
     }
 
     /** True if this mob is a patient, mini-boss or chaser of this hospital's call. */
@@ -1026,7 +1050,7 @@ public final class Calls {
         if (a.stage != Stage.EXTRACT) {
             Helpers.start(a.hospital, joined, a.offer.triage.ordinal());
             Students.start(joined, a.offer.triage.ordinal());
-            if (a.teamSize() > Helpers.MAX_TEAM) Helpers.enoughHands(a.hospital);
+            Helpers.team(a.hospital, a.teamSize());
         }
         if (a.stage == Stage.FIGHT && a.killsNeeded() != before) {
             for (ServerPlayer p : online) p.sendOverlayMessage(Component.literal("👥 Team of " + a.teamSize() + ": " + a.killsNeeded() + " patients to treat").withStyle(ChatFormatting.AQUA));
@@ -1045,6 +1069,7 @@ public final class Calls {
             }
             case FIGHT -> {
                 zoneEffects(a, inZone);
+                understaffed(level, a, inZone);
                 if (!inZone.isEmpty()) {   // the mini-boss waits for somebody to come back too
                     if (a.site != null) a.site.tick(a, inZone, now);
                     else if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.getFirst());
@@ -1059,6 +1084,7 @@ public final class Calls {
             }
             case BOSS -> {
                 zoneEffects(a, inZone);
+                understaffed(level, a, inZone);
                 tickBoss(level, a, online);
                 if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The mini-boss filed a complaint and left.", ChatFormatting.RED);
             }
@@ -1080,6 +1106,31 @@ public final class Calls {
 
     public static boolean isHome(ServerPlayer p, UUID hospital) {
         return hospital != null && hospital.equals(Claims.ownerAt(p.level(), p.blockPosition()));
+    }
+
+    private static final net.minecraft.resources.Identifier UNDERSTAFFED = HospiMC.id("understaffed");
+    /** For every pair of hands missing on a Code Zwart: how much harder and faster everybody there is. */
+    public static final int UNDERSTAFFED_DAMAGE_PCT = 30, UNDERSTAFFED_SPEED_PCT = 5;
+
+    /** A Code Zwart with too few people: the patients and the mini-boss notice. */
+    private static void understaffed(ServerLevel level, Active a, List<ServerPlayer> inZone) {
+        if (a.offer.dungeon == null || inZone.isEmpty()) return;
+        int missing = a.missingHands();
+        for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 24, 256, a.radius() + 24), m -> belongsTo(m, a.hospital))) {
+            understaffed(m, Attributes.ATTACK_DAMAGE, missing * UNDERSTAFFED_DAMAGE_PCT / 100.0);
+            understaffed(m, Attributes.MOVEMENT_SPEED, missing * UNDERSTAFFED_SPEED_PCT / 100.0);
+        }
+        if (missing == a.understaffed) return;
+        say(inZone, missing == 0 ? "👥 Fully staffed. The patients calm down a little." : "⚠ Understaffed: " + missing + (missing == 1 ? " pair" : " pairs") + " of hands short. Everybody here hits "
+                + missing * UNDERSTAFFED_DAMAGE_PCT + "% harder and walks " + missing * UNDERSTAFFED_SPEED_PCT + "% faster.", missing == 0 ? ChatFormatting.GREEN : ChatFormatting.RED);
+        a.understaffed = missing;
+    }
+
+    private static void understaffed(Mob m, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> what, double more) {
+        var value = m.getAttribute(what);
+        if (value == null) return;
+        if (more == 0) value.removeModifier(UNDERSTAFFED);
+        else value.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(UNDERSTAFFED, more, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 
     private static void zoneEffects(Active a, List<ServerPlayer> inZone) {
@@ -1240,7 +1291,7 @@ public final class Calls {
             a.chimney.burst();
             a.chimney = null;
         }
-        long team = partyOnline(a).stream().filter(p -> inZone(p, a) && Claims.isMember(p, a.hospital)).count();
+        int team = a.offer.crew((int) partyOnline(a).stream().filter(p -> inZone(p, a) && Claims.isMember(p, a.hospital)).count());
         double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (1 + 0.25 * Math.max(0, team - 1));
         Mob boss = Spawning.spawn(level, spec.type.get(), pos, spec.name, hp, TAG);
         if (boss == null) return;
