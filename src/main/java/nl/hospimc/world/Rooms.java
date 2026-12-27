@@ -154,7 +154,7 @@ public final class Rooms {
             };
         }
 
-        /** Blocks that must be within 5 blocks of the room block for it to work. */
+        /** Blocks that must be within RoomBlock.RANGE blocks of the room block for it to work. */
         public List<Need> needs() {
             return switch (this) {
                 case PHARMACY -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)));
