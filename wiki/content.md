@@ -96,7 +96,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 - **Durability.** Rarer gear lasts longer. Legendary gear and the Boron & Boulpaep never break. Repair the rest on an **anvil** with its repair item (iron, Sterile Steel, wool, Medical Fabric or bandages: the tooltip says which).
 - **Drop lock.** Legendary gear and the Boron & Boulpaep need **Q twice** to drop (can be turned off in the settings: **Y**, then **Settings**).
 - **Trinkets and backpack.** Your inventory has two trinket slots and a backpack slot (open the backpack with **B**). They count as carried: you lose them when you die.
-- **Boron & Boulpaep 4th edition**: the infamous physiology book. Legendary, very rare loot, the best throwable in the game (18 damage, and everyone around the target gets information overload), and it stays in your hand when thrown. Best odds: the bosses who throw it, on Oranje calls and up (5 to 10%). A Professor needs one, and keeps it.
+- **Boron & Boulpaep 4th edition**: the infamous physiology book. Legendary, very rare loot, the best throwable in the game (18 damage, 9 to every enemy around the target, and information overload for all of them), and it stays in your hand when thrown. Best odds: the bosses who throw it, on Oranje calls and up (5 to 10%). A Professor needs one, and keeps it.
 
 Most specialised gear is made from four crafted **components**: Sterile Steel (iron + Pill Strip + coal), Medical Fabric (white wool + Bandage + string), Surgical Kit and Medical Circuit Board. Every recipe is under *Items and recipes*.
 
@@ -139,7 +139,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
 | Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh and old weapons up to Rare: at most €100 a day each player); buy XP items (limited per day) |
-| Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP: up to +50% damage on a weapon, Protection on armor, and more |
+| Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP: up to +50% damage on a weapon, a sweep that also hits enemies next to your target, Protection on armor, and more |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |
 | Operating Room | stronger regeneration in your base |
@@ -155,7 +155,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients.
-3. **Grab the loot and ride home.** Click **[Ride home]** in the chat or type `/call home`: 10 seconds later the ambulance takes you home for free, unless you get hit. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
+3. **Grab the loot and ride home.** Click **[Ride home]** in the chat or type `/call home`: 10 seconds later the ambulance takes you home for free, unless you get hit. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Extract** by stepping into your own hospital: you get an extraction bonus.
 
 **Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back.

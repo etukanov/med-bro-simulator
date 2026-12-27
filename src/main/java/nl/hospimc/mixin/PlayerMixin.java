@@ -1,23 +1,45 @@
 package nl.hospimc.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import nl.hospimc.gear.Gear;
 import nl.hospimc.gear.GearHolder;
+import nl.hospimc.item.ClassKit;
+import nl.hospimc.world.Bijscholing;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Gives every player the trinket + backpack slots, saves them with the player, and drops them on death. */
+/** Gives every player the trinket + backpack slots, saves them with the player, and drops them on death. Also the sweep course of the Lecture Hall. */
 @Mixin(Player.class)
 public abstract class PlayerMixin implements GearHolder {
+    /** Mod weapons aren't in the #swords tag, so only the Lecture Hall's sweep course makes them sweep. */
+    @ModifyExpressionValue(method = "isSweepAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/tags/TagKey;)Z"))
+    private boolean hospimc$sweeps(boolean sword) {
+        Player self = (Player) (Object) this;
+        return sword || Bijscholing.sweepShare(self.level(), self.getMainHandItem()) > 0;
+    }
+
+    @Inject(method = "doSweepAttack", at = @At("HEAD"), cancellable = true)
+    private void hospimc$weakerSweep(Entity target, float baseDamage, DamageSource source, float charge, CallbackInfo ci) {
+        Player self = (Player) (Object) this;
+        float share = Bijscholing.sweepShare(self.level(), self.getMainHandItem());
+        if (share <= 0) return;
+        if (self instanceof ServerPlayer p) ClassKit.sweep(p.level(), p, target, baseDamage * share);
+        ci.cancel();
+    }
+
     @Unique
     private static final String HOSPIMC_GEAR_KEY = "HospiMCGear";
 

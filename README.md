@@ -171,7 +171,7 @@ bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 | DECT | ANIOS | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 4 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
-Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage + information overload, see below) and the
+Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage, 9 to enemies around the target + information overload, see below) and the
 **Hospital Badge** (shuriken, 5 damage, fast; Iron Ingot + Paper + String → 8 badges).
 
 ### Final classes: what makes each one different
@@ -627,6 +627,18 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
+**Vanilla loot.** Six mini-bosses are rich enough to always leave some behind, on top of the normal loot (the call's bonus and extra colleagues don't
+change the amount). When Professor Boron takes over a call, there is none.
+
+| Mini-boss | Call | Drops |
+|---|---|---|
+| The Patient's Angry Mother | Geel | 3–5 gold ingots |
+| Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples) |
+| The Medical Director | Rood | 1–2 diamonds |
+| The CEO of the Private Clinic | Code Zwart, Privékliniek | 2–4 diamonds |
+| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples |
+| The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap |
+
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
 skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
 One day in four, one of the calls on the board is a **Man Stuck in a Chimney** (+50%), in the hardest colour somebody in the hospital
@@ -763,7 +775,8 @@ calls is enough. A night's sleep or the couch of the **PAAZ** (see *Your hospita
 ## Night shift
 
 Every in-game night, delirious patients (tougher zombies) stagger towards the bases of players who are
-home, in waves every 30 seconds. At dawn everyone who fought gets 10 XP per patient (max 80), plus 30
+home, in waves every minute: 2 new patients per player at home, 3 from tier 3. There are never more
+than 4 around one hospital at once, plus 1 for every extra colleague at home (at most 8). At dawn everyone who fought gets 10 XP per patient (max 80), plus 30
 if they didn't die during the shift.
 
 ## Your hospital
@@ -1007,6 +1020,7 @@ inventory), then a course. Each click adds one enchantment level, paid with euro
 | Course | For | Lecture Hall II / III | Price per level (× the new level) |
 |---|---|---|---|
 | Evidence-Based Damage: +10% damage per level (hits, beams, throws) | weapons | II / V | €200 + 5 levels |
+| Sweeping Rounds: a fully charged hit also gives enemies next to your target 10% of it per level | melee weapons | II / III | €300 + 5 levels |
 | Protection: 4% less damage per level, per piece | armor | II / III | €200 + 5 levels |
 | Unbreaking | gear that can break | II / III | €150 + 5 levels |
 | Mending | gear that can break | — / I | €1.500 + 30 levels |
@@ -1018,7 +1032,13 @@ inventory), then a course. Each click adds one enchantment level, paid with euro
 
 This is the only way to enchant mod gear: enchanting tables, books on an anvil and `/enchant` refuse it. Sharpness
 (a fixed bonus, which favours fast weapons), Protection IV, Fire Aspect, Knockback and Thorns don't exist here, to keep the classes balanced. Legendary gear never breaks,
-so it has no use for Unbreaking or Mending. Vanilla gear enchants as usual.
+so it has no use for Unbreaking or Mending.
+
+**Sweeping Rounds** is Sweeping Edge at less than half strength: 10/20/30% instead of vanilla's 50/67/75%, because these weapons hit much
+harder than a sword. It works like a sword's sweep: a fully charged hit while standing or walking, no sprint hit or jump crit, and only
+enemies within 3 blocks of you and 1 block of your target. They take damage only, no bleeding, sedation or other
+effects, and it leaves villagers, staff, pets and farm animals alone. Radioloog weapons can't learn it (their beams already go through
+everyone), nor can the spear. Vanilla gear enchants as usual.
 
 ### Euros, klevertjes and the ereloonsupplement
 
@@ -1245,8 +1265,8 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 * hostile mobs killed by a player (1 in 2000).
 
 You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 18 damage to
-the enemy you hit, and "information overload" (nausea 5s, Slowness II 2s, Weakness 3s) for every enemy within 3 blocks of
-them, 8s cooldown. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
+the enemy you hit, 9 to every other enemy within 3 blocks of them, and "information overload" (nausea 5s, Slowness II 2s,
+Weakness 3s) for all of them, 8s cooldown. The splash never hurts colleagues, your pets, your own hired staff or villagers. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
 can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy sells for €1 at the billing counter.
 
@@ -1409,8 +1429,8 @@ The mod has its own map, so nobody has to install a separate map mod. It needs t
 (it already needs to be there for the items and blocks).
 
 - **Minimap** in an upper corner: north is up, you're the arrow in the middle. **N** cycles the zoom
-  (1, 2 or 4 blocks per pixel) and then turns it off. Your coordinates are in the corner above it, how far your call is
-  below it. It moves down by itself when boss bars or effect icons need the space.
+  (1, 2 or 4 blocks per pixel) and then turns it off. Your X, Y (height) and Z are in the corner above it, how far
+  your call is below it. It moves down by itself when boss bars or effect icons need the space.
 - **Minimap settings**: click **Settings** in Het Dossier (**Y**) or **HUD settings** on the big map (**M**). Zoom, size
   (48 to 160), corner (top left or top right), shape (square or round) and player heads. You see each change right away;
   they are saved in `config/hospimc-client.properties`.
