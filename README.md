@@ -894,8 +894,9 @@ if they didn't die during the shift.
 
 Light doesn't stop them: they also appear next to torches. Operators can change that for the whole server with
 `/medbro admin nightshift respectlight on` (`off` to undo, without either to see the current setting). Patients then only
-appear where no torch, lamp or other block gives light, like normal monsters. Light up everything up to 14 blocks outside
-your border and nobody comes, but then there's no night shift XP either. It works from the next wave and is saved in the config
+appear where no torch, lamp or other block gives light, like normal monsters. That doesn't call off the shift: if it's all
+lit around your border, they appear further away in the dark (up to 44 blocks outside it) and walk in, straight through the light.
+It works from the next wave and is saved in the config
 (`nightShiftRespectsLight`, default `false`).
 
 ## Your hospital
@@ -1640,7 +1641,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`, `/medbro admin addeuros <player> <amount>`,
   `/medbro admin burnout <player> <0-100>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
-  `/medbro admin nightshift respectlight on|off` (patients stay away from light, see Night shift),
+  `/medbro admin nightshift respectlight on|off` (patients only appear in the dark, see Night shift),
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
 * Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
