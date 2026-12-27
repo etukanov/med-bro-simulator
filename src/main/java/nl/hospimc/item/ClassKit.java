@@ -51,6 +51,7 @@ public final class ClassKit {
     /** Game time when each radioloog may use fluoroscopy again. */
     private static final Map<UUID, Long> SCAN_READY = new HashMap<>();
     private static final ThreadLocal<Boolean> BONUS_HIT = ThreadLocal.withInitial(() -> false);
+    private static final ThreadLocal<Boolean> SWEEP_HIT = ThreadLocal.withInitial(() -> false);
 
     /** Damage factor of the weapon whose ability or throw is being handled right now; null during a plain swing. */
     private static final ThreadLocal<Float> FACTOR = new ThreadLocal<>();
@@ -67,7 +68,7 @@ public final class ClassKit {
             return InteractionResult.PASS;
         });
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
-            if (!blocked && taken > 0 && !BONUS_HIT.get() && source.getEntity() instanceof ServerPlayer p && source.getDirectEntity() == p
+            if (!blocked && taken > 0 && !BONUS_HIT.get() && !SWEEP_HIT.get() && source.getEntity() instanceof ServerPlayer p && source.getDirectEntity() == p
                     && source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && heavy(p)) nl.hospimc.career.SubSpecialty.onChargedHit(p, victim);
         });
         // Huisarts darts: a tagged snowball that shows the weapon; the tag carries the damage.
@@ -140,6 +141,35 @@ public final class ClassKit {
     }
 
     public static boolean isBonusHit() { return BONUS_HIT.get(); }
+
+    /**
+     * The Lecture Hall's sweep course, in place of vanilla's sweep: enemies next to the target take {@code share} of the hit.
+     * Damage only, no on-hit effects or set bonuses. Unlike vanilla it leaves villagers, staff, pets and farm animals alone.
+     */
+    public static void sweep(ServerLevel level, ServerPlayer p, Entity target, float damage) {
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, p.getSoundSource(), 1f, 1f);
+        Vec3 dir = Vec3.directionFromRotation(0, p.getYRot());
+        level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + dir.x, p.getY(0.5), p.getZ() + dir.z, 0, dir.x, 0, dir.z, 0);
+        SWEEP_HIT.set(true);
+        try {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(1.0, 0.25, 1.0),
+                    e -> e != target && e.isAlive() && p.distanceToSqr(e) < 9 && hostile(p, e) && mayHurt(p, e))) {
+                // Keeps the normal hurt cooldown, so a group of sweeping doctors doesn't add up
+                if (e.hurtServer(level, level.damageSources().playerAttack(p), damage))
+                    e.knockback(0.4, -dir.x, -dir.z, level.damageSources().playerAttack(p), damage);
+            }
+        } finally {
+            SWEEP_HIT.set(false);
+        }
+    }
+
+    private static boolean hostile(ServerPlayer p, LivingEntity e) {
+        return e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player
+                || e instanceof net.minecraft.world.entity.Mob m && m.getTarget() == p;
+    }
+
+    /** True while {@link #sweep} deals its damage: bonuses for landing a hit don't count for those enemies. */
+    public static boolean isSweepHit() { return SWEEP_HIT.get(); }
 
     // ── Anesthesist ─────────────────────────────────────────────────────
     /** True if the player's last melee swing was (almost) fully charged. */

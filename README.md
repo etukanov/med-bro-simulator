@@ -1007,6 +1007,7 @@ inventory), then a course. Each click adds one enchantment level, paid with euro
 | Course | For | Lecture Hall II / III | Price per level (× the new level) |
 |---|---|---|---|
 | Evidence-Based Damage: +10% damage per level (hits, beams, throws) | weapons | II / V | €200 + 5 levels |
+| Sweeping Rounds: a fully charged hit also gives enemies next to your target 10% of it per level | melee weapons | II / III | €300 + 5 levels |
 | Protection: 4% less damage per level, per piece | armor | II / III | €200 + 5 levels |
 | Unbreaking | gear that can break | II / III | €150 + 5 levels |
 | Mending | gear that can break | — / I | €1.500 + 30 levels |
@@ -1018,7 +1019,13 @@ inventory), then a course. Each click adds one enchantment level, paid with euro
 
 This is the only way to enchant mod gear: enchanting tables, books on an anvil and `/enchant` refuse it. Sharpness
 (a fixed bonus, which favours fast weapons), Protection IV, Fire Aspect, Knockback and Thorns don't exist here, to keep the classes balanced. Legendary gear never breaks,
-so it has no use for Unbreaking or Mending. Vanilla gear enchants as usual.
+so it has no use for Unbreaking or Mending.
+
+**Sweeping Rounds** is Sweeping Edge at less than half strength: 10/20/30% instead of vanilla's 50/67/75%, because these weapons hit much
+harder than a sword. It works like a sword's sweep: a fully charged hit while standing or walking, no sprint hit or jump crit, and only
+enemies within 3 blocks of you and 1 block of your target. They take damage only, no bleeding, sedation or other
+effects, and it leaves villagers, staff, pets and farm animals alone. Radioloog weapons can't learn it (their beams already go through
+everyone), nor can the spear. Vanilla gear enchants as usual.
 
 ### Euros, klevertjes and the ereloonsupplement
 
