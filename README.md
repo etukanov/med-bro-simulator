@@ -633,10 +633,10 @@ change the amount). When Professor Boron takes over a call, there is none.
 | Mini-boss | Call | Drops |
 |---|---|---|
 | The Patient's Angry Mother | Geel | 3–5 gold ingots |
-| Big Pharma Rep | Oranje | 3–5 emeralds |
+| Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples) |
 | The Medical Director | Rood | 1–2 diamonds |
 | The CEO of the Private Clinic | Code Zwart, Privékliniek | 2–4 diamonds |
-| The Big Pharma CEO | Code Zwart, Farmalobby | 6–10 emeralds |
+| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples |
 | The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap |
 
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
