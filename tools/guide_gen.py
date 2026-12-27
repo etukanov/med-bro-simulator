@@ -27,7 +27,7 @@ STEPS = [
     ("2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."),
 ]),
 ("GEAR", "Weapon and coat", [
-    ("3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."),
+    ("3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nFor your class only. Old ones **still work**."),
     ("3. Get dressed", "Dress for your rank:\n**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair**: White Coat\n**Tier 4**: Overuren set\n\nWorn out? Fix it on an **anvil**. The tooltip says with what."),
     ("3. White Coat", "You need one to become **Co-assistent**, so make it early:\n\n6 White Wool around a **Textbook**, with an **ECTS** below it.\n\nYou keep it after the exam."),
 ]),
@@ -42,8 +42,8 @@ STEPS = [
 ]),
 ("CALL", "Your first call", [
     ("6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
-    ("6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."),
-    ("6. Get out", "Grab the loot and type **/call home**: a free ride. Lawyers hunt you until you're gone.\n\nHome? You're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
+    ("6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move.\n\nBoth give **career XP** right away."),
+    ("6. Get out", "Empty the boss's **chest** and type **/call home**: a free ride. Lawyers want it too.\n\nFirst one home? **Everyone** is paid. The ride waits 3 more minutes.\n**Casusverslag**? Study it: 40 XP."),
 ]),
 ("PATH", "Pick your path", [
     ("7. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),
@@ -83,7 +83,7 @@ LOOKUP = [
     ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
     ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
     ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
-    ("Rich bosses", "**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Pharma CEO**: golden apples\n**Medical Director**, **Clinic CEO**: diamonds\n**Burns Unit**: netherite scrap\n\nThe others are broke."),
+    ("Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Pharma CEO**: golden apples\n**Director**, **Clinic CEO**: diamonds\n**Burns Unit**: netherite"),
     ("Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Dafalgan**, **Baxter**: monsters, rarely\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"),
 ]),
 ("LOOT", "Loot and XP", [

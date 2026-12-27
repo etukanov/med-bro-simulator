@@ -44,6 +44,13 @@ public final class Weapons {
         return s;
     }
 
+    /** A tier 4 class instrument: only that class uses it in its own tier, and everyone from tier 5 up keeps it (Eldar, 2026-12-27). */
+    private static Set<Rank> orHigher(Rank rank) {
+        Set<Rank> s = fromTier(rank.tier + 1);
+        s.add(rank);
+        return s;
+    }
+
     /** Living entities near the player that they may hurt: no teammates, and no players at all while PvP is off. */
     static List<LivingEntity> enemiesNear(ServerLevel level, ServerPlayer p, double radius) {
         return level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(radius),
@@ -142,10 +149,10 @@ public final class Weapons {
         }
     }
 
-    // ── ASO (and both specialists) ───────────────────────────────────────
+    // ── ASO, and everyone from tier 5 up ─────────────────────────────────
     public static class SutureNeedle extends MedicalWeapon {
         public SutureNeedle(Properties props) {
-            super(props, EnumSet.of(Rank.ASO, Rank.SPECIALIST_INTERNE, Rank.SPECIALIST_HEELKUNDE, Rank.SPECIALIST_ANESTHESIE, Rank.SPECIALIST_RADIOLOGIE), "ASO or Specialist", 400, "One more stitch. Famous last words.",
+            super(props, orHigher(Rank.ASO), "ASO, or anyone from tier 5 up", 400, "One more stitch. Famous last words.",
                     hit("Slowness II + Weakness I for 2.5s"),
                     rightClick(400, "stitch yourself, +6 ♥ and Absorption II for 20s"));
         }
@@ -331,10 +338,10 @@ public final class Weapons {
         }
     }
 
-    // ── HAIO (and Huisarts) ──────────────────────────────────────────────
+    // ── HAIO, and everyone from tier 5 up ────────────────────────────────
     public static class BloodPressureCuff extends MedicalWeapon {
         public BloodPressureCuff(Properties props) {
-            super(props, EnumSet.of(Rank.HAIO, Rank.HUISARTS), "HAIO or Huisarts", 300, "Relax your arm. No, relax. RELAX.",
+            super(props, orHigher(Rank.HAIO), "HAIO, or anyone from tier 5 up", 300, "Relax your arm. No, relax. RELAX.",
                     hit("Slowness III for 2s"),
                     rightClick(300, "+2 ♥ for you, stops Poison, Bleeding, Slowness and Wither"));
         }
@@ -377,10 +384,10 @@ public final class Weapons {
         }
     }
 
-    // ── ANIOS ────────────────────────────────────────────────────────────
+    // ── ANIOS, and everyone from tier 5 up ───────────────────────────────
     public static class Pager extends MedicalWeapon {
         public Pager(Properties props) {
-            super(props, EnumSet.of(Rank.ANIOS), "ANIOS", 1200, "It only rings when you sit down.",
+            super(props, orHigher(Rank.ANIOS), "ANIOS, or anyone from tier 5 up", 1200, "It only rings when you sit down.",
                     rightClick(1200, "night shift, Speed II + Strength I + Haste II for 15s, then Weakness II + Slowness I for 10s"));
         }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
@@ -394,13 +401,13 @@ public final class Weapons {
         }
     }
 
-    // ── ASO, HAIO and ANIOS: three Epic weapons they share. One handles like a sword, one like a spear, one like an axe ──
-    private static final Set<Rank> RESIDENTS = EnumSet.of(Rank.ASO, Rank.HAIO, Rank.ANIOS);
+    // ── ASO, HAIO, ANIOS and everyone above: three Epic weapons they share. One handles like a sword, one like a spear, one like an axe ──
+    private static final Set<Rank> RESIDENTS_UP = fromTier(4);
 
     /** The sword. The handover list never ends, so it also hits whoever stands next to your target. */
     public static class Overdrachtslijst extends MedicalWeapon {
         public Overdrachtslijst(Properties props) {
-            super(props, RESIDENTS, "ASO, HAIO or ANIOS", 300, "Bed 12 is stable. Don't ask about bed 13.",
+            super(props, RESIDENTS_UP, "ASO, HAIO, ANIOS or higher", 300, "Bed 12 is stable. Don't ask about bed 13.",
                     chargedHit("4 damage to other enemies within 2 blocks of the target"),
                     rightClick(300, "handover, the enemy you look at (6 blocks) gets all your bad effects (up to 10s), plus Slowness I + Weakness I for 3s"));
         }
@@ -440,7 +447,7 @@ public final class Weapons {
     /** The spear: vanilla jab and charge (see MedicalWeapon.use), so no separate right-click trick. */
     public static class Wondhaak extends MedicalWeapon {
         public Wondhaak(Properties props) {
-            super(props, RESIDENTS, "ASO, HAIO or ANIOS", 0, "Hold this for me. For three hours.",
+            super(props, RESIDENTS_UP, "ASO, HAIO, ANIOS or higher", 0, "Hold this for me. For three hours.",
                     hit("goes through every enemy in line, up to 4.5 blocks away"),
                     "Hold right-click: charge like a spear, more damage the faster you run + Bleeding II for 4s");
         }
@@ -452,7 +459,7 @@ public final class Weapons {
     /** The axe: slow and heavy, and it knocks shields down. */
     public static class Fietspomp extends MedicalWeapon {
         public Fietspomp(Properties props) {
-            super(props, RESIDENTS, "ASO, HAIO or ANIOS", 240, "For the bike in the basement. Or a flat patient.",
+            super(props, RESIDENTS_UP, "ASO, HAIO, ANIOS or higher", 240, "For the bike in the basement. Or a flat patient.",
                     hit("disables shields for 5s"),
                     rightClick(240, "6 damage and strong knockback to enemies in front of you (5 blocks)"));
         }
