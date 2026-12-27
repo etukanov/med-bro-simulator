@@ -823,6 +823,7 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
 * **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
 * **Explosions:** creepers, TNT and other explosions break no blocks, paintings, item frames or armor stands inside the border. They still hurt whoever stands next to them.
+* **Withers and endermen:** a Wither can't smash or blow up blocks inside the border, and endermen can't take blocks or put them down there.
 * **Fire:** nothing burns down inside the border. Fire doesn't spread there, also not from outside, and lightning, lava and
   blazes light nothing. Fire you light yourself still burns: on netherrack it stays (so a fireplace works), elsewhere it goes out after a while.
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
