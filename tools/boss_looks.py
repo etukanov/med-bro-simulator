@@ -618,6 +618,30 @@ def barrier():
     s.save()
 
 
+def giscorrectie():
+    """An answer sheet on legs with a red minus for a head. Every bubble is filled in, and every one is wrong."""
+    s = Boss('giscorrectie', 219)
+    s.fill('head', 'd2202c', noise=6); s.stripes('head', 'b01822', 7, SIDES, False, 5)
+    s.art('head', 'front', 1, 1, ['www......www', 'wkk......kkw', 'www......www', '..kkkkkkkk..', '.k........k.'], {'w': 'ffffff', 'k': '1a1014'})
+    s.fill('brows', '7a0f18')
+    s.fill('body', '2a3550'); s.fill('sheet', 'f8f6ee', noise=2); s.fill('sheet_back', 'f8f6ee', noise=2)
+    s.rect('sheet', 'front', 1, 2, 8, 1, '4a5a78', 0); s.rect('sheet', 'front', 1, 4, 5, 1, '9aa0a8', 0)
+    for i, y in enumerate(range(6, 18, 2)):                      # A B C D: filled in, corrected in red
+        for k in range(4): s.rect('sheet', 'front', 3 + k * 2, y, 1, 1, '23262b' if (i * 7 + 2) % 4 == k else 'c4c8d0', 0)
+        s.rect('sheet', 'front', 1, y, 1, 1, '8a8f98', 0); s.rect('sheet', 'front', 11, y, 2, 1, 'd2202c', 0)
+    s.art('sheet', 'front', 10, 1, ['rrr', 'r.r', 'r.r', 'rrr'], {'r': 'd2202c'})
+    s.art('sheet_back', 'back', 1, 3, ['rr.r.r.rr...', 'r..r.r.r.r..', 'rr.r.r.rr...', 'r..r.r.r.r..', 'rr.rrr.rr...'], {'r': 'd2202c'}); s.stripes('sheet_back', 'c4c8d0', 2, ('back',), False, 10)
+    s.fill('clip', 'c9d2da'); s.rect('clip', 'front', 2, 1, 2, 1, '5a606a', 0)
+    for a in ('r_arm', 'l_arm'): s.fill(a, '2a3550'); s.stripes(a, '384668', 2); s.fill(a, 'e8c0a0', SIDES, 10, 2); s.fill(a, 'e8c0a0', ('bottom',))
+    for l in ('r_leg', 'l_leg'): s.fill(l, '23262e'); s.stripes(l, '2e323c', 2)
+    for b in ('r_shoe', 'l_shoe'): s.fill(b, '4a2a18'); s.rect(b, 'front', 0, 2, 5, 1, '1c1008', 0)
+    s.fill('pen', 'd2202c'); s.rect('pen', 'front', 1, 3, 1, 12, 'f4f4f0', 0); s.rect('pen', 'back', 1, 3, 1, 12, 'f4f4f0', 0); s.fill('pen_tip', 'c9d2da'); s.fill('pen_tip', 'ff2a36', SIDES, 3, 1); s.fill('pen_tip', 'ff2a36', ('bottom',)); s.fill('pen_cap', '8f1019')
+    s.fill('calculator', '3a3e46'); s.rect('calculator', 'front', 1, 1, 3, 2, 'a8c49a', 0)
+    for x in (0, 2, 4):
+        for y in (4, 6, 8): s.rect('calculator', 'front', x, y, 1, 1, 'f4f4f0' if x < 4 else 'e8602a', 0)
+    s.save()
+
+
 def exam_proctor():
     """Two hours, no phones, no talking, no breathing. The clock is always five minutes fast."""
     s = Boss('exam_proctor', 211)
@@ -943,7 +967,7 @@ def external_jury_member():
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, kerstman,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, giscorrectie, kerstman,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()

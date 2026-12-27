@@ -366,7 +366,7 @@ one. They can't be crafted and never drop on their own. The harder the structure
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
-| The Code Zwart buildings (bouwwerf, ferry, Mutualiteit, car park) | always | 40% | 55% | 5% |
+| The Code Zwart buildings (bouwwerf, ferry, Mutualiteit, car park, UHasselt) | always | 40% | 55% | 5% |
 | Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places above | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
@@ -648,12 +648,24 @@ Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the b
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
 Lawyers on Site (more chasers, the first 3 s after the mini-boss, +75%).
 
+**Special calls.** Nearly half of the Oranje and Rood calls have a story of their own: always the same colour, with their own patients, twist and mini-boss, at a normal address.
+The mini-bosses are as tough as the others of that colour. They need a Spoedarts, like every call with a modifier (`world/SpecialCall.java`).
+
+| Call | Colour | Patients | Twist | Mini-boss | Bonus |
+|---|---|---|---|---|---|
+| Anatomy Night | Oranje | skeletons, strays, bogged | One in four gets up again after you treated it, once | Skelet van de anatomieles (270 health) | +40% |
+| Diving Club Party | Oranje | drowned, zombies | Everything moves as if under water: you jump high and fall slowly | The Decompression Chamber (280) | +40% |
+| Pharma Congress | Oranje | pillagers, vindicators, witches | A free sample every 20 s: a random side effect for 8 s, good or bad | The Big Pharma CEO (270) | +45% |
+| Private Clinic | Rood | vindicators, pillagers, witches, zombie villagers | They are insured: 6 extra hearts each | The CEO of the Private Clinic (455) | +80% |
+| Burns Unit Overflow | Rood | husks, zombies, magma cubes, wither skeletons | 40% of their hits set you on fire for 3 s; Fire Resistance helps | The Head of the Burns Unit (470) | +65% |
+| Closed Ward Open Day | Rood | zombies, skeletons, strays, cave spiders | Sprinting brings an extra patient, at most every 8 s | The Head Nurse of the Closed Ward (490) | +60% |
+
 **Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
 Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Director, Professor Boulpaep
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
-**Vanilla loot.** Six mini-bosses are rich enough to always leave three kinds of it behind, on top of the normal loot (the call's bonus and extra colleagues don't
+**Vanilla loot.** Ten mini-bosses are rich enough to always leave three kinds of it behind, on top of the normal loot (the call's bonus and extra colleagues don't
 change the amount). When Professor Boron takes over a call, there is none.
 
 | Mini-boss | Call | Drops |
@@ -661,9 +673,13 @@ change the amount). When Professor Boron takes over a call, there is none.
 | The Patient's Angry Mother | Geel | 3–5 gold ingots, 4–6 iron ingots, 2–4 golden carrots (her packed lunch) |
 | Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples), 4–8 lapis lazuli, 1 golden apple |
 | The Medical Director | Rood | 2–3 diamonds, 4–6 gold ingots, 4–6 Bottles o' Enchanting |
+| The Big Pharma CEO | Oranje, Pharma Congress | 5–8 Bottles o' Enchanting, 3–5 gold ingots, 1 golden apple |
+| The CEO of the Private Clinic | Rood, Private Clinic | 1–3 diamonds, 5–8 gold ingots, 1 golden apple |
+| The Head of the Burns Unit | Rood, Burns Unit Overflow | 2–4 blaze rods, 3–5 gold ingots, 2–4 magma cream |
 | The Ship's Cook | Code Zwart, Infectieziekten | 8–12 golden carrots, 2–3 golden apples, 1–2 diamonds |
 | The Clerk of Loket 4 | Code Zwart, Verzekeringsgeneeskunde | 1 netherite scrap, 4–8 gold ingots, 8–12 Bottles o' Enchanting |
 | The Barrier | Code Zwart, Geriatrie | 5–8 gold ingots, 8–12 iron ingots, 2–3 diamonds |
+| De Giscorrectie | Code Zwart, Studentengeneeskunde | 10–14 Bottles o' Enchanting, 12–20 lapis lazuli, 1–2 diamonds |
 
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
 skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
@@ -688,11 +704,18 @@ It always warns first with a pose, a line of text and particles where it will la
 | The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 15 each |
 | Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 22 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
+| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 16 |
+| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 17 |
+| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 11.55 each |
+| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 17 |
+| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 14, and you burn |
+| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 8.5 |
 | De Kerstman | Throws three presents, each at somebody; Slowness I | Leave the circles | 1.2 × a normal hit |
 | Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 21 each |
 | The Ship's Cook | "Second helping!": two waves of soup across the whole deck; Nausea and Hunger III | Get up on something, or jump over them | 21 each |
 | The Clerk of Loket 4 | REFUSED: five giant stamps, each lands where you just stood; Slowness II | Don't stand still | 23 each |
 | The Barrier | Swings its arm all the way round, twice, the second time faster; Slowness II | Jump over it | 23 each |
+| De Giscorrectie | A multiple choice question: the floor around it is split in A, B, C and D, and the red pen comes down on the wrong ones; Weakness | Stand on the right answer (6 s). Off the sheet counts as blank, and hurts a little too | 26, blank 11 |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
@@ -734,6 +757,7 @@ You need your own portal to get to the Nether; the free ride home works from the
 | Infectieziekten | MS Norovirus, the Oostende-Dover ferry | any ocean, on the surface | The Ship's Cook | +80% |
 | Verzekeringsgeneeskunde | De Mutualiteit, the head office | the Nether | The Clerk of Loket 4 | +100% |
 | Geriatrie | The hospital car park, down to level -5 | under plains, forests, deserts and savannas | The Barrier | +80% |
+| Studentengeneeskunde | UHasselt, a small campus | plains, forests, meadows, savannas | De Giscorrectie | +80% |
 
 Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.
 
@@ -754,7 +778,7 @@ on top of their usual drops. Night-shift patients who are still around after daw
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call home` (the free ride after a cleared call), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
-call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin here <oranje|rood> <name>` (a special call, such as `rood burns_unit`), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at
@@ -763,8 +787,8 @@ relogs and death).
 
 ### The Code Zwart buildings
 
-Four buildings of our own, in land that nobody has explored yet. `/locate structure hospimc:jessa_bouwwerf`, `hospimc:ms_norovirus`,
-`hospimc:mutualiteit` (in the Nether) and `hospimc:hospital_parking` find the nearest one (operators).
+Five buildings of our own, in land that nobody has explored yet. `/locate structure hospimc:jessa_bouwwerf`, `hospimc:ms_norovirus`,
+`hospimc:mutualiteit` (in the Nether), `hospimc:hospital_parking` and `hospimc:uhasselt` find the nearest one (operators).
 
 **They are locked.** Nobody gets in without a Code Zwart at that very building: whoever tries is put back outside, and can't break, place or
 open anything in there either. Once your hospital has cleared a building, all of its members can come and go there **for good** (that one, not
@@ -808,6 +832,16 @@ There is loot in the barrels and one supply crate per building. The buildings ar
 3. **Pay** at the machine on level -5. Coins only, and the patients have the coins.
 4. The lights go out. **Get back up** to level -1.
 5. **The Barrier** doesn't accept your ticket. At half health every driver on level -1 gets out.
+
+**UHasselt (Studentengeneeskunde).** A small version of the campus in Diepenbeek: the glass hall and the white Gebouw D in the west, the brick Gebouw E in the east, and
+"de straat" in between. The whole campus is sick, and it has nothing to do with the exams.
+
+1. **Get a student card** at the info desk in the glass hall, or the gates stay shut.
+2. **Follow the lecture**: start the projector in the aula and stay there. It takes 30 seconds, and then there are two "last" slides.
+3. **Take the exam** in the exam hall. The question is on the blackboard and in the chat; press the box under A, B, C or D. You need **4 points**, and a wrong answer
+   costs one and wakes up three patients.
+4. **Hand it in** at the dean's office, on the top floor of Gebouw E, once everybody has been treated.
+5. **De Giscorrectie** ("the guess correction") waits in the agora. At half health it calls the exam committee.
 
 ## Burnout
 
@@ -1259,6 +1293,8 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
 | **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
+| **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next of 4 drawings |
+| **Course Notes** | 2 Books + 2 Paper, crosswise | right-click: study, briefly |
 | **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
@@ -1466,14 +1502,15 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Compliments to the Chef**: Close the kitchen of the MS Norovirus and get home alive *(goal)*
 - **Form 36B, in Triplicate**: Get served at Loket 4 of De Mutualiteit and get home alive *(goal)*
 - **Dude, Where's My Car?**: Leave the hospital car park without a valid ticket and get home alive *(goal)*
-- **The Grand Rounds**: Finish all four Code Zwart calls *(challenge)*
+- **Guess Correction**: Pass the exam at the UHasselt and get home alive *(goal)*
+- **The Grand Rounds**: Finish all five Code Zwart calls *(challenge)*
 
 **Mini-bosses**
 
 - **Discharged Against Medical Advice**: Help take down a mini-boss
 - **I Am the Manager**: Help take down the Patient's Angry Mother
 - **Chapter 37, Page 1,104**: Help take down Professor Boulpaep *(goal)*
-- **Exit Interview**: Help take down all nine mini-bosses of the normal calls *(challenge)*
+- **Exit Interview**: Help take down all fifteen mini-bosses of the normal calls *(challenge)*
 - **Ho Ho Hold Still**: Help take down De Kerstman over Christmas. He still won't take his statins *(hidden)*
 
 ## Rank HUD
