@@ -79,7 +79,7 @@ public class PlaceStructure extends Structure {
 
     private static final int MAX_SLOPE = 9, RARE_PCT = 35;
     /** Chunks to keep free around a village, one of the ten small places and any other building of the mod. */
-    private static final int VILLAGE = 7, SMALL = 4, BIG = 6;
+    private static final int VILLAGE = 8, SMALL = 4, BIG = 6;
     /** How high the island floats, and up to so much higher. */
     private static final int END_Y = 58, END_SPREAD = 14;
 
@@ -123,8 +123,11 @@ public class PlaceStructure extends Structure {
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                 ChunkPos other = spread.getPotentialStructureChunk(ctx.seed(), here.x() + dx * spread.spacing(), here.z() + dz * spread.spacing());
                 if (Math.max(Math.abs(other.x() - here.x()), Math.abs(other.z() - here.z())) > away) continue;
-                Holder<Biome> biome = ctx.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(other.getMiddleBlockX()), QuartPos.fromBlock(ctx.chunkGenerator().getSeaLevel() + 8), QuartPos.fromBlock(other.getMiddleBlockZ()));
-                if (set.value().structures().stream().anyMatch(s -> s.structure().value().biomes().contains(biome))) return true;
+                // At its corners too: where one land ends, it may belong to the other. And high up, because under a hill can be a cave biome
+                for (int i = 0; i < 9; i++) for (int up : new int[]{8, 140}) {
+                    Holder<Biome> biome = ctx.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(other.getBlockX(i % 3 * 8)), QuartPos.fromBlock(ctx.chunkGenerator().getSeaLevel() + up), QuartPos.fromBlock(other.getBlockZ(i / 3 * 8)));
+                    if (set.value().structures().stream().anyMatch(s -> s.structure().value().biomes().contains(biome))) return true;
+                }
             }
         }
         return false;

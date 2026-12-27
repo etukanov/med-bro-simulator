@@ -87,7 +87,7 @@ public final class Places {
             Structure s = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(kind.key());
             if (s == null) continue;
             StructureStart start = level.structureManager().getStructureAt(pos, s);
-            if (start.getPieces().isEmpty() || !(start.getPieces().getFirst() instanceof PoolElementStructurePiece piece)) continue;
+            if (start == null || start.getPieces().isEmpty() || !(start.getPieces().getFirst() instanceof PoolElementStructurePiece piece)) continue;
             return LIVE.computeIfAbsent(new Key(level.dimension(), new BlockPos(piece.getBoundingBox().minX(), piece.getBoundingBox().minY(), piece.getBoundingBox().minZ())), k -> {
                 Live l = new Live(switch (kind) {
                     case STUDENTENKOT -> new Kot(level, piece);

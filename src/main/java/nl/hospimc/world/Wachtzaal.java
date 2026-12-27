@@ -72,6 +72,7 @@ public final class Wachtzaal extends Place {
 
     Wachtzaal(ServerLevel level, PoolElementStructurePiece piece) {
         super(PlaceStructure.Place.WACHTZAAL, level, piece);
+        if (!isDone()) clean();
         List<StructureBlockInfo> benches = all(ModBlocks.OLD_BENCH).stream().filter(this::inside).toList(), patients = all(ModBlocks.WAITING_PATIENT).stream().filter(this::inside).toList();
         add("The clocks ran backwards.", all(ModBlocks.WALL_CLOCK), i -> i.state().setValue(WallClockBlock.INVERTED, true));
         add("Every bench had turned around.", java.util.stream.Stream.concat(benches.stream(), patients.stream()).toList(), i -> i.state().setValue(FurnitureBlock.FACING, i.state().getValue(FurnitureBlock.FACING).getOpposite()));
@@ -90,6 +91,14 @@ public final class Wachtzaal extends Place {
         mistakes.add(counters);
         if (isDone()) showTexts(SERVING[NEEDED]);
         else showTexts(SERVING[0]);
+    }
+
+    /** The small islands around it are made later than the hall, and may stick through its walls. */
+    private void clean() {
+        for (Block block : List.of(Blocks.GLASS_PANE, Blocks.PURPUR_BLOCK, Blocks.CONCRETE.white(), ModBlocks.TL_LAMP, ModBlocks.PURPLE_DOOR)) for (StructureBlockInfo i : all(block))
+            if (level.getBlockState(i.pos()).is(Blocks.END_STONE)) put(i.pos(), i.state());
+        for (int x = 8; x <= 58; x++) for (int y = 1; y <= 6; y++) for (int z = 9; z <= 25; z++)
+            if (level.getBlockState(at(x, y, z)).is(Blocks.END_STONE)) put(at(x, y, z), Blocks.AIR.defaultBlockState());
     }
 
     private boolean inside(StructureBlockInfo i) { return local(Vec3.atBottomCenterOf(i.pos())).z < 26; }
