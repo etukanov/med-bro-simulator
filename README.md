@@ -632,17 +632,17 @@ Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Di
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
-**Vanilla loot.** Six mini-bosses are rich enough to always leave some behind, on top of the normal loot (the call's bonus and extra colleagues don't
+**Vanilla loot.** Six mini-bosses are rich enough to always leave three kinds of it behind, on top of the normal loot (the call's bonus and extra colleagues don't
 change the amount). When Professor Boron takes over a call, there is none.
 
 | Mini-boss | Call | Drops |
 |---|---|---|
-| The Patient's Angry Mother | Geel | 3–5 gold ingots |
-| Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples) |
-| The Medical Director | Rood | 1–2 diamonds |
-| The CEO of the Private Clinic | Code Zwart, Privékliniek | 2–4 diamonds |
-| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples |
-| The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap |
+| The Patient's Angry Mother | Geel | 3–5 gold ingots, 4–6 iron ingots, 2–4 golden carrots (her packed lunch) |
+| Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples), 4–8 lapis lazuli, 1 golden apple |
+| The Medical Director | Rood | 2–3 diamonds, 4–6 gold ingots, 4–6 Bottles o' Enchanting |
+| The CEO of the Private Clinic | Code Zwart, Privékliniek | 3–4 diamonds, 6–10 gold ingots, 1–2 golden apples |
+| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples, 8–12 Bottles o' Enchanting, 1–2 diamonds |
+| The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap, 4–6 gold ingots, 3–5 blaze rods |
 
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
 skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
