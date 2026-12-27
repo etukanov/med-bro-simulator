@@ -89,7 +89,7 @@ Ranks above tier 1 give no stat buffs: you get stronger through weapons, armor s
 
 ## Weapons and armor
 
-**Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work for the right class: anyone else does no damage and can't use the ability. Left click hits, **right click** uses the ability.
+**Instruments** are the class weapons. You craft them yourself (`/medbro instrument` shows your recipes), but they only work once you have the right class: anyone else does no damage and can't use the ability. Weapons up to tier 4 keep working in every higher tier; tier 5 weapons belong to one class. Left click hits, **right click** uses the ability.
 
 - Every weapon has a **rarity**: ★ Common to ★★★★★ Legendary. Each tier 5 class has one Rare, three Epic and one Legendary weapon. The Legendary ones are the ultimates (netherite + RIZIV Numbers), or drop from Code Zwart bosses.
 - **Armor follows your career**: hoodie and jeans, scrubs, the White Coat set, the Reinforced Coat, the Epic Overuren set, then a Legendary set per tier 5 class that only that class can wear. A full set gives the set bonus. A few **odd pieces** (Halskraag, Steunkousen, Leftover Covid Suit…) fit in anywhere.

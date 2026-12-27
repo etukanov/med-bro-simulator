@@ -156,6 +156,9 @@ a monster can only be hurt twice a second. The mod's own monsters (examiners, pa
 health to go with it: about 35% for patients, 50 to 80% for
 bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 
+A weapon with a minimum tier keeps working in every higher tier. The three tier 4 class weapons (Suture Needle, Blood Pressure Cuff,
+DECT) are for their own class within tier 4 and for everyone from tier 5 up. Tier 5 weapons stay with their class.
+
 | Instrument | Who | Damage | Speed | DPS | On hit | Right-click (cooldown) |
 |---|---|---|---|---|---|---|
 | Exam Pencil | everyone | 5 | 2.0 | 10 | — | cram session: Speed I 8s (30s) |
@@ -163,12 +166,12 @@ bosses. Bosses also hit 10 to 25% harder, except the last three examiners.
 | Reflex Hammer | student+ | 9.5 | 1.2 | 11.4 | extra knockback, 30% slowness | — |
 | Stethoscope | stagiair+ | 9.5 | 1.6 | 15.2 | — | players and hostile mobs within 20 blocks glow for 10s; diagnoses sick villagers (30s) |
 | Syringe | co-assistent+ | 10 | 1.6 | 16 | Poison II 3s | heal yourself 4 ♥ or a teammate 6 ♥ (10s) |
-| Suture Needle | ASO + specialists | 11 | 1.7 | 18.7 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
-| Blood Pressure Cuff | HAIO + Huisarts | 11.5 | 1.5 | 17.2 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
-| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS | 12 | 1.6 | 19.2 | fully charged: 4 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
-| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS | 14 | 0.95 | 13.3 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
-| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS | 16 | 1.0 | 16 | disables shields for 5s | pump: 6 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
-| DECT | ANIOS | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
+| Suture Needle | ASO, tier 5+ | 11 | 1.7 | 18.7 | slowness II + weakness 2.5s | stitch yourself: +6 ♥ and Absorption II (20s) |
+| Blood Pressure Cuff | HAIO, tier 5+ | 11.5 | 1.5 | 17.2 | Slowness III 2s | cure poison, bleeding and slowness, +2 ♥ (15s) |
+| Overdrachtslijst (Epic, like a sword) | ASO, HAIO, ANIOS, tier 5+ | 12 | 1.6 | 19.2 | fully charged: 4 damage to enemies within 2 blocks of the target | handover: the enemy you look at gets all your bad effects (10s at most), plus Slowness I + Weakness I 3s (15s) |
+| Wondhaak (Epic, like a spear) | ASO, HAIO, ANIOS, tier 5+ | 14 | 0.95 | 13.3 | reach 2 to 4.5 blocks, hits every enemy in line | hold to charge like a vanilla spear: more damage the faster you run, Bleeding II 4s on a charge hit |
+| Fietspomp (Epic, like an axe) | ASO, HAIO, ANIOS, tier 5+ | 16 | 1.0 | 16 | disables shields for 5s | pump: 6 damage and strong knockback to enemies in front of you, 5 blocks (12s) |
+| DECT | ANIOS, tier 5+ | 11.5 | 1.6 | 18.4 | — | 15s Speed II, Strength I, Haste II, then 10s burnout (60s) |
 | Surgical Scissors (consumable, stack of 16) | Chirurg | — | — | — | — | **throw a fan of 3 blades**, 4 damage + Bleeding 2s each, all three can hit (1.5s). Shears + Sterile Steel + Bandage → 4 |
 
 Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiology textbook: Legendary and very rare, 18 damage, 9 to enemies around the target + information overload, see below) and the

@@ -72,7 +72,7 @@ final class GuidePages {
             {"1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, click **Study**, put your loot in the top rows and close it. That's **career XP**, and it's never spent."},
             {"2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\n**Only you** can hurt them. Eat first."},
             {"2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."},
-            {"3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nThey only work for your own class."},
+            {"3. Get armed", "Every class has its own **instruments**.\n\nType **/medbro instrument** for your recipes. Left-click hits, **right-click** is the special ability.\n\nFor your class only. Old ones **still work**."},
             {"3. Get dressed", "Dress for your rank:\n**Aspirant**: Hoodie, Jeans\n**Student**: Scrubs\n**Stagiair**: White Coat\n**Tier 4**: Overuren set\n\nWorn out? Fix it on an **anvil**. The tooltip says with what."},
             {"3. White Coat", "You need one to become **Co-assistent**, so make it early:\n\n6 White Wool around a **Textbook**, with an **ECTS** below it.\n\nYou keep it after the exam."},
             {"4. Get hired", "A hospital protects your stuff, heals you and gives you **calls**. Any rank can join.\n\nAsk its owner for an invite, then type\n**/medbro hospital accept**"},
