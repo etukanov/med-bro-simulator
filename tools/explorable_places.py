@@ -430,5 +430,5 @@ if __name__ == '__main__':
         write(f'loot_table/chests/{name}', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': lo, 'max': hi}, 'entries': entries}], 'random_sequence': f'hospimc:chests/{name}'})
     # how often: PlaceStructure also stays away from everything else of the mod and from villages
     spread = lambda salt, spacing, separation, *names: {'placement': {'type': 'minecraft:random_spread', 'salt': salt, 'spacing': spacing, 'separation': separation}, 'structures': [{'structure': f'hospimc:{n}', 'weight': 1} for n in names]}
-    write('worldgen/structure_set/explorable', spread(27122026, 22, 9, 'studentenkot', 'rusthuis'))
+    write('worldgen/structure_set/explorable', spread(27122026, 8, 5, 'studentenkot', 'rusthuis'))
     write('worldgen/structure_set/wachtzaal', spread(98214, 24, 8, 'wachtzaal'))
