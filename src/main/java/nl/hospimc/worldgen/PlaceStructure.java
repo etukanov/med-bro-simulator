@@ -123,9 +123,9 @@ public class PlaceStructure extends Structure {
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                 ChunkPos other = spread.getPotentialStructureChunk(ctx.seed(), here.x() + dx * spread.spacing(), here.z() + dz * spread.spacing());
                 if (Math.max(Math.abs(other.x() - here.x()), Math.abs(other.z() - here.z())) > away) continue;
-                // At its corners too: where one land ends, it may belong to the other. And high up, because under a hill can be a cave biome
-                for (int i = 0; i < 9; i++) for (int up : new int[]{8, 140}) {
-                    Holder<Biome> biome = ctx.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(other.getBlockX(i % 3 * 8)), QuartPos.fromBlock(ctx.chunkGenerator().getSeaLevel() + up), QuartPos.fromBlock(other.getBlockZ(i / 3 * 8)));
+                // Around it too: a turned building looks for its land next to its chunk. And high up, because under a hill can be a cave biome
+                for (int i = 0; i < 25; i++) for (int up : new int[]{8, 140}) {
+                    Holder<Biome> biome = ctx.noiseBiomeResolver().getNoiseBiome(QuartPos.fromBlock(other.getBlockX(i % 5 * 12 - 16)), QuartPos.fromBlock(ctx.chunkGenerator().getSeaLevel() + up), QuartPos.fromBlock(other.getBlockZ(i / 5 * 12 - 16)));
                     if (set.value().structures().stream().anyMatch(s -> s.structure().value().biomes().contains(biome))) return true;
                 }
             }
