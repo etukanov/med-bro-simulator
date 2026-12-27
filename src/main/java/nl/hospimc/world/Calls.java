@@ -931,15 +931,8 @@ public final class Calls {
 
     private static void tickCall(ServerLevel level, Active a) {
         long now = level.getGameTime();
-        List<ServerPlayer> online = partyOnline(a);
-        if (online.isEmpty()) {
-            if (a.offlineSince < 0) a.offlineSince = now;
-            else if (now - a.offlineSince > OFFLINE_LIMIT) end(a, null, null);
-            return;
-        }
-        a.offlineSince = -1;
 
-        // Hospital members who walk into the zone join the call.
+        // Hospital members who walk into the zone join the call, also while everybody on it is offline.
         List<UUID> joined = new ArrayList<>();
         if (a.stage != Stage.EXTRACT) {
             for (ServerPlayer p : level.players()) {
@@ -947,10 +940,16 @@ public final class Calls {
                     a.party.add(p.getUUID());
                     joined.add(p.getUUID());
                     p.sendSystemMessage(Component.literal("📟 You joined your hospital's call.").withStyle(ChatFormatting.AQUA));
-                    online = partyOnline(a);
                 }
             }
         }
+        List<ServerPlayer> online = partyOnline(a);
+        if (online.isEmpty()) {
+            if (a.offlineSince < 0) a.offlineSince = now;
+            else if (now - a.offlineSince > OFFLINE_LIMIT) end(a, null, null);
+            return;
+        }
+        a.offlineSince = -1;
 
         // Smoke signal over the address, so you can find it.
         if (a.stage != Stage.EXTRACT && level.isLoaded(a.zone)) {
@@ -1563,18 +1562,26 @@ public final class Calls {
         }
     }
 
-    /** The call p is on, for the call tracker on their HUD; null when they aren't on one (or it's finished). */
+    /**
+     * The call p is on, for the call tracker on their HUD. Not on one: the call their colleagues are on, as long as p can still
+     * join it by walking into the zone. Null when there is neither.
+     */
     public static nl.hospimc.hud.HudState.Call hudCall(ServerPlayer p) {
         Active a = null;
         for (Active c : CALLS.values()) if (c.party.contains(p.getUUID())) a = c;
-        if (a == null) return null;
+        boolean joinable = a == null;
+        if (joinable) {
+            UUID h = Claims.hospitalOf(p);
+            a = h == null ? null : CALLS.get(h);
+            if (a == null || a.stage == Stage.EXTRACT) return null;
+        }
         net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
         String title = a.offer.dungeon != null ? "Code Zwart: " + a.offer.dungeon.displayName : a.offer.triage.displayName + ": " + a.offer.modifier.displayName;
         String dim = a.dim.identifier().toString(), arrived = "In the zone", objective;
         BlockPos to = a.zone;
         int radius = a.radius(), done = 0, goal = 0;
         switch (a.stage) {
-            case TRAVEL -> objective = "Go to the address";
+            case TRAVEL -> objective = joinable ? "Colleagues on the way" : "Go to the address";
             case FIGHT -> {
                 objective = a.site == null ? "Treat patients" : a.site.step.objective;
                 goal = a.killsNeeded();
@@ -1592,9 +1599,16 @@ public final class Calls {
             }
         }
         long endsAt = a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0;
+        if (joinable) return new nl.hospimc.hud.HudState.Call(title, rgb == null ? 0xFFFFFF : rgb.getValue(), objective, done, goal, dim, to.getX(), to.getZ(), radius, arrived,
+                endsAt, 0, 0, 0, 0, partyOnline(a).isEmpty() ? "nobody online" : teamNames(a));
         int invoices = Career.countItem(p, ModItems.ERELOONNOTA) + Students.countItem(p, ModItems.ERELOONNOTA), worth = invoices * NOTA_EUROS, bonus = extractBase(p, a);
         return new nl.hospimc.hud.HudState.Call(title, rgb == null ? 0xFFFFFF : rgb.getValue(), objective, done, goal, dim, to.getX(), to.getZ(), radius, arrived,
-                endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG) + Students.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus));
+                endsAt, invoices, worth + Wallet.supplement(p, worth), Career.countItem(p, ModItems.CASUSVERSLAG) + Students.countItem(p, ModItems.CASUSVERSLAG), bonus + Wallet.supplement(p, bonus), "");
+    }
+
+    /** Who is on the call and online right now: "Eldar, Bart". */
+    private static String teamNames(Active a) {
+        return partyOnline(a).stream().map(ServerPlayer::getPlainTextName).collect(java.util.stream.Collectors.joining(", "));
     }
 
     /**
@@ -1643,13 +1657,8 @@ public final class Calls {
             }
             default -> objective = "Bringing the loot home";
         }
-        List<String> team = new ArrayList<>();
-        for (UUID id : a.party) {
-            ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p != null) team.add(p.getPlainTextName());
-        }
         return new SpoedbordBlockEntity.Running(screenCall(a.offer, place), objective, done, goal,
-                a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0, String.join(", ", team));
+                a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0, teamNames(a));
     }
 
     private static String zoneText(ServerPlayer p, Active a) {
