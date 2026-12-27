@@ -18,6 +18,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.BasePressurePlateBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,11 +34,14 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import nl.hospimc.world.Claims;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
  * SPOED and hospital doors. Two of them side by side are a pair and open together. Inside a hospital's border only its
- * members can open them; elsewhere everyone can. Redstone, wind charges and mobs never open them.
+ * members can open them; elsewhere everyone can. A pressure plate opens them too, but only when somebody who may open the
+ * door stands on it. Other redstone, wind charges and mobs never open them.
  * They close by themselves, and push monsters out of the doorway when they do.
  */
 public class HospitalDoorBlock extends DoorBlock {
@@ -120,7 +124,12 @@ public class HospitalDoorBlock extends DoorBlock {
             refuse(player, level, pos);
             return InteractionResult.FAIL;
         }
-        boolean open = !state.getValue(OPEN);
+        swing(player, level, pos, state, !state.getValue(OPEN));
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Opens or closes this leaf, and the other one if this player may use that too. */
+    private void swing(Player player, Level level, BlockPos pos, BlockState state, boolean open) {
         level.setBlock(pos, state.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
         BlockPos op = partnerPos(pos, state);
         BlockState other = level.getBlockState(op);
@@ -128,7 +137,6 @@ public class HospitalDoorBlock extends DoorBlock {
             level.setBlock(op, other.setValue(OPEN, open), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
         level.playSound(null, pos, open ? type().doorOpen() : type().doorClose(), SoundSource.BLOCKS, 0.8f, 1.15f + level.getRandom().nextFloat() * 0.1f);
         level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
-        return InteractionResult.SUCCESS;
     }
 
     /** However it got opened, the lower half closes it again after a while. */
@@ -142,11 +150,15 @@ public class HospitalDoorBlock extends DoorBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(OPEN)) return;
+        if (!state.getValue(OPEN)) {
+            checkPlates(level, pos, state, false);
+            return;
+        }
         BlockPos op = partnerPos(pos, state);
         BlockState other = level.getBlockState(op);
         boolean both = isPartner(state, other) && other.getValue(OPEN);
-        if (!clearDoorway(level, pos, state, both)) {
+        // Stays open while staff stand on a plate, on either side of either leaf.
+        if (staffOnPlate(level, pos) || both && staffOnPlate(level, op) || !clearDoorway(level, pos, state, both)) {
             level.scheduleTick(pos, this, RETRY_TICKS);
             return;
         }
@@ -212,7 +224,51 @@ public class HospitalDoorBlock extends DoorBlock {
     @Override
     public void setOpen(Entity source, Level level, BlockState state, BlockPos pos, boolean open) {}
 
-    /** No redstone: a lever or a pressure plate would let anyone in. */
+    /** Redstone doesn't say who sent it, so a lever or a button would let anyone in. On a pressure plate we can see who it is. */
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation, boolean moved) {}
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation, boolean moved) {
+        if (!(level instanceof ServerLevel sl)) return;
+        BlockPos lower = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
+        BlockState s = level.getBlockState(lower);
+        if (s.is(this) && !s.getValue(OPEN)) checkPlates(sl, lower, s, true);
+    }
+
+    /**
+     * Opens this closed door (pos = its lower half) if somebody on a plate next to it may open it. As long as a plate is
+     * down it keeps looking, because a plate doesn't report a second person who steps on it.
+     */
+    private void checkPlates(ServerLevel level, BlockPos pos, BlockState state, boolean tellOutsiders) {
+        List<BlockPos> plates = pressedPlates(level, pos);
+        if (plates.isEmpty()) return;
+        for (ServerPlayer p : playersOn(level, plates)) {
+            if (mayOpen(p, level, pos)) {
+                swing(p, level, pos, state, true);
+                return;
+            }
+            if (tellOutsiders) refuse(p, level, pos);
+        }
+        level.scheduleTick(pos, this, RETRY_TICKS);
+    }
+
+    private static boolean staffOnPlate(ServerLevel level, BlockPos pos) {
+        return playersOn(level, pressedPlates(level, pos)).stream().anyMatch(p -> mayOpen(p, level, pos));
+    }
+
+    /** Plates that are down next to either half of the door (next to the upper half = on a step). */
+    private static List<BlockPos> pressedPlates(Level level, BlockPos pos) {
+        List<BlockPos> plates = new ArrayList<>();
+        for (int up = 0; up <= 1; up++) for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos at = pos.above(up).relative(d);
+            BlockState plate = level.getBlockState(at);
+            if (plate.getBlock() instanceof BasePressurePlateBlock && plate.getSignal(level, at, Direction.UP) > 0) plates.add(at);
+        }
+        return plates;
+    }
+
+    /** On foot or riding something. */
+    private static List<ServerPlayer> playersOn(ServerLevel level, List<BlockPos> plates) {
+        if (plates.isEmpty()) return List.of();
+        return level.getPlayers(p -> p.isAlive() && !p.isSpectator()
+                && plates.stream().anyMatch(at -> p.getRootVehicle().getBoundingBox().intersects(new AABB(at).setMaxY(at.getY() + 0.25))));
+    }
 }
