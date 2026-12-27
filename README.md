@@ -1146,7 +1146,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
 (and your receptionist takes them too, without this room); ores,
-emeralds, rotten flesh and old weapons together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+emeralds, rotten flesh, old weapons, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
 | You hand in | You get |
@@ -1158,13 +1158,18 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
-| 1 Common weapon | €1 |
-| 1 Uncommon weapon | €5 |
-| 1 Rare weapon | €20 |
+| 1 Common weapon or trinket | €1 |
+| 1 Uncommon weapon or trinket | €5 |
+| 1 Rare weapon or trinket | €20 |
+| 1 Baxter NaCl 0,9%, Testosterongel, Placebo or Lavement | €3 |
+| 1 Rilatine, Imodium, Ventolin-puffer, Cafeïnetabletten or Valium | €2 |
+| 1 of any other medication | €1 |
 
-**Second-hand instruments** (last button of that row): click an old weapon in your inventory to choose it, then click the
-button to sell it. A worn weapon pays less, down to half. Epic and Legendary weapons can't be sold. Apart from the Common
-ones, a weapon pays less than its materials cost, so crafting to sell makes no profit.
+**Second-hand goods** (last button of that row): click an old weapon, a trinket or medication in your inventory to choose
+it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A worn
+weapon pays less, down to half. Epic and Legendary weapons and trinkets can't be sold. Apart from the Common ones, a weapon
+pays less than its materials cost, so crafting to sell makes no profit. Medication pays about a quarter of its Pharmacy
+price, so buying to sell only makes the pharmacist happy.
 
 **Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
 Prices follow the trade-in rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
