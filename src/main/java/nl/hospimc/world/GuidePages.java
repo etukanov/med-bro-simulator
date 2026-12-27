@@ -87,7 +87,7 @@ final class GuidePages {
             {"7. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[38|Where to find it]]"},
             {"8. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[38|Where to find it]]"},
             {"8. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[57|Compare them]]"},
-            {"8. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk, choose well."},
+            {"8. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk. Switching it later costs **€500**."},
             {"9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."},
             {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[73|Next tiers]]"},
             {"10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."},

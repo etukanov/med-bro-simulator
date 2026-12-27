@@ -45,7 +45,7 @@ import java.util.function.Supplier;
  * or Huisarts you claim ONE sub-specialty from that class's list, at your Study Desk; the endgame ranks of the same
  * branch (Staflid, Praktijkhouder and up) can start a Fellowship: a second sub-specialty (Rank.subSpecialtySlots). Choices are remembered per
  * branch: if you retrain to another tier-5 class you can claim one for that class too, and your old ones come back
- * if you ever switch back. Saved as branch id → comma-separated sub-specialty ids.
+ * if you ever switch back. Changing your mind costs SWITCH_PRICE euros (swap). Saved as branch id → comma-separated sub-specialty ids.
  */
 public enum SubSpecialty {
     // ── Chirurg ──
@@ -254,6 +254,49 @@ public enum SubSpecialty {
                         .append(Component.literal(s.displayName).withStyle(s.rank.color))
                         .append(Component.literal(". \"" + s.motto + "\"").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY)), false);
         if (fellowship) p.sendSystemMessage(Component.literal("🎓 Congratulations on your Fellowship! More work, same pay.").withStyle(ChatFormatting.LIGHT_PURPLE));
+        return true;
+    }
+
+    /** What trading one claimed sub-specialty for another costs, in euros. */
+    public static final int SWITCH_PRICE = 500;
+
+    /** Why the player can't give up this sub-specialty for another one right now, or null if they can. */
+    public static String swapBlocker(ServerPlayer p, SubSpecialty old) {
+        if (!has(p, old)) return "You don't have " + old.displayName + " right now.";
+        if (nl.hospimc.world.Exams.inExam(p)) return "You are taking an exam.";
+        if (Wallet.balance(p) < SWITCH_PRICE) return "You need " + Wallet.format(SWITCH_PRICE) + " (you have " + Wallet.format(Wallet.balance(p)) + ").";
+        return null;
+    }
+
+    /** Why the player can't trade old for next, or null if they can. */
+    public static String swapBlocker(ServerPlayer p, SubSpecialty old, SubSpecialty next) {
+        if (next.rank != old.rank) return "Only for " + shortName(next.rank) + "s. You are " + Career.rank(p).displayName + ".";
+        if (chosen(p, old.rank).contains(next)) return "You already have it.";
+        return swapBlocker(p, old);
+    }
+
+    /** Pays SWITCH_PRICE and puts next in the place of old: a first pick stays the first pick, a Fellowship stays the Fellowship. */
+    public static boolean swap(ServerPlayer p, SubSpecialty old, SubSpecialty next) {
+        String why = swapBlocker(p, old, next);
+        if (why == null && !Wallet.spend(p, SWITCH_PRICE)) why = "You need " + Wallet.format(SWITCH_PRICE) + ".";
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        List<String> ids = new ArrayList<>();
+        for (SubSpecialty c : chosen(p, old.rank)) ids.add((c == old ? next : c).id());
+        Map<String, String> m = new HashMap<>(p.getAttachedOrElse(DATA, Map.of()));
+        m.put(old.rank.id(), String.join(",", ids));
+        p.setAttached(DATA, m);
+        apply(p);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1f, 1.3f);
+        p.level().getServer().getPlayerList().broadcastSystemMessage(
+                Component.literal("🔄 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
+                        .append(Component.literal(" is done with ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal(old.displayName).withStyle(old.rank.color))
+                        .append(Component.literal(" and now does ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal(next.displayName).withStyle(next.rank.color))
+                        .append(Component.literal(". \"" + next.motto + "\"").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY)), false);
         return true;
     }
 
