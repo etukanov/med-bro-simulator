@@ -11,11 +11,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.phys.AABB;
 import nl.hospimc.Config;
 import nl.hospimc.career.Career;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -26,6 +29,7 @@ import java.util.UUID;
  */
 public final class NightShift {
     public static final String TAG = "hospimc_shift";
+    private static final int WAVE_TICKS = 20 * 60;
     private static boolean active = false;
     private static Boolean wasDark = null;
     private static final Map<UUID, Integer> KILLS = new HashMap<>();
@@ -44,7 +48,7 @@ public final class NightShift {
         if (dark && !wasDark && !active && Config.get().nightShiftEnabled) start(server);
         if (!dark && wasDark) end(server);
         wasDark = dark;
-        if (active && server.getTickCount() % (20 * 30) == 0) spawnWave(server);
+        if (active && server.getTickCount() % WAVE_TICKS == 0) spawnWave(server);
     }
 
     public static void start(MinecraftServer server) {
@@ -72,27 +76,46 @@ public final class NightShift {
         DIED.clear();
     }
 
+    /** Per hospital: a few new patients for every colleague at home, but never more than maxPatients around the building at once. */
     private static void spawnWave(MinecraftServer server) {
         ServerLevel level = server.overworld();
+        Map<UUID, List<ServerPlayer>> home = new HashMap<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             UUID hospital = Claims.hospitalOf(p);
             GlobalPos core = hospital == null ? null : Claims.coreOf(hospital);
             if (core == null || !core.dimension().equals(level.dimension()) || p.level() != level) continue;
             if (p.blockPosition().distSqr(core.pos()) > 64 * 64 || p.isSpectator()) continue;
-            int existing = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48), m -> m.entityTags().contains(TAG)).size();
+            home.computeIfAbsent(hospital, h -> new ArrayList<>()).add(p);
+        }
+        home.forEach((hospital, players) -> spawnWave(level, hospital, players));
+    }
+
+    private static void spawnWave(ServerLevel level, UUID hospital, List<ServerPlayer> players) {
+        BlockPos core = Claims.coreOf(hospital).pos();
+        int r = Claims.radius(hospital);
+        // Counted around the desk, not around a player: at a big hospital patients arrive too far from the player to be seen there.
+        int around = level.getEntitiesOfClass(Mob.class, new AABB(core).inflate(r + 48), m -> m.entityTags().contains(TAG)).size();
+        int room = maxPatients(players.size()) - around;
+        for (ServerPlayer p : players) {
             int tier = Career.rank(p).tier;
-            int r = Claims.radius(hospital);
-            for (int i = existing; i < Math.min(8, existing + 2 + tier / 2); i++) {
-                BlockPos pos = Spawning.surfaceNear(level, core.pos(), r + 4, r + 14);
+            for (int i = waveSize(tier); i > 0 && room > 0; i--) {
+                BlockPos pos = Spawning.surfaceNear(level, core, r + 4, r + 14);
                 for (int tries = 0; tries < 5 && pos != null && hospital.equals(Claims.ownerAt(level, pos)); tries++)   // not in an annex
-                    pos = Spawning.surfaceNear(level, core.pos(), r + 4, r + 14);
-                if (pos != null && hospital.equals(Claims.ownerAt(level, pos))) continue;
-                if (pos == null) continue;
+                    pos = Spawning.surfaceNear(level, core, r + 4, r + 14);
+                if (pos == null || hospital.equals(Claims.ownerAt(level, pos))) continue;
                 Zombie z = Spawning.spawn(level, net.minecraft.world.entity.EntityTypes.ZOMBIE, pos, "Delirious Patient", 27 + 8 * tier, TAG);
-                if (z != null) z.setTarget(p);
+                if (z == null) continue;
+                z.setTarget(p);
+                room--;
             }
         }
     }
+
+    /** New patients per wave for one player: 2, from tier 3 on 3. */
+    static int waveSize(int tier) { return tier < 3 ? 2 : 3; }
+
+    /** Patients around one hospital at once: 4 for one player at home, 1 more per extra colleague, never over 8. */
+    static int maxPatients(int playersHome) { return Math.min(8, 3 + playersHome); }
 
     /** Called for every death; counts shift kills and shift deaths. */
     public static void onDeath(LivingEntity dead, ServerPlayer killer) {
