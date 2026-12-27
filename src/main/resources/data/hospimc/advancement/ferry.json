@@ -1,0 +1,16 @@
+{
+  "parent": "hospimc:zwart",
+  "display": {
+    "icon": {
+      "id": "hospimc:hand_gel"
+    },
+    "title": "Compliments to the Chef",
+    "description": "Close the kitchen of the MS Norovirus and get home alive",
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -366,7 +366,7 @@ one. They can't be crafted and never drop on their own. The harder the structure
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
-| Jessa Ziekenhuis bouwwerf (on the roof terrace) | always | 40% | 55% | 5% |
+| The Code Zwart buildings (bouwwerf, ferry, Mutualiteit, car park) | always | 40% | 55% | 5% |
 | Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places above | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
@@ -596,7 +596,7 @@ colleague in the zone when they appear, armor toughness, and from Oranje up perm
 
 **One hospital per place.** Two hospitals never get the same or overlapping call zones. If another hospital is already on a call in
 the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
-stays up. Zones aren't locked: rivals can still walk in, attack and loot.
+stays up. Zones aren't locked: rivals can still walk in, attack and loot. Only the Code Zwart buildings are (see below).
 
 **Hired helpers.** Short on colleagues? The second row of the Spoedbord hires one helper per player, for your next call only,
 paid from your own wallet. Booked helpers show up when the call starts and leave when you're home.
@@ -639,7 +639,7 @@ every colleague within 16 blocks of the board, with their helpers, to just outsi
 
 Get hit while you wait and you miss the ride; if that happens to whoever called it, or they leave, the ride is cancelled and costs nothing.
 Only while the team is still on its way: once somebody is in the zone, latecomers walk. It stops on dry land at the surface, or on
-the water if there's nothing else (ocean monuments). It doesn't go to the Nether or the End: you'd be stuck there without a portal.
+the water if there's nothing else. On the MS Norovirus the helicopter lands on the helideck. Neither goes to the Nether: you'd be stuck there without a portal.
 The ride home, once the call is cleared, is free (see above).
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
@@ -661,9 +661,9 @@ change the amount). When Professor Boron takes over a call, there is none.
 | The Patient's Angry Mother | Geel | 3–5 gold ingots, 4–6 iron ingots, 2–4 golden carrots (her packed lunch) |
 | Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples), 4–8 lapis lazuli, 1 golden apple |
 | The Medical Director | Rood | 2–3 diamonds, 4–6 gold ingots, 4–6 Bottles o' Enchanting |
-| The CEO of the Private Clinic | Code Zwart, Privékliniek | 3–4 diamonds, 6–10 gold ingots, 1–2 golden apples |
-| The Big Pharma CEO | Code Zwart, Farmalobby | 2–3 golden apples, 8–12 Bottles o' Enchanting, 1–2 diamonds |
-| The Head of the Burns Unit | Code Zwart, Brandwondencentrum | 1 netherite scrap, 4–6 gold ingots, 3–5 blaze rods |
+| The Ship's Cook | Code Zwart, Infectieziekten | 8–12 golden carrots, 2–3 golden apples, 1–2 diamonds |
+| The Clerk of Loket 4 | Code Zwart, Verzekeringsgeneeskunde | 1 netherite scrap, 4–8 gold ingots, 8–12 Bottles o' Enchanting |
+| The Barrier | Code Zwart, Geriatrie | 5–8 gold ingots, 8–12 iron ingots, 2–3 diamonds |
 
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
 skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
@@ -688,14 +688,11 @@ It always warns first with a pose, a line of text and particles where it will la
 | The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 15 each |
 | Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 22 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
-| Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 28 |
 | De Kerstman | Throws three presents, each at somebody; Slowness I | Leave the circles | 1.2 × a normal hit |
-| The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 20 |
-| The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 17.5, and you burn |
-| The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 20 |
-| The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 22 |
-| The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 21 each |
 | Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 21 each |
+| The Ship's Cook | "Second helping!": two waves of soup across the whole deck; Nausea and Hunger III | Get up on something, or jump over them | 21 each |
+| The Clerk of Loket 4 | REFUSED: five giant stamps, each lands where you just stood; Slowness II | Don't stand still | 23 each |
+| The Barrier | Swings its arm all the way round, twice, the second time faster; Slowness II | Jump over it | 23 each |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
@@ -723,23 +720,22 @@ Code: `world/BossMoves.java` and `world/ExamMoves.java` (attacks), `world/BossLo
 calls (no modifiers). At **Emergency level II** a **Spoedarts** takes post at the Spoedbord and hands out calls
 with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your rank still decides what you may take).
 
-**Structure calls (Code Zwart).** The endgame: once the Emergency Department is at level III and a
-huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different structures) that sends you into the nearest real
-structure of its kind. Code Zwart patients have ×6 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
-knockback resistance; mini-bosses have 1180–1850 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
-around the structure, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
+**Code Zwart.** The endgame: once the Emergency Department is at level III and a
+huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different buildings) that sends you into one of
+the mod's own buildings, the nearest of its kind. Code Zwart patients have ×6 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
+knockback resistance; mini-bosses have 1580 health (alone; +25% per extra colleague), armor toughness and Resistance I. The zone is 64 blocks
+around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
-You need your own portal to get to the Nether and the End; the free ride home works from there too.
+You need your own portal to get to the Nether; the free ride home works from there too.
 
-| Call | Structure | Theme | Mini-boss | Bonus |
+| Call | Building | Where | Mini-boss | Bonus |
 |---|---|---|---|---|
-| Privékliniek | Woodland mansion | rich patients: vindicators, pillagers, witches | The CEO of the Private Clinic (evoker) | +100% |
-| Brandwondencentrum | Nether fortress | you catch fire now and then; blazes, wither skeletons, brutes | The Head of the Burns Unit | +60% |
-| Psychiatrie | Ancient city | Darkness the whole time | The Head Nurse of the Closed Ward (a Warden) | +80% |
-| Hyperbare geneeskunde | Ocean monument | drowned and guardians | The Decompression Chamber (elder guardian) | +70% |
-| Farmalobby | Pillager outpost | pharma reps with crossbows | The Big Pharma CEO (ravager) | +60% |
-| Palliatieve zorg | End city | endermen, shulkers | Skelet van de anatomieles (throws de Boron, calls interns) | +150% |
-| Longziekten | Jessa Ziekenhuis bouwwerf (own building, see below) | patients out of beds, iron lungs and morgue drawers | Number 743 (waiting since 1953) | +80% |
+| Longziekten | Jessa Ziekenhuis bouwwerf | taiga, dark forest | Number 743 (waiting since 1953) | +80% |
+| Infectieziekten | MS Norovirus, the Oostende-Dover ferry | any ocean, on the surface | The Ship's Cook | +80% |
+| Verzekeringsgeneeskunde | De Mutualiteit, the head office | the Nether | The Clerk of Loket 4 | +100% |
+| Geriatrie | The hospital car park, down to level -5 | under plains, forests, deserts and savannas | The Barrier | +80% |
+
+Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.
 
 **Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so six at
 most): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
@@ -758,21 +754,30 @@ on top of their usual drops. Night-shift patients who are still around after daw
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call home` (the free ride after a cleared call), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
-call 30 blocks away; zwart picks a random structure theme, without the structure, but inside the Jessa Ziekenhuis bouwwerf it plays the real call of that building), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at
 your hospital's reception desk and uses up one prescription. Not usable in the middle of a call (after it, the ride home is free), overworld only, and one ride per 10 minutes (kept through
 relogs and death).
 
-### Jessa Ziekenhuis bouwwerf
+### The Code Zwart buildings
 
-A hospital that has been "nearly finished" since 1953: three floors, a basement, a roof terrace and a yellow crane you can see from
-far away. It stands in taiga and dark forest, in land that nobody has explored yet. You can walk in without a call: five barrels with
-loot, a supply crate on the roof terrace, and furniture to take home. The building itself is cheap concrete, so demolishing it won't make you rich.
-`/locate structure hospimc:jessa_bouwwerf` finds the nearest one (operators).
+Four buildings of our own, in land that nobody has explored yet. `/locate structure hospimc:jessa_bouwwerf`, `hospimc:ms_norovirus`,
+`hospimc:mutualiteit` (in the Nether) and `hospimc:hospital_parking` find the nearest one (operators).
 
-The Longziekten call goes step by step, for the whole team together:
+**They are locked.** Nobody gets in without a Code Zwart at that very building: whoever tries is put back outside, and can't break, place or
+open anything in there either. Once your hospital has cleared a building, all of its members can come and go there **for good** (that one, not
+the others of its kind). Rivals stay out until they clear it themselves. Give up halfway and you have 3 minutes to leave. The bouwwerf's garden and
+the square in front of De Mutualiteit are open to everybody. Creative and spectator mode ignore the lock.
+
+**They repair themselves.** When a team arrives for a new Code Zwart, the whole building is put back the way it was: walls, furniture, patients, the loot in
+the barrels and a new supply crate. So it doesn't matter if the last visitors looted it and took the walls home. Anything players built or
+stored inside is replaced; what was in their chests lies on the floor. Don't live there.
+
+There is loot in the barrels and one supply crate per building. The buildings are cheap concrete, so demolishing one won't make you rich.
+
+**Jessa Ziekenhuis bouwwerf (Longziekten).** A hospital that has been "nearly finished" since 1953: three floors, a basement, a roof terrace and a yellow crane you can see from far away.
 
 1. **Take a ticket** at the machine in the waiting hall. You are number 744. Until then the stairs are fenced off.
 2. **Pull the power lever** in the boiler room, in the basement. It's dark, and patients come at you on the way. When the lights go
@@ -781,7 +786,28 @@ The Longziekten call goes step by step, for the whole team together:
 4. **Press NEXT** on the director's desk, on the second floor.
 5. **Number 743** gets up in the waiting hall. At half health the skeletons on the benches decide they have waited long enough too.
 
-Stairs, lights and patients are back the way they were for the next team.
+**MS Norovirus (Infectieziekten).** The Oostende-Dover ferry, in quarantine since the seafood buffet. Climb aboard over the car ramp at the back.
+
+1. **Wash your hands** at the hand gel, everybody on board, or the quarantine tape stays up.
+2. **Close the three seafood buffets.** The guests don't let you while they're still eating: treat them first.
+3. **Find Patient Zero** in the cabins upstairs. Every cabin has a Bristol stool chart next to the door, and you want a **type 7**. Knock on a wrong door and you wake two patients.
+4. **Sound the horn** on the bridge, all the way up.
+5. **The Ship's Cook** is waiting at the pool bar. At half health he rings the dinner bell and the guests come up for seconds.
+
+**De Mutualiteit (Verzekeringsgeneeskunde).** The head office of the health insurance, on a rock over the lava. Of course it's down there.
+
+1. **Take a form** at the machine by the front door. Nobody goes upstairs without one.
+2. **Get three stamps**, at Lokets 1, 2 and 3, in whatever order they feel like today. Click the loket and stay within 8 blocks for 25 seconds while the queue behind you gets impatient.
+3. **Ring the bell** at Loket 4, on the top floor, once everybody has been treated.
+4. **The Clerk of Loket 4** comes back from her break. At half health her three colleagues are open after all.
+
+**The hospital car park (Geriatrie).** Five levels under the grass, look for the big blue P. Three visitors went looking for their car. In 2009.
+
+1. **Take a ticket** at the barrier.
+2. **Find the three lost visitors**: their car honks and its license plate flashes. Each one is further down than the last.
+3. **Pay** at the machine on level -5. Coins only, and the patients have the coins.
+4. The lights go out. **Get back up** to level -1.
+5. **The Barrier** doesn't accept your ticket. At half health every driver on level -1 gets out.
 
 ## Burnout
 
@@ -1231,6 +1257,8 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Iron Lung** | 3 Iron Ingots / Glass Pane, Hospital Bed, Piston / 3 Iron Ingots | two blocks long; right-click for one breath |
 | **Ticket Machine** | Red Dye, Paper, Red Dye / Iron Ingot / Iron Ingot | right-click: take a number |
 | **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
+| **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
+| **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
 | **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
@@ -1301,7 +1329,7 @@ Call mini-bosses can drop any of them (25% on Groen up to 50% from Rood, better 
 A throwable copy of the infamous 1,300-page physiology textbook, and the rarest weapon you can find. It is
 **Legendary** and **cannot be crafted or bought**: it only drops, always one at a time, from:
 
-* call bosses that throw it (Professor Boulpaep, Skelet van de anatomieles and every Exam Week boss): 10% on Rood and Code Zwart,
+* call bosses that throw it (Professor Boulpaep and every Exam Week boss): 10% on Rood and Code Zwart,
   5% on Oranje, never on Groen or Geel;
 * the best structure chests (1%), Legendary supply crates (2%) and Rare ones (0.5%);
 * hostile mobs killed by a player (1 in 2000).
@@ -1435,7 +1463,10 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Not Covered by Insurance**: Finish a Rood call and get home alive *(goal)*
 - **Code Zwart, Code Brown**: Finish a Code Zwart call and get home alive *(goal)*
 - **Thank You for Your Patience**: Help number 743 in the Jessa Ziekenhuis bouwwerf and get home alive *(goal)*
-- **The Grand Rounds**: Finish all seven Code Zwart calls *(challenge)*
+- **Compliments to the Chef**: Close the kitchen of the MS Norovirus and get home alive *(goal)*
+- **Form 36B, in Triplicate**: Get served at Loket 4 of De Mutualiteit and get home alive *(goal)*
+- **Dude, Where's My Car?**: Leave the hospital car park without a valid ticket and get home alive *(goal)*
+- **The Grand Rounds**: Finish all four Code Zwart calls *(challenge)*
 
 **Mini-bosses**
 

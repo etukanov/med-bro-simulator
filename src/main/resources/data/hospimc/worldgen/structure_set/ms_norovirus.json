@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 16021953,
+    "separation": 11,
+    "spacing": 30
+  },
+  "structures": [
+    {
+      "structure": "hospimc:ms_norovirus",
+      "weight": 1
+    }
+  ]
+}

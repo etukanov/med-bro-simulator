@@ -240,7 +240,7 @@ public class SpoedbordMenu extends ButtonMenu {
         if (o.dungeon() != null) {
             lore.add(line(o.dungeon().displayName + " (" + o.dungeon().where + ")", ChatFormatting.WHITE));
             lore.add(line(o.dungeon().description, ChatFormatting.GRAY));
-            lore.add(line("Structure call: the nearest " + o.dungeon().where.toLowerCase(java.util.Locale.ROOT) + " in " + o.dungeon().dimensionName(), ChatFormatting.AQUA));
+            lore.add(line("Where: the nearest one in " + o.dungeon().dimensionName() + ". Locked for everybody without this call", ChatFormatting.AQUA));
             lore.add(line("Needs a huisarts or specialist to lead it", ChatFormatting.DARK_PURPLE));
         } else {
             lore.add(line(o.modifier().displayName, ChatFormatting.WHITE));

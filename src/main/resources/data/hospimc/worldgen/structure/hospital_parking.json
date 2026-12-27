@@ -1,0 +1,13 @@
+{
+  "type": "hospimc:raid",
+  "biomes": "#hospimc:has_structure/hospital_parking",
+  "place": "land",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}
