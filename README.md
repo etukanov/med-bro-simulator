@@ -775,7 +775,8 @@ calls is enough. A night's sleep or the couch of the **PAAZ** (see *Your hospita
 ## Night shift
 
 Every in-game night, delirious patients (tougher zombies) stagger towards the bases of players who are
-home, in waves every 30 seconds. At dawn everyone who fought gets 10 XP per patient (max 80), plus 30
+home, in waves every minute: 2 new patients per player at home, 3 from tier 3. There are never more
+than 4 around one hospital at once, plus 1 for every extra colleague at home (at most 8). At dawn everyone who fought gets 10 XP per patient (max 80), plus 30
 if they didn't die during the shift.
 
 ## Your hospital
