@@ -71,7 +71,7 @@ Training Positions and RIZIV Numbers are rare loot (good structures, rare ★ mo
 
 | Class | Plays as | Special trick | Full set bonus |
 |---|---|---|---|
-| **Chirurg** | melee damage | precision cuts (crits) and stacking bleeding | +6 hearts, Strength, Haste, every hit bleeds |
+| **Chirurg** | melee damage | precision cuts (crits) and stacking bleeding | +6 hearts, Strength, Haste, every hit bleeds, hitting a bleeding monster heals you |
 | **Anesthesist** | tank, crowd control | heavy swings slow and weaken | +4 hearts, Resistance, immune to slowness and weakness |
 | **Internist** | sustain | life-steal on every hit, team heals | +3 hearts, Resistance, immune to poison, bleeding, infection |
 | **Radioloog** | ranged damage | piercing X-ray beams; sneak + right-click to see enemies through walls | +6 hearts, Resistance, Night Vision, Speed, stronger beams |

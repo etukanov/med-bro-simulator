@@ -125,7 +125,7 @@ final class GuidePages {
             {"Ranks 0 to 4", "**Aspirant**: start\n**Student**: 100 XP\n**Stagiair**: 350\n**Co-assistent**: 900 + White Coat\n**ASO** / **HAIO**: 2000 + Training Position\n**ANIOS**: 1500"},
             {"Ranks 5 to 8", "**5** your class: 4500 + RIZIV Number\n**6** Staflid, Praktijkhouder: 9000\n**7** Diensthoofd, Kringvoorzitter: 16000\n**8** Professor: 30000 + PhD + Boron"},
             {"Switching", "In tier 4 and 5 you can retrain at the Study Desk, no exam.\n\n**Tier 4**: 6 Patient Files.\n**Tier 5**: a Training Position + 6 Patient Files."},
-            {"Chirurg", "**Melee damage.** Jump crits and stacking bleeding.\n\n**Full set**: +6 hearts, Strength, Haste, every hit bleeds.\n\n**Ultimate**: Amputation Saw."},
+            {"Chirurg", "**Melee damage.** Jump crits and stacking bleeding.\n\n**Full set**: +6 hearts, Strength, Haste, hits bleed, bleeding monsters heal you.\n\n**Ultimate**: Amputation Saw."},
             {"Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +4 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimate**: Propofol Pump."},
             {"Internist", "**Sustain.** Every hit heals you. Heals the team too.\n\n**Full set**: +3 hearts, Resistance, immune to poison, bleeding, infection.\n\n**Ultimate**: Transfusion Bag."},
             {"Radioloog", "**Ranged.** Beams pierce. Sneak + right-click: see through walls.\n\n**Full set**: +6 hearts, Resistance, Speed, Night Vision, stronger beams.\n\n**Ultimate**: MRI Magnet."},

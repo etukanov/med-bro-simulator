@@ -249,14 +249,14 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 4 | ASO | 19 | Reinforced Coat (instruments recharge 25% faster) | best duelist: control + self-heal | no team support |
 | 4 | HAIO | 17 | Reinforced Coat | hard slowness, cures debuffs | lowest damage of tier 4 |
 | 4 | ANIOS | 18 (much more during the DECT burst) | Reinforced Coat | cheapest tier 4 (1500 XP), big 15s burst | burnout after the burst |
-| 5 | Chirurg (damage) | 18–23 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed) | highest damage, ranged scalpel and scissors, shield breaker | no healing, no damage reduction |
+| 5 | Chirurg (damage) | 18–23 + bleeding, crits and fire | Surgeon set (+6 hearts, Strength I, Haste II, every melee hit makes the target bleed, +1.5 hearts for a hit on a bleeding monster) | highest damage, ranged scalpel and scissors, shield breaker | no damage reduction, heals only from monsters |
 | 5 | Internist (sustain) | 18–26 + 1.6–4.8 HP/s life-steal | Medicine consultant set (+3 hearts, Resistance I, immune to poison/bleeding/infection, hard to knock back) | outheals everyone, team heals, pulls enemies in | lower damage |
 | 5 | Anesthesist (bruiser, control) | 18–23 + slow/weaken | Anesthesia set (+4 hearts, Resistance I, immune to slowness and weakness) | locks enemies down, taunts, hard to kill | slow swings, short range |
 | 5 | Radioloog (ranged) | 7–14 at range, piercing | Lead apron set (+6 hearts, Resistance I, Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
 | 5 | Huisarts (all-rounder) | 18–21 melee or 5–16 ranged, +4 from behind with the pen | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
 **How tier 5 is balanced:** each class has the same weapon ladder (one Rare, three Epic, one Legendary), and the class mechanic
-makes up the difference in damage. The Chirurg gets the most raw damage (bleeding adds 1-4 DPS) but no healing; the Internist
+makes up the difference in damage. The Chirurg gets the most raw damage (bleeding adds 1-4 DPS) and heals only from bleeding monsters, never in a duel; the Internist
 does less damage but heals 2-5 HP per second; the Anesthesist swings slowly but slows, weakens and freezes; the Radioloog
 has the lowest single-target damage but does it from 30+ blocks to every enemy in a line; the Huisarts is in the middle and
 picks melee or ranged per fight.
@@ -1361,7 +1361,7 @@ piece on, it pops back into their inventory.
 | Stagiair / Co-assistent | Name Badge (head), White Coat (chest), Hospital Clogs (feet) | iron | Badge: String over Paper–Iron–Paper. Coat: see below. Clogs: White Wool over Iron Ingots | +10% study XP with all three |
 | ASO / HAIO / ANIOS | Reinforced Coat (chest) | between iron and diamond | Iron–White Coat–Iron / Fabric–ECTS–Fabric / Fabric–Textbook–Fabric (Medical Fabric) | DECT clip: instruments recharge 25% faster |
 | Tier 4 and up | Slaapmasker, Dienstfleece, Pyjamabroek, Antislipsokken (**Overuren set**, Epic) | just under diamond | Medical Fabric + Diamonds, Sterile Steel or a Patient File | +2 hearts, instruments recharge 25% faster (not on top of the Reinforced Coat) |
-| Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | +6 hearts, Strength I + Haste II, every melee hit makes the target bleed |
+| Chirurg | Surgical Loupes, Surgeon's Gown, Trousers, OR Shoes | diamond | Diamonds + Surgical Kit | +6 hearts, Strength I + Haste II, every melee hit makes the target bleed. Cell saver: a charged hit on a monster that already bleeds gives you 1.5 hearts, at most once every 0.8 s. It never works on players |
 | Internist | Consultant's Glasses, Suit & Short-Sleeved White Coat, Suit Trousers, Oxfords | diamond | Diamonds + Medical Fabric | +3 hearts, Resistance I; immune to poison, bleeding and infection; hard to knock back |
 | Huisarts | Flat Cap, Cardigan, Corduroys, Walking Boots | diamond | Diamonds + Medical Textbooks | +8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind |
 | Anesthesist | Anesthesia Bouffant Cap, Scrub Top, Scrub Trousers, Comfy Crocs | diamond | Diamonds + Pill Strips | +4 hearts, Resistance I; immune to slowness and weakness |

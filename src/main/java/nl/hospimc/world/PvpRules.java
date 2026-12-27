@@ -30,11 +30,16 @@ public final class PvpRules {
     private PvpRules() {}
 
     public static void init() {
+        // AFTER_DAMAGE skips the hit that kills.
+        ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
+            if (source.getEntity() instanceof ServerPlayer p) nl.hospimc.item.ClassKit.cellSaver(p, victim, source);
+        });
         // Specialist set bonuses that work with any melee weapon.
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
             if (blocked || taken <= 0 || BORON_HIT.get() || nl.hospimc.item.ClassKit.isSweepHit()) return;
             if (!(source.getEntity() instanceof ServerPlayer atk) || source.getDirectEntity() != atk) return;
             if (!source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) || !(victim.level() instanceof ServerLevel sl)) return;
+            nl.hospimc.item.ClassKit.cellSaver(atk, victim, source);   // before the set's own bleeding: the first cut only opens the patient
             if (ArmorSets.surgeonSet(atk)) {
                 var cur = victim.getEffect(nl.hospimc.registry.ModEffects.BLEEDING);
                 if (cur == null || cur.getAmplifier() == 0)

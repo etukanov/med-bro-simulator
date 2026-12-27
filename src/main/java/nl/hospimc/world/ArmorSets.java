@@ -131,7 +131,7 @@ public final class ArmorSets {
 
     /** The full set p wears right now, or null. */
     public static Worn worn(ServerPlayer p) {
-        if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Surgeon set", "+6 ♥, bleeding hits");
+        if (wearsAll(p, surgeon())) return new Worn(ModItems.SURGEON_GOWN, "Surgeon set", "+6 ♥, heal on bleeders");
         if (wearsAll(p, consultant())) return new Worn(ModItems.CONSULTANT_JACKET, "Medicine consultant set", "+3 ♥, no poison/bleed");
         if (wearsAll(p, huisarts())) return new Worn(ModItems.HUISARTS_CARDIGAN, "Huisarts set", "+8 ♥, Strength I");
         if (wearsAll(p, anesthesia())) return new Worn(ModItems.ANESTHESIA_TOP, "Anesthesia set", "+4 ♥, no slow/weakness");
