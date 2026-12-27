@@ -550,13 +550,17 @@ day once somebody opens the board.
    and you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
    fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
    chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
-   until you're back, the first after 25 s. Step inside your own hospital to **extract**.
+   until the call is finished, the first after 25 s.
+5. **First one home finishes the call for everyone.** As soon as one colleague who went to the address steps inside your hospital, the
+   whole team gets the extraction bonus and the hospital can take the next call. Whoever is still out there keeps the free ride home for
+   **3 minutes** (with a reminder in the last one); after that they walk. Their loot still only counts once they're home. A colleague
+   who is offline at that moment gets the bonus if they're back within 5 minutes.
 
 **Loot.** *Ereloonnota* (unpaid invoice, €15 + ereloonsupplement): your secretary files them automatically
 whenever you stand inside your own hospital, stolen ones included. *Casusverslag* (case report): study it for
 40 XP. Call patients drop Ereloonnota's (30%), Casusverslagen (12%), klevertjes, bandages and ECTS; the
 mini-boss drops a pile of both plus Patient Files, and from Oranje up a chance at a Training Position or
-RIZIV Number. Extracting pays an **extraction bonus** in euros.
+RIZIV Number. Finishing the call pays everyone an **extraction bonus** in euros.
 
 | Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
 |---|---|---|---|---|---|---|---|

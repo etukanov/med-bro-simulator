@@ -73,8 +73,10 @@ import java.util.function.Supplier;
  *       (case reports, study them for XP), klevertjes and more. It drops where you kill things, so you have to
  *       carry it. If you die, it lies where you fell, for anyone to pick up.</li>
  *   <li>Bring it home: walk, or take the free ride ({@link Ambulance}). Ambulance chasers (and rival players: the
- *       server is told roughly where you are) try to take it off you until you're gone. Step into your own hospital's grounds to extract: your secretary files the
- *       invoices (euros straight into your wallet) and you get an extraction bonus.</li>
+ *       server is told roughly where you are) try to take it off you until you're gone. Step into your own hospital's grounds: your secretary files the
+ *       invoices (euros straight into your wallet).</li>
+ *   <li>The first one home finishes the call for the whole team: everyone gets their extraction bonus at once and the hospital
+ *       can take the next call. Whoever is still out keeps the free ride for {@link #RIDE_TICKS}.</li>
  * </ol>
  *
  * Calls live in memory: a server restart cancels running calls (the loot you carry stays in your inventory).
@@ -291,7 +293,6 @@ public final class Calls {
         final BlockPos zone;
         final net.minecraft.resources.ResourceKey<Level> dim;
         final Set<UUID> party = new LinkedHashSet<>();
-        final Set<UUID> extracted = new HashSet<>();
         /** Who has shown up in the zone: the call counted towards their burnout. */
         final Set<UUID> showedUp = new HashSet<>();
         final Map<UUID, ServerBossEvent> bars = new HashMap<>();
@@ -352,6 +353,27 @@ public final class Calls {
     /** Structure calls on the board of a UZ, each to a different kind of structure; other hospitals get one. */
     public static final int UZ_DUNGEONS = 2;
     private static final Map<UUID, Active> CALLS = new HashMap<>();
+    /** How long the free ride home waits for whoever is still out when the call is finished. */
+    public static final int RIDE_TICKS = 20 * 60 * 3;
+    private static final int RIDE_REMINDER = 20 * 60;
+
+    /** Somebody whose call was finished by a colleague while they were still out there (or offline). */
+    private static final class Straggler {
+        final UUID hospital;
+        final long rideUntil;
+        /** The call whose extraction bonus they still get, because they were offline when it finished; null once paid. */
+        Active owed;
+        boolean reminded, rideGone;
+        long offlineSince = -1;
+
+        Straggler(UUID hospital, long rideUntil) {
+            this.hospital = hospital;
+            this.rideUntil = rideUntil;
+        }
+    }
+
+    /** Until they are home, die, or go on another call. */
+    private static final Map<UUID, Straggler> STRAGGLERS = new HashMap<>();
     private static MinecraftServer server;
 
     private Calls() {}
@@ -362,6 +384,7 @@ public final class Calls {
         for (Active a : CALLS.values()) removeBars(a);
         Chimney.clear();
         CALLS.clear();
+        STRAGGLERS.clear();
         OFFERS.clear();
         OFFER_DAY.clear();
         OFFER_ER.clear();
@@ -485,17 +508,30 @@ public final class Calls {
         return o.dungeon != null || o.triage.ordinal() > MAX_SPOEDARTS.ordinal();
     }
 
-    /** True while p is on a call and not home yet. */
+    /** True while p is on a call that isn't finished yet. */
     public static boolean onCall(ServerPlayer p) {
-        for (Active a : CALLS.values()) if (a.party.contains(p.getUUID()) && !a.extracted.contains(p.getUUID())) return true;
+        for (Active a : CALLS.values()) if (a.party.contains(p.getUUID())) return true;
         return false;
     }
 
-    /** True if the call p is on is cleared and only the loot still has to get home: the ambulance picks them up for free. */
+    /** True while p may still be carrying loot from a call: it's running, or a colleague finished it and p isn't home yet. */
+    public static boolean isOut(ServerPlayer p) { return onCall(p) || STRAGGLERS.containsKey(p.getUUID()); }
+
+    /**
+     * True if the ambulance picks p up for free: the mini-boss of their call is down, or a colleague finished it less than
+     * {@link #RIDE_TICKS} ago. A ride that was called in time still comes.
+     */
     public static boolean cleared(ServerPlayer p) {
-        Active a = CALLS.get(Claims.hospitalOf(p));
-        return a != null && a.stage == Stage.EXTRACT && a.party.contains(p.getUUID()) && !a.extracted.contains(p.getUUID());
+        if (onCall(p)) {
+            Active a = CALLS.get(Claims.hospitalOf(p));
+            return a != null && a.stage == Stage.EXTRACT && a.party.contains(p.getUUID());
+        }
+        Straggler s = STRAGGLERS.get(p.getUUID());
+        return s != null && s.hospital.equals(Claims.hospitalOf(p))
+                && rideLeft(s) + (Ambulance.isWaiting(p) ? Ambulance.CHANNEL_TICKS : 0) >= 0;
     }
+
+    private static long rideLeft(Straggler s) { return s.rideUntil - server.overworld().getGameTime(); }
 
     public static boolean hasCall(UUID hospital) { return CALLS.containsKey(hospital); }
 
@@ -843,19 +879,19 @@ public final class Calls {
                 + " just cleared a " + (a.offer.dungeon != null ? a.offer.dungeon.displayName + " call (Code Zwart!)" : t.displayName + " call") + " near X " + ax + ", Z " + az + " and is packing up the loot...").withStyle(ChatFormatting.GOLD), false);
     }
 
+    private static final String STRETCHER = "🚑 You were carried out on a stretcher. Whatever you carried is lying where you fell.";
+
     private static void onPartyDeath(ServerPlayer p) {
+        if (STRAGGLERS.remove(p.getUUID()) != null)
+            p.sendSystemMessage(Component.literal(STRETCHER).withStyle(ChatFormatting.RED));
         for (Active a : List.copyOf(CALLS.values())) {
-            if (!a.party.contains(p.getUUID()) || a.extracted.contains(p.getUUID())) continue;
-            a.party.remove(p.getUUID());
+            if (!a.party.remove(p.getUUID())) continue;
             Helpers.finish(p.getUUID(), "\"They're gone. Who signs my timesheet now?\"");
             ServerBossEvent bar = a.bars.remove(p.getUUID());
             if (bar != null) bar.removeAllPlayers();
-            p.sendSystemMessage(Component.literal("🚑 You were carried out on a stretcher. Whatever you carried is lying where you fell.").withStyle(ChatFormatting.RED));
+            p.sendSystemMessage(Component.literal(STRETCHER).withStyle(ChatFormatting.RED));
             for (ServerPlayer m : partyOnline(a)) m.sendSystemMessage(Component.literal("☠ " + p.getPlainTextName() + " went down on the call! Their loot is up for grabs.").withStyle(ChatFormatting.RED));
-            if (a.party.stream().noneMatch(id -> !a.extracted.contains(id))) {
-                if (a.extracted.isEmpty()) end(a, "📟 Call failed: the whole team is in the ICU. The patients write a bad Google review.", ChatFormatting.RED);
-                else end(a, null, null);
-            }
+            if (a.party.isEmpty()) end(a, "📟 Call failed: the whole team is in the ICU. The patients write a bad Google review.", ChatFormatting.RED);
         }
     }
 
@@ -863,7 +899,8 @@ public final class Calls {
 
     public static void tick(MinecraftServer s) {
         Chimney.tickStray();
-        if (CALLS.isEmpty() || s.getTickCount() % 20 != 0) return;
+        if (s.getTickCount() % 20 != 0) return;
+        tickStragglers();
         for (Active a : List.copyOf(CALLS.values())) {
             ServerLevel level = s.getLevel(a.dim);
             if (level != null) tickCall(level, a);
@@ -873,8 +910,7 @@ public final class Calls {
     private static void tickCall(ServerLevel level, Active a) {
         long now = level.getGameTime();
         List<ServerPlayer> online = partyOnline(a);
-        // Nobody who still has to come home is online (whoever is already home doesn't keep the call open).
-        if (online.stream().allMatch(p -> a.extracted.contains(p.getUUID()))) {
+        if (online.isEmpty()) {
             if (a.offlineSince < 0) a.offlineSince = now;
             else if (now - a.offlineSince > OFFLINE_LIMIT) end(a, null, null);
             return;
@@ -942,12 +978,9 @@ public final class Calls {
                 if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The mini-boss filed a complaint and left.", ChatFormatting.RED);
             }
             case EXTRACT -> {
-                for (ServerPlayer p : online) {
-                    if (a.extracted.contains(p.getUUID())) continue;
-                    if (isHome(p, a.hospital)) extract(p, a);
-                }
-                chasers(a, online);
-                if (a.party.stream().allMatch(a.extracted::contains)) end(a, null, null);
+                ServerPlayer first = firstHome(a, online);
+                if (first != null) finish(a, first, online);
+                else chasers(a, online);
             }
         }
         if (CALLS.get(a.hospital) == a) updateBars(a);
@@ -1285,7 +1318,7 @@ public final class Calls {
         a.nextChaser = now + 20L * ((lawyers ? 25 : 45) + r.nextInt(20));
         String[] names = {"Ambulance Chaser", "Malpractice Lawyer", "Rival Hospital Intern", "Debt Collector", "Insurance Fraud Investigator"};
         for (ServerPlayer p : online) {
-            if (a.extracted.contains(p.getUUID()) || isHome(p, a.hospital) || p.isCreative() || p.isSpectator()) continue;
+            if (isHome(p, a.hospital) || p.isCreative() || p.isSpectator()) continue;
             ServerLevel level = p.level();
             int n = 1 + a.offer.triage.ordinal() / 2 + (lawyers ? 1 : 0);
             for (int i = 0; i < n; i++) {
@@ -1322,13 +1355,70 @@ public final class Calls {
         return isHuisarts(p) ? base * (100 + HUISBEZOEK_EXTRACT_PCT) / 100 : base;
     }
 
-    /** Home safe: the loot counts now. */
-    private static void extract(ServerPlayer p, Active a) {
-        a.extracted.add(p.getUUID());
+    /**
+     * Who finishes the call: somebody in their own hospital who has been to the address. A colleague who never left only does
+     * when nobody else is around to come home, or the call would be over the moment the mini-boss drops.
+     */
+    private static ServerPlayer firstHome(Active a, List<ServerPlayer> online) {
+        boolean anyoneWent = online.stream().anyMatch(p -> a.showedUp.contains(p.getUUID()));
+        for (ServerPlayer p : online) if (isHome(p, a.hospital) && (!anyoneWent || a.showedUp.contains(p.getUUID()))) return p;
+        return null;
+    }
+
+    /** The first one is home, so the call is done for the whole team. Whoever is still out keeps the free ride for a while. */
+    private static void finish(Active a, ServerPlayer first, List<ServerPlayer> online) {
+        for (ServerPlayer p : online) if (isHome(p, a.hospital)) Helpers.finish(p.getUUID(), "\"You're home, I'm off. Same time tomorrow?\"");
+        end(a, null, null);
+        long until = server.overworld().getGameTime() + RIDE_TICKS;
+        for (UUID id : a.party) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null && isHome(p, a.hospital)) { STRAGGLERS.remove(id); extract(p, a, first); continue; }
+            Straggler s = new Straggler(a.hospital, until);
+            STRAGGLERS.put(id, s);
+            if (p == null) s.owed = a;
+            else extract(p, a, first);
+        }
+    }
+
+    /** Pays the offline ones when they are back, and keeps an eye on the free ride of everybody who isn't home yet. */
+    private static void tickStragglers() {
+        long now = server.overworld().getGameTime();
+        for (Map.Entry<UUID, Straggler> e : List.copyOf(STRAGGLERS.entrySet())) {
+            Straggler s = e.getValue();
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p == null) {
+                if (s.offlineSince < 0) s.offlineSince = now;
+                else if (now - s.offlineSince > OFFLINE_LIMIT) STRAGGLERS.remove(e.getKey());
+                continue;
+            }
+            s.offlineSince = -1;
+            if (s.owed != null) {
+                Active a = s.owed;
+                s.owed = null;
+                extract(p, a, null);
+            }
+            if (onCall(p) || !s.hospital.equals(Claims.hospitalOf(p)) || isHome(p, s.hospital)) {
+                STRAGGLERS.remove(e.getKey());
+                continue;
+            }
+            if (Ambulance.isWaiting(p)) continue;
+            long left = rideLeft(s);
+            if (left < 0 && !s.rideGone) {
+                s.rideGone = true;
+                p.sendSystemMessage(Component.literal("🚑 The free ride home couldn't wait any longer. You're walking.").withStyle(ChatFormatting.RED));
+            } else if (left >= 0 && left <= RIDE_REMINDER && !s.reminded) {
+                s.reminded = true;
+                p.sendSystemMessage(Component.literal("🚑 Your free ride home leaves in " + Ambulance.timeText(left) + ". ").withStyle(ChatFormatting.YELLOW).append(Ambulance.homeButton()));
+            }
+        }
+    }
+
+    /** The call is finished: p gets their extraction bonus, wherever they are. Loot they still carry counts once they're home. */
+    private static void extract(ServerPlayer p, Active a, ServerPlayer first) {
+        boolean home = isHome(p, a.hospital);
         if (a.showedUp.contains(p.getUUID())) Advancements.callDone(p, a.offer, a.showedUp.size());
-        Helpers.finish(p.getUUID(), "\"You're home, I'm off. Same time tomorrow?\"");
-        Students.home(p);   // before the invoices are filed: some are in the student's bag
-        int notas = cashNotas(p);
+        if (home) Students.home(p);   // before the invoices are filed: some are in the student's bag
+        int notas = home ? cashNotas(p) : 0;
         int base = extractBase(p, a);
         boolean huisbezoek = isHuisarts(p);
         int extra = Wallet.supplement(p, base);
@@ -1338,16 +1428,19 @@ public final class Calls {
         int labReports = (1 + a.offer.triage.ordinal() / 2) * (labLevel >= 3 ? 2 : 1);
         if (lab) Career.give(p, new ItemStack(ModItems.CASUSVERSLAG, labReports));
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
-        title(p, Component.literal("EXTRACTED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
+        title(p, Component.literal(home ? "EXTRACTED" : "CALL FINISHED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                 Component.literal("+" + Wallet.format(base + extra) + " extraction bonus").withStyle(ChatFormatting.GOLD));
-        p.sendSystemMessage(Component.literal("🏥 Home safe! Extraction bonus " + Wallet.format(base) + Wallet.supplementText(extra)
+        p.sendSystemMessage(Component.literal((home ? "🏥 Home safe!" : "🏥 " + (first == null ? "Your team" : first.getPlainTextName())
+                + " made it home, so the call is finished for everyone!") + " Extraction bonus " + Wallet.format(base) + Wallet.supplementText(extra)
                 + (notas > 0 ? ", and " + notas + " invoice" + (notas > 1 ? "s" : "") + " filed" : "")
                 + ". Study your Casusverslagen at the Study Desk.").withStyle(ChatFormatting.GREEN));
         if (lab) p.sendSystemMessage(Component.literal("🧪 Klinisch bioloog: \"The lab results came back. Fascinating case!\" (+" + labReports
                 + " Casusverslag)").withStyle(ChatFormatting.LIGHT_PURPLE));
         if (huisbezoek) p.sendSystemMessage(Component.literal("🏠 Huisbezoek bonus: +" + HUISBEZOEK_EXTRACT_PCT + "% included. House calls are what you do best.").withStyle(ChatFormatting.DARK_GREEN));
-        ServerBossEvent bar = a.bars.remove(p.getUUID());
-        if (bar != null) bar.removeAllPlayers();
+        Straggler s = STRAGGLERS.get(p.getUUID());
+        if (!home && s != null && rideLeft(s) > 0 && !Ambulance.isWaiting(p))
+            p.sendSystemMessage(Component.literal("🚑 Your loot still has to get home. The free ride waits another " + Ambulance.timeText(rideLeft(s)) + ". ")
+                    .withStyle(ChatFormatting.AQUA).append(Ambulance.homeButton()));
     }
 
     /**
@@ -1412,7 +1505,6 @@ public final class Calls {
 
     private static void updateBars(Active a) {
         for (ServerPlayer p : partyOnline(a)) {
-            if (a.extracted.contains(p.getUUID())) continue;
             if (nl.hospimc.hud.HudSync.replacesCallBar(p)) {   // their own HUD has the call tracker
                 ServerBossEvent old = a.bars.remove(p.getUUID());
                 if (old != null) old.removeAllPlayers();
@@ -1449,10 +1541,10 @@ public final class Calls {
         }
     }
 
-    /** The call p is on, for the call tracker on their HUD; null when they aren't on one (or are home already). */
+    /** The call p is on, for the call tracker on their HUD; null when they aren't on one (or it's finished). */
     public static nl.hospimc.hud.HudState.Call hudCall(ServerPlayer p) {
         Active a = null;
-        for (Active c : CALLS.values()) if (c.party.contains(p.getUUID()) && !c.extracted.contains(p.getUUID())) a = c;
+        for (Active c : CALLS.values()) if (c.party.contains(p.getUUID())) a = c;
         if (a == null) return null;
         net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
         String title = a.offer.dungeon != null ? "Code Zwart: " + a.offer.dungeon.displayName : a.offer.triage.displayName + ": " + a.offer.modifier.displayName;
@@ -1532,7 +1624,7 @@ public final class Calls {
         List<String> team = new ArrayList<>();
         for (UUID id : a.party) {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p != null) team.add(p.getPlainTextName() + (a.extracted.contains(id) ? " (home)" : ""));
+            if (p != null) team.add(p.getPlainTextName());
         }
         return new SpoedbordBlockEntity.Running(screenCall(a.offer, place), objective, done, goal,
                 a.stage == Stage.FIGHT || a.stage == Stage.BOSS ? a.fightStart + a.timeLimit() : 0, String.join(", ", team));
@@ -1574,12 +1666,15 @@ public final class Calls {
     public static String statusLine(ServerPlayer p) {
         UUID h = Claims.hospitalOf(p);
         Active a = h == null ? null : CALLS.get(h);
+        Straggler s = onCall(p) ? null : STRAGGLERS.get(p.getUUID());
+        if (s != null) return "The call is finished, but you're not home yet. " + (rideLeft(s) >= 0
+                ? "The free ride (/call home) waits another " + Ambulance.timeText(rideLeft(s)) + "." : "The free ride is gone, so you're walking.");
         if (a == null) return null;
         String where = switch (a.stage) {
             case TRAVEL -> "on the way, " + zoneText(p, a);
             case FIGHT -> (a.site == null ? "" : a.site.step.objective + ", ") + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + " patients treated";
             case BOSS -> "fighting " + a.bossSpec().name;
-            case EXTRACT -> a.extracted.contains(p.getUUID()) ? "you're home; waiting for the rest" : "bring the loot home (free ride: /call home)";
+            case EXTRACT -> "bring the loot home (free ride: /call home)";
         };
         return (a.offer.dungeon != null ? "Code Zwart" : a.offer.triage.displayName + " call") + ", " + a.offer.twist() + ": " + where;
     }
