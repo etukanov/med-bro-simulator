@@ -38,7 +38,7 @@ STEPS = [
 ("OWN", "Open your hospital", [
     ("5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
     ("5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
-    ("5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[ROOMS|All rooms]]"),
+    ("5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[ROOMS|All rooms]]"),
 ]),
 ("CALL", "Your first call", [
     ("6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),

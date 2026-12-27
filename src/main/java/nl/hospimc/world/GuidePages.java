@@ -79,7 +79,7 @@ final class GuidePages {
             {"4. Or be the boss", "Nobody hiring? Open your own hospital. **Any rank** can, no diploma needed.\n\nThe first boss always gets the parking spot.\n[[17|How to open one]]"},
             {"5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."},
             {"5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[71|Recipes]]"},
-            {"5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 5 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[80|All rooms]]"},
+            {"5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[80|All rooms]]"},
             {"6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."},
             {"6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move.\n\nBoth give **career XP** right away."},
             {"6. Get out", "Empty the boss's **chest** and type **/call home**: a free ride. Lawyers want it too.\n\nFirst one home? **Everyone** is paid. The ride waits 3 more minutes.\n**Casusverslag**? Study it: 40 XP."},
