@@ -420,7 +420,7 @@ public final class Claims {
         return owner == null || isMember(sp, owner);
     }
 
-    /** Inside some hospital's border, with base protection on: nothing may blow up here. */
+    /** Inside some hospital's border, with base protection on: nothing may blow up or burn down here. */
     public static boolean isProtected(Level level, BlockPos pos) {
         return Config.get().protectBases && ownerAt(level, pos) != null;
     }

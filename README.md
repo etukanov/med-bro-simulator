@@ -805,6 +805,12 @@ home, in waves every minute: 2 new patients per player at home, 3 from tier 3. T
 than 4 around one hospital at once, plus 1 for every extra colleague at home (at most 8). At dawn everyone who fought gets 10 XP per patient (max 80), plus 30
 if they didn't die during the shift.
 
+Light doesn't stop them: they also appear next to torches. Operators can change that for the whole server with
+`/medbro admin nightshift respectlight on` (`off` to undo, without either to see the current setting). Patients then only
+appear where no torch, lamp or other block gives light, like normal monsters. Light up everything up to 14 blocks outside
+your border and nobody comes, but then there's no night shift XP either. It works from the next wave and is saved in the config
+(`nightShiftRespectsLight`, default `false`).
+
 ## Your hospital
 
 Everyone can open their own praktijk, whatever their rank, or work in someone else's hospital after an invite (see
@@ -822,7 +828,10 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
   Colleagues count as teammates for heals, buffs and area attacks.
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
 * **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
-* **Explosions:** creepers, TNT and other explosions break no blocks inside the border. They still hurt whoever stands next to them.
+* **Explosions:** creepers, TNT and other explosions break no blocks, paintings, item frames or armor stands inside the border. They still hurt whoever stands next to them.
+* **Withers and endermen:** a Wither can't smash or blow up blocks inside the border, and endermen can't take blocks or put them down there.
+* **Fire:** nothing burns down inside the border. Fire doesn't spread there, also not from outside, and lightning, lava and
+  blazes light nothing. Fire you light yourself still burns: on netherrack it stays (so a fireplace works), elsewhere it goes out after a while.
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * **Annexes** (UZ only): when the square around the desk isn't enough, a Hoofdgeneesheer or Ziekenhuismanager buys a
@@ -1146,7 +1155,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 **Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
 (and your receptionist takes them too, without this room); ores,
-emeralds, rotten flesh and old weapons together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+emeralds, rotten flesh, old weapons, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
 | You hand in | You get |
@@ -1158,13 +1167,18 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
-| 1 Common weapon | €1 |
-| 1 Uncommon weapon | €5 |
-| 1 Rare weapon | €20 |
+| 1 Common weapon or trinket | €1 |
+| 1 Uncommon weapon or trinket | €5 |
+| 1 Rare weapon or trinket | €20 |
+| 1 Baxter NaCl 0,9%, Testosterongel, Placebo or Lavement | €3 |
+| 1 Rilatine, Imodium, Ventolin-puffer, Cafeïnetabletten or Valium | €2 |
+| 1 of any other medication | €1 |
 
-**Second-hand instruments** (last button of that row): click an old weapon in your inventory to choose it, then click the
-button to sell it. A worn weapon pays less, down to half. Epic and Legendary weapons can't be sold. Apart from the Common
-ones, a weapon pays less than its materials cost, so crafting to sell makes no profit.
+**Second-hand goods** (last button of that row): click an old weapon, a trinket or medication in your inventory to choose
+it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A worn
+weapon pays less, down to half. Epic and Legendary weapons and trinkets can't be sold. Apart from the Common ones, a weapon
+pays less than its materials cost, so crafting to sell makes no profit. Medication pays about a quarter of its Pharmacy
+price, so buying to sell only makes the pharmacist happy.
 
 **Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
 Prices follow the trade-in rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
@@ -1520,6 +1534,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`, `/medbro admin addeuros <player> <amount>`,
   `/medbro admin burnout <player> <0-100>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
+  `/medbro admin nightshift respectlight on|off` (patients stay away from light, see Night shift),
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
 * Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
@@ -1533,7 +1548,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
+claim size, base protection, PvP on/off, night shift on/off and whether it respects light, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
 villagers fall ill, day and night length, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).

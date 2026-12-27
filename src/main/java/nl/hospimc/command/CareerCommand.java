@@ -114,7 +114,14 @@ public final class CareerCommand {
                                 .then(Commands.literal("stop").executes(c -> { nl.hospimc.world.Pandemic.stop(c.getSource().getServer()); return 1; })))
                         .then(Commands.literal("nightshift")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.NightShift.start(c.getSource().getServer()); return 1; }))
-                                .then(Commands.literal("end").executes(c -> { nl.hospimc.world.NightShift.end(c.getSource().getServer()); return 1; })))
+                                .then(Commands.literal("end").executes(c -> { nl.hospimc.world.NightShift.end(c.getSource().getServer()); return 1; }))
+                                .then(Commands.literal("respectlight")
+                                        .executes(c -> {
+                                            c.getSource().sendSuccess(() -> Component.literal(respectLightText()), false);
+                                            return 1;
+                                        })
+                                        .then(Commands.literal("on").executes(c -> respectLight(c, true)))
+                                        .then(Commands.literal("off").executes(c -> respectLight(c, false)))))
                         .then(Commands.literal("wachtdienst")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.OnCall.start(c.getSource().getServer(), null); return 1; }))
                                 .then(Commands.literal("end").executes(c -> { nl.hospimc.world.OnCall.end(c.getSource().getServer()); return 1; })))
@@ -190,4 +197,16 @@ public final class CareerCommand {
         return 1;
     }
 
+    private static int respectLight(CommandContext<CommandSourceStack> c, boolean on) {
+        boolean saved = Config.setNightShiftRespectsLight(on);
+        c.getSource().sendSuccess(() -> Component.literal(respectLightText()), true);
+        if (!saved) c.getSource().sendFailure(Component.literal("This couldn't be saved in config/hospimc.json, so it only lasts until the server restarts."));
+        return 1;
+    }
+
+    private static String respectLightText() {
+        return Config.get().nightShiftRespectsLight
+                ? "🔦 Night shift patients respect light: they stay away from torches and lamps."
+                : "🌙 Night shift patients ignore light: torches and lamps don't stop them.";
+    }
 }

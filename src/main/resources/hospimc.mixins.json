@@ -5,16 +5,23 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "AnvilMenuMixin",
+    "EndermanLeaveBlockGoalMixin",
+    "EndermanTakeBlockGoalMixin",
     "EntityMixin",
+    "FireBlockMixin",
     "FoodPropertiesMixin",
     "IgniteMixin",
     "InventoryMenuMixin",
+    "LavaFluidMixin",
+    "LightningBoltMixin",
     "LivingEntityMixin",
     "MobMixin",
     "ServerGamePacketListenerImplMixin",
     "PlayerMixin",
     "RangedAttributeAccessor",
-    "ServerExplosionMixin"
+    "ServerExplosionMixin",
+    "SmallFireballMixin",
+    "WitherBossMixin"
   ],
   "client": [
     "client.AbstractContainerScreenMixin",

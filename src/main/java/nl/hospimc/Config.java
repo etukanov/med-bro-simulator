@@ -2,6 +2,7 @@ package nl.hospimc;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.Reader;
@@ -29,7 +30,7 @@ public class Config {
     public int annexRadius = 32;
     /** How many annexes one hospital can have. 0 turns them off. */
     public int annexMax = 8;
-    /** If true, other players cannot break, place or open things inside your base, and explosions break no blocks there. */
+    /** If true, other players cannot break, place or open things inside your base, and explosions and fire destroy no blocks there. */
     public boolean protectBases = true;
 
     /** If true, players in creative mode may use every instrument without the qualification (handy for admins). */
@@ -54,6 +55,11 @@ public class Config {
 
     /** Every in-game night, delirious patients attack occupied bases. */
     public boolean nightShiftEnabled = true;
+    /**
+     * If true, night shift patients only appear in spots without light from torches, lamps and other blocks, like normal
+     * monsters. Operators can change it in-game with /medbro admin nightshift respectlight on|off.
+     */
+    public boolean nightShiftRespectsLight = false;
     /** Chance (0-100) that a night is a wachtdienst for one random player. 0 turns it off. */
     public double wachtdienstChancePercent = 20;
     /** A new world's first nights never have a wachtdienst, so everyone can settle in. */
@@ -98,8 +104,33 @@ public class Config {
 
     public static Config get() { return instance; }
 
+    private static Path path() { return FabricLoader.getInstance().getConfigDir().resolve("hospimc.json"); }
+
+    /**
+     * Changes nightShiftRespectsLight right away and in the file. Only that line of the file changes, so edits that wait
+     * for a restart stay as they are. Returns false if the file could not be written: the change then lasts until a restart.
+     */
+    public static boolean setNightShiftRespectsLight(boolean on) {
+        instance.nightShiftRespectsLight = on;
+        Path path = path();
+        try {
+            JsonObject json;
+            if (Files.exists(path)) {
+                try (Reader r = Files.newBufferedReader(path)) { json = GSON.fromJson(r, JsonObject.class); }
+            } else json = null;
+            if (json == null) json = GSON.toJsonTree(instance).getAsJsonObject();
+            json.addProperty("nightShiftRespectsLight", on);
+            String text = GSON.toJson(json);
+            Files.writeString(path, text);
+            return true;
+        } catch (Exception e) {
+            HospiMC.LOGGER.error("Could not save nightShiftRespectsLight in {}", path, e);
+            return false;
+        }
+    }
+
     public static void load() {
-        Path path = FabricLoader.getInstance().getConfigDir().resolve("hospimc.json");
+        Path path = path();
         try {
             if (Files.exists(path)) {
                 try (Reader r = Files.newBufferedReader(path)) {
