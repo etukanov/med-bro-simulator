@@ -147,7 +147,7 @@ public final class ModBlocks {
     // The places you explore without a call, see tools/place_blocks.py and world/Places. These you can make yourself:
     public static final Block KOT_BELLS = register("kot_bells", p -> new nl.hospimc.block.PlaceBlock(p, box(3, 1, 14.5, 13, 15, 16), nl.hospimc.world.Kot::ringAtHome),
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1f, 6f).sound(BlockSoundSets.METAL).noOcclusion().noCollision());
-    public static final Block BEER_CRATE = register("beer_crate", p -> new nl.hospimc.block.FurnitureBlock(p, box(0, 0, 2, 16, 10, 14)),
+    public static final Block BEER_CRATE = register("beer_crate", p -> new nl.hospimc.block.FurnitureBlock(p, box(0, 0, 2, 16, 16, 14)),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.8f).sound(BlockSoundSets.WOOD).noOcclusion());
     public static final Block PIZZA_BOX = register("pizza_box", p -> new nl.hospimc.block.FurnitureBlock(p, box(1, 0, 1, 15, 5, 15)),
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.3f).sound(BlockSoundSets.WOOL).noOcclusion());

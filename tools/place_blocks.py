@@ -20,14 +20,15 @@ def kot_bells(p):
 
 @mine(RED)
 def beer_crate(p):
-    side = ['r' * 16, 'r.RRRRRRRRRRRR.r', '..............', '....yyyyyyyy....', '....ykkykkky....', '....yyyyyyyy....', '', '.RRRRRRRRRRRRRR.']
-    for a in ((0, 0, 2, 16, 9, 3), (0, 0, 13, 16, 9, 14)): p.box(*a, RED, front=side, back=side)
-    p.box(0, 0, 3, 1, 9, 13, RED); p.box(15, 0, 3, 16, 9, 13, RED); p.box(1, 0, 3, 15, 1, 13, RED)
+    # as high as a block, or a stack of them floats
+    side = ['r' * 16, 'r.RRRRRRRRRRRR.r', '..............', '..............', '....yyyyyyyy....', '....ykkykkky....', '....ykkykkky....', '....yyyyyyyy....', '', '', '.RRRRRRRRRRRRRR.']
+    for a in ((0, 0, 2, 16, 13, 3), (0, 0, 13, 16, 13, 14)): p.box(*a, RED, front=side, back=side)
+    p.box(0, 0, 3, 1, 13, 13, RED); p.box(15, 0, 3, 16, 13, 13, RED); p.box(1, 0, 3, 15, 1, 13, RED)
     for i in range(5):
         for j in range(3):
             x, z = 1.6 + i * 2.7, 3.4 + j * 3.2
             if (i, j) in ((1, 0), (4, 2)): continue                                                  # two are already gone
-            p.box(x, 1, z, x + 2, 8, z + 2, WALNUT); p.box(x + .5, 8, z + .5, x + 1.5, 10.5, z + 1.5, WALNUT, top=['y'])
+            p.box(x, 1, z, x + 2, 12, z + 2, WALNUT); p.box(x + .5, 12, z + .5, x + 1.5, 16, z + 1.5, WALNUT, top=['y'])
 
 @mine(CARTON)
 def pizza_box(p):
