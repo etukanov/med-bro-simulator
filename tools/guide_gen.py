@@ -83,7 +83,7 @@ LOOKUP = [
     ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
     ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
     ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
-    ("Rich bosses", "**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Pharma CEO**: golden apples\n**Medical Director**, **Clinic CEO**: diamonds\n**Burns Unit**: netherite scrap\n\nThe others are broke."),
+    ("Rich bosses", "Six bosses drop three extras each. The best one:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Pharma CEO**: golden apples\n**Director**, **Clinic CEO**: diamonds\n**Burns Unit**: netherite"),
     ("Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Dafalgan**, **Baxter**: monsters, rarely\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"),
 ]),
 ("LOOT", "Loot and XP", [
