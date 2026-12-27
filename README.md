@@ -716,7 +716,7 @@ their own outfit (`tools/staff_looks.py` paints them).
 Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
 
 **Ordinary mobs** in the wild pay a little: +1 XP each (+5 for a rare ★ one) and a 3% chance on an Ereloonnota,
-on top of their usual drops.
+on top of their usual drops. Night-shift patients who are still around after dawn count as ordinary mobs too.
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call home` (the free ride after a cleared call), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
