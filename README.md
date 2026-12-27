@@ -822,7 +822,9 @@ the bottom. Place it and **right-click** it: *"Do you want to open your own prak
   Colleagues count as teammates for heals, buffs and area attacks.
 * A non-member who right-clicks your desk or Receptionist is told they are not part of the hospital.
 * **Only the owner can break the desk, or place it again after packing it** (operators too, unless `operatorsCanBreakDesks` is `false` in the config).
-* **Explosions:** creepers, TNT and other explosions break no blocks inside the border. They still hurt whoever stands next to them.
+* **Explosions:** creepers, TNT and other explosions break no blocks, paintings, item frames or armor stands inside the border. They still hurt whoever stands next to them.
+* **Fire:** nothing burns down inside the border. Fire doesn't spread there, also not from outside, and lightning, lava and
+  blazes light nothing. Fire you light yourself still burns: on netherrack it stays (so a fireplace works), elsewhere it goes out after a while.
 * Inside your base you and teammates get regeneration; the owner also gets resistance.
 * **See the border:** click *Show base border* in the desk menu (or `/medbro border`) to draw the edge with particles for 30 seconds. Walking into or out of a base shows a short message above the hotbar; `/medbro messages` turns those off for you.
 * **Annexes** (UZ only): when the square around the desk isn't enough, a Hoofdgeneesheer or Ziekenhuismanager buys a

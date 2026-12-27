@@ -6,15 +6,19 @@
   "mixins": [
     "AnvilMenuMixin",
     "EntityMixin",
+    "FireBlockMixin",
     "FoodPropertiesMixin",
     "IgniteMixin",
     "InventoryMenuMixin",
+    "LavaFluidMixin",
+    "LightningBoltMixin",
     "LivingEntityMixin",
     "MobMixin",
     "ServerGamePacketListenerImplMixin",
     "PlayerMixin",
     "RangedAttributeAccessor",
-    "ServerExplosionMixin"
+    "ServerExplosionMixin",
+    "SmallFireballMixin"
   ],
   "client": [
     "client.AbstractContainerScreenMixin",
