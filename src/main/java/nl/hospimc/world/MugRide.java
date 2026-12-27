@@ -122,25 +122,27 @@ public final class MugRide {
         return null;
     }
 
-    /** A click at the Spoedbord: calls the ride, or cancels the one p called. Returns true if a ride is coming. */
-    public static boolean toggle(ServerPlayer p, Ride ride, BlockPos board) {
+    /** The ride p gets without picking one: the one already called, else the free helicopter if it can fly, else the MUG. */
+    public static Ride best(ServerPlayer p) {
+        return !called(p, Ride.MUG) && (called(p, Ride.HELICOPTER) || blocker(p, Ride.HELICOPTER) == null) ? Ride.HELICOPTER : Ride.MUG;
+    }
+
+    /** A click at the Spoedbord: calls the ride, or cancels the one p called. Returns why it can't be called, or null if the click worked. */
+    public static String toggle(ServerPlayer p, Ride ride, BlockPos board) {
         UUID h = Claims.hospitalOf(p);
         if (called(p, ride)) {
             cancel(p.level(), h, "🚑 " + p.getPlainTextName() + " cancelled the ride. The driver was already putting on their shoes.");
-            return false;
+            return null;
         }
         String why = blocker(p, ride);
         Calls.MapCall call = h == null ? null : Calls.mapCall(h);
         if (why == null && stop(p.level(), call, board) == null) why = "The driver can't find a safe place to stop out there. Nothing was paid.";
-        if (why != null) {
-            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
-            return false;
-        }
+        if (why != null) return why;
         WAITING.put(h, new Wait(p.getUUID(), ride, board.immutable(), call.zone()));
         for (ServerPlayer m : near(p.level(), h, board)) m.sendSystemMessage(Component.literal((ride == Ride.MUG ? "🚑 " : "🚁 ") + p.getPlainTextName() + " called the "
                 + (ride == Ride.MUG ? "MUG" : "MUG helicopter") + ". It takes everyone within " + NEAR + " blocks of the Spoedbord to the call in " + WAIT_TICKS / 20
                 + " seconds. Not coming? Sneak or walk away. Get hit and you miss it.").withStyle(ChatFormatting.AQUA));
-        return true;
+        return null;
     }
 
     /** Everyone of the hospital close enough to the board to go along. */
