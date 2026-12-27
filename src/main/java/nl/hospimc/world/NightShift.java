@@ -100,10 +100,8 @@ public final class NightShift {
         for (ServerPlayer p : players) {
             int tier = Career.rank(p).tier;
             for (int i = waveSize(tier); i > 0 && room > 0; i--) {
-                BlockPos pos = Spawning.surfaceNear(level, core, r + 4, r + 14);
-                for (int tries = 0; tries < 5 && pos != null && !allowed(level, hospital, pos); tries++)
-                    pos = Spawning.surfaceNear(level, core, r + 4, r + 14);
-                if (pos == null || !allowed(level, hospital, pos)) continue;
+                BlockPos pos = spot(level, hospital, core, r);
+                if (pos == null) continue;
                 Zombie z = Spawning.spawn(level, net.minecraft.world.entity.EntityTypes.ZOMBIE, pos, "Delirious Patient", 27 + 8 * tier, TAG);
                 if (z == null) continue;
                 z.setTarget(p);
@@ -112,10 +110,27 @@ public final class NightShift {
         }
     }
 
-    /** Not inside the border (an annex can reach here) and, if the config says so, not where a torch or lamp shines. */
+    /**
+     * Where a patient appears: 4 to 14 blocks outside the border. If they respect light and it's all lit there, they
+     * come from further away, up to 44 blocks: light decides where they start, it doesn't call off the shift.
+     */
+    private static BlockPos spot(ServerLevel level, UUID hospital, BlockPos core, int r) {
+        int furthest = Config.get().nightShiftRespectsLight ? 34 : 4;
+        for (int out = 4; out <= furthest; out += 10) {
+            for (int tries = 0; tries < 6; tries++) {
+                BlockPos pos = Spawning.surfaceNear(level, core, r + out, r + out + 10);
+                if (pos == null) break;
+                if (allowed(level, hospital, pos)) return pos;
+            }
+        }
+        return null;
+    }
+
+    /** Not inside the border (an annex can reach here). If patients respect light: not in light, and not in a neighbour's hospital either. */
     private static boolean allowed(ServerLevel level, UUID hospital, BlockPos pos) {
-        if (hospital.equals(Claims.ownerAt(level, pos))) return false;
-        return !Config.get().nightShiftRespectsLight || level.getBrightness(LightLayer.BLOCK, pos) == 0;
+        UUID owner = Claims.ownerAt(level, pos);
+        if (!Config.get().nightShiftRespectsLight) return !hospital.equals(owner);
+        return owner == null && level.getBrightness(LightLayer.BLOCK, pos) == 0;
     }
 
     /** New patients per wave for one player: 2, from tier 3 on 3. */
