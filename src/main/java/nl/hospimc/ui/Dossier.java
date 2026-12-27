@@ -176,6 +176,24 @@ public final class Dossier {
                 () -> { if (stillThere.getAsBoolean()) Career.switchClass(p, target); });
     }
 
+    /** Trading a claimed sub-specialty for another one. done runs after a Yes that worked. */
+    private static void askSwap(ServerPlayer p, SubSpecialty old, SubSpecialty next, java.util.function.BooleanSupplier stillThere, Runnable done) {
+        String why = SubSpecialty.swapBlocker(p, old, next);
+        if (why != null) {
+            p.sendOverlayMessage(t("✖ " + why, ChatFormatting.RED));
+            return;
+        }
+        String price = nl.hospimc.career.Wallet.format(SubSpecialty.SWITCH_PRICE);
+        ask(p, next.icon(), "You sure you want to switch " + old.displayName + " for " + next.displayName + "?", List.of(
+                t("Costs " + price + " from your own wallet."),
+                t("You lose: " + old.hudText(), ChatFormatting.RED),
+                t("You get: " + next.hudText(), ChatFormatting.GREEN),
+                t("Switching back costs " + price + " again.", ChatFormatting.GRAY)), "Switch", false, () -> {
+            if (!stillThere.getAsBoolean()) p.sendOverlayMessage(t("📚 Go to your Study Desk to do that.", ChatFormatting.RED));
+            else if (SubSpecialty.swap(p, old, next)) done.run();
+        });
+    }
+
     /** Opens (or refreshes) the menu for a player. Returns false if their game can't show it (old mod version). */
     public static boolean open(ServerPlayer p, Source source, BlockPos pos, UUID hospital, String tab) {
         if (!ServerPlayNetworking.canSend(p, PanelData.TYPE)) return false;
@@ -186,7 +204,12 @@ public final class Dossier {
     }
 
     /** Tabs of the med-bro menu (Het Dossier); every other tab belongs to the hospital menu. */
-    private static boolean medbroTab(String tab) { return tab.equals("tree") || tab.equals("perks"); }
+    private static boolean medbroTab(String tab) { return tab.equals("tree") || tab.equals("perks") || tab.startsWith(SWAP); }
+
+    /** The sub-specialty tab while the player picks a replacement: "swap:" + the id of the one they give up. */
+    private static final String SWAP = "swap:";
+
+    private static SubSpecialty swapping(Session s) { return s.tab.startsWith(SWAP) ? SubSpecialty.byId(s.tab.substring(SWAP.length())) : null; }
 
     /** Last tab of each menu, so the keys reopen where you were. */
     private static final Map<UUID, String> LAST_MEDBRO = new HashMap<>(), LAST_HOSPITAL = new HashMap<>();
@@ -233,7 +256,7 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
-        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab.equals("guards") ? "hospital" : s.tab);
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab.equals("guards") ? "hospital" : s.tab.startsWith(SWAP) ? "perks" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
@@ -243,7 +266,7 @@ public final class Dossier {
             case "kas" -> kasPage(p, s);
             case "receptionist" -> receptionistPage(p, s);
             case "guards" -> guardsPage(p, s);
-            default -> s.tab.startsWith("member:") ? memberPage(p, s) : treePage(p, s);
+            default -> s.tab.startsWith("member:") ? memberPage(p, s) : s.tab.startsWith(SWAP) ? perksPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
     }
@@ -279,7 +302,7 @@ public final class Dossier {
                 send(p, n);
                 return;
             }
-            case "exam", "switch", "claim", "study", "phd" -> {
+            case "exam", "switch", "claim", "swap", "study", "phd" -> {
                 if (!atStudyDesk(p, s)) {
                     p.sendOverlayMessage(Component.literal("📚 Go to your Study Desk to do that.").withStyle(ChatFormatting.RED));
                     break;
@@ -294,9 +317,27 @@ public final class Dossier {
                         p.openMenu(new SimpleMenuProvider((id, inv, pl) -> new StudyMenu(id, inv, p, pos), Component.literal("Study Desk")));
                         return;
                     }
+                    case "swap" -> {
+                        SubSpecialty old = SubSpecialty.byId(arg);
+                        if (old == null) break;
+                        String why = SubSpecialty.swapBlocker(p, old);
+                        if (why != null) { p.sendOverlayMessage(t("✖ " + why, ChatFormatting.RED)); break; }
+                        Session n = s.withTab(SWAP + old.id());
+                        SESSIONS.put(p.getUUID(), n);
+                        send(p, n);
+                        return;
+                    }
                     default -> {
-                        SubSpecialty sub = SubSpecialty.byId(arg);
-                        if (sub != null) SubSpecialty.claim(p, sub);
+                        SubSpecialty sub = SubSpecialty.byId(arg), old = swapping(s);
+                        if (sub == null) break;
+                        if (old == null) { SubSpecialty.claim(p, sub); break; }
+                        askSwap(p, old, sub, () -> atStudyDesk(p, s), () -> {
+                            if (SESSIONS.get(p.getUUID()) != s) return;
+                            Session n = s.withTab("perks");
+                            SESSIONS.put(p.getUUID(), n);
+                            send(p, n);
+                        });
+                        return;
                     }
                 }
             }
@@ -539,7 +580,7 @@ public final class Dossier {
     private static List<PanelData.Tab> tabs(Session s) {
         if (medbroTab(s.tab)) return List.of(
                 new PanelData.Tab("tab:tree", Component.literal("🌳 Class tree"), s.tab.equals("tree")),
-                new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), s.tab.equals("perks")));
+                new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), !s.tab.equals("tree")));
         return List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital") || s.tab.equals("guards")),
                 new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")),
@@ -769,6 +810,9 @@ public final class Dossier {
         Rank branch = cur.branch();
         int slots = cur.subSpecialtySlots();
         boolean desk = atStudyDesk(p, s);
+        String price = nl.hospimc.career.Wallet.format(SubSpecialty.SWITCH_PRICE);
+        SubSpecialty old = swapping(s); // set while picking a replacement for this one
+        if (old != null && (!desk || SubSpecialty.swapBlocker(p, old) != null)) old = null;
         List<PanelData.Tile> tiles = new ArrayList<>();
         boolean anyPickable = false;
         for (int col = 0; col < SubSpecialty.CLASSES.size(); col++) {
@@ -805,20 +849,29 @@ public final class Dossier {
                 int color;
                 boolean hl = false, dim = false;
                 String action = "";
-                String why = SubSpecialty.blocker(p, sub);
+                String why = old != null ? SubSpecialty.swapBlocker(p, old, sub) : SubSpecialty.blocker(p, sub);
                 if (chosen.contains(sub)) {
                     boolean on = SubSpecialty.has(p, sub);
-                    status = t((chosen.indexOf(sub) > 0 ? "✔ Fellowship" : "✔ Claimed") + (on ? "" : " (asleep)"));
-                    color = GREEN;
+                    status = t(sub == old ? "🔄 Switching…" : (chosen.indexOf(sub) > 0 ? "✔ Fellowship" : "✔ Claimed") + (on ? "" : " (asleep)"));
+                    color = sub == old ? YELLOW : GREEN;
                     hl = on;
                     tip.add(t(on ? "Active." : "Works again when you are a " + SubSpecialty.shortName(r) + ".", ChatFormatting.GREEN));
+                    if (on && old == null) {
+                        String no = SubSpecialty.swapBlocker(p, sub);
+                        if (!desk) tip.add(t("Switch it for another one at your Study Desk (" + price + ").", ChatFormatting.GRAY));
+                        else if (no != null) tip.add(t("✖ Switching costs " + price + ". " + no, ChatFormatting.RED));
+                        else {
+                            action = "swap:" + sub.id();
+                            tip.add(t("▶ Click to switch it for another one (" + price + ").", ChatFormatting.YELLOW));
+                        }
+                    }
                 } else if (why == null) {
-                    status = t(chosen.isEmpty() ? "Unclaimed" : "Fellowship?");
+                    status = t(old != null ? "Switch to this?" : chosen.isEmpty() ? "Unclaimed" : "Fellowship?");
                     color = WHITE;
                     if (desk) {
                         action = "pick:" + sub.id();
                         anyPickable = true;
-                        tip.add(t(chosen.isEmpty() ? "▶ Click to select, then Confirm. This is forever!" : "▶ Click to start a Fellowship, then Confirm. More work, same pay!", ChatFormatting.YELLOW));
+                        tip.add(t(old != null ? "▶ Click to select, then Confirm. Replaces " + old.displayName + "." : chosen.isEmpty() ? "▶ Click to select, then Confirm. Switching later costs " + price + "." : "▶ Click to start a Fellowship, then Confirm. More work, same pay!", ChatFormatting.YELLOW));
                     } else tip.add(t("Claim it at your Study Desk.", ChatFormatting.YELLOW));
                 } else {
                     status = t("✖ Locked");
@@ -829,10 +882,22 @@ public final class Dossier {
                 tiles.add(new PanelData.Tile(col, i + 1, stack(sub.icon()), t(sub.displayName), t(sub.effect), status, color, hl, dim, action, tip));
             }
         }
-        Component hint = t("Pick 1 sub-specialty for your class. From Staflid/Praktijkhouder: a Fellowship (a 2nd one).");
-        Component footer = desk ? t("Click a sub-specialty to select it, then Confirm Selection.")
+        List<PanelData.Button> buttons = new ArrayList<>();
+        List<SubSpecialty> active = SubSpecialty.active(p);
+        if (old != null) buttons.add(new PanelData.Button("tab:perks", t("✖ Cancel"), true, List.of(t("Keep " + old.displayName + "."))));
+        else if (desk) for (SubSpecialty sub : active) {
+            String no = SubSpecialty.swapBlocker(p, sub);
+            buttons.add(new PanelData.Button("swap:" + sub.id(), t(active.size() == 1 ? "🔄 Switch" : active.indexOf(sub) == 0 ? "🔄 Switch 1st" : "🔄 Switch Fellowship"), no == null, List.of(
+                    t("Trade " + sub.displayName + " for another one."), t("Costs " + price + ".", ChatFormatting.GOLD),
+                    no == null ? t("▶ Click, then pick the new one.", ChatFormatting.YELLOW) : t("✖ " + no, ChatFormatting.RED))));
+        }
+        Component hint = old != null ? t("Switching " + old.displayName + " for another one (" + price + "). Nothing is paid until you say yes.")
+                : t("Pick 1 sub-specialty for your class. From Staflid/Praktijkhouder: a Fellowship (a 2nd one).");
+        Component footer = old != null ? t("Click the new sub-specialty, then Confirm Selection.")
+                : desk && !anyPickable && !active.isEmpty() ? t("Changed your mind? Switching costs " + price + ".")
+                : desk ? t("Click a sub-specialty to select it, then Confirm Selection.")
                 : t("Become a specialist or huisarts, then claim at your Study Desk.");
-        return new PanelData("perks", title(), hint, footer, SubSpecialty.CLASSES.size(), 58, tabs(s), tiles, List.of(), List.of(), anyPickable);
+        return new PanelData("perks", title(), hint, footer, SubSpecialty.CLASSES.size(), 58, tabs(s), tiles, List.of(), buttons, anyPickable);
     }
 
     // ───────────────────────────── hospital ─────────────────────────────
