@@ -190,7 +190,7 @@ public final class Calls {
                 "Pharma reps with free pens, free lunches and a crossbow.", 60,
                 () -> List.of(EntityTypes.PILLAGER, EntityTypes.PILLAGER, EntityTypes.VINDICATOR, EntityTypes.WITCH),
                 new Boss(() -> EntityTypes.RAVAGER, "The Big Pharma CEO", "\"Our new drug cures nothing, but the side effects are amazing.\"", 1180, 18.5, 14, null, 0)
-                        .carrying(() -> Items.EMERALD, 6, 10)),
+                        .carrying(() -> Items.GOLDEN_APPLE, 2, 3)),
         PALLIATIEVE_ZORG("Palliatieve zorg", "End city", net.minecraft.world.level.levelgen.structure.BuiltinStructures.END_CITY, Level.END,
                 "The ultimate call. Comfort care for the end of the world.", 150,
                 () -> List.of(EntityTypes.ENDERMAN, EntityTypes.ENDERMAN, EntityTypes.SHULKER, EntityTypes.ENDERMITE),
@@ -255,7 +255,7 @@ public final class Calls {
             Triage.ORANJE, List.of(
                     new Boss(() -> EntityTypes.WITCH, "Head Nurse Godelieve", "\"Who left this IV pole in MY corridor?\"", 280, 10.5, 10, () -> ModItems.PILL_STRIP, 1),
                     new Boss(() -> EntityTypes.PILLAGER, "Big Pharma Rep", "\"Have you heard about our new statin? Free pens!\"", 260, 10.5, 10, () -> Items.CROSSBOW, 1)
-                            .carrying(() -> Items.EMERALD, 3, 5)),
+                            .carrying(() -> Items.EXPERIENCE_BOTTLE, 5, 8)),
             Triage.ROOD, List.of(
                     new Boss(() -> EntityTypes.EVOKER, "The Medical Director", "\"We're cutting your budget. And your legs.\"", 455, 14, 14, () -> Items.TOTEM_OF_UNDYING, 1)
                             .carrying(() -> Items.DIAMOND, 1, 2),
