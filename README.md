@@ -366,7 +366,7 @@ one. They can't be crafted and never drop on their own. The harder the structure
 |---|---|---|---|---|
 | Ancient city, end city, bastion, mansion, trial chambers, stronghold, ocean monument | always | — | 75% | 25% |
 | Nether fortress, desert pyramid, jungle temple, pillager outpost, Quarantainekamp, Pesthuis | 60% | 40% | 55% | 5% |
-| The Code Zwart buildings (bouwwerf, ferry, Mutualiteit, car park) | always | 40% | 55% | 5% |
+| The Code Zwart buildings (bouwwerf, ferry, Mutualiteit, car park, UHasselt) | always | 40% | 55% | 5% |
 | Villages, mineshafts, shipwrecks, ruined portals, igloos, camps, the other small places above | 25% | 90% | 10% | — |
 
 "Always" is nearly always: if none of five random spots has room for a crate, there is none. Buried treasure, trail
@@ -664,6 +664,7 @@ change the amount). When Professor Boron takes over a call, there is none.
 | The Ship's Cook | Code Zwart, Infectieziekten | 8–12 golden carrots, 2–3 golden apples, 1–2 diamonds |
 | The Clerk of Loket 4 | Code Zwart, Verzekeringsgeneeskunde | 1 netherite scrap, 4–8 gold ingots, 8–12 Bottles o' Enchanting |
 | The Barrier | Code Zwart, Geriatrie | 5–8 gold ingots, 8–12 iron ingots, 2–3 diamonds |
+| De Giscorrectie | Code Zwart, Studentengeneeskunde | 10–14 Bottles o' Enchanting, 12–20 lapis lazuli, 1–2 diamonds |
 
 **Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
 skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
@@ -693,6 +694,7 @@ It always warns first with a pose, a line of text and particles where it will la
 | The Ship's Cook | "Second helping!": two waves of soup across the whole deck; Nausea and Hunger III | Get up on something, or jump over them | 21 each |
 | The Clerk of Loket 4 | REFUSED: five giant stamps, each lands where you just stood; Slowness II | Don't stand still | 23 each |
 | The Barrier | Swings its arm all the way round, twice, the second time faster; Slowness II | Jump over it | 23 each |
+| De Giscorrectie | A multiple choice question: the floor around it is split in A, B, C and D, and the red pen comes down on the wrong ones; Weakness | Stand on the right answer (6 s). Off the sheet counts as blank, and hurts a little too | 26, blank 11 |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
@@ -734,6 +736,7 @@ You need your own portal to get to the Nether; the free ride home works from the
 | Infectieziekten | MS Norovirus, the Oostende-Dover ferry | any ocean, on the surface | The Ship's Cook | +80% |
 | Verzekeringsgeneeskunde | De Mutualiteit, the head office | the Nether | The Clerk of Loket 4 | +100% |
 | Geriatrie | The hospital car park, down to level -5 | under plains, forests, deserts and savannas | The Barrier | +80% |
+| Studentengeneeskunde | UHasselt, a small campus | plains, forests, meadows, savannas | De Giscorrectie | +80% |
 
 Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.
 
@@ -763,8 +766,8 @@ relogs and death).
 
 ### The Code Zwart buildings
 
-Four buildings of our own, in land that nobody has explored yet. `/locate structure hospimc:jessa_bouwwerf`, `hospimc:ms_norovirus`,
-`hospimc:mutualiteit` (in the Nether) and `hospimc:hospital_parking` find the nearest one (operators).
+Five buildings of our own, in land that nobody has explored yet. `/locate structure hospimc:jessa_bouwwerf`, `hospimc:ms_norovirus`,
+`hospimc:mutualiteit` (in the Nether), `hospimc:hospital_parking` and `hospimc:uhasselt` find the nearest one (operators).
 
 **They are locked.** Nobody gets in without a Code Zwart at that very building: whoever tries is put back outside, and can't break, place or
 open anything in there either. Once your hospital has cleared a building, all of its members can come and go there **for good** (that one, not
@@ -808,6 +811,16 @@ There is loot in the barrels and one supply crate per building. The buildings ar
 3. **Pay** at the machine on level -5. Coins only, and the patients have the coins.
 4. The lights go out. **Get back up** to level -1.
 5. **The Barrier** doesn't accept your ticket. At half health every driver on level -1 gets out.
+
+**UHasselt (Studentengeneeskunde).** A small version of the campus in Diepenbeek: the glass hall and the white Gebouw D in the west, the brick Gebouw E in the east, and
+"de straat" in between. The whole campus is sick, and it has nothing to do with the exams.
+
+1. **Get a student card** at the info desk in the glass hall, or the gates stay shut.
+2. **Follow the lecture**: start the projector in the aula and stay there. It takes 30 seconds, and then there are two "last" slides.
+3. **Take the exam** in the exam hall. The question is on the blackboard and in the chat; press the box under A, B, C or D. You need **4 points**, and a wrong answer
+   costs one and wakes up three patients.
+4. **Hand it in** at the dean's office, on the top floor of Gebouw E, once everybody has been treated.
+5. **De Giscorrectie** ("the guess correction") waits in the agora. At half health it calls the exam committee.
 
 ## Burnout
 
@@ -1259,6 +1272,8 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
 | **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
+| **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next of 4 drawings |
+| **Course Notes** | 2 Books + 2 Paper, crosswise | right-click: study, briefly |
 | **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
@@ -1466,7 +1481,8 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Compliments to the Chef**: Close the kitchen of the MS Norovirus and get home alive *(goal)*
 - **Form 36B, in Triplicate**: Get served at Loket 4 of De Mutualiteit and get home alive *(goal)*
 - **Dude, Where's My Car?**: Leave the hospital car park without a valid ticket and get home alive *(goal)*
-- **The Grand Rounds**: Finish all four Code Zwart calls *(challenge)*
+- **Guess Correction**: Pass the exam at the UHasselt and get home alive *(goal)*
+- **The Grand Rounds**: Finish all five Code Zwart calls *(challenge)*
 
 **Mini-bosses**
 

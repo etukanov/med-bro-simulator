@@ -143,6 +143,17 @@ public final class ModBlocks {
     public static final Block SLAGBOOM = register("slagboom", p -> new nl.hospimc.block.BouwhekBlock(p, "🅿 It opens for ambulances. And for nobody else."), fixed(MapColor.COLOR_RED));
     public static final Block LICENSE_PLATE = register("license_plate", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 4, 15, 16, 14, 16),
             "Parked here in 2009. The ticket under the wiper is a small book."), fixed(MapColor.SNOW).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 12 : 0));
+    // UHasselt. The blackboard and the course notes you can make yourself:
+    public static final Block BLACKBOARD = register("blackboard", nl.hospimc.block.BlackboardBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1f).sound(BlockSoundSets.WOOD).noOcclusion().noCollision());
+    public static final Block SYLLABUS = register("syllabus", nl.hospimc.block.SyllabusBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5f).sound(BlockSoundSets.WOOD).noOcclusion());
+    public static final Block INFO_DESK = register("info_desk", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 0, 0, 16, 13, 16), "\"The info desk is closed for information.\""), fixed(MapColor.WOOD));
+    public static final Block ENTRY_GATE = register("entry_gate", p -> new nl.hospimc.block.BouwhekBlock(p, "🎓 Students only. You still look like one, but no."), fixed(MapColor.METAL));
+    public static final Block PROJECTOR = register("projector", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(2, 0, 2, 14, 14, 14),
+            "\"No signal.\" It has never had a signal."), fixed(MapColor.COLOR_GRAY).lightLevel(s -> s.getValue(nl.hospimc.block.SiteSwitchBlock.LIT) ? 12 : 0));
+    public static final Block ANSWER_BOX = register("answer_box", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(1, 0, 2, 15, 12, 16), "When in doubt: C. It isn't C."), fixed(MapColor.COLOR_ORANGE));
+    public static final Block HAND_IN_TRAY = register("hand_in_tray", p -> new nl.hospimc.block.SiteSwitchBlock(p, box(0, 0, 0, 16, 16, 16), "\"Office hours: by appointment. Appointments: during office hours.\""), fixed(MapColor.WOOD));
 
     /** One sign for all special rooms: click it to pick the room and the arrow. */
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,

@@ -10,7 +10,7 @@
 - `furniture_assets.py` paints the Kleedkast, Hospital Bed and TL Lamp and writes their models, recipes, loot tables and names (needs Pillow).
 - `jessa_bouwwerf.py` builds the Jessa Ziekenhuis bouwwerf block by block, checks that a player can walk the whole raid and writes `data/hospimc/structure/jessa_bouwwerf.nbt`.
 - `bouwwerf_blocks.py` paints the blocks of that building (iron lung, ticket machine, number display, drawers, fences…) and writes their models, recipes, loot and names (needs Pillow). `--preview FILE.png` draws them.
-- `ms_norovirus.py`, `mutualiteit.py` and `parking.py` do the same as `jessa_bouwwerf.py` for the other three Code Zwart buildings; what they share is in `site_file.py`. The numbers of the closed part, the doorstep and the crate in `world/Site.java` and `worldgen/RaidStructure.java` are in the coordinates of these drawings.
+- `ms_norovirus.py`, `mutualiteit.py`, `parking.py` and `uhasselt.py` do the same as `jessa_bouwwerf.py` for the other four Code Zwart buildings; what they share is in `site_file.py`. The numbers of the closed part, the doorstep and the crate in `world/Site.java` and `worldgen/RaidStructure.java` are in the coordinates of these drawings.
 - `site_blocks.py` paints the blocks of those three (hand gel, buffet, lokets, barrier, license plates…) and the props of their bosses, and writes models, recipes, loot and names (needs Pillow). `--preview FILE.png` draws them.
 - `sign_assets.py` paints the hospital signs (one per special room) and writes their models, blockstates, recipe and loot table (needs Pillow and the font Carlito Bold).
 - `spoedbord_assets.py` paints the Spoedbord and writes its models and blockstates (needs Pillow).

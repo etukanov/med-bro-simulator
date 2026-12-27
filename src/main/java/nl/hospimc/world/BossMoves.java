@@ -198,6 +198,7 @@ public final class BossMoves {
             case SHIPS_COOK -> new SecondHelping(level, boss);
             case CLERK_LOKET_4 -> new Refused(level, boss);
             case BARRIER -> new BarrierSweep(level, boss);
+            case GISCORRECTIE -> new GuessCorrection(level, boss);
             default -> ExamMoves.move(look, level, boss);
         };
     }
@@ -1737,6 +1738,87 @@ public final class BossMoves {
                 turn++;
             }
             return turn == TURNS;
+        }
+    }
+
+    /**
+     * De Giscorrectie asks a question. The floor around it is the answer sheet, in four parts: stand on the right one before the red pen comes down.
+     * Walking off the sheet is leaving it blank, and that costs a little too.
+     */
+    private static final class GuessCorrection extends Move {
+        static final double RADIUS = 8, CLASSROOM = 18;
+        /** Ticks to answer, and then until the red minuses land: a last chance to cheat. */
+        static final int TIME = 120, FALL = 12;
+        /** Where the parts are, seen from the boss, in the order A to D. */
+        static final Vec3[] PARTS = {new Vec3(-1, 0, -1), new Vec3(1, 0, -1), new Vec3(-1, 0, 1), new Vec3(1, 0, 1)};
+        static final double DROP = 7;
+        MultipleChoice question;
+        Vec3 center;
+        final List<Entity> minuses = new ArrayList<>();
+
+        GuessCorrection(ServerLevel l, Mob b) { super(l, b, 12, 9); }
+
+        private int part(Vec3 at) { return (at.x < center.x ? 0 : 1) + (at.z < center.z ? 0 : 2); }
+
+        private List<ServerPlayer> students() { return near(center, CLASSROOM).stream().filter(v -> v instanceof ServerPlayer).map(v -> (ServerPlayer) v).toList(); }
+
+        @Override
+        boolean begin() {
+            center = boss.position();
+            List<ServerPlayer> students = students();
+            if (students.isEmpty()) return false;   // it is busy with a helper, and interns don't take exams
+            question = MultipleChoice.ask(level.getRandom().nextInt(MultipleChoice.COUNT), level.getRandom());
+            for (int i = 0; i < PARTS.length; i++) textProp(Component.literal(MultipleChoice.letter(i) + "\n").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                    .append(Component.literal(question.answers().get(i)).withStyle(ChatFormatting.WHITE).withStyle(s -> s.withBold(false))), onFloor(center.add(PARTS[i].scale(3.2))).add(0, 1.4, 0), 1.6f);
+            for (ServerPlayer p : students) {
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(5, TIME - 30, 10));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(question.text()).withStyle(ChatFormatting.WHITE)));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.empty()));
+                p.sendSystemMessage(Component.literal(question.line()).withStyle(ChatFormatting.GOLD));
+            }
+            pose(BossLook.Cast.RAISE);
+            warn("Stand on the right answer!");
+            sound(center, SoundEvents.BELL_BLOCK, 3f, 0.9f);
+            return true;
+        }
+
+        @Override
+        boolean tick(int t) {
+            if (t < TIME) {
+                if (t % 5 == 0) {
+                    ring(center, RADIUS, YELLOW);
+                    for (int i = 0; i < 4; i++) line(center, turn(new Vec3(0, 0, 1), i * 90), RADIUS, YELLOW);
+                }
+                if (t % 20 == 0) warn("Stand on the right answer! " + (TIME - t) / 20);
+                if (t >= TIME - 60 && t % 20 == 0) sound(center, SoundEvents.NOTE_BLOCK_BELL.value(), 2f, 1.2f);
+                return false;
+            }
+            if (t == TIME) {
+                pose(BossLook.Cast.SWING);
+                sound(center, SoundEvents.VILLAGER_NO, 2f, 0.6f);
+                for (int i = 0; i < PARTS.length; i++) if (i != question.right()) for (double[] d : new double[][]{{2.2, 2.2}, {5, 1.8}, {1.8, 5}, {4.6, 4.6}})
+                    minuses.add(itemProp(model("minus_point"), onFloor(center.add(PARTS[i].x * d[0], 0, PARTS[i].z * d[1])).add(0, DROP, 0), new Vector3f(2.6f), 0, 0));
+            }
+            double down = Math.min(1, (t - TIME) / (double) FALL);
+            for (Entity e : minuses) e.setPos(e.getX(), center.y + 1.3 + DROP * (1 - down * down), e.getZ());
+            if (t % 3 == 0) for (double r = 1.5; r < RADIUS; r += 1.5) for (int a = 5; a < 90; a += 14) for (int i = 0; i < PARTS.length; i++) {
+                double x = center.x + PARTS[i].x * r * Math.cos(Math.toRadians(a)), z = center.z + PARTS[i].z * r * Math.sin(Math.toRadians(a));
+                dust(i == question.right() ? GREEN : RED, x, floor(x, center.y, z) + 0.15, z);
+            }
+            if (t < TIME + FALL) return false;
+            if (t > TIME + FALL) return t >= TIME + FALL + 14;
+            sound(center, SoundEvents.ANVIL_LAND, 1.5f, 0.6f);
+            for (ServerPlayer p : students()) {
+                boolean blank = flat(p.position().subtract(center)) > RADIUS + 0.3;
+                if (!blank && part(p.position()) == question.right()) {
+                    p.sendOverlayMessage(Component.literal("✔ Correct. No bonus, that's not how this works.").withStyle(ChatFormatting.GREEN));
+                    effect(p, MobEffects.REGENERATION, 4, 0);
+                    continue;
+                }
+                p.sendOverlayMessage(Component.literal((blank ? "– Left blank. " : "✘ Guess correction! ") + "It was " + question.rightAnswer() + ".").withStyle(ChatFormatting.RED));
+                if (hit(p, blank ? 0.6 : 1.4) && !blank) effect(p, MobEffects.WEAKNESS, 5, 0);
+            }
+            return false;
         }
     }
 }
