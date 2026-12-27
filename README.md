@@ -1108,7 +1108,7 @@ A raider who kills the owner in their base knocks one room down a level (a level
 ### Upgrades and room blocks
 
 Buying an upgrade puts its **room block** in the desk storage. Place it inside your base: the upgrade
-only works while the blocks it needs are within 5 blocks of it. Right-click a room block to see what's
+only works while the blocks it needs are within 8 blocks of it. Right-click a room block to see what's
 missing ("✔ 1× brewing stand (1 found)"); it re-checks every 5 seconds and tells members when a room
 starts or stops working. Lost the room block? Click the upgrade in the desk for a new one.
 
