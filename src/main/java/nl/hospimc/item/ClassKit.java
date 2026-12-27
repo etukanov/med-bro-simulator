@@ -50,6 +50,10 @@ public final class ClassKit {
     private static final Map<UUID, Float> LAST_CHARGE = new HashMap<>();
     /** Game time when each radioloog may use fluoroscopy again. */
     private static final Map<UUID, Long> SCAN_READY = new HashMap<>();
+    /** Cell saver: the health a surgeon in the full set gets back for a hit on a bleeding monster, and the ticks until it works again. */
+    private static final float CELL_SAVER_HEAL = 3f;
+    private static final int CELL_SAVER_TICKS = 16;
+    private static final Map<UUID, Long> CELL_SAVER_READY = new HashMap<>();
     private static final ThreadLocal<Boolean> BONUS_HIT = ThreadLocal.withInitial(() -> false);
     private static final ThreadLocal<Boolean> SWEEP_HIT = ThreadLocal.withInitial(() -> false);
 
@@ -90,7 +94,7 @@ public final class ClassKit {
     }
 
     /** Server stopped: forget everything that belonged to that world. */
-    public static void clear() { LAST_CHARGE.clear(); SCAN_READY.clear(); }
+    public static void clear() { LAST_CHARGE.clear(); SCAN_READY.clear(); CELL_SAVER_READY.clear(); }
 
     /** PvP toggle, teams and somebody else's exam: may this player hurt that entity? */
     public static boolean mayHurt(ServerPlayer p, LivingEntity target) {
@@ -196,6 +200,21 @@ public final class ClassKit {
         level.playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1f, 1.3f);
         p.sendOverlayMessage(Component.literal("✂ Precision cut! +" + (int) bonus).withStyle(ChatFormatting.RED));
         return true;
+    }
+
+    /**
+     * The Surgeon set's cell saver washes what a bleeding monster loses and gives it back to the surgeon. Only for charged melee swings,
+     * and never from players, so duels don't change. The pause keeps a fast scalpel from healing more than an Internist.
+     */
+    public static void cellSaver(ServerPlayer p, LivingEntity victim, net.minecraft.world.damagesource.DamageSource source) {
+        if (!(victim instanceof net.minecraft.world.entity.monster.Enemy) || !(victim.level() instanceof ServerLevel level) || p.getHealth() >= p.getMaxHealth()) return;
+        if (BONUS_HIT.get() || SWEEP_HIT.get() || source.getDirectEntity() != p || !source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return;
+        if (!heavy(p) || !victim.hasEffect(ModEffects.BLEEDING) || !nl.hospimc.world.ArmorSets.surgeonSet(p)) return;
+        long now = level.getServer().getTickCount();
+        if (now < CELL_SAVER_READY.getOrDefault(p.getUUID(), 0L)) return;
+        CELL_SAVER_READY.put(p.getUUID(), now + CELL_SAVER_TICKS);
+        p.heal(CELL_SAVER_HEAL);
+        level.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.9, p.getZ(), 1, 0.2, 0.1, 0.2, 0);
     }
 
     /** Adds one level of bleeding (up to maxLevel, 1 = Bleeding I) and refreshes it. */
