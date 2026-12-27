@@ -10,9 +10,9 @@ import java.util.List;
 
 /**
  * What the server tells a player's HUD: the passive perks that vanilla has no icon for (armor set bonus, sub-specialties)
- * and the call they are on. Potion effects are not in here, the client already knows those. Sent when something changed.
+ * and the call they are on, or could join. Potion effects are not in here, the client already knows those. Sent when something changed.
  *
- * @param call null when the player is not on a call
+ * @param call null when the player's hospital has no call they are on or can join
  */
 public record HudState(List<Perk> perks, Call call) implements CustomPacketPayload {
     public static final Type<HudState> TYPE = new Type<>(HospiMC.id("hud_state"));
@@ -33,9 +33,13 @@ public record HudState(List<Perk> perks, Call call) implements CustomPacketPaylo
      * @param invoices   unfiled Ereloonnota's you carry, worth invoiceEuros
      * @param reports    Casusverslagen you carry
      * @param bonusEuros the extraction bonus waiting at home
+     * @param team       empty when the player is on this call; otherwise it's a colleagues' call they can still join, and this says who is on it
      */
     public record Call(String title, int color, String objective, int done, int goal, String dim, int x, int z, int radius, String arrived,
-                       long endsAt, int invoices, int invoiceEuros, int reports, int bonusEuros) {}
+                       long endsAt, int invoices, int invoiceEuros, int reports, int bonusEuros, String team) {
+        /** True when only colleagues are on this call, and walking into the zone joins it. */
+        public boolean joinable() { return !team.isEmpty(); }
+    }
 
     /** Tells the server which boss bars this player's own HUD replaces, so it doesn't show the same thing twice. */
     public record Replaces(boolean callBar) implements CustomPacketPayload {
@@ -78,6 +82,7 @@ public record HudState(List<Perk> perks, Call call) implements CustomPacketPaylo
         b.writeVarInt(c.invoiceEuros);
         b.writeVarInt(c.reports);
         b.writeVarInt(c.bonusEuros);
+        b.writeUtf(c.team);
     }
 
     private static HudState read(RegistryFriendlyByteBuf b) {
@@ -85,7 +90,7 @@ public record HudState(List<Perk> perks, Call call) implements CustomPacketPaylo
         List<Perk> perks = new ArrayList<>();
         for (int i = 0; i < n; i++) perks.add(new Perk(b.readUtf(), b.readUtf(), b.readUtf(), b.readInt()));
         Call c = !b.readBoolean() ? null : new Call(b.readUtf(), b.readInt(), b.readUtf(), b.readVarInt(), b.readVarInt(), b.readUtf(), b.readInt(), b.readInt(),
-                b.readVarInt(), b.readUtf(), b.readLong(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt());
+                b.readVarInt(), b.readUtf(), b.readLong(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf());
         return new HudState(List.copyOf(perks), c);
     }
 }

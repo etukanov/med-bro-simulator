@@ -12,9 +12,13 @@ import nl.hospimc.hud.HudState;
 
 import java.util.List;
 
-/** The call tracker: what to do, where to go (with an arrow that turns with you), the time left and the loot you still have to bring home. */
+/**
+ * The call tracker: what to do, where to go (with an arrow that turns with you), the time left and the loot you still have to bring home.
+ * For a call that only colleagues are on, who they are and how to join instead of the loot.
+ */
 final class CallTracker implements HudPanels.Content {
     private static final int PAD = 4, LINE = 10, MIN_WIDTH = 116, MAX_TEXT = 165, ARROW = 9;
+    private static final String JOIN = "Walk into the zone to join";
     private static final int TEXT = 0xFFF2F2F2, DIM = 0xFFA8A8A8, GOLD = 0xFFF0C24B, URGENT = 0xFFFF5555;
 
     private final Font font;
@@ -24,7 +28,7 @@ final class CallTracker implements HudPanels.Content {
     /** Degrees to turn the arrow, 0 = straight ahead; null = no arrow (you're there, or it's in another dimension). */
     private final Float arrow;
     /** Long names ("The Head Nurse of the Closed Ward") wrap instead of making the panel wide. */
-    private final List<FormattedCharSequence> title, objective;
+    private final List<FormattedCharSequence> title, objective, team;
     private final int width, height;
 
     private CallTracker(Font font, HudState.Call call, String where, Float arrow, long ticksLeft) {
@@ -41,19 +45,21 @@ final class CallTracker implements HudPanels.Content {
         this.bonus = "Bonus at home: " + Wallet.format(call.bonusEuros());
         this.title = font.split(Component.literal(call.title()), MAX_TEXT);
         this.objective = font.split(Component.literal(call.goal() > 0 ? call.objective() + ": " + call.done() + "/" + call.goal() : call.objective()), MAX_TEXT);
+        this.team = call.joinable() ? font.split(Component.literal("Team: " + call.team()), MAX_TEXT) : List.of();
         int w = MIN_WIDTH;
         for (FormattedCharSequence line : title) w = Math.max(w, font.width(line));
         for (FormattedCharSequence line : objective) w = Math.max(w, font.width(line));
         w = Math.max(w, (arrow == null ? 0 : ARROW + 3) + font.width(where) + (time.isEmpty() ? 0 : 8 + font.width(time)));
-        w = Math.max(w, Math.max(font.width("Loot: " + loot), font.width(bonus)));
+        for (FormattedCharSequence line : team) w = Math.max(w, font.width(line));
+        w = Math.max(w, call.joinable() ? font.width(JOIN) : Math.max(font.width("Loot: " + loot), font.width(bonus)));
         width = w + 2 * PAD;
-        height = 2 * PAD + (3 + title.size() + objective.size()) * LINE + 1 + (call.goal() > 0 ? 5 : 0);
+        height = 2 * PAD + (title.size() + objective.size() + 1 + (call.joinable() ? team.size() + 1 : 2)) * LINE + 1 + (call.goal() > 0 ? 5 : 0);
     }
 
     /** Shown in the settings screen when you're not on a call. */
     static HudState.Call example(Minecraft mc) {
         return new HudState.Call("Geel: Full Moon", 0xFFFF55, "Treat patients", 5, 12, mc.level.dimension().identifier().toString(),
-                mc.player.getBlockX() + 160, mc.player.getBlockZ() - 160, 40, "In the zone", mc.level.getGameTime() + 20 * 600, 3, 45, 1, 60);
+                mc.player.getBlockX() + 160, mc.player.getBlockZ() - 160, 40, "In the zone", mc.level.getGameTime() + 20 * 600, 3, 45, 1, 60, "");
     }
 
     static CallTracker of(Minecraft mc, HudState.Call c) {
@@ -115,6 +121,14 @@ final class CallTracker implements HudPanels.Content {
         g.text(font, where, x, y, TEXT, true);
         if (!time.isEmpty()) g.text(font, time, width - PAD - font.width(time), y, late ? URGENT : DIM, true);
         y += LINE;
+        if (call.joinable()) {
+            for (FormattedCharSequence line : team) {
+                g.text(font, line, PAD, y, DIM, true);
+                y += LINE;
+            }
+            g.text(font, JOIN, PAD, y, GOLD, true);
+            return;
+        }
         g.text(font, "Loot: ", PAD, y, DIM, true);
         g.text(font, loot, PAD + font.width("Loot: "), y, call.invoices() + call.reports() > 0 ? GOLD : DIM, true);
         y += LINE;
