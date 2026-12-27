@@ -11,7 +11,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.zombie.ZombieVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.Item;
@@ -32,15 +35,17 @@ public class DeBoronItem extends Item {
     public static final String TAG = "hospimc_boron";
     /** One big hit when a player throws it. */
     public static final float DAMAGE = 18f;
+    /** What a player's throw does to every other enemy close to the one it hit: half. */
+    public static final float SPLASH_DAMAGE = 9f;
     /** Call bosses throw one every 3 seconds, so theirs hit less hard and only the target. */
     public static final float BOSS_DAMAGE = 8f;
-    /** Blocks around the target in which other enemies get the information overload too (not the damage). */
-    public static final double OVERLOAD_RADIUS = 3;
-    /** 8s: about 2.25 damage per second, far below the Legendary class weapons, because you throw it on top of your own weapon. */
+    /** Blocks around the target in which other enemies get the splash damage and the information overload too. */
+    public static final double SPLASH_RADIUS = 3;
+    /** 8s: about 2.25 damage per second (1.1 for each enemy next to the target), far below the Legendary class weapons, because you throw it on top of your own weapon. */
     private static final int COOLDOWN = 160;
 
     private static final GearText TEXT = GearText.of("anyone", "Medical Physiology, 1,300 pages. Nobody returns it to the library.",
-            GearText.rightClick(COOLDOWN, "throw it, 18 damage. Enemies within 3 blocks get Nausea for 5s, Slowness II for 2s and Weakness I for 3s"),
+            GearText.rightClick(COOLDOWN, "throw it, 18 damage, and 9 to other enemies within 3 blocks. All of them get Nausea for 5s, Slowness II for 2s and Weakness I for 3s"),
             "Never used up: you know it by heart by now");
 
     public DeBoronItem(Properties props) {
@@ -54,14 +59,23 @@ public class DeBoronItem extends Item {
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
     }
 
-    /** A player's throw also overloads every other enemy close to the one it hit. */
-    public static void overloadAround(ServerLevel level, ServerPlayer thrower, LivingEntity hit) {
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, hit.getBoundingBox().inflate(OVERLOAD_RADIUS),
+    /** A player's throw also hurts and overloads every other enemy close to the one it hit. */
+    public static void splash(ServerLevel level, Entity book, ServerPlayer thrower, LivingEntity hit) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, hit.getBoundingBox().inflate(SPLASH_RADIUS),
                 e -> e != hit && e.isAlive() && ClassKit.mayHurt(thrower, e) && !(e instanceof Player p && (p.isSpectator() || p.isCreative())))) {
+            if (!isPatient(e)) {
+                e.damageCooldownTime = 0;   // the splash always lands, also right after another hit
+                e.hurtServer(level, level.damageSources().thrown(book, thrower), SPLASH_DAMAGE);
+            }
             overload(e);
             if (e instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("📕 1,300 pages landed next to you. Information overload!").withStyle(ChatFormatting.DARK_RED));
         }
-        level.sendParticles(ParticleTypes.ENCHANT, hit.getX(), hit.getY() + 1, hit.getZ(), 60, OVERLOAD_RADIUS / 2, 0.6, OVERLOAD_RADIUS / 2, 0.2);
+        level.sendParticles(ParticleTypes.ENCHANT, hit.getX(), hit.getY() + 1, hit.getZ(), 60, SPLASH_RADIUS / 2, 0.6, SPLASH_RADIUS / 2, 0.2);
+    }
+
+    /** Villagers and zombie villagers being cured: a stray splash shouldn't kill them. */
+    private static boolean isPatient(LivingEntity e) {
+        return e instanceof AbstractVillager || e instanceof ZombieVillager z && z.isConverting();
     }
 
     @Override

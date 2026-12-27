@@ -71,7 +71,7 @@ public final class PvpRules {
                 }
                 nl.hospimc.item.DeBoronItem.overload(victim);
                 if (source.getEntity() instanceof ServerPlayer thrower) {
-                    nl.hospimc.item.DeBoronItem.overloadAround(bl, thrower, victim);
+                    nl.hospimc.item.DeBoronItem.splash(bl, book, thrower, victim);
                     if (victim != thrower) Advancements.grant(thrower, "boron_hit");
                 }
                 if (victim instanceof ServerPlayer vp) vp.sendOverlayMessage(Component.literal("📕 Hit by Boron & Boulpaep (4th edition). Information overload!").withStyle(ChatFormatting.DARK_RED));
