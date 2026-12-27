@@ -172,7 +172,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 | Geel | Student | medium |
 | Oranje | Co-assistent + Emergency II | hard |
 | Rood | tier 4 + Emergency III | very hard |
-| Code Zwart | tier 5 online + Emergency III | one of our own buildings (the Jessa Ziekenhuis bouwwerf, the ferry MS Norovirus, De Mutualiteit in the Nether, the hospital car park), can drop Legendaries |
+| Code Zwart | tier 5 online + Emergency III | one of our own buildings (the Jessa Ziekenhuis bouwwerf, the ferry MS Norovirus, De Mutualiteit in the Nether, the hospital car park, the UHasselt), can drop Legendaries |
 
 **Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 

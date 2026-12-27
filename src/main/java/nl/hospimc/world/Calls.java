@@ -190,7 +190,11 @@ public final class Calls {
         GERIATRIE("Geriatrie", Site.Kind.PARKING, "Three visitors went looking for their car in the hospital car park. In 2009.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.SKELETON, EntityTypes.CAVE_SPIDER),
                 new Boss(() -> EntityTypes.HUSK, "The Barrier", "\"PLEASE. INSERT. TICKET.\"", 1580, 18.5, 18, null, 0)
-                        .carrying(() -> Items.GOLD_INGOT, 5, 8).carrying(() -> Items.IRON_INGOT, 8, 12).carrying(() -> Items.DIAMOND, 2, 3));
+                        .carrying(() -> Items.GOLD_INGOT, 5, 8).carrying(() -> Items.IRON_INGOT, 8, 12).carrying(() -> Items.DIAMOND, 2, 3)),
+        STUDENTENGENEESKUNDE("Studentengeneeskunde", Site.Kind.UHASSELT, "The whole campus is sick. It has nothing to do with the exams, they say. Bring a pen.", 80,
+                () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.SKELETON, EntityTypes.STRAY),
+                new Boss(() -> EntityTypes.HUSK, "De Giscorrectie", "\"Wrong. Minus one. Next.\"", 1580, 18.5, 14, null, 0)
+                        .carrying(() -> Items.EXPERIENCE_BOTTLE, 10, 14).carrying(() -> Items.LAPIS_LAZULI, 12, 20).carrying(() -> Items.DIAMOND, 1, 2));
 
         public final String displayName, where, description;
         public final net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.Structure> structure;

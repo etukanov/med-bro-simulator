@@ -118,6 +118,7 @@ public final class Advancements {
             case INFECTIEZIEKTEN -> "ferry";
             case VERZEKERINGSGENEESKUNDE -> "mutualiteit";
             case GERIATRIE -> "parking";
+            case STUDENTENGENEESKUNDE -> "uhasselt";
         });
         if (call.dungeon() != null) grant(p, "all_dungeons", call.dungeon().name().toLowerCase(java.util.Locale.ROOT));
     }

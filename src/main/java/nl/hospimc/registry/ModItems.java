@@ -333,6 +333,8 @@ public final class ModItems {
     public static final Item WAITING_PATIENT = furniture(ModBlocks.WAITING_PATIENT, Rarity.UNCOMMON, "Average waiting time: yes.", "Decoration. Don't feed.");
     public static final Item HAND_GEL = furniture(ModBlocks.HAND_GEL, Rarity.COMMON, "Kills 99.9% of germs. The other 0.1% runs the hospital.", "Right-click: wash your hands");
     public static final Item BRISTOL_CHART = furniture(ModBlocks.BRISTOL_CHART, Rarity.COMMON, "Hang it where people eat.", "Hangs on a wall", "Right-click: next type");
+    public static final Item BLACKBOARD = furniture(ModBlocks.BLACKBOARD, Rarity.COMMON, "The formula stays. Nobody dares to wipe it.", "Hangs on a wall", "Right-click: next drawing");
+    public static final Item SYLLABUS = furniture(ModBlocks.SYLLABUS, Rarity.COMMON, "Bought in September. Opened in January.", "Right-click: study, briefly");
     public static final Item HOSPITAL_SIGN = register("hospital_sign", p -> new nl.hospimc.item.HospitalSignItem(ModBlocks.HOSPITAL_SIGN, p),
             new Item.Properties().useBlockDescriptionPrefix());
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);

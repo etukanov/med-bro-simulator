@@ -9,7 +9,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/r
 BACKGROUND = "minecraft:block/white_concrete"
 
 BOSSES = ["hypochondriac", "drunk_student", "chief_resident", "angry_mother", "godelieve", "pharma_rep", "medical_director", "boulpaep", "boron"]
-DUNGEONS = ["longziekten", "infectieziekten", "verzekeringsgeneeskunde", "geriatrie"]
+DUNGEONS = ["longziekten", "infectieziekten", "verzekeringsgeneeskunde", "geriatrie", "studentengeneeskunde"]
 # the small structures of tools/small_structures.py
 PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", "pesthuis", "bloedmobiel", "boomhut", "strandpost", "gipskamer", "thermen"]
 ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag"]
@@ -81,7 +81,8 @@ A = [
  ("ferry", "zwart", "hand_gel", "Compliments to the Chef", "Close the kitchen of the MS Norovirus and get home alive", dict(frame="goal")),
  ("mutualiteit", "zwart", "minecraft:paper", "Form 36B, in Triplicate", "Get served at Loket 4 of De Mutualiteit and get home alive", dict(frame="goal")),
  ("parking", "zwart", "minecraft:minecart", "Dude, Where's My Car?", "Leave the hospital car park without a valid ticket and get home alive", dict(frame="goal")),
- ("all_dungeons", "zwart", "minecraft:filled_map", "The Grand Rounds", "Finish all four Code Zwart calls", dict(frame="challenge", parts=DUNGEONS)),
+ ("uhasselt", "zwart", "syllabus", "Guess Correction", "Pass the exam at the UHasselt and get home alive", dict(frame="goal")),
+ ("all_dungeons", "zwart", "minecraft:filled_map", "The Grand Rounds", "Finish all five Code Zwart calls", dict(frame="challenge", parts=DUNGEONS)),
 
  # ── bosses ──
  ("first_boss", "first_call", "minecraft:iron_sword", "Discharged Against Medical Advice", "Help take down a mini-boss", {}),

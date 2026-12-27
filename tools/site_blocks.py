@@ -1,4 +1,4 @@
-"""Paints the blocks of the other Code Zwart buildings (MS Norovirus, De Mutualiteit, the hospital car park) and writes their models,
+"""Paints the blocks of the other Code Zwart buildings (MS Norovirus, De Mutualiteit, the hospital car park, UHasselt) and writes their models,
 blockstates, items, recipes, loot tables and names, and the props of the bosses who live there.
 Run: python3 tools/site_blocks.py (needs Pillow). --preview FILE.png also draws them. The boxes work as in room_furniture.py."""
 import json, os, sys
@@ -28,6 +28,21 @@ def chart(p, type):
     a, b = STOOLS[type - 1]
     p.box(2, 1, 15, 14, 15, 16, PAPER, front=['kkkkkkkkkkkk', '', *['....' + d for d in digit], '', '.' + a, '.' + b, '', '.SSSSSSSSS', '', '.SSSSSS', 'kkkkkkkkkkkk'])
 for _n in range(1, 8): bb.PIECES[f'bristol_chart_{_n}'] = piece(PAPER)(type('F', (), {'__name__': f'bristol_chart_{_n}', '__call__': lambda s, p, n=_n: chart(p, n)})())
+
+BOARDS = [['', '.w..w.www.www.', '.w..w..w..w...', '.wwww..w..ww..', '.w..w..w..w...', '.w..w..w..w...', '', '.ww.w.w.ww....', '.w.w.w..w.w...', '', '.....yyyyyyy..'],     # none of it makes sense
+          ['', '....www.......', '...w...w......', '...w...w......', '....www.......', '.....w........', '...wwwww......', '.....w........', '....w.w...r.r.', '...w...w...r..', '..........r.r.'],                 # the patient
+          ['', '.w............', '.w.......r....', '.w......r.....', '.w.....r......', '.w..rrr.......', '.w.r..........', '.wr...........', '.wwwwwwwwwwww.', '', '...yyy.yyy....'],                            # workload against time
+          ['', '..wwwwww......', '..w....w......', '..w...www.....', '..w...www.....', '..w....w......', '..w...www.....', '..w....w......', '..w...w.w.....', '.wwww.........', '....y.y..y.y..']]            # hangman, last week's lecture
+def board(p, n):
+    p.box(0, 1, 15, 16, 16, 16, WALNUT); p.box(1, 2, 14.8, 15, 15, 15, ((38, 62, 52), 'smooth'), front=BOARDS[n - 1])
+    p.box(2, 1, 13.5, 14, 1.8, 15, WALNUT); p.box(4, 1.8, 14, 6, 2.4, 14.6, WHITE); p.box(9, 1.8, 13.8, 12, 2.8, 14.8, RED)
+for _n in range(1, 5): bb.PIECES[f'blackboard_{_n}'] = piece(WALNUT)(type('F', (), {'__name__': f'blackboard_{_n}', '__call__': lambda s, p, n=_n: board(p, n)})())
+
+@mine(PAPER)
+def syllabus(p):
+    for i, (c, a) in enumerate(((BLUE, 3), (PAPER, -6), (RED, 5), (PAPER, -2), (GREEN, 9))):
+        p.box(3, i * 2, 2.5, 13, i * 2 + 1.7, 13.5, c, turn=('y', a, (8, i * 2, 8)), front=['', '.wwww'] if c is not PAPER else ['SSSSSSSSSS'])
+    p.box(5, 10, 6, 11, 10.3, 9, YELLOW); p.box(9.5, 10.3, 5, 10.3, 11, 11, RED)                      # one highlighter, one hope
 
 # ── what the raids are about: nobody gets to keep these ──
 
@@ -104,6 +119,48 @@ def license_plate(p): plate(p, False)
 @piece(WHITE)
 def license_plate_honking(p): plate(p, True)
 
+def desk(p, on):
+    p.box(0, 0, 2, 16, 12, 16, OAK, front=['', '..bbbbbbbbbbbb', '..bwbwwwbwwbwb', '..bwbwbwbwwbwb', '..bbbbbbbbbbbb']); p.box(0, 12, 0, 16, 13, 16, WHITE)
+    p.box(9, 13, 6, 15, 17, 13, GREY, front=['', '.kkkk', '.wwww' if on else '.kkkk']); p.box(9.5, 14, 4 if on else 5.8, 14.5, 14.4, 6.2, BLUE)      # the card printer
+    p.box(13.5, 17, 7, 14.5, 17.6, 8, GREEN if on else RED, glow=12)
+    p.box(2, 13, 5, 7, 13.4, 11, PAPER, top=['', '.kkk', '.kkk', '', '.rr']); p.box(2, 13, 12, 3, 16, 13, BRASS)
+@piece(OAK)
+def info_desk(p): desk(p, False)
+@piece(OAK)
+def info_desk_card(p): desk(p, True)
+
+@piece(STEEL)
+def entry_gate(p):
+    p.box(0, 0, 6, 2, 16, 10, STEEL, front=['', 'r', 'r']); p.box(14, 0, 6, 16, 16, 10, STEEL)
+    p.box(2, 1, 7.6, 14, 15, 8.4, ((198, 224, 232), 'smooth'), front=['', '', '....rrrr', '...r....r', '..r.r....r', '..r..r...r', '..r...r..r', '...r....r', '....rrrr'], back=['', '', '....rrrr', '...r....r', '..r.r....r', '..r..r...r', '..r...r..r', '...r....r', '....rrrr'])
+
+def beamer(p, on):
+    for x in (4, 11): p.box(x, 0, 4, x + 1, 9, 5, CHROME); p.box(x, 0, 11, x + 1, 9, 12, CHROME)
+    p.box(2, 9, 2, 14, 10, 14, OAK); p.box(4, 10, 4, 12, 14, 13, GREY, front=['', '......kk', '......kk'], back=['', '.k.k.k', '.k.k.k'])
+    p.box(5, 10.8, 13, 8, 13.4, 14, YELLOW if on else DARK, glow=15 if on else 0); p.box(9, 14, 6, 10, 14.3, 7, GREEN if on else RED, glow=10)
+@piece(GREY)
+def projector(p): beamer(p, False)
+@piece(GREY)
+def projector_on(p): beamer(p, True)
+
+def ballot(p, on):
+    p.box(2, 0, 3, 14, 9, 15, ORANGE, front=['', '.wwwwwwwwww', '.wkwkkkwkkw', '.wwwwwwwwww']); p.box(1, 9, 2, 15, 10, 16, DARK)
+    p.box(4, 10, 5, 12, 11 if on else 13, 13, GREEN if on else RED, glow=9); p.box(3, 10, 4, 13, 10.6, 14, STEEL)
+@piece(ORANGE)
+def answer_box(p): ballot(p, False)
+@piece(ORANGE)
+def answer_box_pressed(p): ballot(p, True)
+
+def tray(p, full):
+    p.box(0, 0, 0, 16, 1, 16, WALNUT)   # hangs over the edge of the desk like everything in here
+    p.box(0, 1, 1, 16, 14, 16, WALNUT, front=['', '.nnnnnnnnnnnnnn', '.n............n', '.n............n', '.nnnnnnnnnnnnnn']); p.box(0, 14, 0, 16, 16, 16, OAK)
+    for x in (2, 13): p.box(x, 16, 3, x + 1, 20, 13, CHROME)
+    p.box(2, 16, 3, 14, 16.5, 13, CHROME); p.box(3, 16.5, 4, 13, 19 if full else 17, 12, PAPER, top=['', '.kkkkk', '', '.kkk...rr', '.kkkk..rr'])
+@piece(WALNUT)
+def hand_in_tray(p): tray(p, False)
+@piece(WALNUT)
+def hand_in_tray_full(p): tray(p, True)
+
 # ── what the bosses throw at you ──
 
 @piece(SLIME)
@@ -123,28 +180,42 @@ def barrier_arm(p):
     """One block of the Barrier's arm, the middle of the block is the middle of the arm."""
     p.box(0, 6.5, 6.5, 8, 9.5, 9.5, RED); p.box(8, 6.5, 6.5, 16, 9.5, 9.5, WHITE)
 
+@piece(RED)
+def minus_point(p):
+    """The red minus that lands on a wrong answer, seen from above: a bar."""
+    p.box(0, 0, 5, 16, 4, 11, RED); p.box(1, 4, 6, 15, 4.6, 10, ((236, 92, 84), 'smooth'))
+
 def boxes(name):
     write(f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'hospimc:block/{name}'}})
 
 LOOT = {
     'ms_norovirus': (('cod', 10, 2, 6), ('iron_ingot', 10, 1, 5), ('kelp', 8, 3, 9), ('bucket', 5, 1, 1), ('gold_ingot', 5, 1, 4), ('nautilus_shell', 3, 1, 1), ('diamond', 1, 1, 1)),
     'mutualiteit': (('paper', 10, 3, 9), ('ink_sac', 8, 1, 4), ('gold_nugget', 10, 4, 14), ('gold_ingot', 6, 1, 5), ('iron_ingot', 6, 1, 4), ('quartz', 5, 2, 6), ('diamond', 1, 1, 1)),
-    'hospital_parking': (('gold_nugget', 10, 3, 12), ('iron_ingot', 10, 1, 5), ('coal', 8, 2, 7), ('bread', 8, 1, 3), ('minecart', 4, 1, 1), ('gold_ingot', 5, 1, 4), ('diamond', 1, 1, 1))}
+    'hospital_parking': (('gold_nugget', 10, 3, 12), ('iron_ingot', 10, 1, 5), ('coal', 8, 2, 7), ('bread', 8, 1, 3), ('minecart', 4, 1, 1), ('gold_ingot', 5, 1, 4), ('diamond', 1, 1, 1)),
+    'uhasselt': (('paper', 10, 3, 9), ('book', 9, 1, 3), ('bread', 8, 1, 4), ('ink_sac', 6, 1, 3), ('glass_bottle', 6, 1, 4), ('gold_nugget', 7, 3, 12), ('iron_ingot', 6, 1, 4), ('gold_ingot', 4, 1, 4), ('diamond', 1, 1, 1))}
 
 NAMES = {'hand_gel': 'Hand Gel Dispenser', 'bristol_chart': 'Bristol Stool Chart', 'cabin_door': 'Cabin Door', 'quarantine_tape': 'Quarantine Tape', 'buffet': 'Seafood Buffet',
-         'ship_horn': "Ship's Horn", 'loket': 'Loket', 'pay_machine': 'Parking Pay Machine', 'slagboom': 'Barrier', 'license_plate': "Somebody's Car"}
+         'ship_horn': "Ship's Horn", 'loket': 'Loket', 'pay_machine': 'Parking Pay Machine', 'slagboom': 'Barrier', 'license_plate': "Somebody's Car",
+         'blackboard': 'Blackboard', 'syllabus': 'Course Notes', 'info_desk': 'Info Desk', 'entry_gate': 'Student Gate', 'projector': 'Projector', 'answer_box': 'Answer Box', 'hand_in_tray': "Dean's Tray"}
 
 if __name__ == '__main__':
-    lit = {'buffet': 'buffet_closed', 'ship_horn': 'ship_horn_pulled', 'loket': 'loket_open', 'pay_machine': 'pay_machine_paid', 'license_plate': 'license_plate_honking'}
-    names = ['hand_gel', *(f'bristol_chart_{n}' for n in range(1, 8)), 'cabin_door', 'quarantine_tape', 'slagboom', *lit, *lit.values(), 'soup_wave', 'refused_stamp', 'barrier_arm']
+    lit = {'buffet': 'buffet_closed', 'ship_horn': 'ship_horn_pulled', 'loket': 'loket_open', 'pay_machine': 'pay_machine_paid', 'license_plate': 'license_plate_honking',
+           'info_desk': 'info_desk_card', 'projector': 'projector_on', 'answer_box': 'answer_box_pressed', 'hand_in_tray': 'hand_in_tray_full'}
+    names = ['hand_gel', *(f'bristol_chart_{n}' for n in range(1, 8)), 'cabin_door', 'quarantine_tape', 'slagboom', *lit, *lit.values(), 'soup_wave', 'refused_stamp', 'barrier_arm',
+             *(f'blackboard_{n}' for n in range(1, 5)), 'syllabus', 'entry_gate', 'minus_point']
     for n in names: PIECES[n].save()
     states('hand_gel'); boxes('hand_gel')
     states('bristol_chart', lambda type: f'bristol_chart_{type}', type=tuple('1234567'))
     write('items/bristol_chart.json', {'model': {'type': 'minecraft:model', 'model': 'hospimc:block/bristol_chart_4'}})
-    for n in ('cabin_door', 'quarantine_tape', 'slagboom'): states(n, open=('false', 'true'))
+    states('syllabus'); boxes('syllabus')
+    states('blackboard', lambda type: f'blackboard_{type}', type=tuple('1234'))
+    write('items/blackboard.json', {'model': {'type': 'minecraft:model', 'model': 'hospimc:block/blackboard_1'}})
+    for n in ('cabin_door', 'quarantine_tape', 'slagboom', 'entry_gate'): states(n, open=('false', 'true'))
     for n, on in lit.items(): states(n, lambda lit, on=on: on if lit == 'true' else None, lit=('false', 'true'))
-    for n in ('soup_wave', 'refused_stamp', 'barrier_arm'): boxes(n)
-    drop('hand_gel'); drop('bristol_chart')
+    for n in ('soup_wave', 'refused_stamp', 'barrier_arm', 'minus_point'): boxes(n)
+    drop('hand_gel'); drop('bristol_chart'); drop('blackboard'); drop('syllabus')
+    shaped('blackboard', ['PPP', 'TTT', 'PCP'], {'P': '#minecraft:planks', 'T': 'minecraft:green_terracotta', 'C': 'minecraft:bone_meal'})
+    shaped('syllabus', ['BP', 'PB'], {'B': 'minecraft:book', 'P': 'minecraft:paper'})
     shaped('hand_gel', [' N ', 'NBN', ' I '], {'N': 'minecraft:iron_nugget', 'B': 'minecraft:glass_bottle', 'I': 'minecraft:iron_ingot'})
     shaped('bristol_chart', ['PPP', 'PCP', 'PPP'], {'P': 'minecraft:paper', 'C': 'minecraft:cocoa_beans'})
     # Loot of the barrels: what you'd expect there, worth about as much as the bouwwerf's.
@@ -159,6 +230,6 @@ if __name__ == '__main__':
 
     if '--preview' in sys.argv:
         s = 200
-        sheet = Image.new('RGBA', (s * 7, s * 4), (92, 100, 112, 255))
+        sheet = Image.new('RGBA', (s * 7, s * 7), (92, 100, 112, 255))
         for i, n in enumerate(names): sheet.alpha_composite(draw('block/' + n, s, (25, 205), .45), (i % 7 * s, i // 7 * s))
         sheet.convert('RGB').save(sys.argv[sys.argv.index('--preview') + 1])
