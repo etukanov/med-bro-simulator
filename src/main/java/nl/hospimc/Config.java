@@ -29,7 +29,7 @@ public class Config {
     public int annexRadius = 32;
     /** How many annexes one hospital can have. 0 turns them off. */
     public int annexMax = 8;
-    /** If true, other players cannot break, place or open things inside your base, and explosions break no blocks there. */
+    /** If true, other players cannot break, place or open things inside your base, and explosions and fire destroy no blocks there. */
     public boolean protectBases = true;
 
     /** If true, players in creative mode may use every instrument without the qualification (handy for admins). */
