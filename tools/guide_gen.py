@@ -43,7 +43,7 @@ STEPS = [
 ("CALL", "Your first call", [
     ("6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
     ("6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move."),
-    ("6. Get out", "Grab the loot and type **/call home**: a free ride. Lawyers hunt you until you're gone.\n\nHome? You're paid.\nGot a **Casusverslag**? Study it: 40 XP."),
+    ("6. Get out", "Grab the loot and type **/call home**: a free ride. Lawyers want it too.\n\nFirst one home? **Everyone** is paid. The ride waits 3 more minutes.\n**Casusverslag**? Study it: 40 XP."),
 ]),
 ("PATH", "Pick your path", [
     ("7. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."),

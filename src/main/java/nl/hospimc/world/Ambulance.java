@@ -30,7 +30,7 @@ import java.util.UUID;
  * The ambulance back to your hospital, loot and all. It comes in two ways.
  *
  * <p>The free ride home, once your call is cleared ({@link Calls#cleared}): from any dimension, for everyone on the call separately,
- * with {@code /call home} or the button in the chat. You may walk around while you wait, so there's time to pick up the loot.
+ * and for 3 more minutes ({@link Calls#RIDE_TICKS}) once a colleague is home and the call is finished, with {@code /call home} or the button in the chat. You may walk around while you wait, so there's time to pick up the loot.
  *
  * <p>"Voorschrift liggend vervoer", a prescription for non-urgent patient transport, at any other time:
  * - not usable while the call still has to be done (no way out of a fight);
@@ -67,7 +67,7 @@ public final class Ambulance {
         GlobalPos core = Claims.coreOf(hospital);
         if (core == null) return "Your hospital has no reception desk to drive to.";
         if (free ? !Calls.cleared(p) : Calls.onCall(p)) return Calls.onCall(p) ? "Finish the call first. The ride home is free after that."
-                : "The free ride home is for calls you just cleared.";
+                : "The free ride home is for calls you just cleared, and it only waits " + (Calls.RIDE_TICKS / 1200) + " minutes once a colleague is home.";
         if (!free && p.level().dimension() != Level.OVERWORLD) return "No ambulance service in this dimension. Not even the RIZIV covers this.";
         if (Calls.isHome(p, hospital)) return "You're already at your hospital.";
         if (free) return Exams.inExam(p) ? "Finish your exam first." : null;
@@ -141,8 +141,8 @@ public final class Ambulance {
                 }
             }
             if (elapsed >= CHANNEL_TICKS) {
+                arrive(server, p, w.free());   // still waiting until then: a free ride that was called in time counts
                 it.remove();
-                arrive(server, p, w.free());
             }
         }
     }
