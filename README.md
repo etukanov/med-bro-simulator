@@ -1280,8 +1280,8 @@ or foe. Recipe: Iron – Glass Bottle – Iron / Iron Bars in the middle / Iron 
 | Door | Recipe (makes 2) | How it opens |
 |---|---|---|
 | **Hospital Entrance Door** | Iron–Redstone–Iron / 3 Glass Panes / 3 Glass Panes | glass doors that slide into the wall when you walk up, and close behind you |
-| **SPOED Door** | 2 Hospital Doors + Red Dye | right-click; closes by itself after 3 seconds |
-| **Hospital Door** | 2 Glass Panes / 2 Iron / 2 Iron | right-click; closes by itself after 3 seconds |
+| **SPOED Door** | 2 Hospital Doors + Red Dye | right-click, or step on a pressure plate next to it (staff only; levers and buttons do nothing); closes by itself after 3 seconds |
+| **Hospital Door** | 2 Glass Panes / 2 Iron / 2 Iron | right-click, or step on a pressure plate next to it (staff only; levers and buttons do nothing); closes by itself after 3 seconds |
 
 A door never closes on a player, villager or animal, but monsters in the doorway are pushed back outside (away from the
 reception desk) and the door shuts. One right on your heels can still slip in with you.

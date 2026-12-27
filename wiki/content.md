@@ -114,7 +114,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Annexes** (UZ only): out of space? Buy a **Bouwvergunning** at the desk (from €5.000, 8 at most) and place it at your border. The 65×65 blocks around it join your hospital, as long as they border it. Annexes can border each other, so you can grow in any direction.
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
-- **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up. They all close by themselves and push monsters out of the doorway.
+- **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up, the other two also work with a pressure plate. They all close by themselves and push monsters out of the doorway.
 - **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
 - **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. A **Ticket Machine** and a **Number Display** make your patients wait properly. A blackboard, a vending machine, doorbells, a wheelchair and more are under *Items and recipes*.
 - **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
