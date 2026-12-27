@@ -57,7 +57,7 @@ public class Config {
     public boolean nightShiftEnabled = true;
     /**
      * If true, night shift patients only appear in spots without light from torches, lamps and other blocks, like normal
-     * monsters. Operators can change it in-game with /medbro admin nightshift respectlight on|off.
+     * monsters. They still walk through light to reach you. Operators can change it in-game with /medbro admin nightshift respectlight on|off.
      */
     public boolean nightShiftRespectsLight = false;
     /** Chance (0-100) that a night is a wachtdienst for one random player. 0 turns it off. */

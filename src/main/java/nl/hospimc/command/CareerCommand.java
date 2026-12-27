@@ -206,7 +206,7 @@ public final class CareerCommand {
 
     private static String respectLightText() {
         return Config.get().nightShiftRespectsLight
-                ? "🔦 Night shift patients respect light: they stay away from torches and lamps."
-                : "🌙 Night shift patients ignore light: torches and lamps don't stop them.";
+                ? "🔦 Night shift patients respect light: they only appear in the dark, but still walk through light to reach you."
+                : "🌙 Night shift patients ignore light: they appear next to torches and lamps too.";
     }
 }
