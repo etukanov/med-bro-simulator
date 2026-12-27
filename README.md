@@ -570,6 +570,18 @@ RIZIV Number. Extracting pays an **extraction bonus** in euros.
 | Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×3.2 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
 | Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×4.7 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
 
+| Triage | Career XP per patient | Career XP when the mini-boss is down |
+|---|---|---|
+| Groen | 2 | 25 |
+| Geel | 4 | 50 |
+| Oranje | 6 | 75 |
+| Rood | 8 | 100 |
+| Code Zwart | 10 | 150 |
+
+**Career XP on the spot.** Whoever treats a patient gets the XP (your hired helper's patients count as yours). The mini-boss pays every
+colleague who was in the zone in the last minute, whoever lands the last hit. Interns that a mini-boss calls in pay like patients,
+ambulance chasers +1. No study bonuses apply, and you keep this XP if you die on the way home.
+
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
 colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
 
