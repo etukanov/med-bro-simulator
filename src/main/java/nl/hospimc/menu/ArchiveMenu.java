@@ -1,7 +1,6 @@
 package nl.hospimc.menu;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,10 +14,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import nl.hospimc.block.ArchiveBlock;
 import nl.hospimc.item.ArchiveItem;
+import nl.hospimc.item.ItemOrder;
 import nl.hospimc.registry.ModBlocks;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -57,7 +56,8 @@ public class ArchiveMenu extends ButtonMenu {
                         line("Shift-click fills other drawers once this one is full.", ChatFormatting.GRAY),
                         line("Rumour has it the 1994 files are in the basement.", ChatFormatting.DARK_GRAY)), false));
         icons.setItem(6, icon(Items.HOPPER, Component.literal("🗂 Sort the archive").withStyle(ChatFormatting.GREEN),
-                List.of(line("Merges stacks and sorts every drawer.", ChatFormatting.GRAY),
+                List.of(line("Merges stacks and sorts every drawer by type:", ChatFormatting.GRAY),
+                        line("gear, medication, food, loot, materials, blocks.", ChatFormatting.GRAY),
                         line("The secretary sighs, but does it.", ChatFormatting.DARK_GRAY)), false));
         for (int i : new int[]{1, 2, 3, 5, 7}) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
     }
@@ -70,7 +70,7 @@ public class ArchiveMenu extends ButtonMenu {
             case 6 -> {
                 sort(archive.storage);
                 player.level().playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
-                player.sendOverlayMessage(Component.literal("🗂 Archive sorted. Alphabetically, finally.").withStyle(ChatFormatting.GREEN));
+                player.sendOverlayMessage(Component.literal("🗂 Archive sorted by type. The alphabet has been discharged.").withStyle(ChatFormatting.GREEN));
             }
             default -> {}
         }
@@ -123,7 +123,7 @@ public class ArchiveMenu extends ButtonMenu {
         c.setChanged();
     }
 
-    /** Merges equal stacks and sorts by item id, then by count. */
+    /** Merges equal stacks and sorts by type and rarity (see ItemOrder). */
     static void sort(Container c) {
         List<ItemStack> merged = new ArrayList<>();
         for (int i = 0; i < c.getContainerSize(); i++) {
@@ -140,8 +140,7 @@ public class ArchiveMenu extends ButtonMenu {
             }
             if (!rest.isEmpty()) merged.add(rest);
         }
-        merged.sort(Comparator.comparing((ItemStack s) -> BuiltInRegistries.ITEM.getKey(s.getItem()).toString())
-                .thenComparing(s -> s.getHoverName().getString()).thenComparing(s -> -s.getCount()));
+        merged.sort(ItemOrder.BY_TYPE);
         for (int i = 0; i < c.getContainerSize(); i++) c.setItem(i, i < merged.size() ? merged.get(i) : ItemStack.EMPTY);
         c.setChanged();
     }
