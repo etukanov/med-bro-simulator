@@ -116,7 +116,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up. They all close by themselves and push monsters out of the doorway.
 - **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
-- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. A **Ticket Machine** and a **Number Display** make your patients wait properly.
+- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. A **Ticket Machine** and a **Number Display** make your patients wait properly. A blackboard, a vending machine, doorbells, a wheelchair and more are under *Items and recipes*.
 - **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
@@ -184,6 +184,14 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 ## The world
 
+**Places to explore.** Three bigger buildings with something to beat, no call needed and never locked. The boss and the loot are there once per building.
+
+| Place | Where | What to do |
+|---|---|---|
+| **Studentenkot** (easy) | plains, forest, savanna | Ring one of the eight doorbells and one student comes down. Leave the dishes alone. The **Landlord** lives in the cellar: every hit he lands makes the next one harder. |
+| **Rusthuis Avondrood** (medium) | taiga, birch forest, meadow | Turn the drum on the stage and the hall locks for bingo night with the **Bingo Caller**. Squares that light up explode two seconds later, and five in a row wakes everybody. |
+| **Wachtzaal** | outer End, on its own island | The same hall over and over. Is something different from the first time? Turn around. All fine? Walk on. Five right in a row opens the door at counter 3. |
+
 - **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
 - **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
@@ -213,7 +221,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 * `/medbro border`: show your base's edge
 * `/call`, `/call home`, `/call abandon`: your current call, the free ride home after it, or give up
 * `/medbro top`: leaderboard
-* Operators: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first.
+* Operators: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first. `/medbro admin nightshift respectlight on|off` decides whether night shift patients stay away from light (off by default).
 
 ## Items and recipes
 
