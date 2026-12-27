@@ -32,7 +32,7 @@ public final class PvpRules {
     public static void init() {
         // Specialist set bonuses that work with any melee weapon.
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
-            if (blocked || taken <= 0 || BORON_HIT.get()) return;
+            if (blocked || taken <= 0 || BORON_HIT.get() || nl.hospimc.item.ClassKit.isSweepHit()) return;
             if (!(source.getEntity() instanceof ServerPlayer atk) || source.getDirectEntity() != atk) return;
             if (!source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) || !(victim.level() instanceof ServerLevel sl)) return;
             if (ArmorSets.surgeonSet(atk)) {
