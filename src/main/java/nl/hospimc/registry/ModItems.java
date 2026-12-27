@@ -470,7 +470,7 @@ public final class ModItems {
     }
     private static GearText OVERUREN_LINES() { return GearText.of("ASO, HAIO, ANIOS or higher", "Your shift ended four hours ago.", "Full Overuren set:", " +2 ♥ max health", " Weapon abilities recharge 25% faster"); }
     // Every class set reads the same: which set, its stats, its special, who may wear it and a joke.
-    private static GearText SURGEON_LINES() { return classSet("Chirurg", "Surgeon set", "+6 ♥ max health, Strength I, Haste II", "On hit: Bleeding I for 3s", "Often wrong, never in doubt."); }
+    private static GearText SURGEON_LINES() { return classSet("Chirurg", "Surgeon set", "+6 ♥ max health, Strength I, Haste II", "On hit: Bleeding I for 3s. Hitting a bleeding monster: +1.5 ♥", "Often wrong, never in doubt."); }
     private static GearText CONSULTANT_LINES() { return classSet("Internist", "Medicine consultant set", "+3 ♥ max health, Resistance I, 40% less knockback", "Stops Poison, Bleeding and Infection within 2s", "Rounds until two, then a differential of 37 items."); }
     private static GearText HUISARTS_LINES() { return classSet("Huisarts", "Huisarts set", "+8 ♥ max health, Resistance I, Strength I, Speed II, Jump Boost I", "No fall damage, +3 damage from behind", "Take a paracetamol and come back in two weeks."); }
     private static GearText ANESTHESIA_LINES() { return classSet("Anesthesist", "Anesthesia set", "+4 ♥ max health, Resistance I", "Stops Slowness and Weakness within 2s", "The crossword is part of the uniform."); }
