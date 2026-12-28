@@ -506,7 +506,7 @@ Spiders*, witches *Quack Doctors*, endermen *Sleepwalkers*, pillagers *Pharma
 Reps*, and so on. Zombies wear patient gowns, some skeletons too. Creepers, spiders and witches have new
 skins (a creeper in a gown, a spider with a red cross, a witch in a white nurse's outfit).
 
-**Rare variants (about 1 in 60):** a gold ★ name that shows while the monster is in view (never through walls), twice the health and 30% bigger (normal size where there is no room, like a low cave):
+**Rare variants (about 1 in 60):** a gold ★ name that shows from a distance, also through walls, twice the health and 30% bigger (normal size where there is no room, like a low cave):
 *Escaped Patient*, *Anatomy Lab Skeleton* (white coat and scrub cap), *Mass Casualty Event*, *Escaped Lab
 Specimen*, *Homeopath*, *Night-Shift Ghost*, *Big Pharma* and more. Killed by a player, they drop 1–2
 Patient Files, with a 15% chance of a Training Position and a 5% chance of a RIZIV Number. An Escaped
