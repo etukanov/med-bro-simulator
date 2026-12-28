@@ -98,6 +98,7 @@ LOOKUP = [
     ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
     ("Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."),
     ("Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, old weapons, trinkets, medication. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
+    ("Tired of mining?", "**Facturation** sells, per player per day:\n\n16 **iron**, €6 each\n8 **gold**, €20 each\n2 **diamonds**, €100 each\n\nSelling back pays far less. That's healthcare."),
     ("Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"),
 ]),
 ("RANKS", "All ranks", [
