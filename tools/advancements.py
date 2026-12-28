@@ -15,7 +15,8 @@ DUNGEONS = ["longziekten", "infectieziekten", "verzekeringsgeneeskunde", "geriat
 PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", "pesthuis", "bloedmobiel", "boomhut", "strandpost", "gipskamer", "thermen"]
 # RandomEvents.Kind
 EVENTS = ["accreditatie", "it_storing", "corpus_alienum", "farma_rep", "staking", "lost_minister"]
-ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag"]
+ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag",
+             "da_vinci_arm", "crash_cart", "fecal_transplant", "gamma_knife", "waiting_room_magazine"]
 
 # id, parent, icon, title, description, options:
 #   frame: task (default) / goal / challenge; hidden: a surprise, not shown until you have it; quiet: no chat message
