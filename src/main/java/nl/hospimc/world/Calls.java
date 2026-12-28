@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -1178,7 +1179,8 @@ public final class Calls {
 
     /** One patient of this call, as tough as its triage colour says. */
     private static Mob patient(ServerLevel level, Active a, ServerPlayer target, BlockPos pos) {
-        List<EntityType<? extends Mob>> pool = pool(a);
+        List<EntityType<? extends Mob>> pool = pool(a), fitting = pool.stream().filter(t -> hasHeadroom(level, pos, headroom(t))).toList();
+        if (!fitting.isEmpty()) pool = fitting;
         Mob mob = pool.get(level.getRandom().nextInt(pool.size())).create(level, EntitySpawnReason.EVENT);
         if (mob == null) return null;
         mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
@@ -1245,7 +1247,10 @@ public final class Calls {
      * A spawn spot near center at about the same height: on a solid floor or in water, with room above.
      * For structure calls (caves, Nether, underwater), where the surface is the wrong place.
      */
-    public static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) {
+    public static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) { return spotNear(level, center, min, max, 2); }
+
+    /** The same, for a mob that needs this many free blocks above the floor. */
+    static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max, int headroom) {
         RandomSource r = level.getRandom();
         for (int i = 0; i < 16; i++) {
             double ang = r.nextDouble() * Math.PI * 2;
@@ -1259,10 +1264,20 @@ public final class Calls {
                 boolean free = (at.isAir() || at.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && at.getCollisionShape(level, pos).isEmpty())
                         && (above.isAir() || above.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && above.getCollisionShape(level, pos.above()).isEmpty());
                 boolean floor = level.getBlockState(pos.below()).isSolidRender() || at.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
-                if (free && floor && at.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) == false) return pos;
+                if (free && floor && at.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) == false && hasHeadroom(level, pos, headroom)) return pos;
             }
         }
         return null;
+    }
+
+    /** How many blocks high a spot must be for this mob: 3 for a wither skeleton, which suffocates under a ceiling that a zombie fits under. */
+    static int headroom(EntityType<?> type) { return Mth.ceil(type.getHeight()); }
+
+    /** Whether nothing solid hangs lower than this many blocks above the floor. The first two are up to whoever picked the spot. */
+    private static boolean hasHeadroom(ServerLevel level, BlockPos pos, int headroom) {
+        for (int y = 2; y < headroom; y++)
+            if (!level.getBlockState(pos.above(y)).getCollisionShape(level, pos.above(y)).isEmpty()) return false;
+        return true;
     }
 
     private static void scale(Mob mob, Holder<Attribute> attr, double factor) {
@@ -1282,10 +1297,13 @@ public final class Calls {
 
     private static void spawnBoss(ServerLevel level, Active a, ServerPlayer near) {
         Boss spec = a.bossSpec();
-        BlockPos pos = a.site == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : a.site.inside(near.blockPosition(), 5, 10);
+        int headroom = headroom(spec.type.get());
+        BlockPos pos = a.site == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : a.site.inside(near.blockPosition(), 5, 10, headroom);
+        if (pos == null && a.site == null) pos = spotNear(level, near.blockPosition(), 2, 12, headroom);   // the player is underground
         BlockPos seat = a.site == null ? null : a.site.bossSpot();
         if (seat != null) pos = seat;
         if (pos == null) pos = near.blockPosition();
+        if (a.site == null && !hasHeadroom(level, pos, headroom)) pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos);   // no room at all down there: he waits upstairs
         if (a.chimney != null) {   // that's where he has been all along
             pos = a.zone;
             a.chimney.burst();

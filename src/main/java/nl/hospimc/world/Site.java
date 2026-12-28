@@ -199,10 +199,13 @@ abstract class Site extends Building {
     BlockPos patientSpot(ServerPlayer target, RandomSource r) { return inside(target.blockPosition(), 8, 16); }
 
     /** A free spot around center that is in the building, and dry. */
-    BlockPos inside(BlockPos center, int min, int max) {
+    BlockPos inside(BlockPos center, int min, int max) { return inside(center, min, max, 2); }
+
+    /** The same, for a mob that needs this many free blocks above the floor. */
+    BlockPos inside(BlockPos center, int min, int max, int headroom) {
         BoundingBox in = closed();
         for (int i = 0; i < 6; i++) {
-            BlockPos p = Calls.spotNear(level, center, min, max);
+            BlockPos p = Calls.spotNear(level, center, min, max, headroom);
             if (p != null && in.isInside(p) && !level.getFluidState(p).is(FluidTags.WATER)) return p;
         }
         return null;
