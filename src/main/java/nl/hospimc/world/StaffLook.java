@@ -45,6 +45,7 @@ public final class StaffLook {
             held = new ItemStack(ModItems.PAGER);   // the DECT
         } else return;
         v.setAttached(LOOK, look);
+        StaffNoise.apply(v);
         v.setItemSlot(EquipmentSlot.MAINHAND, held);
         // NPCs from before they had a look wore (invisible) armor
         v.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
