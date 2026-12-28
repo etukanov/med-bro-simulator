@@ -155,11 +155,11 @@ A raider who kills the owner inside the base knocks a room down a level.
 For days without fighting. Nobody comes until somebody opens the doors, and if you never do, you miss nothing: no rank, room or hospital tier needs it.
 
 1. **Open the doors** at your Reception Desk (**U**, Spreekuur tab). You need rank Stagiair, a working Waiting Room and daylight. Patients let themselves in and sit down.
-2. **Right-click a patient.** Ask questions, listen with a Stethoscope, or send them to your Lab, Radiology or PAAZ. Everything costs patience, and they have 5.
+2. **Right-click a patient.** Ask questions, listen with a Stethoscope, or send them to your Lab, Radiology or PAAZ. Everything costs patience, the hearts under their name. They have 5, and slowly lose some while they wait.
 3. **Pick a diagnosis.** You get one try, and need the treatment with you. Right pays €10 (simple), €20 (one test) or €40 (rare), plus Career XP and your ereloonsupplement. Wrong gets you a one-star review, and one in four wants to fight about it.
 
 - **How many:** 3 patients a day in a Praktijk, up to 7 in a UZ. Only cases that your rooms can solve.
-- **Emergency Department:** urgent patients lie down on a bed within 8 blocks of its room block (2 at level I, 4 at level III). They lose patience while they wait, so see them first.
+- **Emergency Department:** urgent patients lie down on a bed within 8 blocks of its room block (2 at level I, 4 at level III). They lose patience four times as fast, so see them first.
 - **Ward:** some rare patients stay the night. Do your round the next day: read how they feel, give them what they need, and get €30 and 20 XP. No round? They go home by themselves.
 - **Done for today?** Press **Close the doors**, any time. The owner can switch the whole thing off in Settings.
 - **Your friends as patients:** put your own files in `config/hospimc_patients/` on the server. The example in that folder shows how, and `/reload` lets them in.

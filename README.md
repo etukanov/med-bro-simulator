@@ -1029,8 +1029,9 @@ Room and daylight. It ends at dusk, when a Rampenplan starts, when everyone is s
 treated can come back the same day). Patients walk in from outside and open the doors of the hospital they visit themselves:
 entrance, SPOED, Hospital and normal doors. Nobody else gets that favour. Can't get in for 30 seconds? They take the lift.
 
-**A patient has 5 patience.** Right-click them for their file. Each of the three questions costs 1, listening with a Stethoscope 1, a test in
-the Lab, Radiology Dept. or PAAZ 2 (1 if that room is level II; at level III it also crosses out a wrong diagnosis). At zero they leave.
+**A patient has 5 patience**, the hearts under their name. Right-click them for their file. Each of the three questions costs 1, listening with a Stethoscope 1, a test in
+the Lab, Radiology Dept. or PAAZ 2 (1 if that room is level II; at level III it also crosses out a wrong diagnosis). Waiting on a
+seat costs 1 every 3 minutes, but only while a colleague is in the hospital. At zero they leave.
 Then pick one of the diagnoses: one try, and you need its treatment with you (advice is free, an operation needs a working
 Operating Room). The first colleague to treat a patient gets the money.
 
@@ -1045,7 +1046,7 @@ The ereloonsupplement comes on top, and the €100 trade-in limit doesn't count 
 never in Peaceful). A Praktijk gets 3 patients per in-game day, then 4, 5, 6 and 7 for a UZ. Only cases that your working rooms can solve come in.
 
 **Emergency Department:** about half of the patients who need a test are urgent. They lie down on a free bed within 8 blocks of its room block
-(2, 3 or 4 patients at level I, II, III) and lose 1 patience every 45 seconds. Right-click them or the bed. No bed free? Then they wait like everybody else.
+(2, 3 or 4 patients at level I, II, III) and lose 1 patience every 45 seconds. Right-click them or the bed. No bed free? Then they wait on a seat like everybody else.
 
 **Ward:** half of the rare patients stay the night after the right treatment, if a bed near the Nurses' Station is free. You get your normal
 pay at once. The next in-game day you can do a round: read what they say and give them a Baxter, a Dafalgan, a coffee or five minutes of your time.
