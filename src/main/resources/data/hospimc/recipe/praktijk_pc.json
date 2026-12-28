@@ -9,10 +9,10 @@
     "hospimc:training_position",
     "hospimc:patient_file",
     "hospimc:patient_file",
-    "minecraft:book",
+    "hospimc:circuit_board",
     "hospimc:coffee"
   ],
   "result": {
-    "id": "hospimc:waiting_room_magazine"
+    "id": "hospimc:praktijk_pc"
   }
 }
