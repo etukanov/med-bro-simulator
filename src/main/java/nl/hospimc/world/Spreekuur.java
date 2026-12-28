@@ -391,7 +391,7 @@ public final class Spreekuur {
     }
 
     /** Somewhere outside, with a way in. anywhere: give up on the way in, they'll take the lift. */
-    private static BlockPos findSpawn(ServerLevel level, BlockPos desk, PatientEntity e, BlockPos goal, boolean anywhere) {
+    static BlockPos findSpawn(ServerLevel level, BlockPos desk, PatientEntity e, BlockPos goal, boolean anywhere) {
         BlockPos fallback = null;
         for (int i = 0; i < SPAWN_TRIES; i++) {
             double angle = level.getRandom().nextDouble() * Math.PI * 2, far = SPAWN_MIN + level.getRandom().nextDouble() * (SPAWN_MAX - SPAWN_MIN);

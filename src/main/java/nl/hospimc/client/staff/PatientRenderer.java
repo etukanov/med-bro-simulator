@@ -9,7 +9,7 @@ import nl.hospimc.HospiMC;
 import nl.hospimc.helper.PatientEntity;
 import nl.hospimc.world.Spreekuur;
 
-/** Draws the patients of the Spreekuur: the staff's model in their own clothes (tools/staff_looks.py). */
+/** Draws the patients of the Spreekuur and the people of the surprise events: the staff's model in their own clothes (tools/staff_looks.py). */
 public class PatientRenderer extends HumanoidMobRenderer<PatientEntity, StaffRenderState, StaffModel> {
     public PatientRenderer(EntityRendererProvider.Context context) {
         super(context, new StaffModel(context.bakeLayer(StaffModel.LAYER)), 0.5f);

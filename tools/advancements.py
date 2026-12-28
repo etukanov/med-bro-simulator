@@ -13,6 +13,8 @@ BOSSES = ["hypochondriac", "drunk_student", "chief_resident", "angry_mother", "g
 DUNGEONS = ["longziekten", "infectieziekten", "verzekeringsgeneeskunde", "geriatrie", "studentengeneeskunde"]
 # the small structures of tools/small_structures.py
 PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", "pesthuis", "bloedmobiel", "boomhut", "strandpost", "gipskamer", "thermen"]
+# RandomEvents.Kind
+EVENTS = ["accreditatie", "it_storing", "corpus_alienum", "farma_rep", "staking", "lost_minister"]
 ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag"]
 
 # id, parent, icon, title, description, options:
@@ -66,6 +68,7 @@ A = [
  ("spreekuur", "hired", "stethoscope", "The Doctor Will See You Now", "Find out what a patient of the Spreekuur really has", {}),
  ("ward_round", "spreekuur", "nurses_station", "And How Are We Today?", "Do your round on the Ward and send somebody home happy", {}),
  ("rampenplan", "hired", "minecraft:goat_horn", "Please Take a Number", "Defend your hospital in a Rampenplan and get your budget signed", dict(frame="goal")),
+ ("surprise_events", "hired", "minecraft:clock", "Never a Dull Day", "Bring all six kinds of surprise events to a good end", dict(frame="challenge", parts=EVENTS)),
  ("wachtdienst", "hired", "pager", "Sleep Is for the Patients", "Survive a wachtdienst", dict(frame="goal")),
 
  # ── calls ──

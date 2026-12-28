@@ -584,11 +584,49 @@ def patient_gymbro():
     s.save('patient_gymbro')
 
 
+def inspector():
+    """Grey suit, green tie, a lanyard, and the face of somebody who has found dust."""
+    s = Skin(70)
+    s.person('e6c0a4', 'cfa184', '6a6460', '4a5a6a')
+    s.art('head', 'front', 2, 6, ['dddd'], {'d': 'b8886e'})
+    s.clothes('5c636e', '444a54', '444a54', '1c1a18')
+    s.art('body', 'front', 2, 0, ['wwww', '.gw.', '.gg.', '.gg.', '.g..'], {'w': 'f0f2f4', 'g': '2f7a50'})
+    s.hair('8a8480', 2, 5, 6); s.spectacles('20242a'); s.badge('2f7a50')
+    s.save('inspector')
+
+
+def farma_rep():
+    """A suit that is a bit too blue, a smile that is a bit too white, and a pink tie from the brand."""
+    s = Skin(71)
+    s.person('dfa680', 'c68c66', '2a1a10', '2f7fd0')
+    s.art('head', 'front', 2, 6, ['wwww'], {'w': 'ffffff'})
+    s.clothes('2450b4', '183a88', '183a88', '7a4a20')
+    s.art('body', 'front', 2, 0, ['wwww', '.pw.', '.pp.', '.pp.', '.pp.', '.p..'], {'w': 'ffffff', 'p': 'f050a0'})
+    s.hair('2a1a10', 2, 5, 7); s.badge('f050a0')
+    s.save('farma_rep')
+
+
+def minister():
+    """Black suit, a sash in the national colours, a grey head of hair with a leaf in it. Made up: not a real minister."""
+    s = Skin(72)
+    s.person('ecc4aa', 'd4a68a', 'a8a49e', '5a6a4a')
+    s.rect('head', 'front', 1, 6, 1, 1, 'd48a7a', 2); s.rect('head', 'front', 6, 6, 1, 1, 'd48a7a', 2)
+    s.clothes('24262e', '16181e', '1c1e26', '5a4028')
+    sash = ['kyr.....', '.kyr....', '..kyr...', '...kyr..', '....kyr.', '.....kyr', '......ky']
+    s.art('body', 'front', 0, 1, sash, {'k': '0a0a0a', 'y': 'f4d020', 'r': 'd8202c'}); s.art('body', 'back', 0, 1, [r[::-1] for r in sash], {'k': '0a0a0a', 'y': 'f4d020', 'r': 'd8202c'})
+    s.art('body', 'front', 3, 0, ['ww'], {'w': 'f0f2f4'})
+    s.hair('c4c0ba', 2, 5, 7); s.art('hair', 'front', 5, 1, ['gg', '.g'], {'g': '4f9a3a'})
+    for l in ('r_leg', 'l_leg'): s.fill(l, '6a4a2c', SIDES, 9, 2)   # mud
+    s.save('minister')
+
+
+VISITORS = ('inspector', 'farma_rep', 'minister')   # the surprise events (world/RandomEvents)
 PATIENTS = ('patient_senior', 'patient_student', 'patient_tourist', 'patient_office', 'patient_farmer', 'patient_gymbro')   # Spreekuur.LOOKS
 
 
 if __name__ == '__main__':
     for look in PATIENTS: globals()[look](); portrait(look)
+    for look in VISITORS: globals()[look]()
     bewakingsagent(); portrait('bewakingsagent'); flashlight()
     co_assistent(); verpleegkundige(); ambulancier(); stagiair()
     spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker(); boekhouder(); stamp()
