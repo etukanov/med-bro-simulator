@@ -69,6 +69,8 @@ public class HospiMC implements ModInitializer {
         nl.hospimc.world.Rampenplan.init();
         nl.hospimc.world.Spreekuur.init();
         nl.hospimc.world.RandomEvents.init();
+        nl.hospimc.world.Ward.init();
+        nl.hospimc.world.Beds.init();
         nl.hospimc.world.Ambulance.clear(); // loads the class so its attachment registers at startup
         nl.hospimc.world.MugRide.init();
         nl.hospimc.world.SiteLock.init();
@@ -105,6 +107,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Rampenplan.setServer(server);
             nl.hospimc.world.Spreekuur.setServer(server);
             nl.hospimc.world.RandomEvents.setServer(server);
+            nl.hospimc.world.Ward.setServer(server);
             nl.hospimc.world.Pandemic.setServer(server);
             Claims.validate(server.overworld());
             // Chunks that load before this point don't know the hospitals yet.
@@ -137,6 +140,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Rampenplan.clear();
             nl.hospimc.world.Spreekuur.clear();
             nl.hospimc.world.RandomEvents.clear();
+            nl.hospimc.world.Ward.clear();
             nl.hospimc.map.MapSync.clear();
             nl.hospimc.hud.HudSync.clear();
             nl.hospimc.world.Ambulance.clear();
@@ -148,6 +152,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Rampenplan.setServer(null);
             nl.hospimc.world.Spreekuur.setServer(null);
             nl.hospimc.world.RandomEvents.setServer(null);
+            nl.hospimc.world.Ward.setServer(null);
             Claims.setServer(null);
             nl.hospimc.world.HospitalSettings.setServer(null);
             nl.hospimc.world.Kas.setServer(null);
@@ -178,6 +183,7 @@ public class HospiMC implements ModInitializer {
             nl.hospimc.world.Rampenplan.tick(server);
             nl.hospimc.world.Spreekuur.tick(server);
             nl.hospimc.world.RandomEvents.tick(server);
+            nl.hospimc.world.Ward.tick(server);
             nl.hospimc.world.Calls.tickHome(server);
             nl.hospimc.map.MapSync.tick(server);
             nl.hospimc.hud.HudSync.tick(server);

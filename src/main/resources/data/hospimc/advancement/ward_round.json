@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:spreekuur",
+  "display": {
+    "icon": {
+      "id": "hospimc:nurses_station"
+    },
+    "title": "And How Are We Today?",
+    "description": "Do your round on the Ward and send somebody home happy"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

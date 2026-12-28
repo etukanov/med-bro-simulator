@@ -90,7 +90,10 @@ public class PatientEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8f));
+        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8f) {
+            @Override public boolean canUse() { return !isSleeping() && super.canUse(); }
+            @Override public boolean canContinueToUse() { return !isSleeping() && super.canContinueToUse(); }
+        });
     }
 
     public void admit(UUID hospital, UUID visit, String look, String name) {
@@ -112,6 +115,7 @@ public class PatientEntity extends PathfinderMob {
     /** Walk to this spot. {@link #arrived} says when they're there. */
     public void walkTo(BlockPos to) {
         if (isPassenger()) stopRiding();
+        if (isSleeping()) stopSleeping();
         goal = to;
         walked = stuck = 0;
         step();
@@ -146,7 +150,7 @@ public class PatientEntity extends PathfinderMob {
             discard();
             return;
         }
-        if (goal == null || isPassenger() || arrived()) return;
+        if (goal == null || isPassenger() || isSleeping() || arrived()) return;
         if (++walked % 20 == 0) {
             stuck = position().distanceTo(before) < 1 ? stuck + 20 : 0;
             before = position();
@@ -170,8 +174,12 @@ public class PatientEntity extends PathfinderMob {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer p && hand == InteractionHand.MAIN_HAND && !isLeaving()) Spreekuur.openFile(p, hospital, visit);
+        if (player instanceof ServerPlayer p && hand == InteractionHand.MAIN_HAND) openFile(p);
         return InteractionResult.SUCCESS;
+    }
+
+    public void openFile(ServerPlayer p) {
+        if (!isLeaving()) Spreekuur.openFile(p, hospital, visit);
     }
 
     @Override

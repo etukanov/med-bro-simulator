@@ -33,6 +33,7 @@ import nl.hospimc.block.BenchSeat;
 import nl.hospimc.block.RoomBlock;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.helper.AngryPatient;
 import nl.hospimc.helper.PatientEntity;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.ui.Dossier;
@@ -66,6 +67,10 @@ public final class Spreekuur {
     public static final EntityType<PatientEntity> PATIENT = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
             EntityType.Builder.<PatientEntity>of(PatientEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
 
+    private static final ResourceKey<EntityType<?>> ANGRY_KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("angry_patient"));
+    public static final EntityType<AngryPatient> ANGRY = Registry.register(BuiltInRegistries.ENTITY_TYPE, ANGRY_KEY,
+            EntityType.Builder.<AngryPatient>of(AngryPatient::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(ANGRY_KEY));
+
     /** Hospital → the day (shifted up by {@link #MASK_BITS}) and one bit for every patient of that day who is done. */
     private static final Codec<Map<UUID, Long>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG);
     private static final AttachmentType<Map<UUID, Long>> DONE = AttachmentRegistry.create(HospiMC.id("spreekuur_done"), b -> b.persistent(CODEC).initializer(Map::of));
@@ -80,8 +85,11 @@ public final class Spreekuur {
     /** How many percent of the patients is simple, and how many needs one test, by hospital tier. The rest is rare. */
     private static final int[] SIMPLE = {100, 60, 45, 35, 28}, ONE_TEST = {0, 40, 40, 40, 43};
 
+    /** In percent: patients who are too ill for the waiting room, wrong diagnoses that end in a fight, and rare patients who stay on the Ward. */
+    private static final int URGENT = 50, ANGRY_CHANCE = 25, STAYS = 50;
+
     /** Ticks. */
-    private static final int STEP = 5, BETWEEN = 800, RETRY = 40, NOBODY_HOME = 1200, TEST_TICKS = 60;
+    private static final int STEP = 5, BETWEEN = 800, RETRY = 40, NOBODY_HOME = 1200, TEST_TICKS = 60, URGENT_TICKS = 900;
     /** From how far you can talk to a patient, and how far from the desk they show up. */
     private static final int REACH = 10, SPAWN_MIN = 10, SPAWN_MAX = 24, SPAWN_DY = 8;
     /** Tries to find a place outside from where they can walk in, before any place outside will do. */
@@ -112,17 +120,21 @@ public final class Spreekuur {
         private boolean listened;
         private int patience = PATIENCE;
         private PatientEntity entity;
-        private BlockPos seat, stand;
+        /** Goes to a bed in the Emergency Department if one is free, and loses patience there. */
+        private final boolean urgent;
+        private int lying;
+        private BlockPos seat, bed, stand;
         /** The room they are being examined in now, and for how much longer once they're there. */
         private Room testing;
         private int testLeft;
 
-        private Visit(int index, Case problem, Cause cause, String name, String look, Random random) {
+        private Visit(int index, Case problem, Cause cause, String name, String look, boolean urgent, Random random) {
             this.index = index;
             this.problem = problem;
             this.cause = cause;
             this.name = name;
             this.look = look;
+            this.urgent = urgent;
             List<Cause> c = new ArrayList<>(problem.causes());
             Collections.shuffle(c, random);
             choices = List.copyOf(c);
@@ -137,6 +149,9 @@ public final class Spreekuur {
         public boolean tested(Room room) { return tested.contains(room); }
 
         public Room testing() { return testing; }
+
+        /** In a bed in the Emergency Department, or on the way to one. */
+        public boolean inSpoed() { return bed != null; }
 
         public boolean ruledOut(Cause c) { return ruledOut.contains(c); }
 
@@ -161,6 +176,7 @@ public final class Spreekuur {
 
     public static void init() {
         FabricDefaultAttributeRegistry.register(PATIENT, PatientEntity.attributes());
+        FabricDefaultAttributeRegistry.register(ANGRY, AngryPatient.attributes());
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, resources, ok) -> PatientCases.load(s));
     }
 
@@ -277,9 +293,9 @@ public final class Spreekuur {
         return server.getPlayerList().getPlayers().stream().filter(p -> Claims.isMember(p, hospital) && hospital.equals(Claims.ownerAt(p.level(), p.blockPosition()))).toList();
     }
 
-    /** For the entrance doors: is a patient of this hospital in this area? */
+    /** For the entrance doors: is a patient of this hospital walking in this area? */
     public static boolean patientIn(Level level, UUID hospital, AABB area) {
-        return hospital != null && !level.getEntitiesOfClass(PatientEntity.class, area, e -> hospital.equals(e.hospital())).isEmpty();
+        return hospital != null && !level.getEntitiesOfClass(PatientEntity.class, area, e -> hospital.equals(e.hospital()) && !e.isPassenger() && !e.isSleeping()).isEmpty();
     }
 
     // ── who comes today ──
@@ -298,7 +314,8 @@ public final class Spreekuur {
             List<Cause> fits = c.causes().stream().filter(x -> x.kind() == want && solvable(hospital, x)).toList();
             if (fits.isEmpty()) continue;
             int who = random.nextInt(LOOKS.length);
-            return new Visit(index, c, fits.get(random.nextInt(fits.size())), NAMES[who][random.nextInt(NAMES[who].length)], LOOKS[who], random);
+            return new Visit(index, c, fits.get(random.nextInt(fits.size())), NAMES[who][random.nextInt(NAMES[who].length)], LOOKS[who],
+                    want != Kind.SIMPLE && Rooms.working(hospital, Room.EMERGENCY) > 0 && random.nextInt(100) < URGENT, random);
         }
         return null;
     }
@@ -341,7 +358,7 @@ public final class Spreekuur {
         }
     }
 
-    /** The next patient walks in, if there is a seat. */
+    /** The next patient walks in, if there is a seat or a bed. */
     private static boolean arrive(UUID hospital, ServerLevel level, BlockPos desk, Session s, int done) {
         int index = 0;
         while (index < perDay(hospital) && ((done >> index & 1) != 0 || s.visits.containsKey(index) && s.visits.get(index).here())) index++;
@@ -350,11 +367,11 @@ public final class Spreekuur {
         if (v == null) v = create(hospital, s.day, index);
         if (v == null) return false;
         PatientEntity e = PATIENT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
-        if (e == null || !findSeat(hospital, level, s, v, null)) return false;
+        if (e == null || !findPlace(hospital, level, s, v)) return false;
         BlockPos from = findSpawn(level, desk, e, v.stand, s.failed >= SPAWN_PATIENCE);
         if (from == null) {
             s.failed++;
-            v.seat = v.stand = null;
+            v.seat = v.bed = v.stand = null;
             return false;
         }
         s.failed = 0;
@@ -365,7 +382,7 @@ public final class Spreekuur {
         v.entity = e;
         v.testing = null;
         e.walkTo(v.stand);
-        for (ServerPlayer p : inside(hospital)) p.sendOverlayMessage(Component.literal("🤒 " + v.name + " is on the way in.").withStyle(ChatFormatting.YELLOW));
+        for (ServerPlayer p : inside(hospital)) p.sendOverlayMessage(Component.literal("🤒 " + v.name + (v.bed != null ? " is on the way to the Spoed. Hurry." : " is on the way in.")).withStyle(ChatFormatting.YELLOW));
         Dossier.refreshSpreekuur(server, hospital);
         return true;
     }
@@ -388,10 +405,25 @@ public final class Spreekuur {
         return !anywhere ? null : fallback != null ? fallback : goal;
     }
 
-    /** Picks a free seat near the Waiting Room's block. from: where they are now, or null if they still have to come in. */
-    private static boolean findSeat(UUID hospital, ServerLevel level, Session s, Visit v, BlockPos from) {
+    /** The beds of the Emergency Department that patients are in or walk to. */
+    static Set<BlockPos> bedsInUse(UUID hospital) {
+        Set<BlockPos> out = new HashSet<>();
+        for (Visit v : present(hospital)) if (v.bed != null) out.add(v.bed);
+        return out;
+    }
+
+    /** A bed in the Emergency Department for who can't wait, or else a seat in the Waiting Room. */
+    private static boolean findPlace(UUID hospital, ServerLevel level, Session s, Visit v) {
+        v.seat = v.bed = v.stand = null;
+        if (v.urgent && bedsInUse(hospital).size() < Beds.max(hospital, Room.EMERGENCY)) v.bed = Beds.find(level, hospital, Room.EMERGENCY);
+        if (v.bed == null) return findSeat(hospital, level, s, v);
+        v.stand = Beds.besides(level, v.bed);
+        return true;
+    }
+
+    /** Picks a free seat near the Waiting Room's block. */
+    private static boolean findSeat(UUID hospital, ServerLevel level, Session s, Visit v) {
         BlockPos room = Rooms.blockOf(hospital, Room.WAITING_ROOM, level);
-        v.seat = v.stand = null;
         if (room == null) return false;
         Set<BlockPos> reserved = new HashSet<>();
         for (Visit o : s.visits.values()) if (o != v && o.here() && o.seat != null) reserved.add(o.seat);
@@ -418,7 +450,7 @@ public final class Spreekuur {
         return before;
     }
 
-    /** Looks after somebody who is in the hospital: sitting down, and going to another room and back. */
+    /** Looks after somebody who is in the hospital: sitting or lying down, and going to another room and back. */
     private static void care(UUID hospital, ServerLevel level, Session s, Visit v) {
         PatientEntity e = v.entity;
         if (v.testing != null) {
@@ -432,18 +464,23 @@ public final class Spreekuur {
             return;
         }
         if (e.isPassenger()) return;
-        if (v.seat == null || standBefore(level, v.seat) == null) {
+        if (e.isSleeping()) {
+            if ((v.lying += STEP) % URGENT_TICKS == 0) spend(hospital, v, 1);
+        } else if (v.bed != null) {
+            if (!Beds.usable(level, v.bed)) sitAgain(hospital, level, s, v);
+            else if (e.arrived()) Beds.lie(e, v.bed);
+        } else if (v.seat == null || standBefore(level, v.seat) == null) {
             if (server.getTickCount() % 40 == 0) sitAgain(hospital, level, s, v);
         } else if (e.arrived() && !BenchSeat.sit(e, v.seat, BenchSeat.front(level.getBlockState(v.seat)))) sitAgain(hospital, level, s, v);
     }
 
     private static void sitAgain(UUID hospital, ServerLevel level, Session s, Visit v) {
-        if (findSeat(hospital, level, s, v, v.entity.blockPosition())) v.entity.walkTo(v.stand);
+        if (findPlace(hospital, level, s, v)) v.entity.walkTo(v.stand);
     }
 
     private static void goHome(Visit v) {
         if (v.here()) v.entity.leave(exit(v.entity));
-        v.seat = v.stand = null;
+        v.seat = v.bed = v.stand = null;
         v.testing = null;
     }
 
@@ -472,15 +509,21 @@ public final class Spreekuur {
 
     /** Right-clicked a patient. */
     public static void openFile(ServerPlayer p, UUID hospital, UUID id) {
-        String why = fileBlocker(p, hospital, id);
+        String why = Ward.stay(hospital, id) != null ? Ward.fileBlocker(p, hospital, id) : fileBlocker(p, hospital, id);
         if (why != null) p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
         else Dossier.openPatient(p, hospital, id);
     }
 
+    /** Why this player can't treat anybody in this hospital, or null. */
+    static String doctorBlocker(ServerPlayer p, UUID hospital) {
+        if (!Claims.isMember(p, hospital)) return "That's not your patient. You don't work here.";
+        return Career.rank(p).tier < RANK_TIER ? "You must be at least a Stagiair to see patients." : null;
+    }
+
     /** Why this player can't treat that patient now, or null. */
     public static String fileBlocker(ServerPlayer p, UUID hospital, UUID id) {
-        if (!Claims.isMember(p, hospital)) return "That's not your patient. You don't work here.";
-        if (Career.rank(p).tier < RANK_TIER) return "You must be at least a Stagiair to see patients.";
+        String why = doctorBlocker(p, hospital);
+        if (why != null) return why;
         Visit v = visit(hospital, id);
         if (v == null) return "That patient has left.";
         return v.entity.level() != p.level() || v.entity.distanceToSqr(p) > REACH * REACH ? "Go to your patient first." : null;
@@ -527,7 +570,7 @@ public final class Spreekuur {
         if (v.patience > cost) {
             v.testing = room;
             v.testLeft = TEST_TICKS;
-            v.seat = null;
+            v.seat = v.bed = null;
             v.entity.walkTo(stand);
         }
         spend(hospital, v, cost);
@@ -593,6 +636,8 @@ public final class Spreekuur {
             p.level().playSound(null, v.entity.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 1f, 1f);
             p.sendSystemMessage(Component.literal("✖ It wasn't " + c.diagnosis() + ". It was: " + v.cause.diagnosis() + ".").withStyle(ChatFormatting.RED));
             tell(hospital, Component.literal("⭐ " + v.name + ": \"" + line + "\"").withStyle(ChatFormatting.GOLD));
+            if (p.getRandom().nextInt(100) < ANGRY_CHANCE && AngryPatient.replace(v.entity, p, v.name, Hospital.tier(hospital).ordinal()))
+                tell(hospital, Component.literal("💢 " + v.name + " wants to speak to the manager. That's you.").withStyle(ChatFormatting.RED));
             goHome(v);
         }
         Dossier.refreshSpreekuur(server, hospital);
@@ -606,6 +651,13 @@ public final class Spreekuur {
         p.level().playSound(null, v.entity.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1f);
         p.sendSystemMessage(Component.literal("✔ " + v.cause.diagnosis() + ", well spotted. +" + Wallet.format(kind.euros) + Wallet.supplementText(extra) + ", +" + kind.xp + " XP.").withStyle(ChatFormatting.GREEN));
         tell(hospital, Component.literal("⭐⭐⭐⭐⭐ " + v.name + ": \"" + GOOD[p.getRandom().nextInt(GOOD.length)] + "\"").withStyle(ChatFormatting.GOLD));
+        Advancements.grant(p, "spreekuur");
+        if (kind == Kind.RARE && p.getRandom().nextInt(100) < STAYS && Ward.admit(hospital, v, v.entity)) {
+            v.entity = null;   // the Ward looks after them now
+            v.seat = v.bed = v.stand = null;
+            tell(hospital, Component.literal("🛏 " + v.name + " stays the night on the Ward. Do your round tomorrow, if you like.").withStyle(ChatFormatting.AQUA));
+            return;
+        }
         BlockPos table = v.cause.operation() ? Rooms.blockOf(hospital, Room.OPERATING_ROOM, p.level()) : null;
         BlockPos stand = table == null ? null : Doctors.standNear(p.level(), table);
         if (stand == null) goHome(v);

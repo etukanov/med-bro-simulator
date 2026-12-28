@@ -57,6 +57,7 @@ STEPS = [
 ("GROW", "Grow it", [
     ("9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."),
     ("9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[TIERS|Next tiers]]"),
+    ("9. No fighting?", "Tired of blood? Open the doors for the **Spreekuur**: patients walk in, you find out what they have.\n\nEuros and XP, and it's completely optional.\n[[SPREEKUUR|How it works]]"),
 ]),
 ("BIG", "The big calls", [
     ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
@@ -129,7 +130,13 @@ LOOKUP = [
 ("ROOMS", "Rooms", [
     ("Rooms: start", "**Pharmacy**: free bandages, a shop for coffee and medication\n**Waiting Room**: bigger base\n\nLevel **II** brings a colleague or a better effect, **III** the best one."),
     ("Rooms: Kliniek", "**Facturation**: euros\n**Emergency**: better calls\n**Lab**: more study XP\n**Lecture Hall**: enchanting\n**Cafeteria**: free coffee\n**PAAZ**: cures burnout"),
-    ("Rooms: bigger", "From Regionaal:\n**ICU**: respawn buffs\n**Operating Room**: healing\n**Radiology**: intruders glow\n**Pathology**: saves call loot\n\nFrom Netwerk:\n**Helipad**: daily crate"),
+    ("Rooms: bigger", "**ICU**: respawn buffs\n**Operating Room**: healing\n**Radiology**: intruders glow\n**Pathology**: saves call loot\n**Ward**: for the Spreekuur\n\nFrom Netwerk:\n**Helipad**: daily crate"),
+]),
+("SPREEKUUR", "The Spreekuur", [
+    ("Spreekuur", "Real patients, no violence. **Optional**: nobody comes until you open the doors.\n\nAt the desk: **U**, Spreekuur, **Open the doors**.\n\nFrom Stagiair, by day, with a Waiting Room."),
+    ("What is it?", "**Right-click** a patient. Ask, listen, or send them for tests. It all costs **patience** (5).\n\nThen pick a diagnosis. One try, and you need the treatment with you."),
+    ("Pay", "**Simple**: €10\n**One test**: €20\n**Rare**: €40\n\nWrong? A bad review. Or a fight.\n\nIn bed at **Emergency**? Urgent, see them first."),
+    ("The Ward", "From Regionaal, for the Spreekuur only. Some rare patients stay the night.\n\nNext day: do your **round**. Give them what they need: **€30** and 20 XP.\n\nNo time? They go home."),
 ]),
 ("TIERS", "Hospital tiers", [
     ("Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."),

@@ -1037,6 +1037,43 @@ A server restart ends an event without a result. Operators: `/medbro admin event
 `/medbro admin event accreditatie|it_storing|corpus_alienum|farma_rep|staking|lost_minister` starts one at your own hospital, `stop` ends it,
 `on|off` and `days <n>` change the settings. Config: `randomEventsEnabled` (true) and `randomEventDays` (4, the average gap; the real one is up to a quarter shorter or longer).
 
+### Spreekuur (seeing patients)
+
+Completely **optional**. Nobody comes until a colleague opens the doors, and nothing else in the mod needs it: no rank, item, room or
+hospital tier. Only players inside the hospital get its messages. The owner can switch it off in the hospital settings, the server
+with `spreekuurEnabled`.
+
+**Opening:** at the Reception Desk, hospital menu (U), **🤒 Spreekuur** tab, **Open the doors**. You need rank Stagiair, a working Waiting
+Room and daylight. It ends at dusk, when a Rampenplan starts, when everyone is seen, or when you press **Close the doors** (whoever wasn't
+treated can come back the same day). Patients walk in from outside and open the doors of the hospital they visit themselves:
+entrance, SPOED, Hospital and normal doors. Nobody else gets that favour. Can't get in for 30 seconds? They take the lift.
+
+**A patient has 5 patience.** Right-click them for their file. Each of the three questions costs 1, listening with a Stethoscope 1, a test in
+the Lab, Radiology Dept. or PAAZ 2 (1 if that room is level II; at level III it also crosses out a wrong diagnosis). At zero they leave.
+Then pick one of the diagnoses: one try, and you need its treatment with you (advice is free, an operation needs a working
+Operating Room). The first colleague to treat a patient gets the money.
+
+| Patient | Pay | Career XP |
+|---|---|---|
+| Simple | €10 | 8 |
+| Needs one test | €20 | 15 |
+| Rare (two tests) | €40 | 25 |
+
+The ereloonsupplement comes on top, and the €100 trade-in limit doesn't count here. A wrong diagnosis pays nothing, gets a one-star review, and
+**1 in 4** gets so angry that they attack (60 health in a Praktijk to 200 in a UZ, drops 1 to 3 klevertjes, gives up after 3 minutes;
+never in Peaceful). A Praktijk gets 3 patients per in-game day, then 4, 5, 6 and 7 for a UZ. Only cases that your working rooms can solve come in.
+
+**Emergency Department:** about half of the patients who need a test are urgent. They lie down on a free bed within 8 blocks of its room block
+(2, 3 or 4 patients at level I, II, III) and lose 1 patience every 45 seconds. Right-click them or the bed. No bed free? Then they wait like everybody else.
+
+**Ward:** half of the rare patients stay the night after the right treatment, if a bed near the Nurses' Station is free. You get your normal
+pay at once. The next in-game day you can do a round: read what they say and give them a Baxter, a Dafalgan, a coffee or five minutes of your time.
+Right pays **€30 and 20 XP** (plus supplement). One try. Without a round they go home a day later, and nothing bad happens. A bed near two room blocks belongs
+to the closest one.
+
+**Your own patients:** put `.json` files in `config/hospimc_patients/` on the server (or on your computer in singleplayer). `_example.json` in that folder explains the format.
+Files whose name starts with `_` are ignored. `/reload` reads them again; a file with a mistake is skipped, and the server log says what's wrong.
+
 ### Hospital settings
 
 The **⚙ Settings** tab of the hospital menu (U). Everyone who works there can read it, only the Hoofdgeneesheer can change
@@ -1049,6 +1086,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Taking calls** | everyone | or only managers and the Hoofdgeneesheer. An Arts can still come along |
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
+| **Spreekuur** | when they like | or never: no patients, and no Spreekuur tab (see Spreekuur) |
 | **Visiting hours** | off | guards leave outsiders alone, unless they get violent |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 | **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
@@ -1092,7 +1130,7 @@ anywhere. Tiers, rooms, room levels and guards are paid from the kas first and f
 euros out. The kas belongs to the hospital: it stays when someone leaves and when the hospital changes hands. Renaming,
 shops and courses are still paid from your own wallet.
 
-**Tier rules:** you can only upgrade once **every room of your current tier is built and working**. From the
+**Tier rules:** you can only upgrade once **every room of your current tier is built and working** (the Ward doesn't count: it's optional). From the
 Regionaal Ziekenhuis on, rooms of earlier tiers must also be at **level II** (Regionaal: the Praktijk rooms;
 Ziekenhuisnetwerk: Praktijk and Kliniek rooms; UZ: everything up to Regionaal, and the Praktijk rooms at **level III**).
 
@@ -1122,6 +1160,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | Helipad | 2 Supply Crates a day (each 10% Rare) | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
 | Pathology | Anatoom-patholoog: autopsy recovers half | the autopsy recovers everything |
 | PAAZ | Psychiater: a €50 session gives a random diagnosis (small buff, 10 min) | Second opinion: choose your diagnosis |
+| Ward | 3 beds for Spreekuur patients who stay | 4 beds |
 
 A raider who kills the owner in their base knocks one room down a level (a level I room is lost).
 
@@ -1147,6 +1186,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
+| Ward (optional) | Pharmacy | Regionaal | 8 Bandages, 2 Patient Files, 4 Coffees | Nurses' Station | 2 beds, 1 IV drip | some rare Spreekuur patients stay the night (2 beds), and your round the next day pays extra |
 
 Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front: it faces you when you place them. Wherever a
 room needs stairs, a craftable **Waiting Room Bench** counts too. The **Ticket Machine** opens the room's menu for staff and gives
@@ -1359,7 +1399,7 @@ clothes on the floor. Villagers don't claim Hospital Beds.
 
 ### Hospital Signs
 
-One sign for all 13 special rooms (Pharmacy, Waiting Room, Emergency Department and so on). Recipe: Paper – Blue Dye –
+One sign for all 14 special rooms (Pharmacy, Waiting Room, Emergency Department and so on). Recipe: Paper – Blue Dye –
 Paper / 3 Iron, makes 4. Hang it from the ceiling (two blocks wide, printed on both sides; one block where there is no space) or on a wall
 (one block). Pick the room and an arrow to the left or right in the menu that opens; right-click the sign to change it. A new sign
 starts with the closest room block within 8 blocks. The signs glow a little, so you can read them in the dark.
@@ -1540,6 +1580,8 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Only Came for the Sandwiches**: Follow a Bijscholing at the Lecture Podium
 - **Never a Dull Day**: Bring all six kinds of surprise events to a good end *(challenge)*
 - **Sleep Is for the Patients**: Survive a wachtdienst *(goal)*
+- **The Doctor Will See You Now**: Find out what a patient of the Spreekuur really has
+- **And How Are We Today?**: Do your round on the Ward and send somebody home happy
 - **Please Take a Number**: Defend your hospital in a Rampenplan and get your budget signed *(goal)*
 
 **Calls**
@@ -1677,10 +1719,12 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off and whether it respects light, wachtdienst, Rampenplan, surprise events, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
+claim size, base protection, PvP on/off, night shift on/off and whether it respects light, wachtdienst, Rampenplan, the Spreekuur (`spreekuurEnabled`), surprise events, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
 villagers fall ill, day and night length, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).
+
+`config/hospimc_patients/` holds your own patients for the Spreekuur, see there.
 
 ## Building
 
