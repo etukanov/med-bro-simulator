@@ -398,7 +398,7 @@ public final class Spreekuur {
         List<BlockPos> seats = new ArrayList<>();
         int r = RoomBlock.RANGE;
         for (BlockPos pos : BlockPos.betweenClosed(room.offset(-r, -r, -r), room.offset(r, r, r)))
-            if (standBefore(level, pos) != null && !reserved.contains(pos) && !BenchSeat.taken(level, pos) && hospital.equals(Claims.ownerAt(level, pos))) seats.add(pos.immutable());
+            if (!pos.equals(room) && standBefore(level, pos) != null && !reserved.contains(pos) && !BenchSeat.taken(level, pos) && hospital.equals(Claims.ownerAt(level, pos))) seats.add(pos.immutable());
         if (seats.isEmpty()) return false;
         seats.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(room)));
         v.seat = seats.get(0);

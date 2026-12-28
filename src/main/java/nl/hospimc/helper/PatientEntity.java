@@ -20,9 +20,15 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.PathfindingContext;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
+import net.minecraft.world.phys.Vec3;
 import nl.hospimc.block.DoorKeys;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Spreekuur;
@@ -35,24 +41,43 @@ import java.util.UUID;
  */
 public class PatientEntity extends PathfinderMob {
     private static final EntityDataAccessor<String> LOOK = SynchedEntityData.defineId(PatientEntity.class, EntityDataSerializers.STRING);
-    /** Ticks without getting there before they take the lift, and how long they walk away before they're gone. */
-    private static final int LIFT_AFTER = 600, LEAVE_TICKS = 200;
+    /** Ticks without getting any further before they take the lift, the longest walk, and how long they walk away before they're gone. */
+    private static final int LIFT_AFTER = 600, LONGEST_WALK = 3000, LEAVE_TICKS = 600;
     private static final int MAX_PATH = 128;
 
     private final DoorKeys keys = new DoorKeys();
     private UUID hospital, visit;
     private BlockPos goal;
-    private int walked, leaving = -1;
+    private int walked, stuck, leaving = -1;
+    private Vec3 before = Vec3.ZERO;
 
     public PatientEntity(EntityType<? extends PatientEntity> type, Level level) {
         super(type, level);
         getNavigation().setCanOpenDoors(true);
         getNavigation().setRequiredPathLength(MAX_PATH);
-        setPathfindingMalus(PathType.DOOR_IRON_CLOSED, 0);   // see DoorKeys
+        getNavigation().setMaxVisitedNodesMultiplier(4);   // the way in may go all around the building
+    }
+
+    /** To a patient, a hospital door is as good as open (see DoorKeys). Normally a path can go up to an iron door, but never through it. */
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new GroundPathNavigation(this, level) {
+            @Override
+            protected PathFinder createPathFinder(int maxNodes) {
+                nodeEvaluator = new WalkNodeEvaluator() {
+                    @Override
+                    public PathType getPathType(PathfindingContext context, int x, int y, int z) {
+                        PathType type = super.getPathType(context, x, y, z);
+                        return type == PathType.DOOR_IRON_CLOSED ? PathType.WALKABLE_DOOR : type;
+                    }
+                };
+                return new PathFinder(nodeEvaluator, maxNodes);
+            }
+        };
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.FOLLOW_RANGE, 64)
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.33).add(Attributes.FOLLOW_RANGE, 64)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1);
     }
 
@@ -88,7 +113,7 @@ public class PatientEntity extends PathfinderMob {
     public void walkTo(BlockPos to) {
         if (isPassenger()) stopRiding();
         goal = to;
-        walked = 0;
+        walked = stuck = 0;
         step();
     }
 
@@ -122,8 +147,12 @@ public class PatientEntity extends PathfinderMob {
             return;
         }
         if (goal == null || isPassenger() || arrived()) return;
-        if (++walked % 20 == 0 && getNavigation().isDone()) step();
-        if (walked < LIFT_AFTER || isLeaving()) return;
+        if (++walked % 20 == 0) {
+            stuck = position().distanceTo(before) < 1 ? stuck + 20 : 0;
+            before = position();
+            if (getNavigation().isDone()) step();
+        }
+        if (stuck < LIFT_AFTER && walked < LONGEST_WALK || isLeaving()) return;
         getNavigation().stop();
         teleportTo(goal.getX() + 0.5, goal.getY(), goal.getZ() + 0.5);
         for (ServerPlayer p : level.players()) if (distanceToSqr(p) < 12 * 12)
