@@ -134,7 +134,7 @@ LOOKUP = [
 ]),
 ("SPREEKUUR", "The Spreekuur", [
     ("Spreekuur", "Real patients, no violence. **Optional**: nobody comes until you open the doors.\n\nAt the desk: **U**, Spreekuur, **Open the doors**.\n\nFrom Stagiair, by day, with a Waiting Room."),
-    ("What is it?", "**Right-click** a patient. Ask, listen, or send them for tests. It all costs **patience** (5).\n\nThen pick a diagnosis. One try, and you need the treatment with you."),
+    ("What is it?", "**Right-click** a patient. Ask, listen, or send them for tests. It all costs **patience** (the hearts), and so does waiting.\n\nThen pick a diagnosis. One try, and you need the treatment with you."),
     ("Pay", "**Simple**: €10\n**One test**: €20\n**Rare**: €40\n\nWrong? A bad review. Or a fight.\n\nIn bed at **Emergency**? Urgent, see them first."),
     ("The Ward", "From Regionaal, for the Spreekuur only. Some rare patients stay the night.\n\nNext day: do your **round**. Give them what they need: **€30** and 20 XP.\n\nNo time? They go home."),
 ]),
