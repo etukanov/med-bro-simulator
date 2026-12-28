@@ -273,5 +273,6 @@
   "block.hospimc.entry_gate": "Student Gate",
   "block.hospimc.projector": "Projector",
   "block.hospimc.answer_box": "Answer Box",
-  "block.hospimc.hand_in_tray": "Dean's Tray"
+  "block.hospimc.hand_in_tray": "Dean's Tray",
+  "block.hospimc.rma_vat": "RMA-vat"
 }

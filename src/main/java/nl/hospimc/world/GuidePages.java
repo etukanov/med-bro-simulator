@@ -28,12 +28,12 @@ final class GuidePages {
     static final int CLASSES = 67;
     static final int ITEMS = 72;
     static final int RECIPES = 73;
-    static final int ROOMS = 82;
-    static final int SPREEKUUR = 86;
-    static final int TIERS = 90;
-    static final int HELPERS = 95;
-    static final int WORLD = 98;
-    static final int COMMANDS = 101;
+    static final int ROOMS = 83;
+    static final int SPREEKUUR = 87;
+    static final int TIERS = 91;
+    static final int HELPERS = 96;
+    static final int WORLD = 99;
+    static final int COMMANDS = 102;
 
     static final Entry[] STEPS = {
             new Entry("What is this?", START),
@@ -81,7 +81,7 @@ final class GuidePages {
             {"4. Or be the boss", "Nobody hiring? Open your own hospital. **Any rank** can, no diploma needed.\n\nThe first boss always gets the parking spot.\n[[17|How to open one]]"},
             {"5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."},
             {"5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[73|Recipes]]"},
-            {"5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[82|All rooms]]"},
+            {"5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[83|All rooms]]"},
             {"6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."},
             {"6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move.\n\nBoth give **career XP** right away."},
             {"6. Get out", "Empty the boss's **chest** and type **/call home**: a free ride. Lawyers want it too.\n\nFirst one home? **Everyone** is paid. The ride waits 3 more minutes.\n**Casusverslag**? Study it: 40 XP."},
@@ -91,8 +91,8 @@ final class GuidePages {
             {"8. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[67|Compare them]]"},
             {"8. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk. Switching it later costs **€500**."},
             {"9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."},
-            {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[90|Next tiers]]"},
-            {"9. No fighting?", "Tired of blood? Open the doors for the **Spreekuur**: patients walk in, you find out what they have.\n\nEuros and XP, and it's completely optional.\n[[86|How it works]]"},
+            {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[91|Next tiers]]"},
+            {"9. No fighting?", "Tired of blood? Open the doors for the **Spreekuur**: patients walk in, you find out what they have.\n\nEuros and XP, and it's completely optional.\n[[87|How it works]]"},
             {"10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."},
             {"10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. The ride home is free.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."},
             {"10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."},
@@ -144,6 +144,7 @@ final class GuidePages {
             {"Student life", "**Doorbells**: 8 Stone Buttons around a Copper Ingot. The whole hospital hears them.\n**Bak Bier**: 3 Bottles, 5 Planks, Red Dye\n**Pizza Boxes**: 6 Paper, 2 Wheat, Beetroot"},
             {"Waiting hall", "**Waiting Room Bench** x4: 4 Wool, 2 Iron. Is a seat for rooms.\n**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"},
             {"Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not mid-call."},
+            {"Trash bin", "**RMA-vat**: Chest, 3 Iron, Yellow Dye.\n\n27 slots for what you don't want any more. Gone at the next **sunrise**, yours until then.\n\nNo Legendary items or full bags."},
             {"Rooms: start", "**Pharmacy**: free bandages, a shop for coffee and medication\n**Waiting Room**: bigger base\n\nLevel **II** brings a colleague or a better effect, **III** the best one."},
             {"Rooms: Kliniek", "**Facturation**: euros\n**Emergency**: better calls\n**Lab**: more study XP\n**Lecture Hall**: enchanting\n**Cafeteria**: free coffee\n**PAAZ**: cures burnout"},
             {"Rooms: bigger", "**ICU**: respawn buffs\n**Operating Room**: healing\n**Radiology**: intruders glow\n**Pathology**: saves call loot\n**Ward**: for the Spreekuur\n\nFrom Netwerk:"},

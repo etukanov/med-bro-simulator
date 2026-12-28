@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "Y": "minecraft:yellow_dye",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    " Y ",
+    "ICI",
+    " I "
+  ],
+  "result": {
+    "id": "hospimc:rma_vat"
+  }
+}
