@@ -931,14 +931,14 @@ public final class Dossier {
     private static Item roomIcon(Room r) {
         return switch (r) {
             case PHARMACY -> ModItems.PILL_STRIP;
-            case WAITING_ROOM -> Items.OAK_STAIRS;
+            case WAITING_ROOM -> ModItems.TICKET_MACHINE;
             case CAFETERIA -> ModItems.COFFEE;
             case LAB -> Items.BREWING_STAND;
             case ICU -> Items.BED.red();
             case OPERATING_ROOM -> ModItems.SCALPEL;
             case EMERGENCY -> Items.BELL;
             case RADIOLOGY -> Items.IRON_BLOCK;
-            case LECTURE_HALL -> Items.LECTERN;
+            case LECTURE_HALL -> ModItems.LECTURE_PODIUM;
             case HELIPAD -> Items.END_ROD;
             case FACTURATIE -> Items.GOLD_INGOT;
             case PATHOLOGY -> Items.BONE_BLOCK;
