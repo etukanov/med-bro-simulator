@@ -156,6 +156,7 @@ public final class Doctors {
 
     private static void ensure(ServerLevel level, BlockPos pos, Role role, boolean on, ServerPlayer viewer) {
         if (!level.isLoaded(pos)) return;
+        if (EventStrike.isOut(Claims.ownerAt(level, pos), role)) on = false;
         List<Mob> there = near(level, pos, role);
         if (!on) {
             there.forEach(Entity::discard);
@@ -251,6 +252,20 @@ public final class Doctors {
             if (s.getBlock() instanceof RoomBlock && s.getValue(FurnitureBlock.FACING) == d.getOpposite()) return true;
         }
         return false;
+    }
+
+    /** Everyone who is on duty in this hospital now. */
+    static List<Mob> onDuty(ServerLevel level, UUID owner) {
+        List<Mob> staff = new java.util.ArrayList<>();
+        for (Entity e : level.getAllEntities()) if (e instanceof Mob m && m.isAlive() && Role.of(m) != null && m.entityTags().contains(OWNER_TAG + owner) && anchorOf(m) != null) staff.add(m);
+        return staff;
+    }
+
+    /** Back at work after a strike, if the department still works. */
+    static void comeBack(ServerLevel level, BlockPos anchor, Role role, UUID owner) {
+        if (!level.isLoaded(anchor)) return;   // their room block calls them back
+        BlockState s = level.getBlockState(anchor);
+        if (role == Role.SPOEDARTS ? s.is(ModBlocks.SPOEDBORD) && Calls.hasSpoedarts(owner) : s.getBlock() instanceof RoomBlock && Rooms.working(owner, role.room) >= 2) ensure(level, anchor, role, true, null);
     }
 
     /** The hospital is gone for good: its doctors leave. Those in unloaded chunks leave when their room block ticks again. */

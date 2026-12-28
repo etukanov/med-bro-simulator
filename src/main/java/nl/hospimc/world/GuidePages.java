@@ -32,7 +32,7 @@ final class GuidePages {
     static final int TIERS = 83;
     static final int HELPERS = 88;
     static final int WORLD = 91;
-    static final int COMMANDS = 93;
+    static final int COMMANDS = 94;
 
     static final Entry[] STEPS = {
             new Entry("What is this?", START),
@@ -152,6 +152,7 @@ final class GuidePages {
             {"Stagiair", "From **ASO / HAIO / ANIOS**, free, at the Spoedbord.\n\nComes on every call with **18 extra stacks**. Right-click for the bag.\n\nFainted? Right-click and stay close."},
             {"The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNot to the Nether.\n\nRide home: free.\n**Helipad III**: one free flight a day."},
             {"At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."},
+            {"Surprise events", "Now and then, by day, something odd happens at your hospital: inspectors, a strike, a lost minister...\n\nRead the chat, or ignore it. Nothing breaks and it passes by itself."},
             {"Also strange", "**★** monsters: rare, big, worth it.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."},
             {"Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack\n**L** advancements"},
             {"Commands", "**/medbro** your status\n**/medbro guide** this book\n**/medbro instrument** recipes\n**/medbro border** base edge\n**/medbro top** ranking\n**/call** your call\n**/medbro hospital** invite, accept, leave..."}
