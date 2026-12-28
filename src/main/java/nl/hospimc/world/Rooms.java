@@ -503,7 +503,18 @@ public final class Rooms {
         }
     }
 
-    /** Every 5 minutes the pharmacy and cafeteria fill the desk storage. */
+    /** The timed deliveries stop at this many in the desk storage. Enough for every upgrade, except Helipad III (24 adrenaline: add 8 by hand). */
+    private static final int STOCK = 64, STOCK_ADRENALINE = 16;
+
+    /** A timed delivery: tops the desk storage up to the limit. Unlike deliver, what doesn't fit never drops on the desk. */
+    private static void restock(UUID owner, Item item, int count, int limit) {
+        DeskBlockEntity desk = DeskBlockEntity.of(server, owner);
+        if (desk == null) return;
+        int n = Math.min(count, limit - count(desk.storage, item));
+        if (n > 0) desk.storage.addItem(new ItemStack(item, n));
+    }
+
+    /** Every 5 minutes the pharmacy and cafeteria restock the desk storage. */
     public static void tick(MinecraftServer s) {
         if (s.getTickCount() % 20 == 0) replaceBenches();
         if (s.getTickCount() % (20 * 60 * 5) != 0) return;
@@ -513,12 +524,12 @@ public final class Rooms {
             if (core == null) continue;
             int ph = working(owner, Room.PHARMACY);
             if (ph > 0) {
-                deliver(owner, new ItemStack(ModItems.BANDAGE, ph >= 2 ? 4 : 2));
-                deliver(owner, new ItemStack(ModItems.PILL_STRIP, ph >= 2 ? 2 : 1));
-                if (ph >= 3) deliver(owner, new ItemStack(ModItems.ADRENALINE, 1));
+                restock(owner, ModItems.BANDAGE, ph >= 2 ? 4 : 2, STOCK);
+                restock(owner, ModItems.PILL_STRIP, ph >= 2 ? 2 : 1, STOCK);
+                if (ph >= 3) restock(owner, ModItems.ADRENALINE, 1, STOCK_ADRENALINE);
             }
             int caf = working(owner, Room.CAFETERIA);
-            if (caf > 0) deliver(owner, new ItemStack(ModItems.COFFEE, 2 * caf + (caf >= 2 ? 2 : 0)));
+            if (caf > 0) restock(owner, ModItems.COFFEE, 2 * caf + (caf >= 2 ? 2 : 0), STOCK);
         }
     }
 }

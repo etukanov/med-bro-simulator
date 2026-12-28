@@ -1106,6 +1106,10 @@ storage**, which every member sees and which pays the items for every upgrade. I
 (whatever a tier, room, room level or the vaccine brew costs, plus room blocks). Deliveries such as coffee, supply crates and
 call loot land there too, but you can't put other stuff back. For everything else, build an **Archiefkast**.
 
+The 5-minute deliveries of the Pharmacy and the Cafeteria stop once the storage holds **64** Bandages, Pill Strips or Coffees
+(each counted apart) or **16** Adrenaline Shots, and go on when you take some out. They never drop on the desk when the storage
+is full. Room blocks, supply crates and call loot always arrive.
+
 ### Archiefkast (Centraal Archief)
 
 Big shared storage for the hospital: **180 slots** in 4 drawers of 45 (more than three double chests).
