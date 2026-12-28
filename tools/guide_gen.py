@@ -112,7 +112,7 @@ LOOKUP = [
     ("Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +4 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimates**: Propofol Pump, Crash Cart."),
     ("Internist", "**Sustain.** Every hit heals you. Heals the team too.\n\n**Full set**: +3 hearts, Resistance, immune to poison, bleeding, infection.\n\n**Ultimates**: Transfusion Bag, Fecal Transplant."),
     ("Radioloog", "**Ranged.** Beams pierce. Sneak + right-click: see through walls.\n\n**Full set**: +6 hearts, Resistance, Speed, Night Vision, stronger beams.\n\n**Ultimates**: MRI Magnet, Gamma Knife."),
-    ("Huisarts", "**All-rounder.** Sneak + right-click: melee or ranged.\n\n**Full set**: +8 hearts, Resistance, Strength, Speed II, no fall damage.\n\n**Ultimates**: Prescription Pen, Waiting Room Magazine."),
+    ("Huisarts", "**All-rounder.** Sneak + right-click: melee or ranged.\n\n**Full set**: +8 hearts, Resistance, Strength, Speed II, no fall damage.\n\n**Ultimates**: Prescription Pen, Praktijk-PC."),
 ]),
 ("ITEMS", "Gear rules", [
     ("Gear rules", "Rarer gear lasts longer. **Legendary** never breaks, and needs **Q** twice to drop.\n\nTwo **trinket** slots and a **backpack** slot sit next to your character. Open the backpack with **B**. All of it drops when you die."),
