@@ -103,7 +103,7 @@ public final class Rooms {
                         : "a Spoedarts takes post at your Spoedbord: calls with modifiers and Oranje calls (Rood and Code Zwart need level III); Regeneration I for your member with wachtdienst";
                 case OPERATING_ROOM -> three ? "regeneration III for everyone in your base (the surgeons finally washed their hands)"
                         : "regeneration II and resistance I for everyone in your base";
-                case FACTURATIE -> three ? "16 purchases per in-game day (the accountant discovered overtime)" : "12 purchases per in-game day";
+                case FACTURATIE -> three ? "16 purchases per in-game day (the Boekhouder discovered overtime)" : "a Boekhouder moves in behind the counter; 12 purchases per in-game day";
                 case RADIOLOGY -> three ? "intruders also get slowness and weakness (radiation is good for you, trust me)"
                         : "a Radiologisch technoloog moves in: reveals each call's mini-boss on the Spoedbord, call mobs show through walls";
                 case LECTURE_HALL -> three ? "every Bijscholing at full level, plus Mending and Looting (the good courses, with sandwiches)"

@@ -788,13 +788,14 @@ and armor (see [Bijscholing](#upgrades-and-room-blocks)) you'll most likely come
 
 Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.
 
-**Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so six at
+**Department doctors.** NPCs that come free with a working department at **level II** (one of each per hospital, so seven at
 most): the **Spoedarts** (Emergency), the **Radiologisch technoloog** (Radiology Dept.:
 the board shows each call's mini-boss, and call mobs and chasers glow through walls), the **Klinisch bioloog**
 (Lab: right-click with 6 Blood Samples for a Casusverslag, and lab results on every extraction: +1 Casusverslag,
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
 half their Ereloonnota's and Casusverslagen into the desk storage), and the **Psychiater** (PAAZ: paid sessions, see below).
-The **Apotheker** (Pharmacy) gives members within 6 blocks Regeneration II. Every one of them, and the receptionist, has
+The **Apotheker** (Pharmacy) gives members within 6 blocks Regeneration II, and the
+**Boekhouder** (Facturation) stands behind the Billing Counter (beside it if there is no room) and opens its menu; no bonus. Every one of them, and the receptionist, has
 their own outfit (`tools/staff_looks.py` paints them).
 
 **Huisbezoek bonus.** House calls are what a huisarts does (Praktijkhouder, Kringvoorzitter and Professor huisartsgeneeskunde too): +30% extraction bonus and +50% chance on
@@ -1097,7 +1098,7 @@ The **euros** come from the hospital kas, then from the wallet of the one who cl
 | ICU | ICU respawn buffs last twice as long | Regeneration III, Absorption IV, Resistance II and full health |
 | Emergency Department | Spoedarts: calls with modifiers, and Oranje; Regeneration I for your member with wachtdienst | Rood and Code Zwart calls |
 | Operating Room | Regeneration II + Resistance in the base | Regeneration III |
-| Facturation department | 12 purchases per day | 16 purchases per day |
+| Facturation department | Boekhouder behind the counter; 12 purchases per day | 16 purchases per day |
 | Radiology Dept. | Radiologisch technoloog: mini-boss reveal, call mobs glow | intruders also get Slowness and Weakness (the owner can turn that off in the hospital settings) |
 | Lecture Hall | Bijscholing: enchant mod gear (damage, Protection and more), up to level II | every Bijscholing at full level, plus Mending and Looting |
 | Helipad | 2 Supply Crates a day (each 10% Rare) | + an Adrenaline shot for whoever clocks in, and a free helicopter ride to a call once a day |
