@@ -1,64 +1,1015 @@
 {
- "variants": {
-  "facing=north,type=1": {
-   "model": "hospimc:block/blackboard_1"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame"
+   }
   },
-  "facing=north,type=2": {
-   "model": "hospimc:block/blackboard_2"
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_down"
+   }
   },
-  "facing=north,type=3": {
-   "model": "hospimc:block/blackboard_3"
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up"
+   }
   },
-  "facing=north,type=4": {
-   "model": "hospimc:block/blackboard_4"
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up_down"
+   }
   },
-  "facing=east,type=1": {
-   "model": "hospimc:block/blackboard_1",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right"
+   }
   },
-  "facing=east,type=2": {
-   "model": "hospimc:block/blackboard_2",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_down"
+   }
   },
-  "facing=east,type=3": {
-   "model": "hospimc:block/blackboard_3",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up"
+   }
   },
-  "facing=east,type=4": {
-   "model": "hospimc:block/blackboard_4",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up_down"
+   }
   },
-  "facing=south,type=1": {
-   "model": "hospimc:block/blackboard_1",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left"
+   }
   },
-  "facing=south,type=2": {
-   "model": "hospimc:block/blackboard_2",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_down"
+   }
   },
-  "facing=south,type=3": {
-   "model": "hospimc:block/blackboard_3",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up"
+   }
   },
-  "facing=south,type=4": {
-   "model": "hospimc:block/blackboard_4",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up_down"
+   }
   },
-  "facing=west,type=1": {
-   "model": "hospimc:block/blackboard_1",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right"
+   }
   },
-  "facing=west,type=2": {
-   "model": "hospimc:block/blackboard_2",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_down"
+   }
   },
-  "facing=west,type=3": {
-   "model": "hospimc:block/blackboard_3",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up"
+   }
   },
-  "facing=west,type=4": {
-   "model": "hospimc:block/blackboard_4",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up_down"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_up_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_right_up_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "false",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "false",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_up_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "true",
+    "up": "false",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true",
+    "right": "true",
+    "up": "true",
+    "down": "true"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_frame_left_right_up_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "type": "1"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "type": "2"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "type": "3"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "type": "4"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "type": "5"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "type": "1"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "type": "2"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "type": "3"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "type": "4"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "type": "5"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "type": "1"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "type": "2"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "type": "3"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "type": "4"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "type": "5"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "type": "1"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "type": "2"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "type": "3"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "type": "4"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "type": "5"
+   },
+   "apply": {
+    "model": "hospimc:block/blackboard_drawing_5",
+    "y": 270
+   }
   }
- }
+ ]
 }
