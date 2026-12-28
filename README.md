@@ -181,7 +181,7 @@ Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiolo
 
 | Class | Role | Class mechanic |
 |---|---|---|
-| Huisarts | all-rounder | Doctor's Bag and Prescription Pen have a **melee and a ranged stance**: sneak + right-click switches (the weapon glints while ranged); in ranged stance right-click throws |
+| Huisarts | all-rounder | Doctor's Bag and Prescription Pen have a **melee and a ranged stance**: sneak + right-click switches (the weapon glints while ranged), also while it recharges; in ranged stance right-click throws |
 | Chirurg | melee DPS | **Precision cuts**: a jump crit, or 25% of hits, deal bonus damage. **Bleeding stacks**: every hit adds a level (Scalpel and Bone Saw up to II, Amputation Saw up to III) |
 | Anesthesist | bruiser, crowd control | **Heavy hits**: a fully charged swing slows and weakens (Oxygen Tank, Laryngoscope, Propofol Pump) |
 | Internist | sustain | **Life-steal** on every hit (Defibrillator, Transfusion Bag) and team buffs |
