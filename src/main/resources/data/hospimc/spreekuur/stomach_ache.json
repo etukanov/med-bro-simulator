@@ -1,0 +1,61 @@
+{
+  "complaint": "My stomach hurts, and I didn't eat anything strange.",
+  "questions": [
+    "What did you eat?",
+    "Where does it hurt?",
+    "Is anyone else ill?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Frituur overdose",
+      "treatment": "advice",
+      "answers": [
+        "A large fries. And a second large fries.",
+        "Everywhere fries can go.",
+        "My friend. He had three."
+      ],
+      "listen": "Bubbling. Smells of andalouse."
+    },
+    {
+      "diagnosis": "Exam stress",
+      "treatment": "hospimc:pill_strip",
+      "answers": [
+        "Nothing. Exam tomorrow.",
+        "Here, whenever I open the syllabus.",
+        "My whole year."
+      ],
+      "listen": "A normal stomach with a very fast heart."
+    },
+    {
+      "diagnosis": "Kebab at 4 a.m.",
+      "treatment": "hospimc:imodium",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "A normal meal. At a normal hour. I think.",
+        "It moves. Where is the toilet?",
+        "Everybody who was there."
+      ],
+      "listen": "Thunder in the distance, coming closer.",
+      "lab": "We found garlic sauce. And something that waved.",
+      "radiology": "Blurry. The patient ran away halfway."
+    },
+    {
+      "diagnosis": "Appendicitis",
+      "treatment": "operation",
+      "needs": [
+        "lab",
+        "radiology"
+      ],
+      "answers": [
+        "Toast. Two days ago.",
+        "Bottom right. Don't. DON'T.",
+        "No, just me."
+      ],
+      "listen": "Silence. That's not good.",
+      "lab": "White cells everywhere, holding tiny signs.",
+      "radiology": "The appendix is the size of a baguette."
+    }
+  ]
+}

@@ -213,7 +213,7 @@ public final class Doctors {
      * The closest floor to stand on in the same room as the block at pos: it searches through open air only, so never behind
      * a wall or on the roof. Not right in front of a room block if there's another place, or you can't click it. Null if walled in.
      */
-    private static BlockPos standNear(ServerLevel level, BlockPos pos) {
+    static BlockPos standNear(ServerLevel level, BlockPos pos) {
         Set<BlockPos> seen = new HashSet<>(Set.of(pos));
         ArrayDeque<BlockPos> todo = new ArrayDeque<>(seen);
         BlockPos inTheWay = null;
@@ -233,14 +233,14 @@ public final class Doctors {
         return inTheWay;
     }
 
-    private static boolean canStand(ServerLevel level, BlockPos at) {
+    static boolean canStand(ServerLevel level, BlockPos at) {
         BlockState floor = level.getBlockState(at.below());
         return open(level, at.above()) && level.getFluidState(at).isEmpty()
                 && floor.isFaceSturdy(level, at.below(), Direction.UP) && !(floor.getBlock() instanceof FurnitureBlock);   // not on the patient
     }
 
     /** Nothing in the way here, except maybe a carpet. */
-    private static boolean open(ServerLevel level, BlockPos at) {
+    static boolean open(ServerLevel level, BlockPos at) {
         VoxelShape shape = level.getBlockState(at).getCollisionShape(level, at);
         return shape.isEmpty() || shape.max(Direction.Axis.Y) < 0.1;
     }

@@ -1,0 +1,62 @@
+{
+  "complaint": "I googled it and I have three weeks left.",
+  "questions": [
+    "Since when?",
+    "What exactly hurts?",
+    "Which website?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Hangover",
+      "treatment": "hospimc:dafalgan",
+      "answers": [
+        "Since the cantus last night.",
+        "My head. And the light. Turn off the light.",
+        "I can't read right now."
+      ],
+      "listen": "Heart fine. Stomach is making whale noises.",
+      "lab": "Mostly Jupiler. Some blood."
+    },
+    {
+      "diagnosis": "Needs glasses",
+      "treatment": "hospimc:oogdruppels",
+      "answers": [
+        "For months. Always when I read.",
+        "Behind my eyes, after ten minutes of screen.",
+        "Zoomed in to 300%, I couldn't find the text."
+      ],
+      "listen": "All normal. He squinted at the stethoscope."
+    },
+    {
+      "diagnosis": "Vitamin D shortage",
+      "treatment": "hospimc:pill_strip",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "Since October, I think.",
+        "Everything, a little. Mostly I'm tired.",
+        "The first one. I was too tired to scroll."
+      ],
+      "listen": "A slow, bored heart.",
+      "lab": "Vitamin D: none. This patient lives in Belgium.",
+      "paaz": "Sad, but only about the weather."
+    },
+    {
+      "diagnosis": "Cyberchondria",
+      "treatment": "hospimc:placebo",
+      "needs": [
+        "lab",
+        "paaz"
+      ],
+      "answers": [
+        "Since I googled it.",
+        "What should hurt? Then that.",
+        "All of them. I made a spreadsheet."
+      ],
+      "listen": "Heart rate doubles when you say 'hmm'.",
+      "lab": "All normal. The patient asked for a second lab.",
+      "paaz": "Brought printouts. Corrected the Psychiater twice."
+    }
+  ]
+}
