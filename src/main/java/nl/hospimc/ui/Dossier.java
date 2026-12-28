@@ -1444,7 +1444,7 @@ public final class Dossier {
             boolean out = v.ruledOut(c);
             String why = away ? v.name + " is being examined." : Spreekuur.treatBlocker(p, owner, c);
             tiles.add(new PanelData.Tile(i, row, c.item() != null ? stack(c.item()) : c.operation() ? stack(roomIcon(Room.OPERATING_ROOM)) : stack(Items.WRITABLE_BOOK), t(c.diagnosis()), t(c.treatment()),
-                    t(out ? "✖ Ruled out" : why == null ? "▶ This is it" : "✖ Can't treat"), out || why != null ? RED : GOLD, !out, out, out ? "" : "diagnose:" + i,
+                    t(out ? "✖ Ruled out" : why == null ? "▶ This is it" : away ? "✖ Not now" : c.item() != null ? "✖ Bring one" : "✖ No Operating Room"), out || why != null ? RED : GOLD, !out, out, out ? "" : "diagnose:" + i,
                     List.of(t(c.diagnosis(), ChatFormatting.AQUA), t("Treatment: " + c.treatment(), ChatFormatting.GRAY),
                             out ? t("The test says no.", ChatFormatting.RED) : why == null ? t("▶ Click if you are sure", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
         }

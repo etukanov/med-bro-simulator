@@ -15,7 +15,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.StairBlock;
@@ -48,16 +47,13 @@ public class BenchSeat extends Entity {
     /** Registers the entity type. */
     public static void init() {}
 
-    /** Whoever sits on the bench at pos, or null. */
-    static Player sitter(ServerLevel level, BlockPos pos) {
-        for (BenchSeat s : level.getEntitiesOfClass(BenchSeat.class, new AABB(pos))) if (s.getFirstPassenger() instanceof Player p) return p;
+    /** Whoever sits on the bench at pos, player or patient, or null. */
+    static LivingEntity sitter(Level level, BlockPos pos) {
+        for (BenchSeat s : level.getEntitiesOfClass(BenchSeat.class, new AABB(pos))) if (s.getFirstPassenger() instanceof LivingEntity e) return e;
         return null;
     }
 
-    /** Is somebody sitting here, player or patient? */
-    public static boolean taken(Level level, BlockPos pos) {
-        return !level.getEntitiesOfClass(BenchSeat.class, new AABB(pos), s -> !s.getPassengers().isEmpty()).isEmpty();
-    }
+    public static boolean taken(Level level, BlockPos pos) { return sitter(level, pos) != null; }
 
     /** Which way somebody on this seat looks, or null if you can't sit here. Stairs are chairs too, for patients. */
     public static Direction front(BlockState state) {

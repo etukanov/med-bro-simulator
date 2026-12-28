@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -44,6 +45,10 @@ public class FurnitureBlock extends Block {
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
+
+    /** Mobs walk around it. Otherwise they keep walking into it, because it isn't a full block. */
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType type) { return false; }
 
     /** Nothing: the shape is simpler than the model, and MoreCulling hides the blocks next to it by this shape. */
     @Override
