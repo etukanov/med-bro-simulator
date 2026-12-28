@@ -135,7 +135,12 @@ public class RoomMenu extends ButtonMenu {
             icons.setItem(6, icon(ModItems.VACCINE, Component.literal("💉 Brew vaccine").withStyle(ChatFormatting.LIGHT_PURPLE), vac, false));
         }
         if (room == Room.PAAZ) paazIcons();
+        if (room == Room.WAITING_ROOM) icons.setItem(TICKET, icon(ModItems.TICKET_MACHINE, Component.literal("🎫 Take a number").withStyle(ChatFormatting.AQUA), List.of(
+                line("Even the staff has to wait.", ChatFormatting.GRAY), line("▶ Click, or sneak + right-click the machine with an empty hand", ChatFormatting.YELLOW)), false));
     }
+
+    /** Waiting Room: the button that gives you a number. */
+    private static final int TICKET = 4;
 
     /** PAAZ buttons: the couch, then the session (level II) or one button per diagnosis (level III). */
     private static final int COUCH = 2, SESSION = 4;
@@ -361,6 +366,13 @@ public class RoomMenu extends ButtonMenu {
     @Override
     protected void onButton(int column, ServerPlayer player) {
         if (room == Room.PAAZ) { paazButton(column, player); return; }
+        if (room == Room.WAITING_ROOM) {
+            if (column == TICKET) {
+                player.closeContainer();
+                nl.hospimc.block.NumberBlock.takeNumber(player, pos);
+            }
+            return;
+        }
         if (room == Room.LECTURE_HALL) {
             onLectureButton(column, player);
             return;
