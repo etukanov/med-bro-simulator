@@ -710,7 +710,7 @@ The mini-bosses are as tough as the others of that colour. They need a Spoedarts
 | Diving Club Party | Oranje | drowned, zombies | Everything moves as if under water: you jump high and fall slowly | The Decompression Chamber (280) | +40% |
 | Pharma Congress | Oranje | pillagers, vindicators, witches | A free sample every 20 s: a random side effect for 8 s, good or bad | The Big Pharma CEO (270) | +45% |
 | Private Clinic | Rood | vindicators, pillagers, witches, zombie villagers | They are insured: 6 extra hearts each | The CEO of the Private Clinic (455) | +80% |
-| Burns Unit Overflow | Rood | husks, zombies, magma cubes, wither skeletons | 40% of their hits set you on fire for 3 s; Fire Resistance helps | The Head of the Burns Unit (470) | +65% |
+| Burns Unit Overflow | Rood | husks, zombies, magma cubes (the small ones they split into are just as tough for their size), wither skeletons | 40% of their hits set you on fire for 3 s; Fire Resistance helps | The Head of the Burns Unit (470) | +65% |
 | Closed Ward Open Day | Rood | zombies, skeletons, strays, cave spiders | Sprinting brings an extra patient, at most every 8 s | The Head Nurse of the Closed Ward (490) | +60% |
 
 **Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
