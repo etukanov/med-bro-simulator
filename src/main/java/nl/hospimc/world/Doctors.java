@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -43,9 +44,10 @@ import java.util.function.Supplier;
  *   <li>Anatoom-patholoog (Pathology), at the autopsy table: autopsies of members who die on a call recover half their loot.</li>
  *   <li>Psychiater (PAAZ), at the couch: paid sessions, see {@link Paaz}.</li>
  *   <li>Apotheker (Pharmacy), at the medicine cabinet: opens the shop, heals members within {@link #HEAL_RANGE} blocks.</li>
+ *   <li>Boekhouder (Facturation), behind the billing counter: opens the shop. No bonus, only disapproval.</li>
  * </ul>
- * They don't move, can't be hurt, and leave when their department stops working or their block is broken.
- * A hospital has at most one of each (so at most six), however many room blocks or boards it places.
+ * They don't move (they do turn, see {@link StaffGaze}), can't be hurt, and leave when their department stops working or their block is broken.
+ * A hospital has at most one of each (so at most seven), however many room blocks or boards it places.
  * They are free with the department. What they wear and hold: {@link StaffLook}.
  * They move in when their department reaches level II (and its room block works).
  */
@@ -83,7 +85,14 @@ public final class Doctors {
                 "\"The brand name costs triple. Same pill, nicer box.\"",
                 "\"Out of stock. Everything is out of stock. Welcome to Belgium.\"",
                 "\"Dafalgan? For a severed arm? ...Bruistablet or regular?\"",
-                "\"Do you have your klevertje with you? No? Then it's full price, dokter.\"");
+                "\"Do you have your klevertje with you? No? Then it's full price, dokter.\""),
+        BOEKHOUDER("Boekhouder", Rooms.Room.FACTURATIE, ChatFormatting.GOLD, () -> Items.STICK,   // looks like a stamp, see StaffLook
+                "\"That's not reimbursed.\"",
+                "\"Computer says no.\"",
+                "\"Wrong form. The right form? Also wrong.\"",
+                "\"One klevertje is upside down. I have to start over.\"",
+                "\"You billed a consultation of 26 hours. On one day. Respect.\"",
+                "\"I need this in triplicate. And then I need it to go away.\"");
 
         public final String displayName;
         public final Rooms.Room room;
@@ -121,6 +130,7 @@ public final class Doctors {
     private Doctors() {}
 
     public static void init() {
+        StaffGaze.init();
         UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             Role role = Role.of(entity);
             if (role == null) return InteractionResult.PASS;
@@ -156,6 +166,7 @@ public final class Doctors {
 
     private static void ensure(ServerLevel level, BlockPos pos, Role role, boolean on, ServerPlayer viewer) {
         if (!level.isLoaded(pos)) return;
+        if (EventStrike.isOut(Claims.ownerAt(level, pos), role)) on = false;
         List<Mob> there = near(level, pos, role);
         if (!on) {
             there.forEach(Entity::discard);
@@ -168,6 +179,11 @@ public final class Doctors {
             for (Mob m : there) if (m.getY() - pos.getY() >= 2) {
                 BlockPos inside = standNear(level, pos);
                 if (inside != null) m.snapTo(inside.getX() + 0.5, inside.getY(), inside.getZ() + 0.5);
+            }
+            if (role == Role.BOEKHOUDER) for (Mob m : there) {   // the place behind the counter came free, or got built over
+                BlockPos better = atCounter(level, pos);
+                if (better == null && !(open(level, m.blockPosition()) && canStand(level, m.blockPosition()))) better = standNear(level, pos);
+                if (better != null && !better.equals(m.blockPosition())) m.snapTo(better.getX() + 0.5, better.getY(), better.getZ() + 0.5, m.getYRot(), 0);   // StaffGaze turns them
             }
             if (viewer != null) say(viewer, role, role.lines[level.getRandom().nextInt(role.lines.length)]);
             return;
@@ -184,7 +200,8 @@ public final class Doctors {
             left.add(e);   // still at the old address after the hospital moved
         }
         left.forEach(Entity::discard);
-        BlockPos spot = role == Role.SPOEDARTS ? nl.hospimc.block.SpoedbordBlock.besideFront(level, pos) : null;
+        BlockPos spot = role == Role.SPOEDARTS ? nl.hospimc.block.SpoedbordBlock.besideFront(level, pos)
+                : role == Role.BOEKHOUDER ? atCounter(level, pos) : null;
         if (spot == null) spot = standNear(level, pos);
         if (spot == null) spot = pos.above();
         Mob doc = Spawning.spawn(level, EntityTypes.VILLAGER, spot, role.displayName, 20, TAG);
@@ -197,23 +214,29 @@ public final class Doctors {
         doc.setPersistenceRequired();
         doc.setCustomName(Component.literal(role.displayName).withStyle(role.color));
         StaffLook.apply(doc);
-        if (level.getBlockState(pos).getBlock() instanceof nl.hospimc.block.SpoedbordBlock) {   // looks into the room, like the board
-            float yaw = level.getBlockState(pos).getValue(nl.hospimc.block.SpoedbordBlock.FACING).toYRot();
-            doc.setYRot(yaw);
-            doc.setYBodyRot(yaw);
-            doc.setYHeadRot(yaw);
-        }
         level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
         UUID owner = Claims.ownerAt(level, pos);
         Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + "!")).withStyle(ChatFormatting.GREEN);
         if (owner != null) for (ServerPlayer p : level.players()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
     }
 
+    /** Behind the billing counter (its front looks at the customers), else beside it. Null if those are all blocked. */
+    private static BlockPos atCounter(ServerLevel level, BlockPos counter) {
+        BlockState s = level.getBlockState(counter);
+        if (!(s.getBlock() instanceof RoomBlock)) return null;
+        Direction front = s.getValue(FurnitureBlock.FACING);
+        for (Direction d : List.of(front.getOpposite(), front.getClockWise(), front.getCounterClockWise())) {
+            BlockPos at = counter.relative(d);
+            if (open(level, at) && canStand(level, at)) return at;
+        }
+        return null;
+    }
+
     /**
      * The closest floor to stand on in the same room as the block at pos: it searches through open air only, so never behind
      * a wall or on the roof. Not right in front of a room block if there's another place, or you can't click it. Null if walled in.
      */
-    private static BlockPos standNear(ServerLevel level, BlockPos pos) {
+    static BlockPos standNear(ServerLevel level, BlockPos pos) {
         Set<BlockPos> seen = new HashSet<>(Set.of(pos));
         ArrayDeque<BlockPos> todo = new ArrayDeque<>(seen);
         BlockPos inTheWay = null;
@@ -233,14 +256,14 @@ public final class Doctors {
         return inTheWay;
     }
 
-    private static boolean canStand(ServerLevel level, BlockPos at) {
+    static boolean canStand(ServerLevel level, BlockPos at) {
         BlockState floor = level.getBlockState(at.below());
         return open(level, at.above()) && level.getFluidState(at).isEmpty()
                 && floor.isFaceSturdy(level, at.below(), Direction.UP) && !(floor.getBlock() instanceof FurnitureBlock);   // not on the patient
     }
 
     /** Nothing in the way here, except maybe a carpet. */
-    private static boolean open(ServerLevel level, BlockPos at) {
+    static boolean open(ServerLevel level, BlockPos at) {
         VoxelShape shape = level.getBlockState(at).getCollisionShape(level, at);
         return shape.isEmpty() || shape.max(Direction.Axis.Y) < 0.1;
     }
@@ -251,6 +274,20 @@ public final class Doctors {
             if (s.getBlock() instanceof RoomBlock && s.getValue(FurnitureBlock.FACING) == d.getOpposite()) return true;
         }
         return false;
+    }
+
+    /** Everyone who is on duty in this hospital now. */
+    static List<Mob> onDuty(ServerLevel level, UUID owner) {
+        List<Mob> staff = new java.util.ArrayList<>();
+        for (Entity e : level.getAllEntities()) if (e instanceof Mob m && m.isAlive() && Role.of(m) != null && m.entityTags().contains(OWNER_TAG + owner) && anchorOf(m) != null) staff.add(m);
+        return staff;
+    }
+
+    /** Back at work after a strike, if the department still works. */
+    static void comeBack(ServerLevel level, BlockPos anchor, Role role, UUID owner) {
+        if (!level.isLoaded(anchor)) return;   // their room block calls them back
+        BlockState s = level.getBlockState(anchor);
+        if (role == Role.SPOEDARTS ? s.is(ModBlocks.SPOEDBORD) && Calls.hasSpoedarts(owner) : s.getBlock() instanceof RoomBlock && Rooms.working(owner, role.room) >= 2) ensure(level, anchor, role, true, null);
     }
 
     /** The hospital is gone for good: its doctors leave. Those in unloaded chunks leave when their room block ticks again. */
@@ -322,9 +359,9 @@ public final class Doctors {
                 couch.openMenu(p, owner, anchor);
                 say(p, role, role.lines[0]);
             }
-            case APOTHEKER -> {
-                if (!(p.level().getBlockState(anchor).getBlock() instanceof nl.hospimc.block.RoomBlock cabinet)) { doc.discard(); return; }
-                cabinet.openMenu(p, owner, anchor);
+            case APOTHEKER, BOEKHOUDER -> {
+                if (!(p.level().getBlockState(anchor).getBlock() instanceof nl.hospimc.block.RoomBlock shop)) { doc.discard(); return; }
+                shop.openMenu(p, owner, anchor);
                 say(p, role, role.lines[p.getRandom().nextInt(role.lines.length)]);
             }
         }

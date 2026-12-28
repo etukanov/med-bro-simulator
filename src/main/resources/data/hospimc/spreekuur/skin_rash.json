@@ -1,0 +1,61 @@
+{
+  "complaint": "I have a rash. Do you want to see it?",
+  "questions": [
+    "Where?",
+    "Something new at home?",
+    "Does it itch?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Sunburn",
+      "treatment": "hospimc:bandage",
+      "answers": [
+        "Everywhere, except the shape of my shirt.",
+        "A trip to Oostende. One sunny hour.",
+        "It burns. I glow in the dark."
+      ],
+      "listen": "Ow. Ow. Cold! Ow."
+    },
+    {
+      "diagnosis": "New washing powder",
+      "treatment": "advice",
+      "answers": [
+        "Everywhere my clothes touch.",
+        "Yes, 'Alpine Thunder'. Three for two.",
+        "Yes, and I smell fantastic."
+      ],
+      "listen": "Heart fine. Smells like a mountain."
+    },
+    {
+      "diagnosis": "Scabies from the kot",
+      "treatment": "hospimc:pill_strip",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "Between my fingers. My flatmates too.",
+        "A free couch, from the street.",
+        "At night. All night. All of us."
+      ],
+      "listen": "You decide to keep some distance.",
+      "lab": "They have names now. The lab is fond of them.",
+      "radiology": "Nothing. We cleaned the scanner twice."
+    },
+    {
+      "diagnosis": "Highlighter poisoning",
+      "treatment": "hospimc:perfusie",
+      "needs": [
+        "lab",
+        "paaz"
+      ],
+      "answers": [
+        "Hands. And my face, when I sleep on my notes.",
+        "A new colour. Mint.",
+        "No, but it's fluorescent."
+      ],
+      "listen": "Heart recites the Krebs cycle.",
+      "lab": "The sample is yellow. And pink. And mint.",
+      "paaz": "Highlighted the whole questionnaire."
+    }
+  ]
+}

@@ -24,9 +24,9 @@ import java.util.UUID;
 
 /** Reception desk menu: top row = hospital info, upgrade tree and tier upgrade; the 5 rows below = shared storage. */
 public class DeskMenu extends ButtonMenu {
-    private static final Room[] ORDER = {Room.PHARMACY, Room.WAITING_ROOM, Room.CAFETERIA, Room.LAB, Room.EMERGENCY, Room.ICU, Room.OPERATING_ROOM, Room.RADIOLOGY, Room.LECTURE_HALL, Room.HELIPAD, Room.FACTURATIE, Room.PATHOLOGY, Room.PAAZ};
-    /** Menu slot of each room in ORDER: 1-7 in the top row, 9-12, 16 and 17 in the second row. */
-    private static final int[] SLOT = {1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 16, 17};
+    private static final Room[] ORDER = {Room.PHARMACY, Room.WAITING_ROOM, Room.CAFETERIA, Room.LAB, Room.EMERGENCY, Room.ICU, Room.OPERATING_ROOM, Room.RADIOLOGY, Room.LECTURE_HALL, Room.HELIPAD, Room.FACTURATIE, Room.PATHOLOGY, Room.PAAZ, Room.WARD};
+    /** Menu slot of each room in ORDER: 1-7 in the top row, 9-13, 16 and 17 in the second row. */
+    private static final int[] SLOT = {1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 16, 17, 13};
     private final UUID owner;
     private int ticks;
     private ServerPlayer viewer;
@@ -127,6 +127,7 @@ public class DeskMenu extends ButtonMenu {
             case FACTURATIE -> Items.GOLD_INGOT;
             case PATHOLOGY -> Items.BONE_BLOCK;
             case PAAZ -> ModItems.PAAZ_COUCH;
+            case WARD -> ModItems.NURSES_STATION;
         };
     }
 

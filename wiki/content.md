@@ -119,13 +119,13 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. A **Ticket Machine** and a **Number Display** make your patients wait properly. A blackboard, a vending machine, doorbells, a wheelchair and more are under *Items and recipes*.
 - **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
-**Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working, and the top tiers need a high-rank member.
+**Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working (except the Ward), and the top tiers need a high-rank member.
 
 | Tier | Cost | Needs a member of rank | New rooms |
 |---|---|---|---|
 | Praktijk | — | — | Pharmacy, Waiting Room |
 | Kliniek | €1.000 + items | — | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall, PAAZ |
-| Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology |
+| Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology, Ward (optional) |
 | Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |
 | UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day, and annexes |
 
@@ -138,16 +138,31 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
-| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh, medication, and weapons and trinkets up to Rare: at most €100 a day each player); buy XP items (limited per day) |
+| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh, medication, and weapons and trinkets up to Rare: at most €100 a day each player); buy XP items (limited per day), and iron (€6), gold (€20) and diamonds (€100): 16, 8 and 2 a day each player; at II a Boekhouder stands behind the counter |
 | Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP: up to +50% damage on a weapon, a sweep that also hits enemies next to your target, Protection on armor, and more |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |
 | Operating Room | stronger regeneration in your base |
 | Radiology Dept. | intruders glow; at II call mobs glow too |
 | Pathology | recovers call loot of members who die on a call |
+| Ward (optional) | only for the Spreekuur: rare patients stay the night, and your round the next day pays extra |
 | Helipad | a Supply Crate each day when the first member clocks in; level III: a free helicopter ride to a call once a day |
 
 A raider who kills the owner inside the base knocks a room down a level.
+
+## Spreekuur (seeing patients, optional)
+
+For days without fighting. Nobody comes until somebody opens the doors, and if you never do, you miss nothing: no rank, room or hospital tier needs it.
+
+1. **Open the doors** at your Reception Desk (**U**, Spreekuur tab). You need rank Stagiair, a working Waiting Room and daylight. Patients let themselves in and sit down.
+2. **Right-click a patient.** Ask questions, listen with a Stethoscope, or send them to your Lab, Radiology or PAAZ. Everything costs patience, the hearts under their name. They have 5, and slowly lose some while they wait.
+3. **Pick a diagnosis.** You get one try, and need the treatment with you. Right pays €10 (simple), €20 (one test) or €40 (rare), plus Career XP and your ereloonsupplement. Wrong gets you a one-star review, and one in four wants to fight about it.
+
+- **How many:** 3 patients a day in a Praktijk, up to 7 in a UZ. Only cases that your rooms can solve.
+- **Emergency Department:** urgent patients lie down on a bed within 8 blocks of its room block (2 at level I, 4 at level III). They lose patience four times as fast, so see them first.
+- **Ward:** some rare patients stay the night. Do your round the next day: read how they feel, give them what they need, and get €30 and 20 XP. No round? They go home by themselves.
+- **Done for today?** Press **Close the doors**, any time. The owner can switch the whole thing off in Settings.
+- **Your friends as patients:** put your own files in `config/hospimc_patients/` on the server. The example in that folder shows how, and `/reload` lets them in.
 
 ## Calls (raids)
 
@@ -198,6 +213,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 - **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
+- **Surprise events:** every few days something odd happens at a hospital where somebody is home, like an inspection, a strike of your own staff or a lost minister. The chat says what to do. Ignore it and it passes, nothing breaks.
 - **Kerstwacht (24 December to 6 January):** patients wear Santa hats, and on some days the Spoedbord has a **Man Stuck in a Chimney** call (+50% loot). Get him out and he turns out to be **De Kerstman**, who drops his **Kerstmuts**.
 - **Clocking in:** the first visit to your hospital each day.
 - **Days are longer** (15 minutes of daylight); nights are normal.
@@ -223,7 +239,8 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 * `/medbro border`: show your base's edge
 * `/call`, `/call home`, `/call abandon`: your current call, the free ride home after it, or give up
 * `/medbro top`: leaderboard
-* Operators: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first. `/medbro admin nightshift respectlight on|off` decides whether night shift patients only appear in the dark (off by default). They still walk through light to reach you.
+* Operators: `/medbro admin`, or the Admin button in the `Y` menu, opens the admin menu: change players, start events and change the settings without a restart.
+* Operators can also type it: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first. `/medbro admin nightshift respectlight on|off` decides whether night shift patients only appear in the dark (off by default). They still walk through light to reach you.
 
 ## Items and recipes
 

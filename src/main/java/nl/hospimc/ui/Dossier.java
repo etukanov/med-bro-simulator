@@ -32,7 +32,10 @@ import nl.hospimc.world.HospitalSettings;
 import nl.hospimc.world.Kas;
 import nl.hospimc.world.Role;
 import nl.hospimc.world.Rooms;
+import nl.hospimc.world.PatientCases;
 import nl.hospimc.world.Rooms.Room;
+import nl.hospimc.world.Spreekuur;
+import nl.hospimc.world.Ward;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,7 +48,7 @@ import java.util.UUID;
  * "Het Dossier" (the med-bro menu: key Y, or a Study Desk) with the class tree and sub-specialty tabs, and the
  * hospital menu (key U, or the Reception Desk / Receptionist) with the hospital upgrades, members and settings tabs.
  * Anyone can look anywhere, but things are only unlocked at the right desk: exams, class switches and sub-specialties at your Study Desk, hospital upgrades
- * at your Reception Desk. The server builds every page; the client (PanelScreen) only draws it.
+ * at your Reception Desk. Operators have a third menu, see AdminMenu. The server builds every page; the client (PanelScreen) only draws it.
  */
 public final class Dossier {
     private Dossier() {}
@@ -256,7 +259,12 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
-        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab.equals("guards") ? "hospital" : s.tab.startsWith(SWAP) ? "perks" : s.tab);
+        if (AdminMenu.isTab(s.tab)) {
+            if (AdminMenu.allowed(p)) ServerPlayNetworking.send(p, AdminMenu.page(p, s.tab));
+            else AdminMenu.deny(p);
+            return;
+        }
+        (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab.equals("guards") ? "hospital" : s.tab.startsWith(PATIENT) ? "spreekuur" : s.tab.startsWith(SWAP) ? "perks" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
             case "hospital" -> hospitalPage(p, s);
@@ -266,7 +274,8 @@ public final class Dossier {
             case "kas" -> kasPage(p, s);
             case "receptionist" -> receptionistPage(p, s);
             case "guards" -> guardsPage(p, s);
-            default -> s.tab.startsWith("member:") ? memberPage(p, s) : s.tab.startsWith(SWAP) ? perksPage(p, s) : treePage(p, s);
+            case "spreekuur" -> spreekuurPage(p, s);
+            default -> s.tab.startsWith(PATIENT) ? patientPage(p, s) : s.tab.startsWith("member:") ? memberPage(p, s) : s.tab.startsWith(SWAP) ? perksPage(p, s) : treePage(p, s);
         };
         ServerPlayNetworking.send(p, data);
     }
@@ -293,6 +302,13 @@ public final class Dossier {
         int colon = action.indexOf(':');
         String verb = colon < 0 ? action : action.substring(0, colon);
         String arg = colon < 0 ? "" : action.substring(colon + 1);
+        // The admin menu: operator rights are checked here on every click, so losing them (or a hacked game) gets nowhere.
+        if (AdminMenu.isTab(s.tab) || AdminMenu.isTab(action) || verb.equals("tab") && AdminMenu.isTab(arg)) {
+            if (!AdminMenu.allowed(p)) AdminMenu.deny(p);
+            else if (!verb.equals("tab")) AdminMenu.act(p, s.tab, action);
+            else if (AdminMenu.isTab(arg) || medbroTab(arg)) show(p, arg);
+            return;
+        }
         switch (verb) {
             case "tab" -> {
                 // Tabs only switch within the same menu.
@@ -486,6 +502,24 @@ public final class Dossier {
             case "setting" -> {
                 for (HospitalSettings.Switch sw : HospitalSettings.Switch.values()) if (sw.name().equals(arg)) HospitalSettings.flip(p, s.hospital, sw);
             }
+            case "opendoors" -> {
+                if (atReceptionDesk(p, s) == null) p.sendOverlayMessage(t("🏥 Go to your Reception Desk to do that.", ChatFormatting.RED));
+                else Spreekuur.open(p, s.hospital);
+            }
+            case "closedoors" -> {
+                if (s.hospital != null && Claims.isMember(p, s.hospital)) Spreekuur.close(s.hospital, p.getPlainTextName() + " closed the doors. Everyone goes home.");
+            }
+            case "ask", "listen", "test", "diagnose", "care" -> {
+                UUID patient = patientOf(s);
+                if (patient == null) break;
+                switch (verb) {
+                    case "ask" -> Spreekuur.ask(p, s.hospital, patient, number(arg));
+                    case "listen" -> Spreekuur.listen(p, s.hospital, patient);
+                    case "test" -> { Room r = roomById(arg); if (r != null) Spreekuur.test(p, s.hospital, patient, r); }
+                    case "care" -> { askCare(p, s, patient, number(arg)); return; }
+                    default -> { askTreatment(p, s, patient, number(arg)); return; }
+                }
+            }
             case "pay" -> {
                 int euros;
                 try { euros = arg.equals("all") ? nl.hospimc.career.Wallet.balance(p) : Integer.parseInt(arg); } catch (NumberFormatException e) { break; }
@@ -534,6 +568,15 @@ public final class Dossier {
         refresh(p, s);
     }
 
+    /** Turns to another page of the menu that is open; does nothing if none is. */
+    static void show(ServerPlayer p, String tab) {
+        Session s = SESSIONS.get(p.getUUID());
+        if (s == null) return;
+        Session n = s.withTab(tab);
+        SESSIONS.put(p.getUUID(), n);
+        send(p, n);
+    }
+
     /** Sends the page again, if the player is still on it. */
     private static void refresh(ServerPlayer p, Session s) {
         if (SESSIONS.get(p.getUUID()) == s) send(p, s);
@@ -547,7 +590,11 @@ public final class Dossier {
         refresh(p, s);
     }
 
-    private static UUID uuid(String s) {
+    private static int number(String s) {
+        try { return Integer.parseInt(s); } catch (NumberFormatException e) { return -1; }
+    }
+
+    static UUID uuid(String s) {
         try { return UUID.fromString(s); } catch (IllegalArgumentException e) { return null; }
     }
 
@@ -581,11 +628,13 @@ public final class Dossier {
         if (medbroTab(s.tab)) return List.of(
                 new PanelData.Tab("tab:tree", Component.literal("🌳 Class tree"), s.tab.equals("tree")),
                 new PanelData.Tab("tab:perks", Component.literal("🩺 Sub-specialty"), !s.tab.equals("tree")));
-        return List.of(
+        List<PanelData.Tab> tabs = new ArrayList<>(List.of(
                 new PanelData.Tab("tab:hospital", Component.literal("🏥 Hospital"), s.tab.equals("hospital") || s.tab.equals("guards")),
                 new PanelData.Tab("tab:members", Component.literal("👥 Members"), s.tab.startsWith("member") || s.tab.equals("invites")),
                 new PanelData.Tab("tab:kas", Component.literal("💶 Kas"), s.tab.equals("kas")),
-                new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings") || s.tab.equals("receptionist")));
+                new PanelData.Tab("tab:settings", Component.literal("⚙ Settings"), s.tab.equals("settings") || s.tab.equals("receptionist"))));
+        if (s.hospital != null && Spreekuur.enabled(s.hospital)) tabs.add(3, new PanelData.Tab("tab:spreekuur", Component.literal("🤒 Spreekuur"), s.tab.equals("spreekuur") || s.tab.startsWith(PATIENT)));
+        return tabs;
     }
 
     private static Component title() {
@@ -596,11 +645,11 @@ public final class Dossier {
         return Component.literal(owner == null ? "🏥 Hospital" : "🏥 " + Hospital.name(owner));
     }
 
-    private static net.minecraft.network.chat.MutableComponent t(String s) { return Component.literal(s); }
+    static net.minecraft.network.chat.MutableComponent t(String s) { return Component.literal(s); }
 
-    private static net.minecraft.network.chat.MutableComponent t(String s, ChatFormatting c) { return Component.literal(s).withStyle(c); }
+    static net.minecraft.network.chat.MutableComponent t(String s, ChatFormatting c) { return Component.literal(s).withStyle(c); }
 
-    private static ItemStack stack(Item item) { return new ItemStack(item); }
+    static ItemStack stack(Item item) { return new ItemStack(item); }
 
     // ───────────────────────────── class tree ─────────────────────────────
 
@@ -668,7 +717,7 @@ public final class Dossier {
         };
     }
 
-    private static Item rankIcon(Rank r) {
+    static Item rankIcon(Rank r) {
         if (r.isProfessor()) return ModItems.DE_BORON;
         return switch (r) {
             case ASPIRANT -> ModItems.EXAM_PENCIL;
@@ -800,6 +849,7 @@ public final class Dossier {
                 .append(subs.isEmpty() ? Component.empty() : t("  ·  " + subText, ChatFormatting.LIGHT_PURPLE));
         Component footer = desk ? t("Study Desk: click a yellow class to take its exam. Scroll for the endgame.")
                 : t("Just looking? Exams, switches and the PhD happen at your Study Desk.");
+        if (AdminMenu.allowed(p)) buttons.add(AdminMenu.button());
         return new PanelData("tree", title(), hint, footer, cols, 40, tabs(s), tiles, links, buttons, false);
     }
 
@@ -891,6 +941,7 @@ public final class Dossier {
                     t("Trade " + sub.displayName + " for another one."), t("Costs " + price + ".", ChatFormatting.GOLD),
                     no == null ? t("▶ Click, then pick the new one.", ChatFormatting.YELLOW) : t("✖ " + no, ChatFormatting.RED))));
         }
+        if (old == null && AdminMenu.allowed(p)) buttons.add(AdminMenu.button());
         Component hint = old != null ? t("Switching " + old.displayName + " for another one (" + price + "). Nothing is paid until you say yes.")
                 : t("Pick 1 sub-specialty for your class. From Staflid/Praktijkhouder: a Fellowship (a 2nd one).");
         Component footer = old != null ? t("Click the new sub-specialty, then Confirm Selection.")
@@ -917,6 +968,7 @@ public final class Dossier {
             case FACTURATIE -> Items.GOLD_INGOT;
             case PATHOLOGY -> Items.BONE_BLOCK;
             case PAAZ -> ModItems.PAAZ_COUCH;
+            case WARD -> ModItems.NURSES_STATION;
         };
     }
 
@@ -951,7 +1003,7 @@ public final class Dossier {
                     Hospital.topMemberTier(owner, p) >= tt.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             for (Room rr : Room.values()) {
                 int need = tt.roomLevelNeeded(rr.minTier);
-                if (need > 0 && tt.ordinal() > tier.ordinal()) tip.add(t("Needs " + rr.displayName + " level " + Rooms.roman(need), Rooms.level(owner, rr) >= need ? ChatFormatting.GREEN : ChatFormatting.RED));
+                if (!rr.optional() && need > 0 && tt.ordinal() > tier.ordinal()) tip.add(t("Needs " + rr.displayName + " level " + Rooms.roman(need), Rooms.level(owner, rr) >= need ? ChatFormatting.GREEN : ChatFormatting.RED));
             }
             if (tt.ordinal() > 0) tip.add(t("Cost: " + tt.costText(), ChatFormatting.GRAY));
             tip.add(Component.empty());
@@ -1273,6 +1325,8 @@ public final class Dossier {
                 "Slow and weaken: Waiting Room II gives visitors", "Slowness, Radiology Dept. III Slowness and Weakness.", "Radiology's glow and warning stay either way.");
         switchTile(tiles, owner, why, HospitalSettings.Switch.VISITING_HOURS, ModItems.PENLAMPJE, "What do your guards do to outsiders?", "● Leave them alone", "○ Send them away",
                 "Send them away: a warning, 10 seconds, then the flashlight.", "Leave them alone: only monsters, and outsiders who get violent.");
+        if (nl.hospimc.Config.get().spreekuurEnabled) switchTile(tiles, owner, why, HospitalSettings.Switch.NO_SPREEKUUR, ModItems.STETHOSCOPE, "Can colleagues open the doors for patients?", "● Never", "○ When they like",
+                "When they like: patients only come after somebody opens the doors.", "Never: no Spreekuur here, and no tab for it.");
         String welcome = HospitalSettings.welcome(owner);
         List<Component> tip = new ArrayList<>(List.of(t("Welcome message", ChatFormatting.AQUA), t("Visitors get this in chat when they walk in.", ChatFormatting.GRAY)));
         if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));
@@ -1344,6 +1398,143 @@ public final class Dossier {
         return new PanelData("receptionist", hospitalTitle(owner), t("💁 Who runs your desk?", ChatFormatting.AQUA),
                 t("Changes right away. They keep the job, whatever you pick."), 4, 66, tabs(s), tiles, List.of(),
                 List.of(new PanelData.Button("tab:settings", t("◀ Back"), true, List.of())), false);
+    }
+
+    // ───────────────────────────── the Spreekuur ─────────────────────────────
+
+    /** The file of one patient: "patient:" + their id. */
+    private static final String PATIENT = "patient:";
+
+    private static UUID patientOf(Session s) { return s.tab.startsWith(PATIENT) && s.hospital != null ? uuid(s.tab.substring(PATIENT.length())) : null; }
+
+    public static void openPatient(ServerPlayer p, UUID hospital, UUID patient) { open(p, Source.POCKET, null, hospital, PATIENT + patient); }
+
+    /** Something changed at the Spreekuur of this hospital: everyone who is looking at it sees it right away. */
+    public static void refreshSpreekuur(net.minecraft.server.MinecraftServer server, UUID hospital) {
+        for (var e : Map.copyOf(SESSIONS).entrySet()) {
+            Session s = e.getValue();
+            if (!hospital.equals(s.hospital) || !s.tab.equals("spreekuur") && !s.tab.startsWith(PATIENT)) continue;
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p != null) ServerPlayNetworking.send(p, (s.tab.equals("spreekuur") ? spreekuurPage(p, s) : patientPage(p, s)).asLive());
+        }
+    }
+
+    private static PanelData spreekuurPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital;
+        if (owner == null || !Spreekuur.enabled(owner)) return hospitalPage(p, s.withTab("hospital"));
+        boolean open = Spreekuur.isOpen(owner), desk = atReceptionDesk(p, s) != null;
+        String why = Spreekuur.openBlocker(p, owner);
+        int done = Spreekuur.doneToday(owner), max = Spreekuur.perDay(owner);
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        tiles.add(new PanelData.Tile(0, 0, stack(ModItems.ENTRANCE_DOOR), t(open ? "Doors open" : "Doors closed"), t(open ? "Patients walk in one by one and sit in your Waiting Room." : "Nobody comes until you open them. Nobody minds, either."),
+                t(open ? "● Open" : "○ Closed"), open ? GREEN : GRAY, open, false, "", List.of(t("Spreekuur", ChatFormatting.AQUA),
+                t("Right-click a patient to open their file. Ask, listen, test, and pick a diagnosis.", ChatFormatting.GRAY),
+                t("It costs nothing to leave this closed.", ChatFormatting.GRAY))));
+        tiles.add(new PanelData.Tile(1, 0, stack(ModItems.PATIENT_FILE), t("Today"), t(done >= max ? "All done. New patients come tomorrow." : (max - done) + " more could come today."),
+                t(done + " of " + max + " seen"), done >= max ? GREEN : YELLOW, false, false, "", List.of(t("Bigger hospitals get more patients, and stranger ones.", ChatFormatting.GRAY),
+                t("Simple €" + PatientCases.Kind.SIMPLE.euros + ", with a test €" + PatientCases.Kind.TEST.euros + ", rare €" + PatientCases.Kind.RARE.euros + ", plus your ereloonsupplement.", ChatFormatting.GRAY))));
+        for (Spreekuur.Visit v : Spreekuur.present(owner)) {
+            int i = tiles.size();
+            tiles.add(new PanelData.Tile(i % 4, i / 4, portrait(v.look), t(v.name), t("\"" + v.problem.complaint() + "\""), t(patience(v.patience()) + (v.inSpoed() ? "  Spoed!" : "")), v.patience() > 2 ? GREEN : v.patience() > 1 ? GOLD : RED,
+                    false, false, "", List.of(t("Right-click them to open their file.", ChatFormatting.GRAY))));
+        }
+        for (Ward.Stay w : Ward.of(owner)) {
+            int i = tiles.size();
+            tiles.add(new PanelData.Tile(i % 4, i / 4, portrait(w.look()), t(w.name()), t(w.ready() ? "\"" + w.line() + "\"" : "Sleeping it off: " + w.diagnosis() + "."), t(w.ready() ? "🛏 Ready for your round" : "🛏 On the Ward"),
+                    w.ready() ? YELLOW : AQUA, w.ready(), false, "", List.of(t(w.ready() ? "Right-click them, or their bed." : "Your round is tomorrow.", ChatFormatting.GRAY), t("No time? They go home by themselves.", ChatFormatting.GRAY))));
+        }
+        String cant = why != null ? why : desk ? null : "Go to your Reception Desk for this.";
+        PanelData.Button button = open ? new PanelData.Button("closedoors", t("Close the doors"), true, List.of(t("Everyone goes home. Whoever wasn't treated can come back today.")))
+                : new PanelData.Button("opendoors", t("Open the doors"), cant == null, List.of(cant == null ? t("▶ Let them in", ChatFormatting.YELLOW) : t("✖ " + cant, ChatFormatting.RED)));
+        return new PanelData("spreekuur", hospitalTitle(owner), t("🤒 Spreekuur", ChatFormatting.AQUA).append(t("  ·  optional, only when you feel like it")),
+                t(cant != null && !open ? cant : open ? "Right-click a patient to start." : "Ready when you are, dokter."), 4, 66, tabs(s), tiles, List.of(), List.of(button), false);
+    }
+
+    private static String patience(int left) { return "♥".repeat(left) + "♡".repeat(Math.max(0, Spreekuur.PATIENCE - left)); }
+
+    private static PanelData patientPage(ServerPlayer p, Session s) {
+        UUID owner = s.hospital, id = patientOf(s);
+        Ward.Stay stay = id == null ? null : Ward.stay(owner, id);
+        if (stay != null && Ward.fileBlocker(p, owner, id) == null) return roundPage(p, s, stay);
+        String gone = id == null ? "That patient has left." : Spreekuur.fileBlocker(p, owner, id);
+        if (gone != null) return new PanelData(s.tab, hospitalTitle(owner), t("🤒 Patient file", ChatFormatting.AQUA), t(gone), 1, 50, tabs(s),
+                List.of(new PanelData.Tile(0, 0, stack(ModItems.PATIENT_FILE), t("Nobody here"), t(gone), t("Next, please"), GRAY, false, false, "", List.of())), List.of(), List.of(), false);
+        Spreekuur.Visit v = Spreekuur.visit(owner, id);
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        boolean away = v.testing() != null;
+        for (int i = 0; i < PatientCases.QUESTIONS; i++) clue(tiles, i, 0, stack(Items.PAPER), v.problem.questions().get(i), v.asked(i) ? "\"" + v.cause.answers().get(i) + "\"" : null, "Ask", 1, away ? null : "ask:" + i, null);
+        String noScope = Career.countItem(p, ModItems.STETHOSCOPE) == 0 ? "Bring a Stethoscope." : null;
+        clue(tiles, 3, 0, stack(ModItems.STETHOSCOPE), "Listen", v.listened() ? v.cause.listen() : null, "Listen", 1, away ? null : "listen", noScope);
+        int row = 1, x = 0;
+        for (Room r : new Room[]{Room.LAB, Room.RADIOLOGY, Room.PAAZ}) {
+            if (Rooms.working(owner, r) == 0) continue;
+            String result = v.tested(r) ? v.cause.result(r) : v.testing() == r ? "On the way there, or on the way back." : null;
+            clue(tiles, x++, row, stack(roomIcon(r)), r.displayName, result, "Send them", Spreekuur.testCost(owner, r), away ? null : "test:" + r.name(), null);
+        }
+        if (x > 0) row++;
+        for (int i = 0; i < v.choices.size(); i++) {
+            PatientCases.Cause c = v.choices.get(i);
+            boolean out = v.ruledOut(c);
+            String why = away ? v.name + " is being examined." : Spreekuur.treatBlocker(p, owner, c);
+            tiles.add(new PanelData.Tile(i, row, c.item() != null ? stack(c.item()) : c.operation() ? stack(roomIcon(Room.OPERATING_ROOM)) : stack(Items.WRITABLE_BOOK), t(c.diagnosis()), t(c.treatment()),
+                    t(out ? "✖ Ruled out" : why == null ? "▶ This is it" : away ? "✖ Not now" : c.item() != null ? "✖ Bring one" : "✖ No Operating Room"), out || why != null ? RED : GOLD, !out, out, out ? "" : "diagnose:" + i,
+                    List.of(t(c.diagnosis(), ChatFormatting.AQUA), t("Treatment: " + c.treatment(), ChatFormatting.GRAY),
+                            out ? t("The test says no.", ChatFormatting.RED) : why == null ? t("▶ Click if you are sure", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
+        }
+        return new PanelData(s.tab, t("🤒 " + v.name), t("\"" + v.problem.complaint() + "\"", ChatFormatting.AQUA),
+                t("Patience: " + patience(v.patience()) + (v.inSpoed() ? "  It's urgent, they lose it fast. At zero they walk out." : "  Questions, tests and waiting cost some. At zero they walk out.")), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
+    /** Somebody on the Ward: how they feel, and what a doctor can do about it. */
+    private static PanelData roundPage(ServerPlayer p, Session s, Ward.Stay stay) {
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        for (Ward.Care c : Ward.Care.values()) {
+            String why = stay.ready() ? Ward.careBlocker(p, c) : "Let them sleep. Do your round tomorrow.";
+            tiles.add(new PanelData.Tile(c.ordinal(), 0, stack(c.item() != null ? c.item() : Items.CLOCK), t(c.displayName), Component.empty(), t(why == null ? "▶ Give it" : stay.ready() ? "✖ Bring one" : "✖ Tomorrow"),
+                    why == null ? GOLD : RED, why == null, false, "care:" + c.ordinal(), List.of(t(c.displayName, ChatFormatting.AQUA), why == null ? t("▶ Click if you are sure", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
+        }
+        return new PanelData(s.tab, t("🛏 " + stay.name()), t(stay.ready() ? "\"" + stay.line() + "\"" : "Zzz. " + stay.diagnosis() + ", treated. Staying the night.", ChatFormatting.AQUA),
+                t(stay.ready() ? "What do they need? One try. No round means no bonus, nothing worse." : "Your round is tomorrow."), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
+    private static void askCare(ServerPlayer p, Session s, UUID patient, int choice) {
+        if (choice < 0 || choice >= Ward.Care.values().length) return;
+        Ward.Care c = Ward.Care.values()[choice];
+        String why = Ward.fileBlocker(p, s.hospital, patient);
+        Ward.Stay stay = why == null ? Ward.stay(s.hospital, patient) : null;
+        if (stay != null) why = stay.ready() ? Ward.careBlocker(p, c) : "Let them sleep. Do your round tomorrow.";
+        if (why != null) {
+            p.sendOverlayMessage(t("✖ " + why, ChatFormatting.RED));
+            refresh(p, s);
+            return;
+        }
+        ask(p, c.item() != null ? c.item() : Items.CLOCK, c.displayName + " for " + stay.name() + "?", List.of(t("\"" + stay.line() + "\"", ChatFormatting.AQUA),
+                t(c.item() != null ? "Uses one. You only get one try." : "You only get one try.", ChatFormatting.RED)), "Give it", true, () -> Ward.give(p, s.hospital, patient, choice));
+    }
+
+    /** A question or test: result is null until it's done. */
+    private static void clue(List<PanelData.Tile> tiles, int x, int y, ItemStack icon, String title, String result, String verb, int cost, String action, String why) {
+        boolean done = result != null;
+        String price = "-" + cost + " ♥";
+        tiles.add(new PanelData.Tile(x, y, icon, t(title), t(done ? result : ""), t(done ? "✔" : why != null ? "✖ " + why : verb + "  " + price), done ? GREEN : why != null || action == null ? RED : YELLOW, done, false,
+                done || why != null || action == null ? "" : action, List.of(t(title, ChatFormatting.AQUA), done ? t(result) : why != null ? t("✖ " + why, ChatFormatting.RED) : t("Costs " + cost + " patience.", ChatFormatting.GRAY))));
+    }
+
+    /** They picked a diagnosis. The pop-up shows the treatment, and never whether it's right. */
+    private static void askTreatment(ServerPlayer p, Session s, UUID patient, int choice) {
+        String why = Spreekuur.fileBlocker(p, s.hospital, patient);
+        Spreekuur.Visit v = why == null ? Spreekuur.visit(s.hospital, patient) : null;
+        if (v != null && (choice < 0 || choice >= v.choices.size())) return;
+        if (v != null) why = v.testing() != null ? v.name + " is being examined." : Spreekuur.treatBlocker(p, s.hospital, v.choices.get(choice));
+        if (why != null) {
+            p.sendOverlayMessage(t("✖ " + why, ChatFormatting.RED));
+            refresh(p, s);
+            return;
+        }
+        PatientCases.Cause c = v.choices.get(choice);
+        ask(p, c.item() != null ? c.item() : ModItems.PATIENT_FILE, "You sure " + v.name + " has: " + c.diagnosis() + "?", List.of(
+                t("Treatment: " + c.treatment() + (c.item() != null ? " (uses one)" : ""), ChatFormatting.GREEN),
+                t("You only get one try.", ChatFormatting.RED)), "Treat", true, () -> Spreekuur.treat(p, s.hospital, patient, choice));
     }
 
     /** Their face as an icon (painted by tools/staff_looks.py). */

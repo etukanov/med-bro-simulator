@@ -1,0 +1,61 @@
+{
+  "complaint": "I'm out of breath all the time.",
+  "questions": [
+    "When does it happen?",
+    "Do you smoke?",
+    "Any animals at home?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Out of shape",
+      "treatment": "advice",
+      "answers": [
+        "On the stairs. Any stairs.",
+        "No. I don't do anything.",
+        "A dog. My wife walks him."
+      ],
+      "listen": "Lungs clean. As good as unused."
+    },
+    {
+      "diagnosis": "Common cold",
+      "treatment": "hospimc:dafalgan",
+      "answers": [
+        "Since Tuesday. By dose is blocked.",
+        "Do. I bean, no.",
+        "A cat, but she sleeps outside."
+      ],
+      "listen": "Rattling, but only from the nose."
+    },
+    {
+      "diagnosis": "Cat allergy",
+      "treatment": "hospimc:ventolin",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "At home. Mostly on the couch.",
+        "Never.",
+        "Just a few cats. Eleven."
+      ],
+      "listen": "It squeaks. Like a cat, actually.",
+      "lab": "Allergic to cats. The sample was 40% cat.",
+      "radiology": "Clean lungs. One cat on the scanner."
+    },
+    {
+      "diagnosis": "Swallowed a whistle",
+      "treatment": "operation",
+      "needs": [
+        "lab",
+        "radiology"
+      ],
+      "answers": [
+        "Since my son's birthday party.",
+        "No, but I do whistle.",
+        "A dog. He comes every time I breathe out."
+      ],
+      "listen": "Fweeeet.",
+      "lab": "Normal, for a referee.",
+      "radiology": "One whistle. Left lung. Good brand."
+    }
+  ]
+}
