@@ -1322,7 +1322,7 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
 | **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
-| **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next of 4 drawings; the Lecture Hall needs one |
+| **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next drawing: 4 of them, and an empty board. Boards next to or above each other, facing the same way, join into one big board; the Lecture Hall needs one |
 | **Course Notes** | 2 Books + 2 Paper, crosswise | right-click: study, briefly |
 | **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
 | **Doorbells** | 8 Stone Buttons around a Copper Ingot | eight buttons; everybody of the hospital sees which one was rung |

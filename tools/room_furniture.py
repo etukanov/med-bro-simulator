@@ -32,6 +32,12 @@ INK = {'w': (246, 247, 250), 'k': (30, 32, 38), 'r': (206, 36, 38), 'R': (140, 2
 def material(mat, w, h, side, rnd):
     colour, kind = mat
     im = Image.new('RGBA', (w, h))
+    if kind in ('slate', 'beam'):                                          # smooth and wood without darker edges, for blocks that join into one surface
+        for y in range(h):
+            for x in range(w):
+                k = rnd.choice((1, 1, 1, .985, 1.01)) if kind == 'slate' else (1.0, .92, 1.07, .96)[(y + (x // 5) * 3) % 4] * rnd.choice((1, .98))
+                im.putpixel((x, y), shade(colour, k) + (255,))
+        return im
     for y in range(h):
         for x in range(w):
             k = {'smooth': rnd.choice((1, 1, 1, .985, 1.01)), 'cloth': rnd.choice((1, .95, 1.04, .98)),
