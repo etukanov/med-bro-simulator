@@ -125,9 +125,9 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 |---|---|---|---|
 | Praktijk | — | — | Pharmacy, Waiting Room |
 | Kliniek | €1.000 + items | — | Cafeteria, Lab, Emergency Department, Facturation department, Lecture Hall, PAAZ |
-| Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology, Ward (optional) |
-| Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad |
-| UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day, and annexes |
+| Regionaal Ziekenhuis | €4.000 + items | — | ICU, Operating Room, Radiology Dept., Pathology, Ward (optional), and 2 calls at the same time |
+| Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad, and 3 calls at the same time |
+| UZ | €30.000 + items | 8 (Professor) | the top: a second Code Zwart call every day, 4 calls at the same time, and annexes |
 
 **Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
 
@@ -166,12 +166,14 @@ For days without fighting. Nobody comes until somebody opens the doors, and if y
 
 ## Calls (raids)
 
-The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running call and the calls still waiting.
+The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running calls and the ones still waiting.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank. Everyone else in the hospital sees the call at the top right of their screen and joins by walking into the zone, until the mini-boss is down.
 2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
 3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. Ambulance chasers hunt you until you're gone, and if you die the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.
+
+**Two teams?** A Regionaal Ziekenhuis can run 2 calls at the same time, a Ziekenhuisnetwerk 3 and a UZ 4. Everyone is on one call at a time. To split up, take another call from the board, or click your colleagues' call in the bottom row of the Spoedbord to join it.
 
 **Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
 

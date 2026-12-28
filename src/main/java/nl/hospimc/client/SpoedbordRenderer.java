@@ -20,7 +20,7 @@ import nl.hospimc.block.SpoedbordBlockEntity.Screen;
 
 import java.util.List;
 
-/** Draws what's on the Spoedbord: the running call and the calls you can still take. The screen itself is part of the block model. */
+/** Draws what's on the Spoedbord: the running calls and the ones you can still take. The screen itself is part of the block model. */
 public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEntity, SpoedbordRenderer.State> {
     private static final int FULL_BRIGHT = 0xF000F0, LINE = 10, PAD = 4, HEADER = 13;
     private static final int RED = 0xFFC81E20, WHITE = 0xFFF4F4F0, TEXT = 0xFFDCE8F0, DIM = 0xFF7F95A8, PANEL = 0xFF1B2C3F, TRACK = 0xFF35495E, INK = 0xFF10161E;
@@ -85,7 +85,9 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
         c.right(fit(s.hospital(), w - PAD - left), w - PAD, 3, WHITE);
 
         int y = HEADER + 3;
-        if (s.running().isPresent()) y = running(c, s.running().get(), now, w, y);
+        List<Running> running = s.running();
+        if (running.size() == 1) y = running(c, running.getFirst(), now, w, y);
+        else if (!running.isEmpty()) y = running(c, running, now, w, y);
         else {
             c.centred(fit("No call running. Suspiciously quiet.", w - 2 * PAD), w, y + 3, DIM);
             y += LINE + 8;
@@ -129,9 +131,8 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
         int name = chip(c, r.call(), x, y);
         String time = "";
         if (r.endsAt() > 0) {
-            long s = Math.max(0, r.endsAt() - now) / 20;
-            time = s / 60 + ":" + (s % 60 < 10 ? "0" : "") + s % 60;
-            c.right(time, end, y, s < 120 ? 0xFFFF6B6B : TEXT);
+            time = time(r, now);
+            c.right(time, end, y, r.endsAt() - now < 120 * 20 ? 0xFFFF6B6B : TEXT);
         }
         c.text(fit(r.call().name(), end - name - (time.isEmpty() ? 0 : font.width(time) + 6)), name, y, WHITE);
         y += LINE + 1;
@@ -146,6 +147,43 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
         c.text(place, x, y, DIM);
         c.right(fit(r.team(), end - x - font.width(place) - 8), end, y, DIM);
         return y + LINE + 4;
+    }
+
+    /** Several calls at once: a smaller box each, from three on only one line, so the calls that wait still fit. */
+    private int running(Canvas c, List<Running> calls, long now, int w, int y) {
+        boolean small = calls.size() > 2;
+        int height = small ? LINE + 3 : 2 * LINE + 4, x = PAD + 6, end = w - PAD - 3;
+        for (Running r : calls) {
+            int color = 0xFF000000 | r.call().color(), top = y + 2, name = chip(c, r.call(), x, top);
+            c.rect(PAD, y, w - PAD, y + height, PANEL, 1);
+            c.rect(PAD, y, PAD + 3, y + height, color, 2);
+            if (r.goal() > 0) {
+                c.rect(x, y + height - 2, end, y + height - 1, TRACK, 2);
+                c.rect(x, y + height - 2, x + (end - x) * r.done() / r.goal(), y + height - 1, color, 3);
+            }
+            if (small) {
+                String objective = fit(r.objective(), (end - name) * 7 / 10);
+                c.right(objective, end, top, TEXT);
+                c.text(fit(r.call().name(), end - name - font.width(objective) - 6), name, top, WHITE);
+            } else {
+                String team = fit(r.team(), (end - x) / 2);
+                String time = "";
+                if (r.endsAt() > 0) {
+                    time = time(r, now);
+                    c.right(time, end, top, r.endsAt() - now < 120 * 20 ? 0xFFFF6B6B : TEXT);
+                }
+                c.text(fit(r.call().name(), end - name - (time.isEmpty() ? 0 : font.width(time) + 6)), name, top, WHITE);
+                c.right(team, end, top + LINE, DIM);
+                c.text(fit(r.objective(), end - x - font.width(team) - 6), x, top + LINE, TEXT);
+            }
+            y += height + 1;
+        }
+        return y + 2;
+    }
+
+    private static String time(Running r, long now) {
+        long s = Math.max(0, r.endsAt() - now) / 20;
+        return s / 60 + ":" + (s % 60 < 10 ? "0" : "") + s % 60;
     }
 
     /** The triage level on its own colour. Returns where the text after it starts. */

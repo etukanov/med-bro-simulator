@@ -17,7 +17,6 @@ import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
 
 import java.util.List;
-import java.util.Optional;
 
 /** What the Spoedbord shows. The server works it out twice a second and sends it to everyone near when it changed; it is never saved. */
 public class SpoedbordBlockEntity extends BlockEntity {
@@ -28,7 +27,7 @@ public class SpoedbordBlockEntity extends BlockEntity {
                 Codec.STRING.fieldOf("name").forGetter(Call::name), Codec.STRING.fieldOf("place").forGetter(Call::place)).apply(i, Call::new));
     }
 
-    /** The running call. goal 0 = nothing to count; endsAt is in game time, 0 = no time limit yet. */
+    /** A running call. goal 0 = nothing to count; endsAt is in game time, 0 = no time limit yet. */
     public record Running(Call call, String objective, int done, int goal, long endsAt, String team) {
         static final Codec<Running> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Call.CODEC.fieldOf("call").forGetter(Running::call), Codec.STRING.fieldOf("objective").forGetter(Running::objective),
@@ -37,10 +36,10 @@ public class SpoedbordBlockEntity extends BlockEntity {
     }
 
     /** hospital is empty outside a hospital. waiting is empty while everybody of the hospital is offline. */
-    public record Screen(String hospital, Optional<Running> running, List<Call> waiting) {
-        public static final Screen NO_SIGNAL = new Screen("", Optional.empty(), List.of());
+    public record Screen(String hospital, List<Running> running, List<Call> waiting) {
+        public static final Screen NO_SIGNAL = new Screen("", List.of(), List.of());
         static final Codec<Screen> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.STRING.fieldOf("hospital").forGetter(Screen::hospital), Running.CODEC.optionalFieldOf("running").forGetter(Screen::running),
+                Codec.STRING.fieldOf("hospital").forGetter(Screen::hospital), Running.CODEC.listOf().fieldOf("running").forGetter(Screen::running),
                 Call.CODEC.listOf().fieldOf("waiting").forGetter(Screen::waiting)).apply(i, Screen::new));
     }
 

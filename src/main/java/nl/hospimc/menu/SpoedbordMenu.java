@@ -23,6 +23,7 @@ import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.EventItOutage;
+import nl.hospimc.world.Hospital;
 import nl.hospimc.world.MugRide;
 import nl.hospimc.world.MugRide.Ride;
 import nl.hospimc.world.Rampenplan;
@@ -32,18 +33,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Spoedbord menu: how calls work, today's calls and the running call (click to abandon); below them, the helpers you can hire and the rides to a call. */
+/** Spoedbord menu: how calls work, today's calls and your running call (click to abandon); below them, the helpers you can hire, the rides to a call and your colleagues' calls (click to join). */
 public class SpoedbordMenu extends ButtonMenu {
     private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
     private static final int RAMPENPLAN = 5;
     private static final int HELPER_INFO = 9;
     private static final int[] HELPER_COLS = {11, 13, 15, 17};
     private static final int RIDE = 18, MUG = 20, HELICOPTER = 24;
+    private static final int[] JOIN_COLS = {21, 22, 23, 26};
     private final ServerPlayer viewer;
     /** The Code Zwart they clicked on without a team. */
     private Calls.Offer confirmAlone;
     /** During an IT-storing: the calls behind the nonsense, in the order of the buttons. */
     private List<Calls.Offer> blind;
+    /** The calls behind the join buttons, as shown. */
+    private List<Calls.MapCall> joinable = List.of();
     private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
     /** The ride button that was just refused and why. It's shown on the button, because the menu covers messages above the hotbar. */
     private int refusedRide = -1;
@@ -68,6 +72,12 @@ public class SpoedbordMenu extends ButtonMenu {
         how.add(line("It only counts once you're back inside your", ChatFormatting.GOLD));
         how.add(line("hospital. Die, and it's on the floor for anyone.", ChatFormatting.RED));
         how.add(line("Ambulance chasers hunt you until you leave.", ChatFormatting.RED));
+        UUID own = Claims.hospitalOf(viewer);
+        if (own != null) {
+            int most = Hospital.tier(own).calls;
+            how.add(Component.empty());
+            how.add(line("Your " + Hospital.tier(own).prefix + " can run " + most + (most == 1 ? " call at a time." : " calls at the same time."), ChatFormatting.AQUA));
+        }
         icons.setItem(0, icon(Items.BELL, Component.literal("🚑 Spoedbord").withStyle(ChatFormatting.RED), how, false));
 
         UUID h = Claims.hospitalOf(viewer);
@@ -99,10 +109,12 @@ public class SpoedbordMenu extends ButtonMenu {
             List<Component> lore = new ArrayList<>();
             lore.add(line(status, ChatFormatting.AQUA));
             lore.add(Component.empty());
-            lore.add(confirmAbandon ? line(!Helpers.isWorking(viewer) ? "⚠ Click again to really abandon the call"
+            if (Calls.canAbandon(viewer)) lore.add(confirmAbandon ? line(!Helpers.isWorking(viewer) ? "⚠ Click again to really abandon the call"
                     : "⚠ Click again to really abandon the call (helpers keep the euros)", ChatFormatting.RED) : line("Click: abandon the call", ChatFormatting.DARK_GRAY));
             icons.setItem(8, icon(Items.RECOVERY_COMPASS, Component.literal("📟 Running call").withStyle(ChatFormatting.AQUA), lore, true));
         }
+        joinable = Calls.joinable(viewer);
+        for (int i = 0; i < JOIN_COLS.length && i < joinable.size(); i++) icons.setItem(JOIN_COLS[i], joinIcon(joinable.get(i)));
         if (EventItOutage.at(h)) {
             if (blind == null) blind = EventItOutage.shuffled(viewer, h);
             for (int i = 0; i < OFFER_COLS.length && i < blind.size(); i++) icons.setItem(OFFER_COLS[i], blindIcon());
@@ -128,6 +140,18 @@ public class SpoedbordMenu extends ButtonMenu {
         icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
         if (refusedRide >= 0) icons.setItem(refusedRide, icon(Items.BARRIER, Component.literal("✖ " + refusal).withStyle(ChatFormatting.RED),
                 List.of(line("Click to try again", ChatFormatting.DARK_GRAY)), false));
+    }
+
+    /** A call colleagues are on. */
+    private ItemStack joinIcon(Calls.MapCall c) {
+        String why = Calls.leaveBlocker(viewer);
+        List<Component> lore = new ArrayList<>();
+        lore.add(line(Calls.describe(viewer, c), ChatFormatting.AQUA));
+        lore.add(line("Team: " + Calls.teamNames(c), ChatFormatting.GRAY));
+        lore.add(Component.empty());
+        lore.add(why != null ? line("✖ " + why, ChatFormatting.RED)
+                : line(Calls.onCall(viewer) ? "▶ Click to leave your own call and join this one" : "▶ Click to join them", ChatFormatting.YELLOW));
+        return icon(Items.COMPASS, Component.literal("👥 Your colleagues' call").withStyle(why == null ? ChatFormatting.AQUA : ChatFormatting.GRAY), lore, why == null);
     }
 
     private ItemStack blindIcon() {
@@ -192,7 +216,7 @@ public class SpoedbordMenu extends ButtonMenu {
                 called ? line("✔ On its way. Click to cancel (nothing paid yet)", ChatFormatting.GREEN)
                         : why != null ? line("✖ " + why, ChatFormatting.RED)
                         : line(r == Ride.HELICOPTER ? "▶ Click to call the helicopter (free)"
-                        : "▶ Click to call the MUG (" + Wallet.format(MugRide.price(Claims.hospitalOf(viewer), r)) + ")", ChatFormatting.YELLOW)), why == null);
+                        : "▶ Click to call the MUG (" + Wallet.format(MugRide.price(viewer, r)) + ")", ChatFormatting.YELLOW)), why == null);
     }
 
     private ItemStack rideIcon(Ride r) {
@@ -209,7 +233,7 @@ public class SpoedbordMenu extends ButtonMenu {
         }
         lore.add(Component.empty());
         lore.add(called ? line("✔ On its way. Click to cancel (nothing paid yet)", ChatFormatting.GREEN)
-                : why == null ? line("▶ Click to call it" + (mug ? " (" + Wallet.format(MugRide.price(Claims.hospitalOf(viewer), r)) + ")" : ""), ChatFormatting.YELLOW)
+                : why == null ? line("▶ Click to call it" + (mug ? " (" + Wallet.format(MugRide.price(viewer, r)) + ")" : ""), ChatFormatting.YELLOW)
                 : line("✖ " + why, ChatFormatting.RED));
         return icon(mug ? Items.MINECART : Items.END_ROD, Component.literal(mug ? "🚑 MUG" : "🚁 MUG helicopter")
                 .withStyle(why == null ? ChatFormatting.YELLOW : ChatFormatting.GRAY), lore, why == null);
@@ -293,7 +317,7 @@ public class SpoedbordMenu extends ButtonMenu {
         String alone = why == null ? Calls.aloneWarning(viewer, o) : null;
         if (alone != null) lore.add(line("⚠ " + alone + ". That usually ends on a stretcher.", ChatFormatting.RED));
         lore.add(alone != null && o == confirmAlone ? line("⚠ Click again to go anyway", ChatFormatting.RED)
-                : why == null ? line("▶ Click to take the call (members within 16 blocks come along)", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
+                : why == null ? line("▶ Click to take the call (" + (Calls.onCall(viewer) ? "you leave the one you're on)" : "free colleagues within 16 blocks come along)"), ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
         if (o.dungeon() != null) lore.add(line("Loot: chance at an ultimate weapon and a RIZIV Number", ChatFormatting.LIGHT_PURPLE));
         return icon(iconFor(o.triage()), Component.literal(o.title()).withStyle(why == null ? o.triage().color : ChatFormatting.GRAY), lore, why == null);
     }
@@ -303,7 +327,7 @@ public class SpoedbordMenu extends ButtonMenu {
         refusedRide = -1;
         Calls.Offer warned = confirmAlone;
         confirmAlone = null;
-        if (column == 8 && Calls.statusLine(player) != null) {
+        if (column == 8 && Calls.canAbandon(player)) {
             if (confirmAbandon) {
                 Calls.abandon(player);
                 confirmAbandon = false;
@@ -335,6 +359,10 @@ public class SpoedbordMenu extends ButtonMenu {
             Helpers.toggle(player, t);
             return;
         }
+        for (int i = 0; i < JOIN_COLS.length && i < joinable.size(); i++) if (JOIN_COLS[i] == column) {
+            Calls.join(player, joinable.get(i).id());
+            return;
+        }
         if (column == RIDE || column == MUG || column == HELICOPTER) {
             Ride ride = column == RIDE ? MugRide.best(player) : column == MUG ? Ride.MUG : Ride.HELICOPTER;
             refusal = MugRide.toggle(player, ride, pos);
@@ -359,7 +387,7 @@ public class SpoedbordMenu extends ButtonMenu {
                 return;
             }
             // The menu stays open for a ride, unless this call can't be reached by one.
-            if (Calls.take(player, offers.get(i)) && Calls.mapCall(h).dim() != player.level().dimension()) player.closeContainer();
+            if (Calls.take(player, offers.get(i)) && Calls.rideCall(player).dim() != player.level().dimension()) player.closeContainer();
             return;
         }
     }
