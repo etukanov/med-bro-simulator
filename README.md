@@ -1116,7 +1116,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Upgrade | After | Tier | Item cost (+ euros) | Room block | Needs nearby | Level I perk |
 |---|---|---|---|---|---|---|
 | Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 1 Archiefkast | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
-| Waiting Room | — | Praktijk | 8 Blood Samples, 2 ECTS | Waiting Room Bench | 4 stairs (seats), 1 flower pot | +4 blocks of base radius |
+| Waiting Room | — | Praktijk | 8 Blood Samples, 2 ECTS | Ticket Machine | 4 stairs or Waiting Room Benches (seats), 1 flower pot | +4 blocks of base radius |
 | Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
 | Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
@@ -1129,9 +1129,9 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
 
-Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front: it faces you when you place them. The
-**Waiting Room Bench** seats one: right-click to sit down, right-click again (or sneak + right-click) for the room's menu.
-Put a few side by side for a row. The **Operating Table**, **ER Trauma Bay**, **Autopsy Table**
+Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front: it faces you when you place them. Wherever a
+room needs stairs, a craftable **Waiting Room Bench** counts too. The **Ticket Machine** opens the room's menu for staff and gives
+visitors a number; staff take one from the menu or with sneak + right-click (empty hand). The **Operating Table**, **ER Trauma Bay**, **Autopsy Table**
 and **Therapy Couch** are two blocks long, like a bed: the foot end is on your side.
 
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
@@ -1317,7 +1317,8 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Hospital Bed** | 3 Wool / 3 Iron Ingots / Iron Nugget, empty, Iron Nugget | sleep and respawn in it like any bed; counts as a bed for the ICU and the Emergency Department |
 | **TL Lamp** | 3 Iron Ingots / Glass Pane, Redstone Torch, Glass Pane (makes 4) | hangs under a ceiling, light level 15, so no monsters spawn around it; lamps in a row form one long strip; counts as a lantern for the Operating Room |
 | **Iron Lung** | 3 Iron Ingots / Glass Pane, Hospital Bed, Piston / 3 Iron Ingots | two blocks long; right-click for one breath |
-| **Ticket Machine** | Red Dye, Paper, Red Dye / Iron Ingot / Iron Ingot | right-click: take a number |
+| **Ticket Machine** | Red Dye, Paper, Red Dye / Iron Ingot / Iron Ingot | the room block of the Waiting Room; right-click: take a number (staff of a hospital with a Waiting Room: sneak + right-click) |
+| **Waiting Room Bench** | Wool / 3 Wool / Iron Ingot, empty, Iron Ingot (makes 4) | right-click: sit down; put a few side by side for a row. Counts as a seat for the Waiting Room, Cafeteria, Lecture Hall and PAAZ |
 | **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
 | **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |

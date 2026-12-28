@@ -99,9 +99,10 @@ public final class ModBlocks {
     public static final Block IRON_LUNG = register("iron_lung", nl.hospimc.block.IronLungBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
-    public static final Block TICKET_MACHINE = register("ticket_machine", p -> new nl.hospimc.block.NumberBlock(p, Shapes.or(box(3, 0, 3, 13, 2, 13), box(5.5, 2, 6, 10.5, 9, 10), box(3.5, 9, 4, 12.5, 16, 12)), false),
+    /** The Waiting Room's room block, but also something to find in the call buildings. */
+    public static final Block TICKET_MACHINE = register("ticket_machine", p -> new nl.hospimc.block.TicketMachineBlock(p, Shapes.or(box(3, 0, 3, 13, 2, 13), box(5.5, 2, 6, 10.5, 9, 10), box(3.5, 9, 4, 12.5, 16, 12))),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
-    public static final Block NUMBER_DISPLAY = register("number_display", p -> new nl.hospimc.block.NumberBlock(p, box(0, 3, 13, 16, 13, 16), true),
+    public static final Block NUMBER_DISPLAY = register("number_display", p -> new nl.hospimc.block.NumberBlock(p, box(0, 3, 13, 16, 13, 16)),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2f, 6f).sound(BlockSoundSets.METAL).lightLevel(s -> 5).noOcclusion());
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.NumberBlock.Entity> NUMBER_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("number"),
@@ -189,7 +190,7 @@ public final class ModBlocks {
     public static final Block COUNTER_DOOR = register("counter_door", p -> new nl.hospimc.block.BouwhekBlock(p, "🔒 Staff only. Take a number."), fixed(MapColor.METAL));
     public static final Block PURPLE_DOOR = register("purple_door", p -> new nl.hospimc.block.FurnitureBlock(p, box(0, 0, 7.5, 16, 16, 8.5)), fixed(MapColor.COLOR_PURPLE).noCollision().lightLevel(s -> 11));
     public static final Block WALL_CLOCK = register("wall_clock", nl.hospimc.block.WallClockBlock::new, fixed(MapColor.SNOW).noCollision());
-    /** Looks like the Waiting Room's bench, but that one has to be bought. */
+    /** Looks like the Waiting Room Bench, but can't be taken home. */
     public static final Block OLD_BENCH = register("old_bench", p -> new nl.hospimc.block.SeatBlock(p, box(0, 0, 1, 16, 8, 15), "Your number is 98,214. They're at 12."),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2f, 6f).noOcclusion().noLootTable());
 
@@ -199,8 +200,9 @@ public final class ModBlocks {
 
     public static final Block MEDICINE_CABINET = room("medicine_cabinet", nl.hospimc.world.Rooms.Room.PHARMACY, MapColor.SNOW,
             box(0, 0, 3.5, 16, 16, 16));
-    public static final Block RECEPTION_BENCH = register("waiting_bench", p -> new nl.hospimc.block.WaitingBenchBlock(p, nl.hospimc.world.Rooms.Room.WAITING_ROOM,
-            Shapes.or(box(0, 0, 1, 16, 8, 13), box(1, 8, 12, 15, 16, 13.5))), roomProps(MapColor.COLOR_LIGHT_BLUE));
+    /** The blue seat. Counts as a seat for every room that needs stairs, see Rooms.SEAT. */
+    public static final Block RECEPTION_BENCH = register("waiting_bench", p -> new nl.hospimc.block.SeatBlock(p, Shapes.or(box(0, 0, 1, 16, 8, 13), box(1, 8, 12, 15, 16, 13.5)),
+            "The doctor will see you in 3 to 5 working days."), roomProps(MapColor.COLOR_LIGHT_BLUE));
     public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN,
             Shapes.or(box(0, 0, 1, 16, 6, 16), box(2, 6, 2.5, 14, 16, 15)));
     public static final Block LAB_BENCH = room("lab_bench", nl.hospimc.world.Rooms.Room.LAB, MapColor.COLOR_GRAY,
@@ -230,7 +232,7 @@ public final class ModBlocks {
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.RoomBlock.Entity> ROOM_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("room"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.RoomBlock.Entity::new,
-                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON, AUTOPSY_TABLE, PAAZ_COUCH)));
+                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH /* only in old worlds */, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON, AUTOPSY_TABLE, PAAZ_COUCH)));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.DeskBlockEntity> DESK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("reception_desk"),
