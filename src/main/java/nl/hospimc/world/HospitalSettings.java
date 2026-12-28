@@ -27,7 +27,8 @@ public final class HospitalSettings {
         CALLS_MANAGERS("Taking calls", "Only managers and the Hoofdgeneesheer can take calls now.", "Everyone can take calls again."),
         INTRUDER_ALERT("Intruder alert", "Intruder alert is on: you get a message when an outsider walks in.", "Intruder alert is off."),
         RADIOLOGY_GLOW_ONLY("Visitor effects", "Your rooms no longer slow and weaken visitors. They still glow.", "Your rooms slow visitors (Waiting Room II) and weaken them (Radiology Dept. III) again."),
-        VISITING_HOURS("Visiting hours", "It's visiting hours: guards leave outsiders alone, unless they get violent.", "Visiting hours are over: guards send outsiders away again.");
+        VISITING_HOURS("Visiting hours", "It's visiting hours: guards leave outsiders alone, unless they get violent.", "Visiting hours are over: guards send outsiders away again."),
+        NO_SPREEKUUR("Spreekuur", "No more Spreekuur: patients stay home.", "The Spreekuur is back. Open the doors in the Spreekuur tab, if you feel like it.");
 
         public final String displayName, on, off;
 

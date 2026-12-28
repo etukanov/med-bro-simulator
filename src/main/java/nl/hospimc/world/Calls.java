@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -103,8 +104,8 @@ public final class Calls {
 
     /** Difficulty, as on an emergency department's triage board. */
     public enum Triage {
-        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.6, 1.2, 2, 2, 2, 1, 25, 2, 25),
-        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 2.2, 1.5, 5, 3, 4, 2, 60, 4, 50),
+        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 400, 8, 1.6, 1.2, 2, 2, 2, 1, 25, 2, 25),
+        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 550, 12, 2.2, 1.5, 5, 3, 4, 2, 60, 4, 50),
         ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120, 6, 75),
         ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250, 8, 100),
         /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
@@ -279,7 +280,9 @@ public final class Calls {
     }
 
     /** One call on the board. The exact zone is rolled when somebody takes it. */
-    public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon) {
+    public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon, int bonus) {
+        Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon) { this(triage, modifier, boss, bearing, dungeon, 0); }
+
         Offer(Triage triage, Modifier modifier, Boss boss, int bearing) { this(triage, modifier, boss, bearing, null); }
 
         /** Who really turns up: during Exam Week that is a professor. */
@@ -289,7 +292,10 @@ public final class Calls {
 
         public String twist() { return dungeon == null ? modifier.displayName : dungeon.displayName + " (" + dungeon.where + ")"; }
 
-        public int rewardPct() { return modifier.rewardPct + (dungeon == null ? 0 : dungeon.rewardPct); }
+        /** On top of the modifier's own percentage: the building's, and the danger money for a call taken blind. */
+        int extraPct() { return bonus + (dungeon == null ? 0 : dungeon.rewardPct); }
+
+        public int rewardPct() { return modifier.rewardPct + extraPct(); }
 
         /** How many people it is made for, with this many colleagues there: a Code Zwart always expects at least {@link #ZWART_CREW}. */
         int crew(int colleagues) { return Math.max(dungeon == null ? 1 : ZWART_CREW, colleagues); }
@@ -500,6 +506,9 @@ public final class Calls {
             list = new ArrayList<>();
             RandomSource r = server.overworld().getRandom();
             int max = (trauma ? Triage.ROOD : er ? MAX_SPOEDARTS : MAX_BASIC).ordinal(), top = Math.min(topTriage(hospital), max);
+            // Every call in its own direction, away from where the last ones were.
+            GlobalPos desk = Claims.coreOf(hospital);
+            List<Integer> bearings = CallPlaces.directions(desk == null ? BlockPos.ZERO : desk.pos(), CallPlaces.last(server, hospital), r);
             for (int i = 0; i < OFFER_COUNT; i++) {
                 // Mostly calls you can take; sometimes one tier above, as a "not yet" teaser.
                 int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
@@ -507,14 +516,14 @@ public final class Calls {
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
                 if (er && triage.ordinal() >= Triage.ORANJE.ordinal() && r.nextFloat() < SpecialCall.CHANCE) {
-                    list.add(SpecialCall.random(triage, r.nextInt(8), r));
+                    list.add(SpecialCall.random(triage, bearings.get(i), r));
                     continue;
                 }
                 List<Boss> bosses = BOSSES.get(triage);
-                list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
+                list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), bearings.get(i)));
             }
             // Takes the place of the last one, in the hardest colour somebody here can take.
-            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(OFFER_COUNT - 1, Kerstwacht.offer(Triage.values()[top], r.nextInt(8)));
+            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(OFFER_COUNT - 1, Kerstwacht.offer(Triage.values()[top], bearings.get(OFFER_COUNT - 1)));
             if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
                 List<Dungeon> dungeons = new ArrayList<>(List.of(Dungeon.values()));
                 for (int i = 0; i < (uz ? UZ_DUNGEONS : 1); i++) {
@@ -680,7 +689,11 @@ public final class Calls {
     }
 
     /** Takes a call: rolls the zone, signs up every hospital member within 16 blocks. */
-    public static boolean take(ServerPlayer p, Offer o) {
+    public static boolean take(ServerPlayer p, Offer o) { return take(p, o, 0); }
+
+    /** bonus: percent on top of what this call pays. */
+    static boolean take(ServerPlayer p, Offer listed, int bonus) {
+        Offer o = bonus == 0 ? listed : new Offer(listed.triage, listed.modifier, listed.boss, listed.bearing, listed.dungeon, bonus);
         String why = takeBlocker(p, o);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
@@ -689,7 +702,7 @@ public final class Calls {
         UUID h = Claims.hospitalOf(p);
         ServerLevel level = server.overworld();
         BlockPos core = Claims.coreOf(h).pos();
-        BlockPos zone = o.dungeon == null ? pickZone(level, core, o) : findDungeon(core, o.dungeon);
+        BlockPos zone = o.dungeon == null ? pickZone(level, h, core, o) : findDungeon(core, o.dungeon);
         if (zone == null) {
             boolean taken = o.dungeon != null && nearestStructure(core, o.dungeon) != null;
             p.sendOverlayMessage(Component.literal(o.dungeon == null ? "Dispatch couldn't find a free address (only ocean out there?). Try another call."
@@ -702,8 +715,9 @@ public final class Calls {
         a.party.add(p.getUUID());
         for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
         CALLS.put(h, a);
+        if (o.dungeon == null) CallPlaces.remember(server, h, zone);
         startHelpers(a);
-        OFFERS.getOrDefault(h, new ArrayList<>()).remove(o);
+        OFFERS.getOrDefault(h, new ArrayList<>()).remove(listed);
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
         for (ServerPlayer m : partyOnline(a)) {
             m.sendSystemMessage(Component.literal("━━━ " + o.title() + " ━━━").withStyle(o.triage.color, ChatFormatting.BOLD));
@@ -780,18 +794,13 @@ public final class Calls {
         return site == null ? null : site.zone();
     }
 
-    private static BlockPos pickZone(ServerLevel level, BlockPos core, Offer o) {
-        RandomSource r = level.getRandom();
-        for (int attempt = 0; attempt < 24; attempt++) {
-            // First try the direction the board promised; if that's all ocean, any direction will do.
-            double angle = (attempt < 10 ? o.bearing * 45 + r.nextInt(45) - 22 : r.nextInt(360)) * Math.PI / 180.0;
-            int dist = o.triage.minDist + r.nextInt(Math.max(1, o.triage.maxDist - o.triage.minDist));
-            int x = core.getX() + (int) Math.round(-Math.sin(angle) * dist);
-            int z = core.getZ() + (int) Math.round(Math.cos(angle) * dist);
-            if (Claims.ownerAt(level, new BlockPos(x, 0, z)) != null) continue;   // not in somebody's base
-            if (overlapsCall(Level.OVERWORLD, new BlockPos(x, 0, z), ZONE_RADIUS)) continue;   // nor on another hospital's call
-            level.getChunk(x >> 4, z >> 4);
-            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+    /** Somewhere on dry land, preferably where this hospital hasn't been lately. Null if it's all ocean, or taken. */
+    private static BlockPos pickZone(ServerLevel level, UUID hospital, BlockPos core, Offer o) {
+        for (BlockPos p : CallPlaces.candidates(core, o.bearing, o.triage.minDist, o.triage.maxDist, CallPlaces.last(server, hospital), level.getRandom())) {
+            if (Claims.ownerAt(level, p) != null) continue;   // not in somebody's base
+            if (overlapsCall(Level.OVERWORLD, p, ZONE_RADIUS)) continue;   // nor on another hospital's call
+            level.getChunk(p.getX() >> 4, p.getZ() >> 4);
+            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p);
             if (!level.getBlockState(top.below()).getFluidState().isEmpty() || top.getY() <= level.getMinY() + 1) continue;
             return top;
         }
@@ -815,11 +824,13 @@ public final class Calls {
         OFFER_DAY.remove(hospital);
         OFFER_ER.remove(hospital);
         OFFER_UNSEEN.remove(hospital);
+        CallPlaces.forget(server, hospital);
     }
 
     // ───────────────────────────── events ─────────────────────────────
 
     public static void init() {
+        CallPlaces.init();
         CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> registerCommand(d));
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
@@ -839,7 +850,7 @@ public final class Calls {
             if (!byPlayer) return;
             if (entity.entityTags().contains(CHASER_TAG)) { MobRewards.pay(killer, MobRewards.XP); chaserLoot(level, entity); return; }
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
-                    a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
+                    a == null ? 0 : a.offer.extraPct(), a == null ? 0 : a.offer.triage.ordinal());
             MobRewards.pay(killer, a == null ? MobRewards.XP : a.offer.triage.patientXp);
             if (a != null && a.stage == Stage.FIGHT) {
                 a.kills++;
@@ -885,8 +896,8 @@ public final class Calls {
     }
 
     /** A patient treated on a call: much better loot than a random mob in the wild. */
-    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int dungeonPct, int triageLevel) {
-        float bonus = 1f + (mod.rewardPct + dungeonPct) / 100f + nl.hospimc.gear.Gear.callLootBonus(killer);
+    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int extraPct, int triageLevel) {
+        float bonus = 1f + (mod.rewardPct + extraPct) / 100f + nl.hospimc.gear.Gear.callLootBonus(killer);
         // A rare trinket a patient "forgot" (better ones on harder calls).
         if (level.getRandom().nextFloat() < 0.02f * bonus) pop(level, e, nl.hospimc.gear.Gear.rollTrinket(level.getRandom(), Math.min(3, triageLevel)), 1);
         float notaChance = 0.30f * bonus * (isHuisarts(killer) ? 1f + HUISBEZOEK_NOTA_PCT / 100f : 1f);
@@ -1178,7 +1189,8 @@ public final class Calls {
 
     /** One patient of this call, as tough as its triage colour says. */
     private static Mob patient(ServerLevel level, Active a, ServerPlayer target, BlockPos pos) {
-        List<EntityType<? extends Mob>> pool = pool(a);
+        List<EntityType<? extends Mob>> pool = pool(a), fitting = pool.stream().filter(t -> hasHeadroom(level, pos, headroom(t))).toList();
+        if (!fitting.isEmpty()) pool = fitting;
         Mob mob = pool.get(level.getRandom().nextInt(pool.size())).create(level, EntitySpawnReason.EVENT);
         if (mob == null) return null;
         mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
@@ -1245,7 +1257,10 @@ public final class Calls {
      * A spawn spot near center at about the same height: on a solid floor or in water, with room above.
      * For structure calls (caves, Nether, underwater), where the surface is the wrong place.
      */
-    public static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) {
+    public static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max) { return spotNear(level, center, min, max, 2); }
+
+    /** The same, for a mob that needs this many free blocks above the floor. */
+    static BlockPos spotNear(ServerLevel level, BlockPos center, int min, int max, int headroom) {
         RandomSource r = level.getRandom();
         for (int i = 0; i < 16; i++) {
             double ang = r.nextDouble() * Math.PI * 2;
@@ -1259,10 +1274,20 @@ public final class Calls {
                 boolean free = (at.isAir() || at.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && at.getCollisionShape(level, pos).isEmpty())
                         && (above.isAir() || above.getFluidState().is(net.minecraft.tags.FluidTags.WATER) && above.getCollisionShape(level, pos.above()).isEmpty());
                 boolean floor = level.getBlockState(pos.below()).isSolidRender() || at.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
-                if (free && floor && at.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) == false) return pos;
+                if (free && floor && at.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) == false && hasHeadroom(level, pos, headroom)) return pos;
             }
         }
         return null;
+    }
+
+    /** How many blocks high a spot must be for this mob: 3 for a wither skeleton, which suffocates under a ceiling that a zombie fits under. */
+    static int headroom(EntityType<?> type) { return Mth.ceil(type.getHeight()); }
+
+    /** Whether nothing solid hangs lower than this many blocks above the floor. The first two are up to whoever picked the spot. */
+    private static boolean hasHeadroom(ServerLevel level, BlockPos pos, int headroom) {
+        for (int y = 2; y < headroom; y++)
+            if (!level.getBlockState(pos.above(y)).getCollisionShape(level, pos.above(y)).isEmpty()) return false;
+        return true;
     }
 
     private static void scale(Mob mob, Holder<Attribute> attr, double factor) {
@@ -1282,10 +1307,13 @@ public final class Calls {
 
     private static void spawnBoss(ServerLevel level, Active a, ServerPlayer near) {
         Boss spec = a.bossSpec();
-        BlockPos pos = a.site == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : a.site.inside(near.blockPosition(), 5, 10);
+        int headroom = headroom(spec.type.get());
+        BlockPos pos = a.site == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : a.site.inside(near.blockPosition(), 5, 10, headroom);
+        if (pos == null && a.site == null) pos = spotNear(level, near.blockPosition(), 2, 12, headroom);   // the player is underground
         BlockPos seat = a.site == null ? null : a.site.bossSpot();
         if (seat != null) pos = seat;
         if (pos == null) pos = near.blockPosition();
+        if (a.site == null && !hasHeadroom(level, pos, headroom)) pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos);   // no room at all down there: he waits upstairs
         if (a.chimney != null) {   // that's where he has been all along
             pos = a.zone;
             a.chimney.burst();
@@ -1670,6 +1698,8 @@ public final class Calls {
      */
     public static SpoedbordBlockEntity.Screen screen(UUID hospital) {
         if (hospital == null || server == null) return SpoedbordBlockEntity.Screen.NO_SIGNAL;
+        EventItOutage.sawBoard(hospital);
+        if (EventItOutage.at(hospital)) return EventItOutage.screen(hospital);
         List<SpoedbordBlockEntity.Call> waiting = new ArrayList<>();
         if (Rampenplan.isOffered(hospital)) waiting.add(Rampenplan.screenCall());
         for (Offer o : offersOnScreen(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where

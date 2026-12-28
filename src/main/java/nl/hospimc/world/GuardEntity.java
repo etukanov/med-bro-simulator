@@ -39,12 +39,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.PathType;
 import nl.hospimc.Config;
 import nl.hospimc.HospiMC;
-import nl.hospimc.block.HospitalDoorBlock;
+import nl.hospimc.block.DoorKeys;
 import nl.hospimc.helper.HelperEntity;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 /** A Bewakingsagent on patrol. Never saved with the world: {@link Guards} keeps the contract and brings them back. */
@@ -64,13 +62,12 @@ public class GuardEntity extends PathfinderMob {
     private long lastHurt;
     /** Seconds without a fight and far from where they should be. */
     private int lost;
-    /** The doors they opened and still have to close. */
-    private final Set<BlockPos> doors = new HashSet<>();
+    private final DoorKeys keys = new DoorKeys();
 
     public GuardEntity(EntityType<? extends GuardEntity> type, Level level) {
         super(type, level);
         getNavigation().setCanOpenDoors(true);
-        setPathfindingMalus(PathType.DOOR_IRON_CLOSED, 0);   // they have the keys, see doors()
+        setPathfindingMalus(PathType.DOOR_IRON_CLOSED, 0);   // they have the keys, see DoorKeys
     }
 
     static AttributeSupplier.Builder attributes() {
@@ -157,7 +154,7 @@ public class GuardEntity extends PathfinderMob {
         super.customServerAiStep(level);
         if (hospital == null) return;
         long now = level.getGameTime();
-        if (now % 5 == 0) doors(level);
+        if (now % 5 == 0) keys.use(this, pos -> true);
         LivingEntity target = getTarget();
         if (target != null && now % 10 == 0) {
             if (!mayFight(target)) setTarget(null);
@@ -187,25 +184,10 @@ public class GuardEntity extends PathfinderMob {
         }
     }
 
-    /** Staff keys: opens the doors on their way, and closes them again behind them. */
-    private void doors(ServerLevel level) {
-        doors.removeIf(pos -> {
-            if (pos.distToCenterSqr(position()) < 2.5 * 2.5) return false;
-            HospitalDoorBlock.staffDoor(level, pos, false);
-            return true;
-        });
-        var path = getNavigation().getPath();
-        if (path == null || path.isDone()) return;
-        for (int i = path.getNextNodeIndex(); i < Math.min(path.getNodeCount(), path.getNextNodeIndex() + 2); i++) {
-            BlockPos pos = path.getNodePos(i);
-            if (pos.distToCenterSqr(position()) < 2.5 * 2.5 && HospitalDoorBlock.staffDoor(level, pos, true)) doors.add(pos);
-        }
-    }
-
     @Override
     public void remove(RemovalReason reason) {
-        if (level() instanceof ServerLevel level && reason.shouldDestroy()) for (BlockPos pos : doors) HospitalDoorBlock.staffDoor(level, pos, false);
-        doors.clear();
+        if (level() instanceof ServerLevel level && reason.shouldDestroy()) keys.closeAll(level);
+        keys.forget();
         super.remove(reason);
     }
 

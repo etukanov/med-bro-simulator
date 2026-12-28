@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/nurses_station"
+  },
+  "facing=east": {
+   "model": "hospimc:block/nurses_station",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/nurses_station",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/nurses_station",
+   "y": 270
+  }
+ }
+}

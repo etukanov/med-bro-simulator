@@ -31,7 +31,8 @@ import java.util.List;
  * /medbro hud        toggle the rank bar
  * /medbro menu       Het Dossier (Y key); /medbro hospital ... the hospital menu (U key), invites and members
  (exams: Study Desk menu; upgrades, storage: Reception Desk menu; vaccines: Lab Bench)
- * /medbro admin ...  setrank / addxp / reset / resethospital / handover / drop / pandemic / nightshift (operators)
+ * /medbro admin      the admin menu (operators)
+ * /medbro admin ...  setrank / addxp / reset / resethospital / handover / drop / pandemic / nightshift / event (operators)
  */
 public final class CareerCommand {
     private CareerCommand() {}
@@ -76,6 +77,11 @@ public final class CareerCommand {
                 }))
                 .then(Commands.literal("admin")
                         .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        .executes(c -> {
+                            if (nl.hospimc.ui.AdminMenu.open(c.getSource().getPlayerOrException())) return 1;
+                            c.getSource().sendFailure(Component.literal("Your game can't show the menu: install the same version of the mod as the server."));
+                            return 0;
+                        })
                         .then(Commands.literal("setrank")
                                 .then(setRankNode()))
                         .then(Commands.literal("addxp")
@@ -125,6 +131,7 @@ public final class CareerCommand {
                         .then(Commands.literal("wachtdienst")
                                 .then(Commands.literal("start").executes(c -> { nl.hospimc.world.OnCall.start(c.getSource().getServer(), null); return 1; }))
                                 .then(Commands.literal("end").executes(c -> { nl.hospimc.world.OnCall.end(c.getSource().getServer()); return 1; })))
+                        .then(nl.hospimc.world.RandomEvents.adminNode())
                         .then(Commands.literal("drop").executes(c -> {
                             int n = SupplyDrops.drop(c.getSource().getServer(), Config.get().supplyDropCount);
                             c.getSource().sendSuccess(() -> Component.literal(n + " supply crate(s) placed."), true);
@@ -198,7 +205,7 @@ public final class CareerCommand {
     }
 
     private static int respectLight(CommandContext<CommandSourceStack> c, boolean on) {
-        boolean saved = Config.setNightShiftRespectsLight(on);
+        boolean saved = Config.set("nightShiftRespectsLight", on);
         c.getSource().sendSuccess(() -> Component.literal(respectLightText()), true);
         if (!saved) c.getSource().sendFailure(Component.literal("This couldn't be saved in config/hospimc.json, so it only lasts until the server restarts."));
         return 1;

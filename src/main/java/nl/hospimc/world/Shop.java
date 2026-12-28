@@ -19,6 +19,7 @@ import nl.hospimc.item.Medication;
 import nl.hospimc.item.TrinketItem;
 import nl.hospimc.registry.ModItems;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +29,7 @@ import java.util.function.Supplier;
 /**
  * Everything costs euros (€) now; XP is only progress.
  *
- * Facturation department (billing counter), two rows:
+ * Facturation department (billing counter), three rows:
  *  - Terugbetaling (trade-in): hand in Mutualiteit klevertjes, ores and junk for euros. Huisartsen and specialists
  *    get their ereloonsupplement (+15% / +25%) on top. No limit on klevertjes; ores,
  *    emeralds, rotten flesh and second-hand goods together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
@@ -38,6 +39,7 @@ import java.util.function.Supplier;
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
+ *  - Metals: iron, gold and diamonds for at least twice what the trade-in pays, with a daily limit per player instead ({@link Metal}).
  * Pharmacy: consumables and medication (no XP value) for euros, without a limit.
  */
 public final class Shop {
@@ -49,7 +51,11 @@ public final class Shop {
     private static final AttachmentType<List<Long>> TRADED = AttachmentRegistry.create(
             HospiMC.id("limited_trade_ins"), b -> b.persistent(Codec.LONG.listOf()).copyOnDeath());
 
-    /** Makes sure the attachment type is registered. */
+    /** Player -> [in-game day, then how many of each {@link #METALS} they bought that day]. */
+    private static final AttachmentType<List<Long>> METALS_BOUGHT = AttachmentRegistry.create(
+            HospiMC.id("metals_bought"), b -> b.persistent(Codec.LONG.listOf()).copyOnDeath());
+
+    /** Makes sure the attachment types are registered. */
     public static void init() {}
 
     private static long today(ServerPlayer p) { return DayLength.dayNumber(p.level().getServer().overworld()); }
@@ -61,7 +67,10 @@ public final class Shop {
     }
 
     /** Admin: a clean slate for this player. */
-    public static void reset(ServerPlayer p) { p.removeAttached(TRADED); }
+    public static void reset(ServerPlayer p) {
+        p.removeAttached(TRADED);
+        p.removeAttached(METALS_BOUGHT);
+    }
 
     /** Purchases per in-game day: 8 / 12 / 16 at Facturation level I / II / III. */
     public static int dailyLimit(UUID owner) {
@@ -121,6 +130,20 @@ public final class Shop {
             offer(() -> ModItems.PATIENT_FILE, 1, 60),
             new Offer(() -> ModItems.TRAINING_POSITION, 1, 240, List.of(new Price(() -> ModItems.PATIENT_FILE, 4))));
 
+    /**
+     * Sold one by one for euros, at most perDay per player per in-game day; doesn't use up the hospital's purchases.
+     * Keep the price well above the trade-in price plus the highest ereloonsupplement, or players can buy and sell back for profit.
+     */
+    public record Metal(Item item, int euros, int perDay) {
+        public String name() { return new ItemStack(item).getHoverName().getString(); }
+    }
+
+    /** The order is saved in {@link #METALS_BOUGHT}: only add at the end. */
+    public static final List<Metal> METALS = List.of(
+            new Metal(Items.IRON_INGOT, 6, 16),
+            new Metal(Items.GOLD_INGOT, 20, 8),
+            new Metal(Items.DIAMOND, 100, 2));
+
     /** Taken at Facturation and by every receptionist, for the same price. */
     public static final TradeIn KLEVERTJES = new TradeIn(() -> ModItems.KLEVERTJE, 1, 3, false, "The mutualiteit pays you back. Eventually.");
 
@@ -172,6 +195,45 @@ public final class Shop {
         p.sendOverlayMessage(Component.literal("🛒 Bought " + o.result().getCount() + "× " + o.result().getHoverName().getString()
                 + " for " + Wallet.format(o.euros()) + " (" + Wallet.format(Wallet.balance(p)) + " left"
                 + (room == Rooms.Room.FACTURATIE ? ", " + left(p, owner) + " purchases left for now" : "") + ")").withStyle(ChatFormatting.GREEN));
+    }
+
+    /** How many of this metal p already bought today. */
+    private static int metalBought(ServerPlayer p, Metal m) {
+        List<Long> b = p.getAttached(METALS_BOUGHT);
+        int i = METALS.indexOf(m) + 1;
+        return b == null || b.size() <= i || b.get(0) != today(p) ? 0 : b.get(i).intValue();
+    }
+
+    /** How many of this metal p can still buy today. */
+    public static int metalLeft(ServerPlayer p, Metal m) { return Math.max(0, m.perDay() - metalBought(p, m)); }
+
+    /** How many p can buy right now: what the daily limit and the wallet allow. */
+    public static int metalCount(ServerPlayer p, Metal m) { return Math.min(metalLeft(p, m), Wallet.balance(p) / m.euros()); }
+
+    public static String metalBlocker(ServerPlayer p, UUID owner, Metal m) {
+        if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
+        if (metalLeft(p, m) <= 0) return "Sold out for you: " + m.perDay() + " per in-game day. Come back tomorrow.";
+        if (Wallet.balance(p) < m.euros()) return "You need " + Wallet.format(m.euros()) + " (you have " + Wallet.format(Wallet.balance(p)) + ").";
+        return null;
+    }
+
+    /** Buys one, or (all) as many as {@link #metalCount} allows. */
+    public static void buyMetal(ServerPlayer p, UUID owner, Metal m, boolean all) {
+        String why = metalBlocker(p, owner, m);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return;
+        }
+        int count = all ? metalCount(p, m) : 1;
+        if (!Wallet.spend(p, count * m.euros())) return;
+        List<Long> bought = new ArrayList<>();
+        bought.add(today(p));
+        for (Metal o : METALS) bought.add((long) metalBought(p, o) + (o == m ? count : 0));
+        p.setAttached(METALS_BOUGHT, List.copyOf(bought));
+        Career.give(p, new ItemStack(m.item(), count));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
+        p.sendOverlayMessage(Component.literal("🛒 Bought " + count + "× " + m.name() + " for " + Wallet.format(count * m.euros())
+                + " (" + Wallet.format(Wallet.balance(p)) + " left, " + metalLeft(p, m) + " more today)").withStyle(ChatFormatting.GREEN));
     }
 
     public static String tradeInBlocker(ServerPlayer p, UUID owner, TradeIn t) {

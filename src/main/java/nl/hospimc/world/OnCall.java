@@ -75,6 +75,9 @@ public final class OnCall {
         });
     }
 
+    /** Who has wachtdienst now, or null. */
+    public static UUID doctor() { return doctor; }
+
     public static boolean isOnCall(ServerPlayer p) { return p.getUUID().equals(doctor); }
 
     public static void tick(MinecraftServer s) {

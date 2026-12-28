@@ -1,0 +1,61 @@
+{
+  "complaint": "It hurts when I do this.",
+  "questions": [
+    "When do you do this?",
+    "Did you fall?",
+    "Can you stop doing this?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Doing this",
+      "treatment": "advice",
+      "answers": [
+        "All the time. Look. Ow.",
+        "No. I just keep doing this.",
+        "I never thought of that."
+      ],
+      "listen": "Healthy. Says ow when nothing happens."
+    },
+    {
+      "diagnosis": "Sprained wrist",
+      "treatment": "hospimc:bandage",
+      "answers": [
+        "When I lift my shopping.",
+        "Over the cat. The cat is fine.",
+        "I did stop. It's still blue."
+      ],
+      "listen": "Heart fine. The wrist is thicker than the arm."
+    },
+    {
+      "diagnosis": "Broken wrist",
+      "treatment": "hospimc:bandage",
+      "needs": [
+        "radiology"
+      ],
+      "answers": [
+        "Whenever I move it.",
+        "A bit. Off a roof.",
+        "I can't really start, either."
+      ],
+      "listen": "Fast heartbeat. Something clicks, and it isn't you.",
+      "lab": "Blood is fine. It is still on the inside.",
+      "radiology": "That is one bone too many."
+    },
+    {
+      "diagnosis": "Forgotten surgical scissors",
+      "treatment": "operation",
+      "needs": [
+        "lab",
+        "radiology"
+      ],
+      "answers": [
+        "Since my operation in 2019.",
+        "No, but I beep at the airport.",
+        "Only near magnets."
+      ],
+      "listen": "You hear a faint 'snip'.",
+      "lab": "Inflammation. And a little rust.",
+      "radiology": "Scissors. Ours. There is a label on them."
+    }
+  ]
+}
