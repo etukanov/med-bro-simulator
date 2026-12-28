@@ -117,6 +117,13 @@ public final class BossMoves {
         return f != null && f.move != null;
     }
 
+    /** What damage to this mob is multiplied by: more than 1 while a boss's attack has left it wide open (see {@link Move#weakness}). */
+    public static float weakness(LivingEntity victim) {
+        if (FIGHTS.isEmpty()) return 1;
+        Fight f = FIGHTS.get(victim.getUUID());
+        return f == null || f.move == null ? 1 : f.move.weakness();
+    }
+
     public static void clear() {
         FIGHTS.clear();
         PROPS.clear();
@@ -253,6 +260,9 @@ public final class BossMoves {
 
         /** t counts from 0. True: done. */
         abstract boolean tick(int t);
+
+        /** What damage to the boss is multiplied by right now. */
+        float weakness() { return 1; }
 
         void cleanUp() {
             for (Entity p : props) {

@@ -499,6 +499,10 @@ final class ExamMoves {
         static final double[] BARS = {0.8, 1.8, 3.4, 4.4, 3.4, 1.8, 0.8};
         static final double WIDE = BARS.length / 2.0, DEEP = 3;
         static final int FIRST = 40, NEXT = 32, RISE = 3, STAY = 12, SAMPLES = 3;
+        /** After the last sample he is wide open: for this many ticks, damage to him counts this many times. */
+        static final int WEAK = 100;
+        static final float WEAKNESS = 2;
+        boolean weak;
         Vec3 mean, dir;
         int sample = 1, up = FIRST;
         final List<Entity> bars = new ArrayList<>();
@@ -553,13 +557,34 @@ final class ExamMoves {
                 }
                 return false;
             }
-            if (sample == SAMPLES) return rise >= STAY;
+            if (sample == SAMPLES) return rise >= STAY && recount(rise - STAY);
             sample++;
             up = t + NEXT;
             warn(sample == SAMPLES ? "\"n = 3. Now it's a STUDY.\"" : "\"Not significant. Again!\"");
             draw();
             return false;
         }
+
+        /** The numbers don't add up. He stands there recounting on his fingers, and everything that hits him hurts more. */
+        private boolean recount(int since) {
+            if (since == 0) {
+                weak = true;
+                bars.forEach(this::drop);
+                bars.clear();
+                pose(BossLook.Cast.SPREAD);
+                label = textProp(Component.literal("÷ 0 ?!").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD), boss.position().add(0, 4, 0), 2.4f);
+                sound(boss.position(), SoundEvents.PLAYER_LEVELUP, 2f, 1.6f);
+            }
+            if (since % 20 == 0) tell(target, "★ He divided by ZERO! Double damage: " + (WEAK - since) / 20 + " s", ChatFormatting.GREEN);
+            if (since % 5 == 0) {
+                ring(boss.position(), 1.4, GREEN);
+                particle(ParticleTypes.ENCHANTED_HIT, boss.getX(), boss.getY() + 2.4, boss.getZ(), 6, 0.4, 0.2);
+            }
+            return since >= WEAK;
+        }
+
+        @Override
+        float weakness() { return weak ? WEAKNESS : 1; }
     }
 
     // ───────────────────────────── PhD ─────────────────────────────
