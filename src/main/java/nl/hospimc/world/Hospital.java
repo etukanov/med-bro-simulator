@@ -140,12 +140,12 @@ public final class Hospital {
             return "A " + next.prefix + " needs a member of rank tier " + next.minRankTier + (next == Tier.UZ ? " (a Professor)" : " (Diensthoofd / Kringvoorzitter level)") + ".";
         List<String> missing = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values())
-            if (r.minTier <= cur.ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
+            if (!r.optional() && r.minTier <= cur.ordinal() && !Rooms.active(owner, r)) missing.add(r.displayName);
         if (!missing.isEmpty()) return "First build every room of this tier, working: " + String.join(", ", missing);
         List<String> low = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values()) {
             int need = next.roomLevelNeeded(r.minTier);
-            if (need > 0 && Rooms.level(owner, r) < need) low.add(r.displayName + " " + Rooms.roman(need));
+            if (!r.optional() && need > 0 && Rooms.level(owner, r) < need) low.add(r.displayName + " " + Rooms.roman(need));
         }
         if (!low.isEmpty()) return "First expand: " + String.join(", ", low) + ".";
         for (Cost c : next.costs) if (Rooms.count(storage, c.item().get()) < c.count()) return "Put " + Rooms.costText(next.costs) + " in the desk storage.";
@@ -233,6 +233,7 @@ public final class Hospital {
         Guards.forget(owner);
         Rampenplan.forget(owner);
         Spreekuur.forget(owner);
+        Ward.forget(owner);
         MugRide.forget(server, owner);
         SiteLock.forget(server, owner);
         drop(TIERS, owner);

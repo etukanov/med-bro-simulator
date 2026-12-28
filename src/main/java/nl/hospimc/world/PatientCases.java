@@ -4,24 +4,32 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import nl.hospimc.HospiMC;
 import nl.hospimc.world.Rooms.Room;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 /**
  * What can be wrong with the patients of the {@link Spreekuur}. One file per complaint in data/hospimc/spreekuur/: the questions a
- * doctor can ask, and the causes, each with its own answers, test results and treatment. Read when the server starts and on /reload.
+ * doctor can ask, and the causes, each with its own answers, test results and treatment. Players can add their own, see {@link #fromFriends}. Read when the server starts and on /reload.
  */
 public final class PatientCases {
     /** Rooms that can examine a patient, and what the result is called in a case file. */
@@ -72,8 +80,35 @@ public final class PatientCases {
                 HospiMC.LOGGER.warn("Spreekuur: skipped patient {}: {}", id, e.getMessage());
             }
         });
+        fromFriends(out);
         out.sort(Comparator.comparing(Case::id));   // the patients of a day are picked by number
         cases = List.copyOf(out);
+    }
+
+    /** Every .json file in config/hospimc_patients/, for who wants their own friends in the waiting room. Names that start with _ don't count. */
+    private static void fromFriends(List<Case> out) {
+        Path folder = FabricLoader.getInstance().getConfigDir().resolve("hospimc_patients");
+        try {
+            if (!Files.exists(folder)) {
+                Files.createDirectories(folder);
+                try (InputStream example = PatientCases.class.getResourceAsStream("/hospimc_patients_example.json")) {
+                    Files.copy(Objects.requireNonNull(example), folder.resolve("_example.json"));
+                }
+            }
+            try (Stream<Path> files = Files.list(folder)) {
+                for (Path file : files.sorted().toList()) {
+                    String name = file.getFileName().toString();
+                    if (!name.endsWith(".json") || name.startsWith("_")) continue;
+                    try (Reader in = Files.newBufferedReader(file)) {
+                        out.add(read("friends:" + name, JsonParser.parseReader(in).getAsJsonObject()));
+                    } catch (Exception e) {
+                        HospiMC.LOGGER.warn("Spreekuur: skipped {}: {}", file, e.getMessage());
+                    }
+                }
+            }
+        } catch (IOException e) {
+            HospiMC.LOGGER.warn("Spreekuur: can't read {}: {}", folder, e.toString());
+        }
     }
 
     /** Throws an exception with a readable message if anything is missing. */
@@ -92,7 +127,7 @@ public final class PatientCases {
             Item item = null;
             if (!treatment.equals(ADVICE) && !treatment.equals(OPERATION)) {
                 Identifier id = Identifier.tryParse(treatment);
-                if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) throw new IllegalArgumentException("unknown treatment \"" + treatment + "\"");
+                if (id == null || !BuiltInRegistries.ITEM.containsKey(id) || BuiltInRegistries.ITEM.getValue(id) == Items.AIR) throw new IllegalArgumentException("unknown treatment \"" + treatment + "\"");
                 item = BuiltInRegistries.ITEM.getValue(id);
             }
             List<Room> needs = new ArrayList<>();

@@ -35,6 +35,7 @@ import nl.hospimc.world.Rooms;
 import nl.hospimc.world.PatientCases;
 import nl.hospimc.world.Rooms.Room;
 import nl.hospimc.world.Spreekuur;
+import nl.hospimc.world.Ward;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -496,13 +497,14 @@ public final class Dossier {
             case "closedoors" -> {
                 if (s.hospital != null && Claims.isMember(p, s.hospital)) Spreekuur.close(s.hospital, p.getPlainTextName() + " closed the doors. Everyone goes home.");
             }
-            case "ask", "listen", "test", "diagnose" -> {
+            case "ask", "listen", "test", "diagnose", "care" -> {
                 UUID patient = patientOf(s);
                 if (patient == null) break;
                 switch (verb) {
                     case "ask" -> Spreekuur.ask(p, s.hospital, patient, number(arg));
                     case "listen" -> Spreekuur.listen(p, s.hospital, patient);
                     case "test" -> { Room r = roomById(arg); if (r != null) Spreekuur.test(p, s.hospital, patient, r); }
+                    case "care" -> { askCare(p, s, patient, number(arg)); return; }
                     default -> { askTreatment(p, s, patient, number(arg)); return; }
                 }
             }
@@ -943,6 +945,7 @@ public final class Dossier {
             case FACTURATIE -> Items.GOLD_INGOT;
             case PATHOLOGY -> Items.BONE_BLOCK;
             case PAAZ -> ModItems.PAAZ_COUCH;
+            case WARD -> ModItems.NURSES_STATION;
         };
     }
 
@@ -977,7 +980,7 @@ public final class Dossier {
                     Hospital.topMemberTier(owner, p) >= tt.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             for (Room rr : Room.values()) {
                 int need = tt.roomLevelNeeded(rr.minTier);
-                if (need > 0 && tt.ordinal() > tier.ordinal()) tip.add(t("Needs " + rr.displayName + " level " + Rooms.roman(need), Rooms.level(owner, rr) >= need ? ChatFormatting.GREEN : ChatFormatting.RED));
+                if (!rr.optional() && need > 0 && tt.ordinal() > tier.ordinal()) tip.add(t("Needs " + rr.displayName + " level " + Rooms.roman(need), Rooms.level(owner, rr) >= need ? ChatFormatting.GREEN : ChatFormatting.RED));
             }
             if (tt.ordinal() > 0) tip.add(t("Cost: " + tt.costText(), ChatFormatting.GRAY));
             tip.add(Component.empty());
@@ -1409,8 +1412,13 @@ public final class Dossier {
                 t("Simple €" + PatientCases.Kind.SIMPLE.euros + ", with a test €" + PatientCases.Kind.TEST.euros + ", rare €" + PatientCases.Kind.RARE.euros + ", plus your ereloonsupplement.", ChatFormatting.GRAY))));
         for (Spreekuur.Visit v : Spreekuur.present(owner)) {
             int i = tiles.size();
-            tiles.add(new PanelData.Tile(i % 4, i / 4, portrait(v.look), t(v.name), t("\"" + v.problem.complaint() + "\""), t(patience(v.patience())), v.patience() > 2 ? GREEN : v.patience() > 1 ? GOLD : RED,
+            tiles.add(new PanelData.Tile(i % 4, i / 4, portrait(v.look), t(v.name), t("\"" + v.problem.complaint() + "\""), t(patience(v.patience()) + (v.inSpoed() ? "  Spoed!" : "")), v.patience() > 2 ? GREEN : v.patience() > 1 ? GOLD : RED,
                     false, false, "", List.of(t("Right-click them to open their file.", ChatFormatting.GRAY))));
+        }
+        for (Ward.Stay w : Ward.of(owner)) {
+            int i = tiles.size();
+            tiles.add(new PanelData.Tile(i % 4, i / 4, portrait(w.look()), t(w.name()), t(w.ready() ? "\"" + w.line() + "\"" : "Sleeping it off: " + w.diagnosis() + "."), t(w.ready() ? "🛏 Ready for your round" : "🛏 On the Ward"),
+                    w.ready() ? YELLOW : AQUA, w.ready(), false, "", List.of(t(w.ready() ? "Right-click them, or their bed." : "Your round is tomorrow.", ChatFormatting.GRAY), t("No time? They go home by themselves.", ChatFormatting.GRAY))));
         }
         String cant = why != null ? why : desk ? null : "Go to your Reception Desk for this.";
         PanelData.Button button = open ? new PanelData.Button("closedoors", t("Close the doors"), true, List.of(t("Everyone goes home. Whoever wasn't treated can come back today.")))
@@ -1423,6 +1431,8 @@ public final class Dossier {
 
     private static PanelData patientPage(ServerPlayer p, Session s) {
         UUID owner = s.hospital, id = patientOf(s);
+        Ward.Stay stay = id == null ? null : Ward.stay(owner, id);
+        if (stay != null && Ward.fileBlocker(p, owner, id) == null) return roundPage(p, s, stay);
         String gone = id == null ? "That patient has left." : Spreekuur.fileBlocker(p, owner, id);
         if (gone != null) return new PanelData(s.tab, hospitalTitle(owner), t("🤒 Patient file", ChatFormatting.AQUA), t(gone), 1, 50, tabs(s),
                 List.of(new PanelData.Tile(0, 0, stack(ModItems.PATIENT_FILE), t("Nobody here"), t(gone), t("Next, please"), GRAY, false, false, "", List.of())), List.of(), List.of(), false);
@@ -1449,7 +1459,34 @@ public final class Dossier {
                             out ? t("The test says no.", ChatFormatting.RED) : why == null ? t("▶ Click if you are sure", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
         }
         return new PanelData(s.tab, t("🤒 " + v.name), t("\"" + v.problem.complaint() + "\"", ChatFormatting.AQUA),
-                t("Patience: " + patience(v.patience()) + "  Every question and test costs some. At zero they walk out."), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+                t("Patience: " + patience(v.patience()) + (v.inSpoed() ? "  It's urgent: waiting costs some too. At zero they walk out." : "  Every question and test costs some. At zero they walk out.")), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
+    /** Somebody on the Ward: how they feel, and what a doctor can do about it. */
+    private static PanelData roundPage(ServerPlayer p, Session s, Ward.Stay stay) {
+        List<PanelData.Tile> tiles = new ArrayList<>();
+        for (Ward.Care c : Ward.Care.values()) {
+            String why = stay.ready() ? Ward.careBlocker(p, c) : "Let them sleep. Do your round tomorrow.";
+            tiles.add(new PanelData.Tile(c.ordinal(), 0, stack(c.item() != null ? c.item() : Items.CLOCK), t(c.displayName), Component.empty(), t(why == null ? "▶ Give it" : stay.ready() ? "✖ Bring one" : "✖ Tomorrow"),
+                    why == null ? GOLD : RED, why == null, false, "care:" + c.ordinal(), List.of(t(c.displayName, ChatFormatting.AQUA), why == null ? t("▶ Click if you are sure", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
+        }
+        return new PanelData(s.tab, t("🛏 " + stay.name()), t(stay.ready() ? "\"" + stay.line() + "\"" : "Zzz. " + stay.diagnosis() + ", treated. Staying the night.", ChatFormatting.AQUA),
+                t(stay.ready() ? "What do they need? One try. No round means no bonus, nothing worse." : "Your round is tomorrow."), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+    }
+
+    private static void askCare(ServerPlayer p, Session s, UUID patient, int choice) {
+        if (choice < 0 || choice >= Ward.Care.values().length) return;
+        Ward.Care c = Ward.Care.values()[choice];
+        String why = Ward.fileBlocker(p, s.hospital, patient);
+        Ward.Stay stay = why == null ? Ward.stay(s.hospital, patient) : null;
+        if (stay != null) why = stay.ready() ? Ward.careBlocker(p, c) : "Let them sleep. Do your round tomorrow.";
+        if (why != null) {
+            p.sendOverlayMessage(t("✖ " + why, ChatFormatting.RED));
+            refresh(p, s);
+            return;
+        }
+        ask(p, c.item() != null ? c.item() : Items.CLOCK, c.displayName + " for " + stay.name() + "?", List.of(t("\"" + stay.line() + "\"", ChatFormatting.AQUA),
+                t(c.item() != null ? "Uses one. You only get one try." : "You only get one try.", ChatFormatting.RED)), "Give it", true, () -> Ward.give(p, s.hospital, patient, choice));
     }
 
     /** A question or test: result is null until it's done. */

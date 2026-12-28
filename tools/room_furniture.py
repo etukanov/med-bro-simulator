@@ -357,6 +357,16 @@ def billing_counter(p):
     for x, z, h in ((1.5, 3, 2), (3.5, 4, 1), (2, 6, 3)): p.box(x, 11, z, x + 1.75, 11 + h, z + 1.75, GOLD, front=['YY', 'yy', 'YY'][:h])
     p.box(3, 11, 9, 5.5, 12, 13, BLUE, top=['kkk', 'www', 'www', 'www'])                                                    # Bancontact
 
+@piece(WHITE)
+def nurses_station(p):
+    p.box(0, 0, 1, 16, 10, 15, WHITE, front=['', '', '.bbbbbbbbbbbbbb.', '', '......rrrr......'[1:], '......rrrr......'[1:], '', '.bbbbbbbbbbbbbb.'])
+    p.box(0, 10, 0, 16, 11, 16, OAK)
+    p.box(6, 11, 8, 14, 12, 11, DARK); p.box(9, 12, 9, 11, 13, 10, DARK)                                                   # who called? every bed did
+    p.box(5.5, 13, 8, 14.5, 18, 9.5, DARK, glow=8, front=['kkkkkkkkk', 'klkllkrrk', 'kllklkrrk', 'klkllkyyk', 'kkkkkkkkk'])
+    p.box(2, 11, 3, 6, 11.5, 8, PAPER, top=['SSS.', '....', 'SSSS', 'SS..', 'rrr.'])                                       # the round, on paper of course
+    p.box(1.5, 11, 10, 4, 13.5, 12.5, RED, front=['.w', 'ww']); p.box(1.75, 13.25, 10.25, 3.75, 13.6, 12.25, WOOD)          # cold coffee
+    p.box(11, 11, 2.5, 14, 11.75, 5.5, CHROME); p.box(12, 11.75, 3.5, 13, 12.5, 4.5, GOLD)                                  # ring the bell, see who comes
+
 @piece(WALNUT)
 def lecture_podium(p):
     crest = ['', '...yyyy...', '..ywwwwy..', '..ywrrwy..', '..yrrrry..', '..ywrrwy..', '...ywwy...', '....yy....', '']

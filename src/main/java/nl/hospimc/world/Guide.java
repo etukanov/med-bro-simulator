@@ -182,7 +182,7 @@ public final class Guide {
         }
         List<String> todo = new ArrayList<>();
         for (Rooms.Room r : Rooms.Room.values()) {
-            if (r.minTier > tier.ordinal()) continue;
+            if (r.optional() || r.minTier > tier.ordinal()) continue;
             int level = Math.max(1, next.roomLevelNeeded(r.minTier));
             if (!Rooms.active(h, r) || Rooms.level(h, r) < level) todo.add(r.displayName + (level > 1 ? " " + Rooms.roman(level) : ""));
         }
