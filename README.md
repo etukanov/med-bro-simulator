@@ -51,7 +51,7 @@ your weapons, armor sets and sub-specialties.
 |---|---|
 | Staflid (any specialist) / Praktijkhouder | Fellowship: a second sub-specialty |
 | Diensthoofd (any specialist) / Kringvoorzitter | your hospital can become a Ziekenhuisnetwerk |
-| Professor (one per branch) | your hospital can become a UZ; a free Lecture Podium; bold tag and the "Prof." title |
+| Professor (one per branch) | Leerstoel: a third sub-specialty; your hospital can become a UZ; a free Lecture Podium; bold tag and the "Prof." title |
 
 **Professor also needs a PhD** (below).
 
@@ -448,12 +448,12 @@ The Hoofdgeneesheer can give them another name and look in the ⚙ Settings tab.
 
 On reaching **Chirurg**, **Anesthesist**, **Internist**, **Radioloog** or **Huisarts** you
 claim **one** sub-specialty from that class's own list: click it, then *Confirm Selection*, at your Study Desk.
-From Staflid / Praktijkhouder you can start a **Fellowship**: a second sub-specialty from the same list (more work, same pay). Choices stay with that class: if you retrain, that pick
+From Staflid / Praktijkhouder you can start a **Fellowship**: a second sub-specialty from the same list (more work, same pay). A Professor gets a **Leerstoel**: a third one. Choices stay with that class: if you retrain, that pick
 sleeps until you switch back.
 
 **Changed your mind?** At your Study Desk, click *🔄 Switch* (or the sub-specialty you want to give up), pick another one from
 your class's list and confirm. It costs **€500** from your own wallet each time, and the menu asks "are you sure?" before you pay.
-With a Fellowship you switch one of the two at a time; the other one stays. Not possible during an exam.
+With a Fellowship or a Leerstoel you switch one at a time; the others stay. Not possible during an exam.
 
 | Class | Sub-specialty | Motto | Effect |
 |---|---|---|---|

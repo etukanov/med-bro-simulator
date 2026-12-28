@@ -104,7 +104,7 @@ final class GuidePages {
             {"10. The UHasselt", "**UHasselt** (plains, forest). No refunds.\n\n1. **Student card**: info desk\n2. Sit out the **lecture**\n3. **Exam**: 4 points, wrong is -1\n4. Hand in: **dean**, top floor\n5. **De Giscorrectie**"},
             {"11. Tier 6 and 7", "**9000 XP**: Staflid or Praktijkhouder. Start a **Fellowship**: a second sub-specialty.\n\n**16000 XP**: Diensthoofd or Kringvoorzitter. Your hospital may become a **Netwerk**."},
             {"11. The PhD", "Start it at your Study Desk, from tier 4.\n\nWrite **3 papers**, survive **Reviewer 2**, then beat a jury of three.\n\nYou earn less meanwhile. You get **Dr.** and +2 hearts."},
-            {"11. Professor", "**30000 XP**, a **PhD** and your own **Boron & Boulpaep**.\n\nThat book is very rare. Best odds: bosses who throw it at you, on Oranje calls and up."},
+            {"11. Professor", "**30000 XP**, a **PhD** and your own **Boron & Boulpaep**.\n\nVery rare book: bosses throw it at you, on Oranje calls and up.\n\nReward: **Leerstoel**, a third sub-specialty."},
             {"Good places", "**Hard, best loot**: ancient city, end city, bastion, mansion, stronghold, trial chambers.\n\n**Medium**: temples, outpost, shipwreck, buried treasure, igloo, nether fortress, ruined portal."},
             {"Small places", "A lost pharmacy, a frituur, a crashed helicopter... Ten kinds, each in its own **biome**, only in **new land**.\n\nBest loot, worst patients: the **camp** (savanna) and **plague house** (swamp, dark forest)."},
             {"Places to explore", "Three bigger ones. No call needed, no lock.\n\n**Studentenkot** (plains, forest, savanna): ring a bell, one student comes down. Leave the dishes alone. The **Landlord** lives in the cellar."},

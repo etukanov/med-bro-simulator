@@ -86,8 +86,12 @@ public final class Guide {
         CareerData d = Career.get(p);
         Rank rank = d.rank();
         MutableComponent page = title(shortName(rank));
+        int subs = SubSpecialty.chosen(p, rank.branch()).size();
+        String pick = subs >= rank.subSpecialtySlots() ? null : subs == 0 ? "Pick a sub-specialty at your Study Desk."
+                : subs == 1 ? "Start your Fellowship at your Study Desk." : "Claim your Leerstoel at your Study Desk.";
         if (rank.next().isEmpty()) {
-            text(page, "You made it, Professor. Nobody can fail you anymore.\n\n**Do this now**\nTurn your hospital into a UZ and fail some students yourself.\n");
+            text(page, "You made it, Professor. Nobody can fail you anymore.\n\n**Do this now**\n"
+                    + (pick != null ? pick : "Turn your hospital into a UZ and fail some students yourself.") + "\n");
             return links(page, HOSPITAL_PAGE, "Your hospital");
         }
         // the choices for one rank all ask for the same things, except ANIOS
@@ -107,10 +111,9 @@ public final class Guide {
         if (rank.tier >= 5 && !employed) {
             now = "Open your own hospital. Finally.";
             chapter = GuidePages.OWN;
-        } else if (SubSpecialty.chosen(p, rank.branch()).size() < rank.subSpecialtySlots()) {
-            boolean fellowship = rank.subSpecialtySlots() > 1;
-            now = fellowship ? "Start your Fellowship at your Study Desk." : "Pick a sub-specialty at your Study Desk.";
-            chapter = fellowship ? GuidePages.END : GuidePages.CLASS;
+        } else if (pick != null) {
+            now = pick;
+            chapter = subs == 0 ? GuidePages.CLASS : GuidePages.END;
         } else if (xp && hasKey && phd) {
             now = "Eat, then take the exam at your Study Desk.";
             chapter = GuidePages.EXAM;
