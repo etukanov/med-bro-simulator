@@ -29,7 +29,7 @@ import java.util.Map;
  * you look at them), hospital clothes on zombies and skeletons, and resource-pack skins for creepers,
  * spiders and witches. About 1 in 60 is a rare variant: bigger (if there is room), tougher, with a gold name, and it drops
  * Patient Files and sometimes a key item when a player kills it. Each mob is only rolled once.
- * The gold name only shows while you can see the mob, never through walls (MobRendererMixin).
+ * The gold name always shows, also through walls (vanilla does that for always-visible names).
  */
 public final class ThemedMobs {
     public static final String RARE = "hospimc_rare";
@@ -93,11 +93,6 @@ public final class ThemedMobs {
             if (roll < 0.05f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.RIZIV_NUMBER));
             else if (roll < 0.20f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.TRAINING_POSITION));
         });
-    }
-
-    /** Recognised by its name, because clients don't know a mob's tags. */
-    public static boolean isRare(Mob mob) {
-        return mob.getCustomName() != null && mob.getCustomName().getString().startsWith(STAR);
     }
 
     /**
