@@ -777,7 +777,7 @@ public final class Dossier {
                 for (Rank n : r.next()) nx.append(nx.isEmpty() ? "" : ", ").append(n.fullName());
                 tip.add(t("Leads to: " + nx, ChatFormatting.DARK_AQUA));
             }
-            if (r.subSpecialtySlots() > 0) tip.add(t(r.subSpecialtySlots() > 1 ? "1 sub-specialty + 1 Fellowship (🩺 tab)" : "1 sub-specialty (🩺 tab)", ChatFormatting.LIGHT_PURPLE));
+            if (r.subSpecialtySlots() > 0) tip.add(t("1 sub-specialty" + (r.subSpecialtySlots() > 1 ? " + 1 Fellowship" : "") + (r.subSpecialtySlots() > 2 ? " + 1 Leerstoel" : "") + " (🩺 tab)", ChatFormatting.LIGHT_PURPLE));
             tip.add(Component.empty());
 
             Component status;
@@ -855,6 +855,9 @@ public final class Dossier {
 
     // ───────────────────────────── sub-specialties ─────────────────────────────
 
+    /** What the pick in this place (0, 1, 2) is called; the first has no name of its own. */
+    private static String slotName(int place, String first) { return place <= 0 ? first : place == 1 ? "Fellowship" : "Leerstoel"; }
+
     private static PanelData perksPage(ServerPlayer p, Session s) {
         Rank cur = Career.rank(p);
         Rank branch = cur.branch();
@@ -883,8 +886,9 @@ public final class Dossier {
             }
             List<Component> hTip = new ArrayList<>();
             hTip.add(t(r.displayName, r.color));
-            hTip.add(t(mine ? "This is your class: 1 sub-specialty" + (slots > 1 ? " and 1 Fellowship." : ".") : "Become a " + SubSpecialty.shortName(r) + " to choose from this list.", ChatFormatting.GRAY));
+            hTip.add(t(mine ? "This is your class: 1 sub-specialty" + (slots > 2 ? ", 1 Fellowship and 1 Leerstoel." : slots > 1 ? " and 1 Fellowship." : ".") : "Become a " + SubSpecialty.shortName(r) + " to choose from this list.", ChatFormatting.GRAY));
             hTip.add(t("From " + (r == Rank.HUISARTS ? "Praktijkhouder" : "Staflid") + " you can start a Fellowship: a second one.", ChatFormatting.DARK_AQUA));
+            hTip.add(t("A Professor gets a Leerstoel: a third one.", ChatFormatting.DARK_AQUA));
             tiles.add(new PanelData.Tile(col, 0, stack(rankIcon(r)), t(SubSpecialty.shortName(r)),
                     t("Your slots grow with your rank.", ChatFormatting.GRAY), hStatus, hColor, mine, !mine, "", hTip));
             List<SubSpecialty> list = SubSpecialty.of(r);
@@ -902,7 +906,7 @@ public final class Dossier {
                 String why = old != null ? SubSpecialty.swapBlocker(p, old, sub) : SubSpecialty.blocker(p, sub);
                 if (chosen.contains(sub)) {
                     boolean on = SubSpecialty.has(p, sub);
-                    status = t(sub == old ? "🔄 Switching…" : (chosen.indexOf(sub) > 0 ? "✔ Fellowship" : "✔ Claimed") + (on ? "" : " (asleep)"));
+                    status = t(sub == old ? "🔄 Switching…" : "✔ " + slotName(chosen.indexOf(sub), "Claimed") + (on ? "" : " (asleep)"));
                     color = sub == old ? YELLOW : GREEN;
                     hl = on;
                     tip.add(t(on ? "Active." : "Works again when you are a " + SubSpecialty.shortName(r) + ".", ChatFormatting.GREEN));
@@ -916,12 +920,12 @@ public final class Dossier {
                         }
                     }
                 } else if (why == null) {
-                    status = t(old != null ? "Switch to this?" : chosen.isEmpty() ? "Unclaimed" : "Fellowship?");
+                    status = t(old != null ? "Switch to this?" : chosen.isEmpty() ? "Unclaimed" : slotName(chosen.size(), "") + "?");
                     color = WHITE;
                     if (desk) {
                         action = "pick:" + sub.id();
                         anyPickable = true;
-                        tip.add(t(old != null ? "▶ Click to select, then Confirm. Replaces " + old.displayName + "." : chosen.isEmpty() ? "▶ Click to select, then Confirm. Switching later costs " + price + "." : "▶ Click to start a Fellowship, then Confirm. More work, same pay!", ChatFormatting.YELLOW));
+                        tip.add(t(old != null ? "▶ Click to select, then Confirm. Replaces " + old.displayName + "." : chosen.isEmpty() ? "▶ Click to select, then Confirm. Switching later costs " + price + "." : chosen.size() == 1 ? "▶ Click to start a Fellowship, then Confirm. More work, same pay!" : "▶ Click to take the Leerstoel, then Confirm. It's a chair, but on paper.", ChatFormatting.YELLOW));
                     } else tip.add(t("Claim it at your Study Desk.", ChatFormatting.YELLOW));
                 } else {
                     status = t("✖ Locked");
@@ -937,13 +941,13 @@ public final class Dossier {
         if (old != null) buttons.add(new PanelData.Button("tab:perks", t("✖ Cancel"), true, List.of(t("Keep " + old.displayName + "."))));
         else if (desk) for (SubSpecialty sub : active) {
             String no = SubSpecialty.swapBlocker(p, sub);
-            buttons.add(new PanelData.Button("swap:" + sub.id(), t(active.size() == 1 ? "🔄 Switch" : active.indexOf(sub) == 0 ? "🔄 Switch 1st" : "🔄 Switch Fellowship"), no == null, List.of(
+            buttons.add(new PanelData.Button("swap:" + sub.id(), t(active.size() == 1 ? "🔄 Switch" : (slots > 2 ? "🔄 " : "🔄 Switch ") + slotName(active.indexOf(sub), "1st")), no == null, List.of(
                     t("Trade " + sub.displayName + " for another one."), t("Costs " + price + ".", ChatFormatting.GOLD),
                     no == null ? t("▶ Click, then pick the new one.", ChatFormatting.YELLOW) : t("✖ " + no, ChatFormatting.RED))));
         }
         if (old == null && AdminMenu.allowed(p)) buttons.add(AdminMenu.button());
         Component hint = old != null ? t("Switching " + old.displayName + " for another one (" + price + "). Nothing is paid until you say yes.")
-                : t("Pick 1 sub-specialty for your class. From Staflid/Praktijkhouder: a Fellowship (a 2nd one).");
+                : t("Pick 1 sub-specialty for your class. Staflid/Praktijkhouder: a 2nd (Fellowship). Professor: a 3rd (Leerstoel).");
         Component footer = old != null ? t("Click the new sub-specialty, then Confirm Selection.")
                 : desk && !anyPickable && !active.isEmpty() ? t("Changed your mind? Switching costs " + price + ".")
                 : desk ? t("Click a sub-specialty to select it, then Confirm Selection.")
