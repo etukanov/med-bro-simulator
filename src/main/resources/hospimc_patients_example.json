@@ -1,0 +1,33 @@
+// Your own patients for the Spreekuur. Copy this file, give it a name that doesn't start with _ (like lowie.json),
+// change the texts, and use /reload or restart. On a server the file goes on the server. If something is wrong with it,
+// the patient stays home and the log says why. Every text can be up to 120 characters.
+{
+  "complaint": "I can't stop yawning, doctor.",
+  "questions": ["How long have you had this?", "What time do you go to bed?", "Who told you to come?"],
+  // 2 to 4 causes, each with one answer to every question. Make sure the answers give them away!
+  "causes": [
+    {
+      "diagnosis": "One more episode",
+      // What helps: "advice" (free), "operation" (needs an Operating Room), or an item, like "hospimc:coffee" or "minecraft:cookie".
+      "treatment": "advice",
+      "answers": ["Since season one.", "After the credits.", "Netflix. It asked if I'm still watching."],
+      "listen": "Heart fine. It hums a theme song."
+    },
+    {
+      "diagnosis": "No coffee today",
+      "treatment": "hospimc:coffee",
+      "answers": ["Since the machine broke.", "Ten o'clock, like a good boy.", "Everybody in my office."],
+      "listen": "Slow. Very slow. It starts after nine."
+    },
+    {
+      "diagnosis": "Out of iron",
+      "treatment": "minecraft:iron_nugget",
+      // Optional: the tests without which nobody can know this: "lab", "radiology" or "paaz" (at most 2). Each needs a result.
+      // No tests pays €10, one test €20, two tests €40. This patient only comes to hospitals that have those rooms.
+      "needs": ["lab"],
+      "answers": ["Weeks. I'm also very pale.", "Early. It doesn't help.", "A magnet. It didn't stick."],
+      "listen": "Fast, for somebody who's lying down.",
+      "lab": "Iron: no."
+    }
+  ]
+}

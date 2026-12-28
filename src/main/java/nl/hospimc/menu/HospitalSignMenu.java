@@ -19,7 +19,7 @@ import java.util.List;
 
 /** Picking what a hospital sign says: the special rooms, and below them the arrow. Every click changes the sign at once. */
 public class HospitalSignMenu extends ButtonMenu {
-    private static final int[] ROOM_SLOTS = {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 14, 15, 16};
+    private static final int[] ROOM_SLOTS = {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 14, 15, 16, 13};
     private static final int LEFT = 20, NONE = 22, RIGHT = 24;
     private final ServerPlayer viewer;
     /** The player stands behind the sign, where left and right are swapped. */
@@ -93,6 +93,7 @@ public class HospitalSignMenu extends ButtonMenu {
             case HELIPAD -> "Hold on to your wig.";
             case PATHOLOGY -> "Nobody ever complains here.";
             case PAAZ -> "And how does this sign make you feel?";
+            case WARD -> "Visiting hours: now. No, now.";
         };
     }
 }
