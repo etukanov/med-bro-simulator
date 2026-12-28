@@ -326,7 +326,8 @@ public final class ModItems {
     public static final Item IRON_LUNG = furniture(ModBlocks.IRON_LUNG, Rarity.UNCOMMON, "Breathes for you. Still doesn't do your paperwork.",
             "Two blocks long", "Right-click: one breath");
     public static final Item TICKET_MACHINE = furniture(ModBlocks.TICKET_MACHINE, Rarity.COMMON, "The only fair thing in healthcare.",
-            "Right-click: take a number", "Knows whose turn it is when a Number Display hangs within 16 blocks");
+            "The room block of the Waiting Room", "Right-click: the room's menu, visitors take a number", "Sneak + right-click with an empty hand: take a number yourself",
+            "Knows whose turn it is when a Number Display hangs within 16 blocks");
     public static final Item NUMBER_DISPLAY = furniture(ModBlocks.NUMBER_DISPLAY, Rarity.COMMON, "Skips your number the moment you go to the toilet.",
             "Hangs on a wall", "Right-click: call the next number", "Sneak + right-click: start over");
     public static final Item MORGUE_DRAWER = furniture(ModBlocks.MORGUE_DRAWER, Rarity.UNCOMMON, "Room temperature: ideal.", "Right-click: open or shut");
@@ -347,7 +348,8 @@ public final class ModItems {
     public static final Item HOSPITAL_SIGN = register("hospital_sign", p -> new nl.hospimc.item.HospitalSignItem(ModBlocks.HOSPITAL_SIGN, p),
             new Item.Properties().useBlockDescriptionPrefix());
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
-    public static final Item WAITING_BENCH = blockItem(ModBlocks.RECEPTION_BENCH, Rarity.UNCOMMON);
+    public static final Item WAITING_BENCH = furniture(ModBlocks.RECEPTION_BENCH, Rarity.COMMON, "Designed by someone who never had to wait.",
+            "Right-click: sit down", "Counts as a seat for every room that needs stairs");
     public static final Item COFFEE_MACHINE = blockItem(ModBlocks.COFFEE_MACHINE, Rarity.UNCOMMON);
     public static final Item LAB_BENCH = blockItem(ModBlocks.LAB_BENCH, Rarity.RARE);
     public static final Item ICU_MONITOR = blockItem(ModBlocks.ICU_MONITOR, Rarity.RARE);
