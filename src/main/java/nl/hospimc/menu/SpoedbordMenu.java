@@ -71,7 +71,6 @@ public class SpoedbordMenu extends ButtonMenu {
         how.add(line("Casusverslagen (XP), klevertjes, key items...", ChatFormatting.GOLD));
         how.add(line("It only counts once you're back inside your", ChatFormatting.GOLD));
         how.add(line("hospital. Die, and it's on the floor for anyone.", ChatFormatting.RED));
-        how.add(line("Ambulance chasers hunt you until you leave.", ChatFormatting.RED));
         UUID own = Claims.hospitalOf(viewer);
         if (own != null) {
             int most = Hospital.tier(own).calls;

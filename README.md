@@ -79,7 +79,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
   the White Coat is armor you keep (you just need to own one).
 * ANIOS is cheaper and needs no training position. An ANIOS can later still become ASO or HAIO.
 * **Exams are boss fights.** Right-click a Study Desk and click the exam in the Class tree. An examiner
-  spawns next to you with a boss bar; defeat them within 5 minutes (6 to 8 for the endgame ranks) to be promoted. If you die, leave, or run out of time,
+  spawns next to you with a boss bar; defeat them within 5 minutes (6 to 10 for the endgame ranks) to be promoted. If you die, leave, or run out of time,
   you fail but keep your key items.
 * **Only the student can hurt the examiner** (and the residents, consultants... they call in). Hits, throws, beams and effects
   from other players do nothing and earn them a comment about cheating; pets (your own too), golems, lava, falls and other
@@ -97,7 +97,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 | Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 300 | 8 | 8 | Resistance I, wither on hit, speeds up at half health |
 | Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 380 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
 | Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 500 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
-| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 680 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
+| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 680 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). **Weak moment:** after his third sample he divides by zero and takes double damage for 5 s. 10 minutes, announced to the server |
 
 * **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Class tree at your Study
   Desk, without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; switching between the five
@@ -516,7 +516,7 @@ Spiders*, witches *Quack Doctors*, endermen *Sleepwalkers*, pillagers *Pharma
 Reps*, and so on. Zombies wear patient gowns, some skeletons too. Creepers, spiders and witches have new
 skins (a creeper in a gown, a spider with a red cross, a witch in a white nurse's outfit).
 
-**Rare variants (about 1 in 60):** a gold ★ name that shows while the monster is in view (never through walls), twice the health and 30% bigger (normal size where there is no room, like a low cave):
+**Rare variants (about 1 in 60):** a gold ★ name that shows from a distance, also through walls, twice the health and 30% bigger (normal size where there is no room, like a low cave):
 *Escaped Patient*, *Anatomy Lab Skeleton* (white coat and scrub cap), *Mass Casualty Event*, *Escaped Lab
 Specimen*, *Homeopath*, *Night-Shift Ghost*, *Big Pharma* and more. Killed by a player, they drop 1–2
 Patient Files, with a 15% chance of a Training Position and a 5% chance of a RIZIV Number. An Escaped
@@ -586,9 +586,8 @@ day once somebody opens the board.
    on the call gets a **free ride home** with all their loot: click **[Ride home]** in the chat or type `/call home` (right-clicking a
    Voorschrift Liggend Vervoer works too, and doesn't use it up). Pick up the loot first: the ambulance takes 10 seconds, and if you
    move or get hit you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
-   fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
-   chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
-   until the call is finished, the first after 25 s.
+   fell, for anyone to pick up. The whole server is told roughly where you cleared the call.
+   Pharma Reps and ambulance chasers that are still around leave the moment the mini-boss is down, and no new ones come.
 5. **First one home finishes the call for everyone.** As soon as one colleague who went to the address steps inside your hospital, the
    whole team gets the extraction bonus and the hospital can take the next call. Whoever is still out there keeps the free ride home for
    **3 minutes** (with a reminder in the last one); after that they walk. Their loot still only counts once they're home. A colleague
@@ -699,7 +698,8 @@ The ride home, once the call is cleared, is free (see above).
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
 Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
-Lawyers on Site (more chasers, the first 3 s after the mini-boss, +75%).
+Lawyers on Site (**ambulance chasers**: Malpractice Lawyers, Debt Collectors, Rival Hospital Interns... join the mini-boss after 3 s, a new
+group every 25–45 s once the last one is beaten; they leave when the mini-boss is down, +75%).
 
 **Special calls.** Nearly half of the Oranje and Rood calls have a story of their own: always the same colour, with their own patients, twist and mini-boss, at a normal address.
 The mini-bosses are as tough as the others of that colour. They need a Spoedarts, like every call with a modifier (`world/SpecialCall.java`).
@@ -784,7 +784,7 @@ jury attacks one at a time.
 | Accreditation Inspector | Three strips of red tape | Step off the strips | 7 each |
 | Chairman of the Board | A merger: two gold walls close in on you | Walk out between them | 19 |
 | RIZIV Controlearts | A burning beam through the magnifying glass follows you | Keep walking | 12 each, three at most |
-| Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times | 17 each |
+| Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times. Then hit back: for 5 s he stands still and takes double damage | 17 each |
 | Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 5 each |
 | Promotor | The deadline: a ring closes in on you | Jump over it | 6 |
 | Co-promotor | Takes a flight and lands next to you | Leave the circle | 7.5 |
