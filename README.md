@@ -181,7 +181,7 @@ Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiolo
 
 | Class | Role | Class mechanic |
 |---|---|---|
-| Huisarts | all-rounder | Doctor's Bag and Prescription Pen have a **melee and a ranged stance**: sneak + right-click switches (the weapon glints while ranged); in ranged stance right-click throws |
+| Huisarts | all-rounder | Doctor's Bag and Prescription Pen have a **melee and a ranged stance**: sneak + right-click switches (the weapon glints while ranged), also while it recharges; in ranged stance right-click throws |
 | Chirurg | melee DPS | **Precision cuts**: a jump crit, or 25% of hits, deal bonus damage. **Bleeding stacks**: every hit adds a level (Scalpel and Bone Saw up to II, Amputation Saw up to III) |
 | Anesthesist | bruiser, crowd control | **Heavy hits**: a fully charged swing slows and weakens (Oxygen Tank, Laryngoscope, Propofol Pump) |
 | Internist | sustain | **Life-steal** on every hit (Defibrillator, Transfusion Bag) and team buffs |
@@ -1091,6 +1091,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
 | **Spreekuur** | when they like | or never: no patients, and no Spreekuur tab (see Spreekuur) |
+| **Staff noises** | humming | or quiet: the department NPCs and the receptionist make no villager noises any more. They still talk in text; patients, guards and monsters keep their sounds |
 | **Visiting hours** | off | guards leave outsiders alone, unless they get violent |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 | **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
@@ -1105,6 +1106,10 @@ always the prefix: "Kliniek Sint-Jan" becomes "UZ Sint-Jan" when you upgrade.
 storage**, which every member sees and which pays the items for every upgrade. It only takes **hospital-upgrade items**
 (whatever a tier, room, room level or the vaccine brew costs, plus room blocks). Deliveries such as coffee, supply crates and
 call loot land there too, but you can't put other stuff back. For everything else, build an **Archiefkast**.
+
+The 5-minute deliveries of the Pharmacy and the Cafeteria stop once the storage holds **64** Bandages, Pill Strips or Coffees
+(each counted apart) or **16** Adrenaline Shots, and go on when you take some out. They never drop on the desk when the storage
+is full. Room blocks, supply crates and call loot always arrive.
 
 ### Archiefkast (Centraal Archief)
 
@@ -1236,7 +1241,7 @@ wallet is a bank account: it is kept on death and shown in the HUD and in `/medb
 You earn euros like a hunter brings loot back to the guild: by carrying it home and handing it in at your
 hospital. **Klevertjes** go to the **receptionist**, in every hospital from the first Praktijk on: right-click them with
 klevertjes in your hand and they take all the ones you carry (with anything else in your hand you get the hospital menu).
-Ores, old weapons and the rest go to the **Facturation department**, which takes klevertjes too, for the same price. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
+Ores, old weapons, armor and the rest go to the **Facturation department**, which takes klevertjes too, for the same price. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
 when a player kills them). Like everything you carry, klevertjes are lost when you die, so they are only worth
 something once you get them back to base.
 
@@ -1306,7 +1311,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 **Facturation department (Billing Counter)**, second row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
 (and your receptionist takes them too, without this room); ores,
-emeralds, rotten flesh, old weapons, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+emeralds, rotten flesh, old weapons, armor, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
 | You hand in | You get |
@@ -1318,17 +1323,18 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
-| 1 Common weapon or trinket | €1 |
-| 1 Uncommon weapon or trinket | €5 |
-| 1 Rare weapon or trinket | €20 |
+| 1 Common weapon, armor piece or trinket | €1 |
+| 1 Uncommon weapon, armor piece or trinket | €5 (€2: Surgical pieces, Name Badge, Festival Wellies) |
+| 1 Rare weapon, armor piece or trinket | €20 (€12: Halskraag, Loopgips) |
 | 1 Baxter NaCl 0,9%, Testosterongel, Placebo or Lavement | €3 |
 | 1 Rilatine, Imodium, Ventolin-puffer, Cafeïnetabletten or Valium | €2 |
 | 1 of any other medication | €1 |
 
-**Second-hand goods** (last button of that row): click an old weapon, a trinket or medication in your inventory to choose
-it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A worn
-weapon pays less, down to half. Epic and Legendary weapons and trinkets can't be sold. Apart from the Common ones, a weapon
-pays less than its materials cost, so crafting to sell makes no profit. Medication pays about a quarter of its Pharmacy
+**Second-hand goods** (last button of that row): click an old weapon, a piece of the mod's own armor, a trinket or medication in your inventory to choose
+it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A damaged
+weapon or armor piece pays less, down to half. Armor you are wearing can't be clicked, so take it off first. Epic and Legendary
+gear can't be sold, and neither can vanilla armor. Apart from the Common ones, a weapon pays less than its materials cost, so
+crafting to sell makes no profit; armor made of little more than wool, leather or some iron pays about half for the same reason. Medication pays about a quarter of its Pharmacy
 price, so buying to sell only makes the pharmacist happy.
 
 **Facturation department**, third row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
@@ -1390,6 +1396,7 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Kleedkast** (locker) | Iron–Medical Fabric–Iron / Iron–Chest–Iron / Iron–Medical Fabric–Iron | right-click swaps your armor and both trinkets with the outfit inside |
 | **Hospital Bed** | 3 Wool / 3 Iron Ingots / Iron Nugget, empty, Iron Nugget | sleep and respawn in it like any bed; counts as a bed for the ICU and the Emergency Department |
 | **TL Lamp** | 3 Iron Ingots / Glass Pane, Redstone Torch, Glass Pane (makes 4) | hangs under a ceiling, light level 15, so no monsters spawn around it; lamps in a row form one long strip; counts as a lantern for the Operating Room |
+| **RMA-vat** (trash bin) | Yellow Dye / Iron Ingot, Chest, Iron Ingot / Iron Ingot | 27 slots for things you don't want any more; emptied at the next sunrise |
 | **Iron Lung** | 3 Iron Ingots / Glass Pane, Hospital Bed, Piston / 3 Iron Ingots | two blocks long; right-click for one breath |
 | **Ticket Machine** | Red Dye, Paper, Red Dye / Iron Ingot / Iron Ingot | the room block of the Waiting Room; right-click: take a number (staff of a hospital with a Waiting Room: sneak + right-click) |
 | **Waiting Room Bench** | Wool / 3 Wool / Iron Ingot, empty, Iron Ingot (makes 4) | right-click: sit down; put a few side by side for a row. Counts as a seat for the Waiting Room, Cafeteria, Lecture Hall and PAAZ |
@@ -1411,6 +1418,11 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the
 clothes on the floor. Villagers don't claim Hospital Beds.
+
+Whatever you put in an RMA-vat (risicohoudend medisch afval) is gone for good at the next sunrise, also when nobody is near. Until then
+you can take it back out, and the clock in its screen says how long you have. A glove hangs over the edge while there is something
+inside. It refuses Legendary items, the packed Reception Desk, and backpacks, shulker boxes and bundles that aren't empty.
+Breaking the bin drops the waste on the floor.
 
 ### Hospital Signs
 
@@ -1483,7 +1495,9 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 
 You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 18 damage to
 the enemy you hit, 9 to every other enemy within 3 blocks of them, and "information overload" (nausea 5s, Slowness II 2s,
-Weakness 3s) for all of them, 8s cooldown. The splash never hurts colleagues, your pets, your own hired staff or villagers. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
+Weakness 3s) for all of them, 8s cooldown. The book always does its full damage, also right after
+another hit, and doesn't take anything off your next weapon hit. Nothing happens to colleagues, your and their tamed animals (horses too) and
+your own hired staff, and the splash leaves villagers and walk-in patients alone. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
 can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy sells for €1 at the billing counter.
 

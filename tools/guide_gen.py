@@ -98,7 +98,7 @@ LOOKUP = [
     ("Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"),
     ("Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."),
     ("Sick villagers", "They glow now and then.\n\n1. A **Stagiair** or higher checks them with a **Stethoscope**.\n2. Anyone gives the right item.\n\nPay: **2 Patient Files**."),
-    ("Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, old weapons, trinkets, medication. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
+    ("Euros", "**Klevertjes**: hand them to your receptionist.\n\n**Facturation**: ores, old gear, medication. At most **€100 a day**.\n\n**Ereloonnota's** cash themselves at home."),
     ("Tired of mining?", "**Facturation** sells, per player per day:\n\n16 **iron**, €6 each\n8 **gold**, €20 each\n2 **diamonds**, €100 each\n\nSelling back pays far less. That's healthcare."),
     ("Ereloonsupplement", "Extra euros on everything you hand in, for no reason at all:\n\n**Huisarts**: +15%\n**Specialist**: +25%"),
 ]),
@@ -127,6 +127,7 @@ LOOKUP = [
     ("Student life", "**Doorbells**: 8 Stone Buttons around a Copper Ingot. The whole hospital hears them.\n**Bak Bier**: 3 Bottles, 5 Planks, Red Dye\n**Pizza Boxes**: 6 Paper, 2 Wheat, Beetroot"),
     ("Waiting hall", "**Waiting Room Bench** x4: 4 Wool, 2 Iron. Is a seat for rooms.\n**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not mid-call."),
+    ("Trash bin", "**RMA-vat**: Chest, 3 Iron, Yellow Dye.\n\n27 slots for what you don't want any more. Gone at the next **sunrise**, yours until then.\n\nNo Legendary items or full bags."),
 ]),
 ("ROOMS", "Rooms", [
     ("Rooms: start", "**Pharmacy**: free bandages, a shop for coffee and medication\n**Waiting Room**: bigger base\n\nLevel **II** brings a colleague or a better effect, **III** the best one."),

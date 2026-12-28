@@ -107,16 +107,16 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Join one:** any rank can work in a hospital after an invite (`/medbro hospital accept`).
 - **Open one:** any rank can. Craft a **Reception Desk** (3 White Wool / Planks–Bandage–Planks / 3 Planks), place it and right-click it. It claims the area around it: outsiders can't build or open anything inside, creepers, TNT and fire can't destroy it, and members get regeneration.
 - **Roles:** the owner is the **Hoofdgeneesheer**. **Ziekenhuismanagers** may spend on upgrades and invite. **Artsen** (everyone else) build, take calls and use rooms, shops and storage.
-- **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, a welcome message for visitors, and the name and look of your receptionist.
+- **Settings** (U, Settings tab, owner only): whether colleagues can hit each other (off by default), who may use the Archiefkast and take calls, an intruder alert, whether your rooms may slow and weaken visitors, whether your staff makes villager noises, a welcome message for visitors, and the name and look of your receptionist.
 - **Kas** (U, Kas tab): everyone can put euros in the hospital's own pot. It pays for tiers, rooms and guards, before the buyer's own wallet. Nobody can take euros out.
 - **Guards** (U, Guards button, at the desk): a **Bewakingsagent** (€500, once) fights monsters inside your border. Outsiders get 10 seconds to leave. Dead guards are back the next day. A second from Regionaal, a third at UZ. Friends coming over? The owner turns on **Visiting hours** in Settings.
 - **Handing over:** the owner can pass the hospital to a colleague (U, Members tab, click them, **Hand over**).
 - **Annexes** (UZ only): out of space? Buy a **Bouwvergunning** at the desk (from €5.000, 8 at most) and place it at your border. The 65×65 blocks around it join your hospital, as long as they border it. Annexes can border each other, so you can grow in any direction.
 - **Moving:** breaking the desk packs the whole hospital into the item; place it elsewhere to reopen.
-- **Storage:** the desk holds only upgrade materials. Build an **Archiefkast** (180 slots) for everything else.
+- **Storage:** the desk holds only upgrade materials. Free bandages, pills and coffee stop coming at 64 each, until you take some out. Build an **Archiefkast** (180 slots) for everything else.
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up, the other two also work with a pressure plate. They all close by themselves and push monsters out of the doorway.
 - **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
-- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. A **Ticket Machine** and a **Number Display** make your patients wait properly. A blackboard, a vending machine, doorbells, a wheelchair and more are under *Items and recipes*.
+- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. An **RMA-vat** is a trash bin: what you put in is gone at the next sunrise. A **Ticket Machine** and a **Number Display** make your patients wait properly. A blackboard, a vending machine, doorbells, a wheelchair and more are under *Items and recipes*.
 - **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working (except the Ward), and the top tiers need a high-rank member.
@@ -138,7 +138,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |
 | Emergency Department | needs a Spoedbord next to it; needed for real calls: level II modifiers and Oranje, level III Rood and Code Zwart |
-| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh, medication, and weapons and trinkets up to Rare: at most €100 a day each player); buy XP items (limited per day), and iron (€6), gold (€20) and diamonds (€100): 16, 8 and 2 a day each player; at II a Boekhouder stands behind the counter |
+| Facturation department | needs an Archiefkast next to it; hand in loot for euros (ores, emeralds, rotten flesh, medication, and weapons, armor and trinkets up to Rare: at most €100 a day each player); buy XP items (limited per day), and iron (€6), gold (€20) and diamonds (€100): 16, 8 and 2 a day each player; at II a Boekhouder stands behind the counter |
 | Lecture Hall | +10% study XP; from level II enchant mod gear (**Bijscholing**) for euros + Minecraft XP: up to +50% damage on a weapon, a sweep that also hits enemies next to your target, Protection on armor, and more |
 | PAAZ | therapy couch clears burnout; the Psychiater sells small diagnosis buffs |
 | ICU | respawn in your base with healing buffs |

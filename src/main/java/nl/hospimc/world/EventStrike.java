@@ -112,7 +112,7 @@ final class EventStrike extends RandomEvents.Event {
                 if (!s.entity.isAlive()) comeBack(s);
             } else if (change && s.entity.arrived()) {
                 s.entity.setCustomName(Component.literal("📢 " + RandomEvents.pick(SLOGANS)).withStyle(s.role.color));
-                level.playSound(null, s.entity.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 0.5f, 0.8f + level.getRandom().nextFloat() * 0.4f);
+                if (!StaffNoise.quiet(hospital())) level.playSound(null, s.entity.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 0.5f, 0.8f + level.getRandom().nextFloat() * 0.4f);
             }
         }
         if (strikers.stream().allMatch(s -> s.back)) RandomEvents.end(this);
@@ -143,7 +143,7 @@ final class EventStrike extends RandomEvents.Event {
         MobRewards.pay(p, XP);
         who.setCustomName(Component.literal(s.role.displayName).withStyle(s.role.color));
         who.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.COFFEE));
-        level.playSound(null, who.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1f);
+        if (!StaffNoise.quiet(hospital())) level.playSound(null, who.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1f);
         RandomEvents.say(p, who, "...Fine. But I'm drinking it slowly.");
         BlockPos home = Doctors.standNear(level, s.anchor);
         who.leave(home);

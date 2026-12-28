@@ -173,7 +173,7 @@ public final class Paaz {
         int ticks = MINUTES * 60 * 20;
         p.addEffect(new MobEffectInstance(d.buff.get(), ticks, 0, false, false, true));
         p.setAttached(DIAGNOSED_UNTIL, playTime(p) + ticks);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 0.8f);
+        if (!StaffNoise.quiet(owner)) p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 0.8f);
         psychiater(p, "\"En hoe voelt u zich daarbij?\"");
         p.sendSystemMessage(Component.literal("📋 " + (wanted != null ? "Second opinion" : "Diagnosis") + ": " + d.displayName).withStyle(ChatFormatting.LIGHT_PURPLE)
                 .append(Component.literal(" (" + d.effect + ", " + MINUTES + " min). " + d.joke).withStyle(ChatFormatting.GRAY)));

@@ -367,6 +367,7 @@ public final class Weapons {
                     ranged(15, "throw a pill, 9 damage"),
                     SWITCH_STANCE);
         }
+        @Override protected boolean hasStances() { return true; }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
@@ -554,6 +555,7 @@ public final class Weapons {
             level.sendParticles(ParticleTypes.HEART, attacker.getX(), attacker.getY() + 1.8, attacker.getZ(), 1, 0.2, 0.1, 0.2, 0);
         }
         @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { shooter.heal(1f); }
+        @Override protected boolean hasStances() { return true; }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
@@ -897,6 +899,7 @@ public final class Weapons {
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             if (level.getRandom().nextFloat() < 0.2f) target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 60, 0), attacker);
         }
+        @Override protected boolean hasStances() { return true; }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
@@ -922,6 +925,7 @@ public final class Weapons {
                     SWITCH_STANCE);
         }
         @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { nl.hospimc.world.Exams.ignite(shooter, target, 2f); }
+        @Override protected boolean hasStances() { return true; }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {

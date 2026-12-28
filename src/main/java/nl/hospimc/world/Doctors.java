@@ -131,6 +131,7 @@ public final class Doctors {
 
     public static void init() {
         StaffGaze.init();
+        StaffNoise.init();
         UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             Role role = Role.of(entity);
             if (role == null) return InteractionResult.PASS;
@@ -214,7 +215,7 @@ public final class Doctors {
         doc.setPersistenceRequired();
         doc.setCustomName(Component.literal(role.displayName).withStyle(role.color));
         StaffLook.apply(doc);
-        level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
+        if (!doc.isSilent()) level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
         UUID owner = Claims.ownerAt(level, pos);
         Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + "!")).withStyle(ChatFormatting.GREEN);
         if (owner != null) for (ServerPlayer p : level.players()) if (Claims.isMember(p, owner)) p.sendSystemMessage(msg);
@@ -310,6 +311,12 @@ public final class Doctors {
             catch (RuntimeException ex) { return null; }
         }
         return null;
+    }
+
+    /** The hospital a doctor works for now, or null. */
+    static UUID hospitalOf(Entity e) {
+        BlockPos at = anchorOf(e);
+        return at == null ? null : Claims.ownerAt(e.level(), at);
     }
 
     private static void say(ServerPlayer p, Role role, String text) {

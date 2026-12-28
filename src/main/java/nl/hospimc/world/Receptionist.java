@@ -98,7 +98,7 @@ public final class Receptionist {
                         + " for an invite (/medbro hospital invite " + sp.getPlainTextName() + ").").withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
-            sl.playSound(null, entity.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1.1f);
+            if (!entity.isSilent()) sl.playSound(null, entity.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1f, 1.1f);
             if (sp.getMainHandItem().is(ModItems.KLEVERTJE)) { // klevertjes in hand: cash them in, also without Facturation
                 sp.sendSystemMessage(Component.literal("\"" + KLEVERTJE_LINES[random.nextInt(KLEVERTJE_LINES.length)] + "\"").withStyle(ChatFormatting.AQUA));
                 Shop.tradeKlevertjes(sp);
@@ -127,6 +127,12 @@ public final class Receptionist {
             }
         }
         return null;
+    }
+
+    /** The hospital a receptionist works for, or null. */
+    static UUID hospitalOf(Entity e) {
+        BlockPos desk = deskOf(e);
+        return desk == null ? null : Claims.ownerOfCore(e.level(), desk);
     }
 
     private static String deskTag(BlockPos desk) {
