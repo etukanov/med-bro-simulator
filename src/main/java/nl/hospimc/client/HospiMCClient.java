@@ -27,7 +27,10 @@ public class HospiMCClient implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(PanelData.TYPE, (data, ctx) -> {
             Minecraft mc = ctx.client();
-            if (mc.gui.screen() instanceof PanelScreen open) open.accept(data);
+            PanelScreen open = mc.gui.screen() instanceof PanelScreen screen ? screen : null;
+            if (data.live()) {
+                if (open != null) open.update(data);
+            } else if (open != null) open.accept(data);
             else mc.gui.setScreen(new PanelScreen(data));
         });
     }

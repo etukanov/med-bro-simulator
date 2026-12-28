@@ -1,0 +1,61 @@
+{
+  "complaint": "My back, doctor. My back.",
+  "questions": [
+    "How did it start?",
+    "How do you sit all day?",
+    "Does it go down your leg?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Gaming chair",
+      "treatment": "advice",
+      "answers": [
+        "Slowly. Around level 60.",
+        "Like a prawn.",
+        "No, my legs are asleep."
+      ],
+      "listen": "Heart fine. It has not been outside."
+    },
+    {
+      "diagnosis": "Moved a couch",
+      "treatment": "hospimc:dafalgan",
+      "answers": [
+        "Helping a friend move. Fourth floor.",
+        "I don't. I lie on the couch now.",
+        "No, it stops at my wallet. No pizza either."
+      ],
+      "listen": "Fine. Groans when he breathes, and when he doesn't."
+    },
+    {
+      "diagnosis": "Slipped disc",
+      "treatment": "hospimc:dafalgan",
+      "needs": [
+        "radiology"
+      ],
+      "answers": [
+        "I sneezed.",
+        "Standing. Sitting is over.",
+        "Yes! To my toe. It tingles."
+      ],
+      "listen": "Heart fine. You hear teeth grinding.",
+      "lab": "Blood is fine. Drawn standing up.",
+      "radiology": "One disc left the building."
+    },
+    {
+      "diagnosis": "Allergic to working",
+      "treatment": "hospimc:placebo",
+      "needs": [
+        "radiology",
+        "paaz"
+      ],
+      "answers": [
+        "On a Monday.",
+        "In front of the RIZIV building, mostly.",
+        "Only on weekdays."
+      ],
+      "listen": "Perfect. Suspiciously perfect.",
+      "radiology": "The best back we ever scanned. We hung it up.",
+      "paaz": "Lights up at the words 'sick note'."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "hospimc:stethoscope"
+    },
+    "title": "The Doctor Will See You Now",
+    "description": "Find out what a patient of the Spreekuur really has"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

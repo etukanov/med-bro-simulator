@@ -1,0 +1,61 @@
+{
+  "complaint": "Bro, I think I tore something.",
+  "questions": [
+    "During which exercise?",
+    "What do you take?",
+    "When was leg day?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Muscle ache",
+      "treatment": "advice",
+      "answers": [
+        "All of them. First time ever.",
+        "Water, bro.",
+        "Yesterday. I can't sit, bro."
+      ],
+      "listen": "Strong heart. He flexes for it."
+    },
+    {
+      "diagnosis": "Dropped a dumbbell",
+      "treatment": "hospimc:bandage",
+      "answers": [
+        "Putting it back. On my toe.",
+        "A selfie. That's how it happened.",
+        "Every day, until this one."
+      ],
+      "listen": "Heart fine. The toe has its own pulse."
+    },
+    {
+      "diagnosis": "Pre-workout overdose",
+      "treatment": "hospimc:perfusie",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "Didn't start yet. I can't stop blinking.",
+        "Two scoops. Dry. Maybe five.",
+        "Leg day is every hour, bro."
+      ],
+      "listen": "You count to 200 and give up.",
+      "lab": "The sample did a push-up.",
+      "radiology": "Too shaky. Six photos, six patients."
+    },
+    {
+      "diagnosis": "Testosterone from the internet",
+      "treatment": "advice",
+      "needs": [
+        "lab",
+        "paaz"
+      ],
+      "answers": [
+        "None. It hurts even when I'm angry.",
+        "Vitamins. From a guy. In a van.",
+        "I cried on leg day, bro."
+      ],
+      "listen": "A big heart. Too big, bro.",
+      "lab": "Testosterone: of a small village.",
+      "paaz": "Shouted, hugged the Psychiater, shouted."
+    }
+  ]
+}

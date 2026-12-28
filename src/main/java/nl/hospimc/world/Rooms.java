@@ -63,7 +63,10 @@ public final class Rooms {
                 new Cost(() -> ModItems.PATIENT_FILE, 4), new Cost(() -> ModItems.TEXTBOOK, 4), new Cost(() -> Items.BONE_BLOCK, 4)),
         /** Psychiatrische Afdeling van een Algemeen Ziekenhuis. See Paaz. */
         PAAZ("PAAZ", WAITING_ROOM, 1, "psychiatry, for doctors: lie down on the couch to clear your burnout",
-                new Cost(() -> ModItems.PILL_STRIP, 8), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.PAPER, 16));
+                new Cost(() -> ModItems.PILL_STRIP, 8), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> Items.PAPER, 16)),
+        /** Longer stays for the patients of the Spreekuur, see Ward. The only room you never need. */
+        WARD("Ward", PHARMACY, 2, "optional: some rare Spreekuur patients stay the night (2 beds). Do your round the next day for " + nl.hospimc.career.Wallet.format(Ward.EUROS) + " and " + Ward.XP + " XP",
+                new Cost(() -> ModItems.BANDAGE, 8), new Cost(() -> ModItems.PATIENT_FILE, 2), new Cost(() -> ModItems.COFFEE, 4));
 
         public final String displayName;
         public final Room parent;
@@ -78,6 +81,9 @@ public final class Rooms {
             this.perk = perk;
             this.costs = costs;
         }
+
+        /** Not needed to upgrade the hospital: the Spreekuur is for who likes it. */
+        public boolean optional() { return this == WARD; }
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
@@ -113,6 +119,7 @@ public final class Rooms {
                         : "an Anatoom-patholoog moves in: the autopsy recovers half the call loot";
                 case PAAZ -> three ? "Second opinion: choose your own diagnosis instead of a random one"
                         : "a Psychiater moves in: a " + nl.hospimc.career.Wallet.format(Paaz.SESSION_EUROS) + " session gives a random diagnosis, a small buff for " + Paaz.MINUTES + " minutes";
+                case WARD -> three ? "4 beds for patients who stay (visiting hours are a suggestion)" : "3 beds for patients who stay";
             };
         }
 
@@ -151,6 +158,7 @@ public final class Rooms {
                 case HELIPAD -> nl.hospimc.registry.ModBlocks.HELIPAD_BEACON;
                 case PATHOLOGY -> nl.hospimc.registry.ModBlocks.AUTOPSY_TABLE;
                 case PAAZ -> nl.hospimc.registry.ModBlocks.PAAZ_COUCH;
+                case WARD -> nl.hospimc.registry.ModBlocks.NURSES_STATION;
             };
         }
 
@@ -164,11 +172,9 @@ public final class Rooms {
                         new Need("stairs or Waiting Room Bench (seats)", 2, SEAT));
                 case LAB -> List.of(new Need("brewing stand", 1, s -> s.is(net.minecraft.world.level.block.Blocks.BREWING_STAND)),
                         new Need("cauldron", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.AbstractCauldronBlock));
-                case ICU -> List.of(new Need("bed", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock
-                                && s.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD),
+                case ICU -> List.of(new Need("bed", 2, BED),
                         new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase));
-                case EMERGENCY -> List.of(new Need("bed", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock
-                                && s.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD),
+                case EMERGENCY -> List.of(new Need("bed", 1, BED),
                         new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
                         new Need("Spoedbord", 1, s -> s.is(nl.hospimc.registry.ModBlocks.SPOEDBORD)));
                 case OPERATING_ROOM -> List.of(new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
@@ -186,6 +192,7 @@ public final class Rooms {
                 case PAAZ -> List.of(new Need("bookshelf (all Freud)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BOOKSHELF)),
                         new Need("stairs or Waiting Room Bench (the Psychiater's chair)", 1, SEAT),
                         new Need("flower pot", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock));
+                case WARD -> List.of(new Need("bed", 2, BED), new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase));
             };
         }
     }
@@ -193,6 +200,10 @@ public final class Rooms {
     /** Something to sit on: stairs or the blue bench. */
     private static final java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> SEAT =
             s -> s.is(net.minecraft.tags.BlockTags.STAIRS) || s.is(nl.hospimc.registry.ModBlocks.RECEPTION_BENCH);
+
+    /** A bed, counted once. */
+    private static final java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> BED = s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock
+            && s.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD;
 
     /** A requirement near a room block. */
     public record Need(String label, int count, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> test) {}
@@ -313,6 +324,12 @@ public final class Rooms {
         ServerLevel l = server.getLevel(k.dimension());
         if (l == null || !owner.equals(Claims.ownerAt(l, k.pos()))) return false;
         return !l.isLoaded(k.pos()) || l.getBlockState(k.pos()).getBlock() == room.block();
+    }
+
+    /** Where the block stands that keeps this room running, or null if it isn't in this world. */
+    public static BlockPos blockOf(UUID owner, Room room, ServerLevel level) {
+        GlobalPos k = server.overworld().getAttachedOrElse(KEEPERS, Map.of()).getOrDefault(owner, Map.of()).get(room.id());
+        return k == null || !k.dimension().equals(level.dimension()) ? null : k.pos();
     }
 
     private static void setKeeper(UUID owner, Room room, GlobalPos at) {

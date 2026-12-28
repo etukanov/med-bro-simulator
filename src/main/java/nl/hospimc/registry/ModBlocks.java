@@ -226,13 +226,15 @@ public final class ModBlocks {
     public static final Block AUTOPSY_TABLE = longRoom("autopsy_table", nl.hospimc.world.Rooms.Room.PATHOLOGY, MapColor.METAL,
             Shapes.or(box(2, 0, 2, 14, 8, 16), box(1, 8, 0, 15, 10, 16)),
             Shapes.or(box(2, 0, 0, 14, 8, 14), box(1, 8, 0, 15, 10, 16)));
+    public static final Block NURSES_STATION = room("nurses_station", nl.hospimc.world.Rooms.Room.WARD, MapColor.TERRACOTTA_WHITE,
+            Shapes.or(box(0, 0, 1, 16, 10, 15), box(0, 10, 0, 16, 11, 16), box(6, 11, 6, 14, 16, 12)));
     /** The PAAZ couch: two blocks long, and you can lie on it. */
     public static final Block PAAZ_COUCH = register("paaz_couch", p -> new nl.hospimc.block.PaazCouchBlock(p, nl.hospimc.world.Rooms.Room.PAAZ),
             roomProps(MapColor.COLOR_BROWN).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.RoomBlock.Entity> ROOM_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("room"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.RoomBlock.Entity::new,
-                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH /* only in old worlds */, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON, AUTOPSY_TABLE, PAAZ_COUCH)));
+                    java.util.Set.of(MEDICINE_CABINET, RECEPTION_BENCH /* only in old worlds */, COFFEE_MACHINE, LAB_BENCH, ICU_MONITOR, OPERATING_TABLE, TRAUMA_BAY, BILLING_COUNTER, MRI_SCANNER, LECTURE_PODIUM, HELIPAD_BEACON, AUTOPSY_TABLE, PAAZ_COUCH, NURSES_STATION)));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.DeskBlockEntity> DESK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("reception_desk"),
