@@ -61,6 +61,9 @@ public abstract class MedicalWeapon extends Item {
     /** Right-click ability. Return true if it was used (starts the cooldown). Runs on the server only. */
     protected boolean ability(ServerLevel level, ServerPlayer player, ItemStack stack) { return false; }
 
+    /** Huisarts weapons that sneak + right-click between melee and ranged: that also works while they recharge. */
+    protected boolean hasStances() { return false; }
+
     /** Cooldown after a successful right-click; 0 for none. sneaking: whether it was a sneak + right-click. */
     protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return abilityCooldown; }
 
