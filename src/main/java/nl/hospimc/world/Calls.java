@@ -279,7 +279,9 @@ public final class Calls {
     }
 
     /** One call on the board. The exact zone is rolled when somebody takes it. */
-    public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon) {
+    public record Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon, int bonus) {
+        Offer(Triage triage, Modifier modifier, Boss boss, int bearing, Dungeon dungeon) { this(triage, modifier, boss, bearing, dungeon, 0); }
+
         Offer(Triage triage, Modifier modifier, Boss boss, int bearing) { this(triage, modifier, boss, bearing, null); }
 
         /** Who really turns up: during Exam Week that is a professor. */
@@ -289,7 +291,10 @@ public final class Calls {
 
         public String twist() { return dungeon == null ? modifier.displayName : dungeon.displayName + " (" + dungeon.where + ")"; }
 
-        public int rewardPct() { return modifier.rewardPct + (dungeon == null ? 0 : dungeon.rewardPct); }
+        /** On top of the modifier's own percentage: the building's, and the danger money for a call taken blind. */
+        int extraPct() { return bonus + (dungeon == null ? 0 : dungeon.rewardPct); }
+
+        public int rewardPct() { return modifier.rewardPct + extraPct(); }
 
         /** How many people it is made for, with this many colleagues there: a Code Zwart always expects at least {@link #ZWART_CREW}. */
         int crew(int colleagues) { return Math.max(dungeon == null ? 1 : ZWART_CREW, colleagues); }
@@ -680,7 +685,11 @@ public final class Calls {
     }
 
     /** Takes a call: rolls the zone, signs up every hospital member within 16 blocks. */
-    public static boolean take(ServerPlayer p, Offer o) {
+    public static boolean take(ServerPlayer p, Offer o) { return take(p, o, 0); }
+
+    /** bonus: percent on top of what this call pays. */
+    static boolean take(ServerPlayer p, Offer listed, int bonus) {
+        Offer o = bonus == 0 ? listed : new Offer(listed.triage, listed.modifier, listed.boss, listed.bearing, listed.dungeon, bonus);
         String why = takeBlocker(p, o);
         if (why != null) {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
@@ -703,7 +712,7 @@ public final class Calls {
         for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
         CALLS.put(h, a);
         startHelpers(a);
-        OFFERS.getOrDefault(h, new ArrayList<>()).remove(o);
+        OFFERS.getOrDefault(h, new ArrayList<>()).remove(listed);
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
         for (ServerPlayer m : partyOnline(a)) {
             m.sendSystemMessage(Component.literal("━━━ " + o.title() + " ━━━").withStyle(o.triage.color, ChatFormatting.BOLD));
@@ -839,7 +848,7 @@ public final class Calls {
             if (!byPlayer) return;
             if (entity.entityTags().contains(CHASER_TAG)) { MobRewards.pay(killer, MobRewards.XP); chaserLoot(level, entity); return; }
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
-                    a == null || a.offer.dungeon == null ? 0 : a.offer.dungeon.rewardPct, a == null ? 0 : a.offer.triage.ordinal());
+                    a == null ? 0 : a.offer.extraPct(), a == null ? 0 : a.offer.triage.ordinal());
             MobRewards.pay(killer, a == null ? MobRewards.XP : a.offer.triage.patientXp);
             if (a != null && a.stage == Stage.FIGHT) {
                 a.kills++;
@@ -885,8 +894,8 @@ public final class Calls {
     }
 
     /** A patient treated on a call: much better loot than a random mob in the wild. */
-    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int dungeonPct, int triageLevel) {
-        float bonus = 1f + (mod.rewardPct + dungeonPct) / 100f + nl.hospimc.gear.Gear.callLootBonus(killer);
+    private static void callMobLoot(ServerLevel level, LivingEntity e, Modifier mod, ServerPlayer killer, int extraPct, int triageLevel) {
+        float bonus = 1f + (mod.rewardPct + extraPct) / 100f + nl.hospimc.gear.Gear.callLootBonus(killer);
         // A rare trinket a patient "forgot" (better ones on harder calls).
         if (level.getRandom().nextFloat() < 0.02f * bonus) pop(level, e, nl.hospimc.gear.Gear.rollTrinket(level.getRandom(), Math.min(3, triageLevel)), 1);
         float notaChance = 0.30f * bonus * (isHuisarts(killer) ? 1f + HUISBEZOEK_NOTA_PCT / 100f : 1f);
@@ -1670,6 +1679,8 @@ public final class Calls {
      */
     public static SpoedbordBlockEntity.Screen screen(UUID hospital) {
         if (hospital == null || server == null) return SpoedbordBlockEntity.Screen.NO_SIGNAL;
+        EventItOutage.sawBoard(hospital);
+        if (EventItOutage.at(hospital)) return EventItOutage.screen(hospital);
         List<SpoedbordBlockEntity.Call> waiting = new ArrayList<>();
         if (Rampenplan.isOffered(hospital)) waiting.add(Rampenplan.screenCall());
         for (Offer o : offersOnScreen(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where

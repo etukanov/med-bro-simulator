@@ -1,0 +1,31 @@
+{
+  "parent": "hospimc:hired",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": "Never a Dull Day",
+    "description": "Bring all six kinds of surprise events to a good end",
+    "frame": "challenge"
+  },
+  "criteria": {
+    "accreditatie": {
+      "trigger": "minecraft:impossible"
+    },
+    "it_storing": {
+      "trigger": "minecraft:impossible"
+    },
+    "corpus_alienum": {
+      "trigger": "minecraft:impossible"
+    },
+    "farma_rep": {
+      "trigger": "minecraft:impossible"
+    },
+    "staking": {
+      "trigger": "minecraft:impossible"
+    },
+    "lost_minister": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -233,6 +233,7 @@ public final class Hospital {
         Guards.forget(owner);
         Rampenplan.forget(owner);
         Spreekuur.forget(owner);
+        RandomEvents.forget(owner);
         MugRide.forget(server, owner);
         SiteLock.forget(server, owner);
         drop(TIERS, owner);

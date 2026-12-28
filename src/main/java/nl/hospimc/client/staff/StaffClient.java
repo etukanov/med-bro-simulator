@@ -19,6 +19,7 @@ import nl.hospimc.helper.Helpers;
 import nl.hospimc.helper.PatientEntity;
 import nl.hospimc.world.GuardEntity;
 import nl.hospimc.world.Guards;
+import nl.hospimc.world.RandomEvents;
 import nl.hospimc.world.Spreekuur;
 
 public class StaffClient implements ClientModInitializer {
@@ -34,5 +35,6 @@ public class StaffClient implements ClientModInitializer {
 
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(Guards.GUARD), (EntityRendererProvider<GuardEntity>) GuardRenderer::new);
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(Spreekuur.PATIENT), (EntityRendererProvider<PatientEntity>) PatientRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(RandomEvents.VISITOR), (EntityRendererProvider<PatientEntity>) PatientRenderer::new);
     }
 }
