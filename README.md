@@ -1483,7 +1483,9 @@ A throwable copy of the infamous 1,300-page physiology textbook, and the rarest 
 
 You need to own one to become Professor, but the promotion doesn't use it up. Right-click to throw it: 18 damage to
 the enemy you hit, 9 to every other enemy within 3 blocks of them, and "information overload" (nausea 5s, Slowness II 2s,
-Weakness 3s) for all of them, 8s cooldown. The splash never hurts colleagues, your pets, your own hired staff or villagers. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
+Weakness 3s) for all of them, 8s cooldown. The book always does its full damage, also right after
+another hit, and doesn't take anything off your next weapon hit. Nothing happens to colleagues, your and their tamed animals (horses too) and
+your own hired staff, and the splash leaves villagers and walk-in patients alone. One big moment in a fight, but less damage over time than any Legendary class weapon, because any class
 can throw it next to their own. The copies that call bosses throw do 8 damage and only hit their target. The book stays in your inventory when you throw it, so there is nothing to pick up
 afterwards. A used copy sells for €1 at the billing counter.
 
