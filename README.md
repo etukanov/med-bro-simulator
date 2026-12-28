@@ -1020,6 +1020,25 @@ Everybody who defended for at least a minute also gets 2 to 6 **Casusverslagen**
 Give up by clicking the horn again, twice. A server restart ends a Rampenplan without a winner; you can start it again that day.
 Operators: `/call admin rampenplan` puts one on your Spoedbord. Config: `rampenplanChancePercent` (20, 0 turns it off) and `rampenplanRestDays` (3).
 
+### Surprise events
+
+Every now and then something odd happens at a hospital where somebody is home. Rare on purpose: about once every 4 in-game days on the whole server,
+one at a time, never the same one twice in a row, and only by day. Never while that hospital is on a call or has a Rampenplan, or while a colleague takes an exam.
+Everyone who works there sees it in chat and on a bar at the top. Nothing breaks and nobody loses anything: ignore one and it passes.
+
+| Event | What happens | Done right |
+|---|---|---|
+| **Accreditatie** | Two inspectors walk past your rooms for 5 minutes (needs 2 rooms). A monster they see must be gone within 20 seconds, and every room must work when they leave. | €100 for the kas, €75 more per hospital tier, and a Casusverslag for everybody there. Fail: a very long report. |
+| **IT-storing** | The Spoedbord shows nonsense. You can still take a call, but only find out which one afterwards. Nothing above your rank, no Code Zwart. | +50% on invoices and the extraction bonus |
+| **Corpus alienum** | Somebody walks in with something stuck somewhere. Right-click, pick one of three methods, two tries. | €20, 15 XP, the object itself, three odd items, sometimes a trinket |
+| **Farma-rep** | Didier sells five things next to the reception desk, each once. One is always a placebo (never the most expensive one), and his sales talk gives it away. | trinkets, odd armor, medication and coffee at suspicious prices |
+| **Staking** | Your department NPCs stand outside with signs. Their rooms keep working. Give each a Hospital Coffee. | 10 XP per coffee, €25 per striker for the kas once all are back |
+| **Lost minister** | The Minister of Waiting Lists (made up) is lost 120 to 220 blocks away. Right-click to be followed. Every hospital with somebody home hears it, and rivals can take over after 10 seconds. | first hospital: €150 for the kas, €100 more per tier. Escort: 25 XP and 2 Casusverslagen |
+
+A server restart ends an event without a result. Operators: `/medbro admin event` shows what is going on,
+`/medbro admin event accreditatie|it_storing|corpus_alienum|farma_rep|staking|lost_minister` starts one at your own hospital, `stop` ends it,
+`on|off` and `days <n>` change the settings. Config: `randomEventsEnabled` (true) and `randomEventDays` (4, the average gap; the real one is up to a quarter shorter or longer).
+
 ### Spreekuur (seeing patients)
 
 Completely **optional**. Nobody comes until a colleague opens the doors, and nothing else in the mod needs it: no rank, item, room or
@@ -1573,6 +1592,7 @@ Texts, icons and the tree are in `tools/advancements.py`; `world/Advancements.ja
 - **Somebody Actually Works Here**: Work in a hospital with a level II room
 - **Where the Budget Went**: Work in a hospital with a level III room *(goal)*
 - **Only Came for the Sandwiches**: Follow a Bijscholing at the Lecture Podium
+- **Never a Dull Day**: Bring all six kinds of surprise events to a good end *(challenge)*
 - **Sleep Is for the Patients**: Survive a wachtdienst *(goal)*
 - **The Doctor Will See You Now**: Find out what a patient of the Spreekuur really has
 - **And How Are We Today?**: Do your round on the Ward and send somebody home happy
@@ -1699,6 +1719,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
   `/medbro admin burnout <player> <0-100>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
   `/medbro admin nightshift respectlight on|off` (patients only appear in the dark, see Night shift),
+  `/medbro admin event <name>|stop|on|off|days <n>` (see Surprise events),
   `/medbro admin wachtdienst start|end`, `/medbro admin resetsubspecialty <player>` (forget their sub-specialties),
   `/medbro admin handover <owner> <new owner>` (give a hospital to someone else)
 * Operators, for a fresh start (both ask "are you sure?" first, because they can't be undone; on the server console, add `confirm`):
@@ -1712,7 +1733,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 
 `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
-claim size, base protection, PvP on/off, night shift on/off and whether it respects light, wachtdienst, Rampenplan, the Spreekuur (`spreekuurEnabled`), burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
+claim size, base protection, PvP on/off, night shift on/off and whether it respects light, wachtdienst, Rampenplan, the Spreekuur (`spreekuurEnabled`), surprise events, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
 villagers fall ill, day and night length, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
 (`creativeIgnoresQualification`, default false) and whether operators may break any reception desk
 (`operatorsCanBreakDesks`, default true).

@@ -10,7 +10,7 @@ import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Server settings, stored in config/hospimc.json. Edit and restart the server to apply. */
+/** Server settings, stored in config/hospimc.json. Edit and restart the server to apply, or change them in the admin menu (ui/AdminMenu). */
 public class Config {
     /** How often structures hold a supply crate, times the normal chance. 0 turns them off, 2 doubles them. */
     public double structureCrateMultiplier = 1;
@@ -75,6 +75,11 @@ public class Config {
     /** The Spreekuur: patients who walk into a hospital once somebody there opens the doors. Set to false to turn it off for everyone. */
     public boolean spreekuurEnabled = true;
 
+    /** Surprise events: now and then something odd happens at one hospital by day. Never two at once, never during a call or a Rampenplan. */
+    public boolean randomEventsEnabled = true;
+    /** Average number of in-game days between two surprise events. The real gap differs up to a quarter either way. */
+    public double randomEventDays = 4;
+
     /** Burnout: every call adds to a meter (0-100); from 45 up you get slower and hit softer. Set to false to turn it off. */
     public boolean burnoutEnabled = true;
     /** How much burnout one call adds. */
@@ -109,12 +114,30 @@ public class Config {
 
     private static Path path() { return FabricLoader.getInstance().getConfigDir().resolve("hospimc.json"); }
 
+    /** The value of a setting by its field name (the admin menu lists settings this way). */
+    public static Object value(String key) { return read(instance, key); }
+
+    /** What a setting is in a brand-new config file. */
+    public static Object defaultValue(String key) { return read(new Config(), key); }
+
+    private static Object read(Config c, String key) {
+        try {
+            return Config.class.getField(key).get(c);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("No setting called " + key, e);
+        }
+    }
+
     /**
-     * Changes nightShiftRespectsLight right away and in the file. Only that line of the file changes, so edits that wait
+     * Changes one setting right away and in the file. Only that line of the file changes, so edits that wait
      * for a restart stay as they are. Returns false if the file could not be written: the change then lasts until a restart.
      */
-    public static boolean setNightShiftRespectsLight(boolean on) {
-        instance.nightShiftRespectsLight = on;
+    public static boolean set(String key, Object value) {
+        try {
+            Config.class.getField(key).set(instance, value);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("Can't set " + key + " to " + value, e);
+        }
         Path path = path();
         try {
             JsonObject json;
@@ -122,12 +145,12 @@ public class Config {
                 try (Reader r = Files.newBufferedReader(path)) { json = GSON.fromJson(r, JsonObject.class); }
             } else json = null;
             if (json == null) json = GSON.toJsonTree(instance).getAsJsonObject();
-            json.addProperty("nightShiftRespectsLight", on);
+            json.add(key, GSON.toJsonTree(value));
             String text = GSON.toJson(json);
             Files.writeString(path, text);
             return true;
         } catch (Exception e) {
-            HospiMC.LOGGER.error("Could not save nightShiftRespectsLight in {}", path, e);
+            HospiMC.LOGGER.error("Could not save {} in {}", key, path, e);
             return false;
         }
     }

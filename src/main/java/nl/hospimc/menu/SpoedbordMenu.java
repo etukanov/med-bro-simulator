@@ -22,6 +22,7 @@ import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
+import nl.hospimc.world.EventItOutage;
 import nl.hospimc.world.MugRide;
 import nl.hospimc.world.MugRide.Ride;
 import nl.hospimc.world.Rampenplan;
@@ -40,6 +41,8 @@ public class SpoedbordMenu extends ButtonMenu {
     private final ServerPlayer viewer;
     /** The Code Zwart they clicked on without a team. */
     private Calls.Offer confirmAlone;
+    /** During an IT-storing: the calls behind the nonsense, in the order of the buttons. */
+    private List<Calls.Offer> blind;
     private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
     /** The ride button that was just refused and why. It's shown on the button, because the menu covers messages above the hotbar. */
     private int refusedRide = -1;
@@ -99,8 +102,14 @@ public class SpoedbordMenu extends ButtonMenu {
                     : "⚠ Click again to really abandon the call (helpers keep the euros)", ChatFormatting.RED) : line("Click: abandon the call", ChatFormatting.DARK_GRAY));
             icons.setItem(8, icon(Items.RECOVERY_COMPASS, Component.literal("📟 Running call").withStyle(ChatFormatting.AQUA), lore, true));
         }
-        List<Calls.Offer> offers = Calls.offers(h);
-        for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) icons.setItem(OFFER_COLS[i], offerIcon(offers.get(i)));
+        if (EventItOutage.at(h)) {
+            if (blind == null) blind = EventItOutage.shuffled(viewer, h);
+            for (int i = 0; i < OFFER_COLS.length && i < blind.size(); i++) icons.setItem(OFFER_COLS[i], blindIcon());
+        } else {
+            blind = null;
+            List<Calls.Offer> offers = Calls.offers(h);
+            for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) icons.setItem(OFFER_COLS[i], offerIcon(offers.get(i)));
+        }
         icons.setItem(RAMPENPLAN, rampenplanIcon(h));
         icons.setItem(HELPER_INFO, icon(Items.NAME_TAG, Component.literal("🤝 Hire a helper").withStyle(ChatFormatting.AQUA), List.of(
                 line("Short on colleagues? Book one before you take a call.", ChatFormatting.GRAY),
@@ -118,6 +127,16 @@ public class SpoedbordMenu extends ButtonMenu {
         icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
         if (refusedRide >= 0) icons.setItem(refusedRide, icon(Items.BARRIER, Component.literal("✖ " + refusal).withStyle(ChatFormatting.RED),
                 List.of(line("Click to try again", ChatFormatting.DARK_GRAY)), false));
+    }
+
+    private ItemStack blindIcon() {
+        return icon(Items.STRUCTURE_VOID, Component.literal("☎ " + EventItOutage.error(viewer.getRandom())).withStyle(ChatFormatting.GREEN), List.of(
+                line("The system is down. This is a call, that's all we know.", ChatFormatting.GRAY),
+                line("You find out what it is once you've taken it.", ChatFormatting.GRAY),
+                line("Nothing above your rank, and no Code Zwart.", ChatFormatting.GRAY),
+                line("+" + EventItOutage.BONUS + "% on invoices and the extraction bonus", ChatFormatting.GOLD),
+                Component.empty(),
+                line("▶ Click to take it blind (members within 16 blocks come along)", ChatFormatting.YELLOW)), true);
     }
 
     /** A goat horn without the name of its tune in the tooltip. */
@@ -322,6 +341,14 @@ public class SpoedbordMenu extends ButtonMenu {
                 refusedRide = column;
                 player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.6f, 1f);
             } else if (MugRide.called(player, ride)) player.closeContainer();
+            return;
+        }
+        if (blind != null) {   // what they see is nonsense, also if the system came back a moment ago
+            for (int i = 0; i < OFFER_COLS.length && i < blind.size(); i++) if (OFFER_COLS[i] == column && EventItOutage.at(h)) {
+                EventItOutage.take(player, h, blind.get(i));
+                break;
+            }
+            blind = null;
             return;
         }
         List<Calls.Offer> offers = Calls.offers(h);

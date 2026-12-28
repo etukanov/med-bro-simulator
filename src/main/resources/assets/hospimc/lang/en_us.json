@@ -1,6 +1,7 @@
 {
   "entity.hospimc.helper": "Hired helper",
   "entity.hospimc.patient": "Patient",
+  "entity.hospimc.visitor": "Visitor",
   "entity.hospimc.angry_patient": "Angry Patient",
   "entity.hospimc.guard": "Bewakingsagent",
   "key.hospimc.open_map": "Open the map (Kaart van de zorgregio)",

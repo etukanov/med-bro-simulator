@@ -153,6 +153,7 @@ LOOKUP = [
 ]),
 ("WORLD", "Strange things", [
     ("At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."),
+    ("Surprise events", "Now and then, by day, something odd happens at your hospital: inspectors, a strike, a lost minister...\n\nRead the chat, or ignore it. Nothing breaks and it passes by itself."),
     ("Also strange", "**★** monsters: rare, big, worth it.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."),
 ]),
 ("COMMANDS", "Keys and commands", [
