@@ -224,7 +224,7 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Prescription Pad | Huisarts | Epic | 11 | 1.6 | 17.6 | — | throw a prescription: 7 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
 | House-call Coffee Thermos | Huisarts | Epic | 15 | 1.2 | 18 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 8 damage + fire 2s (1s) |
 | Prescription Pen | Huisarts | Legendary | 13 | 1.6 | 20.8 | +4 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 12 damage + 1 HP (0.75s) |
-| Waiting Room Magazine | Huisarts | Legendary | 16 | 1.4 | 22.4 | life-steal 1 HP; 25% Slowness II + blindness 2s | melee: "please take a seat", everyone within 5 blocks Slowness IV 3s, mobs forget you, +4 ♥ (15s). Ranged: a fan of 3 pages, 8 damage each (1s) |
+| Praktijk-PC | Huisarts | Legendary | 16 | 1.4 | 22.4 | life-steal 1 HP; 25% Slowness II + blindness 2s | melee: "updating, please wait", everyone within 5 blocks Slowness IV 3s, mobs forget you, +4 ♥ (15s). Ranged: a fan of 3 floppy disks, 8 damage each (1s) |
 
 ### Ultimate weapons (two per final class, Legendary)
 
@@ -243,7 +243,7 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 | Crash Cart | Anesthesist | Circuit Board, Minecart | 21 | 1.1 | 23.1 | **heavy hit**: Slowness II + Weakness I 3s. Right-click (12s): **ram** 6 blocks forward, 8 damage, a shove and Slowness II + Weakness II for 3s to every enemy in the way, Absorption I for you |
 | Fecal Transplant | Internist | Glass Bottle, Cocoa Beans | 17 | 1.6 | 27.2 | **life-steal** 3 HP per hit, 25% nausea. Right-click (12s): **transplant**, 12 damage + Weakness II + nausea 5s to the enemy you look at and those within 4 blocks of it; you and teammates within 8 blocks heal 8 HP and lose all bad effects, except Burnout |
 | Gamma Knife | Radioloog | Circuit Board, Block of Amethyst | 11 | 1.6 | 17.6 | glow on hit. Right-click (1.75s): **all beams meet** on the first enemy in line (36 blocks), 18 damage, and 10 to enemies within 3 blocks of it. Sneak + right-click: fluoroscopy |
-| Waiting Room Magazine | Huisarts | Book, Hospital Coffee | 16 | 1.4 | 22.4 | **lifesteal** 1 HP, 25% Slowness II + blindness 2s. Melee stance right-click (15s): **please take a seat**, Slowness IV for 3s within 5 blocks, mobs forget you, +4 ♥. **Ranged stance**: a fan of 3 pages, 8 damage each (1s) |
+| Praktijk-PC | Huisarts | Circuit Board, Hospital Coffee | 16 | 1.4 | 22.4 | **lifesteal** 1 HP, 25% Slowness II + blindness 2s. Melee stance right-click (15s): **updating, please wait**, Slowness IV for 3s within 5 blocks, mobs forget you, +4 ♥. **Ranged stance**: a fan of 3 floppy disks, 8 damage each (1s) |
 
 ## Class balance overview
 
@@ -1542,7 +1542,7 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 | ★★ Uncommon | Stethoscope, Syringe |
 | ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors, and one weapon per final class |
 | ★★★★ Epic | Overdrachtslijst, Wondhaak and Fietspomp (tier 4), and three weapons per final class (see the tier 5 arsenal above) |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Chirurg), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog), Waiting Room Magazine (Huisarts), Da Vinci Arm (Chirurg), Crash Cart (Anesthesist), Fecal Transplant (Internist), Gamma Knife (Radioloog); and the Boron & Boulpaep, for everyone |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Chirurg), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog), Praktijk-PC (Huisarts), Da Vinci Arm (Chirurg), Crash Cart (Anesthesist), Fecal Transplant (Internist), Gamma Knife (Radioloog); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
 
