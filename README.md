@@ -795,7 +795,8 @@ the board shows each call's mini-boss, and call mobs and chasers glow through wa
 +2 from Oranje), and the **Anatoom-patholoog** (Pathology: when a member dies on a call, the autopsy recovers
 half their Ereloonnota's and Casusverslagen into the desk storage), and the **Psychiater** (PAAZ: paid sessions, see below).
 The **Apotheker** (Pharmacy) gives members within 6 blocks Regeneration II. Every one of them, and the receptionist, has
-their own outfit (`tools/staff_looks.py` paints them).
+their own outfit (`tools/staff_looks.py` paints them). The department doctors turn to a player within 5 blocks they can see, and
+back to their own room block (the Spoedarts: the Spoedbord) when nobody is near.
 
 **Huisbezoek bonus.** House calls are what a huisarts does (Praktijkhouder, Kringvoorzitter and Professor huisartsgeneeskunde too): +30% extraction bonus and +50% chance on
 Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
