@@ -1124,7 +1124,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 TL Lamps, lanterns or sea lanterns | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 Archiefkast, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
 | Radiology Dept. | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
-| Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 lectern | +10% study XP; enchanting from level II |
+| Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 Blackboard | +10% study XP; enchanting from level II |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
 | Pathology (Morgue) | Lab | Regionaal | 4 Patient Files, 4 Textbooks, 4 Bone Blocks | Autopsy Table | 2 bone blocks, 1 soul lantern | an intern does the autopsy: recovers a quarter of the call loot of members who die on a call |
 | PAAZ | Waiting Room | Kliniek | 8 Pill Strips, 2 Patient Files, 16 Paper | Therapy Couch | 2 bookshelves, 1 stairs, 1 flower pot | lie down on the couch for 5 seconds to clear your burnout |
@@ -1322,7 +1322,7 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Number Display** | Iron Nugget, Glass Pane, Iron Nugget / 3 Redstone / Iron Nugget, Iron Ingot, Iron Nugget | hangs on a wall; right-click calls the next number, sneak + right-click starts over. A Ticket Machine within 16 blocks tells you whether it's your turn |
 | **Hand Gel** | Iron Nugget / Iron Nugget, Glass Bottle, Iron Nugget / Iron Ingot | right-click: clean hands |
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
-| **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next of 4 drawings |
+| **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next of 4 drawings; the Lecture Hall needs one |
 | **Course Notes** | 2 Books + 2 Paper, crosswise | right-click: study, briefly |
 | **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
 | **Doorbells** | 8 Stone Buttons around a Copper Ingot | eight buttons; everybody of the hospital sees which one was rung |
