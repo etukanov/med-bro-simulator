@@ -572,11 +572,33 @@ public final class Weapons {
         }
     }
 
+    /** Chirurg ultimate: the hardest hits of all, and a spin for when the whole waiting room attacks at once. */
     public static class AmputationSaw extends MedicalWeapon {
+        private static final int SPIN_COOLDOWN = 200;
+        private static final double SPIN_RADIUS = 4;
+        private static final float SPIN_DAMAGE = 5f;
+
         public AmputationSaw(Properties props) {
-            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", 0, "Straight from 1860. So is the bedside manner.",
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", SPIN_COOLDOWN, "Straight from 1860. So is the bedside manner.",
                     hit("Bleeding for 4s, stacks up to III. Disables shields for 5s"),
-                    precisionCut(10));
+                    precisionCut(10),
+                    rightClick(SPIN_COOLDOWN, "spin around, " + (int) SPIN_DAMAGE + " damage + Bleeding II for 4s to enemies within " + (int) SPIN_RADIUS + " blocks"));
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            for (LivingEntity e : enemiesNear(level, p, SPIN_RADIUS)) {
+                // Not through walls, and it leaves villagers, staff, pets and farm animals alone
+                if (!ClassKit.hostile(p, e) || !p.hasLineOfSight(e)) continue;
+                ClassKit.bonusDamage(level, p, e, SPIN_DAMAGE);
+                e.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 80, 1), p);
+                level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, e.getX(), e.getY() + 1, e.getZ(), 6, 0.3, 0.4, 0.3, 0.1);
+            }
+            for (int i = 0; i < 12; i++) {
+                double a = i * Math.PI / 6;
+                level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + Math.cos(a) * 2.5, p.getY(0.5), p.getZ() + Math.sin(a) * 2.5, 1, 0, 0, 0, 0);
+            }
+            level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 0.6f);
+            level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.4f, 1.6f);
+            return true;
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
             ClassKit.stackBleed(attacker, target, 80, 3);
