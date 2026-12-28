@@ -134,14 +134,18 @@ lists the recipes of your new instruments; `/medbro instrument` shows them again
 | Fietspomp | 4 | 2 Iron Blocks + 2 Diamonds + Leather + Slime Ball + Patient File |
 | Skin Stapler | 5 | 2 Sterile Steel + Diamond + Iron Ingot + Bandage |
 | Diathermy Pen | 5 | Surgical Kit + Sterile Steel + 2 Diamonds + Blaze Powder + Patient File |
+| Da Vinci Arm | Chirurg | Legendary | 15 | 1.3 | 19.5 | **+1 block reach**; stacking Bleeding (up to II); precision cut +5 | operate from a distance: 3 cuts of 4 damage + Bleeding II (4s) to the enemy you look at, 12 blocks (10s) |
 | Glucometer | 5 | Circuit Board + Diamond + Sugar + Blood Sample |
 | Gastroscope | 5 | Circuit Board + 2 Sterile Steel + 2 Diamonds + String + Patient File |
 | Dialysis Filter | 5 | Circuit Board + Sterile Steel + 2 Diamonds + Glass Bottle + Charcoal + Patient File |
+| Fecal Transplant | Internist | Legendary | 17 | 1.6 | 27.2 | life-steal 3 HP; 25% nausea 3s | transplant: 12 damage + Weakness II + nausea 5s to the enemy you look at (14 blocks) and everyone within 4 blocks of it; you and teammates within 8 blocks +8 HP and no more bad effects, except Burnout (12s) |
 | Ambu Bag | 5 | 2 Medical Fabric + Diamond + Leather + Sterile Steel |
 | Laughing Gas Cylinder | 5 | 2 Iron Blocks + Sterile Steel + 2 Diamonds + Gunpowder + Patient File |
+| Crash Cart | Anesthesist | Legendary | 21 | 1.1 | 23.1 | heavy hit: Slowness II + Weakness I 3s | ram 6 blocks forward: 8 damage, a shove and Slowness II + Weakness II 3s to everyone in the way; Absorption I 8s for you (12s) |
 | Contrast Injector | 5 | Sterile Steel + Diamond + Glass Bottle + Glowstone Dust |
 | Ultrasound Probe | 5 | Circuit Board + Sterile Steel + 2 Diamonds + Slime Ball + Patient File |
 | PACS Mouse | 5 | 2 Circuit Boards + 2 Diamonds + Redstone + Patient File |
+| Gamma Knife | Radioloog | Legendary | 11 | 1.6 | 17.6 | glow 5s | all beams meet on the first enemy in line, 36 blocks: 18 damage, and 10 to everyone within 3 blocks of it (1.75s) → **10.3 ranged DPS** |
 | Rectal Thermometer | 5 | Glass + Diamond + Sterile Steel + Redstone |
 | House-call Coffee Thermos | 5 | 2 Sterile Steel + 2 Diamonds + 2 Coffee + Patient File |
 
@@ -187,10 +191,10 @@ Everyone also has two throwables: **Boron & Boulpaep 4th edition** (the physiolo
 | Internist | sustain | **Life-steal** on every hit (Defibrillator, Transfusion Bag) and team buffs |
 | Radioloog | ranged DPS | **X-ray beams pierce** every enemy in a line (X-ray Gun, MRI Magnet). Sneak + right-click with either: **fluoroscopy**, every hostile mob and player within 40 blocks glows through walls for 10s (30s). All radioloog weapons share one recharge |
 
-### Tier 5 arsenal: 5 weapons per class
+### Tier 5 arsenal: 6 weapons per class
 
-Every final class has exactly **five weapons: 1 Rare** (cheap, 1 diamond, no Patient File), **3 Epic** (2 diamonds +
-a Patient File) **and 1 Legendary** (the ultimate). Tiers 6-8 get no weapons or gear of their own: they keep using
+Every final class has exactly **six weapons: 1 Rare** (cheap, 1 diamond, no Patient File), **3 Epic** (2 diamonds +
+a Patient File) **and 2 Legendary** (the ultimates). The two Legendaries are about equally strong and play differently. Tiers 6-8 get no weapons or gear of their own: they keep using
 their class's. Damage is per hit (without the tier-1 +0.5).
 
 | Weapon | Class | Tier | Damage | Speed | Melee DPS | On hit | Right-click (cooldown) |
@@ -220,11 +224,12 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Prescription Pad | Huisarts | Epic | 11 | 1.6 | 17.6 | — | throw a prescription: 7 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
 | House-call Coffee Thermos | Huisarts | Epic | 15 | 1.2 | 18 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 8 damage + fire 2s (1s) |
 | Prescription Pen | Huisarts | Legendary | 13 | 1.6 | 20.8 | +4 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 12 damage + 1 HP (0.75s) |
+| Waiting Room Magazine | Huisarts | Legendary | 16 | 1.4 | 22.4 | life-steal 1 HP; 25% Slowness II + blindness 2s | melee: "please take a seat", everyone within 5 blocks Slowness IV 3s, mobs forget you, +4 ♥ (15s). Ranged: a fan of 3 pages, 8 damage each (1s) |
 
-### Ultimate weapons (one per final class, Legendary)
+### Ultimate weapons (two per final class, Legendary)
 
-Five netherite-level weapons, **each locked to one final class**, like the instruments. They are very
-expensive, and like everything else you drop them when you die. Code Zwart (structure call) bosses can drop any of the five. Each recipe (shapeless) is
+Ten netherite-level weapons, **each locked to one final class**, like the instruments. They are very
+expensive, and like everything else you drop them when you die. Code Zwart (structure call) bosses can drop any of the ten (15%). Each recipe (shapeless) is
 **2 Netherite Ingots + 2 RIZIV Numbers + 1 Training Position + 2 Patient Files** plus two items of its own:
 
 | Ultimate | Who | Own items | Damage | Speed | DPS | Effect |
@@ -234,6 +239,11 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 | MRI Magnet | Radioloog | Circuit Board, Lodestone | 15 | 1.0 | 15 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (21 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
 | Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 20 | 1.1 | 22 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
 | Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 16 | 1.6 | 25.6 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, 5 damage to every enemy within 6 blocks and 4 HP for you per enemy; you and teammates get Regeneration II + Strength I for 8s |
+| Da Vinci Arm | Chirurg | Surgical Kit, Circuit Board | 15 | 1.3 | 19.5 | **+1 block reach**, stacking bleeding (up to II), precision cut +5. Right-click (10s): **operate from a distance**, 3 cuts of 4 damage + Bleeding II for 4s to the enemy you look at (12 blocks) |
+| Crash Cart | Anesthesist | Circuit Board, Minecart | 21 | 1.1 | 23.1 | **heavy hit**: Slowness II + Weakness I 3s. Right-click (12s): **ram** 6 blocks forward, 8 damage, a shove and Slowness II + Weakness II for 3s to every enemy in the way, Absorption I for you |
+| Fecal Transplant | Internist | Glass Bottle, Cocoa Beans | 17 | 1.6 | 27.2 | **life-steal** 3 HP per hit, 25% nausea. Right-click (12s): **transplant**, 12 damage + Weakness II + nausea 5s to the enemy you look at and those within 4 blocks of it; you and teammates within 8 blocks heal 8 HP and lose all bad effects, except Burnout |
+| Gamma Knife | Radioloog | Circuit Board, Block of Amethyst | 11 | 1.6 | 17.6 | glow on hit. Right-click (1.75s): **all beams meet** on the first enemy in line (36 blocks), 18 damage, and 10 to enemies within 3 blocks of it. Sneak + right-click: fluoroscopy |
+| Waiting Room Magazine | Huisarts | Book, Hospital Coffee | 16 | 1.4 | 22.4 | **lifesteal** 1 HP, 25% Slowness II + blindness 2s. Melee stance right-click (15s): **please take a seat**, Slowness IV for 3s within 5 blocks, mobs forget you, +4 ♥. **Ranged stance**: a fan of 3 pages, 8 damage each (1s) |
 
 ## Class balance overview
 
@@ -255,7 +265,7 @@ Student up has 11 hearts before armor. Within a tier the classes are roughly equ
 | 5 | Radioloog (ranged) | 7–14 at range, piercing | Lead apron set (+6 hearts, Resistance I, Night Vision, Speed I, beams +1 damage) | hits from 32-48 blocks, through every enemy in a line; sees through walls | weak in melee |
 | 5 | Huisarts (all-rounder) | 18–21 melee or 5–16 ranged, +4 from behind with the pen | Huisarts set (+8 hearts, Resistance I, Strength I, Speed II, Jump Boost, no fall damage, +3 damage from behind) | switches melee/ranged, fastest, invisibility dash, cripples | master of none |
 
-**How tier 5 is balanced:** each class has the same weapon ladder (one Rare, three Epic, one Legendary), and the class mechanic
+**How tier 5 is balanced:** each class has the same weapon ladder (one Rare, three Epic, two Legendary), and the class mechanic
 makes up the difference in damage. The Chirurg gets the most raw damage (bleeding adds 1-4 DPS) and heals only from bleeding monsters, never in a duel; the Internist
 does less damage but heals 2-5 HP per second; the Anesthesist swings slowly but slows, weakens and freezes; the Radioloog
 has the lowest single-target damage but does it from 30+ blocks to every enemy in a line; the Huisarts is in the middle and
@@ -276,7 +286,7 @@ crafted **components** (they have no XP value):
 | Sterile Steel ×2 | 2 Iron Ingots + Pill Strip + Coal (or Charcoal) | most tier 3–5 instruments, Surgical Kit, Circuit Board, Surgical Scissors, Helipad, Prescription Pen, Orgaankoelbox |
 | Medical Fabric ×2 | 2 White Wool + Bandage + String | Blood Pressure Cuff, Doctor's Bag, Reinforced Coat, medicine consultant set |
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
-| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, MRI Magnet |
+| Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, Legendary weapons |
 
 **Backpacks** (worn in the backpack slot, opened with B):
 
@@ -1532,7 +1542,7 @@ Every weapon and armor piece shows its tier at the top of its tooltip (armor tie
 | ★★ Uncommon | Stethoscope, Syringe |
 | ★★★ Rare | Suture Needle, Blood Pressure Cuff, DECT, Surgical Scissors, and one weapon per final class |
 | ★★★★ Epic | Overdrachtslijst, Wondhaak and Fietspomp (tier 4), and three weapons per final class (see the tier 5 arsenal above) |
-| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Chirurg), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog); and the Boron & Boulpaep, for everyone |
+| ★★★★★ Legendary | the ultimates: Prescription Pen (Huisarts), Amputation Saw (Chirurg), Propofol Pump (Anesthesist), Transfusion Bag (Internist), MRI Magnet (Radioloog), Waiting Room Magazine (Huisarts), Da Vinci Arm (Chirurg), Crash Cart (Anesthesist), Fecal Transplant (Internist), Gamma Knife (Radioloog); and the Boron & Boulpaep, for everyone |
 
 Legendary weapons and armor have a gold name.
 
