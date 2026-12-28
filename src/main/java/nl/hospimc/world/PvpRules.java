@@ -66,11 +66,11 @@ public final class PvpRules {
                     && victim.level() instanceof ServerLevel bl && !BORON_HIT.get()) {
                 var book = source.getDirectEntity();
                 book.removeTag(nl.hospimc.item.DeBoronItem.TAG);
-                if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.ClassKit.mayHurt(thrower, victim)) return false;
+                if (source.getEntity() instanceof ServerPlayer thrower && victim != thrower && !nl.hospimc.item.DeBoronItem.mayHit(thrower, victim)) return false;
                 BORON_HIT.set(true);
                 try {
-                    victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), source.getEntity() instanceof ServerPlayer
-                            ? nl.hospimc.item.DeBoronItem.DAMAGE : nl.hospimc.item.DeBoronItem.BOSS_DAMAGE);
+                    if (source.getEntity() instanceof ServerPlayer thrower) nl.hospimc.item.DeBoronItem.hurt(bl, book, thrower, victim, nl.hospimc.item.DeBoronItem.DAMAGE);
+                    else victim.hurtServer(bl, bl.damageSources().thrown(book, source.getEntity()), nl.hospimc.item.DeBoronItem.BOSS_DAMAGE);
                 } finally {
                     BORON_HIT.set(false);
                 }
