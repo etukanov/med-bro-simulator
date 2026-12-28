@@ -46,6 +46,7 @@ public class StorageMenu extends ButtonMenu {
                         line("Upgrades are paid from it.", ChatFormatting.GRAY),
                         line("Only hospital-upgrade items fit in here.", ChatFormatting.GOLD),
                         line("Rooms, coffee and supply crates are delivered here.", ChatFormatting.GRAY),
+                        line("Bandages, pills and coffee stop coming at 64 each.", ChatFormatting.GRAY),
                         line("Your cobblestone goes in an Archiefkast.", ChatFormatting.DARK_GRAY)), false));
         for (int i : new int[]{1, 2, 3, 5, 6, 7, 8}) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
     }
