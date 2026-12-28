@@ -89,7 +89,9 @@ public final class Spreekuur {
     private static final int URGENT = 50, ANGRY_CHANCE = 25, STAYS = 50;
 
     /** Ticks. */
-    private static final int STEP = 5, BETWEEN = 800, RETRY = 40, NOBODY_HOME = 1200, TEST_TICKS = 60, URGENT_TICKS = 900;
+    private static final int STEP = 5, BETWEEN = 800, RETRY = 40, NOBODY_HOME = 1200, TEST_TICKS = 60;
+    /** How long waiting takes to cost 1 patience, on a bed in the Emergency Department and on a seat. */
+    private static final int URGENT_TICKS = 900, SEATED_TICKS = 3600;
     /** From how far you can talk to a patient, and how far from the desk they show up. */
     private static final int REACH = 10, SPAWN_MIN = 10, SPAWN_MAX = 24, SPAWN_DY = 8;
     /** Tries to find a place outside from where they can walk in, before any place outside will do. */
@@ -120,9 +122,9 @@ public final class Spreekuur {
         private boolean listened;
         private int patience = PATIENCE;
         private PatientEntity entity;
-        /** Goes to a bed in the Emergency Department if one is free, and loses patience there. */
+        /** Goes to a bed in the Emergency Department if one is free, and loses patience faster there. */
         private final boolean urgent;
-        private int lying;
+        private int lying, sitting;
         private BlockPos seat, bed, stand;
         /** The room they are being examined in now, and for how much longer once they're there. */
         private Room testing;
@@ -378,6 +380,7 @@ public final class Spreekuur {
         s.visits.put(index, v);
         e.snapTo(from.getX() + 0.5, from.getY(), from.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
         e.admit(hospital, v.id, v.look, v.name);
+        e.showPatience(v.patience);
         level.addFreshEntity(e);
         v.entity = e;
         v.testing = null;
@@ -463,7 +466,11 @@ public final class Spreekuur {
             }
             return;
         }
-        if (e.isPassenger()) return;
+        if (e.isPassenger()) {
+            // with every doctor away on a call, they read the magazines
+            if (!inside(hospital).isEmpty() && (v.sitting += STEP) % SEATED_TICKS == 0) spend(hospital, v, 1);
+            return;
+        }
         if (e.isSleeping()) {
             if ((v.lying += STEP) % URGENT_TICKS == 0) spend(hospital, v, 1);
         } else if (v.bed != null) {
@@ -603,6 +610,7 @@ public final class Spreekuur {
     /** Uses up patience. At 0 they walk out, and nobody gets paid. */
     private static void spend(UUID hospital, Visit v, int cost) {
         v.patience = Math.max(0, v.patience - cost);
+        if (v.entity != null) v.entity.showPatience(v.patience);
         if (v.patience == 0) {
             setDone(hospital, v);
             tell(hospital, Component.literal("🚶 " + v.name + " lost patience and left. \"I'll ask the internet.\"").withStyle(ChatFormatting.GOLD));

@@ -1459,7 +1459,7 @@ public final class Dossier {
                             out ? t("The test says no.", ChatFormatting.RED) : why == null ? t("▶ Click if you are sure", ChatFormatting.YELLOW) : t("✖ " + why, ChatFormatting.RED))));
         }
         return new PanelData(s.tab, t("🤒 " + v.name), t("\"" + v.problem.complaint() + "\"", ChatFormatting.AQUA),
-                t("Patience: " + patience(v.patience()) + (v.inSpoed() ? "  It's urgent: waiting costs some too. At zero they walk out." : "  Every question and test costs some. At zero they walk out.")), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
+                t("Patience: " + patience(v.patience()) + (v.inSpoed() ? "  It's urgent, they lose it fast. At zero they walk out." : "  Questions, tests and waiting cost some. At zero they walk out.")), 4, 66, tabs(s), tiles, List.of(), List.of(), false);
     }
 
     /** Somebody on the Ward: how they feel, and what a doctor can do about it. */
