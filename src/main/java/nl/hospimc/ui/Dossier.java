@@ -912,7 +912,7 @@ public final class Dossier {
             case OPERATING_ROOM -> ModItems.SCALPEL;
             case EMERGENCY -> Items.BELL;
             case RADIOLOGY -> Items.IRON_BLOCK;
-            case LECTURE_HALL -> Items.LECTERN;
+            case LECTURE_HALL -> ModItems.LECTURE_PODIUM;
             case HELIPAD -> Items.END_ROD;
             case FACTURATIE -> Items.GOLD_INGOT;
             case PATHOLOGY -> Items.BONE_BLOCK;
