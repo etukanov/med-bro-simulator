@@ -115,10 +115,10 @@ public final class ModItems {
     public static final Item CRASH_CART = ultimate("crash_cart", Weapons.CrashCart::new, ToolMaterial.NETHERITE, 16f, -2.9f);
     public static final Item FECAL_TRANSPLANT = ultimate("fecal_transplant", Weapons.FecalTransplant::new, ToolMaterial.NETHERITE, 12f, -2.4f);
     public static final Item GAMMA_KNIFE = ultimate("gamma_knife", Weapons.GammaKnife::new, ToolMaterial.NETHERITE, 6f, -2.4f);
-    public static final Item WAITING_ROOM_MAGAZINE = ultimate("waiting_room_magazine", Weapons.WaitingRoomMagazine::new, ToolMaterial.NETHERITE, 11f, -2.6f);
+    public static final Item PRAKTIJK_PC = ultimate("praktijk_pc", Weapons.PraktijkPc::new, ToolMaterial.NETHERITE, 11f, -2.6f);
     /** Every Legendary class weapon, two per final class: what a Code Zwart boss can drop. */
     public static final List<Item> ULTIMATES = List.of(AMPUTATION_SAW, DA_VINCI_ARM, PROPOFOL_PUMP, CRASH_CART, TRANSFUSION_BAG, FECAL_TRANSPLANT,
-            MRI_MAGNET, GAMMA_KNIFE, PRESCRIPTION_PEN, WAITING_ROOM_MAGAZINE);
+            MRI_MAGNET, GAMMA_KNIFE, PRESCRIPTION_PEN, PRAKTIJK_PC);
 
     // ── Armor ──
     public static final ArmorMaterial COAT_MATERIAL = new ArmorMaterial(12,
@@ -571,7 +571,7 @@ public final class ModItems {
     }
 
     /** The six huisarts weapons: a throw with one of them makes the others wait too. */
-    public static java.util.List<Item> huisartsWeapons() { return java.util.List.of(RECTAL_THERMOMETER, DOCTORS_BAG, PRESCRIPTION_PAD, COFFEE_THERMOS, PRESCRIPTION_PEN, WAITING_ROOM_MAGAZINE); }
+    public static java.util.List<Item> huisartsWeapons() { return java.util.List.of(RECTAL_THERMOMETER, DOCTORS_BAG, PRESCRIPTION_PAD, COFFEE_THERMOS, PRESCRIPTION_PEN, PRAKTIJK_PC); }
 
     /** The six radioloog weapons, which share one recharge. */
     public static java.util.List<Item> radiologyWeapons() { return java.util.List.of(CONTRAST_INJECTOR, XRAY_GUN, ULTRASOUND_PROBE, PACS_MOUSE, MRI_MAGNET, GAMMA_KNIFE); }

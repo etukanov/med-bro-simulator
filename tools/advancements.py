@@ -16,7 +16,7 @@ PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", 
 # RandomEvents.Kind
 EVENTS = ["accreditatie", "it_storing", "corpus_alienum", "farma_rep", "staking", "lost_minister"]
 ULTIMATES = ["amputation_saw", "mri_magnet", "prescription_pen", "propofol_pump", "transfusion_bag",
-             "da_vinci_arm", "crash_cart", "fecal_transplant", "gamma_knife", "waiting_room_magazine"]
+             "da_vinci_arm", "crash_cart", "fecal_transplant", "gamma_knife", "praktijk_pc"]
 
 # id, parent, icon, title, description, options:
 #   frame: task (default) / goal / challenge; hidden: a surprise, not shown until you have it; quiet: no chat message

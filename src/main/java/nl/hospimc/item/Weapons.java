@@ -1156,18 +1156,18 @@ public final class Weapons {
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return sneaking ? 0 : COOLDOWN; }
     }
 
-    /** Huisarts: the waiting room magazine. Keeps a crowd busy, where the Prescription Pen is for one patient at a time. */
-    public static class WaitingRoomMagazine extends MedicalWeapon {
+    /** Huisarts: the computer of the practice, with a blue screen. Keeps a crowd busy, where the Prescription Pen is for one patient at a time. */
+    public static class PraktijkPc extends MedicalWeapon {
         private static final int MELEE_COOLDOWN = 300, RANGED_COOLDOWN = 20;
         private static final double RADIUS = 5;
-        private static final int PAGES = 3;
-        private static final float PAGE_DAMAGE = 8f, FAN = 5f;
+        private static final int DISKS = 3;
+        private static final float DISK_DAMAGE = 8f, FAN = 5f;
 
-        public WaitingRoomMagazine(Properties props) {
-            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", MELEE_COOLDOWN, "From 2009. Someone already did the crossword. Wrong.",
-                    hit("+0.5 ♥ for you, 25% chance they start reading: Slowness II + Blindness for 2s"),
-                    melee(MELEE_COOLDOWN, "\"please take a seat\", Slowness IV for 3s to enemies within " + (int) RADIUS + " blocks, and mobs forget about you. +4 ♥ for you"),
-                    ranged(RANGED_COOLDOWN, "throw a fan of " + PAGES + " loose pages, " + (int) PAGE_DAMAGE + " damage each"),
+        public PraktijkPc(Properties props) {
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", MELEE_COOLDOWN, "Windows XP. The practice software runs on nothing else.",
+                    hit("+0.5 ♥ for you, 25% chance they get a pop-up: Slowness II + Blindness for 2s"),
+                    melee(MELEE_COOLDOWN, "\"updating, please wait\", Slowness IV for 3s to enemies within " + (int) RADIUS + " blocks, and mobs forget about you. +4 ♥ for you"),
+                    ranged(RANGED_COOLDOWN, "throw a fan of " + DISKS + " floppy disks, " + (int) DISK_DAMAGE + " damage each"),
                     SWITCH_STANCE);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -1175,27 +1175,33 @@ public final class Weapons {
             if (level.getRandom().nextFloat() >= 0.25f) return;
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), attacker);
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0), attacker);
-            if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("📰 \"Ten tips for a flat stomach\"... interesting.").withStyle(ChatFormatting.GRAY));
+            if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("💻 A pop-up! You are the 1,000,000th patient. Click here.").withStyle(ChatFormatting.GRAY));
+        }
+        /** Paper that looks like a floppy disk, so it needs no item of its own and keeps paper's tag for hitting players. */
+        private static ItemStack floppy() {
+            ItemStack disk = new ItemStack(net.minecraft.world.item.Items.PAPER);
+            disk.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, nl.hospimc.HospiMC.id("floppy_disk"));
+            return disk;
         }
         @Override protected boolean hasStances() { return true; }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                for (int i = 0; i < PAGES; i++)
-                    ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.PAPER), PAGE_DAMAGE, 1.8f, (i - (PAGES - 1) / 2f) * FAN);
-                level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1.4f);
+                for (int i = 0; i < DISKS; i++)
+                    ClassKit.dart(level, p, stack, floppy(), DISK_DAMAGE, 1.8f, (i - (DISKS - 1) / 2f) * FAN);
+                level.playSound(null, p.blockPosition(), SoundEvents.DISPENSER_LAUNCH, SoundSource.PLAYERS, 1f, 1.4f);
                 return true;
             }
             for (LivingEntity e : enemiesNear(level, p, RADIUS)) {
                 if (!ClassKit.hostile(p, e) || !p.hasLineOfSight(e)) continue;
                 e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 3), p);
                 if (e instanceof net.minecraft.world.entity.Mob m && m.getTarget() == p) m.setTarget(null);
-                if (e instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("🪑 Please take a seat. The doctor is running 90 minutes late.").withStyle(ChatFormatting.DARK_GREEN));
+                if (e instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("💻 Installing update 1 of 214. Do not turn off your doctor.").withStyle(ChatFormatting.DARK_GREEN));
                 level.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY() + e.getBbHeight() + 0.3, e.getZ(), 1, 0, 0, 0, 0);
             }
             p.heal(8f);
-            level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 1.2f);
-            p.sendOverlayMessage(Component.literal("🪑 Please take a seat, the doctor will be with you shortly.").withStyle(ChatFormatting.GREEN));
+            level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 1f, 1.2f);
+            p.sendOverlayMessage(Component.literal("💻 Updating, please wait. Nobody goes anywhere.").withStyle(ChatFormatting.GREEN));
             return true;
         }
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) {
