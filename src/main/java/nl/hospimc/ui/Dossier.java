@@ -434,7 +434,7 @@ public final class Dossier {
                         ask(p, Items.NETHER_STAR, "You sure you want to grow into a " + next.prefix + "?", List.of(
                                 t("Costs " + next.costText() + "."),
                                 t(Kas.sourceText(p, owner, next.euros), ChatFormatting.RED),
-                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius" + (next == Hospital.Tier.UZ ? ", and a second Code Zwart call a day." : "."), ChatFormatting.GREEN)), "Upgrade", false,
+                                t("+" + (next.extraRadius - Hospital.tier(owner).extraRadius) + " base radius" + (next.calls > 1 ? ", " + next.calls + " calls at the same time" : "") + (next == Hospital.Tier.UZ ? ", and a second Code Zwart call a day." : "."), ChatFormatting.GREEN)), "Upgrade", false,
                                 () -> atDeskAgain(p, s, d -> { if (Hospital.tier(owner).next() == next) Hospital.upgrade(p, owner, d.storage); }));
                         return;
                     }
@@ -998,6 +998,7 @@ public final class Dossier {
             List<Component> tip = new ArrayList<>();
             tip.add(t(tt.prefix, ChatFormatting.LIGHT_PURPLE));
             tip.add(t((tt.euros > 0 ? nl.hospimc.career.Wallet.format(tt.euros) + " · " : "") + "+" + tt.extraRadius + " base radius", ChatFormatting.GRAY));
+            tip.add(t(tt.calls + (tt.calls == 1 ? " call at a time" : " calls at the same time, each with its own team"), ChatFormatting.GRAY));
             if (tt == Hospital.Tier.UZ) tip.add(t("A second Code Zwart call on the Spoedbord every day", ChatFormatting.GRAY));
             if (tt.minRankTier > 0) tip.add(t("Needs a member of rank tier " + tt.minRankTier + (tt == Hospital.Tier.UZ ? " (Professor)" : " (Diensthoofd / Kringvoorzitter)"),
                     Hospital.topMemberTier(owner, p) >= tt.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
