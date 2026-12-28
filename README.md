@@ -1236,7 +1236,7 @@ wallet is a bank account: it is kept on death and shown in the HUD and in `/medb
 You earn euros like a hunter brings loot back to the guild: by carrying it home and handing it in at your
 hospital. **Klevertjes** go to the **receptionist**, in every hospital from the first Praktijk on: right-click them with
 klevertjes in your hand and they take all the ones you carry (with anything else in your hand you get the hospital menu).
-Ores, old weapons and the rest go to the **Facturation department**, which takes klevertjes too, for the same price. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
+Ores, old weapons, armor and the rest go to the **Facturation department**, which takes klevertjes too, for the same price. Zombies (escaped patients) drop **Mutualiteit klevertjes** (50% chance, 1–2,
 when a player kills them). Like everything you carry, klevertjes are lost when you die, so they are only worth
 something once you get them back to base.
 
@@ -1306,7 +1306,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 **Facturation department (Billing Counter)**, second row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
 (and your receptionist takes them too, without this room); ores,
-emeralds, rotten flesh, old weapons, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
+emeralds, rotten flesh, old weapons, armor, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
 villagers can't out-earn calls.
 
 | You hand in | You get |
@@ -1318,17 +1318,18 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
-| 1 Common weapon or trinket | €1 |
-| 1 Uncommon weapon or trinket | €5 |
-| 1 Rare weapon or trinket | €20 |
+| 1 Common weapon, armor piece or trinket | €1 |
+| 1 Uncommon weapon, armor piece or trinket | €5 (€2: Surgical pieces, Name Badge, Festival Wellies) |
+| 1 Rare weapon, armor piece or trinket | €20 (€12: Halskraag, Loopgips) |
 | 1 Baxter NaCl 0,9%, Testosterongel, Placebo or Lavement | €3 |
 | 1 Rilatine, Imodium, Ventolin-puffer, Cafeïnetabletten or Valium | €2 |
 | 1 of any other medication | €1 |
 
-**Second-hand goods** (last button of that row): click an old weapon, a trinket or medication in your inventory to choose
-it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A worn
-weapon pays less, down to half. Epic and Legendary weapons and trinkets can't be sold. Apart from the Common ones, a weapon
-pays less than its materials cost, so crafting to sell makes no profit. Medication pays about a quarter of its Pharmacy
+**Second-hand goods** (last button of that row): click an old weapon, a piece of the mod's own armor, a trinket or medication in your inventory to choose
+it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A damaged
+weapon or armor piece pays less, down to half. Armor you are wearing can't be clicked, so take it off first. Epic and Legendary
+gear can't be sold, and neither can vanilla armor. Apart from the Common ones, a weapon pays less than its materials cost, so
+crafting to sell makes no profit; armor made of little more than wool, leather or some iron pays about half for the same reason. Medication pays about a quarter of its Pharmacy
 price, so buying to sell only makes the pharmacist happy.
 
 **Facturation department**, third row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
