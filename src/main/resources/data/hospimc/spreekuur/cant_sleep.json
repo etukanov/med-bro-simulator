@@ -1,0 +1,61 @@
+{
+  "complaint": "I haven't slept in a week.",
+  "questions": [
+    "What keeps you awake?",
+    "What do you do before bed?",
+    "Do you nap?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Phone in bed",
+      "treatment": "advice",
+      "answers": [
+        "One more video. Then one more.",
+        "I look at my phone until it falls on my face.",
+        "During lectures."
+      ],
+      "listen": "Heart fine. It has notifications on."
+    },
+    {
+      "diagnosis": "Snoring partner",
+      "treatment": "hospimc:pill_strip",
+      "answers": [
+        "Him. Her. The chainsaw next to me.",
+        "I pray.",
+        "At work, it's quiet there."
+      ],
+      "listen": "Heart fine. Flinches at every deep breath."
+    },
+    {
+      "diagnosis": "Night shift worker",
+      "treatment": "hospimc:valium",
+      "needs": [
+        "paaz"
+      ],
+      "answers": [
+        "The sun.",
+        "Breakfast.",
+        "I try. Then they mow the lawn."
+      ],
+      "listen": "A heart that is six hours behind.",
+      "lab": "Melatonin showed up, but at noon.",
+      "paaz": "Says good morning at night, and means it."
+    },
+    {
+      "diagnosis": "Haunted house",
+      "treatment": "hospimc:placebo",
+      "needs": [
+        "lab",
+        "paaz"
+      ],
+      "answers": [
+        "Somebody walks on the stairs. I live alone.",
+        "I lock the doors. They open.",
+        "No. She doesn't like it when I nap."
+      ],
+      "listen": "Two heartbeats. One of them is cold.",
+      "lab": "Normal. The tube slid off the table by itself.",
+      "paaz": "We spoke with both of them."
+    }
+  ]
+}

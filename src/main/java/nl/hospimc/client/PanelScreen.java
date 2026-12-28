@@ -50,6 +50,14 @@ public class PanelScreen extends Screen {
         else this.data = data;
     }
 
+    /** News from the server for a page that may be open: keeps the pop-up on top, and does nothing on another page. */
+    public void update(PanelData next) {
+        if (data == null || !data.tab().equals(next.tab())) return;
+        PanelData asking = question;
+        accept(next);
+        question = asking;
+    }
+
     /** A fresh page from the server (after a click or a tab change). */
     public void accept(PanelData next) {
         if (isQuestion(next)) {

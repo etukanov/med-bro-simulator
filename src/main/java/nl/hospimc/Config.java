@@ -72,6 +72,9 @@ public class Config {
     /** In-game days without a Rampenplan after a hospital has had one. */
     public int rampenplanRestDays = 3;
 
+    /** The Spreekuur: patients who walk into a hospital once somebody there opens the doors. Set to false to turn it off for everyone. */
+    public boolean spreekuurEnabled = true;
+
     /** Burnout: every call adds to a meter (0-100); from 45 up you get slower and hit softer. Set to false to turn it off. */
     public boolean burnoutEnabled = true;
     /** How much burnout one call adds. */

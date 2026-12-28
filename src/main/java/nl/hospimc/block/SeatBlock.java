@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,8 +25,8 @@ public class SeatBlock extends FurnitureBlock implements BenchSeat.Seat {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player.isSecondaryUseActive() || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
-        Player taken = BenchSeat.sitter(p.level(), pos);
-        if (taken != null && taken != p) p.sendOverlayMessage(Component.literal(taken.getPlainTextName() + " was here first.").withStyle(ChatFormatting.RED));
+        LivingEntity taken = BenchSeat.sitter(p.level(), pos);
+        if (taken != null && taken != p) p.sendOverlayMessage(Component.literal((taken instanceof Player other ? other.getPlainTextName() : "A patient") + " was here first.").withStyle(ChatFormatting.RED));
         else if (BenchSeat.sit(p, pos, state.getValue(FACING))) p.sendOverlayMessage(Component.literal(line + " Sneak to get up.").withStyle(ChatFormatting.AQUA));
         return InteractionResult.SUCCESS;
     }

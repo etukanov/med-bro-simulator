@@ -1,0 +1,61 @@
+{
+  "complaint": "My heart is racing!",
+  "questions": [
+    "What were you doing?",
+    "How much coffee today?",
+    "Does it ever stop?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Eleven coffees",
+      "treatment": "advice",
+      "answers": [
+        "Nothing! Sitting! Vibrating!",
+        "Eleven. Is that a lot? Twelve.",
+        "At night, around four."
+      ],
+      "listen": "More of a hum than a beat."
+    },
+    {
+      "diagnosis": "In love",
+      "treatment": "advice",
+      "answers": [
+        "I was in line behind the new nurse.",
+        "None, I can't eat or drink.",
+        "When the shift changes."
+      ],
+      "listen": "Skips a beat when the Receptionist laughs."
+    },
+    {
+      "diagnosis": "Panic attack",
+      "treatment": "hospimc:valium",
+      "needs": [
+        "paaz"
+      ],
+      "answers": [
+        "Nothing. It came from nowhere.",
+        "One, decaf.",
+        "After ten minutes. Then I wait for the next."
+      ],
+      "listen": "Fast, but perfectly regular.",
+      "lab": "Normal. The patient asked eight times.",
+      "paaz": "Afraid of being afraid. Paid in advance, to be safe."
+    },
+    {
+      "diagnosis": "Thyroid on turbo",
+      "treatment": "operation",
+      "needs": [
+        "lab",
+        "radiology"
+      ],
+      "answers": [
+        "Nothing. I'm always warm, too.",
+        "One, decaf.",
+        "Never. I also lost ten kilos."
+      ],
+      "listen": "Fast, day and night. The stethoscope is sweating.",
+      "lab": "Thyroid values printed on two pages.",
+      "radiology": "A thyroid the shape and size of a bow tie."
+    }
+  ]
+}

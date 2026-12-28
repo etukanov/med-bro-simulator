@@ -1,0 +1,61 @@
+{
+  "complaint": "I'm always tired, doctor.",
+  "questions": [
+    "How do you sleep?",
+    "What do you do for a living?",
+    "Do you drink coffee?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "No coffee yet",
+      "treatment": "hospimc:coffee",
+      "answers": [
+        "Fine, eight hours.",
+        "I start at 8. It is 8:05.",
+        "Not yet today. Why, do you have some?"
+      ],
+      "listen": "Heartbeat slow. It is loading."
+    },
+    {
+      "diagnosis": "Newborn at home",
+      "treatment": "advice",
+      "answers": [
+        "What is sleep?",
+        "I'm on parental leave. Leave!",
+        "Through a straw, with one hand free."
+      ],
+      "listen": "There is baby porridge on the stethoscope now."
+    },
+    {
+      "diagnosis": "Iron shortage",
+      "treatment": "hospimc:pill_strip",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "Long and well. It doesn't help.",
+        "Office work. I nap in meetings.",
+        "Six cups. Nothing."
+      ],
+      "listen": "Fast and soft.",
+      "lab": "Iron: a paperclip has more.",
+      "paaz": "Nothing to discuss. Fell asleep on the couch."
+    },
+    {
+      "diagnosis": "Burnout",
+      "treatment": "hospimc:valium",
+      "needs": [
+        "lab",
+        "paaz"
+      ],
+      "answers": [
+        "I answer mails in my sleep.",
+        "My job and the jobs of two colleagues.",
+        "Six cups. My hands do this now."
+      ],
+      "listen": "Fast. It speeds up when a phone rings.",
+      "lab": "Normal. The tube was labelled 'URGENT!!'.",
+      "paaz": "Cried at the word 'Teams'."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "complaint": "I keep forgetting things. Did I say that already?",
+  "questions": [
+    "What do you forget?",
+    "Since when?",
+    "What day is it?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Not listening",
+      "treatment": "advice",
+      "answers": [
+        "Whatever my partner says.",
+        "Since the wedding.",
+        "Day of the match."
+      ],
+      "listen": "Heart fine. Ears fine too, which is worse."
+    },
+    {
+      "diagnosis": "Exam period",
+      "treatment": "hospimc:coffee",
+      "answers": [
+        "Everything after chapter two.",
+        "Since the blok started.",
+        "The day before the exam. It always is."
+      ],
+      "listen": "Fast. Murmurs something about the brachial plexus."
+    },
+    {
+      "diagnosis": "Low blood sugar",
+      "treatment": "hospimc:pill_strip",
+      "needs": [
+        "lab"
+      ],
+      "answers": [
+        "Words. The... the thing. Lunch.",
+        "Every day, before noon.",
+        "Is it time to eat?"
+      ],
+      "listen": "Heart fine. The stomach answers for him.",
+      "lab": "Sugar: no.",
+      "paaz": "Ate the box of tissues."
+    },
+    {
+      "diagnosis": "Bump on the head",
+      "treatment": "operation",
+      "needs": [
+        "radiology",
+        "paaz"
+      ],
+      "answers": [
+        "How I got here.",
+        "Since the cupboard. Which cupboard?",
+        "1987."
+      ],
+      "listen": "Fine. He thanks you, and says hello again.",
+      "radiology": "There is a cupboard-shaped dent.",
+      "paaz": "Introduced himself four times. Lovely, each time."
+    }
+  ]
+}
