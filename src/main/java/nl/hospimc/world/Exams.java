@@ -53,7 +53,7 @@ public final class Exams {
 
     /** Minutes you get for the exam to target: the endgame exams are longer fights. */
     public static int timeLimitMinutes(Rank target) {
-        return target.tier >= 8 ? 8 : target.tier >= 6 ? 6 : 5;
+        return target.tier >= 8 ? 10 : target.tier >= 6 ? 6 : 5;
     }
 
     /**

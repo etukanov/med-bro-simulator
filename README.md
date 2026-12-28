@@ -79,7 +79,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
   the White Coat is armor you keep (you just need to own one).
 * ANIOS is cheaper and needs no training position. An ANIOS can later still become ASO or HAIO.
 * **Exams are boss fights.** Right-click a Study Desk and click the exam in the Class tree. An examiner
-  spawns next to you with a boss bar; defeat them within 5 minutes (6 to 8 for the endgame ranks) to be promoted. If you die, leave, or run out of time,
+  spawns next to you with a boss bar; defeat them within 5 minutes (6 to 10 for the endgame ranks) to be promoted. If you die, leave, or run out of time,
   you fail but keep your key items.
 * **Only the student can hurt the examiner** (and the residents, consultants... they call in). Hits, throws, beams and effects
   from other players do nothing and earn them a comment about cheating; pets (your own too), golems, lava, falls and other
@@ -97,7 +97,7 @@ Study Desk (e.g. Staflid Heelkunde to Praktijkhouder) at the tier-5 cost.
 | Specialist / Huisarts | RIZIV Board Examiner (wither skeleton) | judge's wig, dark red robe and a big stamp | 300 | 8 | 8 | Resistance I, wither on hit, speeds up at half health |
 | Staflid / Praktijkhouder | Hoofdgeneesheer / Accreditation Inspector (zombie) | golf trousers, bag and club / hard hat, clipboard and red tape | 380 | 8 | 10 | Resistance I; every 15 s budget cuts / an accreditation check give you Weakness I 4 s. 6 minutes |
 | Diensthoofd / Kringvoorzitter | Chairman of the Board / RIZIV Controlearts (wither skeleton) | top hat, cane and a falling chart / trench coat, magnifying glass and endless paperwork | 500 | 9 | 12 | Resistance I; every 20 s 2 Management Consultants / Mutualiteit Advisers join (max 4); speeds up at half health. 6 minutes |
-| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 680 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). 8 minutes, announced to the server |
+| Professor | Professor of Biostatistics (wither skeleton) | a bell curve for a hat, a die on a stick, a calculator and a printout that says p = .051 | 680 | 10 | 14 | Resistance I; pop quiz every 15 s (Slowness II + Mining Fatigue 4 s); 3 Outliers every 25 s (max 5); Speed + Strength at half health; runs the test again at 25% (heals 20%, once). **Weak moment:** after his third sample he divides by zero and takes double damage for 5 s. 10 minutes, announced to the server |
 
 * **Switching class.** At tier 4 and 5 you can retrain to another class of the same tier from the Class tree at your Study
   Desk, without an exam: ASO ↔ HAIO ↔ ANIOS costs 6 Patient Files; switching between the five
@@ -774,7 +774,7 @@ jury attacks one at a time.
 | Accreditation Inspector | Three strips of red tape | Step off the strips | 7 each |
 | Chairman of the Board | A merger: two gold walls close in on you | Walk out between them | 19 |
 | RIZIV Controlearts | A burning beam through the magnifying glass follows you | Keep walking | 12 each, three at most |
-| Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times | 17 each |
+| Professor of Biostatistics | Takes three samples of you: a bell curve of bars comes up around you, the mean | Be an outlier: get out of the marked area, three times. Then hit back: for 5 s he stands still and takes double damage | 17 each |
 | Reviewer 2 | Five comments, each lands where you just stood | Keep walking | 5 each |
 | Promotor | The deadline: a ring closes in on you | Jump over it | 6 |
 | Co-promotor | Takes a flight and lands next to you | Leave the circle | 7.5 |
