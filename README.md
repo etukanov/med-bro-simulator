@@ -562,7 +562,8 @@ day once somebody opens the board.
    come along; members who walk into the zone later join too, up to
    the moment the mini-boss is down. Colleagues elsewhere see the running call in their call tracker, with the way there. One call per hospital at a time.
 2. **Get to the smoke**, on foot or with the MUG (see below). The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
-   the top of the screen gives distance and direction.
+   the top of the screen gives distance and direction. Dispatch spreads the work: every call on the board is in another
+   direction, and a new address stays 100 blocks away from your last 10 calls if there is room (Code Zwart is at a building).
 3. **Treat the patients.** In the zone (40 blocks around the address) patients keep coming until you've killed
    enough, then the **mini-boss** turns up.
    Patients on a call don't burn in daylight.
@@ -591,8 +592,8 @@ RIZIV Number. Finishing the call pays everyone an **extraction bonus** in euros.
 
 | Triage | Needs rank | Distance | Patients | Patient health / damage | Extra armor | Mini-boss loot | Extraction bonus |
 |---|---|---|---|---|---|---|---|
-| Groen (non-urgent) | any | 150–300 | 8 | ×1.6 / ×1.2 | +2 | 2 notas, 1 verslag | €25 |
-| Geel (urgent) | Student | 250–450 | 12 | ×2.2 / ×1.5 | +5 | 4 notas, 2 verslagen | €60 |
+| Groen (non-urgent) | any | 150–400 | 8 | ×1.6 / ×1.2 | +2 | 2 notas, 1 verslag | €25 |
+| Geel (urgent) | Student | 250–550 | 12 | ×2.2 / ×1.5 | +5 | 4 notas, 2 verslagen | €60 |
 | Oranje (very urgent) | Co-assistent | 350–600 | 16 | ×3.2 / ×2.0 | +8 (+30% knockback resistance) | 7 notas, 3 verslagen | €120 |
 | Rood (life-threatening) | ASO/HAIO/ANIOS | 500–800 | 20 | ×4.7 / ×2.6 | +12 (+30% knockback resistance) | 12 notas, 5 verslagen | €250 |
 
