@@ -239,7 +239,8 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 * `/medbro border`: show your base's edge
 * `/call`, `/call home`, `/call abandon`: your current call, the free ride home after it, or give up
 * `/medbro top`: leaderboard
-* Operators: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first. `/medbro admin nightshift respectlight on|off` decides whether night shift patients only appear in the dark (off by default). They still walk through light to reach you.
+* Operators: `/medbro admin`, or the Admin button in the `Y` menu, opens the admin menu: change players, start events and change the settings without a restart.
+* Operators can also type it: `/medbro admin reset <player>` (career back to zero), `/medbro admin resethospital <player>` (wipe their hospital) and `/medbro admin handover <owner> <new owner>`. The resets can't be undone, so they ask first. `/medbro admin nightshift respectlight on|off` decides whether night shift patients only appear in the dark (off by default). They still walk through light to reach you.
 
 ## Items and recipes
 
