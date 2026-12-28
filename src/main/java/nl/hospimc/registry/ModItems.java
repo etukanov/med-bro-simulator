@@ -322,6 +322,8 @@ public final class ModItems {
             "Sleep and respawn in it, like any bed", "Counts as a bed for the ICU and the Emergency Department");
     public static final Item TL_LAMP = furniture(ModBlocks.TL_LAMP, Rarity.COMMON, "Makes everyone look ill. Handy for diagnoses.",
             "Hangs under a ceiling", "Bright enough to keep monsters from spawning", "Counts as a lantern for the Operating Room");
+    public static final Item RMA_VAT = furniture(ModBlocks.RMA_VAT, Rarity.COMMON, "Risicohoudend medisch afval. Also: your third pair of leather boots.",
+            "Right-click: throw items away, 27 slots", "Emptied at the next sunrise, until then you can take them back", "Refuses Legendary items and bags that aren't empty");
     public static final Item BOUWVERGUNNING = furniture(ModBlocks.BOUWVERGUNNING, Rarity.EPIC, "Objections can be filed until yesterday.",
             "Only for a UZ: adds an annex to your hospital", "Place it so that its area borders your hospital", "Buy it at your Reception Desk");
     public static final Item IRON_LUNG = furniture(ModBlocks.IRON_LUNG, Rarity.UNCOMMON, "Breathes for you. Still doesn't do your paperwork.",
