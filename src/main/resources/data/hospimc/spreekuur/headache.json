@@ -1,0 +1,61 @@
+{
+  "complaint": "My head is killing me.",
+  "questions": [
+    "Where exactly?",
+    "When is it worst?",
+    "Did you drink enough?"
+  ],
+  "causes": [
+    {
+      "diagnosis": "Forgot to drink water",
+      "treatment": "advice",
+      "answers": [
+        "All over, like a drum.",
+        "In the afternoon.",
+        "Is coffee water?"
+      ],
+      "listen": "Heart fine. Skin like a cream cracker."
+    },
+    {
+      "diagnosis": "Tension headache",
+      "treatment": "hospimc:dafalgan",
+      "answers": [
+        "Like a tight band around it.",
+        "When my mother-in-law visits.",
+        "Two litres a day. She counts it."
+      ],
+      "listen": "Heart fine. Shoulders up at the ears."
+    },
+    {
+      "diagnosis": "Migraine",
+      "treatment": "hospimc:perfusie",
+      "needs": [
+        "radiology"
+      ],
+      "answers": [
+        "One side. It pulses.",
+        "When there's light, sound or existence.",
+        "Yes, but it came back up."
+      ],
+      "listen": "Asks if you can breathe more quietly.",
+      "lab": "Normal. The machine was too loud, he says.",
+      "radiology": "A normal brain, wearing sunglasses."
+    },
+    {
+      "diagnosis": "Lego in the nose",
+      "treatment": "operation",
+      "needs": [
+        "lab",
+        "radiology"
+      ],
+      "answers": [
+        "Behind my nose. For about 30 years.",
+        "When I sneeze. It rattles.",
+        "Yes. It drips out on one side."
+      ],
+      "listen": "Click. Click. Click.",
+      "lab": "Inflammation, and traces of plastic.",
+      "radiology": "A 2x4. Red. Discontinued."
+    }
+  ]
+}

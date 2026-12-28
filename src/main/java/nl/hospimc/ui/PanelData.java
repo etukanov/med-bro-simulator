@@ -16,8 +16,16 @@ import java.util.List;
  * The server decides everything (texts, colors, what a click does); the client only draws it and sends clicks back.
  */
 public record PanelData(String tab, Component title, Component hint, Component footer, int cols, int tileHeight,
-                        List<Tab> tabs, List<Tile> tiles, List<Link> links, List<Button> buttons, boolean confirm)
+                        List<Tab> tabs, List<Tile> tiles, List<Link> links, List<Button> buttons, boolean confirm, boolean live)
         implements CustomPacketPayload {
+
+    public PanelData(String tab, Component title, Component hint, Component footer, int cols, int tileHeight,
+                     List<Tab> tabs, List<Tile> tiles, List<Link> links, List<Button> buttons, boolean confirm) {
+        this(tab, title, hint, footer, cols, tileHeight, tabs, tiles, links, buttons, confirm, false);
+    }
+
+    /** The same page as something nobody clicked for: the client only shows it if that page is still open. */
+    public PanelData asLive() { return new PanelData(tab, title, hint, footer, cols, tileHeight, tabs, tiles, links, buttons, confirm, true); }
 
     public static final Type<PanelData> TYPE = new Type<>(HospiMC.id("panel"));
 
@@ -92,6 +100,7 @@ public record PanelData(String tab, Component title, Component hint, Component f
             writeLines(b, bt.tooltip);
         }
         b.writeBoolean(d.confirm);
+        b.writeBoolean(d.live);
     }
 
     private static PanelData read(RegistryFriendlyByteBuf b) {
@@ -114,7 +123,7 @@ public record PanelData(String tab, Component title, Component hint, Component f
         for (int i = b.readVarInt(); i > 0; i--) links.add(new Link(b.readVarInt(), b.readVarInt(), b.readInt()));
         List<Button> buttons = new ArrayList<>();
         for (int i = b.readVarInt(); i > 0; i--) buttons.add(new Button(b.readUtf(), TEXT.decode(b), b.readBoolean(), readLines(b)));
-        return new PanelData(tab, title, hint, footer, cols, tileHeight, tabs, tiles, links, buttons, b.readBoolean());
+        return new PanelData(tab, title, hint, footer, cols, tileHeight, tabs, tiles, links, buttons, b.readBoolean(), b.readBoolean());
     }
 
     private static void writeLines(RegistryFriendlyByteBuf b, List<Component> lines) {

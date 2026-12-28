@@ -18,6 +18,9 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -51,8 +54,19 @@ public class BenchSeat extends Entity {
         return null;
     }
 
-    static boolean sit(ServerPlayer p, BlockPos pos, Direction front) {
-        if (p.isPassenger() || p.isSleeping() || p.isSpectator()) return false;
+    /** Is somebody sitting here, player or patient? */
+    public static boolean taken(Level level, BlockPos pos) {
+        return !level.getEntitiesOfClass(BenchSeat.class, new AABB(pos), s -> !s.getPassengers().isEmpty()).isEmpty();
+    }
+
+    /** Which way somebody on this seat looks, or null if you can't sit here. Stairs are chairs too, for patients. */
+    public static Direction front(BlockState state) {
+        if (state.getBlock() instanceof Seat) return state.getValue(FurnitureBlock.FACING);
+        return state.getBlock() instanceof StairBlock && state.getValue(StairBlock.HALF) == Half.BOTTOM ? state.getValue(StairBlock.FACING).getOpposite() : null;
+    }
+
+    public static boolean sit(LivingEntity p, BlockPos pos, Direction front) {
+        if (p.isPassenger() || p.isSleeping() || p.isSpectator() || taken(p.level(), pos)) return false;
         BenchSeat seat = new BenchSeat(TYPE, p.level());
         float yaw = front.toYRot();
         seat.snapTo(pos.getX() + 0.5 - front.getStepX() * BACK, pos.getY() + HEIGHT, pos.getZ() + 0.5 - front.getStepZ() * BACK, yaw, 0);
@@ -61,14 +75,15 @@ public class BenchSeat extends Entity {
             seat.discard();
             return false;
         }
-        p.forceSetRotation(yaw, false, 0, false);   // looking into the room
+        if (p instanceof ServerPlayer) p.forceSetRotation(yaw, false, 0, false);   // looking into the room
+        else p.snapTo(p.getX(), p.getY(), p.getZ(), yaw, 0);
         return true;
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof Seat))) {
+        if (!level().isClientSide() && (getPassengers().isEmpty() || front(level().getBlockState(blockPosition())) == null)) {
             ejectPassengers();
             discard();
         }

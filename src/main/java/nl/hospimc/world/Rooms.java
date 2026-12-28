@@ -311,6 +311,12 @@ public final class Rooms {
         return !l.isLoaded(k.pos()) || l.getBlockState(k.pos()).getBlock() == room.block();
     }
 
+    /** Where the block stands that keeps this room running, or null if it isn't in this world. */
+    public static BlockPos blockOf(UUID owner, Room room, ServerLevel level) {
+        GlobalPos k = server.overworld().getAttachedOrElse(KEEPERS, Map.of()).getOrDefault(owner, Map.of()).get(room.id());
+        return k == null || !k.dimension().equals(level.dimension()) ? null : k.pos();
+    }
+
     private static void setKeeper(UUID owner, Room room, GlobalPos at) {
         Map<UUID, Map<String, GlobalPos>> all = new HashMap<>(server.overworld().getAttachedOrElse(KEEPERS, Map.of()));
         Map<String, GlobalPos> m = new HashMap<>(all.getOrDefault(owner, Map.of()));

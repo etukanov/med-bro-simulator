@@ -467,7 +467,87 @@ def flashlight():
         f.write('{\n  "model": {\n    "type": "minecraft:model",\n    "model": "hospimc:item/flashlight"\n  }\n}\n')
 
 
+# ── the patients of the Spreekuur (world/Spreekuur) ──
+
+def patient_senior():
+    """Grey perm, a flowery cardigan, reading glasses, and all day to talk about it."""
+    s = Skin(50)
+    s.person('ecc8b0', 'd9b098', 'b8b4b0', '5a7a9a', 'c0707a')
+    s.rect('head', 'front', 1, 6, 1, 1, 'd2a48e', 2); s.rect('head', 'front', 6, 6, 1, 1, 'd2a48e', 2)
+    s.clothes('9a6fa8', '7a5488', '5a5560', '3a3036')
+    s.hair('dcdcd8', 3, 7, 8); s.fill('bun', 'd0d0cc'); s.art('hair', 'front', 0, 3, ['h......h', 'h......h'], {'h': 'dcdcd8'})
+    for side in ('front', 'back'): s.art('body', side, 0, 2, ['.p....y.', 'pyp..ypy', '.p....y.', '...y....', '..ypy...', '...y....'], {'p': 'f0a8c0', 'y': 'f4e08a'})
+    s.spectacles('8a6a3a')
+    s.save('patient_senior')
+
+
+def patient_student():
+    """Hoodie, headphones around the neck, last seen in daylight in September."""
+    s = Skin(51)
+    s.person('e6c3a4', 'd0a585', '3a2a1c', '4a3a2a')
+    s.rect('head', 'front', 1, 6, 2, 1, 'b08a8a', 2); s.rect('head', 'front', 5, 6, 2, 1, 'b08a8a', 2)
+    s.clothes('3f8f6a', '2c6b4e', '39465f', 'f0f0ee')
+    s.hair('4a3220', 3, 6, 8); s.art('hair', 'front', 0, 3, ['hh.h..hh', 'h......h'], {'h': '4a3220'})
+    s.art('body', 'front', 0, 0, ['k.w..w.k', 'k.w..w.k'], {'k': '23262b', 'w': 'f4f4f0'})
+    s.rect('body', 'front', 2, 7, 4, 3, '347a5a', 3)
+    s.save('patient_student')
+
+
+def patient_tourist():
+    """Sunburnt in stripes, a Hawaiian shirt, shorts, sandals with socks."""
+    s = Skin(52)
+    s.person('e88a70', 'd8705a', 'c9a050', '3f7fa0')
+    s.rect('head', 'front', 0, 4, 8, 2, 'f2c8ac', 2); s.art('head', 'front', 1, 5, ['we..ew'], {'w': 'f4f4f0', 'e': '3f7fa0'})
+    s.clothes('2f9fc0', '237f9c', 'e8dcb8', 'e88a70', 4)
+    for l in ('r_leg', 'l_leg'): s.fill(l, 'e88a70', SIDES, 5, 3); s.fill(l, 'f6f6f2', SIDES, 8, 3); s.fill(l, '7a5030', SIDES, 11, 1)
+    for side in ('front', 'back'): s.art('body', side, 0, 1, ['.r....y.', 'ryr..yry', '.r....y.', '...r....', '..ryr...', '...r....', '.y....r.', 'yry..ryr'], {'r': 'f0506a', 'y': 'f8e060'})
+    s.fill('cap', 'f2e4b0', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', 'c0402c', 2)
+    s.save('patient_tourist')
+
+
+def patient_office():
+    """White shirt, loose tie, a coffee stain and three unread e-mails too many."""
+    s = Skin(53)
+    s.person('b98a68', 'a07554', '20180f', '3a2a1a')
+    s.clothes('e8eef4', 'c4ccd6', '3a3f4c', '1c1a18')
+    s.hair('2a2018', 2, 5, 6); s.fill('beard', '2a2018', ('front', 'left', 'right'), 2, 3)
+    s.art('body', 'front', 3, 0, ['bb', 'bb', 'bb', 'bb', 'bb', 'bb', 'b.'], {'b': '9c2434'}); s.art('body', 'front', 5, 6, ['cc', '.c'], {'c': 'a07850'})
+    s.fill('body', '1c1a18', SIDES, 11, 1); s.badge('2a5fb0')
+    s.save('patient_office')
+
+
+def patient_farmer():
+    """Blue overalls, checked shirt, a flat cap. Only comes when something has fallen off."""
+    s = Skin(54)
+    s.person('d49a78', 'be8262', '8a8078', '4a6a4a')
+    s.rect('head', 'front', 1, 6, 1, 1, 'd0705a', 2); s.rect('head', 'front', 6, 6, 1, 1, 'd0705a', 2)
+    s.clothes('b8402c', '8c2c1e', '3a5a8a', '4a3624')
+    for y in (1, 4, 7, 10):
+        for a in ('body', 'r_arm', 'l_arm'): s.fill(a, 'e8d8c0', SIDES, y, 1)
+    s.fill('body', '3a5a8a', SIDES, 5, 7); s.rect('body', 'front', 1, 2, 6, 3, '3a5a8a')
+    s.art('body', 'front', 1, 0, ['b....b', 'b....b', 'y....y'], {'b': '3a5a8a', 'y': 'e8c040'}); s.art('body', 'back', 1, 0, ['b....b', '.b..b.', '..bb..', '..bb..', '..bb..'], {'b': '3a5a8a'})
+    s.hair('9a9088', 2, 5, 6); s.fill('beard', '9a9088', ('front', 'left', 'right', 'top'), 0, 3)
+    s.fill('cap', '6a6048', ('front', 'right', 'left', 'back', 'top')); s.shade('cap', '4a4232', 2)
+    s.save('patient_farmer')
+
+
+def patient_gymbro():
+    """Tank top, arms like legs, a headband, and a story about a personal record."""
+    s = Skin(55)
+    s.person('cf9468', 'b87c52', '2a1c12', '3a5a3a')
+    s.clothes('22252c', '15171c', '6a6e78', 'e8402c', 0)
+    for a in ('r_arm', 'l_arm'): s.fill(a, 'cf9468'); s.art(a, 'front', 1, 3, ['dd', '..', 'dd'], {'d': 'b87c52'}); s.fill(a, 'e8402c', SIDES, 9, 1)
+    s.rect('body', 'front', 2, 0, 4, 2, 'cf9468'); s.art('body', 'front', 1, 4, ['w.w.ww', 'www.ww', 'w.w.w.'], {'w': 'f4f4f0'})
+    s.hair('2a1c12', 2, 4, 5); s.shade('hair', 'e8402c', 2)
+    for l in ('r_leg', 'l_leg'): s.fill(l, 'f4f4f0', SIDES, 9, 1)
+    s.save('patient_gymbro')
+
+
+PATIENTS = ('patient_senior', 'patient_student', 'patient_tourist', 'patient_office', 'patient_farmer', 'patient_gymbro')   # Spreekuur.LOOKS
+
+
 if __name__ == '__main__':
+    for look in PATIENTS: globals()[look](); portrait(look)
     bewakingsagent(); portrait('bewakingsagent'); flashlight()
     co_assistent(); verpleegkundige(); ambulancier(); stagiair()
     spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
