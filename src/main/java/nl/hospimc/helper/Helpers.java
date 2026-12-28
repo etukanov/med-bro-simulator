@@ -65,13 +65,16 @@ public final class Helpers {
     /** A helper on a call. The entity comes and goes with the chunks; this is what counts. */
     private static final class Shift {
         final UUID hospital;
+        /** The call they are on. */
+        UUID call;
         final HelperType type;
         final int triage;
         float health = -1;
         HelperEntity entity;
 
-        Shift(UUID hospital, HelperType type, int triage) {
+        Shift(UUID hospital, UUID call, HelperType type, int triage) {
             this.hospital = hospital;
+            this.call = call;
             this.type = type;
             this.triage = triage;
         }
@@ -126,7 +129,7 @@ public final class Helpers {
         UUID h = Claims.hospitalOf(p);
         if (h == null || Claims.coreOf(h) == null) return "You need a hospital first.";
         if (!Calls.isHome(p, h)) return "Helpers are hired at the Spoedbord inside your own hospital.";
-        if (Calls.hasCall(h) || Calls.onCall(p)) return "You can't hire during a call.";
+        if (Calls.onCall(p) || Calls.hasCall(h) && !Calls.hasFreeTeam(h)) return "You can't hire during a call.";
         int booked = booked(p);
         if (booked > 0 && !Calls.hasTraumaCenter(h)) return "One helper per player. Click the one you booked to cancel.";
         if (Hospital.tier(h).ordinal() < type.minTier.ordinal()) return "Your hospital must be a " + type.minTier.prefix + " or bigger.";
@@ -192,34 +195,45 @@ public final class Helpers {
     // ── the call ──
 
     /** These players are on the call from now on: whoever booked a helper gets them. Who booked more keeps those for a Code Zwart. */
-    public static void start(UUID hospital, Collection<UUID> players, int triage) {
+    public static void start(UUID hospital, UUID call, Collection<UUID> players, int triage) {
         int most = triage == Calls.Triage.ZWART.ordinal() ? MAX_ZWART : 1;
         for (UUID id : players) {
             List<HelperType> types = BOOKED.remove(id);
             if (types == null) continue;
             List<Shift> shifts = SHIFTS.computeIfAbsent(id, k -> new ArrayList<>());
             for (HelperType t : types) {
-                if (shifts.size() < most) shifts.add(new Shift(hospital, t, triage));
+                if (shifts.size() < most) shifts.add(new Shift(hospital, call, t, triage));
                 else BOOKED.computeIfAbsent(id, k -> new ArrayList<>()).add(t);
             }
         }
     }
 
+    /** player goes on with another call, and so do their helpers. More than that call allows go home, refunded. */
+    public static void move(UUID player, UUID call, int triage) {
+        List<Shift> shifts = SHIFTS.get(player);
+        if (shifts == null) return;
+        for (Shift s : shifts) s.call = call;
+        keep(player, triage == Calls.Triage.ZWART.ordinal() ? MAX_ZWART : 1, "Only one helper on this call, so your %s goes home.");
+    }
+
+    /** Sends home whoever player has more than this many of. */
+    private static void keep(UUID player, int most, String why) {
+        List<Shift> shifts = SHIFTS.get(player);
+        while (shifts.size() > most) {
+            Shift s = shifts.removeLast();
+            sendOff(s);
+            // Offline: they still have PAID and no shift, so they get it back when they join.
+            ServerPlayer p = online(player);
+            if (p != null) refund(p, s.type.euros, why.formatted(s.type.displayName));
+        }
+        if (shifts.isEmpty()) SHIFTS.remove(player);
+    }
+
     /** This many real colleagues showed up. Alone you keep everybody you brought, with two it's one helper each, with more they all go home. Refunded. */
-    public static void team(UUID hospital, int size) {
+    public static void team(UUID call, int size) {
         if (size <= 1) return;
         int most = size > MAX_TEAM ? 0 : 1;
-        for (UUID id : List.copyOf(SHIFTS.keySet())) {
-            List<Shift> shifts = SHIFTS.get(id);
-            while (shifts.size() > most && shifts.getLast().hospital.equals(hospital)) {
-                Shift s = shifts.removeLast();
-                sendOff(s);
-                // Offline: they still have PAID and no shift, so they get it back when they join.
-                ServerPlayer p = online(id);
-                if (p != null) refund(p, s.type.euros, "Enough hands, so your " + s.type.displayName + " goes home.");
-            }
-            if (shifts.isEmpty()) SHIFTS.remove(id);
-        }
+        for (UUID id : List.copyOf(SHIFTS.keySet())) if (SHIFTS.get(id).getFirst().call.equals(call)) keep(id, most, "Enough hands, so your %s goes home.");
     }
 
     /** p's part of the call is over (home, or dead). The helper has earned their money. */
@@ -236,9 +250,9 @@ public final class Helpers {
     }
 
     /** The call is over for everyone. */
-    public static void callEnded(UUID hospital) {
+    public static void callEnded(UUID call) {
         for (Map.Entry<UUID, List<Shift>> e : List.copyOf(SHIFTS.entrySet()))
-            if (e.getValue().getFirst().hospital.equals(hospital)) finish(e.getKey(), "\"Call over? Then I'm off. Invoice is paid, thanks.\"");
+            if (e.getValue().getFirst().call.equals(call)) finish(e.getKey(), "\"Call over? Then I'm off. Invoice is paid, thanks.\"");
     }
 
     /** An operator reset p's career: no helper, no refund. */
@@ -333,9 +347,9 @@ public final class Helpers {
         return e;
     }
 
-    /** How many of this hospital's helpers are still standing on their call. */
-    public static int standing(UUID hospital) {
-        return (int) SHIFTS.values().stream().flatMap(List::stream).filter(s -> s.hospital.equals(hospital)).count();
+    /** How many helpers are still standing on this call. */
+    public static int standing(UUID call) {
+        return (int) SHIFTS.values().stream().flatMap(List::stream).filter(s -> s.call.equals(call)).count();
     }
 
     // ── for the call and loot rules ──

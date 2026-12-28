@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 
@@ -79,7 +78,7 @@ public final class EventItOutage extends RandomEvents.Event {
         Random r = new Random(hospital.getLeastSignificantBits() ^ RandomEvents.current().level.getGameTime() / 40 * 7919);
         List<SpoedbordBlockEntity.Call> calls = new ArrayList<>();
         for (int i = 0; i < 4; i++) calls.add(new SpoedbordBlockEntity.Call(LEVELS[r.nextInt(LEVELS.length)], COLORS[r.nextInt(COLORS.length)], ERRORS[r.nextInt(ERRORS.length)], PLACES[r.nextInt(PLACES.length)]));
-        return new SpoedbordBlockEntity.Screen("Hosp1tal_n@me", Optional.empty(), calls);
+        return new SpoedbordBlockEntity.Screen("Hosp1tal_n@me", List.of(), calls);
     }
 
     @Override boolean begin() { return true; }

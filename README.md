@@ -553,14 +553,14 @@ The hospital is your guild base and every doctor is a hunter. Craft a **Spoedbor
 3 planks, 2 legs of planks), place it in your hospital and right-click it to take a **call**. Click a wall and it
 hangs there; click the floor and it stands on its own legs. It needs a free space 3 blocks wide and 2 high.
 
-The Spoedbord is a digital screen, live for everyone who looks at it: the running call (triage colour, patients left or the
+The Spoedbord is a digital screen, live for everyone who looks at it: the running calls (triage colour, patients left or the
 mini-boss's health, time left, how far away, who is on it) and the calls still waiting. It shows the hospital it hangs in; anywhere
 else it says NO SIGNAL. Today's calls appear by themselves as soon as a colleague is online. They fit the highest rank online, and are fixed for the
 day once somebody opens the board.
 
 1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
    come along; members who walk into the zone later join too, up to
-   the moment the mini-boss is down. Colleagues elsewhere see the running call in their call tracker, with the way there. One call per hospital at a time.
+   the moment the mini-boss is down. Colleagues elsewhere see the running call in their call tracker, with the way there.
 2. **Get to the smoke**, on foot or with the MUG (see below). The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
    the top of the screen gives distance and direction. Dispatch spreads the work: every call on the board is in another
    direction, and a new address stays 100 blocks away from your last 10 calls if there is room (Code Zwart is at a building).
@@ -612,7 +612,28 @@ ambulance chasers +1. No study bonuses apply, and you keep this XP if you die on
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
 colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
 
-**One hospital per place.** Two hospitals never get the same or overlapping call zones. If another hospital is already on a call in
+**Several calls at once.** The bigger the hospital, the more calls it can run at the same time, each with its own team:
+
+| Tier | Calls at the same time |
+|---|---|
+| Praktijk, Kliniek | 1 |
+| Regionaal Ziekenhuis | 2 |
+| Ziekenhuisnetwerk | 3 |
+| UZ | 4 |
+
+- **You are on one call at a time.** Whoever takes a call brings the colleagues within 16 blocks who aren't on one yet.
+- **Splitting up.** Already signed up for a colleague's call? You can still take another one from the board, or click a running call of your
+  colleagues in the third row of the Spoedbord to join it. You leave the first call, and your helper comes along. Not if you're the only one online on your
+  call, or if its mini-boss is down: then finish it (or `/call abandon`) first.
+- Walking through the zone of another team doesn't sign you up if you're on a call yourself. Click **[Join this call]** in the chat (or type `/call join` in the
+  zone) to stay and help.
+- Every team has its own patients, mini-boss, ride and way home. Coming home finishes only your own call, and cancelling only cancels your own.
+- A Rampenplan or surprise event waits until all teams are home.
+
+**Big announcements stay in the zone.** The mini-boss's name, new objectives and "call cleared" only fill the screen of players who are in the call zone (the mini-boss's
+name also for rivals there). Teammates elsewhere read it in the chat.
+
+**One team per place.** Two calls never get the same or overlapping zones. If another team is already on a call in
 the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
 stays up. Zones aren't locked: rivals can still walk in, attack and loot. Only the Code Zwart buildings are (see below).
 
@@ -656,7 +677,7 @@ every colleague within 16 blocks of the board, with their helpers, to just outsi
 
 | Ride | Price | |
 |---|---|---|
-| MUG | €25, Code Zwart €100 | once for the whole team, from the wallet of whoever calls it, paid when it leaves |
+| MUG | €25, Code Zwart €100 | once for the whole team (not for colleagues on another call), from the wallet of whoever calls it, paid when it leaves |
 | MUG helicopter | free | needs a working level III Helipad; one flight per in-game day |
 
 Get hit while you wait and you miss the ride; if that happens to whoever called it, or they leave, the ride is cancelled and costs nothing.
@@ -1128,9 +1149,9 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 |---|---|---|---|---|
 | Praktijk | — | — | 25×25 | Pharmacy, Waiting Room |
 | Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ, Lecture Hall; level II of Praktijk rooms |
-| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | ICU, Operating Room, Radiology Dept., Pathology |
-| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | Helipad, +5% study XP |
-| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, a second Code Zwart call every day; the top tier |
+| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | ICU, Operating Room, Radiology Dept., Pathology; 2 calls at the same time |
+| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | Helipad, +5% study XP; 3 calls at the same time |
+| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, a second Code Zwart call every day, 4 calls at the same time; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 
@@ -1658,7 +1679,7 @@ Two more panels on your screen (they need the mod on your client):
   left. Effects that a set, room or sub-specialty keeps topping up have no timer. It replaces vanilla's effect icons.
 - **Call tracker** (only while your hospital is on a call): what to do now, an arrow and the distance to where you have to be, the time
   left, the loot you haven't brought home yet and the bonus waiting there. It replaces the call's bar at the top; the
-  mini-boss keeps its health bar. Not on the call yourself? Then it shows your colleagues' call: how far they are, who is on
+  mini-boss keeps its health bar. Not on the call yourself? Then it shows your colleagues' call (the nearest one): how far they are, who is on
   it and the way to the zone, which you join by walking in. It disappears once the mini-boss is down.
 
 Each can be turned off, moved (top, middle or bottom, left or right) and resized (50% to 200%): open Het Dossier (**Y**),
