@@ -26,6 +26,9 @@ import nl.hospimc.item.Medication;
  *   <li>thrown potions (witches, dispensers) fly as medication.</li>
  * </ul>
  * Water bottles stay water bottles. The effects are kept exactly; only the item changes.
+ *
+ * <p>Operators switch it in the admin menu ("Potions"). Only the server decides: a player's own game has its own config file,
+ * which says nothing about the server they are on, and a "no" there would keep the click from ever reaching the server.
  */
 public final class PotionBan {
     private PotionBan() {}
@@ -49,7 +52,7 @@ public final class PotionBan {
 
     public static void init() {
         UseItemCallback.EVENT.register((player, level, hand) -> {
-            if (!on()) return InteractionResult.PASS;
+            if (level.isClientSide() || !on()) return InteractionResult.PASS;
             ItemStack held = player.getItemInHand(hand);
             ItemStack med = convert(held);
             if (med == null) return InteractionResult.PASS;
@@ -62,7 +65,7 @@ public final class PotionBan {
         });
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
-            if (!on() || !(level.getBlockState(hit.getBlockPos()).getBlock() instanceof BrewingStandBlock)) return InteractionResult.PASS;
+            if (level.isClientSide() || !on() || !(level.getBlockState(hit.getBlockPos()).getBlock() instanceof BrewingStandBlock)) return InteractionResult.PASS;
             if (player instanceof ServerPlayer sp) {
                 sp.sendOverlayMessage(Component.literal("⚗ Brewing without a pharmacist's licence? The FAGG says no. Buy medication at the Pharmacy.")
                         .withStyle(ChatFormatting.RED));

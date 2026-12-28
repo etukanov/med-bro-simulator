@@ -1312,7 +1312,8 @@ item is a pill box, infusion or puffer with a joke on the label. With `disableVa
 | Vervallen Dafalgan | Poison, 30 s (witches only, never sold) | throw |
 | Grootmoeders Huismiddeltje / Volle Bedpan | whatever the potion was | converted potions with no match |
 
-Set `disableVanillaPotions` to `false` to allow potions again; medication keeps working either way.
+Operators can allow potions again in the admin menu: Settings, World, **Potions** (off by default). It works right away, for everyone on the
+server. In the file that is `disableVanillaPotions: false`. Medication keeps working either way.
 
 ### Shops
 
