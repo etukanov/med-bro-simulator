@@ -1091,6 +1091,7 @@ it, from anywhere. When a switch changes, everyone in the hospital who is online
 | **Intruder alert** | off | tells everyone who works there when an outsider (another hospital's player, or one without a hospital) walks in, at most once a minute per visitor. A working Radiology Dept. warns you anyway |
 | **Visitor effects** | slow and weaken | whether a level II Waiting Room gives visitors Slowness, and a level III Radiology Dept. Slowness and Weakness. The Radiology glow and the warning always stay |
 | **Spreekuur** | when they like | or never: no patients, and no Spreekuur tab (see Spreekuur) |
+| **Staff noises** | humming | or quiet: the department NPCs and the receptionist make no villager noises any more. They still talk in text; patients, guards and monsters keep their sounds |
 | **Visiting hours** | off | guards leave outsiders alone, unless they get violent |
 | **Welcome message** | none | your own text (up to 50 characters) that visitors get in chat when they walk in |
 | **Receptionist** | their own name | your own name (up to 32 characters) and one of seven looks: The Classic, The Patrick, Almost Retired, The Jobstudent, The Night Shift, Back from Tenerife or Christmas Party. Both stay when you move the desk |
