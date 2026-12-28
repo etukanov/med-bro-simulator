@@ -179,7 +179,7 @@ public final class Rooms {
                 case RADIOLOGY -> List.of(new Need("iron block", 3, s -> s.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK)),
                         new Need("redstone lamp", 1, s -> s.is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP)));
                 case LECTURE_HALL -> List.of(new Need("stairs (seats)", 8, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
-                        new Need("lectern", 1, s -> s.is(net.minecraft.world.level.block.Blocks.LECTERN)));
+                        new Need("Blackboard", 1, s -> s.is(nl.hospimc.registry.ModBlocks.BLACKBOARD)));
                 case HELIPAD -> List.of(new Need("smooth stone slab", 8, s -> s.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)));
                 case PATHOLOGY -> List.of(new Need("bone block (specimen collection)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BONE_BLOCK)),
                         new Need("soul lantern (it's a morgue)", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN)));
