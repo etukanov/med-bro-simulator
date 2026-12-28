@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import nl.hospimc.career.SubSpecialty;
 import nl.hospimc.item.ClassKit;
+import nl.hospimc.world.BossMoves;
 import nl.hospimc.world.Exams;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The Lecture Hall's damage course and sub-specialties that change damage (before armor), or the length of bad effects. Also keeps everyone but the student away from an examiner. */
+/** The Lecture Hall's damage course and sub-specialties that change damage, a boss's weak moment (all before armor), or the length of bad effects. Also keeps everyone but the student away from an examiner. */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
@@ -30,7 +31,7 @@ public abstract class LivingEntityMixin {
 
     @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
     private float hospimc$subSpecialtyDamage(float amount, ServerLevel level, DamageSource source) {
-        return SubSpecialty.scaleDamage((LivingEntity) (Object) this, source, amount * ClassKit.courseFactor(level, source));
+        return SubSpecialty.scaleDamage((LivingEntity) (Object) this, source, amount * ClassKit.courseFactor(level, source) * BossMoves.weakness((LivingEntity) (Object) this));
     }
 
     @ModifyVariable(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), argsOnly = true)
