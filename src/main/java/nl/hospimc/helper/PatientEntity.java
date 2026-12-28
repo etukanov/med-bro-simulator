@@ -41,6 +41,8 @@ import java.util.UUID;
  */
 public class PatientEntity extends PathfinderMob {
     private static final EntityDataAccessor<String> LOOK = SynchedEntityData.defineId(PatientEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Integer> PATIENCE = SynchedEntityData.defineId(PatientEntity.class, EntityDataSerializers.INT);
+    private static final int NO_PATIENCE = -1;
     /** Ticks without getting any further before they take the lift, the longest walk, and how long they walk away before they're gone. */
     private static final int LIFT_AFTER = 600, LONGEST_WALK = 3000, LEAVE_TICKS = 600;
     private static final int MAX_PATH = 128;
@@ -85,6 +87,7 @@ public class PatientEntity extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
         b.define(LOOK, "patient_senior");
+        b.define(PATIENCE, NO_PATIENCE);
     }
 
     @Override
@@ -100,11 +103,18 @@ public class PatientEntity extends PathfinderMob {
         this.hospital = hospital;
         this.visit = visit;
         entityData.set(LOOK, look);
+        showPatience(NO_PATIENCE);
         setCustomName(Component.literal("🤒 " + name).withStyle(ChatFormatting.YELLOW));
         setCustomNameVisible(true);
     }
 
     public String look() { return entityData.get(LOOK); }
+
+    /** Shows this many hearts under their name. */
+    public void showPatience(int left) { entityData.set(PATIENCE, left); }
+
+    /** The hearts to show, or below 0 for none: on the Ward, or on their way home. */
+    public int patience() { return entityData.get(PATIENCE); }
 
     public UUID hospital() { return hospital; }
 
@@ -135,6 +145,7 @@ public class PatientEntity extends PathfinderMob {
     public void leave(BlockPos exit) {
         if (isLeaving()) return;
         setCustomNameVisible(false);
+        showPatience(NO_PATIENCE);
         leaving = LEAVE_TICKS;
         if (exit != null) walkTo(exit);
         else leaving = 0;
