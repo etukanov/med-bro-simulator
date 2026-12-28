@@ -44,7 +44,7 @@ import java.util.function.Supplier;
  *   <li>Psychiater (PAAZ), at the couch: paid sessions, see {@link Paaz}.</li>
  *   <li>Apotheker (Pharmacy), at the medicine cabinet: opens the shop, heals members within {@link #HEAL_RANGE} blocks.</li>
  * </ul>
- * They don't move, can't be hurt, and leave when their department stops working or their block is broken.
+ * They don't move (they do turn, see {@link StaffGaze}), can't be hurt, and leave when their department stops working or their block is broken.
  * A hospital has at most one of each (so at most six), however many room blocks or boards it places.
  * They are free with the department. What they wear and hold: {@link StaffLook}.
  * They move in when their department reaches level II (and its room block works).
@@ -121,6 +121,7 @@ public final class Doctors {
     private Doctors() {}
 
     public static void init() {
+        StaffGaze.init();
         UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             Role role = Role.of(entity);
             if (role == null) return InteractionResult.PASS;
@@ -197,12 +198,6 @@ public final class Doctors {
         doc.setPersistenceRequired();
         doc.setCustomName(Component.literal(role.displayName).withStyle(role.color));
         StaffLook.apply(doc);
-        if (level.getBlockState(pos).getBlock() instanceof nl.hospimc.block.SpoedbordBlock) {   // looks into the room, like the board
-            float yaw = level.getBlockState(pos).getValue(nl.hospimc.block.SpoedbordBlock.FACING).toYRot();
-            doc.setYRot(yaw);
-            doc.setYBodyRot(yaw);
-            doc.setYHeadRot(yaw);
-        }
         level.playSound(null, spot, SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1f, 1f);
         UUID owner = Claims.ownerAt(level, pos);
         Component msg = Component.literal("🩺 A " + role.displayName + " reports for duty at the " + (role == Role.SPOEDARTS ? "Spoedbord: specialised calls unlocked!" : role.room.displayName + "!")).withStyle(ChatFormatting.GREEN);
