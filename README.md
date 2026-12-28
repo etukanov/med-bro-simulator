@@ -1122,7 +1122,7 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
 | Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 Spoedbord | when a member has wachtdienst: +50% XP per kill (15) (Spoedarts at level II) |
 | Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 TL Lamps, lanterns or sea lanterns | regeneration II instead of I in your base |
-| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 Archiefkast, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items with euros (see Shops) |
+| Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 Archiefkast, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items, iron, gold and diamonds with euros (see Shops) |
 | Radiology Dept. | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
 | Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 Blackboard | +10% study XP; enchanting from level II |
 | Helipad | Emergency Department | Ziekenhuisnetwerk | 8 Adrenaline, 8 Sterile Steel, 2 Circuit Boards, 6 Patient Files | Helipad Beacon | 8 smooth stone slabs | once per in-game day, when the first member clocks in, a Supply Crate lands in the desk storage |
@@ -1240,7 +1240,7 @@ Right-click the room block and click an offer. Purchases are paid from your euro
 | 2 Statines | €12 |
 | 1 Lavement | €15 |
 
-**Facturation department (Billing Counter)**, middle row: **Terugbetaling** (trade-in). Click hands in
+**Facturation department (Billing Counter)**, second row: **Terugbetaling** (trade-in). Click hands in
 one batch, shift-click hands in everything you carry. The ereloonsupplement is added on top. Klevertjes have no limit
 (and your receptionist takes them too, without this room); ores,
 emeralds, rotten flesh, old weapons, trinkets and medication together pay at most **€100 per player per in-game day** (before the supplement), so farms and
@@ -1268,7 +1268,7 @@ weapon pays less, down to half. Epic and Legendary weapons and trinkets can't be
 pays less than its materials cost, so crafting to sell makes no profit. Medication pays about a quarter of its Pharmacy
 price, so buying to sell only makes the pharmacist happy.
 
-**Facturation department**, bottom row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
+**Facturation department**, third row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
 Prices follow the trade-in rate (1 gold = €10, 1 diamond = €30), so with the limit a hospital can buy at most a
 few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers are never sold.
 
@@ -1282,6 +1282,17 @@ few hundred XP per hour: a boost, not a replacement for looting. RIZIV Numbers a
 | 2 Medical Textbooks | €30 | 30 |
 | 1 Patient File | €60 | 25 |
 | 1 Training Position | €240 + 4 Patient Files | key item |
+
+**Facturation department**, bottom row: **metals**, for when you don't feel like mining. Click buys one, shift-click buys
+as many as your wallet and today's limit allow. The limit is per player per in-game day, at every room level, and these don't
+use up the hospital's purchases. They cost at least twice what a trade-in pays, so buying to sell back loses money, even with
+the ereloonsupplement.
+
+| Metal | Price each | Per player per day |
+|---|---|---|
+| Iron Ingot | €6 | 16 |
+| Gold Ingot | €20 | 8 |
+| Diamond | €100 | 2 |
 
 **IV drip:** a two-block-tall drip stand (it needs a free block above it; break either half to pick it up). Everyone within 3 blocks of it gets Regeneration I, friend
 or foe. Recipe: Iron – Glass Bottle – Iron / Iron Bars in the middle / Iron – Pill Strip – Iron.

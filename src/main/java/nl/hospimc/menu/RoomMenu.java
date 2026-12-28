@@ -30,7 +30,7 @@ import java.util.UUID;
 /**
  * Room block menu: status and requirements, and (Lab) brew vaccines.
  * Shop rooms get extra rows: the Pharmacy two "Kopen" rows (consumables and medication), the Facturation department a "Terugbetaling" (trade-in)
- * row (its last button sells an old weapon, a trinket or medication, which you choose by clicking it in your inventory) and a "Kopen" row. Everything is paid from your euro wallet.
+ * row (its last button sells an old weapon, a trinket or medication, which you choose by clicking it in your inventory) a "Kopen" row and a row of metals (iron, gold, diamonds). Everything is paid from your euro wallet.
  * The Lecture Hall has a row to pick your gear (or click it in your inventory) and a row of Bijscholing courses for it.
  */
 public class RoomMenu extends ButtonMenu {
@@ -51,11 +51,12 @@ public class RoomMenu extends ButtonMenu {
     }
 
     private static int rows(Room room) {
-        return room == Room.FACTURATIE || room == Room.PHARMACY || room == Room.LECTURE_HALL ? 3 : 1;
+        return room == Room.FACTURATIE ? 4 : room == Room.PHARMACY || room == Room.LECTURE_HALL ? 3 : 1;
     }
 
     private static MenuType<?> menuType(Room room) {
         return switch (rows(room)) {
+            case 4 -> MenuType.GENERIC_9x4;
             case 3 -> MenuType.GENERIC_9x3;
             case 2 -> MenuType.GENERIC_9x2;
             default -> MenuType.GENERIC_9x1;
@@ -64,8 +65,10 @@ public class RoomMenu extends ButtonMenu {
 
     /** Facturation: the button that sells the chosen weapon, trinket or medication, right after the trade-ins. */
     private static final int SELL = 17;
-    /** Slot of the first trade-in (Facturation row 2) and of the first offer (last row), after the row's label. */
+    /** Slot of the first trade-in (Facturation row 2) and of the first offer, after the row's label. */
     private static final int TRADE_IN_START = 10;
+    /** Facturation: slot of the first metal (last row), after the row's label. */
+    private static final int METAL_START = 28;
     private int offerStart() { return room == Room.FACTURATIE ? 19 : 10; }   // Pharmacy: offers fill rows 2 and 3
 
     private Container deskStorage() {
@@ -116,6 +119,12 @@ public class RoomMenu extends ButtonMenu {
             List<nl.hospimc.world.Shop.TradeIn> trades = nl.hospimc.world.Shop.TRADE_INS;
             for (int i = 0; i < trades.size(); i++) icons.setItem(TRADE_IN_START + i, tradeInIcon(trades.get(i)));
             icons.setItem(SELL, sellIcon());
+            icons.setItem(METAL_START - 1, icon(Items.IRON_PICKAXE, Component.literal("⛏ Metals →").withStyle(ChatFormatting.AQUA), List.of(
+                    line("For doctors who don't do night shifts underground.", ChatFormatting.DARK_GRAY),
+                    line("Paid from your euro wallet, with a daily limit for each player.", ChatFormatting.GRAY),
+                    line("Doesn't use up your hospital's purchases.", ChatFormatting.GRAY)), false));
+            List<nl.hospimc.world.Shop.Metal> metals = nl.hospimc.world.Shop.METALS;
+            for (int i = 0; i < metals.size(); i++) icons.setItem(METAL_START + i, metalIcon(metals.get(i)));
         }
         if (room == Room.LECTURE_HALL) lectureIcons();
         if (room == Room.LAB) {
@@ -336,6 +345,19 @@ public class RoomMenu extends ButtonMenu {
         return st;
     }
 
+    private net.minecraft.world.item.ItemStack metalIcon(nl.hospimc.world.Shop.Metal m) {
+        String why = nl.hospimc.world.Shop.metalBlocker(viewer, owner, m);
+        int all = nl.hospimc.world.Shop.metalCount(viewer, m);
+        List<Component> lore = new ArrayList<>();
+        lore.add(line("Price: " + nl.hospimc.career.Wallet.format(m.euros()) + " each", ChatFormatting.GOLD));
+        lore.add(line("Wallet: " + nl.hospimc.career.Wallet.format(nl.hospimc.career.Wallet.balance(viewer)), ChatFormatting.GRAY));
+        lore.add(line("Left for you today: " + nl.hospimc.world.Shop.metalLeft(viewer, m) + "/" + m.perDay(), ChatFormatting.GRAY));
+        lore.add(Component.empty());
+        lore.add(why != null ? line("✖ " + why, ChatFormatting.RED)
+                : line("▶ Click: buy 1" + (all > 1 ? "   ⇧ Shift-click: buy " + all + " for " + nl.hospimc.career.Wallet.format(all * m.euros()) : ""), ChatFormatting.YELLOW));
+        return icon(m.item(), Component.literal("🛒 " + m.name()).withStyle(why == null ? ChatFormatting.GREEN : ChatFormatting.GRAY), lore, false);
+    }
+
     @Override
     protected void onButton(int column, ServerPlayer player) {
         if (room == Room.PAAZ) { paazButton(column, player); return; }
@@ -359,6 +381,12 @@ public class RoomMenu extends ButtonMenu {
             net.minecraft.world.item.ItemStack chosen = chosen();
             if (chosen.isEmpty()) player.sendOverlayMessage(Component.literal("First click what you want to sell in your inventory.").withStyle(ChatFormatting.YELLOW));
             else nl.hospimc.world.Shop.sell(player, owner, chosen, shiftClick);
+            refreshIcons();
+            return;
+        }
+        int m = column - METAL_START;
+        if (room == Room.FACTURATIE && m >= 0 && m < nl.hospimc.world.Shop.METALS.size()) {
+            nl.hospimc.world.Shop.buyMetal(player, owner, nl.hospimc.world.Shop.METALS.get(m), shiftClick);
             refreshIcons();
             return;
         }
