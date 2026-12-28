@@ -126,7 +126,7 @@ public final class Career {
 
     /**
      * One line per perk that a rank adds, for the study desk and /medbro. Ranks give no buffs (Eldar: the
-     * sub-specialties already do that); the endgame ranks unlock a Fellowship (second sub-specialty) and hospital tiers.
+     * sub-specialties already do that); the endgame ranks unlock a Fellowship (second sub-specialty), a Leerstoel (third, Professor) and hospital tiers.
      */
     public static List<String> perksOf(Rank r) {
         return switch (r) {
@@ -144,7 +144,7 @@ public final class Career {
     }
 
     private static List<String> professorPerks(String joke) {
-        return List.of("Your hospital can become a UZ", "A free Lecture Podium and the \"Prof.\" title", joke);
+        return List.of("Leerstoel: a third sub-specialty", "Your hospital can become a UZ", "A free Lecture Podium and the \"Prof.\" title", joke);
     }
 
     /** Why the player can't be promoted to target right now, or null if they can. */
