@@ -139,7 +139,7 @@ public final class Rooms {
         public net.minecraft.world.level.block.Block block() {
             return switch (this) {
                 case PHARMACY -> nl.hospimc.registry.ModBlocks.MEDICINE_CABINET;
-                case WAITING_ROOM -> nl.hospimc.registry.ModBlocks.RECEPTION_BENCH;
+                case WAITING_ROOM -> nl.hospimc.registry.ModBlocks.TICKET_MACHINE;
                 case CAFETERIA -> nl.hospimc.registry.ModBlocks.COFFEE_MACHINE;
                 case LAB -> nl.hospimc.registry.ModBlocks.LAB_BENCH;
                 case ICU -> nl.hospimc.registry.ModBlocks.ICU_MONITOR;
@@ -158,10 +158,10 @@ public final class Rooms {
         public List<Need> needs() {
             return switch (this) {
                 case PHARMACY -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)));
-                case WAITING_ROOM -> List.of(new Need("stairs (seats)", 4, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
+                case WAITING_ROOM -> List.of(new Need("stairs or Waiting Room Bench (seats)", 4, SEAT),
                         new Need("flower pot", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock));
                 case CAFETERIA -> List.of(new Need("smoker", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SMOKER)),
-                        new Need("stairs (seats)", 2, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)));
+                        new Need("stairs or Waiting Room Bench (seats)", 2, SEAT));
                 case LAB -> List.of(new Need("brewing stand", 1, s -> s.is(net.minecraft.world.level.block.Blocks.BREWING_STAND)),
                         new Need("cauldron", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.AbstractCauldronBlock));
                 case ICU -> List.of(new Need("bed", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.BedBlock
@@ -178,17 +178,21 @@ public final class Rooms {
                         new Need("cartography table", 1, s -> s.is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE)));
                 case RADIOLOGY -> List.of(new Need("iron block", 3, s -> s.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK)),
                         new Need("redstone lamp", 1, s -> s.is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP)));
-                case LECTURE_HALL -> List.of(new Need("stairs (seats)", 8, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
-                        new Need("lectern", 1, s -> s.is(net.minecraft.world.level.block.Blocks.LECTERN)));
+                case LECTURE_HALL -> List.of(new Need("stairs or Waiting Room Bench (seats)", 8, SEAT),
+                        new Need("Blackboard", 1, s -> s.is(nl.hospimc.registry.ModBlocks.BLACKBOARD)));
                 case HELIPAD -> List.of(new Need("smooth stone slab", 8, s -> s.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE_SLAB)));
                 case PATHOLOGY -> List.of(new Need("bone block (specimen collection)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BONE_BLOCK)),
                         new Need("soul lantern (it's a morgue)", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN)));
                 case PAAZ -> List.of(new Need("bookshelf (all Freud)", 2, s -> s.is(net.minecraft.world.level.block.Blocks.BOOKSHELF)),
-                        new Need("stairs (the Psychiater's chair)", 1, s -> s.is(net.minecraft.tags.BlockTags.STAIRS)),
+                        new Need("stairs or Waiting Room Bench (the Psychiater's chair)", 1, SEAT),
                         new Need("flower pot", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock));
             };
         }
     }
+
+    /** Something to sit on: stairs or the blue bench. */
+    private static final java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> SEAT =
+            s -> s.is(net.minecraft.tags.BlockTags.STAIRS) || s.is(nl.hospimc.registry.ModBlocks.RECEPTION_BENCH);
 
     /** A requirement near a room block. */
     public record Need(String label, int count, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> test) {}
@@ -473,8 +477,24 @@ public final class Rooms {
                 + lost.displayName + " of " + owner.getPlainTextName() + "!").withStyle(ChatFormatting.RED), false);
     }
 
+    /** In old worlds the bench was the Waiting Room's room block: put a ticket machine in its place, and the bench in the desk storage. */
+    private static void replaceBenches() {
+        for (var e : server.overworld().getAttachedOrElse(KEEPERS, Map.of()).entrySet()) {
+            GlobalPos at = e.getValue().get(Room.WAITING_ROOM.id());
+            ServerLevel l = at == null ? null : server.getLevel(at.dimension());
+            if (l == null || !l.isLoaded(at.pos()) || l.getBlockState(at.pos()).is(Room.WAITING_ROOM.block())) continue;
+            net.minecraft.world.level.block.state.BlockState old = l.getBlockState(at.pos());
+            if (old.is(nl.hospimc.registry.ModBlocks.RECEPTION_BENCH) && e.getKey().equals(Claims.ownerAt(l, at.pos()))) {
+                var facing = nl.hospimc.block.FurnitureBlock.FACING;
+                l.setBlockAndUpdate(at.pos(), Room.WAITING_ROOM.block().defaultBlockState().setValue(facing, old.getValue(facing)));
+                deliver(e.getKey(), new ItemStack(old.getBlock()));
+            } else blockStopped(l, at.pos(), e.getKey(), Room.WAITING_ROOM, "");
+        }
+    }
+
     /** Every 5 minutes the pharmacy and cafeteria fill the desk storage. */
     public static void tick(MinecraftServer s) {
+        if (s.getTickCount() % 20 == 0) replaceBenches();
         if (s.getTickCount() % (20 * 60 * 5) != 0) return;
         for (Map.Entry<UUID, List<String>> e : all().entrySet()) {
             UUID owner = e.getKey();
