@@ -210,6 +210,8 @@ public final class PvpRules {
             if (level.isClientSide()) return InteractionResult.PASS;
             // Anyone may click a desk (it tells you whose base it is).
             if (level.getBlockState(hit.getBlockPos()).is(nl.hospimc.registry.ModBlocks.RECEPTION_DESK)) return InteractionResult.PASS;
+            // And a visitor may take a number (not sneaking: that would use the item in their hand).
+            if (level.getBlockState(hit.getBlockPos()).is(nl.hospimc.registry.ModBlocks.TICKET_MACHINE) && !player.isSecondaryUseActive()) return InteractionResult.PASS;
             // Hospital doors have their own rule and message: staff only, also when base protection is off.
             if (level.getBlockState(hit.getBlockPos()).getBlock() instanceof nl.hospimc.block.HospitalDoorBlock
                     && !nl.hospimc.block.HospitalDoorBlock.mayOpen(player, level, hit.getBlockPos())) {

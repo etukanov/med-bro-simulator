@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "W  ",
+    "WWW",
+    "I I"
+  ],
+  "result": {
+    "id": "hospimc:waiting_bench",
+    "count": 4
+  }
+}
