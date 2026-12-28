@@ -38,7 +38,7 @@ STEPS = [
 ("OWN", "Open your hospital", [
     ("5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
     ("5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
-    ("5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing. (The bench: twice. First you sit.)\n[[ROOMS|All rooms]]"),
+    ("5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[ROOMS|All rooms]]"),
 ]),
 ("CALL", "Your first call", [
     ("6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."),
@@ -123,7 +123,7 @@ LOOKUP = [
     ("Furniture", "**Kleedkast**: Chest, 2 Medical Fabric above and below, 6 Iron. Swaps your outfit.\n\n**Hospital Bed**: 3 Wool, 3 Iron, 2 Nuggets\n\n**TL Lamp** x4: 3 Iron, Redstone Torch, 2 Glass Panes"),
     ("Old and tired", "**Armchair**: 4 Red Wool, 2 Sticks\n**Rollator**: 2 Iron, 4 Nuggets, Leather\n**Wheelchair**: 3 Iron, 2 Nuggets, Blue Wool\n**Bingo Drum**: 5 Iron Bars, Paper, 2 Sticks\n**Vending Machine**: 5 Iron, 3 Glass Panes, Redstone"),
     ("Student life", "**Doorbells**: 8 Stone Buttons around a Copper Ingot. The whole hospital hears them.\n**Bak Bier**: 3 Bottles, 5 Planks, Red Dye\n**Pizza Boxes**: 6 Paper, 2 Wheat, Beetroot"),
-    ("Waiting hall", "**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron. Click for the next number.\n\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
+    ("Waiting hall", "**Waiting Room Bench** x4: 4 Wool, 2 Iron. Is a seat for rooms.\n**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not mid-call."),
 ]),
 ("ROOMS", "Rooms", [

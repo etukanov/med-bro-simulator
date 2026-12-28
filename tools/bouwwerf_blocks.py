@@ -181,6 +181,7 @@ if __name__ == '__main__':
     shaped('iron_lung', ['III', 'GBP', 'III'], {'I': I, 'G': G, 'B': 'hospimc:hospital_bed', 'P': 'minecraft:piston'})
     shaped('ticket_machine', ['DPD', ' I ', ' I '], {'D': 'minecraft:red_dye', 'P': P, 'I': I})
     shaped('number_display', ['NGN', 'RRR', 'NIN'], {'N': N, 'G': G, 'R': R, 'I': I})
+    shaped('waiting_bench', ['W  ', 'WWW', 'I I'], {'W': '#minecraft:wool', 'I': I}, 4)
     count = lambda a, b: {'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}
     dump('loot_table/chests/jessa_bouwwerf.json', {'type': 'minecraft:chest', 'pools': [{'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 6}, 'entries': [
         {'type': 'minecraft:item', 'name': f'minecraft:{n}', 'weight': w, 'modifier': count(a, b)} for n, w, a, b in
