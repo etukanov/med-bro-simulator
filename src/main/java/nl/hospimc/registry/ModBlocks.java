@@ -90,6 +90,14 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3f).sound(BlockSoundSets.GLASS).lightLevel(s -> s.getValue(nl.hospimc.block.TlLampBlock.LIT) ? 15 : 0).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
+    /** Trash bin: whatever is inside is gone at the next sunrise. */
+    public static final Block RMA_VAT = register("rma_vat", nl.hospimc.block.RmaVatBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1f, 6f).sound(BlockSoundSets.METAL).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.RmaVatBlock.Entity> RMA_VAT_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("rma_vat"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.RmaVatBlock.Entity::new, java.util.Set.of(RMA_VAT)));
+
     /** The building permit: a UZ places it to add an annex to its grounds. */
     public static final Block BOUWVERGUNNING = register("bouwvergunning", p -> new nl.hospimc.block.BouwvergunningBlock(p,
                     Shapes.or(box(2, 0, 7.5, 4, 16, 9.5), box(12, 0, 7.5, 14, 16, 9.5), box(1, 5, 6.5, 15, 16, 7.5))),
