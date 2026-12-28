@@ -33,10 +33,33 @@ BOARDS = [['', '.w..w.www.www.', '.w..w..w..w...', '.wwww..w..ww..', '.w..w..w..
           ['', '....www.......', '...w...w......', '...w...w......', '....www.......', '.....w........', '...wwwww......', '.....w........', '....w.w...r.r.', '...w...w...r..', '..........r.r.'],                 # the patient
           ['', '.w............', '.w.......r....', '.w......r.....', '.w.....r......', '.w..rrr.......', '.w.r..........', '.wr...........', '.wwwwwwwwwwww.', '', '...yyy.yyy....'],                            # workload against time
           ['', '..wwwwww......', '..w....w......', '..w...www.....', '..w...www.....', '..w....w......', '..w...www.....', '..w....w......', '..w...w.w.....', '.wwww.........', '....y.y..y.y..']]            # hangman, last week's lecture
-def board(p, n):
-    p.box(0, 1, 15, 16, 16, 16, WALNUT); p.box(1, 2, 14.8, 15, 15, 15, ((38, 62, 52), 'smooth'), front=BOARDS[n - 1])
-    p.box(2, 1, 13.5, 14, 1.8, 15, WALNUT); p.box(4, 1.8, 14, 6, 2.4, 14.6, WHITE); p.box(9, 1.8, 13.8, 12, 2.8, 14.8, RED)
-for _n in range(1, 5): bb.PIECES[f'blackboard_{_n}'] = piece(WALNUT)(type('F', (), {'__name__': f'blackboard_{_n}', '__call__': lambda s, p, n=_n: board(p, n)})())
+BOARDS.append([''] * 11)                                                                               # somebody dared to wipe it
+SLATE, FRAME = ((38, 62, 52), 'slate'), (WALNUT[0], 'beam')
+
+def drawing(p, n): p.box(1, 2, 14.8, 15, 15, 15, SLATE, front=BOARDS[n - 1], skip=['back'])
+
+def frame(p, left, right, up, down):
+    """Everything around the drawing. A side that joins another blackboard has slate up to the edge instead of wood."""
+    x0, x1, y0, y1 = 0 if left else 1, 16 if right else 15, 0 if down else 2, 16 if up else 15
+    p.box(0, 0 if down else 1, 15, 16, 16, 16, FRAME)
+    if left: p.box(0, y0, 14.8, 1, y1, 15, SLATE, skip=['back'])
+    if right: p.box(15, y0, 14.8, 16, y1, 15, SLATE, skip=['back'])
+    if up: p.box(1, 15, 14.8, 15, 16, 15, SLATE, skip=['back'])
+    if down: p.box(1, 0, 14.8, 15, 2, 15, SLATE, skip=['back'])
+    else:                                                                                              # one ledge along the bottom, chalk on the left, sponge on the right
+        p.box(0 if left else 2, 1, 13.5, 16 if right else 14, 1.8, 15, FRAME)
+        if not left: p.box(4, 1.8, 14, 6, 2.4, 14.6, WHITE)
+        if not right: p.box(9, 1.8, 13.8, 12, 2.8, 14.8, RED)
+
+def new(name, draw, *args):
+    bb.PIECES[name] = p = Piece(name, WALNUT)
+    draw(p, *args)
+JOINS = [tuple(c == '1' for c in f'{i:04b}') for i in range(16)]                                       # left, right, up, down
+def frame_name(j): return 'blackboard_frame' + ''.join('_' + n for n, on in zip(('left', 'right', 'up', 'down'), j) if on)
+for _j in JOINS: new(frame_name(_j), frame, *_j)
+for _n in range(1, 6): new(f'blackboard_drawing_{_n}', drawing, _n)
+def whole(p): frame(p, False, False, False, False); drawing(p, 1)
+new('blackboard', whole)                                                                               # the item
 
 @mine(PAPER)
 def syllabus(p):
@@ -202,14 +225,16 @@ if __name__ == '__main__':
     lit = {'buffet': 'buffet_closed', 'ship_horn': 'ship_horn_pulled', 'loket': 'loket_open', 'pay_machine': 'pay_machine_paid', 'license_plate': 'license_plate_honking',
            'info_desk': 'info_desk_card', 'projector': 'projector_on', 'answer_box': 'answer_box_pressed', 'hand_in_tray': 'hand_in_tray_full'}
     names = ['hand_gel', *(f'bristol_chart_{n}' for n in range(1, 8)), 'cabin_door', 'quarantine_tape', 'slagboom', *lit, *lit.values(), 'soup_wave', 'refused_stamp', 'barrier_arm',
-             *(f'blackboard_{n}' for n in range(1, 5)), 'syllabus', 'entry_gate', 'minus_point']
+             'blackboard', *map(frame_name, JOINS), *(f'blackboard_drawing_{n}' for n in range(1, 6)), 'syllabus', 'entry_gate', 'minus_point']
     for n in names: PIECES[n].save()
     states('hand_gel'); boxes('hand_gel')
     states('bristol_chart', lambda type: f'bristol_chart_{type}', type=tuple('1234567'))
     write('items/bristol_chart.json', {'model': {'type': 'minecraft:model', 'model': 'hospimc:block/bristol_chart_4'}})
     states('syllabus'); boxes('syllabus')
-    states('blackboard', lambda type: f'blackboard_{type}', type=tuple('1234'))
-    write('items/blackboard.json', {'model': {'type': 'minecraft:model', 'model': 'hospimc:block/blackboard_1'}})
+    boxes('blackboard')
+    write('blockstates/blackboard.json', {'multipart': [
+        *({'when': {'facing': f, **{k: str(on).lower() for k, on in zip(('left', 'right', 'up', 'down'), j)}}, 'apply': turned('hospimc:block/' + frame_name(j), r)} for f, r in TURNS for j in JOINS),
+        *({'when': {'facing': f, 'type': str(n)}, 'apply': turned(f'hospimc:block/blackboard_drawing_{n}', r)} for f, r in TURNS for n in range(1, 6))]})
     for n in ('cabin_door', 'quarantine_tape', 'slagboom', 'entry_gate'): states(n, open=('false', 'true'))
     for n, on in lit.items(): states(n, lambda lit, on=on: on if lit == 'true' else None, lit=('false', 'true'))
     for n in ('soup_wave', 'refused_stamp', 'barrier_arm', 'minus_point'): boxes(n)
@@ -230,6 +255,6 @@ if __name__ == '__main__':
 
     if '--preview' in sys.argv:
         s = 200
-        sheet = Image.new('RGBA', (s * 7, s * 7), (92, 100, 112, 255))
+        sheet = Image.new('RGBA', (s * 7, s * -(-len(names) // 7)), (92, 100, 112, 255))
         for i, n in enumerate(names): sheet.alpha_composite(draw('block/' + n, s, (25, 205), .45), (i % 7 * s, i // 7 * s))
         sheet.convert('RGB').save(sys.argv[sys.argv.index('--preview') + 1])

@@ -212,7 +212,7 @@ for k, v in SIDE.items():      # seats: named after the side their back is on
     STATES |= {f'info_desk_{k}': f'hospimc:info_desk[facing={v}]', f'projector_{k}': f'hospimc:projector[facing={v}]', f'answer_box_{k}': f'hospimc:answer_box[facing={v}]', f'hand_in_{k}': f'hospimc:hand_in_tray[facing={v}]',
                f'syllabus_{k}': f'hospimc:syllabus[facing={v}]', f'gate_{k}': f'hospimc:entry_gate[facing={v},open=true]', f'steps_{k}': f'stone_brick_stairs[facing={v}]', f'chair_{k}': f'dark_oak_stairs[facing={v}]',
                f'seat_{k}': f'birch_stairs[facing={v}]', f'seat_{k}_red': f'crimson_stairs[facing={v}]'}
-    STATES |= {f'blackboard_{n}_{k}': f'hospimc:blackboard[facing={v},type={n}]' for n in range(1, 5)}
+    STATES |= {f'blackboard_{n}_{k}': f'hospimc:blackboard[facing={v},type={n}]' for n in range(1, 6)}
 SOFT = {'paper', 'fern', 'azure_bluet', 'cornflower', 'tl_lamp_on', 'tl_lamp_x_on', 'tl_lamp_x_off', 'lantern_hanging', 'iron_chain'} | {k for k in STATES if k.startswith(('gate_', 'blackboard_'))}
 JOINS = {'iron_bars', 'gray_pane', 'glass_pane'}
 THIN = JOINS | SOFT | {k for k, v in STATES.items() if v.startswith('hospimc:') and 'linoleum' not in v or '_stairs' in v or '_slab' in v} | {'lantern', 'lectern[facing=south]', 'potted_dead_bush', 'potted_azalea_bush', 'potted_red_mushroom', 'polished_blackstone_wall', 'leaves', 'cake', 'brewing_stand', 'composter', 'cauldron'}
