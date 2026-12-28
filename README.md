@@ -199,7 +199,7 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Scalpel | Chirurg | Epic | 14 | 1.6 | 22.4 | stacking Bleeding (up to II); precision cut +5 | throw it: 10 damage + bleeding, it comes back (4s) |
 | Bone Saw | Chirurg | Epic | 20 | 0.9 | 18 | stacking Bleeding (up to II); precision cut +8; disables shields 5s | — |
 | Diathermy Pen | Chirurg | Epic | 14.5 | 1.6 | 23.2 | sets the target on fire 3s; precision cut +5 | cauterise yourself: stops bleeding and infection, +2 ♥ (15s) |
-| Amputation Saw | Chirurg | Legendary | 22 | 1.0 | 22 | stacking Bleeding (up to III); precision cut +10; disables shields 5s | — |
+| Amputation Saw | Chirurg | Legendary | 22 | 1.0 | 22 | stacking Bleeding (up to III); precision cut +10; disables shields 5s | spin: 5 damage + Bleeding II (4s) to every enemy within 4 blocks (10s) |
 | Glucometer | Internist | Rare | 11 | 1.6 | 17.6 | life-steal 1 HP | hypo! +4 ♥ and a bit of food (20s) |
 | Defibrillator | Internist | Epic | 14 | 1.6 | 22.4 | life-steal 2 HP | shock: 8 damage + knockback within 5 blocks, teammates +6 ♥ (15s) |
 | Gastroscope | Internist | Epic | 16 | 1.4 | 22.4 | life-steal 2 HP | scope: pull the enemy you look at (10 blocks), 5 damage + heal 4 HP (10s) |
@@ -230,7 +230,7 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 | Ultimate | Who | Own items | Damage | Speed | DPS | Effect |
 |---|---|---|---|---|---|---|
 | Prescription Pen | Huisarts | Sterile Steel, Ink Sac | 13 | 1.6 | 20.8 | +4 damage from behind; **lifesteal** 1 HP per hit (2 from behind). Melee stance right-click: +4 ♥ and Speed I (15s). **Ranged stance**: throw it like a dart, 12 damage + 1 HP lifesteal (0.75s) |
-| Amputation Saw | Chirurg | Surgical Kit, Bone Block | 22 | 1.0 | 22 | **stacking** bleeding (up to III), **precision cut** +10, disables shields 5s |
+| Amputation Saw | Chirurg | Surgical Kit, Bone Block | 22 | 1.0 | 22 | **stacking** bleeding (up to III), **precision cut** +10, disables shields 5s. Right-click (10s): **spin**, 5 damage + Bleeding II for 4s to every enemy within 4 blocks |
 | MRI Magnet | Radioloog | Circuit Board, Lodestone | 15 | 1.0 | 15 | slowness on hit. Right-click (1.5s): **gradient pulse**, a beam that pierces every enemy in a line (21 damage, 40 blocks) and yanks them to you. Sneak + right-click: fluoroscopy |
 | Propofol Pump | Anesthesist | Circuit Board, Milk Bucket | 20 | 1.1 | 22 | every hit slows; **heavy hit**: Slowness IV + Weakness II + darkness 3s. Right-click (25s): **induction**, every enemy within 6 blocks gets Slowness III + Weakness II for 5s and mobs forget you |
 | Transfusion Bag (O-negative) | Internist | Blood Sample, Medical Fabric | 16 | 1.6 | 25.6 | **life-steal** 3 HP per hit. Right-click (20s): **transfusion**, 5 damage to every enemy within 6 blocks and 4 HP for you per enemy; you and teammates get Regeneration II + Strength I for 8s |
