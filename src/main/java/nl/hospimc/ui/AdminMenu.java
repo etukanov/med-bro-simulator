@@ -439,7 +439,7 @@ public final class AdminMenu {
             List<Component> tip = new ArrayList<>(List.of(info(s.explain), info("Normally: " + s.text(Config.defaultValue(s.key)))));
             if (s.isNumber()) tile(tiles, 4, s.icon, s.title, s.explain, "▶ " + text, YELLOW, false, "tab:" + DIAL + "cfg:" + s.key, with(tip, click("Click to change")));
             else {
-                boolean on = Boolean.TRUE.equals(v) || s.isChoice() && !text.equals("Off");
+                boolean on = s.isOn(v) || s.isChoice() && !text.equals("Off");
                 tile(tiles, 4, s.icon, s.title, s.explain, (on ? "● " : "○ ") + text, on ? GREEN : GRAY, on, "admin:flip:" + s.key, with(tip, click("Click to change to: " + s.text(s.next(v)))));
             }
         }
@@ -594,7 +594,7 @@ public final class AdminMenu {
 
         CRATES(Group.WORLD, "structureCrateMultiplier", "Crates", ModItems.SUPPLY_CRATE, "How often structures nobody has visited yet hold a crate. 1 = normal", 0, 10, 0.25, 1, "×"),
         SICK(Group.WORLD, "patientIntervalSeconds", "Sick villagers", ModItems.PILL_STRIP, "Seconds between chances that a villager falls ill. 0 = never", 0, 3600, 10, 60, " s"),
-        POTIONS(Group.WORLD, "disableVanillaPotions", "Only medication", Items.BREWING_STAND, "Medication replaces potions, and brewing stands stay closed"),
+        POTIONS(Group.WORLD, "disableVanillaPotions", "Potions", Items.BREWING_STAND, "Normal potions and brewing stands work. Off = medication replaces them"),
         CHRISTMAS(Group.WORLD, "kerstwacht", "Kerstwacht", ModItems.KERSTMUTS, "The Christmas event. By the calendar = 24 December to 6 January"),
         DROP_COUNT(Group.WORLD, "supplyDropCount", "Supply drop", ModItems.RARE_SUPPLY_CRATE, "Crates in one supply drop", 1, 20, 1, 5, " crates"),
         DROP_MIN(Group.WORLD, "supplyDropMinRadius", "Drop: nearest", Items.COMPASS, "How close to the world spawn crates can land", 0, 10_000, 50, 500, " blocks"),
@@ -649,10 +649,16 @@ public final class AdminMenu {
 
         boolean isNumber() { return max > 0; }
 
+        /** The setting says what is forbidden, the menu what is allowed: On here is false in the file. */
+        private boolean inverted() { return this == POTIONS; }
+
+        /** Whether a switch shows as on in the menu. */
+        boolean isOn(Object v) { return v instanceof Boolean b && b != inverted(); }
+
         boolean isChoice() { return Config.value(key) instanceof String; }
 
         String text(Object v) {
-            if (v instanceof Boolean b) return b ? "On" : "Off";
+            if (v instanceof Boolean) return isOn(v) ? "On" : "Off";
             if (v instanceof Number n) return plain(n.doubleValue()) + unit;
             return switch (word(v)) { case "on" -> "Always on"; case "off" -> "Off"; default -> "By the calendar"; };
         }
