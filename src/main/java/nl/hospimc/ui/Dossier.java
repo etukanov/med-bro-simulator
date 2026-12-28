@@ -1327,6 +1327,8 @@ public final class Dossier {
                 "Send them away: a warning, 10 seconds, then the flashlight.", "Leave them alone: only monsters, and outsiders who get violent.");
         if (nl.hospimc.Config.get().spreekuurEnabled) switchTile(tiles, owner, why, HospitalSettings.Switch.NO_SPREEKUUR, ModItems.STETHOSCOPE, "Can colleagues open the doors for patients?", "● Never", "○ When they like",
                 "When they like: patients only come after somebody opens the doors.", "Never: no Spreekuur here, and no tab for it.");
+        switchTile(tiles, owner, why, HospitalSettings.Switch.QUIET_STAFF, Items.NOTE_BLOCK, "Do your department NPCs make noise?", "● Quiet", "○ Humming",
+                "Quiet: department NPCs and the receptionist", "don't make villager noises. They still talk in text.", "Patients, guards and monsters stay as loud as ever.");
         String welcome = HospitalSettings.welcome(owner);
         List<Component> tip = new ArrayList<>(List.of(t("Welcome message", ChatFormatting.AQUA), t("Visitors get this in chat when they walk in.", ChatFormatting.GRAY)));
         if (!welcome.isEmpty()) tip.add(t("“" + welcome + "”", ChatFormatting.WHITE));

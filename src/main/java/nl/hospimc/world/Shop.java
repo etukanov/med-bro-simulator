@@ -191,7 +191,7 @@ public final class Shop {
             u[1]++;
         }
         Career.give(p, o.result());
-        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
+        if (!StaffNoise.quiet(owner)) p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
         p.sendOverlayMessage(Component.literal("🛒 Bought " + o.result().getCount() + "× " + o.result().getHoverName().getString()
                 + " for " + Wallet.format(o.euros()) + " (" + Wallet.format(Wallet.balance(p)) + " left"
                 + (room == Rooms.Room.FACTURATIE ? ", " + left(p, owner) + " purchases left for now" : "") + ")").withStyle(ChatFormatting.GREEN));
@@ -231,7 +231,7 @@ public final class Shop {
         for (Metal o : METALS) bought.add((long) metalBought(p, o) + (o == m ? count : 0));
         p.setAttached(METALS_BOUGHT, List.copyOf(bought));
         Career.give(p, new ItemStack(m.item(), count));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
+        if (!StaffNoise.quiet(owner)) p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
         p.sendOverlayMessage(Component.literal("🛒 Bought " + count + "× " + m.name() + " for " + Wallet.format(count * m.euros())
                 + " (" + Wallet.format(Wallet.balance(p)) + " left, " + metalLeft(p, m) + " more today)").withStyle(ChatFormatting.GREEN));
     }
