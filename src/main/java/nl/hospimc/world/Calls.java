@@ -74,8 +74,8 @@ import java.util.function.Supplier;
  *       Ereloonnota's (unpaid invoices, worth euros), Casusverslagen
  *       (case reports, study them for XP), klevertjes and more. Patients drop it where you kill them, the mini-boss
  *       leaves a chest ({@link LootChest}). You have to carry it. If you die, it lies where you fell, for anyone to pick up.</li>
- *   <li>Bring it home: walk, or take the free ride ({@link Ambulance}). Ambulance chasers (and rival players: the
- *       server is told roughly where you are) try to take it off you until you're gone. Step into your own hospital's grounds: your secretary files the
+ *   <li>Bring it home: walk, or take the free ride ({@link Ambulance}). Rival players may try to take it
+ *       off you: the server is told roughly where you are. Step into your own hospital's grounds: your secretary files the
  *       invoices (euros straight into your wallet).</li>
  *   <li>The first one home finishes the call for the whole team: everyone gets their extraction bonus at once and the hospital
  *       can take the next call. Whoever is still out keeps the free ride for {@link #RIDE_TICKS}.</li>
@@ -159,7 +159,7 @@ public final class Calls {
         EXAM_WEEK("Boron & Boulpaep Exam Week", "Patients drop textbooks. The mini-boss throws them.", 20),
         RIZIV_AUDIT("RIZIV Audit", "An inspector checks every invoice: worth more, but the mini-boss is extra tough.", 60),
         HYPOCHONDRIAC_CONVENTION("Hypochondriac Convention", "Swarms of patients with nothing wrong (and head lice). More of them, but weaker.", 20),
-        LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers show up the moment the boss drops. Great bonus, if you get out.", 75),
+        LAWYERS_ON_SITE("Lawyers on Site", "Ambulance chasers join the mini-boss, and leave when it's down. Great bonus.", 75),
         // Each belongs to one colour, with its own patients and boss: see SpecialCall. Never picked at random for another call.
         ANATOMY_NIGHT("Anatomy Night", "The teaching material got out. Some of it gets up again after you treated it.", 40),
         DIVING_CLUB("Diving Club Party", "They rented the decompression chamber for a party. You jump high and fall slowly.", 40),
@@ -332,6 +332,7 @@ public final class Calls {
         /** What the patients were last told about the size of the team. */
         int understaffed;
         long offlineSince = -1;
+        /** Only for Lawyers on Site. */
         long nextChaser;
         ServerBossEvent bossBar;
         /** Only on the Christmas call, until he's out. */
@@ -984,7 +985,7 @@ public final class Calls {
     static boolean isRunning(Mob mob) {
         UUID id = callIdOf(mob);
         Active a = id == null ? null : CALLS.get(id);
-        if (a == null) return false;
+        if (a == null || a.stage == Stage.EXTRACT && leavesWithBoss(mob)) return false;
         return !mob.entityTags().contains(BOSS_TAG) || mob.getUUID().equals(a.boss);
     }
 
@@ -1078,8 +1079,7 @@ public final class Calls {
             a.site.open();
             if (SiteLock.unlock(a.site, a.hospital)) a.say("🔓 " + a.site.kind.displayName + " is open to your hospital from now on. This one, that is.", ChatFormatting.GREEN);
         }
-        // Lawyers on Site: they are there before the ride home is.
-        a.nextChaser = server.overworld().getGameTime() + 20 * (a.offer.modifier == Modifier.LAWYERS_ON_SITE ? 3 : 25);
+        mobsOf(level, a, Calls::leavesWithBoss).forEach(Mob::discard);
         for (ServerPlayer m : partyOnline(a)) {
             if (inZone(m, a)) title(m, Component.literal(a.offer.dungeon != null ? "CODE ZWART CLEARED" : "CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                     Component.literal((chest == null ? "Grab the loot" : "Empty the loot chest") + ", your ride home is free").withStyle(ChatFormatting.YELLOW));
@@ -1202,12 +1202,12 @@ public final class Calls {
                 zoneEffects(a, inZone);
                 understaffed(level, a, inZone);
                 tickBoss(level, a, online);
+                if (a.offer.modifier == Modifier.LAWYERS_ON_SITE) chasers(level, a, inZone);
                 if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The mini-boss filed a complaint and left.", ChatFormatting.RED);
             }
             case EXTRACT -> {
                 ServerPlayer first = firstHome(a, online);
                 if (first != null) finish(a, first, online);
-                else chasers(a, online);
             }
         }
         if (CALLS.containsKey(a.id)) updateBars(a);
@@ -1446,6 +1446,7 @@ public final class Calls {
         BossMoves.start(boss, spec.name);
         a.boss = boss.getUUID();
         a.stage = Stage.BOSS;
+        a.nextChaser = Math.max(a.nextChaser, server.overworld().getGameTime() + 20 * 3);
         if (a.bossBar != null) a.bossBar.removeAllPlayers();   // the boss was respawned
         a.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.literal("☠ " + spec.name).withStyle(a.offer.triage.color),
                 a.offer.triage.bar, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -1514,18 +1515,17 @@ public final class Calls {
         }
     }
 
-    /** Until you're home, ambulance chasers come for the loot. */
-    private static void chasers(Active a, List<ServerPlayer> online) {
+    /** Lawyers on Site: ambulance chasers join the mini-boss, a new group once the last one is dealt with. They leave when it's down. */
+    private static void chasers(ServerLevel level, Active a, List<ServerPlayer> inZone) {
         long now = server.overworld().getGameTime();
-        if (now < a.nextChaser) return;
-        boolean lawyers = a.offer.modifier == Modifier.LAWYERS_ON_SITE;
-        RandomSource r = server.overworld().getRandom();
-        a.nextChaser = now + 20L * ((lawyers ? 25 : 45) + r.nextInt(20));
+        if (now < a.nextChaser || inZone.isEmpty()) return;
+        RandomSource r = level.getRandom();
+        a.nextChaser = now + 20L * (25 + r.nextInt(20));
+        if (!mobsOf(level, a, m -> m.entityTags().contains(CHASER_TAG)).isEmpty()) return;
         String[] names = {"Ambulance Chaser", "Malpractice Lawyer", "Rival Hospital Intern", "Debt Collector", "Insurance Fraud Investigator"};
-        for (ServerPlayer p : online) {
-            if (isHome(p, a.hospital) || p.isCreative() || p.isSpectator()) continue;
-            ServerLevel level = p.level();
-            int n = 1 + a.offer.triage.ordinal() / 2 + (lawyers ? 1 : 0);
+        for (ServerPlayer p : inZone) {
+            if (p.isCreative()) continue;
+            int n = 2 + a.offer.triage.ordinal() / 2;
             for (int i = 0; i < n; i++) {
                 BlockPos pos = level.dimension() == Level.OVERWORLD ? Spawning.surfaceNear(level, p.blockPosition(), 12, 20) : spotNear(level, p.blockPosition(), 10, 18);
                 if (pos == null) continue;
@@ -1538,8 +1538,20 @@ public final class Calls {
                 m.setTarget(p);
                 xray(m, a);
             }
-            p.sendOverlayMessage(Component.literal("⚖ Ambulance chasers smell your loot! Fight, or get out of here.").withStyle(ChatFormatting.GOLD));
+            p.sendOverlayMessage(Component.literal("⚖ The lawyers are here! They leave when the mini-boss is down.").withStyle(ChatFormatting.GOLD));
         }
+    }
+
+    /** Ambulance chasers and Pharma Reps don't follow anyone home: they leave when the mini-boss is down. */
+    private static boolean leavesWithBoss(Mob m) {
+        return m.entityTags().contains(CHASER_TAG) || m.getType() == EntityTypes.PILLAGER;
+    }
+
+    /** The loaded mobs of this call, wherever they wandered off to. */
+    private static List<Mob> mobsOf(ServerLevel level, Active a, java.util.function.Predicate<Mob> which) {
+        List<Mob> l = new ArrayList<>();
+        for (Entity e : level.getAllEntities()) if (e instanceof Mob m && m.isAlive() && m.entityTags().contains(a.tag()) && which.test(m)) l.add(m);
+        return l;
     }
 
     /**
@@ -1689,7 +1701,7 @@ public final class Calls {
         ServerLevel level = server.getLevel(a.dim);
         if (level == null) return;
         for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 64, 256, a.radius() + 64),
-                m -> m.entityTags().contains(a.tag()) && !m.entityTags().contains(CHASER_TAG))) m.discard();
+                m -> m.entityTags().contains(a.tag()))) m.discard();
     }
 
     private static void removeBars(Active a) {
