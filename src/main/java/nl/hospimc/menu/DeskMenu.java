@@ -73,6 +73,7 @@ public class DeskMenu extends ButtonMenu {
             up.add(line("+" + (next.extraRadius - tier.extraRadius) + " blocks base radius"
                     + (next == Hospital.Tier.UZ ? ", +10% study XP and a second Code Zwart call a day" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP and the Helipad"
                     : ", unlocks new upgrades and room levels"), ChatFormatting.GRAY));
+            if (next.calls > tier.calls) up.add(line(next.calls + " calls at the same time, each with its own team", ChatFormatting.GRAY));
             if (next.minRankTier > 0) up.add(line("Needs a member of rank tier " + next.minRankTier, Hospital.topMemberTier(owner, null) >= next.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));
             up.add(line("Cost: " + next.costText(), ChatFormatting.GRAY));
             up.add(Component.empty());

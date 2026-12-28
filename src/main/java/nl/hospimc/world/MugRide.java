@@ -54,20 +54,21 @@ public final class MugRide {
             b -> b.persistent(Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG)).initializer(Map::of));
 
     private static final class Wait {
-        final UUID caller;
+        final UUID hospital, caller;
         final Ride ride;
-        final BlockPos board, zone;
+        final BlockPos board;
         final Set<UUID> hurt = new HashSet<>();
         int ticks;
 
-        Wait(UUID caller, Ride ride, BlockPos board, BlockPos zone) {
+        Wait(UUID hospital, UUID caller, Ride ride, BlockPos board) {
+            this.hospital = hospital;
             this.caller = caller;
             this.ride = ride;
             this.board = board;
-            this.zone = zone;
         }
     }
 
+    /** By the id of the call they drive to. */
     private static final Map<UUID, Wait> WAITING = new HashMap<>();
 
     private MugRide() {}
@@ -79,29 +80,31 @@ public final class MugRide {
 
     /** The hospital is gone for good. */
     static void forget(MinecraftServer server, UUID hospital) {
-        WAITING.remove(hospital);
+        WAITING.values().removeIf(w -> w.hospital.equals(hospital));
         Map<UUID, Long> m = new HashMap<>(flights(server));
         if (m.remove(hospital) != null) server.overworld().setAttached(FLIGHTS, Map.copyOf(m));
     }
 
     private static Map<UUID, Long> flights(MinecraftServer server) { return server.overworld().getAttachedOrElse(FLIGHTS, Map.of()); }
 
-    /** What this ride costs for the call that is running (or a normal one, when there is none). */
-    public static int price(UUID hospital, Ride ride) {
-        return ride == Ride.HELICOPTER ? 0 : Calls.isZwart(hospital) ? PRICE_ZWART : PRICE;
+    /** What this ride would cost p now (as for a normal call, when there is none). */
+    public static int price(ServerPlayer p, Ride ride) { return price(Calls.rideCall(p), ride); }
+
+    static int price(Calls.MapCall call, Ride ride) {
+        return ride == Ride.HELICOPTER ? 0 : call != null && call.zwart() ? PRICE_ZWART : PRICE;
     }
 
     /** True if p has called this ride and it isn't here yet. */
     public static boolean called(ServerPlayer p, Ride ride) {
-        Wait w = WAITING.get(Claims.hospitalOf(p));
-        return w != null && w.ride == ride && w.caller.equals(p.getUUID());
+        for (Wait w : WAITING.values()) if (w.ride == ride && w.caller.equals(p.getUUID())) return true;
+        return false;
     }
 
     /** Why p can't call this ride right now, or null. */
     public static String blocker(ServerPlayer p, Ride ride) {
         UUID h = Claims.hospitalOf(p);
-        if (h != null && WAITING.containsKey(h)) return "Your hospital's ride is already on its way.";
-        Calls.MapCall call = h == null ? null : Calls.mapCall(h);
+        Calls.MapCall call = Calls.rideCall(p);
+        if (call != null && WAITING.containsKey(call.id())) return "Your ride is already on its way.";
         if (call != null && call.stage() != Calls.Stage.TRAVEL) return "Your team is already there. Latecomers walk.";
         return rideBlocker(p, h, call, ride);
     }
@@ -116,8 +119,8 @@ public final class MugRide {
             if (Rooms.working(h, Rooms.Room.HELIPAD) < 3) return "Needs a working Helipad, level III.";
             Long last = flights(p.level().getServer()).get(h);
             if (last != null && last == DayLength.dayNumber(p.level().getServer().overworld())) return "Already flew today. The pilot is on mandatory rest.";
-        } else if (Wallet.balance(p) < price(h, ride)) {
-            return "You need " + Wallet.format(price(h, ride)) + " and have " + Wallet.format(Wallet.balance(p)) + ".";
+        } else if (Wallet.balance(p) < price(call, ride)) {
+            return "You need " + Wallet.format(price(call, ride)) + " and have " + Wallet.format(Wallet.balance(p)) + ".";
         }
         return null;
     }
@@ -131,54 +134,54 @@ public final class MugRide {
     public static String toggle(ServerPlayer p, Ride ride, BlockPos board) {
         UUID h = Claims.hospitalOf(p);
         if (called(p, ride)) {
-            cancel(p.level(), h, "🚑 " + p.getPlainTextName() + " cancelled the ride. The driver was already putting on their shoes.");
+            for (Map.Entry<UUID, Wait> e : List.copyOf(WAITING.entrySet())) if (e.getValue().caller.equals(p.getUUID())) cancel(p.level(), e.getKey(), "🚑 " + p.getPlainTextName() + " cancelled the ride. The driver was already putting on their shoes.");
             return null;
         }
         String why = blocker(p, ride);
-        Calls.MapCall call = h == null ? null : Calls.mapCall(h);
-        if (why == null && stop(p.level(), h, ride, call, board) == null) why = "The driver can't find a safe place to stop out there. Nothing was paid.";
+        Calls.MapCall call = Calls.rideCall(p);
+        if (why == null && stop(p.level(), ride, call, board) == null) why = "The driver can't find a safe place to stop out there. Nothing was paid.";
         if (why != null) return why;
-        WAITING.put(h, new Wait(p.getUUID(), ride, board.immutable(), call.zone()));
-        for (ServerPlayer m : near(p.level(), h, board)) m.sendSystemMessage(Component.literal((ride == Ride.MUG ? "🚑 " : "🚁 ") + p.getPlainTextName() + " called the "
+        WAITING.put(call.id(), new Wait(h, p.getUUID(), ride, board.immutable()));
+        for (ServerPlayer m : near(p.level(), h, call.id(), board)) m.sendSystemMessage(Component.literal((ride == Ride.MUG ? "🚑 " : "🚁 ") + p.getPlainTextName() + " called the "
                 + (ride == Ride.MUG ? "MUG" : "MUG helicopter") + ". It takes everyone within " + NEAR + " blocks of the Spoedbord to the call in " + WAIT_TICKS / 20
                 + " seconds. Not coming? Sneak or walk away. Get hit and you miss it.").withStyle(ChatFormatting.AQUA));
         return null;
     }
 
-    /** Everyone of the hospital close enough to the board to go along. */
-    private static List<ServerPlayer> near(ServerLevel level, UUID hospital, BlockPos board) {
-        return level.players().stream().filter(p -> Claims.isMember(p, hospital) && p.isAlive() && !p.isSpectator()
+    /** Everyone of the hospital close enough to the board to go along, and not on another call. */
+    private static List<ServerPlayer> near(ServerLevel level, UUID hospital, UUID call, BlockPos board) {
+        return level.players().stream().filter(p -> Claims.isMember(p, hospital) && !Calls.onOtherCall(p, call) && p.isAlive() && !p.isSpectator()
                 && p.distanceToSqr(board.getX() + 0.5, board.getY() + 0.5, board.getZ() + 0.5) <= NEAR * NEAR).map(p -> (ServerPlayer) p).toList();
     }
 
-    private static void cancel(ServerLevel level, UUID hospital, String message) {
-        Wait w = WAITING.remove(hospital);
-        for (ServerPlayer m : near(level, hospital, w.board)) m.sendSystemMessage(Component.literal(message + " Nothing was paid.").withStyle(ChatFormatting.RED));
+    private static void cancel(ServerLevel level, UUID call, String message) {
+        Wait w = WAITING.remove(call);
+        for (ServerPlayer m : near(level, w.hospital, call, w.board)) m.sendSystemMessage(Component.literal(message + " Nothing was paid.").withStyle(ChatFormatting.RED));
     }
 
     public static void tick(MinecraftServer server) {
         for (Map.Entry<UUID, Wait> e : List.copyOf(WAITING.entrySet())) tick(server, e.getKey(), e.getValue());
     }
 
-    private static void tick(MinecraftServer server, UUID h, Wait w) {
+    private static void tick(MinecraftServer server, UUID id, Wait w) {
         ServerLevel level = server.overworld();   // calls are only taken by hospitals in the overworld
         ServerPlayer caller = server.getPlayerList().getPlayer(w.caller);
-        Calls.MapCall call = Calls.mapCall(h);
-        List<ServerPlayer> near = near(level, h, w.board);
+        Calls.MapCall call = Calls.mapCall(id);
+        List<ServerPlayer> near = near(level, w.hospital, id, w.board);
         for (ServerPlayer p : near) if (p.hurtTime > 0 && w.hurt.add(p.getUUID()) && p != caller)
             p.sendSystemMessage(Component.literal("🚑 You got hit, so you miss the ride. The MUG only picks up healthy doctors.").withStyle(ChatFormatting.RED));
         String broke = null;
-        if (call == null || !call.zone().equals(w.zone) || call.stage() == Calls.Stage.EXTRACT) broke = "🚑 There's no call to drive to any more.";
+        if (call == null || call.stage() == Calls.Stage.EXTRACT) broke = "🚑 There's no call to drive to any more.";
         else if (caller == null || !near.contains(caller)) broke = "🚑 Whoever called the ride left. The driver turns around.";
         else if (w.hurt.contains(w.caller)) broke = "🚑 " + caller.getPlainTextName() + " got hit. The driver doesn't stop for a fight.";
         else if (!level.getBlockState(w.board).is(ModBlocks.SPOEDBORD)) broke = "🚑 The Spoedbord is gone. The driver can't find you.";
         if (broke != null) {
-            cancel(level, h, broke);
+            cancel(level, id, broke);
             return;
         }
         w.ticks++;
         if (w.ticks >= WAIT_TICKS) {
-            leave(level, h, w, call, caller, near);
+            leave(level, w, call, caller, near);
             return;
         }
         if (w.ticks % 20 != 1) return;
@@ -188,24 +191,24 @@ public final class MugRide {
         else level.playSound(null, w.board, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.5f, 1.4f);
     }
 
-    private static void leave(ServerLevel level, UUID h, Wait w, Calls.MapCall call, ServerPlayer caller, List<ServerPlayer> near) {
-        String why = rideBlocker(caller, h, call, w.ride);
-        BlockPos stop = why == null ? stop(level, h, w.ride, call, w.board) : null;
+    private static void leave(ServerLevel level, Wait w, Calls.MapCall call, ServerPlayer caller, List<ServerPlayer> near) {
+        String why = rideBlocker(caller, w.hospital, call, w.ride);
+        BlockPos stop = why == null ? stop(level, w.ride, call, w.board) : null;
         if (why == null && stop == null) why = "The driver can't find a safe place to stop out there.";
-        int price = price(h, w.ride);
+        int price = price(call, w.ride);
         if (why == null && price > 0 && !Wallet.spend(caller, price)) why = "Not enough euros.";
         if (why != null) {
-            cancel(level, h, "🚑 " + why);
+            cancel(level, call.id(), "🚑 " + why);
             return;
         }
-        WAITING.remove(h);
+        WAITING.remove(call.id());
         if (w.ride == Ride.HELICOPTER) {
             Map<UUID, Long> m = new HashMap<>(flights(level.getServer()));
-            m.put(h, DayLength.dayNumber(level));
+            m.put(w.hospital, DayLength.dayNumber(level));
             level.setAttached(FLIGHTS, Map.copyOf(m));
         }
         List<ServerPlayer> riders = near.stream().filter(p -> p == caller || !p.isShiftKeyDown() && !w.hurt.contains(p.getUUID()) && !Exams.inExam(p)).toList();
-        Calls.board(h, riders);
+        Calls.board(call.id(), riders);
         List<BlockPos> spots = spots(level, call, stop);
         boolean wet = !level.getFluidState(stop.below()).isEmpty();
         for (int i = 0; i < riders.size(); i++) {
@@ -219,7 +222,7 @@ public final class MugRide {
             p.teleportTo(level, x, at.getY(), z, Set.of(), yaw, 0, true);
             p.resetFallDistance();
             Advancements.grant(p, "mug_ride");
-            p.sendSystemMessage(Component.literal((stop.equals(Calls.landing(h)) ? "🚁 The helicopter lands on the helideck" : w.ride == Ride.MUG ? "🚑 The MUG drops you off just outside the zone" : "🚁 The helicopter drops you off just outside the zone")
+            p.sendSystemMessage(Component.literal((stop.equals(Calls.landing(call.id())) ? "🚁 The helicopter lands on the helideck" : w.ride == Ride.MUG ? "🚑 The MUG drops you off just outside the zone" : "🚁 The helicopter drops you off just outside the zone")
                     + (wet ? ", in the water. \"You can swim, right?\"" : ". \"This is as close as my insurance lets me go.\"")
                     + (p == caller && price > 0 ? " (-" + Wallet.format(price) + ")" : "") + " The ride home is free, once the call is cleared.").withStyle(ChatFormatting.GREEN));
         }
@@ -230,8 +233,8 @@ public final class MugRide {
     // ── where it stops ──
 
     /** A helicopter lands on the building itself where that has a helideck. */
-    private static BlockPos stop(ServerLevel level, UUID hospital, Ride ride, Calls.MapCall call, BlockPos from) {
-        BlockPos deck = ride == Ride.HELICOPTER ? Calls.landing(hospital) : null;
+    private static BlockPos stop(ServerLevel level, Ride ride, Calls.MapCall call, BlockPos from) {
+        BlockPos deck = ride == Ride.HELICOPTER ? Calls.landing(call.id()) : null;
         return deck != null && surface(level, deck.getX(), deck.getZ()) != null ? deck : stop(level, call, from);
     }
 

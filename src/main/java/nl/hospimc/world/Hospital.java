@@ -35,18 +35,20 @@ import java.util.function.Supplier;
 /** Hospital tiers (Praktijk → UZ) and hospital names. */
 public final class Hospital {
     public enum Tier {
-        PRAKTIJK("Praktijk", 0, 0, 0),
-        KLINIEK("Kliniek", 6, 1000, 0, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
-        REGIONAAL("Regionaal Ziekenhuis", 12, 4000, 0, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
+        PRAKTIJK("Praktijk", 1, 0, 0, 0),
+        KLINIEK("Kliniek", 1, 6, 1000, 0, new Cost(() -> ModItems.ECTS, 12), new Cost(() -> ModItems.PATIENT_FILE, 4)),
+        REGIONAAL("Regionaal Ziekenhuis", 2, 12, 4000, 0, new Cost(() -> ModItems.ECTS, 24), new Cost(() -> ModItems.TEXTBOOK, 8),
                 new Cost(() -> ModItems.PATIENT_FILE, 8)),
         /** "We merged with three other hospitals and now nobody knows who's in charge." Needs a tier-7 member. */
-        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 16, 12000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
+        ZIEKENHUISNETWERK("Ziekenhuisnetwerk", 3, 16, 12000, 7, new Cost(() -> ModItems.ECTS, 32), new Cost(() -> ModItems.TEXTBOOK, 12),
                 new Cost(() -> ModItems.PATIENT_FILE, 16), new Cost(() -> ModItems.CIRCUIT_BOARD, 4)),
         /** The top tier: only with a Professor in the house. */
-        UZ("UZ", 20, 30000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
+        UZ("UZ", 4, 20, 30000, 8, new Cost(() -> ModItems.RIZIV_NUMBER, 1), new Cost(() -> ModItems.PATIENT_FILE, 24),
                 new Cost(() -> ModItems.ECTS, 48), new Cost(() -> ModItems.TEXTBOOK, 16));
 
         public final String prefix;
+        /** How many calls it can run at the same time, each with its own team. */
+        public final int calls;
         public final int extraRadius;
         /** Euros, from the hospital kas first and then the wallet of the one who clicks "upgrade". */
         public final int euros;
@@ -55,8 +57,9 @@ public final class Hospital {
         public final Cost[] costs;
 
         /** Everything is paid in euros (+ items from the desk storage); there is no hospital XP. */
-        Tier(String prefix, int extraRadius, int euros, int minRankTier, Cost... costs) {
+        Tier(String prefix, int calls, int extraRadius, int euros, int minRankTier, Cost... costs) {
             this.prefix = prefix;
+            this.calls = calls;
             this.extraRadius = extraRadius;
             this.euros = euros;
             this.minRankTier = minRankTier;

@@ -81,6 +81,7 @@ import java.util.function.Supplier;
  *       can take the next call. Whoever is still out keeps the free ride for {@link #RIDE_TICKS}.</li>
  * </ol>
  *
+ * A bigger hospital runs more calls at the same time ({@link Hospital.Tier#calls}), each with its own team: a doctor is on one call at a time.
  * Calls live in memory: a server restart cancels running calls (the loot you carry stays in your inventory).
  */
 public final class Calls {
@@ -309,9 +310,9 @@ public final class Calls {
 
     public enum Stage { TRAVEL, FIGHT, BOSS, EXTRACT }
 
-    /** A running call. One per hospital. */
+    /** A running call. */
     private static final class Active implements Site.Raid {
-        final UUID hospital;
+        final UUID id = UUID.randomUUID(), hospital;
         final Offer offer;
         final BlockPos zone;
         final net.minecraft.resources.ResourceKey<Level> dim;
@@ -321,6 +322,8 @@ public final class Calls {
         final Map<UUID, ServerBossEvent> bars = new HashMap<>();
         /** The team that sets the number of patients: when each colleague was last in the zone (game time). */
         final Map<UUID, Long> lastInZone = new HashMap<>();
+        /** Colleagues from another call who were told in the zone how to join this one. */
+        final Set<UUID> invited = new HashSet<>();
         Stage stage = Stage.TRAVEL;
         int kills;
         long fightStart;
@@ -343,6 +346,9 @@ public final class Calls {
             this.dim = dim;
         }
 
+        /** On every patient, mini-boss and chaser of this call. */
+        String tag() { return OF_TAG + id; }
+
         int radius() { return offer.dungeon == null ? ZONE_RADIUS : DUNGEON_RADIUS; }
 
         int timeLimit() { return offer.dungeon == null ? FIGHT_TIME_LIMIT : FIGHT_TIME_LIMIT * 3 / 2; }
@@ -356,7 +362,7 @@ public final class Calls {
         int teamSize() { return Math.max(1, lastInZone.size()); }
 
         /** How many pairs of hands this Code Zwart is short of. Helpers count for as long as they're standing. */
-        int missingHands() { return offer.dungeon == null ? 0 : Math.max(0, ZWART_CREW - teamSize() - Helpers.standing(hospital)); }
+        int missingHands() { return offer.dungeon == null ? 0 : Math.max(0, ZWART_CREW - teamSize() - Helpers.standing(id)); }
 
         /** Colleagues count from the moment they are in the zone until they have been gone for {@link #AWAY_LIMIT}. */
         void updateTeam(List<ServerPlayer> inZone, long now) {
@@ -395,7 +401,7 @@ public final class Calls {
         public void next(Site.Step step, String line) {
             site.step = step;
             say(line, ChatFormatting.AQUA);
-            for (ServerPlayer p : team()) title(p, Component.empty(), Component.literal(site.objective()).withStyle(ChatFormatting.YELLOW));
+            for (ServerPlayer p : team()) if (inZone(p, this)) title(p, Component.empty(), Component.literal(site.objective()).withStyle(ChatFormatting.YELLOW));
         }
 
         @Override
@@ -408,7 +414,7 @@ public final class Calls {
             if (m instanceof Zombie z) z.setBaby(false);
             if (held != null) m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(held));
             scale(m, Attributes.ATTACK_DAMAGE, offer.triage.dmgMult);
-            m.addTag(OF_TAG + hospital);
+            m.addTag(tag());
             m.setPersistenceRequired();
             if (boss.getTarget() != null) m.setTarget(boss.getTarget());
         }
@@ -428,7 +434,8 @@ public final class Calls {
     public static final Triage MAX_SPOEDARTS = Triage.ORANJE;
     /** Structure calls on the board of a UZ, each to a different kind of structure; other hospitals get one. */
     public static final int UZ_DUNGEONS = 2;
-    private static final Map<UUID, Active> CALLS = new HashMap<>();
+    /** Every running call by its own id, the oldest first. */
+    private static final Map<UUID, Active> CALLS = new java.util.LinkedHashMap<>();
     /** How long the free ride home waits for whoever is still out when the call is finished. */
     public static final int RIDE_TICKS = 20 * 60 * 3;
     private static final int RIDE_REMINDER = 20 * 60;
@@ -593,9 +600,21 @@ public final class Calls {
     }
 
     /** True while p is on a call that isn't finished yet. */
-    public static boolean onCall(ServerPlayer p) {
-        for (Active a : CALLS.values()) if (a.party.contains(p.getUUID())) return true;
-        return false;
+    public static boolean onCall(ServerPlayer p) { return callOf(p) != null; }
+
+    /** The call p is on, or null. */
+    private static Active callOf(ServerPlayer p) {
+        for (Active a : CALLS.values()) if (a.party.contains(p.getUUID())) return a;
+        return null;
+    }
+
+    /** This hospital's running calls, the oldest first. */
+    private static List<Active> callsOf(UUID hospital) { return CALLS.values().stream().filter(a -> a.hospital.equals(hospital)).toList(); }
+
+    /** True if p is on a call, but not on this one. */
+    static boolean onOtherCall(ServerPlayer p, UUID call) {
+        Active a = callOf(p);
+        return a != null && !a.id.equals(call);
     }
 
     /** True while p may still be carrying loot from a call: it's running, or a colleague finished it and p isn't home yet. */
@@ -607,8 +626,8 @@ public final class Calls {
      */
     public static boolean cleared(ServerPlayer p) {
         if (onCall(p)) {
-            Active a = CALLS.get(Claims.hospitalOf(p));
-            return a != null && a.stage == Stage.EXTRACT && a.party.contains(p.getUUID());
+            Active a = callOf(p);
+            return a.stage == Stage.EXTRACT && a.hospital.equals(Claims.hospitalOf(p));
         }
         Straggler s = STRAGGLERS.get(p.getUUID());
         return s != null && s.hospital.equals(Claims.hospitalOf(p))
@@ -617,15 +636,19 @@ public final class Calls {
 
     private static long rideLeft(Straggler s) { return s.rideUntil - server.overworld().getGameTime(); }
 
-    public static boolean hasCall(UUID hospital) { return CALLS.containsKey(hospital); }
+    /** True while this hospital is on any call. */
+    public static boolean hasCall(UUID hospital) { return !callsOf(hospital).isEmpty(); }
+
+    /** True if this hospital can send out another team next to the ones that are out already. */
+    public static boolean hasFreeTeam(UUID hospital) { return callsOf(hospital).size() < Hospital.tier(hospital).calls; }
 
     /** A running call as the minimap sees it: where the zone is, how big, and who is on it. */
-    public record MapCall(UUID hospital, String label, BlockPos zone, net.minecraft.resources.ResourceKey<Level> dim, int radius,
-                          int color, Stage stage, Set<UUID> party) {}
+    public record MapCall(UUID id, UUID hospital, String label, BlockPos zone, net.minecraft.resources.ResourceKey<Level> dim, int radius,
+                          int color, Stage stage, Set<UUID> party, boolean zwart) {}
 
-    /** Where the helicopter can land on the building of this hospital's call, or null. */
-    static BlockPos landing(UUID hospital) {
-        Active a = CALLS.get(hospital);
+    /** Where the helicopter can land on the building of this call, or null. */
+    static BlockPos landing(UUID call) {
+        Active a = CALLS.get(call);
         return a == null || a.site == null ? null : a.site.landing();
     }
 
@@ -634,27 +657,82 @@ public final class Calls {
         return CALLS.values().stream().map(Calls::toMap).toList();
     }
 
-    /** This hospital's running call, or null. */
-    public static MapCall mapCall(UUID hospital) {
-        Active a = CALLS.get(hospital);
+    /** This running call, or null if it is over. */
+    static MapCall mapCall(UUID call) {
+        Active a = CALLS.get(call);
         return a == null ? null : toMap(a);
+    }
+
+    /** The call a ride takes p to: their own, else the last one of their colleagues that is still on its way, else the last one. Null if there is none. */
+    public static MapCall rideCall(ServerPlayer p) {
+        Active to = callOf(p);
+        if (to == null) for (Active a : callsOf(Claims.hospitalOf(p))) if (to == null || a.stage == Stage.TRAVEL || to.stage != Stage.TRAVEL) to = a;
+        return to == null ? null : toMap(to);
+    }
+
+    /** The calls of p's colleagues that p can still join from the Spoedbord. */
+    public static List<MapCall> joinable(ServerPlayer p) {
+        return callsOf(Claims.hospitalOf(p)).stream().filter(a -> a.stage != Stage.EXTRACT && !a.party.contains(p.getUUID())).map(Calls::toMap).toList();
+    }
+
+    /** What the team of this call is doing, for p. */
+    public static String describe(ServerPlayer p, MapCall call) {
+        Active a = CALLS.get(call.id);
+        return a == null ? "Just finished" : describe(p, a);
+    }
+
+    public static String teamNames(MapCall call) {
+        Active a = CALLS.get(call.id);
+        String names = a == null ? "" : teamNames(a);
+        return names.isEmpty() ? "nobody online" : names;
+    }
+
+    /** Why p can't leave the call they are on for another one, or null. Null too when they aren't on one. */
+    public static String leaveBlocker(ServerPlayer p) {
+        Active mine = callOf(p);
+        if (mine == null) return null;
+        if (mine.stage == Stage.EXTRACT) return "Your own call is cleared. Bring that loot home first.";
+        return partyOnline(mine).size() > 1 ? null : "You're on a call yourself, and there's nobody to take over. Finish it (or /call abandon) first.";
+    }
+
+    /** p goes along on this call of their colleagues, and leaves the one they were on. False if that can't be done. */
+    public static boolean join(ServerPlayer p, UUID call) {
+        Active a = CALLS.get(call);
+        String why = a == null || a.stage == Stage.EXTRACT || !Claims.isMember(p, a.hospital) ? "That call is over." : a.party.contains(p.getUUID()) ? "You're on that call already." : leaveBlocker(p);
+        if (why != null) {
+            p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
+            return false;
+        }
+        signUp(a, p);
+        startHelpers(a);
+        p.sendSystemMessage(Component.literal("📟 You joined your colleagues' call: " + describe(p, a) + ".").withStyle(ChatFormatting.AQUA));
+        return true;
+    }
+
+    /** p is on this call from now on, and not on another one any more. A helper who was out with them comes along. */
+    private static void signUp(Active a, ServerPlayer p) {
+        Active old = callOf(p);
+        if (old == a) return;
+        if (old != null) {
+            old.party.remove(p.getUUID());
+            ServerBossEvent bar = old.bars.remove(p.getUUID());
+            if (bar != null) bar.removeAllPlayers();
+            if (old.bossBar != null) old.bossBar.removePlayer(p);
+            for (ServerPlayer m : partyOnline(old)) m.sendSystemMessage(Component.literal("📟 " + p.getPlainTextName() + " left for another call. You've got this.").withStyle(ChatFormatting.GRAY));
+            Helpers.move(p.getUUID(), a.id, a.offer.triage.ordinal());
+        }
+        a.party.add(p.getUUID());
     }
 
     private static MapCall toMap(Active a) {
         net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
         String label = a.offer.dungeon != null ? a.offer.dungeon.displayName + " (Code Zwart)" : a.offer.triage.displayName + " call: " + a.offer.modifier.displayName;
-        return new MapCall(a.hospital, label, a.zone, a.dim, a.radius(), rgb == null ? 0xFFFFFF : rgb.getValue(), a.stage, Set.copyOf(a.party));
-    }
-
-    /** True while this hospital is on a Code Zwart. */
-    public static boolean isZwart(UUID hospital) {
-        Active a = CALLS.get(hospital);
-        return a != null && a.offer.triage == Triage.ZWART;
+        return new MapCall(a.id, a.hospital, label, a.zone, a.dim, a.radius(), rgb == null ? 0xFFFFFF : rgb.getValue(), a.stage, Set.copyOf(a.party), a.offer.triage == Triage.ZWART);
     }
 
     /** These colleagues ride along to the call: they are on it from now on, and so are the helpers they booked. */
-    static void board(UUID hospital, List<ServerPlayer> riders) {
-        Active a = CALLS.get(hospital);
+    static void board(UUID call, List<ServerPlayer> riders) {
+        Active a = CALLS.get(call);
         if (a == null) return;
         for (ServerPlayer p : riders) if (a.party.add(p.getUUID())) p.sendSystemMessage(Component.literal("📟 You joined your hospital's call.").withStyle(ChatFormatting.AQUA));
         startHelpers(a);
@@ -668,7 +746,11 @@ public final class Calls {
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
         if (HospitalSettings.on(h, HospitalSettings.Switch.CALLS_MANAGERS) && !Claims.manages(h, p.getUUID()))
             return "Only a Ziekenhuismanager or the Hoofdgeneesheer takes calls here (hospital settings). You can still come along.";
-        if (CALLS.containsKey(h)) return "Your hospital is already on a call. Finish it (or /call abandon) first.";
+        String busy = leaveBlocker(p);
+        if (busy != null) return busy;
+        int most = Hospital.tier(h).calls;
+        if (!hasFreeTeam(h)) return most == 1 ? "Your hospital is already on a call. Finish it (or /call abandon) first. From " + Hospital.Tier.REGIONAAL.prefix + " on you can run more at once."
+                : "Your hospital already runs " + most + " calls at once" + (Hospital.tier(h).next() == null ? "." : ", the most for a " + Hospital.tier(h).prefix + ".");
         if (Rampenplan.isRunning(h)) return "Your own hospital is under siege. The patients come to you today.";
         if (o.dungeon != null && Career.rank(p).tier < DUNGEON_RANK_TIER) return "Code Zwart: only a huisarts or specialist can lead a structure call.";
         if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Expand the "
@@ -684,11 +766,11 @@ public final class Calls {
     public static String aloneWarning(ServerPlayer p, Offer o) {
         UUID h = Claims.hospitalOf(p);
         if (o.dungeon == null || h == null) return null;
-        long colleagues = p.level().players().stream().filter(m -> Claims.isMember(m, h) && m.distanceToSqr(p) <= 16 * 16).count();
+        long colleagues = p.level().players().stream().filter(m -> Claims.isMember(m, h) && m.distanceToSqr(p) <= 16 * 16 && (m == p || callOf(m) == null)).count();
         return colleagues > 1 || Helpers.booked(p) >= ZWART_CREW - 1 ? null : Helpers.booked(p) == 0 ? "You're going ALONE" : "You're going with ONE helper";
     }
 
-    /** Takes a call: rolls the zone, signs up every hospital member within 16 blocks. */
+    /** Takes a call: rolls the zone, signs up every hospital member within 16 blocks who isn't on another call. */
     public static boolean take(ServerPlayer p, Offer o) { return take(p, o, 0); }
 
     /** bonus: percent on top of what this call pays. */
@@ -706,15 +788,19 @@ public final class Calls {
         if (zone == null) {
             boolean taken = o.dungeon != null && nearestStructure(core, o.dungeon) != null;
             p.sendOverlayMessage(Component.literal(o.dungeon == null ? "Dispatch couldn't find a free address (only ocean out there?). Try another call."
-                    : taken ? "Another hospital is already on a call at the " + o.dungeon.where + ", and there's no other one nearby. Try again later."
+                    : taken ? "Another team is already on a call at the " + o.dungeon.where + ", and there's no other one nearby. Try again later."
                     : "Dispatch couldn't find a " + o.dungeon.where + " anywhere near. Try another call.").withStyle(ChatFormatting.RED));
             return false;
         }
         Active a = new Active(h, o, zone, o.dungeon == null ? Level.OVERWORLD : o.dungeon.dimension);
         if (o.dungeon != null) a.site = Site.around(server.getLevel(o.dungeon.dimension), zone);
-        a.party.add(p.getUUID());
-        for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
-        CALLS.put(h, a);
+        signUp(a, p);
+        List<ServerPlayer> busy = new ArrayList<>();
+        for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> m != p && Claims.isMember(m, h))) {
+            if (callOf(m) == null) a.party.add(m.getUUID());
+            else busy.add(m);
+        }
+        CALLS.put(a.id, a);
         if (o.dungeon == null) CallPlaces.remember(server, h, zone);
         startHelpers(a);
         OFFERS.getOrDefault(h, new ArrayList<>()).remove(listed);
@@ -728,23 +814,29 @@ public final class Calls {
             m.sendSystemMessage(Component.literal("Everything you earn out there is loot that only counts at home. Die, and it's on the floor for whoever finds it.")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
             if (a.dim == Level.OVERWORLD) m.sendSystemMessage(Component.literal("🚑 Not in the mood to walk? Call the MUG at the Spoedbord ("
-                    + Wallet.format(MugRide.price(h, MugRide.Ride.MUG)) + " for the whole team).").withStyle(ChatFormatting.AQUA));
+                    + Wallet.format(MugRide.price(toMap(a), MugRide.Ride.MUG)) + " for the whole team).").withStyle(ChatFormatting.AQUA));
             title(m, Component.literal(o.dungeon == null ? "🚑 " + o.triage.displayName.toUpperCase(java.util.Locale.ROOT) + " CALL" : "☠ CODE ZWART").withStyle(o.triage.color),
                     Component.literal(o.twist()).withStyle(ChatFormatting.GRAY));
         }
+        for (ServerPlayer m : busy) m.sendSystemMessage(Component.literal("📟 " + p.getPlainTextName() + " took another call: " + o.triage.displayName + ", " + o.twist()
+                + ". You're on your own call. Rather go along? Click theirs on the Spoedbord.").withStyle(ChatFormatting.AQUA));
         HospiMC.LOGGER.info("{} took a {} call ({}) at {}", p.getPlainTextName(), o.triage, o.modifier, zone);
         return true;
     }
 
     /** The helpers the team booked come along, unless there are too many real colleagues. */
     private static void startHelpers(Active a) {
-        Helpers.start(a.hospital, a.party, a.offer.triage.ordinal());
+        Helpers.start(a.hospital, a.id, a.party, a.offer.triage.ordinal());
         Students.start(a.party, a.offer.triage.ordinal());
-        if (a.party.size() > Helpers.MAX_TEAM) Helpers.team(a.hospital, a.party.size());   // two nearby: who knows if the other one comes along
+        if (a.party.size() > Helpers.MAX_TEAM) Helpers.team(a.id, a.party.size());   // two nearby: who knows if the other one comes along
     }
 
     /** True if this mob is a patient, mini-boss or chaser of this hospital's call. */
-    public static boolean belongsTo(Entity e, UUID hospital) { return hospital != null && e.entityTags().contains(OF_TAG + hospital); }
+    public static boolean belongsTo(Entity e, UUID hospital) { 
+        UUID id = callIdOf(e);
+        Active a = id == null ? null : CALLS.get(id);
+        return a != null && a.hospital.equals(hospital);
+    }
 
     /** True if a zone at pos would overlap (or nearly touch) the zone of a call that is already running. */
     private static boolean overlapsCall(net.minecraft.resources.ResourceKey<Level> dim, BlockPos pos, int radius) {
@@ -771,7 +863,7 @@ public final class Calls {
     }
 
     /**
-     * The nearest structure of this dungeon's kind where no other hospital is on a call. The game only finds the nearest one,
+     * The nearest structure of this dungeon's kind where nobody else is on a call. The game only finds the nearest one,
      * so when that one is taken we search again from points around it, ever further away. Null if there is none nearby.
      */
     private static BlockPos findDungeon(BlockPos core, Dungeon d) {
@@ -798,7 +890,7 @@ public final class Calls {
     private static BlockPos pickZone(ServerLevel level, UUID hospital, BlockPos core, Offer o) {
         for (BlockPos p : CallPlaces.candidates(core, o.bearing, o.triage.minDist, o.triage.maxDist, CallPlaces.last(server, hospital), level.getRandom())) {
             if (Claims.ownerAt(level, p) != null) continue;   // not in somebody's base
-            if (overlapsCall(Level.OVERWORLD, p, ZONE_RADIUS)) continue;   // nor on another hospital's call
+            if (overlapsCall(Level.OVERWORLD, p, ZONE_RADIUS)) continue;   // nor on another call
             level.getChunk(p.getX() >> 4, p.getZ() >> 4);
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p);
             if (!level.getBlockState(top.below()).getFluidState().isEmpty() || top.getY() <= level.getMinY() + 1) continue;
@@ -807,10 +899,20 @@ public final class Calls {
         return null;
     }
 
-    /** Gives up the call of p's hospital. */
+    /** The call p has a say in: their own, or the only one of their hospital. */
+    private static Active ownCall(ServerPlayer p) {
+        Active a = callOf(p);
+        if (a != null || STRAGGLERS.containsKey(p.getUUID())) return a;   // still on their way home from the last one: not theirs to cancel
+        List<Active> all = callsOf(Claims.hospitalOf(p));
+        return all.size() == 1 ? all.getFirst() : null;
+    }
+
+    /** True if p can call off a running call. */
+    public static boolean canAbandon(ServerPlayer p) { return ownCall(p) != null; }
+
+    /** Gives up the call p is on, or else the only one of their hospital. */
     public static boolean abandon(ServerPlayer p) {
-        UUID h = Claims.hospitalOf(p);
-        Active a = h == null ? null : CALLS.get(h);
+        Active a = ownCall(p);
         if (a == null) return false;
         end(a, "📟 " + p.getPlainTextName() + " cancelled the call. Dispatch is not amused.", ChatFormatting.GRAY);
         return true;
@@ -818,8 +920,7 @@ public final class Calls {
 
     /** The hospital is gone for good: its call is over and its board is empty. */
     static void forget(UUID hospital) {
-        Active a = CALLS.get(hospital);
-        if (a != null) end(a, "📟 Call cancelled: your hospital doesn't exist any more.", ChatFormatting.GRAY);
+        for (Active a : callsOf(hospital)) end(a, "📟 Call cancelled: your hospital doesn't exist any more.", ChatFormatting.GRAY);
         OFFERS.remove(hospital);
         OFFER_DAY.remove(hospital);
         OFFER_ER.remove(hospital);
@@ -836,9 +937,9 @@ public final class Calls {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity.level() instanceof ServerLevel level)) return;
             if (entity instanceof ServerPlayer p) { onPartyDeath(p); return; }
-            UUID h = callOf(entity);
-            if (h == null) return;
-            Active a = CALLS.get(h);
+            UUID id = callIdOf(entity);
+            if (id == null) return;
+            Active a = CALLS.get(id);
             ServerPlayer killer = Helpers.killer(source, entity);   // a helper's kills are their employer's
             boolean byPlayer = killer != null;
             Helpers.patientDied(entity);
@@ -862,8 +963,8 @@ public final class Calls {
         // Flu season: the patients cough on you. On some special calls they do worse.
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
             if (blocked || taken <= 0 || !(victim instanceof ServerPlayer p) || source.getEntity() == null) return;
-            UUID h = callOf(source.getEntity());
-            Active a = h == null ? null : CALLS.get(h);
+            UUID id = callIdOf(source.getEntity());
+            Active a = id == null ? null : CALLS.get(id);
             SpecialCall special = a == null ? null : SpecialCall.of(a.offer.modifier);
             if (special != null) special.hurt(p);
             if (a != null && a.offer.modifier == Modifier.FLU_SEASON && p.getRandom().nextFloat() < 0.3f && !p.hasEffect(ModEffects.IMMUNITY))
@@ -871,7 +972,8 @@ public final class Calls {
         });
     }
 
-    private static UUID callOf(Entity e) {
+    /** The id of the call this mob belongs to, also when that is over; null for anything else. */
+    private static UUID callIdOf(Entity e) {
         for (String t : e.entityTags()) if (t.startsWith(OF_TAG)) {
             try { return UUID.fromString(t.substring(OF_TAG.length())); } catch (IllegalArgumentException ex) { return null; }
         }
@@ -880,8 +982,8 @@ public final class Calls {
 
     /** True if this mob belongs to a call that is still going on (see Leftovers). */
     static boolean isRunning(Mob mob) {
-        UUID h = callOf(mob);
-        Active a = h == null ? null : CALLS.get(h);
+        UUID id = callIdOf(mob);
+        Active a = id == null ? null : CALLS.get(id);
         if (a == null) return false;
         return !mob.entityTags().contains(BOSS_TAG) || mob.getUUID().equals(a.boss);
     }
@@ -980,7 +1082,7 @@ public final class Calls {
         // Lawyers on Site: they are there before the ride home is.
         a.nextChaser = server.overworld().getGameTime() + 20 * (a.offer.modifier == Modifier.LAWYERS_ON_SITE ? 3 : 25);
         for (ServerPlayer m : partyOnline(a)) {
-            title(m, Component.literal(a.offer.dungeon != null ? "CODE ZWART CLEARED" : "CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
+            if (inZone(m, a)) title(m, Component.literal(a.offer.dungeon != null ? "CODE ZWART CLEARED" : "CALL CLEARED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                     Component.literal((chest == null ? "Grab the loot" : "Empty the loot chest") + ", your ride home is free").withStyle(ChatFormatting.YELLOW));
             m.sendSystemMessage(Component.literal("✔ " + a.bossSpec().name + " is down. " + (chest == null ? "Pick up the loot" : "Empty the chest at " + chest.getX() + ", " + chest.getY() + ", " + chest.getZ()) + " and bring the loot to " + Hospital.name(a.hospital)
                     + ". Nothing counts until you're home.").withStyle(ChatFormatting.GREEN));
@@ -1026,11 +1128,15 @@ public final class Calls {
     private static void tickCall(ServerLevel level, Active a) {
         long now = level.getGameTime();
 
-        // Hospital members who walk into the zone join the call, also while everybody on it is offline.
+        // Hospital members who walk into the zone join the call, also while everybody on it is offline. Not if they are on another one: they may just be passing by.
         List<UUID> joined = new ArrayList<>();
         if (a.stage != Stage.EXTRACT) {
             for (ServerPlayer p : level.players()) {
                 if (!a.party.contains(p.getUUID()) && Claims.isMember(p, a.hospital) && inZone(p, a)) {
+                    if (onCall(p)) {
+                        if (leaveBlocker(p) == null && a.invited.add(p.getUUID())) p.sendSystemMessage(Component.literal("📟 This is your colleagues' call. Staying to help? ").withStyle(ChatFormatting.AQUA).append(joinButton()));
+                        continue;
+                    }
                     a.party.add(p.getUUID());
                     joined.add(p.getUUID());
                     p.sendSystemMessage(Component.literal("📟 You joined your hospital's call.").withStyle(ChatFormatting.AQUA));
@@ -1059,9 +1165,9 @@ public final class Calls {
         int before = a.killsNeeded();
         a.updateTeam(inZone, now);
         if (a.stage != Stage.EXTRACT) {
-            Helpers.start(a.hospital, joined, a.offer.triage.ordinal());
+            Helpers.start(a.hospital, a.id, joined, a.offer.triage.ordinal());
             Students.start(joined, a.offer.triage.ordinal());
-            Helpers.team(a.hospital, a.teamSize());
+            Helpers.team(a.id, a.teamSize());
         }
         if (a.stage == Stage.FIGHT && a.killsNeeded() != before) {
             for (ServerPlayer p : online) p.sendOverlayMessage(Component.literal("👥 Team of " + a.teamSize() + ": " + a.killsNeeded() + " patients to treat").withStyle(ChatFormatting.AQUA));
@@ -1105,7 +1211,7 @@ public final class Calls {
                 else chasers(a, online);
             }
         }
-        if (CALLS.get(a.hospital) == a) updateBars(a);
+        if (CALLS.containsKey(a.id)) updateBars(a);
     }
 
     /** Within the zone's radius, horizontally (structures are tall, ancient cities deep), in the zone's dimension. */
@@ -1127,7 +1233,7 @@ public final class Calls {
     private static void understaffed(ServerLevel level, Active a, List<ServerPlayer> inZone) {
         if (a.offer.dungeon == null || inZone.isEmpty()) return;
         int missing = a.missingHands();
-        for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 24, 256, a.radius() + 24), m -> belongsTo(m, a.hospital))) {
+        for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 24, 256, a.radius() + 24), m -> m.entityTags().contains(a.tag()))) {
             understaffed(m, Attributes.ATTACK_DAMAGE, missing * UNDERSTAFFED_DAMAGE_PCT / 100.0);
             understaffed(m, Attributes.MOVEMENT_SPEED, missing * UNDERSTAFFED_SPEED_PCT / 100.0);
         }
@@ -1172,7 +1278,7 @@ public final class Calls {
         if ((level.getGameTime() / 20) % every != 0) return;
         int cap = 5 + a.offer.triage.ordinal() * 2 + (a.offer.modifier == Modifier.FULL_MOON ? 4 : 0);
         int alive = level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 24, 256, a.radius() + 24),
-                m -> m.isAlive() && m.entityTags().contains(OF_TAG + a.hospital)).size();
+                m -> m.isAlive() && m.entityTags().contains(a.tag())).size();
         if (alive >= cap) return;
         RandomSource r = level.getRandom();
         int n = Math.min(cap - alive, a.offer.triage.waveSize + (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 2 : 0));
@@ -1206,7 +1312,7 @@ public final class Calls {
         mob.setHealth(mob.getMaxHealth());
         level.addFreshEntity(mob);   // gets its hospital name here (ThemedMobs)
         mob.addTag(TAG);
-        mob.addTag(OF_TAG + a.hospital);
+        mob.addTag(a.tag());
         mob.setPersistenceRequired();
         mob.setTarget(target);
         if (Kerstwacht.isActive() || a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.giveHat(mob);
@@ -1230,7 +1336,7 @@ public final class Calls {
         Active a = null;
         for (Active c : CALLS.values()) if (c.site != null && c.dim == p.level().dimension() && c.site.box.isInside(pos) && c.stage != Stage.TRAVEL && c.stage != Stage.EXTRACT) a = c;
         if (a == null) return false;
-        String no = !a.party.contains(p.getUUID()) ? "This one is taken by " + Hospital.name(a.hospital) + ". Please wait outside."
+        String no = !a.party.contains(p.getUUID()) ? Claims.isMember(p, a.hospital) ? "This is your colleagues' call. Join it first: /call join" : "This one is taken by " + Hospital.name(a.hospital) + ". Please wait outside."
                 : a.stage != Stage.FIGHT ? "Not now. Look behind you." : a.site.use(a, p, pos, block);
         if (no != null) p.sendOverlayMessage(Component.literal(no).withStyle(ChatFormatting.GOLD));
         return true;
@@ -1325,7 +1431,7 @@ public final class Calls {
         if (boss == null) return;
         if (boss instanceof Zombie z) z.setBaby(false);
         boss.addTag(BOSS_TAG);
-        boss.addTag(OF_TAG + a.hospital);
+        boss.addTag(a.tag());
         boss.setPersistenceRequired();
         boss.setCanPickUpLoot(false);
         set(boss, Attributes.ATTACK_DAMAGE, spec.damage);
@@ -1345,7 +1451,7 @@ public final class Calls {
         a.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.literal("☠ " + spec.name).withStyle(a.offer.triage.color),
                 a.offer.triage.bar, BossEvent.BossBarOverlay.NOTCHED_10);
         level.playSound(null, pos, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 4f, 1f);
-        for (ServerPlayer p : partyOnline(a)) {
+        for (ServerPlayer p : level.players()) if (inZone(p, a)) {   // rivals too: they'll want to know what that noise was
             title(p, Component.literal("☠ " + spec.name).withStyle(a.offer.triage.color, ChatFormatting.BOLD), Component.literal(spec.quote).withStyle(ChatFormatting.GRAY));
         }
     }
@@ -1391,7 +1497,7 @@ public final class Calls {
                     scale(intern, Attributes.SCALE, 0.65);
                     intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(ModItems.KERSTMUTS));
                 } else intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(ModItems.WHITE_COAT));
-                intern.addTag(OF_TAG + a.hospital);
+                intern.addTag(a.tag());
                 if (boss.getTarget() != null) intern.setTarget(boss.getTarget());
             }
             for (ServerPlayer p : online) if (p.distanceToSqr(boss) < 64 * 64)
@@ -1429,7 +1535,7 @@ public final class Calls {
                 if (m == null) continue;
                 add(m, Attributes.ARMOR, a.offer.triage.armorBonus);
                 m.addTag(TAG);
-                m.addTag(OF_TAG + a.hospital);
+                m.addTag(a.tag());
                 m.setTarget(p);
                 xray(m, a);
             }
@@ -1528,7 +1634,7 @@ public final class Calls {
         int labReports = (1 + a.offer.triage.ordinal() / 2) * (labLevel >= 3 ? 2 : 1);
         if (lab) Career.give(p, new ItemStack(ModItems.CASUSVERSLAG, labReports));
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
-        title(p, Component.literal(home ? "EXTRACTED" : "CALL FINISHED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
+        if (a.showedUp.contains(p.getUUID())) title(p, Component.literal(home ? "EXTRACTED" : "CALL FINISHED").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD),
                 Component.literal("+" + Wallet.format(base + extra) + " extraction bonus").withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal((home ? "🏥 Home safe!" : "🏥 " + (first == null ? "Your team" : first.getPlainTextName())
                 + " made it home, so the call is finished for everyone!") + " Extraction bonus " + Wallet.format(base) + Wallet.supplementText(extra)
@@ -1571,10 +1677,10 @@ public final class Calls {
     }
 
     private static void end(Active a, String msg, ChatFormatting color) {
-        CALLS.remove(a.hospital);
+        CALLS.remove(a.id);
         removeBars(a);
         if (a.chimney != null) a.chimney.remove();
-        Helpers.callEnded(a.hospital);
+        Helpers.callEnded(a.id);
         if (a.site != null) {
             a.site.open();
             SiteLock.callOver(a.site, a.party, a.hospital);
@@ -1584,7 +1690,7 @@ public final class Calls {
         ServerLevel level = server.getLevel(a.dim);
         if (level == null) return;
         for (Mob m : level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 64, 256, a.radius() + 64),
-                m -> m.entityTags().contains(OF_TAG + a.hospital) && !m.entityTags().contains(CHASER_TAG))) m.discard();
+                m -> m.entityTags().contains(a.tag()) && !m.entityTags().contains(CHASER_TAG))) m.discard();
     }
 
     private static void removeBars(Active a) {
@@ -1649,13 +1755,12 @@ public final class Calls {
      * join it by walking into the zone. Null when there is neither.
      */
     public static nl.hospimc.hud.HudState.Call hudCall(ServerPlayer p) {
-        Active a = null;
-        for (Active c : CALLS.values()) if (c.party.contains(p.getUUID())) a = c;
+        Active a = callOf(p);
         boolean joinable = a == null;
-        if (joinable) {
-            UUID h = Claims.hospitalOf(p);
-            a = h == null ? null : CALLS.get(h);
-            if (a == null || a.stage == Stage.EXTRACT) return null;
+        if (joinable) {   // the nearest one
+            a = callsOf(Claims.hospitalOf(p)).stream().filter(c -> c.stage != Stage.EXTRACT)
+                    .min(java.util.Comparator.comparingDouble(c -> c.dim == p.level().dimension() ? c.zone.distSqr(p.blockPosition()) : Double.MAX_VALUE)).orElse(null);
+            if (a == null) return null;
         }
         net.minecraft.network.chat.TextColor rgb = net.minecraft.network.chat.TextColor.fromLegacyFormat(a.offer.triage.color);
         String title = a.offer.dungeon != null ? "Code Zwart: " + a.offer.dungeon.displayName : a.offer.triage.displayName + ": " + a.offer.modifier.displayName;
@@ -1694,7 +1799,7 @@ public final class Calls {
     }
 
     /**
-     * What a Spoedbord in this hospital shows: its running call and the calls you can still take.
+     * What a Spoedbord in this hospital shows: its running calls and the ones you can still take.
      */
     public static SpoedbordBlockEntity.Screen screen(UUID hospital) {
         if (hospital == null || server == null) return SpoedbordBlockEntity.Screen.NO_SIGNAL;
@@ -1704,8 +1809,10 @@ public final class Calls {
         if (Rampenplan.isOffered(hospital)) waiting.add(Rampenplan.screenCall());
         for (Offer o : offersOnScreen(hospital)) waiting.add(screenCall(o, o.dungeon != null ? o.dungeon.where
                 : o.triage.minDist + "-" + o.triage.maxDist + " m " + COMPASS[(o.bearing + 4) % 8]));
-        Active a = CALLS.get(hospital);
-        return new SpoedbordBlockEntity.Screen(Hospital.name(hospital), java.util.Optional.ofNullable(a == null ? Rampenplan.screenRunning(hospital) : running(a)), List.copyOf(waiting));
+        List<SpoedbordBlockEntity.Running> running = new ArrayList<>();
+        for (Active a : callsOf(hospital)) running.add(running(a));
+        if (Rampenplan.isRunning(hospital)) running.add(Rampenplan.screenRunning(hospital));
+        return new SpoedbordBlockEntity.Screen(Hospital.name(hospital), List.copyOf(running), List.copyOf(waiting));
     }
 
     private static SpoedbordBlockEntity.Call screenCall(Offer o, String place) {
@@ -1777,14 +1884,23 @@ public final class Calls {
 
     // ───────────────────────────── status / command ─────────────────────────────
 
-    /** One line about p's hospital's current call, or null. */
+    private static Component joinButton() {
+        return Component.literal("[Join this call]").withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/call join")));
+    }
+
+    /** One line about the call p is on, or else about their hospital's calls; null if there are none. */
     public static String statusLine(ServerPlayer p) {
-        UUID h = Claims.hospitalOf(p);
-        Active a = h == null ? null : CALLS.get(h);
+        Active a = ownCall(p);
         Straggler s = onCall(p) ? null : STRAGGLERS.get(p.getUUID());
         if (s != null) return "The call is finished, but you're not home yet. " + (rideLeft(s) >= 0
                 ? "The free ride (/call home) waits another " + Ambulance.timeText(rideLeft(s)) + "." : "The free ride is gone, so you're walking.");
-        if (a == null) return null;
+        if (a != null) return describe(p, a);
+        List<Active> all = callsOf(Claims.hospitalOf(p));
+        return all.isEmpty() ? null : all.size() + " calls running. " + all.stream().map(c -> describe(p, c)).collect(java.util.stream.Collectors.joining("; "));
+    }
+
+    private static String describe(ServerPlayer p, Active a) {
         String where = switch (a.stage) {
             case TRAVEL -> "on the way, " + zoneText(p, a);
             case FIGHT -> (a.site == null ? "" : a.site.objective() + ", ") + Math.min(a.kills, a.killsNeeded()) + "/" + a.killsNeeded() + " patients treated";
@@ -1806,9 +1922,15 @@ public final class Calls {
                     Ambulance.rideHome(c.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("join").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    for (Active a : callsOf(Claims.hospitalOf(p))) if (inZone(p, a)) return join(p, a.id) ? 1 : 0;
+                    c.getSource().sendFailure(Component.literal("Stand in the zone of your colleagues' call first, or click it on the Spoedbord."));
+                    return 0;
+                }))
                 .then(Commands.literal("abandon").executes(c -> {
                     if (!abandon(c.getSource().getPlayerOrException())) {
-                        c.getSource().sendFailure(Component.literal("Your hospital isn't on a call."));
+                        c.getSource().sendFailure(Component.literal(hasCall(Claims.hospitalOf(c.getSource().getPlayerOrException())) ? "You're not on one of those calls. That's up to their teams." : "Your hospital isn't on a call."));
                         return 0;
                     }
                     return 1;
@@ -1824,8 +1946,7 @@ public final class Calls {
                         .then(hereCommand())
                         .then(Commands.literal("boss").executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
-                            UUID h = Claims.hospitalOf(p);
-                            Active a = h == null ? null : CALLS.get(h);
+                            Active a = ownCall(p);
                             if (a == null || a.stage != Stage.FIGHT) { c.getSource().sendFailure(Component.literal("No call in the fight stage.")); return 0; }
                             a.kills = a.killsNeeded();
                             if (a.site != null) a.site.skip(p.level().getGameTime());
@@ -1849,7 +1970,7 @@ public final class Calls {
     private static boolean testCall(ServerPlayer p, Triage t, Offer offer) {
         UUID h = Claims.hospitalOf(p);
         if (h == null) { p.sendSystemMessage(Component.literal("You need a hospital first: get invited to one, or open your own.").withStyle(ChatFormatting.RED)); return false; }
-        Active old = CALLS.get(h);
+        Active old = callOf(p);
         if (old != null) end(old, null, null);
         RandomSource r = p.getRandom();
         Modifier mod = r.nextInt(Modifier.RANDOM.size() + 1) == 0 ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
@@ -1874,7 +1995,7 @@ public final class Calls {
         Active a = new Active(h, o, zone, p.level().dimension());
         a.site = site;
         a.party.add(p.getUUID());
-        CALLS.put(h, a);
+        CALLS.put(a.id, a);
         startHelpers(a);
         p.sendSystemMessage(Component.literal("Test call: " + o.triage.displayName + ", " + o.twist() + ", boss " + o.actualBoss().name + " at " + zone.toShortString()).withStyle(ChatFormatting.AQUA));
         return true;
