@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "hospimc:item/waiting_room_magazine"
+    "layer0": "hospimc:item/praktijk_pc"
   }
 }
