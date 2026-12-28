@@ -103,8 +103,8 @@ public final class Calls {
 
     /** Difficulty, as on an emergency department's triage board. */
     public enum Triage {
-        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 300, 8, 1.6, 1.2, 2, 2, 2, 1, 25, 2, 25),
-        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 450, 12, 2.2, 1.5, 5, 3, 4, 2, 60, 4, 50),
+        GROEN("Groen", "Non-urgent", ChatFormatting.GREEN, BossEvent.BossBarColor.GREEN, 0, 150, 400, 8, 1.6, 1.2, 2, 2, 2, 1, 25, 2, 25),
+        GEEL("Geel", "Urgent", ChatFormatting.YELLOW, BossEvent.BossBarColor.YELLOW, 1, 250, 550, 12, 2.2, 1.5, 5, 3, 4, 2, 60, 4, 50),
         ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120, 6, 75),
         ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250, 8, 100),
         /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
@@ -500,6 +500,9 @@ public final class Calls {
             list = new ArrayList<>();
             RandomSource r = server.overworld().getRandom();
             int max = (trauma ? Triage.ROOD : er ? MAX_SPOEDARTS : MAX_BASIC).ordinal(), top = Math.min(topTriage(hospital), max);
+            // Every call in its own direction, away from where the last ones were.
+            GlobalPos desk = Claims.coreOf(hospital);
+            List<Integer> bearings = CallPlaces.directions(desk == null ? BlockPos.ZERO : desk.pos(), CallPlaces.last(server, hospital), r);
             for (int i = 0; i < OFFER_COUNT; i++) {
                 // Mostly calls you can take; sometimes one tier above, as a "not yet" teaser.
                 int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
@@ -507,14 +510,14 @@ public final class Calls {
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
                 if (er && triage.ordinal() >= Triage.ORANJE.ordinal() && r.nextFloat() < SpecialCall.CHANCE) {
-                    list.add(SpecialCall.random(triage, r.nextInt(8), r));
+                    list.add(SpecialCall.random(triage, bearings.get(i), r));
                     continue;
                 }
                 List<Boss> bosses = BOSSES.get(triage);
-                list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), r.nextInt(8)));
+                list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), bearings.get(i)));
             }
             // Takes the place of the last one, in the hardest colour somebody here can take.
-            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(OFFER_COUNT - 1, Kerstwacht.offer(Triage.values()[top], r.nextInt(8)));
+            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(OFFER_COUNT - 1, Kerstwacht.offer(Triage.values()[top], bearings.get(OFFER_COUNT - 1)));
             if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
                 List<Dungeon> dungeons = new ArrayList<>(List.of(Dungeon.values()));
                 for (int i = 0; i < (uz ? UZ_DUNGEONS : 1); i++) {
@@ -689,7 +692,7 @@ public final class Calls {
         UUID h = Claims.hospitalOf(p);
         ServerLevel level = server.overworld();
         BlockPos core = Claims.coreOf(h).pos();
-        BlockPos zone = o.dungeon == null ? pickZone(level, core, o) : findDungeon(core, o.dungeon);
+        BlockPos zone = o.dungeon == null ? pickZone(level, h, core, o) : findDungeon(core, o.dungeon);
         if (zone == null) {
             boolean taken = o.dungeon != null && nearestStructure(core, o.dungeon) != null;
             p.sendOverlayMessage(Component.literal(o.dungeon == null ? "Dispatch couldn't find a free address (only ocean out there?). Try another call."
@@ -702,6 +705,7 @@ public final class Calls {
         a.party.add(p.getUUID());
         for (ServerPlayer m : level.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(16), m -> Claims.isMember(m, h))) a.party.add(m.getUUID());
         CALLS.put(h, a);
+        if (o.dungeon == null) CallPlaces.remember(server, h, zone);
         startHelpers(a);
         OFFERS.getOrDefault(h, new ArrayList<>()).remove(o);
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
@@ -780,18 +784,13 @@ public final class Calls {
         return site == null ? null : site.zone();
     }
 
-    private static BlockPos pickZone(ServerLevel level, BlockPos core, Offer o) {
-        RandomSource r = level.getRandom();
-        for (int attempt = 0; attempt < 24; attempt++) {
-            // First try the direction the board promised; if that's all ocean, any direction will do.
-            double angle = (attempt < 10 ? o.bearing * 45 + r.nextInt(45) - 22 : r.nextInt(360)) * Math.PI / 180.0;
-            int dist = o.triage.minDist + r.nextInt(Math.max(1, o.triage.maxDist - o.triage.minDist));
-            int x = core.getX() + (int) Math.round(-Math.sin(angle) * dist);
-            int z = core.getZ() + (int) Math.round(Math.cos(angle) * dist);
-            if (Claims.ownerAt(level, new BlockPos(x, 0, z)) != null) continue;   // not in somebody's base
-            if (overlapsCall(Level.OVERWORLD, new BlockPos(x, 0, z), ZONE_RADIUS)) continue;   // nor on another hospital's call
-            level.getChunk(x >> 4, z >> 4);
-            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+    /** Somewhere on dry land, preferably where this hospital hasn't been lately. Null if it's all ocean, or taken. */
+    private static BlockPos pickZone(ServerLevel level, UUID hospital, BlockPos core, Offer o) {
+        for (BlockPos p : CallPlaces.candidates(core, o.bearing, o.triage.minDist, o.triage.maxDist, CallPlaces.last(server, hospital), level.getRandom())) {
+            if (Claims.ownerAt(level, p) != null) continue;   // not in somebody's base
+            if (overlapsCall(Level.OVERWORLD, p, ZONE_RADIUS)) continue;   // nor on another hospital's call
+            level.getChunk(p.getX() >> 4, p.getZ() >> 4);
+            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p);
             if (!level.getBlockState(top.below()).getFluidState().isEmpty() || top.getY() <= level.getMinY() + 1) continue;
             return top;
         }
@@ -815,11 +814,13 @@ public final class Calls {
         OFFER_DAY.remove(hospital);
         OFFER_ER.remove(hospital);
         OFFER_UNSEEN.remove(hospital);
+        CallPlaces.forget(server, hospital);
     }
 
     // ───────────────────────────── events ─────────────────────────────
 
     public static void init() {
+        CallPlaces.init();
         CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> registerCommand(d));
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
