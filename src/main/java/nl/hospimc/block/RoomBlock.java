@@ -68,7 +68,7 @@ public class RoomBlock extends FurnitureBlock implements EntityBlock {
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide() || type != ModBlocks.ROOM_ENTITY) return null;
+        if (level.isClientSide() || type != ModBlocks.ROOM_ENTITY && type != ModBlocks.NUMBER_ENTITY) return null;
         return (BlockEntityTicker<T>) (BlockEntityTicker<Entity>) RoomBlock::tick;
     }
 
@@ -110,8 +110,10 @@ public class RoomBlock extends FurnitureBlock implements EntityBlock {
         UUID owner;
 
         public Entity(BlockPos pos, BlockState state) {
-            super(ModBlocks.ROOM_ENTITY, pos, state);
+            this(ModBlocks.ROOM_ENTITY, pos, state);
         }
+
+        protected Entity(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
         @Override
         public void preRemoveSideEffects(BlockPos pos, BlockState state) {

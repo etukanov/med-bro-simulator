@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Furniture you can sit on: the armchair, the wheelchair and the old benches in the Wachtzaal. */
+/** Furniture you can sit on: the Waiting Room Bench, the armchair, the wheelchair and the old benches in the Wachtzaal. */
 public class SeatBlock extends FurnitureBlock implements BenchSeat.Seat {
     private final String line;
 

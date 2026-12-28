@@ -115,7 +115,7 @@ public class DeskMenu extends ButtonMenu {
     private static Item iconItem(Room r) {
         return switch (r) {
             case PHARMACY -> ModItems.PILL_STRIP;
-            case WAITING_ROOM -> Items.OAK_STAIRS;
+            case WAITING_ROOM -> ModItems.TICKET_MACHINE;
             case CAFETERIA -> ModItems.COFFEE;
             case LAB -> Items.BREWING_STAND;
             case ICU -> Items.BED.red();
