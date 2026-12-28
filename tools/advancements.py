@@ -65,6 +65,8 @@ A = [
  ("room_2", "hired", "lab_bench", "Somebody Actually Works Here", "Work in a hospital with a level II room", dict(quiet=True)),
  ("room_3", "room_2", "mri_scanner", "Where the Budget Went", "Work in a hospital with a level III room", dict(quiet=True, frame="goal")),
  ("bijscholing", "room_2", "ects", "Only Came for the Sandwiches", "Follow a Bijscholing at the Lecture Podium", {}),
+ ("spreekuur", "hired", "stethoscope", "The Doctor Will See You Now", "Find out what a patient of the Spreekuur really has", {}),
+ ("ward_round", "spreekuur", "nurses_station", "And How Are We Today?", "Do your round on the Ward and send somebody home happy", {}),
  ("rampenplan", "hired", "minecraft:goat_horn", "Please Take a Number", "Defend your hospital in a Rampenplan and get your budget signed", dict(frame="goal")),
  ("surprise_events", "hired", "minecraft:clock", "Never a Dull Day", "Bring all six kinds of surprise events to a good end", dict(frame="challenge", parts=EVENTS)),
  ("wachtdienst", "hired", "pager", "Sleep Is for the Patients", "Survive a wachtdienst", dict(frame="goal")),
