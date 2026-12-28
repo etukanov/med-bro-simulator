@@ -30,7 +30,7 @@ import java.util.UUID;
 /**
  * Room block menu: status and requirements, and (Lab) brew vaccines.
  * Shop rooms get extra rows: the Pharmacy two "Kopen" rows (consumables and medication), the Facturation department a "Terugbetaling" (trade-in)
- * row (its last button sells an old weapon, a trinket or medication, which you choose by clicking it in your inventory) a "Kopen" row and a row of metals (iron, gold, diamonds). Everything is paid from your euro wallet.
+ * row (its last button sells an old weapon, armor, a trinket or medication, which you choose by clicking it in your inventory) a "Kopen" row and a row of metals (iron, gold, diamonds). Everything is paid from your euro wallet.
  * The Lecture Hall has a row to pick your gear (or click it in your inventory) and a row of Bijscholing courses for it.
  */
 public class RoomMenu extends ButtonMenu {
@@ -63,7 +63,7 @@ public class RoomMenu extends ButtonMenu {
         };
     }
 
-    /** Facturation: the button that sells the chosen weapon, trinket or medication, right after the trade-ins. */
+    /** Facturation: the button that sells the chosen weapon, armor, trinket or medication, right after the trade-ins. */
     private static final int SELL = 17;
     /** Slot of the first trade-in (Facturation row 2) and of the first offer, after the row's label. */
     private static final int TRADE_IN_START = 10;
@@ -288,18 +288,20 @@ public class RoomMenu extends ButtonMenu {
         return st;
     }
 
-    /** "Second-hand goods": how it works, or the chosen weapon, trinket or medication with its price. */
+    /** "Second-hand goods": how it works, or the chosen weapon, armor, trinket or medication with its price. */
     private net.minecraft.world.item.ItemStack sellIcon() {
         net.minecraft.world.item.ItemStack chosen = chosen();
         List<Component> lore = new ArrayList<>();
         if (chosen.isEmpty()) {
-            lore.add(line("Click an old weapon, a trinket or medication", ChatFormatting.YELLOW));
+            lore.add(line("Click an old weapon, armor, a trinket or medication", ChatFormatting.YELLOW));
             lore.add(line("in your inventory below to choose it.", ChatFormatting.YELLOW));
             for (nl.hospimc.item.GearTier t : nl.hospimc.item.GearTier.values()) {
                 int euros = nl.hospimc.world.Shop.gearPrice(t);
                 lore.add(line(t.label + ": " + (euros > 0 ? nl.hospimc.career.Wallet.format(euros) : "not for sale"), euros > 0 ? t.color : ChatFormatting.DARK_GRAY));
             }
-            lore.add(line("Worn weapons pay less, down to half.", ChatFormatting.GRAY));
+            lore.add(line("Damaged weapons and armor pay less, down to half.", ChatFormatting.GRAY));
+            lore.add(line("Armor that is cheap to make: Uncommon " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.cheapPrice(nl.hospimc.item.GearTier.UNCOMMON))
+                    + ", Rare " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.cheapPrice(nl.hospimc.item.GearTier.RARE)) + ".", ChatFormatting.GRAY));
             lore.add(line("Medication: about a quarter of the Pharmacy price.", ChatFormatting.GRAY));
             lore.add(line("Lightly used, mostly on patients.", ChatFormatting.DARK_GRAY));
             return icon(Items.CHEST, Component.literal("💶 Second-hand goods").withStyle(ChatFormatting.GOLD), lore, false);
@@ -315,7 +317,7 @@ public class RoomMenu extends ButtonMenu {
                 lore.add(line("Sell " + n + " of " + chosen.getCount() + ": " + nl.hospimc.career.Wallet.format(all + nl.hospimc.career.Wallet.supplement(viewer, all)), ChatFormatting.GRAY));
             }
             if (chosen.isDamaged()) {
-                int full = nl.hospimc.world.Shop.gearPrice(nl.hospimc.item.GearTier.of(chosen.getItem()));
+                int full = nl.hospimc.world.Shop.unusedPrice(chosen.getItem());
                 if (euros < full) lore.add(line("Unused it would pay " + nl.hospimc.career.Wallet.format(full) + ".", ChatFormatting.GRAY));
             }
             if (nl.hospimc.world.Shop.isMedication(chosen)) lore.add(line("Resealed. Nobody counts the pills.", ChatFormatting.DARK_GRAY));
