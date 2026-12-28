@@ -1396,6 +1396,7 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Kleedkast** (locker) | Iron–Medical Fabric–Iron / Iron–Chest–Iron / Iron–Medical Fabric–Iron | right-click swaps your armor and both trinkets with the outfit inside |
 | **Hospital Bed** | 3 Wool / 3 Iron Ingots / Iron Nugget, empty, Iron Nugget | sleep and respawn in it like any bed; counts as a bed for the ICU and the Emergency Department |
 | **TL Lamp** | 3 Iron Ingots / Glass Pane, Redstone Torch, Glass Pane (makes 4) | hangs under a ceiling, light level 15, so no monsters spawn around it; lamps in a row form one long strip; counts as a lantern for the Operating Room |
+| **RMA-vat** (trash bin) | Yellow Dye / Iron Ingot, Chest, Iron Ingot / Iron Ingot | 27 slots for things you don't want any more; emptied at the next sunrise |
 | **Iron Lung** | 3 Iron Ingots / Glass Pane, Hospital Bed, Piston / 3 Iron Ingots | two blocks long; right-click for one breath |
 | **Ticket Machine** | Red Dye, Paper, Red Dye / Iron Ingot / Iron Ingot | the room block of the Waiting Room; right-click: take a number (staff of a hospital with a Waiting Room: sneak + right-click) |
 | **Waiting Room Bench** | Wool / 3 Wool / Iron Ingot, empty, Iron Ingot (makes 4) | right-click: sit down; put a few side by side for a row. Counts as a seat for the Waiting Room, Cafeteria, Lecture Hall and PAAZ |
@@ -1417,6 +1418,11 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the
 clothes on the floor. Villagers don't claim Hospital Beds.
+
+Whatever you put in an RMA-vat (risicohoudend medisch afval) is gone for good at the next sunrise, also when nobody is near. Until then
+you can take it back out, and the clock in its screen says how long you have. A glove hangs over the edge while there is something
+inside. It refuses Legendary items, the packed Reception Desk, and backpacks, shulker boxes and bundles that aren't empty.
+Breaking the bin drops the waste on the floor.
 
 ### Hospital Signs
 
