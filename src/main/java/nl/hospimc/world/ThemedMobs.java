@@ -3,6 +3,7 @@ package nl.hospimc.world;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
 import nl.hospimc.registry.ModItems;
 
 import java.util.Map;
@@ -25,7 +27,7 @@ import java.util.Map;
 /**
  * Gives hostile overworld mobs a hospital theme the moment they first load: a themed name (shown when
  * you look at them), hospital clothes on zombies and skeletons, and resource-pack skins for creepers,
- * spiders and witches. About 1 in 60 is a rare variant: bigger, tougher, with a gold name, and it drops
+ * spiders and witches. About 1 in 60 is a rare variant: bigger (if there is room), tougher, with a gold name, and it drops
  * Patient Files and sometimes a key item when a player kills it. Each mob is only rolled once.
  * The gold name only shows while you can see the mob, never through walls (MobRendererMixin).
  */
@@ -34,6 +36,7 @@ public final class ThemedMobs {
     private static final String STAR = "★ ";
     private static final String ROLLED = "hospimc_rolled";
     private static final float RARE_CHANCE = 1f / 60f;
+    private static final float RARE_SCALE = 1.3f;
 
     /** entity id → {normal name, rare name} */
     private static final Map<String, String[]> NAMES = Map.ofEntries(
@@ -70,7 +73,7 @@ public final class ThemedMobs {
                 mob.addTag(RARE);
                 mob.setCustomName(Component.literal(STAR + names[1]).withStyle(ChatFormatting.GOLD));
                 mob.setCustomNameVisible(true);
-                scale(mob, Attributes.SCALE, 1.3);
+                if (fitsAt(level, mob, RARE_SCALE)) scale(mob, Attributes.SCALE, RARE_SCALE);
                 scale(mob, Attributes.MAX_HEALTH, 2.0);
                 mob.setHealth(mob.getMaxHealth());
             } else {
@@ -95,6 +98,21 @@ public final class ThemedMobs {
     /** Recognised by its name, because clients don't know a mob's tags. */
     public static boolean isRare(Mob mob) {
         return mob.getCustomName() != null && mob.getCustomName().getString().startsWith(STAR);
+    }
+
+    /**
+     * Whether the mob has room to be this many times its size where it stands. The game picked the spot for its
+     * normal size, so in a 2-block-high cave a bigger one would have its head in the ceiling and suffocate.
+     */
+    private static boolean fitsAt(ServerLevel level, Mob mob, float factor) {
+        if (mob.isPassenger()) return false;
+        AABB box = mob.getDimensions(mob.getPose()).scale(factor).makeBoundingBox(mob.position());
+        // This runs while chunks load: asking for a neighbour that isn't there yet could hang the server.
+        AABB around = box.inflate(1);
+        for (int x = SectionPos.blockToSectionCoord(around.minX); x <= SectionPos.blockToSectionCoord(around.maxX); x++)
+            for (int z = SectionPos.blockToSectionCoord(around.minZ); z <= SectionPos.blockToSectionCoord(around.maxZ); z++)
+                if (level.getChunkSource().getChunkNow(x, z) == null) return false;
+        return level.noCollision(mob, box);
     }
 
     private static void scale(Mob mob, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attr, double factor) {
