@@ -42,9 +42,9 @@ public final class ModItems {
 
     // ── Resources: study them at a Study Desk for XP ──
     public static final Item BANDAGE = register("bandage", p -> new ResourceItem(p, 2,
-            sp -> sp.heal(4f), 40, "dress your wound (+2 ♥)"), new Item.Properties().stacksTo(16));
+            sp -> sp.heal(4f), 40, "dress your wound (+2 ♥)"), new Item.Properties());
     public static final Item PILL_STRIP = register("pill_strip", p -> new ResourceItem(p, 3,
-            sp -> sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0)), 100, "regeneration"), new Item.Properties().stacksTo(16));
+            sp -> sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0)), 100, "regeneration"), new Item.Properties());
     public static final Item BLOOD_SAMPLE = register("blood_sample", p -> new ResourceItem(p, 5), new Item.Properties());
     public static final Item ECTS = register("ects", p -> new ResourceItem(p, 10), new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final Item TEXTBOOK = register("textbook", p -> new ResourceItem(p, 15), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
@@ -214,7 +214,7 @@ public final class ModItems {
             GearText.of("anyone", "Left over from 2020. The basement still has 40,000 of them.", "Immune to Infection"), null, 0, null);
 
     // ── Drinks ──
-    public static final Item COFFEE = register("coffee", nl.hospimc.item.CoffeeItem::new, new Item.Properties().stacksTo(16)
+    public static final Item COFFEE = register("coffee", nl.hospimc.item.CoffeeItem::new, new Item.Properties()
             .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).alwaysEdible().build(),
                     net.minecraft.world.item.component.Consumables.DEFAULT_DRINK)
             .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE));
