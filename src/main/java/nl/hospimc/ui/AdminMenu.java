@@ -590,7 +590,7 @@ public final class AdminMenu {
         RAMPENPLAN_REST(Group.HOSPITALS, "rampenplanRestDays", "Days of rest", ModItems.COFFEE, "Days without a Rampenplan after one", 0, 100, 1, 5, " days"),
         SPREEKUUR(Group.HOSPITALS, "spreekuurEnabled", "Spreekuur", ModItems.STETHOSCOPE, "Hospitals can open their doors for patients"),
         SURPRISES(Group.HOSPITALS, "randomEventsEnabled", "Surprise events", Items.FIREWORK_ROCKET, "Now and then something odd happens at a hospital"),
-        SURPRISE_DAYS(Group.HOSPITALS, "randomEventDays", "Days between", Items.CLOCK, "In-game days between two surprise events, on average", 1, 100, 1, 5, " days"),
+        SURPRISE_DAYS(Group.HOSPITALS, "randomEventDays", "Surprise every", Items.CLOCK, "In-game days between two surprise events, on average", 1, 100, 1, 5, " days"),
 
         CRATES(Group.WORLD, "structureCrateMultiplier", "Crates", ModItems.SUPPLY_CRATE, "How often structures nobody has visited yet hold a crate. 1 = normal", 0, 10, 0.25, 1, "×"),
         SICK(Group.WORLD, "patientIntervalSeconds", "Sick villagers", ModItems.PILL_STRIP, "Seconds between chances that a villager falls ill. 0 = never", 0, 3600, 10, 60, " s"),
