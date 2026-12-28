@@ -183,7 +183,8 @@ public final class ClassKit {
         }
     }
 
-    private static boolean hostile(ServerPlayer p, LivingEntity e) {
+    /** A monster, a player, or a mob that is after this player. */
+    static boolean hostile(ServerPlayer p, LivingEntity e) {
         return e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player
                 || e instanceof net.minecraft.world.entity.Mob m && m.getTarget() == p;
     }
