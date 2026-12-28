@@ -35,7 +35,7 @@ public enum Rank {
 
     // ---- Endgame (tier 6-8). Each one remembers its branch (see branch()), so your class instruments,
     // armor set and ultimates keep working. No new weapons or gear and no buffs for tiers 6-8 (Eldar, 2026-12-21):
-    // they unlock a Fellowship (second sub-specialty) and the top hospital tiers (Career.perksOf).
+    // they unlock a Fellowship (second sub-specialty), a Leerstoel (third) and the top hospital tiers (Career.perksOf).
     // Tier 6: Fellowship.
     STAFLID_INTERNE("Staflid Interne", 6, 9000, ChatFormatting.BLUE, null),
     STAFLID_HEELKUNDE("Staflid Heelkunde", 6, 9000, ChatFormatting.RED, null),
@@ -117,7 +117,7 @@ public enum Rank {
      * How many sub-specialty perks this rank may hold: one from Specialist / Huisarts, two from
      * Staflid / Praktijkhouder up. For the sub-specialty perk grid.
      */
-    public int subSpecialtySlots() { return tier >= 6 ? 2 : tier == 5 ? 1 : 0; }
+    public int subSpecialtySlots() { return tier >= 8 ? 3 : tier >= 6 ? 2 : tier == 5 ? 1 : 0; }
 
     /** Name shown in chat and on the HUD (every rank, Professors included, already names its field). */
     public String fullName() { return displayName; }

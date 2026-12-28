@@ -43,7 +43,7 @@ import java.util.function.Supplier;
 /**
  * Sub-specialty perks. When you reach Chirurg (Specialist Heelkunde), Internist (Specialist Interne Geneeskunde)
  * or Huisarts you claim ONE sub-specialty from that class's list, at your Study Desk; the endgame ranks of the same
- * branch (Staflid, Praktijkhouder and up) can start a Fellowship: a second sub-specialty (Rank.subSpecialtySlots). Choices are remembered per
+ * branch (Staflid, Praktijkhouder and up) can start a Fellowship: a second sub-specialty, and a Professor gets a Leerstoel: a third (Rank.subSpecialtySlots). Choices are remembered per
  * branch: if you retrain to another tier-5 class you can claim one for that class too, and your old ones come back
  * if you ever switch back. Changing your mind costs SWITCH_PRICE euros (swap). Saved as branch id → comma-separated sub-specialty ids.
  */
@@ -226,8 +226,11 @@ public enum SubSpecialty {
         if (c.contains(s)) return "You already have it.";
         int slots = r.subSpecialtySlots();
         if (c.size() >= slots) {
-            return slots <= 1 ? "You already chose " + c.get(0).displayName + ". From Staflid/Praktijkhouder you can start a Fellowship for a second one."
-                    : "You already have a sub-specialty and a Fellowship. No fellowship hopping.";
+            return switch (slots) {
+                case 0, 1 -> "You already chose " + c.get(0).displayName + ". From Staflid/Praktijkhouder you can start a Fellowship for a second one.";
+                case 2 -> "You already have a sub-specialty and a Fellowship. A Professor gets a Leerstoel: a third one.";
+                default -> "You already have three. Leave something for the colleagues.";
+            };
         }
         return null;
     }
@@ -240,7 +243,7 @@ public enum SubSpecialty {
         }
         Map<String, String> m = new HashMap<>(p.getAttachedOrElse(DATA, Map.of()));
         List<String> ids = new ArrayList<>();
-        boolean fellowship = !chosen(p, s.rank).isEmpty();
+        int place = chosen(p, s.rank).size();
         for (SubSpecialty c : chosen(p, s.rank)) ids.add(c.id());
         ids.add(s.id());
         m.put(s.rank.id(), String.join(",", ids));
@@ -250,10 +253,11 @@ public enum SubSpecialty {
         p.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 20, 0.5, 0.5, 0.5, 0);
         p.level().getServer().getPlayerList().broadcastSystemMessage(
                 Component.literal("🩺 ").append(p.getName().copy().withStyle(ChatFormatting.BOLD))
-                        .append(Component.literal(fellowship ? " started a Fellowship in " : " picked the sub-specialty ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal(place == 0 ? " picked the sub-specialty " : place == 1 ? " started a Fellowship in " : " was given the Leerstoel in ").withStyle(ChatFormatting.GRAY))
                         .append(Component.literal(s.displayName).withStyle(s.rank.color))
                         .append(Component.literal(". \"" + s.motto + "\"").withStyle(ChatFormatting.ITALIC, ChatFormatting.DARK_GRAY)), false);
-        if (fellowship) p.sendSystemMessage(Component.literal("🎓 Congratulations on your Fellowship! More work, same pay.").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (place == 1) p.sendSystemMessage(Component.literal("🎓 Congratulations on your Fellowship! More work, same pay.").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (place == 2) p.sendSystemMessage(Component.literal("🪑 Congratulations on your Leerstoel! It's a chair. You will never sit on it.").withStyle(ChatFormatting.LIGHT_PURPLE));
         return true;
     }
 
@@ -275,7 +279,7 @@ public enum SubSpecialty {
         return swapBlocker(p, old);
     }
 
-    /** Pays SWITCH_PRICE and puts next in the place of old: a first pick stays the first pick, a Fellowship stays the Fellowship. */
+    /** Pays SWITCH_PRICE and puts next in the place of old: a first pick stays the first pick, a Fellowship stays the Fellowship, a Leerstoel the Leerstoel. */
     public static boolean swap(ServerPlayer p, SubSpecialty old, SubSpecialty next) {
         String why = swapBlocker(p, old, next);
         if (why == null && !Wallet.spend(p, SWITCH_PRICE)) why = "You need " + Wallet.format(SWITCH_PRICE) + ".";
