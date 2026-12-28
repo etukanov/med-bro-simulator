@@ -31,6 +31,7 @@ import java.util.List;
  * /medbro hud        toggle the rank bar
  * /medbro menu       Het Dossier (Y key); /medbro hospital ... the hospital menu (U key), invites and members
  (exams: Study Desk menu; upgrades, storage: Reception Desk menu; vaccines: Lab Bench)
+ * /medbro admin      the admin menu (operators)
  * /medbro admin ...  setrank / addxp / reset / resethospital / handover / drop / pandemic / nightshift / event (operators)
  */
 public final class CareerCommand {
@@ -76,6 +77,11 @@ public final class CareerCommand {
                 }))
                 .then(Commands.literal("admin")
                         .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        .executes(c -> {
+                            if (nl.hospimc.ui.AdminMenu.open(c.getSource().getPlayerOrException())) return 1;
+                            c.getSource().sendFailure(Component.literal("Your game can't show the menu: install the same version of the mod as the server."));
+                            return 0;
+                        })
                         .then(Commands.literal("setrank")
                                 .then(setRankNode()))
                         .then(Commands.literal("addxp")
