@@ -3,6 +3,7 @@ package nl.hospimc.world;
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -34,6 +35,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.Item;
@@ -932,6 +934,7 @@ public final class Calls {
     // ───────────────────────────── events ─────────────────────────────
 
     public static void init() {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> { if (entity instanceof AbstractCubeMob cube) toughenSplit(cube); });
         CallPlaces.init();
         CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> registerCommand(d));
 
@@ -1301,12 +1304,7 @@ public final class Calls {
         mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
         if (mob instanceof Zombie z) z.setBaby(a.offer.modifier == Modifier.PEDIATRIC_OUTBREAK);
-        double hp = a.offer.triage.hpMult * (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 0.6 : 1.0);
-        scale(mob, Attributes.MAX_HEALTH, hp);
-        scale(mob, Attributes.ATTACK_DAMAGE, a.offer.triage.dmgMult);
-        add(mob, Attributes.ARMOR, a.offer.triage.armorBonus);
-        add(mob, Attributes.ARMOR_TOUGHNESS, a.offer.triage.armorBonus / 3.0);
-        if (a.offer.triage.ordinal() >= 2) add(mob, Attributes.KNOCKBACK_RESISTANCE, 0.3);
+        toughen(mob, a);
         if (a.site != null) set(mob, Attributes.FOLLOW_RANGE, 48);   // the building is bigger than they can normally see
         mob.setHealth(mob.getMaxHealth());
         level.addFreshEntity(mob);   // gets its hospital name here (ThemedMobs)
@@ -1319,6 +1317,27 @@ public final class Calls {
         if (special != null) special.prepare(mob);
         xray(mob, a);
         return mob;
+    }
+
+    /** The health, damage and armor of this call's colour, on top of what the monster has of its own. */
+    private static void toughen(Mob mob, Active a) {
+        double hp = a.offer.triage.hpMult * (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 0.6 : 1.0);
+        scale(mob, Attributes.MAX_HEALTH, hp);
+        scale(mob, Attributes.ATTACK_DAMAGE, a.offer.triage.dmgMult);
+        add(mob, Attributes.ARMOR, a.offer.triage.armorBonus);
+        add(mob, Attributes.ARMOR_TOUGHNESS, a.offer.triage.armorBonus / 3.0);
+        if (a.offer.triage.ordinal() >= 2) add(mob, Attributes.KNOCKBACK_RESISTANCE, 0.3);
+    }
+
+    /** A magma cube that splits makes new small ones: still patients of the call, but with the plain health of their size. */
+    private static void toughenSplit(AbstractCubeMob cube) {
+        AttributeInstance hp = cube.getAttribute(Attributes.MAX_HEALTH);
+        if (!cube.entityTags().contains(TAG) || hp == null || hp.getBaseValue() > cube.getSize() * cube.getSize()) return;   // not ours, or already done
+        for (Active a : CALLS.values()) if (cube.entityTags().contains(a.tag())) {
+            toughen(cube, a);
+            cube.setHealth(cube.getMaxHealth());
+            return;
+        }
     }
 
     // ── our own buildings: steps instead of just waves ──
