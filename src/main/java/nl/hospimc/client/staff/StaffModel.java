@@ -46,6 +46,8 @@ public class StaffModel extends HumanoidModel<StaffRenderState> {
                 .texOffs(94, 4).addBox(-1.5f, -10, -6, 3, 3, 2)                               // headlamp
                 .texOffs(104, 0).addBox(-5.4f, -6, -1.5f, 1, 3, 3)                            // headset, ear side
                 .texOffs(112, 0).addBox(-5.2f, -3, -5, 1, 1, 5), PartPose.ZERO);              // headset, microphone
+        head.addOrReplaceChild("visor", CubeListBuilder.create()
+                .texOffs(0, 68).addBox(-4.5f, 0, -4, 9, 1, 4), PartPose.offsetAndRotation(0, -9, -4.6f, 0.2f, 0, 0));   // eyeshade
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
                 .texOffs(0, 24).addBox(-4, 0, -3, 8, 12, 6), PartPose.ZERO);
         body.addOrReplaceChild("coat", CubeListBuilder.create()

@@ -16,6 +16,7 @@ BOXES = {
     'phone': (104, 0, 1, 3, 3), 'mic': (112, 0, 1, 1, 5), 'body': (0, 24, 8, 12, 6), 'coat': (28, 24, 8, 19, 6),
     'apron': (56, 24, 8, 17, 6), 'badge': (84, 24, 2, 3, 1), 'pack': (96, 24, 8, 11, 4), 'r_arm': (0, 50, 4, 12, 4), 'r_sleeve': (16, 50, 4, 12, 4),
     'l_arm': (32, 50, 4, 12, 4), 'l_sleeve': (48, 50, 4, 12, 4), 'r_leg': (64, 50, 4, 12, 4), 'l_leg': (80, 50, 4, 12, 4),
+    'visor': (0, 68, 9, 1, 4),
 }
 SIDES = ('right', 'front', 'left', 'back')
 
@@ -224,6 +225,46 @@ def apotheker():
     s.art('r_sleeve', 'right', 0, 2, ['.gg.', 'gggg', 'gggg', '.gg.'], {'g': '17b04b'}); s.art('l_sleeve', 'left', 0, 2, ['.gg.', 'gggg', 'gggg', '.gg.'], {'g': '17b04b'})
     s.spectacles('2a2d33'); s.rect('glasses', 'front', 0, 2, 9, 1, None)                                  # half-moon rims
     s.save('apotheker')
+
+
+def boekhouder():
+    """A grey cardigan with elbow patches, a green eyeshade, a pencil behind the ear and eyebrows that already found the mistake."""
+    s = Skin(8)
+    s.person('e6bf9f', 'd2a582', '8a8580', '4a4a3a', 'a8705c')
+    s.rect('head', 'front', 1, 4, 6, 1, 'e6bf9f', 3)
+    s.art('head', 'front', 0, 3, ['bb....bb', '.bb..bb.'], {'b': '6f6a66'})                                    # the frown
+    s.clothes('f1f1ec', 'd2d2ca', '4a4038', '231a15')
+    s.hair('9a9590', 0, 6, 7); s.fill('hair', None, ('top',))                                              # what's left of it
+    s.art('body', 'front', 3, 0, ['tt', 'tT', 'tt', 'Tt', 'tt', 'tT', 'tt', 'Tt', '.t'], {'t': '7a2430', 'T': 'c9a24a'})
+    s.coat('80858c', '62666d', 13)
+    for y in (5, 8, 11): s.rect('coat', 'front', 2, y, 1, 1, '3a3330', 0)
+    for a in ('r_sleeve', 'l_sleeve'): s.rect(a, 'back', 0, 4, 4, 3, '6b4a2e', 3)                             # elbow patches
+    s.art('coat', 'front', 5, 8, ['r.b'], {'r': 'c2202c', 'b': '2a5fb0'})                                  # pens
+    s.fill('cap', '1c5a34', SIDES, 1, 2); s.fill('visor', '2fa85a', noise=4)                              # the eyeshade
+    s.rect('visor', 'front', 0, 0, 9, 1, '1c5a34', 2)
+    s.art('phone', 'right', 0, 1, ['pyy'], {'p': 'f0a8a0', 'y': 'f2c230'}); s.rect('phone', 'front', 0, 1, 1, 1, '2a2a2a', 0)
+    s.spectacles('2b2622')
+    s.save('boekhouder')
+
+
+def stamp():
+    """The model and texture of what the Boekhouder holds. Not an item of its own, like the flashlight."""
+    import json
+    base = os.path.join(OUT, '../../..')
+    im = Image.new('RGBA', (16, 16))
+    for (x, y), c in (((0, 0), '8a5630'), ((8, 0), '2b2622'), ((0, 8), 'c2202c'), ((8, 8), '5f3819')):
+        for j in range(8):
+            for i in range(8): im.putpixel((x + i, y + j), tuple(max(0, min(255, k + (10 if (i + j) % 3 == 0 else 0))) for k in rgb(c)) + (255,))
+    im.save(os.path.join(base, 'textures/item/stamp.png'))
+    WOOD, DARK, INK, KNOB = [0, 0, 8, 8], [8, 0, 16, 8], [0, 8, 8, 16], [8, 8, 16, 16]
+    def box(frm, to, uv):
+        return {'from': frm, 'to': to, 'faces': {f: {'uv': uv, 'texture': '#t'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
+    model = {'textures': {'t': 'hospimc:item/stamp', 'particle': 'hospimc:item/stamp'}, 'elements': [
+        box([4.5, 4.5, 1], [11.5, 11.5, 2], INK), box([4, 4, 2], [12, 12, 5], WOOD), box([7, 7, 5], [9, 9, 10], DARK), box([6, 6, 10], [10, 10, 14], KNOB)],
+        'display': {h: {'rotation': [0, 0, 0], 'translation': [0, 2, -1], 'scale': [0.7, 0.7, 0.7]} for h in ('thirdperson_righthand', 'thirdperson_lefthand')}}
+    with open(os.path.join(base, 'models/item/stamp.json'), 'w') as f: json.dump(model, f, indent=2); f.write('\n')
+    with open(os.path.join(base, 'items/stamp.json'), 'w') as f:
+        f.write('{\n  "model": {\n    "type": "minecraft:model",\n    "model": "hospimc:item/stamp"\n  }\n}\n')
 
 
 def receptionist(name, patrick):
@@ -470,7 +511,7 @@ def flashlight():
 if __name__ == '__main__':
     bewakingsagent(); portrait('bewakingsagent'); flashlight()
     co_assistent(); verpleegkundige(); ambulancier(); stagiair()
-    spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker()
+    spoedarts(); radiologisch_technoloog(); klinisch_bioloog(); anatoom_patholoog(); psychiater(); apotheker(); boekhouder(); stamp()
     receptionist('receptionist', False); receptionist('receptionist_patrick', True)
     receptionist_retired(); receptionist_student(); receptionist_night(); receptionist_tenerife(); receptionist_kerst()
     for look in ('', '_patrick', '_retired', '_student', '_night', '_tenerife', '_kerst'): portrait('receptionist' + look)   # Receptionist.Look
