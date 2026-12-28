@@ -233,7 +233,7 @@ for m in re.finditer(r'trinket\("([a-z_]+)".*?"[^"]*"\);', mi, re.S):   # trinke
     if texts: src.setdefault(m.group(1), []).append('Bonus: ' + ', '.join(texts))
 def kind(i):
     h = helper.get(i)
-    if i == 'amputation_saw': return 'Ultimate'
+    if i in ('amputation_saw', 'da_vinci_arm'): return 'Ultimate'
     if i == 'bone_saw': return 'Instrument'
     if h in ('armor', 'classArmor', 'oddArmor') or i == 'student_pass': return 'Armor'
     if h == 'trinket': return 'Trinket'

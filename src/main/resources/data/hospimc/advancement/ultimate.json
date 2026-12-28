@@ -19,7 +19,12 @@
               "hospimc:mri_magnet",
               "hospimc:prescription_pen",
               "hospimc:propofol_pump",
-              "hospimc:transfusion_bag"
+              "hospimc:transfusion_bag",
+              "hospimc:da_vinci_arm",
+              "hospimc:crash_cart",
+              "hospimc:fecal_transplant",
+              "hospimc:gamma_knife",
+              "hospimc:waiting_room_magazine"
             ]
           }
         ]

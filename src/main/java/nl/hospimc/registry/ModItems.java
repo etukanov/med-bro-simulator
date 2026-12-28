@@ -109,6 +109,17 @@ public final class ModItems {
     public static final Item RECTAL_THERMOMETER = weapon("rectal_thermometer", Weapons.RectalThermometer::new, ToolMaterial.DIAMOND, 7f, -2.4f, Rarity.RARE);
     public static final Item COFFEE_THERMOS = weapon("coffee_thermos", Weapons.CoffeeThermos::new, ToolMaterial.NETHERITE, 10f, -2.8f, Rarity.EPIC);
 
+    // ── The second Legendary of every final class ──
+    public static final Item DA_VINCI_ARM = legendary("da_vinci_arm", Weapons.DaVinciArm::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 10f, -2.7f)
+            .attributes(longArm(15, 1.3, Weapons.DaVinciArm.REACH)));
+    public static final Item CRASH_CART = ultimate("crash_cart", Weapons.CrashCart::new, ToolMaterial.NETHERITE, 16f, -2.9f);
+    public static final Item FECAL_TRANSPLANT = ultimate("fecal_transplant", Weapons.FecalTransplant::new, ToolMaterial.NETHERITE, 12f, -2.4f);
+    public static final Item GAMMA_KNIFE = ultimate("gamma_knife", Weapons.GammaKnife::new, ToolMaterial.NETHERITE, 6f, -2.4f);
+    public static final Item WAITING_ROOM_MAGAZINE = ultimate("waiting_room_magazine", Weapons.WaitingRoomMagazine::new, ToolMaterial.NETHERITE, 11f, -2.6f);
+    /** Every Legendary class weapon, two per final class: what a Code Zwart boss can drop. */
+    public static final List<Item> ULTIMATES = List.of(AMPUTATION_SAW, DA_VINCI_ARM, PROPOFOL_PUMP, CRASH_CART, TRANSFUSION_BAG, FECAL_TRANSPLANT,
+            MRI_MAGNET, GAMMA_KNIFE, PRESCRIPTION_PEN, WAITING_ROOM_MAGAZINE);
+
     // ── Armor ──
     public static final ArmorMaterial COAT_MATERIAL = new ArmorMaterial(12,
             Map.of(ArmorType.HELMET, 2, ArmorType.CHESTPLATE, 6, ArmorType.LEGGINGS, 5, ArmorType.BOOTS, 2, ArmorType.BODY, 6),
@@ -223,9 +234,9 @@ public final class ModItems {
     /** Thrown like a shuriken by anyone; crafted 8 at a time. */
     // Crafting components (no XP value: they are made, not studied)
     public static final Item STERILE_STEEL = register("sterile_steel", p -> new nl.hospimc.item.KeyItem(p, "Component: scissors, surgical kits, circuit boards, rooms"), new Item.Properties());
-    public static final Item SURGICAL_KIT = register("surgical_kit", p -> new nl.hospimc.item.KeyItem(p, "Component: surgeon set, Operating Room, Amputation Saw"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final Item SURGICAL_KIT = register("surgical_kit", p -> new nl.hospimc.item.KeyItem(p, "Component: surgeon set, Operating Room, Legendary weapons"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final Item MEDICAL_FABRIC = register("medical_fabric", p -> new nl.hospimc.item.KeyItem(p, "Component: Reinforced Coat, medicine consultant set"), new Item.Properties());
-    public static final Item CIRCUIT_BOARD = register("circuit_board", p -> new nl.hospimc.item.KeyItem(p, "Component: ICU, Radiology Dept., Helipad, MRI Magnet"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final Item CIRCUIT_BOARD = register("circuit_board", p -> new nl.hospimc.item.KeyItem(p, "Component: ICU, Radiology Dept., Helipad, Legendary weapons"), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final Item SURGICAL_SCISSORS = register("surgical_scissors", nl.hospimc.item.ScissorsItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     public static final Item HOSPITAL_BADGE = register("hospital_badge", nl.hospimc.item.BadgeItem::new, new Item.Properties().stacksTo(64));
     /** Legendary in rarity only: any class can throw it, so it stays weaker than the class ultimates. */
@@ -542,17 +553,28 @@ public final class ModItems {
                 .repairable(repairs(basic ? "repairs_basic_instruments" : "repairs_instruments"));
     }
 
+    /** Damage per hit, hits per second and extra reach in blocks of a weapon with a longer arm than a sword. */
+    private static net.minecraft.world.item.component.ItemAttributeModifiers longArm(double damage, double speed, double reach) {
+        return jab(damage, (float) (1 / speed)).withModifierAdded(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(HospiMC.id("weapon_reach"), reach,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND);
+    }
+
     /** A Legendary class weapon: never breaks. */
     private static Item ultimate(String name, Function<Item.Properties, Item> factory, ToolMaterial mat, float dmg, float speed) {
-        return nl.hospimc.item.GearTier.set(register(name, factory, new Item.Properties().sword(mat, dmg, speed).rarity(Rarity.EPIC)
+        return legendary(name, factory, new Item.Properties().sword(mat, dmg, speed));
+    }
+
+    private static Item legendary(String name, Function<Item.Properties, Item> factory, Item.Properties sword) {
+        return nl.hospimc.item.GearTier.set(register(name, factory, sword.rarity(Rarity.EPIC)
                 .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)), nl.hospimc.item.GearTier.LEGENDARY);
     }
 
-    /** The five huisarts weapons: a throw with one of them makes the others wait too. */
-    public static java.util.List<Item> huisartsWeapons() { return java.util.List.of(RECTAL_THERMOMETER, DOCTORS_BAG, PRESCRIPTION_PAD, COFFEE_THERMOS, PRESCRIPTION_PEN); }
+    /** The six huisarts weapons: a throw with one of them makes the others wait too. */
+    public static java.util.List<Item> huisartsWeapons() { return java.util.List.of(RECTAL_THERMOMETER, DOCTORS_BAG, PRESCRIPTION_PAD, COFFEE_THERMOS, PRESCRIPTION_PEN, WAITING_ROOM_MAGAZINE); }
 
-    /** The five radioloog weapons, which share one recharge. */
-    public static java.util.List<Item> radiologyWeapons() { return java.util.List.of(CONTRAST_INJECTOR, XRAY_GUN, ULTRASOUND_PROBE, PACS_MOUSE, MRI_MAGNET); }
+    /** The six radioloog weapons, which share one recharge. */
+    public static java.util.List<Item> radiologyWeapons() { return java.util.List.of(CONTRAST_INJECTOR, XRAY_GUN, ULTRASOUND_PROBE, PACS_MOUSE, MRI_MAGNET, GAMMA_KNIFE); }
 
     private static TagKey<Item> repairs(String tag) { return TagKey.create(Registries.ITEM, HospiMC.id(tag)); }
 

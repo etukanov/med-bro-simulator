@@ -108,11 +108,11 @@ LOOKUP = [
     ("Switching", "In tier 4 and 5 you can retrain at the Study Desk, no exam.\n\n**Tier 4**: 6 Patient Files.\n**Tier 5**: a Training Position + 6 Patient Files."),
 ]),
 ("CLASSES", "The five classes", [
-    ("Chirurg", "**Melee damage.** Jump crits and stacking bleeding.\n\n**Full set**: +6 hearts, Strength, Haste, hits bleed, bleeding monsters heal you.\n\n**Ultimate**: Amputation Saw."),
-    ("Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +4 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimate**: Propofol Pump."),
-    ("Internist", "**Sustain.** Every hit heals you. Heals the team too.\n\n**Full set**: +3 hearts, Resistance, immune to poison, bleeding, infection.\n\n**Ultimate**: Transfusion Bag."),
-    ("Radioloog", "**Ranged.** Beams pierce. Sneak + right-click: see through walls.\n\n**Full set**: +6 hearts, Resistance, Speed, Night Vision, stronger beams.\n\n**Ultimate**: MRI Magnet."),
-    ("Huisarts", "**All-rounder.** Sneak + right-click: melee or ranged.\n\n**Full set**: +8 hearts, Resistance, Strength, Speed II, no fall damage.\n\n**Ultimate**: Prescription Pen."),
+    ("Chirurg", "**Melee damage.** Jump crits and stacking bleeding.\n\n**Full set**: +6 hearts, Strength, Haste, hits bleed, bleeding monsters heal you.\n\n**Ultimates**: Amputation Saw, Da Vinci Arm."),
+    ("Anesthesist", "**Tank.** Full swings slow and weaken.\n\n**Full set**: +4 hearts, Resistance, immune to slowness and weakness.\n\n**Ultimates**: Propofol Pump, Crash Cart."),
+    ("Internist", "**Sustain.** Every hit heals you. Heals the team too.\n\n**Full set**: +3 hearts, Resistance, immune to poison, bleeding, infection.\n\n**Ultimates**: Transfusion Bag, Fecal Transplant."),
+    ("Radioloog", "**Ranged.** Beams pierce. Sneak + right-click: see through walls.\n\n**Full set**: +6 hearts, Resistance, Speed, Night Vision, stronger beams.\n\n**Ultimates**: MRI Magnet, Gamma Knife."),
+    ("Huisarts", "**All-rounder.** Sneak + right-click: melee or ranged.\n\n**Full set**: +8 hearts, Resistance, Strength, Speed II, no fall damage.\n\n**Ultimates**: Prescription Pen, Waiting Room Magazine."),
 ]),
 ("ITEMS", "Gear rules", [
     ("Gear rules", "Rarer gear lasts longer. **Legendary** never breaks, and needs **Q** twice to drop.\n\nTwo **trinket** slots and a **backpack** slot sit next to your character. Open the backpack with **B**. All of it drops when you die."),
