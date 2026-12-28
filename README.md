@@ -576,9 +576,8 @@ day once somebody opens the board.
    on the call gets a **free ride home** with all their loot: click **[Ride home]** in the chat or type `/call home` (right-clicking a
    Voorschrift Liggend Vervoer works too, and doesn't use it up). Pick up the loot first: the ambulance takes 10 seconds, and if you
    move or get hit you have to call it again. It also comes to the Nether and the End. Walking is fine too. Die and the loot lies where you
-   fell, for anyone to pick up. The whole server is told roughly where you cleared the call, and **ambulance
-   chasers** (Malpractice Lawyers, Debt Collectors, Rival Hospital Interns...) spawn around you every 45–65 s
-   until the call is finished, the first after 25 s.
+   fell, for anyone to pick up. The whole server is told roughly where you cleared the call.
+   Pharma Reps and ambulance chasers that are still around leave the moment the mini-boss is down, and no new ones come.
 5. **First one home finishes the call for everyone.** As soon as one colleague who went to the address steps inside your hospital, the
    whole team gets the extraction bonus and the hospital can take the next call. Whoever is still out there keeps the free ride home for
    **3 minutes** (with a reminder in the last one); after that they walk. Their loot still only counts once they're home. A colleague
@@ -689,7 +688,8 @@ The ride home, once the call is cleared, is free (see above).
 Flu Season (hits can infect you, +25%), Strike Day (Weakness in the zone, +50%), Full Moon (twice the waves, +40%),
 Power Outage (Darkness, +30%), Boron & Boulpaep Exam Week (textbook drops, the boss throws de Boron and may drop it from Oranje up, +20%),
 RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but weaker patients, +20%),
-Lawyers on Site (more chasers, the first 3 s after the mini-boss, +75%).
+Lawyers on Site (**ambulance chasers**: Malpractice Lawyers, Debt Collectors, Rival Hospital Interns... join the mini-boss after 3 s, a new
+group every 25–45 s once the last one is beaten; they leave when the mini-boss is down, +75%).
 
 **Special calls.** Nearly half of the Oranje and Rood calls have a story of their own: always the same colour, with their own patients, twist and mini-boss, at a normal address.
 The mini-bosses are as tough as the others of that colour. They need a Spoedarts, like every call with a modifier (`world/SpecialCall.java`).
