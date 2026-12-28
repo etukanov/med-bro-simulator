@@ -1059,8 +1059,7 @@ public final class Calls {
         if (a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.loot(loot, r);
         if (a.offer.dungeon != null) {
             // The best loot in the game: ultimate weapons (each still only usable by its own class) and key items.
-            List<Item> ultimates = List.of(ModItems.AMPUTATION_SAW, ModItems.MRI_MAGNET, ModItems.PRESCRIPTION_PEN, ModItems.PROPOFOL_PUMP, ModItems.TRANSFUSION_BAG);
-            if (r.nextFloat() < 0.15f) put(loot, ultimates.get(r.nextInt(ultimates.size())), 1);
+            if (r.nextFloat() < 0.15f) put(loot, ModItems.ULTIMATES.get(r.nextInt(ModItems.ULTIMATES.size())), 1);
             if (r.nextFloat() < 0.40f) put(loot, ModItems.RIZIV_NUMBER, 1);
             put(loot, ModItems.TRAINING_POSITION, 1);
             put(loot, ModItems.ADRENALINE, 2 + r.nextInt(3));

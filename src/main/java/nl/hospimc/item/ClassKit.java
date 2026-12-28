@@ -324,11 +324,16 @@ public final class ClassKit {
      * item tag minecraft:knocks_back_players_even_with_zero_damage, or vanilla drops the hit when the target is a player.
      */
     static void dart(ServerLevel level, ServerPlayer p, ItemStack weapon, ItemStack look, float damage, float speed) {
+        dart(level, p, weapon, look, damage, speed, 0f);
+    }
+
+    /** The same, {@code turn} degrees to the right of where the player looks. */
+    static void dart(ServerLevel level, ServerPlayer p, ItemStack weapon, ItemStack look, float damage, float speed, float turn) {
         Snowball dart = new Snowball(level, p, look.copyWithCount(1));
         dart.addTag(DART_TAG + ":" + damage);
         dart.addTag(DART_WEAPON_TAG + ":" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(weapon.getItem()).getPath());
         markThrown(level, dart, weapon);
-        dart.shootFromRotation(p, p.getXRot(), p.getYRot(), 0f, speed, 0.5f);
+        dart.shootFromRotation(p, p.getXRot(), p.getYRot() + turn, 0f, speed, 0.5f);
         level.addFreshEntity(dart);
         level.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.6f, 1.8f);
     }

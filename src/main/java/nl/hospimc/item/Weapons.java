@@ -646,7 +646,7 @@ public final class Weapons {
     }
 
     // ════════════════════════════════════════════════════════════════════
-    // More tier-5 weapons. Every final class now has 1 Rare, 3 Epic and 1 Legendary weapon.
+    // More tier-5 weapons. Every final class has 1 Rare, 3 Epic and 2 Legendary weapons (the second ones are at the end).
     // ════════════════════════════════════════════════════════════════════
 
     /** The living enemy the player looks at within range, or null. */
@@ -964,6 +964,242 @@ public final class Weapons {
         }
         @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) {
             return sneaking ? 0 : ClassKit.ranged(stack) ? 20 : 400;
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════
+    // The second Legendary of every final class (Eldar, 2026-12-28). Each plays differently from the first one:
+    // the numbers stay close, so which one you carry is a matter of taste.
+    // ════════════════════════════════════════════════════════════════════
+
+    /** Enemies near a point that an area effect may hit: not through walls, and it leaves villagers, staff, pets and farm animals alone. */
+    private static List<LivingEntity> splash(ServerLevel level, ServerPlayer p, LivingEntity center, double radius) {
+        return level.getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(radius),
+                e -> e != center && e.isAlive() && e.distanceTo(center) <= radius && ClassKit.hostile(p, e) && ClassKit.mayHurt(p, e)
+                        && !(e instanceof Player pl && (pl.isSpectator() || pl.isCreative())) && center.hasLineOfSight(e));
+    }
+
+    /** Chirurg: the surgical robot. Fast and with a long arm, where the Amputation Saw is slow and hits everyone around you. */
+    public static class DaVinciArm extends MedicalWeapon {
+        private static final int COOLDOWN = 200;
+        private static final double RANGE = 12;
+        private static final int CUTS = 3;
+        private static final float CUT_DAMAGE = 4f;
+        /** Extra reach in blocks, set as an attribute in ModItems. */
+        public static final double REACH = 1;
+
+        public DaVinciArm(Properties props) {
+            super(props, EnumSet.of(Rank.SPECIALIST_HEELKUNDE), "Chirurg", COOLDOWN, "Two million euros. Takes out the same appendix, only slower.",
+                    "+" + (int) REACH + " block reach",
+                    hit("Bleeding for 4s, stacks up to II"),
+                    precisionCut(5),
+                    rightClick(COOLDOWN, "operate from a distance, " + CUTS + " cuts of " + (int) CUT_DAMAGE + " damage + Bleeding II for 4s to the enemy you look at (" + (int) RANGE + " blocks)"));
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            ClassKit.stackBleed(attacker, target, 80, 2);
+            ClassKit.surgicalCrit(level, attacker, target, 5f);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            LivingEntity t = lookTarget(p, RANGE);
+            if (t == null) {
+                p.sendOverlayMessage(Component.literal("No patient on the table. The robot is still rebooting anyway.").withStyle(ChatFormatting.GRAY));
+                return false;
+            }
+            for (int i = 0; i < CUTS && t.isAlive(); i++) ClassKit.bonusDamage(level, p, t, CUT_DAMAGE);
+            t.addEffect(new MobEffectInstance(ModEffects.BLEEDING, 80, 1), p);
+            Vec3 a = p.getEyePosition().add(0, -0.4, 0), b = t.position().add(0, t.getBbHeight() * 0.6, 0);
+            for (int i = 1; i <= 12; i++) {
+                Vec3 v = a.lerp(b, i / 12.0);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+            }
+            level.sendParticles(ParticleTypes.SWEEP_ATTACK, b.x, b.y, b.z, CUTS, 0.4, 0.4, 0.4, 0);
+            level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, b.x, b.y, b.z, 8, 0.3, 0.4, 0.3, 0.1);
+            level.playSound(null, p.blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, 0.6f, 1.8f);
+            level.playSound(null, t.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1f, 1.5f);
+            return true;
+        }
+    }
+
+    /** Anesthesist: the crash cart. Gets you into the fight, where the Propofol Pump keeps the fight away from you. */
+    public static class CrashCart extends MedicalWeapon {
+        private static final int COOLDOWN = 240;
+        private static final double LENGTH = 6, HALF_WIDTH = 1.5;
+        private static final float RAM_DAMAGE = 8f;
+
+        public CrashCart(Properties props) {
+            super(props, EnumSet.of(Rank.SPECIALIST_ANESTHESIE), "Anesthesist", COOLDOWN, "One wheel doesn't turn. It's always this one.",
+                    chargedHit("Slowness II + Weakness I for 3s"),
+                    rightClick(COOLDOWN, "ram " + (int) LENGTH + " blocks forward, " + (int) RAM_DAMAGE + " damage, a shove and Slowness II + Weakness II for 3s to every enemy in the way. Absorption I for you for 8s"));
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            if (ClassKit.heavy(attacker)) ClassKit.sedate(level, attacker, target, 60, 1, 0);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            Vec3 dir = Vec3.directionFromRotation(0, p.getYRot());
+            Vec3 from = p.position();
+            for (LivingEntity e : enemiesNear(level, p, LENGTH + HALF_WIDTH)) {
+                if (!ClassKit.hostile(p, e) || Math.abs(e.getY() - p.getY()) > 2.5 || !p.hasLineOfSight(e)) continue;
+                Vec3 d = e.position().subtract(from);
+                double along = d.x * dir.x + d.z * dir.z, side = d.x * -dir.z + d.z * dir.x, reach = HALF_WIDTH + e.getBbWidth() / 2;
+                if (along < -0.5 || along > LENGTH + e.getBbWidth() / 2 || Math.abs(side) > reach) continue;
+                ClassKit.bonusDamage(level, p, e, RAM_DAMAGE);
+                ClassKit.sedate(level, p, e, 60, 1, 1);
+                // Out of the way: to the side they are on already, and a bit along
+                double s = side < 0 ? -1 : 1;
+                e.knockback(0.9, dir.z * s - dir.x * 0.5, -dir.x * s - dir.z * 0.5, level.damageSources().playerAttack(p), RAM_DAMAGE);
+                level.sendParticles(ParticleTypes.CRIT, e.getX(), e.getY() + 1, e.getZ(), 10, 0.3, 0.4, 0.3, 0.2);
+            }
+            p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 0));
+            // The player's own client moves the player, so it has to hear about the push (like the vanilla spear's lunge)
+            p.setDeltaMovement(dir.x * 1.3, Math.max(0.2, p.getDeltaMovement().y), dir.z * 1.3);
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
+            p.applyPostImpulseGraceTime(10);
+            level.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.2, p.getZ(), 20, 0.4, 0.1, 0.4, 0.05);
+            level.playSound(null, p.blockPosition(), SoundEvents.MINECART_RIDING, SoundSource.PLAYERS, 0.6f, 1.6f);
+            level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.3f, 1.8f);
+            p.sendOverlayMessage(Component.literal("🚨 Coming through! Coming through!").withStyle(ChatFormatting.RED));
+            return true;
+        }
+    }
+
+    /** Internist: the fecal transplant. Cures the team and ruins the day of a whole group, where the Transfusion Bag is about your own health. */
+    public static class FecalTransplant extends MedicalWeapon {
+        private static final int COOLDOWN = 240;
+        private static final double RANGE = 14, SPLASH = 4, TEAM = 8;
+        private static final float DAMAGE = 12f;
+
+        public FecalTransplant(Properties props) {
+            super(props, EnumSet.of(Rank.SPECIALIST_INTERNE), "Internist", COOLDOWN, "The donor wishes to remain anonymous.",
+                    hit("+1.5 ♥ for you, 25% chance of Nausea for 3s"),
+                    rightClick(COOLDOWN, (int) DAMAGE + " damage + Weakness II + Nausea for 5s to the enemy you look at (" + (int) RANGE + " blocks) and enemies within " + (int) SPLASH
+                            + " blocks of it. You and your teammates get +4 ♥ and lose all bad effects, except Burnout"));
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            ClassKit.drain(level, attacker, target, 3f);
+            if (level.getRandom().nextFloat() < 0.25f) target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 60, 0), attacker);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            LivingEntity t = lookTarget(p, RANGE);
+            if (t != null) {
+                List<LivingEntity> hit = new java.util.ArrayList<>(splash(level, p, t, SPLASH));
+                hit.add(t);
+                for (LivingEntity e : hit) {
+                    ClassKit.bonusDamage(level, p, e, DAMAGE);
+                    e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1), p);
+                    e.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0), p);
+                    if (e instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("💩 You have received a donation.").withStyle(ChatFormatting.GOLD));
+                }
+                var mess = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.MUD.defaultBlockState());
+                level.sendParticles(mess, t.getX(), t.getY() + 1, t.getZ(), 80, SPLASH / 3, 0.5, SPLASH / 3, 0.1);
+                level.playSound(null, t.blockPosition(), SoundEvents.SLIME_ATTACK, SoundSource.PLAYERS, 1.5f, 0.6f);
+            }
+            for (Player a : alliesNear(level, p, TEAM)) {
+                a.heal(8f);
+                // Burnout stays: only rest helps against that
+                for (MobEffectInstance e : List.copyOf(a.getActiveEffects()))
+                    if (e.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL && !e.is(ModEffects.BURNOUT)) a.removeEffect(e.getEffect());
+                level.sendParticles(ParticleTypes.HEART, a.getX(), a.getY() + 1.8, a.getZ(), 3, 0.3, 0.2, 0.3, 0);
+            }
+            level.playSound(null, p.blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.PLAYERS, 1f, 0.6f);
+            p.sendOverlayMessage(Component.literal("💩 Transplanted. Your gut flora has never been better.").withStyle(ChatFormatting.GOLD));
+            return true;
+        }
+    }
+
+    /** Radioloog: the Gamma Knife. Two hundred beams that meet in one spot, where the MRI Magnet hits everyone in a line. */
+    public static class GammaKnife extends MedicalWeapon {
+        private static final int COOLDOWN = 35;
+        private static final double RANGE = 36, SPLASH = 3;
+        private static final float DAMAGE = 18f, SPLASH_DAMAGE = 10f;
+
+        public GammaKnife(Properties props) {
+            super(props, EnumSet.of(Rank.SPECIALIST_RADIOLOGIE), "Radioloog", COOLDOWN, "Not a knife. Nobody reads the leaflet.",
+                    hit("Glowing for 5s"),
+                    rightClick(COOLDOWN, "all beams meet on the first enemy in line (" + (int) RANGE + " blocks), " + (int) DAMAGE + " damage, and " + (int) SPLASH_DAMAGE + " to enemies within " + (int) SPLASH + " blocks of it"),
+                    FLUOROSCOPY);
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), attacker);
+        }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            if (p.isShiftKeyDown()) return ClassKit.fluoroscopy(level, p);
+            LivingEntity t = lookTarget(p, RANGE);
+            level.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6f, 2f);
+            if (t == null) {   // a miss costs the recharge too, like the other beams
+                Vec3 end = p.getEyePosition().add(p.getViewVector(1f).scale(8));
+                rays(level, p.getEyePosition().add(0, -0.2, 0), end, 0);
+                return true;
+            }
+            float extra = nl.hospimc.world.ArmorSets.radioloogSet(p) ? 1f : 0f;
+            Vec3 focus = t.position().add(0, t.getBbHeight() * 0.6, 0);
+            List<LivingEntity> around = splash(level, p, t, SPLASH);   // before the hit: the target may be gone after it
+            ClassKit.bonusDamage(level, p, t, DAMAGE + extra);
+            for (LivingEntity e : around) ClassKit.bonusDamage(level, p, e, SPLASH_DAMAGE + extra);
+            rays(level, p.getEyePosition().add(0, -0.2, 0), focus, 1.2);
+            level.sendParticles(ParticleTypes.END_ROD, focus.x, focus.y, focus.z, 25, 0.2, 0.2, 0.2, 0.15);
+            level.playSound(null, t.blockPosition(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.8f, 1.6f);
+            return true;
+        }
+        /** Four beams that start {@code spread} blocks apart and meet in {@code focus}. */
+        private static void rays(ServerLevel level, Vec3 from, Vec3 focus, double spread) {
+            Vec3 dir = focus.subtract(from);
+            Vec3 side = new Vec3(-dir.z, 0, dir.x).normalize().scale(spread);
+            for (Vec3 off : List.of(side, side.scale(-1), new Vec3(0, spread, 0), Vec3.ZERO)) {
+                Vec3 start = from.add(off).add(dir.normalize());
+                int n = (int) Math.max(2, dir.length() / 1.2);
+                for (int i = 0; i < n; i++) {
+                    Vec3 v = start.lerp(focus, i / (double) n);
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+                }
+            }
+        }
+        @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) { return sneaking ? 0 : COOLDOWN; }
+    }
+
+    /** Huisarts: the waiting room magazine. Keeps a crowd busy, where the Prescription Pen is for one patient at a time. */
+    public static class WaitingRoomMagazine extends MedicalWeapon {
+        private static final int MELEE_COOLDOWN = 300, RANGED_COOLDOWN = 20;
+        private static final double RADIUS = 5;
+        private static final int PAGES = 3;
+        private static final float PAGE_DAMAGE = 8f, FAN = 5f;
+
+        public WaitingRoomMagazine(Properties props) {
+            super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", MELEE_COOLDOWN, "From 2009. Someone already did the crossword. Wrong.",
+                    hit("+0.5 ♥ for you, 25% chance they start reading: Slowness II + Blindness for 2s"),
+                    melee(MELEE_COOLDOWN, "\"please take a seat\", Slowness IV for 3s to enemies within " + (int) RADIUS + " blocks, and mobs forget about you. +4 ♥ for you"),
+                    ranged(RANGED_COOLDOWN, "throw a fan of " + PAGES + " loose pages, " + (int) PAGE_DAMAGE + " damage each"),
+                    SWITCH_STANCE);
+        }
+        @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
+            attacker.heal(1f);
+            if (level.getRandom().nextFloat() >= 0.25f) return;
+            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), attacker);
+            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0), attacker);
+            if (target instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("📰 \"Ten tips for a flat stomach\"... interesting.").withStyle(ChatFormatting.GRAY));
+        }
+        @Override protected boolean hasStances() { return true; }
+        @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
+            if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
+            if (ClassKit.ranged(stack)) {
+                for (int i = 0; i < PAGES; i++)
+                    ClassKit.dart(level, p, stack, new ItemStack(net.minecraft.world.item.Items.PAPER), PAGE_DAMAGE, 1.8f, (i - (PAGES - 1) / 2f) * FAN);
+                level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1.4f);
+                return true;
+            }
+            for (LivingEntity e : enemiesNear(level, p, RADIUS)) {
+                if (!ClassKit.hostile(p, e) || !p.hasLineOfSight(e)) continue;
+                e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 3), p);
+                if (e instanceof net.minecraft.world.entity.Mob m && m.getTarget() == p) m.setTarget(null);
+                if (e instanceof ServerPlayer tp) tp.sendOverlayMessage(Component.literal("🪑 Please take a seat. The doctor is running 90 minutes late.").withStyle(ChatFormatting.DARK_GREEN));
+                level.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY() + e.getBbHeight() + 0.3, e.getZ(), 1, 0, 0, 0, 0);
+            }
+            p.heal(8f);
+            level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 1.2f);
+            p.sendOverlayMessage(Component.literal("🪑 Please take a seat, the doctor will be with you shortly.").withStyle(ChatFormatting.GREEN));
+            return true;
+        }
+        @Override protected int cooldownTicks(ServerPlayer p, ItemStack stack, boolean sneaking) {
+            return sneaking ? 0 : ClassKit.ranged(stack) ? RANGED_COOLDOWN : MELEE_COOLDOWN;
         }
     }
 }

@@ -21,3 +21,4 @@
 - `advancements.py` writes the advancements (texts, icons, tree). Edit the list in it, then run it; `--list` prints them.
 - `mod_icon.py` paints the mod icon that launchers show (needs Pillow).
 - The wiki page is built with `python3 wiki/build_wiki.py <folder with README.md>`.
+- `second_legendaries_assets.py` paints the icons of the second Legendary of every final class and writes their item models (needs Pillow). `--preview FILE.png` draws them.
