@@ -160,7 +160,7 @@ public final class AdminMenu {
                     type(op, tab, d);
                     return;
                 }
-                Double to = verb.equals("step") ? parse(arg) : d.normal;
+                Double to = verb.equals("step") ? parse(arg) : Double.valueOf(d.normal);
                 if (to != null) d.change(op, verb.equals("step") ? d.now + to : to);
             }
             default -> { }
@@ -283,7 +283,7 @@ public final class AdminMenu {
         for (ServerPlayer p : players) {
             Rank r = Career.rank(p);
             UUID h = Claims.hospitalOf(p);
-            tile(tiles, 3, Dossier.rankIcon(r), p.getPlainTextName(), r.displayName + " · " + Career.get(p).xp() + " XP · " + Wallet.format(Wallet.balance(p)),
+            tile(tiles, 3, Dossier.rankIcon(r), p.getPlainTextName(), r.displayName + "\n" + Career.get(p).xp() + " XP · " + Wallet.format(Wallet.balance(p)),
                     p == op ? "▶ That's you" : "▶ Open", YELLOW, p == op, "tab:" + PLAYER + p.getUUID(),
                     info(r.fullName() + ", tier " + r.tier), info(h == null ? "No hospital" : "Works at " + Hospital.name(h)), info("Burnout: " + Burnout.statusText(p)), click("Click to change or reset"));
         }
@@ -314,17 +314,18 @@ public final class AdminMenu {
         return make("admin:player", ROOT, t("🪪 " + name + "  ·  " + r.fullName()), "Changes work right away and go into the server log.", 4, 58, tiles, ROOT);
     }
 
-    /** Every class, one row per tier. */
+    /** Every class: the four before the first choice in one row, then one row per tier. */
     private static PanelData rankPage(ServerPlayer p) {
         Rank now = Career.rank(p);
         int[] used = new int[16];
         List<PanelData.Tile> tiles = new ArrayList<>();
         for (Rank r : Rank.values()) {
             boolean on = r == now;
-            tiles.add(new PanelData.Tile(used[r.tier]++, r.tier, stack(Dossier.rankIcon(r)), t(r.displayName), Component.empty(), t(on ? "● Now" : "▶ Pick"), on ? GREEN : YELLOW, on, false,
+            int row = Math.max(0, r.tier - 3);
+            tiles.add(new PanelData.Tile(used[row]++, row, stack(Dossier.rankIcon(r)), t(r.displayName), Component.empty(), t(on ? "● Now" : "▶ Pick"), on ? GREEN : YELLOW, on, false,
                     on ? "" : "admin:setrank:" + r.id(), List.of(t(r.fullName(), ChatFormatting.AQUA), info("Tier " + r.tier), on ? info("What they are now.") : click("Click to make them this"))));
         }
-        return make("admin:rank", ROOT, t("🎓 A new class for " + p.getPlainTextName()), "One row per tier. No exam needed.", 5, 44, tiles, PLAYER + p.getUUID());
+        return make("admin:rank", ROOT, t("🎓 A new class for " + p.getPlainTextName()), "No exam needed. Scroll for the endgame.", 5, 44, tiles, PLAYER + p.getUUID());
     }
 
     private static PanelData eventsPage() {
@@ -404,7 +405,7 @@ public final class AdminMenu {
         }
         tile(tiles, 4, Items.WRITABLE_BOOK, "Type a number", "", "▶ Type", YELLOW, false, "!admin:type", info("From " + plain(d.min) + " to " + plain(d.max) + "."), click("Click to type"));
         boolean normal = d.now == d.normal;
-        tile(tiles, 4, Items.CLOCK, "Back to normal", "", normal ? "● " + d.format.apply(d.normal) : "→ " + d.format.apply(d.normal), normal ? GREEN : YELLOW, normal, normal ? "" : "admin:default");
+        tile(tiles, 4, Items.CLOCK, d.settings ? "Back to normal" : "Back to zero", "", normal ? "● " + d.format.apply(d.normal) : "→ " + d.format.apply(d.normal), normal ? GREEN : YELLOW, normal, normal ? "" : "admin:default");
         return make(DIAL + d.title, d.settings ? SETTINGS : ROOT, t(d.title + ": ").append(t(d.format.apply(d.now), ChatFormatting.DARK_RED)), d.explain, 4, 50, tiles, d.back);
     }
 

@@ -1639,6 +1639,7 @@ Gameplay happens in the desk menus, so chat commands are information only:
 * `/medbro top`: leaderboard
 * `/medbro menu`: open Het Dossier (same as the Y key)
 * `/medbro hospital`: open the hospital menu (same as the U key); `invite`, `accept`, `decline`, `kick`, `role`, `handover`, `leave`, `info`, `pay`: see Your hospital
+* Operators: `/medbro admin`: the admin menu, see below. Or type the commands:
 * Operators: `/medbro admin setrank <player> <class>` (skips the exam), `/medbro admin addxp <player> <xp>`, `/medbro admin addeuros <player> <amount>`,
   `/medbro admin burnout <player> <0-100>`,
   `/medbro admin drop` (scatter supply crates), `/medbro admin pandemic start|stop`, `/medbro admin nightshift start|end`,
@@ -1652,9 +1653,24 @@ Gameplay happens in the desk menus, so chat commands are information only:
     Blocks and stored items stay, but the area is no longer protected. The desk can be opened as a new praktijk.
 * `/call`, `/call abandon`, operators `/call admin here|boss|reroll|rampenplan`: see Calls and Rampenplan
 
+## Admin menu
+
+Operators get an **Admin** button in Het Dossier (`Y`), or type `/medbro admin`. In singleplayer you need a world with cheats on. It has three tabs:
+
+* **Players**: everyone online. Change their rank, Career XP, euros or burnout, or reset their sub-specialties, their career or the hospital they own.
+* **Events**: start or stop the night shift, a wachtdienst, the pandemic and a Rampenplan (per hospital; if nobody is home it goes on their Spoedbord),
+  put new calls on every Spoedbord, or drop supply crates.
+* **Settings**: almost everything in `config/hospimc.json`, changed right away and saved in the file. Only the sizes of hospitals and annexes are not in
+  the menu, because changing them can cut off annexes.
+
+The server checks operator rights for every page and every click, and again after an "are you sure?" or a typed number. So whoever loses
+their rights can't do anything with a menu that is still open. Every change goes into the server log with the name of the operator (`[Admin menu]`).
+
+The code is `ui/AdminMenu`. A new setting needs a field in `Config` and one line in `AdminMenu.Setting`.
+
 ## Config
 
-`config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
+Operators can change these in the admin menu; edits in the file itself need a restart. `config/hospimc.json` on the server is created on first start: how often structures hold a supply crate
 (`structureCrateMultiplier`, default 1, 0 turns them off), admin supply-drop count/radius,
 claim size, base protection, PvP on/off, night shift on/off and whether it respects light, wachtdienst, Rampenplan, burnout, phantoms, vanilla potions, the Kerstwacht (`kerstwacht`: `"auto"`, `"on"` or `"off"`), how often
 villagers fall ill, day and night length, the stat bonus per tier and up to which tier it counts, whether creative players skip instrument qualifications
