@@ -223,7 +223,7 @@ public final class Rampenplan {
                         c.getSource().sendFailure(Component.literal("You need a hospital first."));
                         return 0;
                     }
-                    FORCED.add(h);
+                    adminOffer(h);
                     c.getSource().sendSuccess(() -> Component.literal("There's a Rampenplan on your Spoedbord now."), false);
                     return 1;
                 })))));
@@ -295,16 +295,51 @@ public final class Rampenplan {
             p.sendOverlayMessage(Component.literal(why).withStyle(ChatFormatting.RED));
             return false;
         }
-        UUID h = Claims.hospitalOf(p);
+        begin(Claims.hospitalOf(p), p.getPlainTextName());
+        return true;
+    }
+
+    /** Why an operator can't start one at this hospital right now, or null. They skip the day's chance and the hospital's own rules. */
+    public static String adminBlocker(UUID h) {
+        GlobalPos core = Claims.coreOf(h);
+        if (core == null) return "This hospital has no Reception Desk right now.";
+        if (!core.dimension().equals(Level.OVERWORLD)) return "The buses only drive in the overworld.";
+        if (SIEGES.containsKey(h)) return "It has already started.";
+        if (Calls.hasCall(h)) return "This hospital is on a call.";
+        if (colleagues(h).stream().noneMatch(p -> onGrounds(p, h))) return "Nobody is home to defend it.";
+        return null;
+    }
+
+    /** Operator: starts one right now. False if it can't (see {@link #adminBlocker}). */
+    public static boolean adminStart(UUID h) {
+        if (adminBlocker(h) != null) return false;
+        begin(h, "Somebody at the ministry");
+        return true;
+    }
+
+    /** Operator: puts one on this hospital's Spoedbord, whatever the day says. They start it themselves. */
+    public static void adminOffer(UUID h) { FORCED.add(h); }
+
+    /** Operator: calls it off. It doesn't count, so the hospital can have another one soon. */
+    public static boolean adminStop(UUID h) {
+        Siege s = SIEGES.get(h);
+        if (s == null) return false;
+        for (ServerPlayer p : colleagues(h)) p.sendSystemMessage(Component.literal("📡 False alarm: the ministry called the Rampenplan off. The patients went home.").withStyle(ChatFormatting.GOLD));
+        end(s);
+        return true;
+    }
+
+    private static void begin(UUID h, String who) {
+        var random = server.overworld().getRandom();
         Hospital.Tier tier = Hospital.tier(h);
         Siege s = new Siege(h, LEVELS.get(tier));
         List<Wave> rest = new ArrayList<>(List.of(Wave.values()));
         rest.remove(Wave.MONDAY);
         rest.removeIf(w -> w.minTier > tier.ordinal());
-        Collections.shuffle(rest, new java.util.Random(p.getRandom().nextLong()));
+        Collections.shuffle(rest, new java.util.Random(random.nextLong()));
         s.waves.add(Wave.MONDAY);
         s.waves.addAll(rest.subList(0, s.level.waves - 1));
-        s.side = p.getRandom().nextDouble() * 360;
+        s.side = random.nextDouble() * 360;
         s.endsAt = server.overworld().getGameTime() + 20L * TIME_LIMIT;
         SIEGES.put(h, s);
         FORCED.remove(h);
@@ -314,13 +349,12 @@ public final class Rampenplan {
         for (ServerPlayer m : colleagues(h)) {
             title(m, Component.literal("RAMPENPLAN").withStyle(ChatFormatting.RED, ChatFormatting.BOLD), Component.literal("Everybody is coming. Everybody.").withStyle(ChatFormatting.GRAY));
             m.sendSystemMessage(Component.literal("━━━ 🚨 RAMPENPLAN ━━━").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
-            m.sendSystemMessage(Component.literal(p.getPlainTextName() + " opened the doors to everyone. " + s.level.waves + " waves are coming for your reception desk, then the Minister of Health himself."
+            m.sendSystemMessage(Component.literal(who + " opened the doors to everyone. " + s.level.waves + " waves are coming for your reception desk, then the Minister of Health himself."
                     + " Keep them away from it: it has only so much patience.").withStyle(ChatFormatting.GRAY));
             m.sendSystemMessage(Component.literal("First wave in " + PREPARE + " seconds, " + from(s) + ". Close the doors!").withStyle(ChatFormatting.AQUA));
         }
         server.getPlayerList().broadcastSystemMessage(Component.literal("📡 Police scanner: " + Hospital.name(h) + " has declared a Rampenplan. Avoid the area. Or don't.").withStyle(ChatFormatting.GOLD), false);
-        HospiMC.LOGGER.info("{} started a Rampenplan at {}", p.getPlainTextName(), desk);
-        return true;
+        HospiMC.LOGGER.info("{} started a Rampenplan at {}", who, desk);
     }
 
     /** Gives up. */

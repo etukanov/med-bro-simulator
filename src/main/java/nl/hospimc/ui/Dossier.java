@@ -45,7 +45,7 @@ import java.util.UUID;
  * "Het Dossier" (the med-bro menu: key Y, or a Study Desk) with the class tree and sub-specialty tabs, and the
  * hospital menu (key U, or the Reception Desk / Receptionist) with the hospital upgrades, members and settings tabs.
  * Anyone can look anywhere, but things are only unlocked at the right desk: exams, class switches and sub-specialties at your Study Desk, hospital upgrades
- * at your Reception Desk. The server builds every page; the client (PanelScreen) only draws it.
+ * at your Reception Desk. Operators have a third menu, see AdminMenu. The server builds every page; the client (PanelScreen) only draws it.
  */
 public final class Dossier {
     private Dossier() {}
@@ -256,6 +256,11 @@ public final class Dossier {
             ServerPlayNetworking.send(p, foundPage(p, s));
             return;
         }
+        if (AdminMenu.isTab(s.tab)) {
+            if (AdminMenu.allowed(p)) ServerPlayNetworking.send(p, AdminMenu.page(p, s.tab));
+            else AdminMenu.deny(p);
+            return;
+        }
         (medbroTab(s.tab) ? LAST_MEDBRO : LAST_HOSPITAL).put(p.getUUID(), s.tab.equals("invites") || s.tab.startsWith("member:") ? "members" : s.tab.equals("receptionist") ? "settings" : s.tab.equals("guards") ? "hospital" : s.tab.startsWith(SWAP) ? "perks" : s.tab);
         PanelData data = switch (s.tab) {
             case "perks" -> perksPage(p, s);
@@ -293,6 +298,13 @@ public final class Dossier {
         int colon = action.indexOf(':');
         String verb = colon < 0 ? action : action.substring(0, colon);
         String arg = colon < 0 ? "" : action.substring(colon + 1);
+        // The admin menu: operator rights are checked here on every click, so losing them (or a hacked game) gets nowhere.
+        if (AdminMenu.isTab(s.tab) || AdminMenu.isTab(action) || verb.equals("tab") && AdminMenu.isTab(arg)) {
+            if (!AdminMenu.allowed(p)) AdminMenu.deny(p);
+            else if (!verb.equals("tab")) AdminMenu.act(p, s.tab, action);
+            else if (AdminMenu.isTab(arg) || medbroTab(arg)) show(p, arg);
+            return;
+        }
         switch (verb) {
             case "tab" -> {
                 // Tabs only switch within the same menu.
@@ -534,6 +546,15 @@ public final class Dossier {
         refresh(p, s);
     }
 
+    /** Turns to another page of the menu that is open; does nothing if none is. */
+    static void show(ServerPlayer p, String tab) {
+        Session s = SESSIONS.get(p.getUUID());
+        if (s == null) return;
+        Session n = s.withTab(tab);
+        SESSIONS.put(p.getUUID(), n);
+        send(p, n);
+    }
+
     /** Sends the page again, if the player is still on it. */
     private static void refresh(ServerPlayer p, Session s) {
         if (SESSIONS.get(p.getUUID()) == s) send(p, s);
@@ -547,7 +568,7 @@ public final class Dossier {
         refresh(p, s);
     }
 
-    private static UUID uuid(String s) {
+    static UUID uuid(String s) {
         try { return UUID.fromString(s); } catch (IllegalArgumentException e) { return null; }
     }
 
@@ -596,11 +617,11 @@ public final class Dossier {
         return Component.literal(owner == null ? "🏥 Hospital" : "🏥 " + Hospital.name(owner));
     }
 
-    private static net.minecraft.network.chat.MutableComponent t(String s) { return Component.literal(s); }
+    static net.minecraft.network.chat.MutableComponent t(String s) { return Component.literal(s); }
 
-    private static net.minecraft.network.chat.MutableComponent t(String s, ChatFormatting c) { return Component.literal(s).withStyle(c); }
+    static net.minecraft.network.chat.MutableComponent t(String s, ChatFormatting c) { return Component.literal(s).withStyle(c); }
 
-    private static ItemStack stack(Item item) { return new ItemStack(item); }
+    static ItemStack stack(Item item) { return new ItemStack(item); }
 
     // ───────────────────────────── class tree ─────────────────────────────
 
@@ -668,7 +689,7 @@ public final class Dossier {
         };
     }
 
-    private static Item rankIcon(Rank r) {
+    static Item rankIcon(Rank r) {
         if (r.isProfessor()) return ModItems.DE_BORON;
         return switch (r) {
             case ASPIRANT -> ModItems.EXAM_PENCIL;
@@ -800,6 +821,7 @@ public final class Dossier {
                 .append(subs.isEmpty() ? Component.empty() : t("  ·  " + subText, ChatFormatting.LIGHT_PURPLE));
         Component footer = desk ? t("Study Desk: click a yellow class to take its exam. Scroll for the endgame.")
                 : t("Just looking? Exams, switches and the PhD happen at your Study Desk.");
+        if (AdminMenu.allowed(p)) buttons.add(AdminMenu.button());
         return new PanelData("tree", title(), hint, footer, cols, 40, tabs(s), tiles, links, buttons, false);
     }
 
@@ -891,6 +913,7 @@ public final class Dossier {
                     t("Trade " + sub.displayName + " for another one."), t("Costs " + price + ".", ChatFormatting.GOLD),
                     no == null ? t("▶ Click, then pick the new one.", ChatFormatting.YELLOW) : t("✖ " + no, ChatFormatting.RED))));
         }
+        if (old == null && AdminMenu.allowed(p)) buttons.add(AdminMenu.button());
         Component hint = old != null ? t("Switching " + old.displayName + " for another one (" + price + "). Nothing is paid until you say yes.")
                 : t("Pick 1 sub-specialty for your class. From Staflid/Praktijkhouder: a Fellowship (a 2nd one).");
         Component footer = old != null ? t("Click the new sub-specialty, then Confirm Selection.")
