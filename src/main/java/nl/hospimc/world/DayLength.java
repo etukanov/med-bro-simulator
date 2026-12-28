@@ -54,6 +54,14 @@ public final class DayLength {
         return (long) (left / rate(Config.get().nightLengthMinutes));
     }
 
+    /** Real ticks until {@link #dayNumber} goes up (sunrise), at the current day and night speeds. */
+    public static long ticksUntilNextDay(ServerLevel level) {
+        long t = Math.floorMod(level.getOverworldClockTime(), 24_000L);
+        double day = Math.max(0, HALF - t) / rate(Config.get().dayLengthMinutes);
+        double night = Math.min(HALF, 24_000L - t) / rate(Config.get().nightLengthMinutes);
+        return (long) (day + night);
+    }
+
     /** Real ticks a whole night (sunset to dawn) takes at the current night speed. */
     public static long nightTicks() {
         return (long) (11_500 / rate(Config.get().nightLengthMinutes));

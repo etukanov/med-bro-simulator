@@ -13,6 +13,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +23,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
+import nl.hospimc.helper.PatientEntity;
+import nl.hospimc.mixin.LivingEntityAccessor;
+import nl.hospimc.world.Claims;
 
+import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
@@ -62,20 +67,40 @@ public class DeBoronItem extends Item {
     /** A player's throw also hurts and overloads every other enemy close to the one it hit. */
     public static void splash(ServerLevel level, Entity book, ServerPlayer thrower, LivingEntity hit) {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, hit.getBoundingBox().inflate(SPLASH_RADIUS),
-                e -> e != hit && e.isAlive() && ClassKit.mayHurt(thrower, e) && !(e instanceof Player p && (p.isSpectator() || p.isCreative())))) {
-            if (!isPatient(e)) {
-                e.damageCooldownTime = 0;   // the splash always lands, also right after another hit
-                e.hurtServer(level, level.damageSources().thrown(book, thrower), SPLASH_DAMAGE);
-            }
+                e -> e != hit && e.isAlive() && mayHit(thrower, e) && !isPatient(e) && !(e instanceof Player p && (p.isSpectator() || p.isCreative())))) {
+            hurt(level, book, thrower, e, SPLASH_DAMAGE);
             overload(e);
             if (e instanceof ServerPlayer sp) sp.sendOverlayMessage(Component.literal("📕 1,300 pages landed next to you. Information overload!").withStyle(ChatFormatting.DARK_RED));
         }
         level.sendParticles(ParticleTypes.ENCHANT, hit.getX(), hit.getY() + 1, hit.getZ(), 60, SPLASH_RADIUS / 2, 0.6, SPLASH_RADIUS / 2, 0.2);
     }
 
-    /** Villagers and zombie villagers being cured: a stray splash shouldn't kill them. */
+    /**
+     * Damage of a player's throw. It stands apart from the hurt cooldown: the book always does its full damage, also
+     * right after another hit, and the next weapon hit counts as if the book was never there.
+     */
+    public static void hurt(ServerLevel level, Entity book, ServerPlayer thrower, LivingEntity target, float damage) {
+        var last = (LivingEntityAccessor) target;
+        int cooldown = target.damageCooldownTime;
+        float lastHurt = last.hospimc$lastHurt();
+        target.damageCooldownTime = 0;
+        target.hurtServer(level, level.damageSources().thrown(book, thrower), damage);
+        target.damageCooldownTime = cooldown;
+        last.hospimc$setLastHurt(lastHurt);
+    }
+
+    /** Not your colleagues, and not the animals you or they tamed. Vanilla doesn't count a horse, or the pet of somebody offline, as a friend. */
+    public static boolean mayHit(ServerPlayer thrower, LivingEntity target) {
+        if (!ClassKit.mayHurt(thrower, target)) return false;
+        if (!(target instanceof OwnableEntity pet) || pet.getOwnerReference() == null) return true;
+        UUID owner = pet.getOwnerReference().getUUID();
+        return !owner.equals(thrower.getUUID()) && !Claims.colleagues(owner, thrower.getUUID())
+                && !(pet.getOwner() instanceof LivingEntity o && o.isAlliedTo(thrower));
+    }
+
+    /** Villagers (the hospital staff too), zombie villagers being cured and walk-in patients: the splash leaves them alone. */
     private static boolean isPatient(LivingEntity e) {
-        return e instanceof AbstractVillager || e instanceof ZombieVillager z && z.isConverting();
+        return e instanceof AbstractVillager || e instanceof PatientEntity || e instanceof ZombieVillager z && z.isConverting();
     }
 
     @Override

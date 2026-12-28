@@ -35,7 +35,7 @@ import java.util.function.Supplier;
  *    emeralds, rotten flesh and second-hand goods together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
  *    farms and villagers would otherwise earn far more than calls do.
  *    The receptionist takes the klevertjes too, in every hospital ({@link #tradeKlevertjes}), so a new Praktijk earns something.
- *  - Second-hand goods (same row): a Common, Uncommon or Rare mod weapon or trinket, or medication, for a few euros, see {@link #salePrice}.
+ *  - Second-hand goods (same row): a Common, Uncommon or Rare mod weapon, armor piece or trinket, or medication, for a few euros, see {@link #salePrice}.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
@@ -191,7 +191,7 @@ public final class Shop {
             u[1]++;
         }
         Career.give(p, o.result());
-        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
+        if (!StaffNoise.quiet(owner)) p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
         p.sendOverlayMessage(Component.literal("🛒 Bought " + o.result().getCount() + "× " + o.result().getHoverName().getString()
                 + " for " + Wallet.format(o.euros()) + " (" + Wallet.format(Wallet.balance(p)) + " left"
                 + (room == Rooms.Room.FACTURATIE ? ", " + left(p, owner) + " purchases left for now" : "") + ")").withStyle(ChatFormatting.GREEN));
@@ -231,7 +231,7 @@ public final class Shop {
         for (Metal o : METALS) bought.add((long) metalBought(p, o) + (o == m ? count : 0));
         p.setAttached(METALS_BOUGHT, List.copyOf(bought));
         Career.give(p, new ItemStack(m.item(), count));
-        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
+        if (!StaffNoise.quiet(owner)) p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.PLAYERS, 0.8f, 1.2f);
         p.sendOverlayMessage(Component.literal("🛒 Bought " + count + "× " + m.name() + " for " + Wallet.format(count * m.euros())
                 + " (" + Wallet.format(Wallet.balance(p)) + " left, " + metalLeft(p, m) + " more today)").withStyle(ChatFormatting.GREEN));
     }
@@ -286,9 +286,9 @@ public final class Shop {
                 + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
     }
 
-    // ── Second-hand goods: instruments, trinkets and medication ──
+    // ── Second-hand goods: instruments, armor, trinkets and medication ──
 
-    /** What an unused weapon or a trinket of this tier pays, before the ereloonsupplement; 0: can't be sold. A Rare weapon stays below the €30 of the diamond in it. */
+    /** What an unused weapon, an unused armor piece or a trinket of this tier pays, before the ereloonsupplement; 0: can't be sold. A Rare weapon stays below the €30 of the diamond in it. */
     public static int gearPrice(GearTier tier) {
         return switch (tier) {
             case COMMON -> 1;
@@ -298,16 +298,40 @@ public final class Shop {
         };
     }
 
+    /**
+     * Armor that is mostly wool, leather or a little iron. It pays about half ({@link #cheapPrice}), or crafting it to sell would
+     * earn more than its materials are worth. Check new armor recipes against this list.
+     */
+    private static boolean isCheapToMake(Item item) {
+        return List.of(ModItems.SURGICAL_CAP, ModItems.SURGICAL_GOWN, ModItems.SURGICAL_DRAPES, ModItems.SURGICAL_CLOGS,
+                ModItems.NAME_BADGE, ModItems.FESTIVAL_WELLIES, ModItems.HALSKRAAG, ModItems.LOOPGIPS).contains(item);
+    }
+
+    /** What an unused piece of armor that {@link #isCheapToMake} pays. */
+    public static int cheapPrice(GearTier tier) {
+        return switch (tier) {
+            case UNCOMMON -> 2;
+            case RARE -> 12;
+            default -> gearPrice(tier);
+        };
+    }
+
+    /** What this weapon, armor piece or trinket pays when unused; 0: can't be sold. */
+    public static int unusedPrice(Item item) {
+        GearTier tier = GearTier.of(item);
+        return isCheapToMake(item) ? cheapPrice(tier) : gearPrice(tier);
+    }
+
     /** What one of this medication pays: a quarter of its Pharmacy price rounded down, at least €1 (also for what the Pharmacy doesn't sell). */
     public static int medicationPrice(Item item) {
         for (Offer o : PHARMACY) if (o.item().get() == item) return Math.max(1, o.euros() / (4 * o.count()));
         return 1;
     }
 
-    /** What one item of this very stack pays; worn weapons pay less, down to half (always at least €1). 0: can't be sold. */
+    /** What one item of this very stack pays; damaged weapons and armor pay less, down to half (always at least €1). 0: can't be sold. */
     public static int salePrice(ItemStack stack) {
         if (isMedication(stack)) return medicationPrice(stack.getItem());
-        int full = isSellable(stack) ? gearPrice(GearTier.of(stack.getItem())) : 0;
+        int full = isSellable(stack) ? unusedPrice(stack.getItem()) : 0;
         if (full == 0 || !stack.isDamageableItem()) return full;
         double wear = (double) stack.getDamageValue() / stack.getMaxDamage();
         return (int) Math.max(1, Math.round(full * (1 - wear / 2)));
@@ -318,19 +342,24 @@ public final class Shop {
         return Bijscholing.isGear(stack) && ModItems.gearType(stack.getItem()) == ModItems.GearType.WEAPON;
     }
 
+    /** One of the mod's own armor pieces, of any tier. */
+    public static boolean isArmor(ItemStack stack) {
+        return Bijscholing.isGear(stack) && ModItems.gearType(stack.getItem()) == ModItems.GearType.ARMOR;
+    }
+
     public static boolean isMedication(ItemStack stack) { return Medication.of(stack.getItem()) != null; }
 
-    /** What the second-hand button takes: mod weapons, trinkets and medication (some tiers are still refused, see {@link #saleBlocker}). */
+    /** What the second-hand button takes: mod weapons, mod armor, trinkets and medication (some tiers are still refused, see {@link #saleBlocker}). */
     public static boolean isSellable(ItemStack stack) {
-        return isWeapon(stack) || stack.getItem() instanceof TrinketItem || isMedication(stack);
+        return isWeapon(stack) || isArmor(stack) || stack.getItem() instanceof TrinketItem || isMedication(stack);
     }
 
     /** Why this can't be sold right now, or null if at least one of the stack can. */
     public static String saleBlocker(ServerPlayer p, UUID owner, ItemStack stack) {
         if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
-        if (!isSellable(stack)) return "Only instruments (mod weapons), trinkets and medication can be sold here.";
+        if (!isSellable(stack)) return "Only instruments (mod weapons), mod armor, trinkets and medication can be sold here.";
         int euros = salePrice(stack);
-        if (euros == 0) return GearTier.of(stack.getItem()).label + (isWeapon(stack) ? " instruments" : " trinkets") + " can't be sold. The ethics committee would like a word.";
+        if (euros == 0) return GearTier.of(stack.getItem()).label + (isWeapon(stack) ? " instruments" : isArmor(stack) ? " armor" : " trinkets") + " can't be sold. The ethics committee would like a word.";
         return tradeLeft(p) < euros ? limitText(p) : null;
     }
 

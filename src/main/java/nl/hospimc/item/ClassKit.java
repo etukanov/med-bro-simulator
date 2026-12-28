@@ -2,6 +2,7 @@ package nl.hospimc.item;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
@@ -67,6 +68,21 @@ public final class ClassKit {
     private static final String DART_WEAPON_TAG = "hospimc_dart_weapon";
 
     public static void init() {
+        // Vanilla ignores right-clicks with an item that is recharging, so the stance switch needs its own way in.
+        // The recharge itself keeps running; off cooldown the weapon handles the click as usual.
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!(stack.getItem() instanceof MedicalWeapon weapon) || !weapon.hasStances() || !player.isShiftKeyDown()
+                    || player.isSpectator() || !player.getCooldowns().isOnCooldown(stack)) return InteractionResult.PASS;
+            if (player instanceof ServerPlayer p) {
+                if (!weapon.canUse(p)) {
+                    weapon.denyMessage(p);
+                    return InteractionResult.FAIL;
+                }
+                switchStance(p, stack);
+            }
+            return InteractionResult.SUCCESS;
+        });
         AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
             if (!level.isClientSide()) LAST_CHARGE.put(player.getUUID(), player.getAttackStrengthScale(0.5f));
             return InteractionResult.PASS;

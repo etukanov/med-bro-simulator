@@ -26,6 +26,7 @@ import nl.hospimc.world.EventItOutage;
 import nl.hospimc.world.MugRide;
 import nl.hospimc.world.MugRide.Ride;
 import nl.hospimc.world.Rampenplan;
+import nl.hospimc.world.StaffNoise;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -339,7 +340,7 @@ public class SpoedbordMenu extends ButtonMenu {
             refusal = MugRide.toggle(player, ride, pos);
             if (refusal != null) {
                 refusedRide = column;
-                player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.6f, 1f);
+                if (!StaffNoise.quiet(h)) player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.6f, 1f);
             } else if (MugRide.called(player, ride)) player.closeContainer();
             return;
         }
