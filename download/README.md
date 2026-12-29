@@ -16,5 +16,6 @@ New to the mod? Read the [wiki](https://claude.ai/artifact/86eX5VsY3A2dUUrF5DJzH
 - **Red ★★ Therapy-Resistant monsters:** very rare (1 in 400), at night or underground. They have 5x the health, deal double damage and drop better loot.
 - **More calls a day for bigger hospitals:** 4 for a Regionaal Ziekenhuis, 5 for a Ziekenhuisnetwerk and 6 for a UZ. It was 3 for everyone.
 - **Fixed:** patients sit in their chair instead of floating above it.
+- **Fixed:** only the big rare ★ slime gives the ★ loot and XP, not every small slime it splits into.
 
 [All older versions](../CHANGELOG.md)

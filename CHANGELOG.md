@@ -12,6 +12,7 @@ What changed in every version of the Med-bro Simulator, newest first. Download t
 - **Red ★★ Therapy-Resistant monsters:** very rare (1 in 400), at night or underground. They have 5x the health, deal double damage and drop better loot.
 - **More calls a day for bigger hospitals:** 4 for a Regionaal Ziekenhuis, 5 for a Ziekenhuisnetwerk and 6 for a UZ. It was 3 for everyone.
 - **Fixed:** patients sit in their chair instead of floating above it.
+- **Fixed:** only the big rare ★ slime gives the ★ loot and XP, not every small slime it splits into.
 
 ## 2.1.2 (29 December 2026)
 

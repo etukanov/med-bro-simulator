@@ -537,7 +537,7 @@ come prepared. They only appear at night or underground, never as patients of a 
 * double damage with hits, arrows and thrown medication. Explosions stay as they are, so a creeper leaves the same hole
 * killed by a player, they drop 3–5 Patient Files, with a 40% chance of a Training Position, a 20% chance of a RIZIV Number and a 5% chance of
   a random Epic weapon (of any class)
-* the small slimes of a ★★ slime are ordinary slimes
+* the small slimes of a ★ or ★★ slime are ordinary slimes
 
 Operators can summon one with `/summon zombie ~ ~ ~ {Tags:["hospimc_tough"]}` (any monster with a hospital name).
 
