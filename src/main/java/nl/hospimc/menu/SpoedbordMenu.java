@@ -77,7 +77,7 @@ public class SpoedbordMenu extends ButtonMenu {
             int most = Hospital.tier(own).calls;
             how.add(Component.empty());
             how.add(line("Your " + Hospital.tier(own).prefix + " can run " + most + (most == 1 ? " call at a time." : " calls at the same time."), ChatFormatting.AQUA));
-            how.add(line("It gets " + Hospital.tier(own).dailyCalls + " new calls a day, plus Code Zwart.", ChatFormatting.AQUA));
+            how.add(line("It gets " + Hospital.tier(own).dailyCalls + " new calls a day, plus one Code Zwart.", ChatFormatting.AQUA));
         }
         icons.setItem(0, icon(Items.BELL, Component.literal("🚑 Spoedbord").withStyle(ChatFormatting.RED), how, false));
 

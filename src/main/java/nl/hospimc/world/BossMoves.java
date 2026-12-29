@@ -71,6 +71,12 @@ public final class BossMoves {
 
     static final int RED = 0xE02020, ORANGE = 0xFF8A1E, GREEN = 0x35C05A, YELLOW = 0xF2D23A, CYAN = 0x7FF0FF;
 
+    /** The bosses of the Code Zwart buildings: below half health they wait only half as long between two attacks. */
+    private static final Set<BossLook> ZWART = java.util.EnumSet.of(BossLook.NUMBER_743, BossLook.SHIPS_COOK, BossLook.CLERK_LOKET_4, BossLook.BARRIER, BossLook.GISCORRECTIE);
+
+    /** On a Rood call and a Code Zwart a signature attack also poisons you. With these bosses that is Poison (textbooks, smoke, soup, red ink), with the others Wither. */
+    private static final Set<BossLook> POISONS = java.util.EnumSet.of(BossLook.PROFESSOR_BOULPAEP, BossLook.PROFESSOR_BORON, BossLook.BURNS_UNIT_HEAD, BossLook.KERSTMAN, BossLook.SHIPS_COOK, BossLook.GISCORRECTIE);
+
     private static final Map<UUID, Fight> FIGHTS = new HashMap<>();
     /** Props that belong to a running attack; any other one is left over from a crash. */
     private static final Set<UUID> PROPS = new HashSet<>();
@@ -161,7 +167,7 @@ public final class BossMoves {
                 if (m.rooted) f.boss.setNoAi(true);
             } else if (f.move.tick(f.move.t++)) {
                 f.move.cleanUp();
-                f.next = level.getGameTime() + f.move.pause;
+                f.next = level.getGameTime() + (ZWART.contains(f.look) && f.boss.getHealth() < f.boss.getMaxHealth() / 2 ? f.move.pause / 2 : f.move.pause);
                 f.move = null;
             }
         }
@@ -304,7 +310,12 @@ public final class BossMoves {
         /** Hits for a multiple of the boss's normal damage. False if a shield or a dodge stopped it. */
         boolean hit(LivingEntity v, double times) {
             double damage = boss.getAttributeValue(Attributes.ATTACK_DAMAGE) * times * (v instanceof HelperEntity ? HELPER_DAMAGE : 1);
-            return v.hurtServer(level, level.damageSources().mobAttack(boss), (float) damage);
+            if (!v.hurtServer(level, level.damageSources().mobAttack(boss), (float) damage)) return false;
+            if (boss.entityTags().contains(Calls.VENOM_TAG)) {
+                if (POISONS.contains(BossLook.of(boss))) effect(v, MobEffects.POISON, 6, 1);
+                else effect(v, MobEffects.WITHER, 5, 1);
+            }
+            return true;
         }
 
         /** Like hit, but at most once per attack for everyone. */
@@ -1645,7 +1656,7 @@ public final class BossMoves {
                     if (!hit(v, 1.1)) continue;
                     shove(v, dir, 0.4, 0.2);
                     effect(v, MobEffects.SLOWNESS, 4, 1);
-                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🎫 Trampled by the queue. Take a number.").withStyle(ChatFormatting.RED));
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🎫 Trampled by the queue. You wither away waiting.").withStyle(ChatFormatting.RED));
                 }
             }
             return !busy;
@@ -1824,7 +1835,7 @@ public final class BossMoves {
                 if (behind < -2 || behind > step + 2 || d.y > HEIGHT || d.y < -1.5 || !mown.get(turn).add(v.getUUID()) || !hit(v, 1.2)) continue;
                 shove(v, dir.yRot((float) Math.toRadians(90)), 0.9, 0.35);
                 effect(v, MobEffects.SLOWNESS, 3, 1);
-                if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🅿 Ticket not valid.").withStyle(ChatFormatting.RED));
+                if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🅿 Ticket not valid. Mind the exhaust fumes.").withStyle(ChatFormatting.RED));
             }
             if (angle >= 360) {
                 angle -= 360;

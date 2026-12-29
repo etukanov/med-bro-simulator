@@ -60,10 +60,10 @@ STEPS = [
     ("9. No fighting?", "Tired of blood? Open the doors for the **Spreekuur**: patients walk in, you find out what they have.\n\nEuros and XP, and it's completely optional.\n[[SPREEKUUR|How it works]]"),
 ]),
 ("BIG", "The big calls", [
-    ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nHarder colour, better loot, worse day."),
+    ("10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nFrom Rood on, bosses **poison** you."),
     ("10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. The ride home is free.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."),
     ("10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."),
-    ("10. Code Zwart", "Five buildings, each with its own steps. For a team of **3**, or you and **3 helpers**.\n\n**Locked** without the call. Clear one and your hospital may enter for good."),
+    ("10. Code Zwart", "Five buildings, each with its own steps. For a team of **3**, or you and **3 helpers**.\n\n**One a day** per hospital. **Locked** without the call. Clear one and your hospital may enter for good."),
     ("10. The bouwwerf", "**Jessa Ziekenhuis** (taiga, dark forest). Opens soon, since 1953.\n\n1. Take a **ticket**\n2. Power: **basement**\n3. Clear the **ward**\n4. Press **NEXT**\n5. **Number 743**"),
     ("10. The ferry", "**MS Norovirus** (oceans). Don't eat anything.\n\n1. **Hand gel**, all of you\n2. Close 3 **buffets**\n3. Cabin with a **type 7**\n4. **Horn** on the bridge\n5. **The Ship's Cook**"),
     ("10. The Mutualiteit", "**De Mutualiteit** (Nether). Of course it is.\n\n1. Take a **form**\n2. 3 **stamps**: stay close\n3. **Bell** at Loket 4, top floor\n4. **The Clerk of Loket 4**"),
