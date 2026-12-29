@@ -89,6 +89,7 @@ LOOKUP = [
     ("Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nLegendary crate: 2%\nHard chest: 1%\nAny monster: 1 in 2000\n\nNever sold, never crafted."),
     ("Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2, **★★** 3 to 5\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."),
     ("Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."),
+    ("Trinkets", "Wear two. Harder calls drop better ones.\n\n**Antigif**: poison\n**Oordopjes**: creepers\n**Wattenstaafje**: bosses\n**Rings**: Code Zwart only"),
     ("Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"),
     ("Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Director**: diamonds\n**Ship's Cook**: golden apples\n**Barrier**: diamonds\n**Loket 4**: netherite"),
     ("Special calls", "Oranje and Rood, with a twist:\n\n**Anatomy**: some get up again\n**Diving**: slow falling\n**Pharma**: side effects\n**Clinic**: extra hearts\n**Burns**: you burn\n**Closed Ward**: don't run"),

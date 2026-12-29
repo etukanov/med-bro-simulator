@@ -19,6 +19,7 @@
     "MobMixin",
     "ServerGamePacketListenerImplMixin",
     "PlayerMixin",
+    "PoisonMobEffectMixin",
     "RangedAttributeAccessor",
     "ServerExplosionMixin",
     "SmallFireballMixin",

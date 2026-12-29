@@ -249,9 +249,9 @@ def kind(i):
     if h == 'weapon': return 'Instrument'
     return 'Misc'
 for i in items:
-    if kind(i) == 'Trinket' and i != 'decaansring': add(i, 'Trinket slot. Drops from call patients and mini-bosses; rarer ones on harder calls.')
+    if kind(i) == 'Trinket' and i not in ('decaansring', 'trouwring_uit_de_buik'): add(i, 'Trinket slot. Drops from call patients and mini-bosses; rarer ones on harder calls.')
     if kind(i) == 'Medication' and not src[i]: add(i, 'Medication, the mod\'s potions: Pharmacy, loot, or thrown by witches.')
-add('decaansring', 'Trinket slot. Only from Code Zwart calls.')
+for i in ('decaansring', 'trouwring_uit_de_buik'): add(i, 'Trinket slot. Only from Code Zwart calls.')
 KINDS = ['XP resource','Key item','Component','Instrument','Throwable','Ultimate','Armor','Trinket','Backpack','Medication','Block','Misc']
 
 def recipe_json(d):
