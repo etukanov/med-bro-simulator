@@ -162,7 +162,7 @@ final class GuidePages {
             {"Pay", "**Simple**: €10\n**One test**: €20\n**Rare**: €40\n\nWrong? A bad review. Or a fight.\n\nIn bed at **Emergency**? Urgent, see them first."},
             {"The Ward", "From Regionaal, for the Spreekuur only. Some rare patients stay the night.\n\nNext day: do your **round**. Give them what they need: **€30** and 20 XP.\n\nNo time? They go home."},
             {"Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."},
-            {"More teams", "**Calls at once** / **new a day**:\nSmaller: 1 / 3\nRegionaal: 2 / 4\nNetwerk: 3 / 5\nUZ: 4 / 6\n\nSplit up: take another call, or click your colleagues' call on the **Spoedbord** to join it."},
+            {"More teams", "**Calls at once** / **new a day**:\nSmaller: 1 / 3\nRegionaal: 2 / 4\nNetwerk: 3 / 5\nUZ: 4 / 6\n\nSplit up? Take or click another call.\nDull calls? Click the **DECT**."},
             {"Who may what", "**Hoofdgeneesheer**: the owner. Everything.\n**Manager**: upgrades, invites.\n**Arts**: builds, takes calls, uses rooms.\n\nMoving? Break the desk: it packs the whole hospital."},
             {"Guards", "**Bewakingsagent**: €500, at the desk (**U**, Guards).\n\nFights monsters inside the border. Outsiders get 10 seconds to leave.\n\nFriends over? See **Settings**."},
             {"Annexes", "Only for a **UZ**: buy a **Bouwvergunning** at the desk, from €5.000.\n\nThe 65×65 blocks around it join your hospital. They must border it, or another annex."},

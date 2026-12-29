@@ -588,6 +588,7 @@ public final class AdminMenu {
         ANNEXES(Group.HOSPITALS, "annexMax", "Annexes", ModItems.BOUWVERGUNNING, "How many a UZ can have. 0 = none", 0, 64, 1, 4, ""),
         RAMPENPLAN(Group.HOSPITALS, "rampenplanChancePercent", "Rampenplan", Items.BELL, "The chance per hospital every day. 0 = never", 0, 100, 5, 25, "%"),
         RAMPENPLAN_REST(Group.HOSPITALS, "rampenplanRestDays", "Days of rest", ModItems.COFFEE, "Days without a Rampenplan after one", 0, 100, 1, 5, " days"),
+        REFRESHES(Group.HOSPITALS, "callRefreshesPerDay", "New calls", ModItems.SPOEDBORD, "How often a hospital can ask for other calls, per in-game day. 0 = never", 0, 20, 1, 5, " a day"),
         SPREEKUUR(Group.HOSPITALS, "spreekuurEnabled", "Spreekuur", ModItems.STETHOSCOPE, "Hospitals can open their doors for patients"),
         SURPRISES(Group.HOSPITALS, "randomEventsEnabled", "Surprise events", Items.FIREWORK_ROCKET, "Now and then something odd happens at a hospital"),
         SURPRISE_DAYS(Group.HOSPITALS, "randomEventDays", "Surprise every", Items.CLOCK, "In-game days between two surprise events, on average", 1, 100, 1, 5, " days"),

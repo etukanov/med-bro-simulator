@@ -179,6 +179,8 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Two teams?** A Regionaal Ziekenhuis can run 2 calls at the same time, a Ziekenhuisnetwerk 3 and a UZ 4. They also get more new calls a day: 4, 5 and 6 instead of 3. Everyone is on one call at a time. To split up, take another call from the board, or click your colleagues' call in the bottom row of the Spoedbord to join it.
 
+**Nothing you like?** Click the DECT in the top row of the Spoedbord to swap the waiting calls for new ones. Your hospital can do that twice a day. Code Zwart stays.
+
 **Alone or with two?** Hire a helper for your next call in the third row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.

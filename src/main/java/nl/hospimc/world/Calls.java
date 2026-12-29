@@ -44,6 +44,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
+import nl.hospimc.Config;
 import nl.hospimc.HospiMC;
 import nl.hospimc.block.SpoedbordBlockEntity;
 import nl.hospimc.career.Career;
@@ -558,6 +559,39 @@ public final class Calls {
 
     public static void rerollOffers(UUID hospital) { OFFERS.remove(hospital); }
 
+    /** How often a hospital can swap its waiting calls for new ones, per Minecraft day. 0 = never. */
+    public static int refreshesPerDay() { return Math.max(0, Config.get().callRefreshesPerDay); }
+
+    public static int refreshesLeft(UUID hospital) { return Math.max(0, refreshesPerDay() - CallPlaces.refreshes(server, hospital, today())); }
+
+    /** Why p can't ask for other calls right now, or null. */
+    public static String refreshBlocker(ServerPlayer p) {
+        String why = boardBlocker(p);
+        if (why != null) return why;
+        UUID h = Claims.hospitalOf(p);
+        if (EventItOutage.at(h)) return "The system is down. Nobody can refresh anything.";
+        return refreshesLeft(h) > 0 ? null : "Dispatch stopped picking up. Try again tomorrow.";
+    }
+
+    /** Swaps the waiting calls of p's hospital for a full new set. Today's Code Zwart stays: there's only one. False if that can't be done. */
+    public static boolean refresh(ServerPlayer p) {
+        if (refreshBlocker(p) != null) return false;
+        UUID h = Claims.hospitalOf(p);
+        Offer zwart = offers(h).stream().filter(o -> o.dungeon != null).findFirst().orElse(null);
+        OFFERS.remove(h);
+        List<Offer> fresh = roll(h);
+        if (zwart != null) {
+            fresh.removeIf(o -> o.dungeon != null);
+            fresh.add(zwart);
+        }
+        CallPlaces.rememberRefresh(server, h, today());
+        int left = refreshesLeft(h);
+        HospitalSettings.tellMembers(h, Component.literal("📟 " + p.getPlainTextName() + " told dispatch those calls were \"not really our specialty\". There are new ones on the Spoedbord ("
+                + (left == 0 ? "that was the last time today" : left + " more " + (left == 1 ? "time" : "times") + " today") + ").").withStyle(ChatFormatting.AQUA));
+        HospiMC.LOGGER.info("{} asked for new calls, {} left today", p.getPlainTextName(), left);
+        return true;
+    }
+
     /** Structure calls need a huisarts or specialist (rank tier 5) on the team. */
     public static final int DUNGEON_RANK_TIER = 5;
 
@@ -736,14 +770,22 @@ public final class Calls {
         startHelpers(a);
     }
 
-    /** Why p can't take this call right now, or null. */
-    public static String takeBlocker(ServerPlayer p, Offer o) {
+    /** Why p has no say over the calls of their hospital from where they are, or null. */
+    private static String boardBlocker(ServerPlayer p) {
         UUID h = Claims.hospitalOf(p);
         if (h == null || Claims.coreOf(h) == null) return "You need a hospital first. Get invited to one, or open your own praktijk at a Reception Desk.";
         if (!h.equals(Claims.ownerAt(p.level(), p.blockPosition()))) return "Calls are taken from a Spoedbord inside your own hospital.";
         if (!Claims.coreOf(h).dimension().equals(Level.OVERWORLD)) return "Ambulances only drive in the overworld.";
         if (HospitalSettings.on(h, HospitalSettings.Switch.CALLS_MANAGERS) && !Claims.manages(h, p.getUUID()))
             return "Only a Ziekenhuismanager or the Hoofdgeneesheer takes calls here (hospital settings). You can still come along.";
+        return null;
+    }
+
+    /** Why p can't take this call right now, or null. */
+    public static String takeBlocker(ServerPlayer p, Offer o) {
+        String why = boardBlocker(p);
+        if (why != null) return why;
+        UUID h = Claims.hospitalOf(p);
         String busy = leaveBlocker(p);
         if (busy != null) return busy;
         int most = Hospital.tier(h).calls;

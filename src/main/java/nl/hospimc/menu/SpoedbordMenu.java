@@ -37,7 +37,7 @@ import java.util.UUID;
 /** Spoedbord menu: how calls work, your running call (click to abandon); below that a row with today's calls, the helpers you can hire, the rides to a call and your colleagues' calls (click to join). */
 public class SpoedbordMenu extends ButtonMenu {
     private static final int[] OFFER_COLS = {9, 10, 11, 12, 13, 14, 15, 16, 17};
-    private static final int RAMPENPLAN = 4;
+    private static final int RAMPENPLAN = 4, REFRESH = 7;
     private static final int HELPER_INFO = 18;
     private static final int[] HELPER_COLS = {20, 22, 24, 26};
     private static final int RIDE = 27, MUG = 29, HELICOPTER = 33;
@@ -47,9 +47,11 @@ public class SpoedbordMenu extends ButtonMenu {
     private Calls.Offer confirmAlone;
     /** During an IT-storing: the calls behind the nonsense, in the order of the buttons. */
     private List<Calls.Offer> blind;
+    /** The calls behind the buttons, as shown: a colleague may have taken one or asked for new ones since. */
+    private List<Calls.Offer> shown = List.of();
     /** The calls behind the join buttons, as shown. */
     private List<Calls.MapCall> joinable = List.of();
-    private boolean confirmAbandon, confirmGiveUp, confirmRampenplan;
+    private boolean confirmAbandon, confirmGiveUp, confirmRampenplan, confirmRefresh;
     /** The ride button that was just refused and why. It's shown on the button, because the menu covers messages above the hotbar. */
     private int refusedRide = -1;
     private String refusal;
@@ -121,9 +123,10 @@ public class SpoedbordMenu extends ButtonMenu {
             for (int i = 0; i < OFFER_COLS.length && i < blind.size(); i++) icons.setItem(OFFER_COLS[i], blindIcon());
         } else {
             blind = null;
-            List<Calls.Offer> offers = Calls.offers(h);
-            for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) icons.setItem(OFFER_COLS[i], offerIcon(offers.get(i)));
+            shown = List.copyOf(Calls.offers(h));
+            for (int i = 0; i < OFFER_COLS.length && i < shown.size(); i++) icons.setItem(OFFER_COLS[i], offerIcon(shown.get(i)));
         }
+        if (Calls.refreshesPerDay() > 0) icons.setItem(REFRESH, refreshIcon(h));
         icons.setItem(RAMPENPLAN, rampenplanIcon(h));
         icons.setItem(HELPER_INFO, icon(Items.NAME_TAG, Component.literal("🤝 Hire a helper").withStyle(ChatFormatting.AQUA), List.of(
                 line("Short on colleagues? Book one before you take a call.", ChatFormatting.GRAY),
@@ -141,6 +144,21 @@ public class SpoedbordMenu extends ButtonMenu {
         icons.setItem(HELICOPTER, rideIcon(Ride.HELICOPTER));
         if (refusedRide >= 0) icons.setItem(refusedRide, icon(Items.BARRIER, Component.literal("✖ " + refusal).withStyle(ChatFormatting.RED),
                 List.of(line("Click to try again", ChatFormatting.DARK_GRAY)), false));
+    }
+
+    /** Swaps the waiting calls for new ones, a few times a day. */
+    private ItemStack refreshIcon(UUID h) {
+        String why = Calls.refreshBlocker(viewer);
+        int left = Calls.refreshesLeft(h);
+        List<Component> lore = new ArrayList<>();
+        lore.add(line("Nothing you like? Call dispatch and complain.", ChatFormatting.GRAY));
+        lore.add(line("All waiting calls are swapped for a full new set.", ChatFormatting.GRAY));
+        lore.add(line("Running calls and today's Code Zwart stay.", ChatFormatting.GRAY));
+        lore.add(line("Left today: " + left + " of " + Calls.refreshesPerDay() + ", for the whole hospital", ChatFormatting.GOLD));
+        lore.add(Component.empty());
+        lore.add(why != null ? line("✖ " + why, ChatFormatting.RED) : confirmRefresh ? line("⚠ Click again: these calls are gone for everyone", ChatFormatting.RED)
+                : line("▶ Click to ask for other calls", ChatFormatting.YELLOW));
+        return icon(ModItems.PAGER, Component.literal("🔄 Other calls, please").withStyle(why == null ? ChatFormatting.YELLOW : ChatFormatting.GRAY), lore, false);
     }
 
     /** A call colleagues are on. */
@@ -331,6 +349,8 @@ public class SpoedbordMenu extends ButtonMenu {
         }
         confirmAbandon = false;
         if (column != RAMPENPLAN) confirmRampenplan = false;
+        boolean sure = confirmRefresh;
+        confirmRefresh = false;
         if (column == HELPER_COLS[HelperType.STAGIAIR.ordinal()] && Claims.hospitalOf(player) != null) {
             if (Students.lyingAt(player) == null) Students.toggle(player);
             else if (confirmGiveUp) Students.giveUp(player);
@@ -340,6 +360,13 @@ public class SpoedbordMenu extends ButtonMenu {
         confirmGiveUp = false;
         UUID h = Claims.hospitalOf(player);
         if (h == null) return;
+        if (column == REFRESH) {
+            if (Calls.refreshBlocker(player) != null) return;   // the button says why
+            // Somebody else changed the board: let them see that first.
+            if (!sure || !shown.equals(Calls.offers(h))) confirmRefresh = true;
+            else if (Calls.refresh(player) && !StaffNoise.quiet(h)) player.level().playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.6f, 1.4f);
+            return;
+        }
         if (column == RAMPENPLAN && (Rampenplan.isRunning(h) || Rampenplan.blocker(player) == null)) {
             if (!confirmRampenplan) {
                 confirmRampenplan = true;
@@ -375,8 +402,9 @@ public class SpoedbordMenu extends ButtonMenu {
             blind = null;
             return;
         }
-        List<Calls.Offer> offers = Calls.offers(h);
+        List<Calls.Offer> offers = shown;
         for (int i = 0; i < OFFER_COLS.length && i < offers.size(); i++) if (OFFER_COLS[i] == column) {
+            if (!Calls.offers(h).contains(offers.get(i))) return;   // gone in the meantime; they get to see what's there now
             if (offers.get(i) != warned && Calls.takeBlocker(player, offers.get(i)) == null && Calls.aloneWarning(player, offers.get(i)) != null) {
                 confirmAlone = offers.get(i);
                 return;

@@ -677,6 +677,10 @@ The Medical Director and the CEO of the Private Clinic are evokers, but they don
 
 A hospital that grows gets a new board with its extra calls right away.
 
+**Don't like today's calls?** The DECT in the top row of the Spoedbord swaps all waiting calls for a full new set. It asks for a second click, and works twice per
+Minecraft day for the whole hospital, whoever clicks. Running calls and today's Code Zwart stay as they are. If only managers may take calls (hospital settings), only
+they can do this. It doesn't work during an IT-storing. Config: `callRefreshesPerDay` (2, 0 turns it off), also in the admin menu under Settings, Hospitals.
+
 - **You are on one call at a time.** Whoever takes a call brings the colleagues within 16 blocks who aren't on one yet.
 - **Splitting up.** Already signed up for a colleague's call? You can still take another one from the board, or click a running call of your
   colleagues in the bottom row of the Spoedbord to join it. You leave the first call, and your helper comes along. Not if you're the only one online on your
