@@ -212,7 +212,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 | **Wachtzaal** | outer End, on its own island | The same hall over and over. Is something different from the first time? Turn around. All fine? Walk on. Five right in a row opens the door at counter 3. |
 
 - **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
-- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
+- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. A red **★★** name is much tougher and hits twice as hard, but drops far better loot: run, or come prepared. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
 - **Surprise events:** every few days something odd happens at a hospital where somebody is home, like an inspection, a strike of your own staff or a lost minister. The chat says what to do. Ignore it and it passes, nothing breaks.

@@ -522,6 +522,17 @@ Specimen*, *Homeopath*, *Night-Shift Ghost*, *Big Pharma* and more. Killed by a 
 Patient Files, with a 15% chance of a Training Position and a 5% chance of a RIZIV Number. An Escaped
 Patient sometimes drops its Patient Gown (wearable, leather level).
 
+**Therapy-Resistant variants (about 1 in 400):** a red ★★ name, such as *★★ Therapy-Resistant Escaped Patient*. When you see one, run, or
+come prepared. They only appear at night or underground, never as patients of a call, a wachtdienst or a Rampenplan:
+
+* five times the health, armor like a full iron set, and just as big as a ★ one
+* double damage with hits, arrows and thrown medication. Explosions stay as they are, so a creeper leaves the same hole
+* killed by a player, they drop 3–5 Patient Files, with a 40% chance of a Training Position, a 20% chance of a RIZIV Number and a 5% chance of
+  a random Epic weapon (of any class)
+* the small slimes of a ★★ slime are ordinary slimes
+
+Operators can summon one with `/summon zombie ~ ~ ~ {Tags:["hospimc_tough"]}` (any monster with a hospital name).
+
 ## Wachtdienst
 
 Some nights (20% chance, and never in a world's first 7 nights) one random online player has **wachtdienst** (is on call) until dawn; chat says who.
@@ -530,7 +541,7 @@ Some nights (20% chance, and never in a world's first 7 nights) one random onlin
   by sleeping either (with the default rule that everyone must sleep): the rest of the server stays up with them.
 * **Patients come to you.** Every 30 seconds 1 or 2 patients (themed zombies, skeletons, spiders, husks)
   turn up 14–25 blocks away, and every monster within 24 blocks goes for the doctor on wachtdienst. New waves
-  stop while 7 or more monsters are already around. They can be rare variants too.
+  stop while 7 or more monsters are already around. They can be rare ★ variants too.
 * **You can't forget it.** While on duty the doctor has a red `📞 WACHTDIENST: no sleep, extra monsters` bar at
   the top of the screen that counts down to dawn, a DECT that keeps ringing (music notes above their head, so
   teammates can find them) and the night nurse, who phones every 30 seconds above
@@ -834,7 +845,7 @@ back to their own room block (the Spoedarts: the Spoedbord) when nobody is near.
 **Huisbezoek bonus.** House calls are what a huisarts does (Praktijkhouder, Kringvoorzitter and Professor huisartsgeneeskunde too): +30% extraction bonus and +50% chance on
 Ereloonnota's from patients they kill on a call, to make up for the smaller ereloonsupplement (+15% against +25%).
 
-**Ordinary mobs** in the wild pay a little: +1 XP each (+5 for a rare ★ one) and a 3% chance on an Ereloonnota,
+**Ordinary mobs** in the wild pay a little: +1 XP each (+5 for a rare ★ one, +15 for a ★★ one) and a 3% chance on an Ereloonnota,
 on top of their usual drops. Night-shift patients who are still around after dawn count as ordinary mobs too.
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
