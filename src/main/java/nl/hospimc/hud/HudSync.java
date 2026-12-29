@@ -9,6 +9,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import nl.hospimc.career.SubSpecialty;
+import nl.hospimc.gear.Gear;
+import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.ArmorSets;
 import nl.hospimc.world.Calls;
 
@@ -65,6 +67,8 @@ public final class HudSync {
             TextColor c = TextColor.fromLegacyFormat(s.rank.color);
             out.add(new HudState.Perk(id(s.icon()), s.displayName, s.hudText(), c == null ? 0xFFFFFF : c.getValue()));
         }
+        int kills = Gear.streak(p);
+        if (kills > 0) out.add(new HudState.Perk(id(ModItems.TROUWRING_UIT_DE_BUIK), "Trouwring", "+" + Math.round(100 * Gear.STREAK_DAMAGE * kills) + "% damage", 0xF0C24B));
         return List.copyOf(out);
     }
 

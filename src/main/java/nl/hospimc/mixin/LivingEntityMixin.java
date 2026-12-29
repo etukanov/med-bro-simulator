@@ -6,7 +6,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import nl.hospimc.career.SubSpecialty;
+import nl.hospimc.gear.Gear;
+import nl.hospimc.item.TrinketItem;
 import nl.hospimc.item.ClassKit;
 import nl.hospimc.world.BossMoves;
 import nl.hospimc.world.Exams;
@@ -17,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The Lecture Hall's damage course and sub-specialties that change damage, a boss's weak moment, the double damage of ★★ monsters (all before armor), or the length of bad effects. Also keeps everyone but the student away from an examiner. */
+/** The Lecture Hall's damage course, trinkets and sub-specialties that change damage, a boss's weak moment, the double damage of ★★ monsters (all before armor), or the length of bad effects. Also keeps everyone but the student away from an examiner. */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
@@ -27,16 +30,22 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
     private void hospimc$onlyTheStudentsEffects(MobEffectInstance effect, Entity source, CallbackInfoReturnable<Boolean> cir) {
-        if (Exams.blocksEffect((LivingEntity) (Object) this, source)) cir.setReturnValue(false);
+        if (Exams.blocksEffect((LivingEntity) (Object) this, source) || (Object) this instanceof ServerPlayer p && Gear.blocksEffect(p, effect)) cir.setReturnValue(false);
+    }
+
+    /** Kersenpitkussen. */
+    @Inject(method = "canFreeze", at = @At("HEAD"), cancellable = true)
+    private void hospimc$staysWarm(CallbackInfoReturnable<Boolean> cir) {
+        if ((Object) this instanceof Player p && Gear.has(p, TrinketItem.Perk.WARM)) cir.setReturnValue(false);
     }
 
     @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
     private float hospimc$subSpecialtyDamage(float amount, ServerLevel level, DamageSource source) {
-        return SubSpecialty.scaleDamage((LivingEntity) (Object) this, source, amount * ClassKit.courseFactor(level, source) * BossMoves.weakness((LivingEntity) (Object) this) * ThemedMobs.damageFactor(source));
+        return Gear.scaleDamage((LivingEntity) (Object) this, source, SubSpecialty.scaleDamage((LivingEntity) (Object) this, source, amount * ClassKit.courseFactor(level, source) * BossMoves.weakness((LivingEntity) (Object) this) * ThemedMobs.damageFactor(source)));
     }
 
     @ModifyVariable(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), argsOnly = true)
     private MobEffectInstance hospimc$shorterBadEffects(MobEffectInstance effect, MobEffectInstance same, Entity source) {
-        return (Object) this instanceof ServerPlayer p ? SubSpecialty.filterEffect(p, effect) : effect;
+        return (Object) this instanceof ServerPlayer p ? Gear.filterEffect(p, SubSpecialty.filterEffect(p, effect)) : effect;
     }
 }

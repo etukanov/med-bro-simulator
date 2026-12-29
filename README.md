@@ -296,6 +296,28 @@ crafted **components** (they have no XP value):
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, Legendary weapons |
 
+**Trinkets** (two at a time, in the slots next to your character; two of the same don't fit). Call patients (2%) and mini-bosses drop them, better ones
+on harder calls. Legendary trinkets only come from Code Zwart mini-bosses: two rolls of 8% each, split evenly between the two rings.
+
+| Trinket | Rarity | What it does |
+|---|---|---|
+| Klikpen | Common | +10% attack speed |
+| Penlampje | Common | night vision |
+| Farmalobby-lanyard | Uncommon | +10% speed |
+| Badeendje van de Spoed | Uncommon | +1 heart |
+| Kersenpitkussen | Uncommon | no freezing, and Slowness wears off twice as fast |
+| Oordopjes | Uncommon | 25% less damage from explosions |
+| Koffiekaart (10 beurten) | Rare | +25% mining speed, +5% speed |
+| Pocket-Harrison | Rare | +2 armor, +1 armor toughness |
+| Antigif ampoule | Rare | Poison and Wither hurt half as much and wear off twice as fast |
+| Parkeerkaart Personeel | Rare | the MUG ride costs half (€12, Code Zwart €50) when you call it |
+| Gelukspieper | Epic | +1 luck, +25% loot chance from call patients |
+| Bob sleutelhanger | Epic | survive a killing blow with 3 hearts, once per 5 minutes |
+| Vergeten Wattenstaafje | Epic | +10% damage to call mini-bosses, Rampenplan boss included |
+| Tweede Paar Handschoenen | Epic | blocks one bad effect completely, once per 60 seconds (not burnout, and not one you already have) |
+| Zegelring van de Decaan | Legendary | +3 attack damage, +2 hearts, +10% speed, +2 armor |
+| Trouwring uit de Buik | Legendary | every monster or player you kill heals half a heart and gives +3% damage for 15 s, up to +15%; each kill restarts the 15 s |
+
 **Backpacks** (worn in the backpack slot, opened with B):
 
 | Backpack | Slots | Recipe | Other ways to get it |

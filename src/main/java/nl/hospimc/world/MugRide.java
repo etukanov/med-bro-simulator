@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.gear.Gear;
+import nl.hospimc.item.TrinketItem;
 import nl.hospimc.registry.ModBlocks;
 
 import java.util.ArrayList;
@@ -88,10 +90,12 @@ public final class MugRide {
     private static Map<UUID, Long> flights(MinecraftServer server) { return server.overworld().getAttachedOrElse(FLIGHTS, Map.of()); }
 
     /** What this ride would cost p now (as for a normal call, when there is none). */
-    public static int price(ServerPlayer p, Ride ride) { return price(Calls.rideCall(p), ride); }
+    public static int price(ServerPlayer p, Ride ride) { return price(p, Calls.rideCall(p), ride); }
 
-    static int price(Calls.MapCall call, Ride ride) {
-        return ride == Ride.HELICOPTER ? 0 : call != null && call.zwart() ? PRICE_ZWART : PRICE;
+    /** Half with a Parkeerkaart Personeel, rounded down. */
+    static int price(ServerPlayer p, Calls.MapCall call, Ride ride) {
+        int full = ride == Ride.HELICOPTER ? 0 : call != null && call.zwart() ? PRICE_ZWART : PRICE;
+        return Gear.has(p, TrinketItem.Perk.PARKING_CARD) ? full / 2 : full;
     }
 
     /** True if p has called this ride and it isn't here yet. */
@@ -119,8 +123,8 @@ public final class MugRide {
             if (Rooms.working(h, Rooms.Room.HELIPAD) < 3) return "Needs a working Helipad, level III.";
             Long last = flights(p.level().getServer()).get(h);
             if (last != null && last == DayLength.dayNumber(p.level().getServer().overworld())) return "Already flew today. The pilot is on mandatory rest.";
-        } else if (Wallet.balance(p) < price(call, ride)) {
-            return "You need " + Wallet.format(price(call, ride)) + " and have " + Wallet.format(Wallet.balance(p)) + ".";
+        } else if (Wallet.balance(p) < price(p, call, ride)) {
+            return "You need " + Wallet.format(price(p, call, ride)) + " and have " + Wallet.format(Wallet.balance(p)) + ".";
         }
         return null;
     }
@@ -195,7 +199,7 @@ public final class MugRide {
         String why = rideBlocker(caller, w.hospital, call, w.ride);
         BlockPos stop = why == null ? stop(level, w.ride, call, w.board) : null;
         if (why == null && stop == null) why = "The driver can't find a safe place to stop out there.";
-        int price = price(call, w.ride);
+        int price = price(caller, call, w.ride);
         if (why == null && price > 0 && !Wallet.spend(caller, price)) why = "Not enough euros.";
         if (why != null) {
             cancel(level, call.id(), "🚑 " + why);

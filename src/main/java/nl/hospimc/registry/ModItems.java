@@ -270,6 +270,10 @@ public final class ModItems {
     public static final Item BADEENDJE = trinket("badeendje", Rarity.UNCOMMON, null, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 2, false, "+1 ♥ max health")),
             nl.hospimc.item.TrinketItem.Perk.NONE, null, "The emergency department's rubber duck. Explain your diagnosis to it first.");
+    public static final Item KERSENPITKUSSEN = trinket("kersenpitkussen", Rarity.UNCOMMON, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.WARM, "No freezing, and Slowness wears off twice as fast", "Two minutes in the microwave. Smells like your grandmother's living room.");
+    public static final Item OORDOPJES = trinket("oordopjes", Rarity.UNCOMMON, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.EARPLUGS, "25% less damage from explosions", "For creepers, MRI scanners and the snoring in room 12.");
     public static final Item KOFFIEKAART = trinket("koffiekaart", Rarity.RARE, null, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_BREAK_SPEED, 0.25, true, "+25% mining speed"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.05, true, "+5% speed")),
@@ -278,17 +282,27 @@ public final class ModItems {
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2, false, "+2 armor"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 1, false, "+1 armor toughness")),
             nl.hospimc.item.TrinketItem.Perk.NONE, null, "The pocket edition. Still doesn't fit in any pocket.");
+    public static final Item ANTIGIF_AMPOULE = trinket("antigif_ampoule", Rarity.RARE, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.ANTIVENOM, "Poison and Wither hurt half as much and wear off twice as fast", "Works against snakes, spiders and the hospital cafeteria.");
+    public static final Item PARKEERKAART_PERSONEEL = trinket("parkeerkaart_personeel", Rarity.RARE, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.PARKING_CARD, "The MUG ride costs half when you call it", "Eleven years on the waiting list. The car park is still full.");
     public static final Item GELUKSPIEPER = trinket("gelukspieper", Rarity.EPIC, null, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.LUCK, 1, false, "+1 luck")),
             nl.hospimc.item.TrinketItem.Perk.CALL_LOOT, "+25% loot chance from patients on calls", "It has never once gone off during a quiet night shift.");
     public static final Item REANIMATIE_ANNIE = trinket("reanimatie_annie", Rarity.EPIC, null, List.of(),
             nl.hospimc.item.TrinketItem.Perk.CHEAT_DEATH, "Cheat death: survive a killing blow with 3 ♥ (once per 5 minutes)", "Keychain of the CPR doll. 30 compressions, 2 breaths, 0 complaints.");
+    public static final Item VERGETEN_WATTENSTAAFJE = trinket("vergeten_wattenstaafje", Rarity.EPIC, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.BOSS_DAMAGE, "+10% damage to call mini-bosses", "Found during a routine ear exam. It had been in there since 2009.");
+    public static final Item TWEEDE_PAAR_HANDSCHOENEN = trinket("tweede_paar_handschoenen", Rarity.EPIC, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.DOUBLE_GLOVED, "Blocks one bad effect completely (once per 60 s)", "Never trust the first pair. You know where it has been.");
     public static final Item DECAANSRING = trinket("decaansring", Rarity.EPIC, nl.hospimc.item.GearTier.LEGENDARY, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 3, false, "+3 attack damage"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 4, false, "+2 ♥ max health"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10, true, "+10% speed"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2, false, "+2 armor")),
             nl.hospimc.item.TrinketItem.Perk.NONE, null, "The Dean's signet ring. Only drops from Code Zwart calls. Nobody asks how you got it.");
+    public static final Item TROUWRING_UIT_DE_BUIK = trinket("trouwring_uit_de_buik", Rarity.EPIC, nl.hospimc.item.GearTier.LEGENDARY, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.KILL_STREAK, "Every kill: heal ½ ♥ and +3% damage for 15 s (up to +15%)", "Lost during an appendectomy in 2014. The patient has beeped at airports ever since.");
 
     // ── Backpacks: worn in the backpack slot, opened with B. Drop (full) when you die ──
     public static final Item EASTPAK = register("eastpak", p -> new nl.hospimc.item.BackpackItem(p, 1,
