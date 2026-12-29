@@ -1307,7 +1307,7 @@ public final class Calls {
         toughen(mob, a);
         if (a.site != null) set(mob, Attributes.FOLLOW_RANGE, 48);   // the building is bigger than they can normally see
         mob.setHealth(mob.getMaxHealth());
-        level.addFreshEntity(mob);   // gets its hospital name here (ThemedMobs)
+        ThemedMobs.addEventPatient(level, mob);   // gets its hospital name here
         mob.addTag(TAG);
         mob.addTag(a.tag());
         mob.setPersistenceRequired();
