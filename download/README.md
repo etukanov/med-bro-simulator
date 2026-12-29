@@ -1,6 +1,6 @@
 # Download the Med-bro Simulator
 
-## [⬇ Download 2.1.2](https://github.com/etukanov/med-bro-simulator/raw/main/download/med-bro-simulator-2.1.2.jar)
+## [⬇ Download 2.1.3](https://github.com/etukanov/med-bro-simulator/raw/main/download/med-bro-simulator-2.1.3.jar)
 
 For Minecraft 26.4.1, 29 December 2026.
 
@@ -11,14 +11,10 @@ For Minecraft 26.4.1, 29 December 2026.
 
 New to the mod? Read the [wiki](https://claude.ai/artifact/86eX5VsY3A2dUUrF5DJzHr).
 
-## New in 2.1.2
+## New in 2.1.3
 
-- **A second Legendary for every class:** Da Vinci Arm (Chirurg), Crash Cart (Anesthesist), Fecal Transplant (Internist), Gamma Knife (Radioloog) and Praktijk-PC (Huisarts). Craft them, or get them from Code Zwart bosses.
-- **Leerstoel:** Professors get a third sub-specialty, free to claim at the Study Desk.
-- **Professor exam:** after his third sample he divides by zero, stands still for 5 seconds and takes double damage. You now have 10 minutes.
-- **Calls:** Pharma Reps and ambulance chasers leave once the mini-boss is down, and no new ones come. With "Lawyers on Site", the chasers join the mini-boss fight instead.
-- **Rare ★ monsters:** their names show through walls again.
-- **Potions switch** for operators, in the admin menu under Settings, World. Off by default.
-- **Fixed:** on a Burns Unit Overflow call, the small magma cubes from a split big one keep the call's extra health, damage and armor.
+- **Red ★★ Therapy-Resistant monsters:** very rare (1 in 400), at night or underground. They have 5x the health, deal double damage and drop better loot.
+- **More calls a day for bigger hospitals:** 4 for a Regionaal Ziekenhuis, 5 for a Ziekenhuisnetwerk and 6 for a UZ. It was 3 for everyone.
+- **Fixed:** patients sit in their chair instead of floating above it.
 
 [All older versions](../CHANGELOG.md)
