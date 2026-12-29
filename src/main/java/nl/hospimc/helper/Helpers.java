@@ -28,6 +28,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.world.StaffLook;
 import nl.hospimc.world.Calls;
 import nl.hospimc.world.Claims;
 import nl.hospimc.world.Hospital;
@@ -57,7 +58,7 @@ public final class Helpers {
 
     private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("helper"));
     public static final EntityType<HelperEntity> HELPER = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
-            EntityType.Builder.of(HelperEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
+            EntityType.Builder.of(HelperEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).ridingOffset(StaffLook.SIT).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
 
     /** Euros paid for a helper who hasn't finished (or started) their call yet. */
     private static final AttachmentType<Integer> PAID = AttachmentRegistry.create(HospiMC.id("helper_paid"), b -> b.persistent(Codec.INT).copyOnDeath());

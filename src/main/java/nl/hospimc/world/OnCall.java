@@ -138,7 +138,7 @@ public final class OnCall {
             if (mob == null) return false;
             mob.snapTo(top.getX() + 0.5, top.getY(), top.getZ() + 0.5);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(top), EntitySpawnReason.EVENT, null);
-            level.addFreshEntity(mob);   // gets its hospital theme (and maybe a rare variant) here
+            ThemedMobs.addEventPatient(level, mob);   // gets its hospital theme (and maybe a rare variant) here
             mob.addTag(TAG);
             mob.setTarget(p);
             return true;

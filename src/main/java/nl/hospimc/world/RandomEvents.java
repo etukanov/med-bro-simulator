@@ -74,7 +74,7 @@ public final class RandomEvents {
 
     private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("visitor"));
     public static final EntityType<VisitorEntity> VISITOR = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
-            EntityType.Builder.<VisitorEntity>of(VisitorEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
+            EntityType.Builder.<VisitorEntity>of(VisitorEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).ridingOffset(StaffLook.SIT).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
 
     /** When the next event is due (overworld clock) and what the last one was. */
     private record Plan(long next, Optional<String> last) {
