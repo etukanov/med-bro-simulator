@@ -177,9 +177,9 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. If you die, the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.
 
-**Two teams?** A Regionaal Ziekenhuis can run 2 calls at the same time, a Ziekenhuisnetwerk 3 and a UZ 4. Everyone is on one call at a time. To split up, take another call from the board, or click your colleagues' call in the bottom row of the Spoedbord to join it.
+**Two teams?** A Regionaal Ziekenhuis can run 2 calls at the same time, a Ziekenhuisnetwerk 3 and a UZ 4. They also get more new calls a day: 4, 5 and 6 instead of 3. Everyone is on one call at a time. To split up, take another call from the board, or click your colleagues' call in the bottom row of the Spoedbord to join it.
 
-**Alone or with two?** Hire a helper for your next call in the second row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
+**Alone or with two?** Hire a helper for your next call in the third row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
 
@@ -216,7 +216,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 | **Wachtzaal** | outer End, on its own island | The same hall over and over. Is something different from the first time? Turn around. All fine? Walk on. Five right in a row opens the door at counter 3. |
 
 - **Sick villagers** glow now and then. Diagnose them with a Stethoscope, cure them with the right item, get 2 Patient Files.
-- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
+- **Monsters** have hospital names. Rare ★ variants are bigger and drop Patient Files, sometimes key items. A red **★★** name is much tougher and hits twice as hard, but drops far better loot: run, or come prepared. Zombies drop **Mutualiteit klevertjes**: right-click your hospital's receptionist with them for €3 each.
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
 - **Surprise events:** every few days something odd happens at a hospital where somebody is home, like an inspection, a strike of your own staff or a lost minister. The chat says what to do. Ignore it and it passes, nothing breaks.
