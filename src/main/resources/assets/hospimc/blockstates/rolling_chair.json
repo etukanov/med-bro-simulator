@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/rolling_chair"
+  },
+  "facing=east": {
+   "model": "hospimc:block/rolling_chair",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/rolling_chair",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/rolling_chair",
+   "y": 270
+  }
+ }
+}

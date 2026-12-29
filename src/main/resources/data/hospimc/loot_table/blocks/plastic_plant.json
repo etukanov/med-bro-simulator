@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:plastic_plant",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:plastic_plant",
+            "state": {
+              "part": "1"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hospimc:blocks/plastic_plant"
+}

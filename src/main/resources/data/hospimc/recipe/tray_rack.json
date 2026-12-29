@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "B": "minecraft:bowl",
+    "K": "#minecraft:planks"
+  },
+  "pattern": [
+    "NBN",
+    "NKN",
+    "NBN"
+  ],
+  "result": {
+    "id": "hospimc:tray_rack"
+  }
+}

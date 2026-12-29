@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "W  ",
+    "WWW",
+    "NIN"
+  ],
+  "result": {
+    "id": "hospimc:rolling_chair"
+  }
+}

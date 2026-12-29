@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "minecraft:green_dye",
+    "S": "minecraft:stick",
+    "F": "minecraft:flower_pot"
+  },
+  "pattern": [
+    "DDD",
+    " S ",
+    " F "
+  ],
+  "result": {
+    "id": "hospimc:plastic_plant"
+  }
+}

@@ -214,7 +214,7 @@ if __name__ == '__main__':
     shaped('privacy_curtain', ['NNN', 'WWW', 'WWW'], {'N': N, 'W': '#minecraft:wool'}, 3)
     shaped('lightbox', ['NGN', 'NTN', 'NGN'], {'N': N, 'G': G, 'T': 'hospimc:tl_lamp'})
     shaped('microscope', ['GN ', ' I ', 'III'], {'G': G, 'N': N, 'I': I})
-    shaped('medicine_fridge', ['ISI', 'GCG', 'III'], {'I': I, 'S': m('snowball'), 'G': G, 'C': m('chest')})
+    shaped('medicine_fridge', ['ISI', 'GCG', 'III'], {'I': I, 'S': m('copper_ingot'), 'G': G, 'C': m('chest')})
     shaped('microwave', ['III', 'GFR', 'III'], {'I': I, 'G': G, 'F': m('furnace'), 'R': m('redstone')})
     shaped('teaching_skeleton', [' K ', 'BBB', 'BIB'], {'K': m('bone_block'), 'B': m('bone'), 'I': I})
     shaped('organ_scale', [' I ', 'NRN', 'IBI'], {'I': I, 'N': N, 'R': m('redstone'), 'B': m('bowl')})

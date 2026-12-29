@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "L": "minecraft:leather",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "IGI",
+    "RLR",
+    "IPI"
+  ],
+  "result": {
+    "id": "hospimc:ventilator"
+  }
+}

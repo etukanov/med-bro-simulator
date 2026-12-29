@@ -8,7 +8,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hospimc:icu_monitor"
+          "name": "hospimc:icu_monitor",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:icu_monitor",
+            "state": {
+              "part": "0"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:icu_monitor",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:icu_monitor",
+            "state": {
+              "part": "1"
+            }
+          }
         }
       ],
       "rolls": 1

@@ -8,7 +8,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hospimc:mri_scanner"
+          "name": "hospimc:mri_scanner",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:mri_scanner",
+            "state": {
+              "part": "0"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:mri_scanner",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:mri_scanner",
+            "state": {
+              "part": "1"
+            }
+          }
         }
       ],
       "rolls": 1

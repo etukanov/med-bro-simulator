@@ -85,7 +85,7 @@ class Piece:
     def pack(self):
         """Puts the patches on the smallest square that holds them, each with a border of its own colour against bleeding."""
         order = sorted(range(len(self.patches)), key=lambda i: (-self.patches[i].height, -self.patches[i].width))
-        for size in (32, 64, 128):
+        for size in (32, 64, 128, 256):
             at, x, y, row = {}, 0, 0, 0
             for i in order:
                 w, h = self.patches[i].width + 2, self.patches[i].height + 2
@@ -219,6 +219,8 @@ class Long:
             p.box(x0, y0, a - dz, x1, y1, b - dz, mat, skip=[f for f, cut in (('front', a != z0), ('back', b != z1)) if cut], **part)
 
 LONG = []
+BIG = {}                                                                    # pieces of several blocks, see big_furniture.py: name -> how large its picture is
+FULL_SIZE = ('mri_scanner', 'lab_bench', 'icu_monitor')                     # these three have a full-size version there; the ones drawn here are what already stood in old hospitals
 def long_piece(particle):
     def make(draw):
         halves = [Piece(f'{draw.__name__}_{h}', particle) for h in ('foot', 'head')]
@@ -419,7 +421,7 @@ def save_all():
     ecg()
     for name, p in PIECES.items():
         p.save()
-        if name.endswith(('_head', '_foot')): continue
+        if name.endswith(('_head', '_foot')) or name in FULL_SIZE: continue                                # big_furniture.py writes theirs
         write(f'blockstates/{name}.json', {'variants': {f'facing={f}': turned(f'hospimc:block/{name}', r) for f, r in TURNS}})
         write(f'items/{name}.json', {'model': {'type': 'minecraft:model', 'model': f'hospimc:block/{name}'}})
     # facing = where the head end goes. The couch is drawn from its head end, the tables from their foot end.
@@ -485,6 +487,7 @@ def draw(model, size=160, rotation=(30, 225), zoom=.6):
 def picture(name, size, behind=False):
     """A piece of furniture as its inventory icon, or seen from behind."""
     if name == 'paaz_couch': return draw('item/' + name, size, (30, 225 if behind else 45), .42)
+    if name in BIG: return draw('item/' + name, size, (30, 45 if behind else 225), BIG[name])
     return draw(('item/' if name in LONG else 'block/') + name, size, (30, 45 if behind else 225), .42 if name in LONG else .6)
 
 if __name__ == '__main__':

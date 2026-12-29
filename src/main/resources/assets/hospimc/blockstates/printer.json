@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/printer"
+  },
+  "facing=east": {
+   "model": "hospimc:block/printer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/printer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/printer",
+   "y": 270
+  }
+ }
+}
