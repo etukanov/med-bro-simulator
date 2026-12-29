@@ -29,6 +29,10 @@ Take a call at the **Spoedbord** in your hospital, alone or with colleagues. Go 
 
 **Don't mix these up:** Career XP is for your rank, euros are for your hospital, and Minecraft XP is for enchanting and repairing your gear.
 
+## Download
+
+{{download}}
+
 ## Start here
 
 1. **Go out and loot.** Kill monsters, open chests, cure sick villagers. Medical loot (bandages, blood samples, ECTS, patient files…) is worth career XP. Look for glowing **supply crates** (Common, Rare or Legendary) hidden in structures: the harder the structure, the better the crate. Ten small abandoned places (a pharmacy, a frituur, a crashed helicopter…) are scattered over the land, each in its own biome.

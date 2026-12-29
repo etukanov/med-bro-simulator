@@ -1,5 +1,13 @@
 # Med-bro Simulator
 
+## [⬇ Download the newest version](download/README.md)
+
+You need Minecraft 26.4.1 with [Fabric](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api). Put both jars in your `mods` folder and take out any older Med-bro jar. The server and every player need the same version.
+
+[What's new](CHANGELOG.md) · [Wiki](https://claude.ai/artifact/86eX5VsY3A2dUUrF5DJzHr)
+
+## About
+
 A Fabric mod for Minecraft **26.4.1** (Fabric Loader 0.20.1+, Fabric API 0.170.0+26.4.1, Java 25).
 Everyone on the server needs the mod and Fabric API installed, since it adds new items and blocks.
 
