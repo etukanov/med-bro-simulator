@@ -71,6 +71,10 @@ final class Mutualiteit extends Site {
         gates(ModBlocks.BOUWHEK, false);
     }
 
+    /** The square in front: the only solid ground around. */
+    @Override
+    BlockPos landing() { return at(kind.doorstep); }
+
     @Override
     String arrival() { return "The front door is at Y " + floor(1) + ". Nobody goes upstairs without a form: the machine is right behind the door."; }
 

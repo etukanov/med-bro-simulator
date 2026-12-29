@@ -738,7 +738,8 @@ every colleague within 16 blocks of the board, with their helpers, to just outsi
 
 Get hit while you wait and you miss the ride; if that happens to whoever called it, or they leave, the ride is cancelled and costs nothing.
 Only while the team is still on its way: once somebody is in the zone, latecomers walk. It stops on dry land at the surface, or on
-the water if there's nothing else. On the MS Norovirus the helicopter lands on the helideck. Neither goes to the Nether: you'd be stuck there without a portal.
+the water if there's nothing else. On the MS Norovirus the helicopter lands on the helideck.
+Both go to the Nether too, onto the square in front of De Mutualiteit. If you want to leave before the call is cleared, you need your own portal.
 The ride home, once the call is cleared, is free (see above).
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
@@ -857,7 +858,7 @@ the mod's own buildings, the nearest of its kind. **One a day** for every hospit
 knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
-You need your own portal to get to the Nether; the free ride home works from there too.
+To get to the Nether you need your own portal, the MUG or the helicopter; the free ride home works from there too.
 
 | Call | Building | Where | Mini-boss | Bonus |
 |---|---|---|---|---|

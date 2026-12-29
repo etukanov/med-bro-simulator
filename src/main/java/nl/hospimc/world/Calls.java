@@ -813,7 +813,7 @@ public final class Calls {
                     .withStyle(ChatFormatting.AQUA));
             m.sendSystemMessage(Component.literal("Everything you earn out there is loot that only counts at home. Die, and it's on the floor for whoever finds it.")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-            if (a.dim == Level.OVERWORLD) m.sendSystemMessage(Component.literal("🚑 Not in the mood to walk? Call the MUG at the Spoedbord ("
+            m.sendSystemMessage(Component.literal((a.dim == Level.OVERWORLD ? "🚑 Not in the mood to walk?" : "🚑 No portal?") + " Call the MUG at the Spoedbord ("
                     + Wallet.format(MugRide.price(m, toMap(a), MugRide.Ride.MUG)) + " for the whole team).").withStyle(ChatFormatting.AQUA));
             title(m, Component.literal(o.dungeon == null ? "🚑 " + o.triage.displayName.toUpperCase(java.util.Locale.ROOT) + " CALL" : "☠ CODE ZWART").withStyle(o.triage.color),
                     Component.literal(o.twist()).withStyle(ChatFormatting.GRAY));

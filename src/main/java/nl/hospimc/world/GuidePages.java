@@ -169,7 +169,7 @@ final class GuidePages {
             {"Rampenplan", "On some days the **Spoedbord** has a goat horn. Click it twice and patients storm your hospital.\n\nKeep them off the **desk**, then convince **Frank Vandenbroucke** to sign your budget."},
             {"Helpers", "One each, for 1 or 2 players. Alone on a **Code Zwart**: all three.\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"},
             {"Stagiair", "From **ASO / HAIO / ANIOS**, free, at the Spoedbord.\n\nComes on every call with **18 extra stacks**. Right-click for the bag.\n\nFainted? Right-click and stay close."},
-            {"The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNot to the Nether.\n\nRide home: free.\n**Helipad III**: one free flight a day."},
+            {"The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nRide home: free.\n**Helipad III**: one free flight a day.\nBoth go to the Nether."},
             {"At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."},
             {"Surprise events", "Now and then, by day, something odd happens at your hospital: inspectors, a strike, a lost minister...\n\nRead the chat, or ignore it. Nothing breaks and it passes by itself."},
             {"Also strange", "**★** monsters: rare, big, worth it.\n**★★** in red: run first, loot later.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."},

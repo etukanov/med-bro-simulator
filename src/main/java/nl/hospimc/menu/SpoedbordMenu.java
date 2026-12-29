@@ -226,6 +226,7 @@ public class SpoedbordMenu extends ButtonMenu {
             lore.add(line("The pilot was bored anyway.", ChatFormatting.GRAY));
             lore.add(line("Free, one flight per in-game day for your hospital", ChatFormatting.GOLD));
         }
+        if (MugRide.throughPortal(viewer)) lore.add(line("⚠ To leave before the call is cleared, you need a portal", ChatFormatting.RED));
         lore.add(Component.empty());
         lore.add(called ? line("✔ On its way. Click to cancel (nothing paid yet)", ChatFormatting.GREEN)
                 : why == null ? line("▶ Click to call it" + (mug ? " (" + Wallet.format(MugRide.price(viewer, r)) + ")" : ""), ChatFormatting.YELLOW)
@@ -381,8 +382,7 @@ public class SpoedbordMenu extends ButtonMenu {
                 confirmAlone = offers.get(i);
                 return;
             }
-            // The menu stays open for a ride, unless this call can't be reached by one.
-            if (Calls.take(player, offers.get(i)) && Calls.rideCall(player).dim() != player.level().dimension()) player.closeContainer();
+            Calls.take(player, offers.get(i));   // the menu stays open for a ride
             return;
         }
     }
