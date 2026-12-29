@@ -1376,18 +1376,19 @@ villagers can't out-earn calls.
 | 1 Emerald | €15 |
 | 1 Diamond | €30 |
 | 1 Boron & Boulpaep (used) | €1 |
-| 1 Common weapon, armor piece or trinket | €1 |
+| 1 Common weapon, armor piece, trinket or backpack (Eastpak) | €1 |
 | 1 Uncommon weapon, armor piece or trinket | €5 (€2: Surgical pieces, Name Badge, Festival Wellies) |
-| 1 Rare weapon, armor piece or trinket | €20 (€12: Halskraag, Loopgips) |
+| 1 Rare weapon, armor piece, trinket or backpack (Orgaankoelbox) | €20 (€12: Halskraag, Loopgips) |
+| 1 Epic weapon, armor piece, trinket or backpack (MUG-rugzak) | €50 (€25: Slaapmasker, Pyjamabroek, Antislipsokken) |
 | 1 Baxter NaCl 0,9%, Testosterongel, Placebo or Lavement | €3 |
 | 1 Rilatine, Imodium, Ventolin-puffer, Cafeïnetabletten or Valium | €2 |
 | 1 of any other medication | €1 |
 
-**Second-hand goods** (last button of that row): click an old weapon, a piece of the mod's own armor, a trinket or medication in your inventory to choose
+**Second-hand goods** (last button of that row): click an old weapon, a piece of the mod's own armor, a trinket, a backpack or medication in your inventory to choose
 it, then click the button to sell it. Of a stack of medication a click sells one, and a shift-click the whole stack. A damaged
-weapon or armor piece pays less, down to half. Armor you are wearing can't be clicked, so take it off first. Epic and Legendary
+weapon or armor piece pays less, down to half. Armor you are wearing can't be clicked, so take it off first, and a backpack must be empty. Legendary
 gear can't be sold, and neither can vanilla armor. Apart from the Common ones, a weapon pays less than its materials cost, so
-crafting to sell makes no profit; armor made of little more than wool, leather or some iron pays about half for the same reason. Medication pays about a quarter of its Pharmacy
+crafting to sell makes no profit; armor made of little more than wool, leather, some iron or a single diamond pays about half for the same reason. Medication pays about a quarter of its Pharmacy
 price, so buying to sell only makes the pharmacist happy.
 
 **Facturation department**, third row: XP items and loot-only items, **8 purchases per in-game day per hospital**.
