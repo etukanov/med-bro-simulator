@@ -120,7 +120,7 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 - **Storage:** the desk holds only upgrade materials. Free bandages, pills and coffee stop coming at 64 each, until you take some out. Build an **Archiefkast** (180 slots) for everything else.
 - **Doors:** **Entrance**, **SPOED** and **Hospital Doors** only open for your hospital's staff. Place two side by side; the entrance slides open when you walk up, the other two also work with a pressure plate. They all close by themselves and push monsters out of the doorway.
 - **Floors:** **Linoleum** (white, mint green, light blue, gray) is cheap to craft and looks properly sterile.
-- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. An **RMA-vat** is a trash bin: what you put in is gone at the next sunrise. A **Ticket Machine** and a **Number Display** make your patients wait properly. Every room also has its own optional decoration, from a curtain for the Emergency Department to a skeleton that wears your hat: see *Items and recipes*.
+- **Furniture:** a **Kleedkast** swaps your whole outfit with one right-click, a **Hospital Bed** works like any bed (also for the ICU), and **TL Lamps** under the ceiling keep monsters from spawning. An **RMA-vat** is a trash bin: what you put in is gone at the next sunrise. A **Ticket Machine** and a **Number Display** make your patients wait properly. Every room also has its own optional decoration, from a TV for the Waiting Room and a CT scanner to a skeleton that wears your hat: see *Items and recipes*.
 - **Signs:** hang a **Hospital Sign** from the ceiling or on a wall, then pick one of the special rooms and an arrow. For whoever still gets lost.
 
 **Hospital tiers.** Upgrading costs euros and items, needs every room of the current tier built and working (except the Ward), and the top tiers need a high-rank member.
@@ -133,11 +133,11 @@ You need a hospital for most of the game: it protects your stuff, heals you, sel
 | Ziekenhuisnetwerk | €12.000 + items | 7 | Helipad, and 3 calls at the same time |
 | UZ | €30.000 + items | 8 (Professor) | the top: 4 calls at the same time, and annexes |
 
-**Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
+**Rooms.** Buying a room gives you its room block. Place it in your base next to the blocks it needs (right-click it to see what's missing). The MRI Scanner takes 2 × 3 blocks and is 2 high; the Lab Bench and the ICU Monitor are 2 wide and 2 high. Rooms go up to **level III** for euros; level II brings a department doctor, level III the room's best feature.
 
 | Room | What it does |
 |---|---|
-| Pharmacy | needs an Archiefkast next to it; bandages and pills into storage; shop for coffee, throwables and medication; at II the Apotheker heals members nearby |
+| Pharmacy | needs a **Medicine Fridge** next to it; bandages and pills into storage; shop for coffee, throwables and medication; at II the Apotheker heals members nearby |
 | Waiting Room | bigger base; its room block is the **Ticket Machine**, and stairs or **Waiting Room Benches** are the seats; at II intruders are slowed |
 | Cafeteria | free coffee |
 | Lab | more study XP; at II the Klinisch bioloog turns blood samples into case reports |

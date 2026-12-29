@@ -165,7 +165,7 @@ public final class Rooms {
         /** Blocks that must be within RoomBlock.RANGE blocks of the room block for it to work. */
         public List<Need> needs() {
             return switch (this) {
-                case PHARMACY -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)));
+                case PHARMACY -> List.of(new Need("Medicine Fridge", 1, s -> s.is(nl.hospimc.registry.ModBlocks.MEDICINE_FRIDGE)));
                 case WAITING_ROOM -> List.of(new Need("stairs or Waiting Room Bench (seats)", 4, SEAT),
                         new Need("flower pot", 1, s -> s.getBlock() instanceof net.minecraft.world.level.block.FlowerPotBlock));
                 case CAFETERIA -> List.of(new Need("smoker", 1, s -> s.is(net.minecraft.world.level.block.Blocks.SMOKER)),
@@ -178,8 +178,9 @@ public final class Rooms {
                         new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
                         new Need("Spoedbord", 1, s -> s.is(nl.hospimc.registry.ModBlocks.SPOEDBORD)));
                 case OPERATING_ROOM -> List.of(new Need("IV drip", 1, nl.hospimc.block.IvPoleBlock::isBase),
-                        new Need("TL lamp, lantern or sea lantern", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.LanternBlock
-                                || s.is(net.minecraft.world.level.block.Blocks.SEA_LANTERN) || s.is(nl.hospimc.registry.ModBlocks.TL_LAMP) && s.getValue(nl.hospimc.block.TlLampBlock.LIT)));
+                        new Need("lamp (TL Lamp, Surgical Lamp, lantern or sea lantern)", 2, s -> s.getBlock() instanceof net.minecraft.world.level.block.LanternBlock
+                                || s.is(net.minecraft.world.level.block.Blocks.SEA_LANTERN) || s.is(nl.hospimc.registry.ModBlocks.TL_LAMP) && s.getValue(nl.hospimc.block.TlLampBlock.LIT)
+                                || s.is(nl.hospimc.registry.ModBlocks.SURGICAL_LAMP) && s.getValue(nl.hospimc.block.GadgetBlock.LIT)));
                 case FACTURATIE -> List.of(new Need("Archiefkast", 1, s -> s.is(nl.hospimc.registry.ModBlocks.ARCHIEFKAST)),
                         new Need("cartography table", 1, s -> s.is(net.minecraft.world.level.block.Blocks.CARTOGRAPHY_TABLE)));
                 case RADIOLOGY -> List.of(new Need("iron block", 3, s -> s.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK)),

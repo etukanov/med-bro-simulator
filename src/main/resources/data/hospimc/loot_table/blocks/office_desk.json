@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:office_desk",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:office_desk",
+            "state": {
+              "part": "1"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hospimc:blocks/office_desk"
+}

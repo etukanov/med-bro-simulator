@@ -9,6 +9,10 @@ What changed in every version of the Med-bro Simulator, newest first. Download t
 
 ## 2.2.0 (29 December 2026)
 
+- **Full-size machines:** the MRI Scanner is now 2 wide, 3 deep and 2 high, the Lab Bench and the ICU Monitor are 2 wide and 2 high. Machines that already stand stay small and keep working: break one and place it again for the full size.
+- **The Pharmacy needs a Medicine Fridge** instead of an Archiefkast. After updating, put a fridge within 8 blocks of the Medicine Cabinet, or the Pharmacy stops until you do. Its level stays.
+- **Medicine Fridge:** 54 slots instead of 18, and a Copper Ingot instead of a Snowball in the recipe.
+- **Sixteen new pieces of furniture:** TV, CT Scanner, Computer, Office Desk, Rolling Chair, Ventilator, Surgical Lamp, Crash Trolley, Lead Apron Rack, Centrifuge, Pill Cart, Tray Rack, Printer, Aquarium, Sink and Plastic Plant. All craftable, and no upgrade needs them.
 - **Refresh the calls:** the DECT on the Spoedbord swaps the waiting calls for new ones, twice a day per hospital. Code Zwart stays.
 - **Rides to the Nether:** the MUG and the helicopter also go to calls in the Nether, for the normal price. To leave before the call is cleared you still need your own portal.
 - **Stronger helpers on Code Zwart:** 4 times their normal health and damage (was 3 times), better armor, and the Verpleegkundige heals 3 hearts at a time instead of 2.

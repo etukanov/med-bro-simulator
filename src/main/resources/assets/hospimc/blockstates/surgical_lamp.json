@@ -1,0 +1,334 @@
+{
+ "variants": {
+  "facing=north,lit=false,part=0": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=0": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=1": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=1": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=2": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=2": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=3": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=3": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=4": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=4": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=5": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=5": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=6": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=6": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=7": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=7": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=8": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=8": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=9": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=9": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=north,lit=false,part=10": {
+   "model": "hospimc:block/surgical_lamp"
+  },
+  "facing=north,lit=true,part=10": {
+   "model": "hospimc:block/surgical_lamp_on"
+  },
+  "facing=east,lit=false,part=0": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=0": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=1": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=1": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=2": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=2": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=3": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=3": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=4": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=4": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=5": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=5": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=6": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=6": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=7": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=7": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=8": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=8": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=9": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=9": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=east,lit=false,part=10": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 90
+  },
+  "facing=east,lit=true,part=10": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 90
+  },
+  "facing=south,lit=false,part=0": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=0": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=1": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=1": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=2": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=2": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=3": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=3": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=4": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=4": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=5": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=5": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=6": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=6": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=7": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=7": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=8": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=8": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=9": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=9": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=south,lit=false,part=10": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 180
+  },
+  "facing=south,lit=true,part=10": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 180
+  },
+  "facing=west,lit=false,part=0": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=0": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=1": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=1": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=2": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=2": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=3": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=3": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=4": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=4": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=5": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=5": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=6": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=6": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=7": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=7": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=8": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=8": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=9": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=9": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  },
+  "facing=west,lit=false,part=10": {
+   "model": "hospimc:block/surgical_lamp",
+   "y": 270
+  },
+  "facing=west,lit=true,part=10": {
+   "model": "hospimc:block/surgical_lamp_on",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "D": "minecraft:green_dye",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "NNN",
+    "DCD",
+    "N N"
+  ],
+  "result": {
+    "id": "hospimc:pill_cart"
+  }
+}

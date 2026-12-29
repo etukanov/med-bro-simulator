@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass_pane",
+    "L": "hospimc:tl_lamp"
+  },
+  "pattern": [
+    " I ",
+    "NRN",
+    "GLG"
+  ],
+  "result": {
+    "id": "hospimc:surgical_lamp"
+  }
+}

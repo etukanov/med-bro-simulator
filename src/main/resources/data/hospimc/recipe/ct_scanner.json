@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "B": "hospimc:hospital_bed"
+  },
+  "pattern": [
+    "III",
+    "RBR",
+    "III"
+  ],
+  "result": {
+    "id": "hospimc:ct_scanner"
+  }
+}

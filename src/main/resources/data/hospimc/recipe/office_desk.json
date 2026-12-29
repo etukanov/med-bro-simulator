@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "K": "#minecraft:planks",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "KKK",
+    "N K",
+    "N K"
+  ],
+  "result": {
+    "id": "hospimc:office_desk"
+  }
+}

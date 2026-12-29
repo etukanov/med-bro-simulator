@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "F": "minecraft:tropical_fish",
+    "K": "#minecraft:planks"
+  },
+  "pattern": [
+    "GGG",
+    "GFG",
+    "KKK"
+  ],
+  "result": {
+    "id": "hospimc:aquarium"
+  }
+}

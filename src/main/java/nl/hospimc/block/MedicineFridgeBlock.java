@@ -16,7 +16,7 @@ public class MedicineFridgeBlock extends StorageFurnitureBlock {
     public static final BooleanProperty FILLED = RmaVatBlock.FILLED;
 
     public MedicineFridgeBlock(Properties props) {
-        super(props, box(1, 0, 1, 15, 16, 16), 2);
+        super(props, box(1, 0, 1, 15, 16, 16), 6);
         registerDefaultState(defaultBlockState().setValue(FILLED, false));
     }
 
@@ -29,10 +29,14 @@ public class MedicineFridgeBlock extends StorageFurnitureBlock {
     @Override
     protected BlockState withContents(BlockState state, boolean any) { return state.setValue(FILLED, any); }
 
+    /** What belongs in here, and in the Pill Cart. */
+    static boolean medication(ItemStack stack) {
+        return ItemOrder.type(stack) == ItemOrder.Type.MEDICATION || stack.is(ModItems.PILL_STRIP) || stack.is(ModItems.ADRENALINE) || stack.is(ModItems.BANDAGE);
+    }
+
     @Override
     public String refusal(ItemStack stack) {
-        boolean medicine = ItemOrder.type(stack) == ItemOrder.Type.MEDICATION || stack.is(ModItems.PILL_STRIP) || stack.is(ModItems.ADRENALINE) || stack.is(ModItems.BANDAGE);
-        return medicine ? null : "❄ Medication only. Yes, that also means your yoghurt.";
+        return medication(stack) ? null : "❄ Medication only. Yes, that also means your yoghurt.";
     }
 
     @Override

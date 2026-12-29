@@ -296,5 +296,21 @@
   "block.hospimc.teaching_skeleton": "Skeleton on a Stand",
   "block.hospimc.organ_scale": "Organ Scale",
   "block.hospimc.inkblot_painting": "Inkblot Painting",
-  "block.hospimc.hospital_clock": "Hospital Clock"
+  "block.hospimc.hospital_clock": "Hospital Clock",
+  "block.hospimc.tv": "TV",
+  "block.hospimc.ct_scanner": "CT Scanner",
+  "block.hospimc.office_desk": "Office Desk",
+  "block.hospimc.computer": "Computer",
+  "block.hospimc.rolling_chair": "Rolling Chair",
+  "block.hospimc.ventilator": "Ventilator",
+  "block.hospimc.surgical_lamp": "Surgical Lamp",
+  "block.hospimc.crash_trolley": "Crash Trolley",
+  "block.hospimc.pill_cart": "Pill Cart",
+  "block.hospimc.apron_rack": "Lead Apron Rack",
+  "block.hospimc.centrifuge": "Centrifuge",
+  "block.hospimc.tray_rack": "Tray Rack",
+  "block.hospimc.printer": "Printer",
+  "block.hospimc.aquarium": "Aquarium",
+  "block.hospimc.sink": "Sink",
+  "block.hospimc.plastic_plant": "Plastic Plant"
 }

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,filled=false,open=false": {
+   "model": "hospimc:block/pill_cart"
+  },
+  "facing=north,filled=true,open=false": {
+   "model": "hospimc:block/pill_cart_filled"
+  },
+  "facing=north,filled=false,open=true": {
+   "model": "hospimc:block/pill_cart_open"
+  },
+  "facing=north,filled=true,open=true": {
+   "model": "hospimc:block/pill_cart_open_filled"
+  },
+  "facing=east,filled=false,open=false": {
+   "model": "hospimc:block/pill_cart",
+   "y": 90
+  },
+  "facing=east,filled=true,open=false": {
+   "model": "hospimc:block/pill_cart_filled",
+   "y": 90
+  },
+  "facing=east,filled=false,open=true": {
+   "model": "hospimc:block/pill_cart_open",
+   "y": 90
+  },
+  "facing=east,filled=true,open=true": {
+   "model": "hospimc:block/pill_cart_open_filled",
+   "y": 90
+  },
+  "facing=south,filled=false,open=false": {
+   "model": "hospimc:block/pill_cart",
+   "y": 180
+  },
+  "facing=south,filled=true,open=false": {
+   "model": "hospimc:block/pill_cart_filled",
+   "y": 180
+  },
+  "facing=south,filled=false,open=true": {
+   "model": "hospimc:block/pill_cart_open",
+   "y": 180
+  },
+  "facing=south,filled=true,open=true": {
+   "model": "hospimc:block/pill_cart_open_filled",
+   "y": 180
+  },
+  "facing=west,filled=false,open=false": {
+   "model": "hospimc:block/pill_cart",
+   "y": 270
+  },
+  "facing=west,filled=true,open=false": {
+   "model": "hospimc:block/pill_cart_filled",
+   "y": 270
+  },
+  "facing=west,filled=false,open=true": {
+   "model": "hospimc:block/pill_cart_open",
+   "y": 270
+  },
+  "facing=west,filled=true,open=true": {
+   "model": "hospimc:block/pill_cart_open_filled",
+   "y": 270
+  }
+ }
+}

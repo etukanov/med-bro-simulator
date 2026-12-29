@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "R": "minecraft:redstone",
+    "D": "minecraft:red_dye",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "NRN",
+    "DCD",
+    "N N"
+  ],
+  "result": {
+    "id": "hospimc:crash_trolley"
+  }
+}
