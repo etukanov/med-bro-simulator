@@ -858,7 +858,7 @@ with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your
 
 **Code Zwart.** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds an extra call that sends you into one of
-the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×4 damage (×3.2 on the ferry and in the Mutualiteit, where they carry axes), +16 armor (+5 toughness) and 30%
+the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×4 damage (×3.2 on the ferry and in the Mutualiteit, and only ×2 for the vindicators and piglin brutes there, whose axes add their own damage: 18 and 20 a hit), +16 armor (+5 toughness) and 30%
 knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).

@@ -1364,6 +1364,12 @@ public final class Calls {
         return mob;
     }
 
+    /**
+     * Monsters with an axe on a Code Zwart: the axe's own damage (8 for a vindicator, 6 for a piglin brute) comes on top of what the colour multiplies,
+     * so with the normal number they hit as hard as the mini-boss. With this one a vindicator does 18 and a brute 20.
+     */
+    private static final double ZWART_AXE_DAMAGE = 2.0;
+
     /** Two Code Zwart buildings are full of monsters that already hit very hard (axes, brutes, wither skeletons), so those get a fifth less on top. */
     private static double patientDamage(Active a) {
         boolean brutes = a.offer.dungeon == Dungeon.INFECTIEZIEKTEN || a.offer.dungeon == Dungeon.VERZEKERINGSGENEESKUNDE;
@@ -1374,7 +1380,8 @@ public final class Calls {
     private static void toughen(Mob mob, Active a) {
         double hp = a.offer.triage.hpMult * (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 0.6 : 1.0);
         scale(mob, Attributes.MAX_HEALTH, hp);
-        scale(mob, Attributes.ATTACK_DAMAGE, patientDamage(a));
+        boolean axe = mob.getType() == EntityTypes.VINDICATOR || mob.getType() == EntityTypes.PIGLIN_BRUTE;
+        scale(mob, Attributes.ATTACK_DAMAGE, axe && a.offer.triage == Triage.ZWART ? ZWART_AXE_DAMAGE : patientDamage(a));
         add(mob, Attributes.ARMOR, a.offer.triage.armorBonus);
         add(mob, Attributes.ARMOR_TOUGHNESS, a.offer.triage.armorBonus / 3.0);
         if (a.offer.triage.ordinal() >= 2) add(mob, Attributes.KNOCKBACK_RESISTANCE, 0.3);
