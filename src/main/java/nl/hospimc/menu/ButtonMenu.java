@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 
@@ -125,8 +126,23 @@ public abstract class ButtonMenu extends AbstractContainerMenu {
 
     // ── icon helpers ──
 
+    /**
+     * A button that only looks like the item: it's paper wearing the item's model, so the item's own
+     * description, stats and id stay out of the tooltip. Use goods() for things a player really buys or sells.
+     */
     protected static ItemStack icon(Item item, Component name, List<Component> lore, boolean glint) {
-        ItemStack s = new ItemStack(item);
+        ItemStack real = new ItemStack(item);
+        ItemStack s = new ItemStack(Items.PAPER);
+        s.set(DataComponents.ITEM_MODEL, real.get(DataComponents.ITEM_MODEL));
+        return label(s, name, lore, glint || real.hasFoil());
+    }
+
+    /** The real item with its full description, for things a player buys or sells. */
+    protected static ItemStack goods(Item item, Component name, List<Component> lore, boolean glint) {
+        return label(new ItemStack(item), name, lore, glint);
+    }
+
+    private static ItemStack label(ItemStack s, Component name, List<Component> lore, boolean glint) {
         s.set(DataComponents.CUSTOM_NAME, name.copy().withStyle(st -> st.withItalic(false)));
         List<Component> lines = new ArrayList<>();
         for (Component c : lore) lines.add(c.copy().withStyle(st -> st.withItalic(false)));

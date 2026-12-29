@@ -2,7 +2,6 @@ package nl.hospimc.menu;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -164,13 +163,6 @@ public class SpoedbordMenu extends ButtonMenu {
                 line("▶ Click to take it blind (members within 16 blocks come along)", ChatFormatting.YELLOW)), true);
     }
 
-    /** A goat horn without the name of its tune in the tooltip. */
-    private static ItemStack horn(Component name, List<Component> lore, boolean glow) {
-        ItemStack stack = icon(Items.GOAT_HORN, name, lore, glow);
-        stack.remove(DataComponents.INSTRUMENT);
-        return stack;
-    }
-
     private ItemStack rampenplanIcon(UUID h) {
         List<Component> lore = new ArrayList<>();
         String running = Rampenplan.statusLine(h);
@@ -178,7 +170,7 @@ public class SpoedbordMenu extends ButtonMenu {
             lore.add(line(running, ChatFormatting.AQUA));
             lore.add(Component.empty());
             lore.add(confirmRampenplan ? line("⚠ Click again to really give up", ChatFormatting.RED) : line("Click: give up", ChatFormatting.DARK_GRAY));
-            return horn(Component.literal("🚨 Rampenplan").withStyle(ChatFormatting.RED), lore, true);
+            return icon(Items.GOAT_HORN, Component.literal("🚨 Rampenplan").withStyle(ChatFormatting.RED), lore, true);
         }
         lore.add(line("This time the patients come to you:", ChatFormatting.GRAY));
         lore.add(line(Rampenplan.waves(h) + " waves, then the minister.", ChatFormatting.GRAY));
@@ -186,7 +178,7 @@ public class SpoedbordMenu extends ButtonMenu {
         if (!Rampenplan.isOffered(h)) {
             lore.add(Component.empty());
             lore.add(line("Not today. Some days it's on the board.", ChatFormatting.DARK_GRAY));
-            return horn(Component.literal("Rampenplan").withStyle(ChatFormatting.GRAY), lore, false);
+            return icon(Items.GOAT_HORN, Component.literal("Rampenplan").withStyle(ChatFormatting.GRAY), lore, false);
         }
         lore.add(line("Win: " + Wallet.format(Rampenplan.subsidy(h)) + " for the kas and", ChatFormatting.GOLD));
         lore.add(line(Rampenplan.reports(h) + " Casusverslagen per defender.", ChatFormatting.GOLD));
@@ -196,7 +188,7 @@ public class SpoedbordMenu extends ButtonMenu {
         String why = Rampenplan.blocker(viewer);
         lore.add(why != null ? line("✖ " + why, ChatFormatting.RED) : confirmRampenplan ? line("⚠ Click again: they WILL come", ChatFormatting.RED)
                 : line("▶ Click to start it", ChatFormatting.YELLOW));
-        return horn(Component.literal("🚨 RAMPENPLAN").withStyle(why == null ? ChatFormatting.RED : ChatFormatting.GRAY), lore, why == null);
+        return icon(Items.GOAT_HORN, Component.literal("🚨 RAMPENPLAN").withStyle(why == null ? ChatFormatting.RED : ChatFormatting.GRAY), lore, why == null);
     }
 
     /** Calls whichever ride suits best, for who doesn't care which one. */
