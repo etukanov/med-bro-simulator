@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:apron_rack",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:apron_rack",
+            "state": {
+              "part": "1"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hospimc:blocks/apron_rack"
+}

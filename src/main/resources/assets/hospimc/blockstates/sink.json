@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/sink"
+  },
+  "facing=east": {
+   "model": "hospimc:block/sink",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/sink",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/sink",
+   "y": 270
+  }
+ }
+}

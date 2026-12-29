@@ -11,12 +11,14 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import nl.hospimc.HospiMC;
+import nl.hospimc.block.BigParts;
 import nl.hospimc.block.HospitalCoreBlock;
 import nl.hospimc.block.SupplyCrateBlock;
 import nl.hospimc.item.GearTier;
 
 import java.util.function.Function;
 
+import static nl.hospimc.block.BigParts.at;
 import static nl.hospimc.block.FurnitureBlock.box;
 
 public final class ModBlocks {
@@ -239,10 +241,42 @@ public final class ModBlocks {
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.HospitalClockBlock.Entity> HOSPITAL_CLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("hospital_clock"),
             new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.HospitalClockBlock.Entity::new, java.util.Set.of(HOSPITAL_CLOCK)));
-    /** The few slots of the Medicine Fridge and the Morgue Drawer. */
+    // The larger pieces, see tools/big_furniture.py, block/BigParts and world/Gadgets
+    public static final Block TV = register("tv", nl.hospimc.block.TvBlock::new,
+            gadget(MapColor.COLOR_BLACK).lightLevel(s -> s.getValue(nl.hospimc.block.TvBlock.CHANNEL) == 0 ? 0 : 7).noCollision());
+    public static final Block CT_SCANNER = register("ct_scanner", p -> new nl.hospimc.block.GadgetBlock(p, new BigParts(2, 2, 3, 2,
+                    at(10, 0, 5, 22, 8.5, 33), at(9.5, 8.5, 1, 22.5, 11, 46), at(1, 0, 33, 31, 7, 46), at(1, 7, 33, 6.5, 27, 46), at(25.5, 7, 33, 31, 27, 46), at(2, 22, 33, 30, 30, 46)),
+                    60, nl.hospimc.world.Gadgets::scan, nl.hospimc.world.Gadgets::scanned),
+            gadget(MapColor.SNOW).lightLevel(s -> s.getValue(nl.hospimc.block.GadgetBlock.LIT) ? 10 : 0));
+    public static final Block COMPUTER = register("computer", p -> new nl.hospimc.block.GadgetBlock(p, BigParts.single(at(.5, 0, 3, 15.5, 1, 13), at(.5, 1, 9.5, 15.5, 14, 13)), nl.hospimc.world.Gadgets::computer),
+            gadget(MapColor.COLOR_BLACK).strength(1f, 6f).lightLevel(s -> s.getValue(nl.hospimc.block.GadgetBlock.LIT) ? 5 : 0));
+    public static final Block OFFICE_DESK = register("office_desk", p -> new nl.hospimc.block.BigFurnitureBlock(p, new BigParts(2, 1, 1, 0,
+                    at(0, 14.5, 0, 32, 16, 16), at(.5, 0, 1, 2, 14.5, 15), at(2, 4, 13.5, 21, 14.5, 14.5), at(21, 0, 1, 31.5, 14.5, 15)), null),
+            gadget(MapColor.WOOD).sound(BlockSoundSets.WOOD));
+    public static final Block ROLLING_CHAIR = register("rolling_chair", nl.hospimc.block.RollingChairBlock::new, gadget(MapColor.COLOR_BLUE).strength(1f, 6f));
+    public static final Block VENTILATOR = register("ventilator", p -> new nl.hospimc.block.GadgetBlock(p, new BigParts(1, 2, 1, 0, at(2, 0, 3, 14, 2.5, 14), at(2.5, 2.5, 4, 15.5, 18, 14), at(1.5, 18, 6, 14.5, 29, 9)),
+                    nl.hospimc.world.Gadgets::ventilator), gadget(MapColor.SNOW).lightLevel(s -> s.getValue(nl.hospimc.block.GadgetBlock.LIT) ? 5 : 0));
+    public static final Block SURGICAL_LAMP = register("surgical_lamp", nl.hospimc.block.SurgicalLampBlock::new,
+            gadget(MapColor.SNOW).strength(1f, 6f).lightLevel(s -> s.getValue(nl.hospimc.block.GadgetBlock.LIT) ? 15 : 0));
+    /** Not the Crash Cart: that is a weapon. */
+    public static final Block CRASH_TROLLEY = register("crash_trolley", nl.hospimc.block.CrashTrolleyBlock::new, gadget(MapColor.COLOR_RED));
+    public static final Block PILL_CART = register("pill_cart", nl.hospimc.block.PillCartBlock::new, gadget(MapColor.COLOR_LIGHT_GREEN));
+    public static final Block APRON_RACK = register("apron_rack", p -> new nl.hospimc.block.BigFurnitureBlock(p, new BigParts(1, 2, 1, 0, at(1, 0, 4, 15, 1, 13), at(1.5, 1, 5, 14.5, 28, 9)),
+            nl.hospimc.world.Gadgets::apron), gadget(MapColor.COLOR_BLUE).sound(BlockSoundSets.WOOL));
+    public static final Block CENTRIFUGE = register("centrifuge", p -> new nl.hospimc.block.GadgetBlock(p, BigParts.single(at(1, 0, 1, 15, 9, 15)), 100, nl.hospimc.world.Gadgets::spin, nl.hospimc.world.Gadgets::spun),
+            gadget(MapColor.SNOW));
+    public static final Block TRAY_RACK = register("tray_rack", p -> new nl.hospimc.block.BigFurnitureBlock(p, new BigParts(1, 2, 1, 0, at(1, 0, 1.5, 15, 29, 14.5)), nl.hospimc.world.Gadgets::menu), gadget(MapColor.METAL));
+    public static final Block PRINTER = register("printer", p -> new nl.hospimc.block.PlaceBlock(p, box(1, 0, 3, 15, 16, 15.5), nl.hospimc.world.Gadgets::print), gadget(MapColor.SNOW));
+    public static final Block AQUARIUM = register("aquarium", p -> new nl.hospimc.block.BigFurnitureBlock(p, new BigParts(2, 2, 1, 0, at(.5, 0, 1, 31.5, 27, 16)), nl.hospimc.world.Gadgets::fish),
+            gadget(MapColor.WATER).sound(BlockSoundSets.GLASS).lightLevel(s -> 9));
+    public static final Block SINK = register("sink", p -> new nl.hospimc.block.PlaceBlock(p, Shapes.or(box(3, 0, 6, 13, 9, 15), box(1, 9, 2, 15, 13, 16), box(7, 13, 8, 9, 16, 15)), nl.hospimc.world.Gadgets::wash), gadget(MapColor.SNOW));
+    public static final Block PLASTIC_PLANT = register("plastic_plant", p -> new nl.hospimc.block.BigFurnitureBlock(p, new BigParts(1, 2, 1, 0, at(3.5, 0, 3.5, 12.5, 8, 12.5), at(3, 8, 3, 13, 28, 13)), nl.hospimc.world.Gadgets::plant),
+            gadget(MapColor.PLANT).strength(0.5f).sound(BlockSoundSets.GRASS));
+
+    /** The slots of the Medicine Fridge, the Morgue Drawer, the Crash Trolley and the Pill Cart. */
     public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.StorageFurnitureBlock.Entity> STORAGE_FURNITURE_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("storage_furniture"),
-            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.StorageFurnitureBlock.Entity::new, java.util.Set.of(MEDICINE_FRIDGE, MORGUE_DRAWER)));
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.StorageFurnitureBlock.Entity::new, java.util.Set.of(MEDICINE_FRIDGE, MORGUE_DRAWER, CRASH_TROLLEY, PILL_CART)));
 
     /** One sign for all special rooms: click it to pick the room and the arrow. */
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,
@@ -255,10 +289,12 @@ public final class ModBlocks {
             "The doctor will see you in 3 to 5 working days."), roomProps(MapColor.COLOR_LIGHT_BLUE));
     public static final Block COFFEE_MACHINE = room("coffee_machine", nl.hospimc.world.Rooms.Room.CAFETERIA, MapColor.COLOR_BROWN,
             Shapes.or(box(0, 0, 1, 16, 6, 16), box(2, 6, 2.5, 14, 16, 15)));
-    public static final Block LAB_BENCH = room("lab_bench", nl.hospimc.world.Rooms.Room.LAB, MapColor.COLOR_GRAY,
-            Shapes.or(box(0, 0, 1, 16, 10, 16), box(0, 10, 0, 16, 11, 16)));
-    public static final Block ICU_MONITOR = room("icu_monitor", nl.hospimc.world.Rooms.Room.ICU, MapColor.COLOR_BLACK,
-            Shapes.or(box(2, 0, 3, 14, 2, 14), box(4.5, 2, 5.5, 11.5, 8, 9), box(1, 7.5, 6, 15, 16, 10)));
+    public static final Block LAB_BENCH = bigRoom("lab_bench", nl.hospimc.world.Rooms.Room.LAB, MapColor.COLOR_GRAY,
+            Shapes.or(box(0, 0, 1, 16, 10, 16), box(0, 10, 0, 16, 11, 16)),
+            new BigParts(2, 2, 1, 0, at(0, 0, 1, 32, 10, 16), at(0, 10, 0, 32, 11, 16), at(0, 11, 14, 32, 18.5, 15), at(0, 18.5, 8, 32, 30, 15)));
+    public static final Block ICU_MONITOR = bigRoom("icu_monitor", nl.hospimc.world.Rooms.Room.ICU, MapColor.COLOR_BLACK,
+            Shapes.or(box(2, 0, 3, 14, 2, 14), box(4.5, 2, 5.5, 11.5, 8, 9), box(1, 7.5, 6, 15, 16, 10)),
+            new BigParts(2, 2, 1, 0, at(2, 0, 2, 13, 2, 13), at(2, 2, 3.5, 13, 30.25, 8.5), at(15.5, 0, 2, 31.5, 13, 15.5), at(22.5, 13, 9, 24.5, 17, 11), at(15, 17, 8, 32, 31, 11.5)));
     public static final Block OPERATING_TABLE = longRoom("operating_table", nl.hospimc.world.Rooms.Room.OPERATING_ROOM, MapColor.COLOR_CYAN,
             Shapes.or(box(4, 0, 8, 12, 8, 16), box(1.5, 8, 0, 14.5, 11, 16)),
             Shapes.or(box(4, 0, 0, 12, 8, 8), box(1.5, 8, 0, 14.5, 11, 16)));
@@ -267,8 +303,9 @@ public final class ModBlocks {
             Shapes.or(box(1, 0, 0, 15, 10, 16), box(2, 10, 8, 14, 14, 16)));
     public static final Block BILLING_COUNTER = room("billing_counter", nl.hospimc.world.Rooms.Room.FACTURATIE, MapColor.COLOR_YELLOW,
             Shapes.or(box(0, 0, 1, 16, 10, 15), box(0, 10, 0, 16, 11, 16), box(7, 11, 5, 15, 15.5, 13)));
-    public static final Block MRI_SCANNER = room("mri_scanner", nl.hospimc.world.Rooms.Room.RADIOLOGY, MapColor.SNOW,
-            Shapes.or(box(0, 0, 5, 16, 5, 15), box(0, 5, 5, 3, 16, 15), box(13, 5, 5, 16, 16, 15), box(3, 13, 5, 13, 16, 15), box(4.5, 0, 0, 11.5, 6, 16)));
+    public static final Block MRI_SCANNER = bigRoom("mri_scanner", nl.hospimc.world.Rooms.Room.RADIOLOGY, MapColor.SNOW,
+            Shapes.or(box(0, 0, 5, 16, 5, 15), box(0, 5, 5, 3, 16, 15), box(13, 5, 5, 16, 16, 15), box(3, 13, 5, 13, 16, 15), box(4.5, 0, 0, 11.5, 6, 16)),
+            new BigParts(2, 2, 3, 1, at(9, 0, 4, 23, 7.5, 18), at(8.5, 7.5, .5, 23.5, 10, 46), at(1, 0, 18, 31, 7, 47), at(1, 7, 18, 7, 24, 47), at(25, 7, 18, 31, 24, 47), at(1, 22, 18, 31, 27, 47), at(4, 27, 18, 28, 31, 47)));
     public static final Block LECTURE_PODIUM = room("lecture_podium", nl.hospimc.world.Rooms.Room.LECTURE_HALL, MapColor.COLOR_BROWN,
             Shapes.or(box(2, 0, 3, 14, 1.5, 14), box(3, 1.5, 5, 13, 11, 13), box(1.5, 11, 3, 14.5, 15, 14)));
     public static final Block HELIPAD_BEACON = room("helipad_beacon", nl.hospimc.world.Rooms.Room.HELIPAD, MapColor.COLOR_GRAY,
@@ -324,6 +361,15 @@ public final class ModBlocks {
 
     private static Block room(String name, nl.hospimc.world.Rooms.Room r, MapColor color, VoxelShape shape) {
         return register(name, p -> new nl.hospimc.block.RoomBlock(p, r, shape), roomProps(color));
+    }
+
+    /** Several blocks, see BigParts. old: its shape when it was one block. */
+    private static Block bigRoom(String name, nl.hospimc.world.Rooms.Room r, MapColor color, VoxelShape old, BigParts parts) {
+        return register(name, p -> new nl.hospimc.block.BigRoomBlock(p, r, old, parts), roomProps(color).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    }
+
+    private static BlockBehaviour.Properties gadget(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(2f, 6f).sound(BlockSoundSets.METAL).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE);
     }
 
     /** Two blocks long, see LongRoomBlock. */

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:tv",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:tv",
+            "state": {
+              "part": "1"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hospimc:blocks/tv"
+}

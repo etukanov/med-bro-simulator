@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "M": "minecraft:minecart"
+  },
+  "pattern": [
+    "NGN",
+    "IRI",
+    "IMI"
+  ],
+  "result": {
+    "id": "hospimc:centrifuge"
+  }
+}

@@ -8,7 +8,25 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hospimc:lab_bench"
+          "name": "hospimc:lab_bench",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:lab_bench",
+            "state": {
+              "part": "0"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hospimc:lab_bench",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "hospimc:lab_bench",
+            "state": {
+              "part": "1"
+            }
+          }
         }
       ],
       "rolls": 1

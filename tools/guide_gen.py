@@ -37,7 +37,7 @@ STEPS = [
 ]),
 ("OWN", "Open your hospital", [
     ("5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."),
-    ("5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
+    ("5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** (it needs a **Medicine Fridge**) and the **Waiting Room** (U).\n[[RECIPES|Recipes]]"),
     ("5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[ROOMS|All rooms]]"),
 ]),
 ("CALL", "Your first call", [
@@ -128,8 +128,13 @@ LOOKUP = [
     ("Student life", "**Doorbells**: 8 Stone Buttons around a Copper Ingot. The whole hospital hears them.\n**Bak Bier**: 3 Bottles, 5 Planks, Red Dye\n**Pizza Boxes**: 6 Paper, 2 Wheat, Beetroot"),
     ("Waiting hall", "**Waiting Room Bench** x4: 4 Wool, 2 Iron. Is a seat for rooms.\n**Ticket Machine**: 2 Red Dye, Paper, 2 Iron\n**Number Display**: 3 Redstone, 4 Nuggets, Glass Pane, Iron\n**Iron Lung**: Hospital Bed, Piston, Glass Pane, 6 Iron"),
     ("For your rooms", "**Magazine Table**: 3 Paper, 3 Planks, 2 Sticks\n**Curtain** x3: 3 Nuggets, 6 Wool\n**Lightbox**: TL Lamp, 2 Glass Panes, 6 Nuggets\n**Microscope**: 4 Iron, Glass Pane, Nugget"),
-    ("Fridge and oven", "**Medicine Fridge**: Chest, Snowball, 5 Iron, 2 Glass Panes. Medication only.\n\n**Microwave**: Furnace, 6 Iron, Glass Pane, Redstone. Not for fish."),
+    ("Fridge and oven", "**Medicine Fridge**: Chest, Copper, 5 Iron, 2 Glass Panes. The Pharmacy needs one. Medication only, 54 slots.\n\n**Microwave**: Furnace, 6 Iron, Glass Pane, Redstone. Not for fish."),
     ("More for rooms", "**Skeleton**: Bone Block, 5 Bones, Iron\n**Organ Scale**: 3 Iron, 2 Nuggets, Redstone, Bowl\n**Inkblot**: Ink Sac, 4 Paper, 4 Sticks\n**Hospital Clock**: Clock, 4 Nuggets"),
+    ("Office", "**Office Desk**: 5 Planks, 2 Nuggets\n**Computer**: 4 Nuggets, Glass Pane, Redstone, Iron\n**Rolling Chair**: 4 Wool, 2 Nuggets, Iron. Sneak + right-click: push!\n**Printer**: 4 Iron, 4 Paper, Redstone"),
+    ("Waiting area", "**TV**: 3 Iron, 3 Glass Panes, 2 Nuggets, Redstone\n**Aquarium**: 5 Panes, 3 Planks, Tropical Fish\n**Sink**: 3 Iron, Bucket, Nugget\n**Plant**: 3 Green Dye, Stick, Pot"),
+    ("Acute care", "**Crash Trolley**: Chest, 2 Red Dye, 4 Nuggets, Redstone\n**Ventilator**: 4 Iron, Glass Pane, 2 Redstone, Leather, Piston\n**Surgical Lamp**: TL Lamp, 2 Glass Panes, Iron, 2 Nuggets, Redstone"),
+    ("Scans and spins", "**CT Scanner**: Hospital Bed, 6 Iron, 2 Redstone\n**Lead Aprons**: 3 Iron, 3 Wool, 2 Nuggets\n**Centrifuge**: Minecart, 4 Iron, 2 Nuggets, Glass Pane, Redstone"),
+    ("Rounds and lunch", "**Pill Cart**: Chest, 5 Nuggets, 2 Green Dye. Medication only, 27 slots.\n\n**Tray Rack**: 2 Bowls, Planks, 6 Nuggets. Another menu every day. It's fish."),
     ("Handy", "**Coffee**: 2 Cocoa Beans, Sugar, Bottle. Fast hands. Three cups in 5 minutes: the shakes.\n\n**Liggend Vervoer**: Paper, klevertje, Redstone. Takes you home, but not mid-call."),
     ("Trash bin", "**RMA-vat**: Chest, 3 Iron, Yellow Dye.\n\n27 slots for what you don't want any more. Gone at the next **sunrise**, yours until then.\n\nNo Legendary items or full bags."),
 ]),

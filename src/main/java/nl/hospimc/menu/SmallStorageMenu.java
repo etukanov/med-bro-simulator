@@ -9,16 +9,27 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import nl.hospimc.block.StorageFurnitureBlock;
 
-/** The few slots of a piece of furniture (medicine fridge, morgue drawer), without any buttons. */
+/** The slots of a piece of furniture (medicine fridge, morgue drawer, trolleys), without any buttons. */
 public class SmallStorageMenu extends ButtonMenu {
     private final StorageFurnitureBlock.Entity furniture;
     private final StorageFurnitureBlock kind;
 
     public SmallStorageMenu(int id, Inventory inv, StorageFurnitureBlock.Entity furniture, StorageFurnitureBlock kind) {
-        super(kind.rows == 1 ? MenuType.GENERIC_9x1 : MenuType.GENERIC_9x2, id, inv, furniture.storage, kind.rows, kind.rows, 0, furniture.getBlockPos(), kind);
+        super(type(kind.rows), id, inv, furniture.storage, kind.rows, kind.rows, 0, furniture.getBlockPos(), kind);
         this.furniture = furniture;
         this.kind = kind;
         furniture.startLooking();
+    }
+
+    private static MenuType<?> type(int rows) {
+        return switch (rows) {
+            case 1 -> MenuType.GENERIC_9x1;
+            case 2 -> MenuType.GENERIC_9x2;
+            case 3 -> MenuType.GENERIC_9x3;
+            case 4 -> MenuType.GENERIC_9x4;
+            case 5 -> MenuType.GENERIC_9x5;
+            default -> MenuType.GENERIC_9x6;
+        };
     }
 
     @Override

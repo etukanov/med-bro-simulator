@@ -82,7 +82,7 @@ public final class RoomDecor {
 
     public static void say(ServerPlayer p, String line) { p.sendOverlayMessage(Component.literal(line).withStyle(ChatFormatting.AQUA)); }
 
-    private static void any(ServerPlayer p, String icon, String[] lines) { say(p, icon + " " + lines[p.getRandom().nextInt(lines.length)]); }
+    static void any(ServerPlayer p, String icon, String[] lines) { say(p, icon + " " + lines[p.getRandom().nextInt(lines.length)]); }
 
     public static void magazines(ServerPlayer p, BlockPos pos, BlockHitResult hit) {
         if (tooSoon(p)) return;

@@ -858,7 +858,7 @@ with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your
 
 **Code Zwart.** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds an extra call that sends you into one of
-the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×4 damage (×3.2 on the ferry and in the Mutualiteit, where they carry axes), +16 armor (+5 toughness) and 30%
+the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×4 damage (×3.2 on the ferry and in the Mutualiteit, and only ×2 for the vindicators and piglin brutes there, whose axes add their own damage: 18 and 20 a hit), +16 armor (+5 toughness) and 30%
 knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
@@ -1274,13 +1274,13 @@ starts or stops working. Lost the room block? Click the upgrade in the desk for 
 
 | Upgrade | After | Tier | Item cost (+ euros) | Room block | Needs nearby | Level I perk |
 |---|---|---|---|---|---|---|
-| Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 1 Archiefkast | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
+| Pharmacy | — | Praktijk | 8 Bandages, 8 Pill Strips | Medicine Cabinet | 1 Medicine Fridge | every 5 min: 2 Bandages + 1 Pill Strip into the storage |
 | Waiting Room | — | Praktijk | 8 Blood Samples, 2 ECTS | Ticket Machine | 4 stairs or Waiting Room Benches (seats), 1 flower pot | +4 blocks of base radius |
 | Cafeteria | Pharmacy | Kliniek | 16 Cocoa Beans, 4 ECTS | Coffee Machine | 1 smoker, 2 stairs | every 5 min: 2 Coffees into the storage |
 | Lab | Pharmacy | Kliniek | 12 Blood Samples, 4 Textbooks | Lab Bench | 1 brewing stand, 1 cauldron | +25% study XP; vaccine brewing |
 | ICU | Pharmacy | Regionaal | 4 Adrenaline, 10 Blood Samples, 2 Patient Files, 1 Circuit Board | ICU Monitor | 2 beds, 1 IV drip | respawn at a bed in your base with Regeneration II, Absorption II and Resistance |
 | Emergency Department | Pharmacy | Kliniek | 6 Bandages, 4 Adrenaline, 2 Patient Files | ER Trauma Bay | 1 bed, 1 IV drip, 1 Spoedbord | when a member has wachtdienst: +50% XP per kill (15) (Spoedarts at level II) |
-| Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 TL Lamps, lanterns or sea lanterns | regeneration II instead of I in your base |
+| Operating Room | Lab | Regionaal | 10 ECTS, 4 Adrenaline, 2 Surgical Kits | Operating Table | 1 IV drip, 2 lamps (TL Lamps, Surgical Lamps that are on, lanterns or sea lanterns) | regeneration II instead of I in your base |
 | Facturation department | Pharmacy | Kliniek | 6 ECTS, 2 Patient Files, 4 Gold Ingots | Billing Counter | 1 Archiefkast, 1 cartography table | billing counter: hand in klevertjes and ores for euros, buy XP items, iron, gold and diamonds with euros (see Shops) |
 | Radiology Dept. | Lab | Regionaal | 2 Circuit Boards, 6 Textbooks, 3 Patient Files | MRI Scanner | 3 iron blocks, 1 redstone lamp | intruders in your base glow and every member gets a warning |
 | Lecture Hall | Waiting Room | Kliniek | 4 Textbooks, 6 ECTS, 2 Patient Files | Lecture Podium | 8 stairs, 1 Blackboard | +10% study XP; enchanting from level II |
@@ -1293,6 +1293,10 @@ Room blocks, the Reception Desk, the Study Desk and the Archiefkast have a front
 room needs stairs, a craftable **Waiting Room Bench** counts too. The **Ticket Machine** opens the room's menu for staff and gives
 visitors a number; staff take one from the menu or with sneak + right-click (empty hand). The **Operating Table**, **ER Trauma Bay**, **Autopsy Table**
 and **Therapy Couch** are two blocks long, like a bed: the foot end is on your side.
+
+The **MRI Scanner** is 2 blocks wide, 3 deep and 2 high, the **Lab Bench** and the **ICU Monitor** are 2 wide and 2 high. The block you click becomes
+the front left corner (or the front right one, if there is no room to the right). Machines placed before 2.2.0 are one block each: they stay that size and
+keep working. Break one and place it again for the full size, once there is room for it.
 
 **The PAAZ** (Psychiatrische Afdeling van een Algemeen Ziekenhuis) treats doctors. Right-click the couch or the
 Psychiater for its menu. The diagnoses, one at a time: *Werkverslaving* (Haste I), *Vluchtgedrag* (Speed I),
@@ -1512,12 +1516,28 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Privacy Curtain** | 3 Iron Nuggets / 3 Wool / 3 Wool (makes 3) | two blocks tall; curtains side by side open and close together. Everybody can walk through, and hears everything |
 | **Lightbox** | Iron Nugget, Glass Pane, Iron Nugget / Iron Nugget, TL Lamp, Iron Nugget / Iron Nugget, Glass Pane, Iron Nugget | hangs on a wall; right-click hangs up another X-ray and it glows, sneak + right-click turns it off. Some patients swallow keys |
 | **Microscope** | Glass Pane, Iron Nugget / Iron Ingot in the middle / 3 Iron Ingots | right-click: a finding |
-| **Medicine Fridge** | Iron Ingot, Snowball, Iron Ingot / Glass Pane, Chest, Glass Pane / 3 Iron Ingots | 18 slots, only for medication, bandages, pill strips and adrenaline; sneak + right-click leaves the door open or shuts it |
+| **Medicine Fridge** | Iron Ingot, Copper Ingot, Iron Ingot / Glass Pane, Chest, Glass Pane / 3 Iron Ingots | the Pharmacy needs one. 54 slots, only for medication, bandages, pill strips and adrenaline; sneak + right-click leaves the door open or shuts it |
 | **Microwave** | 3 Iron Ingots / Glass Pane, Furnace, Redstone / 3 Iron Ingots | right-click with food: heats or cooks one in 10 seconds, no fuel. Everybody nearby smells the fish |
 | **Skeleton on a Stand** | Bone Block / 3 Bones / Bone, Iron Ingot, Bone | two blocks tall; right-click with a hat or helmet and he wears it. Rattles when you walk by, unless you sneak |
 | **Organ Scale** | Iron Ingot / Iron Nugget, Redstone, Iron Nugget / Iron Ingot, Bowl, Iron Ingot | right-click with anything: its weight in grams of liver |
 | **Inkblot Painting** | Stick, Paper, Stick / Paper, Ink Sac, Paper / Stick, Paper, Stick | hangs on a wall; right-click: what you really see, sneak + right-click: the next one of 4 |
 | **Hospital Clock** | Clock with 4 Iron Nuggets around it | hangs on a wall and shows the real time in the game; right-click reads it to you |
+| **TV** | 3 Iron Ingots / 3 Glass Panes / Iron Nugget, Redstone, Iron Nugget | 2 wide, hangs on a wall; right-click for the next of 5 channels, sneak + right-click turns it off |
+| **CT Scanner** | 3 Iron Ingots / Redstone, Hospital Bed, Redstone / 3 Iron Ingots | 2 wide, 3 deep, 2 high; right-click: hold your breath for 3 seconds and get a finding |
+| **Computer** | Iron Nugget, Glass Pane, Iron Nugget / Iron Nugget, Redstone, Iron Nugget / Iron Ingot | fits on the Office Desk; right-click turns it on or off. It is updating |
+| **Office Desk** | 3 planks / Iron Nugget, empty, planks / Iron Nugget, empty, planks | 2 wide; other things can stand on it |
+| **Rolling Chair** | Wool / 3 Wool / Iron Nugget, Iron Ingot, Iron Nugget | right-click: sit down; sneak + right-click: give it a push. It rolls up to 5 blocks, until something is in the way, and never out of the hospital |
+| **Ventilator** | Iron Ingot, Glass Pane, Iron Ingot / Redstone, Leather, Redstone / Iron Ingot, Piston, Iron Ingot | 2 high; breathes along on its screen; right-click turns it on or off |
+| **Surgical Lamp** | Iron Ingot / Iron Nugget, Redstone, Iron Nugget / Glass Pane, TL Lamp, Glass Pane | hangs under a ceiling, light level 15; right-click turns it on or off. While it is on, it counts as a lamp for the Operating Room |
+| **Crash Trolley** | Iron Nugget, Redstone, Iron Nugget / Red Dye, Chest, Red Dye / Iron Nugget, empty, Iron Nugget | 18 slots for anything; opening it shouts "CLEAR!" to everybody within 8 blocks. Not the Crash Cart, which is a weapon |
+| **Lead Apron Rack** | 3 Iron Ingots / 3 Wool / Iron Nugget, empty, Iron Nugget | 2 high; ten kilos per apron |
+| **Centrifuge** | Iron Nugget, Glass Pane, Iron Nugget / Iron Ingot, Redstone, Iron Ingot / Iron Ingot, Minecart, Iron Ingot | right-click: spins for 5 seconds. One time in four nobody balanced the tubes |
+| **Pill Cart** | 3 Iron Nuggets / Green Dye, Chest, Green Dye / Iron Nugget, empty, Iron Nugget | 27 slots, for the same things as the Medicine Fridge; the cups on top show whether there is anything in it |
+| **Tray Rack** | Iron Nugget, Bowl, Iron Nugget / Iron Nugget, planks, Iron Nugget / Iron Nugget, Bowl, Iron Nugget | 2 high; right-click: today's menu, another one every day. It is fish |
+| **Printer** | Iron Ingot, Paper, Iron Ingot / Iron Ingot, Redstone, Iron Ingot / 3 Paper | right-click: a paper jam |
+| **Aquarium** | 3 Glass Panes / Glass Pane, Tropical Fish, Glass Pane / 3 planks | 2 wide, 2 high; one fish, light level 9 |
+| **Sink** | Iron Nugget / Iron Ingot, Bucket, Iron Ingot / Iron Ingot | right-click: wash your hands |
+| **Plastic Plant** | 3 Green Dye / Stick / Flower Pot | 2 high; right-click: water it anyway |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the

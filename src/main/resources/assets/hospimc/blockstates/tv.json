@@ -1,0 +1,994 @@
+{
+ "variants": {
+  "channel=0,facing=north,part=0": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=0": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=0": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=0": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=0": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=0": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=1": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=1": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=1": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=1": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=1": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=1": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=2": {
+   "model": "hospimc:block/tv_part"
+  },
+  "channel=1,facing=north,part=2": {
+   "model": "hospimc:block/tv_part"
+  },
+  "channel=2,facing=north,part=2": {
+   "model": "hospimc:block/tv_part"
+  },
+  "channel=3,facing=north,part=2": {
+   "model": "hospimc:block/tv_part"
+  },
+  "channel=4,facing=north,part=2": {
+   "model": "hospimc:block/tv_part"
+  },
+  "channel=5,facing=north,part=2": {
+   "model": "hospimc:block/tv_part"
+  },
+  "channel=0,facing=north,part=3": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=3": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=3": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=3": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=3": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=3": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=4": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=4": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=4": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=4": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=4": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=4": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=5": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=5": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=5": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=5": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=5": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=5": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=6": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=6": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=6": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=6": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=6": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=6": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=7": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=7": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=7": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=7": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=7": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=7": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=8": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=8": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=8": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=8": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=8": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=8": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=9": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=9": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=9": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=9": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=9": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=9": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=north,part=10": {
+   "model": "hospimc:block/tv_0"
+  },
+  "channel=1,facing=north,part=10": {
+   "model": "hospimc:block/tv_1"
+  },
+  "channel=2,facing=north,part=10": {
+   "model": "hospimc:block/tv_2"
+  },
+  "channel=3,facing=north,part=10": {
+   "model": "hospimc:block/tv_3"
+  },
+  "channel=4,facing=north,part=10": {
+   "model": "hospimc:block/tv_4"
+  },
+  "channel=5,facing=north,part=10": {
+   "model": "hospimc:block/tv_5"
+  },
+  "channel=0,facing=east,part=0": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=0": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=0": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=0": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=0": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=0": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=1": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=1": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=1": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=1": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=1": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=1": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 90
+  },
+  "channel=1,facing=east,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 90
+  },
+  "channel=2,facing=east,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 90
+  },
+  "channel=3,facing=east,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 90
+  },
+  "channel=4,facing=east,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 90
+  },
+  "channel=5,facing=east,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 90
+  },
+  "channel=0,facing=east,part=3": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=3": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=3": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=3": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=3": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=3": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=4": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=4": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=4": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=4": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=4": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=4": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=5": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=5": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=5": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=5": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=5": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=5": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=6": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=6": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=6": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=6": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=6": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=6": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=7": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=7": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=7": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=7": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=7": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=7": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=8": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=8": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=8": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=8": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=8": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=8": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=9": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=9": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=9": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=9": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=9": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=9": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=east,part=10": {
+   "model": "hospimc:block/tv_0",
+   "y": 90
+  },
+  "channel=1,facing=east,part=10": {
+   "model": "hospimc:block/tv_1",
+   "y": 90
+  },
+  "channel=2,facing=east,part=10": {
+   "model": "hospimc:block/tv_2",
+   "y": 90
+  },
+  "channel=3,facing=east,part=10": {
+   "model": "hospimc:block/tv_3",
+   "y": 90
+  },
+  "channel=4,facing=east,part=10": {
+   "model": "hospimc:block/tv_4",
+   "y": 90
+  },
+  "channel=5,facing=east,part=10": {
+   "model": "hospimc:block/tv_5",
+   "y": 90
+  },
+  "channel=0,facing=south,part=0": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=0": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=0": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=0": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=0": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=0": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=1": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=1": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=1": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=1": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=1": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=1": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 180
+  },
+  "channel=1,facing=south,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 180
+  },
+  "channel=2,facing=south,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 180
+  },
+  "channel=3,facing=south,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 180
+  },
+  "channel=4,facing=south,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 180
+  },
+  "channel=5,facing=south,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 180
+  },
+  "channel=0,facing=south,part=3": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=3": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=3": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=3": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=3": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=3": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=4": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=4": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=4": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=4": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=4": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=4": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=5": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=5": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=5": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=5": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=5": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=5": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=6": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=6": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=6": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=6": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=6": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=6": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=7": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=7": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=7": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=7": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=7": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=7": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=8": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=8": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=8": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=8": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=8": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=8": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=9": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=9": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=9": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=9": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=9": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=9": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=south,part=10": {
+   "model": "hospimc:block/tv_0",
+   "y": 180
+  },
+  "channel=1,facing=south,part=10": {
+   "model": "hospimc:block/tv_1",
+   "y": 180
+  },
+  "channel=2,facing=south,part=10": {
+   "model": "hospimc:block/tv_2",
+   "y": 180
+  },
+  "channel=3,facing=south,part=10": {
+   "model": "hospimc:block/tv_3",
+   "y": 180
+  },
+  "channel=4,facing=south,part=10": {
+   "model": "hospimc:block/tv_4",
+   "y": 180
+  },
+  "channel=5,facing=south,part=10": {
+   "model": "hospimc:block/tv_5",
+   "y": 180
+  },
+  "channel=0,facing=west,part=0": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=0": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=0": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=0": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=0": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=0": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=1": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=1": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=1": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=1": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=1": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=1": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 270
+  },
+  "channel=1,facing=west,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 270
+  },
+  "channel=2,facing=west,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 270
+  },
+  "channel=3,facing=west,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 270
+  },
+  "channel=4,facing=west,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 270
+  },
+  "channel=5,facing=west,part=2": {
+   "model": "hospimc:block/tv_part",
+   "y": 270
+  },
+  "channel=0,facing=west,part=3": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=3": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=3": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=3": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=3": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=3": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=4": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=4": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=4": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=4": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=4": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=4": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=5": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=5": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=5": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=5": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=5": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=5": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=6": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=6": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=6": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=6": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=6": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=6": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=7": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=7": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=7": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=7": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=7": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=7": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=8": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=8": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=8": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=8": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=8": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=8": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=9": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=9": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=9": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=9": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=9": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=9": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  },
+  "channel=0,facing=west,part=10": {
+   "model": "hospimc:block/tv_0",
+   "y": 270
+  },
+  "channel=1,facing=west,part=10": {
+   "model": "hospimc:block/tv_1",
+   "y": 270
+  },
+  "channel=2,facing=west,part=10": {
+   "model": "hospimc:block/tv_2",
+   "y": 270
+  },
+  "channel=3,facing=west,part=10": {
+   "model": "hospimc:block/tv_3",
+   "y": 270
+  },
+  "channel=4,facing=west,part=10": {
+   "model": "hospimc:block/tv_4",
+   "y": 270
+  },
+  "channel=5,facing=west,part=10": {
+   "model": "hospimc:block/tv_5",
+   "y": 270
+  }
+ }
+}
