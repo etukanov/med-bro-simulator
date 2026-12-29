@@ -1,0 +1,180 @@
+# Changelog
+
+What changed in every version of the Med-bro Simulator, newest first. Download the newest one from the [download page](download/README.md).
+
+<!-- The wiki's Download section is built from this file, and its button points to the jar of the first version below:
+     download/med-bro-simulator-<version>.jar on main.
+     So for a new version: add it on top here, run tools/download_page.py with the final jar, merge, then publish the wiki.
+     Use "## <version> (<date>)", then one line per bullet. -->
+
+## 2.1.3 (29 December 2026)
+
+- **Red ★★ Therapy-Resistant monsters:** very rare (1 in 400), at night or underground. They have 5x the health, deal double damage and drop better loot.
+- **More calls a day for bigger hospitals:** 4 for a Regionaal Ziekenhuis, 5 for a Ziekenhuisnetwerk and 6 for a UZ. It was 3 for everyone.
+- **Fixed:** patients sit in their chair instead of floating above it.
+
+## 2.1.2 (29 December 2026)
+
+- **A second Legendary for every class:** Da Vinci Arm (Chirurg), Crash Cart (Anesthesist), Fecal Transplant (Internist), Gamma Knife (Radioloog) and Praktijk-PC (Huisarts). Craft them, or get them from Code Zwart bosses.
+- **Leerstoel:** Professors get a third sub-specialty, free to claim at the Study Desk.
+- **Professor exam:** after his third sample he divides by zero, stands still for 5 seconds and takes double damage. You now have 10 minutes.
+- **Calls:** Pharma Reps and ambulance chasers leave once the mini-boss is down, and no new ones come. With "Lawyers on Site", the chasers join the mini-boss fight instead.
+- **Rare ★ monsters:** their names show through walls again.
+- **Potions switch** for operators, in the admin menu under Settings, World. Off by default.
+- **Fixed:** on a Burns Unit Overflow call, the small magma cubes from a split big one keep the call's extra health, damage and armor.
+
+## 2.1.1 (28 December 2026)
+
+- **Several calls at once:** a Regionaal Ziekenhuis can run 2 calls, a Ziekenhuisnetwerk 3 and a UZ 4. Each player is on one call at a time, and can join or switch at the Spoedbord.
+- **Boss message:** only players in the call zone see it on their screen. Teammates elsewhere read the new objectives in the chat.
+- **Amputation Saw spin:** right-click deals 5 damage and bleeding to every enemy within 4 blocks.
+
+## 2.1.0 (28 December 2026)
+
+- **RMA-vat:** a trash bin with 27 slots that empties at sunrise. It refuses Legendary items and bags that aren't empty.
+- **Selling armor:** Facturation buys the mod's own armor up to Rare, for €1 to €20. It counts towards the €100 a day.
+- **Staff noises:** the hospital owner can set the staff to Quiet (press U, then Settings).
+- **Desk storage:** free deliveries stop at 64 bandages, pill strips and coffees, and 16 adrenaline shots. Bandages, pill strips and coffee now stack to 64.
+- **Fixed:** Huisarts weapons can switch between melee and ranged while they recharge.
+- **Fixed:** the Boron & Boulpaep always does full damage, no longer hurts your own horse, and its splash leaves villagers alone.
+
+## 2.0.0 (28 December 2026)
+
+- **Spreekuur:** see patients in your own hospital, without fighting. Ask, listen, test, and pick a diagnosis. Completely optional.
+- **Surprise events:** six odd things that can happen at your hospital now and then, like an inspection or a strike.
+- **Admin menu** for operators, with `/medbro admin` or the Admin button in the Y menu.
+- **Buy iron, gold and diamonds** at Facturation, with a limit per day.
+- **Boekhouder:** a new face behind the Billing Counter at level II. All department NPCs now look at you instead of the wall.
+- **Waiting Room:** the Ticket Machine is its new room block, and the benches are craftable seats.
+- **Blackboards** next to each other join into one big board. The Lecture Hall now needs one instead of a lectern.
+- **Calls** are spread out over the map instead of coming up in the same spot.
+- **Fixed:** rare ★ monsters no longer suffocate in low caves.
+
+## 1.9.0 (27 December 2026)
+
+- **Four new Code Zwart buildings**, each with its own steps and boss: the ferry MS Norovirus, De Mutualiteit in the Nether, the hospital car park and the UHasselt.
+- **Code Zwart only happens in our own five buildings.** They stay locked until you have a call there. Clear one and your whole hospital can walk in for good.
+- **Code Zwart is now for a team of three**, or one doctor with three helpers. Helpers are much stronger there.
+- **Six special calls:** Anatomy Night, Diving Club Party, Pharma Congress, Private Clinic, Burns Unit Overflow and Closed Ward Open Day.
+- **Three places to explore without a call:** Studentenkot, Rusthuis Avondrood and the Wachtzaal in the outer End.
+- **Furniture:** a blackboard, hand gel, vending machine, wheelchair, doorbells, Bak Bier, pizza boxes and more.
+- **Chirurg:** in the full Surgeon set, a charged hit on a bleeding monster heals you.
+- **Room blocks** find the blocks they need up to 8 blocks away, instead of 5.
+- **Pressure plates** open the SPOED and Hospital Doors for staff.
+- **New advancements** for the buildings and places.
+
+## 1.8.3 (27 December 2026)
+
+- **Loot chest:** a call's mini-boss leaves its loot in a chest. Six rich bosses also drop vanilla loot, like diamonds or golden apples.
+- **Career XP for calls:** for every patient, and for the whole team when the mini-boss is down.
+- **Finishing a call:** the first one home finishes it for everyone. Moving now cancels the free ride home.
+- **Running calls** show at the top right for every colleague in the hospital.
+- **Switch your sub-specialty** at the Study Desk for €500.
+- **Hospital protection:** fire, Withers and endermen can't destroy or take blocks in your hospital, and creepers can't either when you play with Lithium.
+- **Sell medication and trinkets** at Facturation, up to Rare.
+- **Tier 4 weapons** keep working at every higher tier.
+- **Sweeping Rounds:** a Lecture Hall course that makes melee weapons hit several enemies.
+- **Boron & Boulpaep:** 9 splash damage to enemies within 3 blocks.
+- **Calmer night shifts**, and an operator setting to keep patients from appearing in the light.
+- **Archiefkast** sorts by item type, and the minimap shows your height.
+- **Fixed:** the ride to a call on the Spoedbord works again.
+
+## 1.8.2 (26 December 2026)
+
+- **All class weapons hit much harder**, and bosses are tougher to match.
+- **Healing medicine:** hostile monsters sometimes drop Dafalgan or Baxter.
+- **Orgaankoelbox** is craftable.
+- **Boron & Boulpaep:** 18 damage instead of 12.
+- **Fixed:** the floor under desks is no longer see-through with some modpacks.
+
+## 1.8.1 (26 December 2026)
+
+- **Bouwvergunning:** a UZ can buy this block to add annexes and grow its border.
+- **Everyone can open a praktijk**, whatever their rank.
+- **Kind & Gezin** is the new name for Tropische geneeskunde, and gives an extra heart instead of fire resistance.
+- **Helipad:** no longer needs a lightning rod.
+- **Fixed:** the repeating "stopped working" message about rooms.
+
+## 1.8.0 (24 December 2026)
+
+- **Kerstwacht:** the Christmas event, from 24 December to 6 January.
+- **Stagiair:** a student who follows you on calls and carries your loot.
+- **Rampenplan:** a siege on your own hospital, with Frank Vandenbroucke as the boss.
+- **Jessa Ziekenhuis bouwwerf:** a new building with its own Code Zwart call.
+- **Ten small places** to find in the overworld.
+- **Free ride home** after a cleared call.
+- **Fixed:** department staff stay in their room instead of on the roof.
+
+## 1.7.1 (23 December 2026)
+
+- **Fixed:** the Exam Pencil and the Tongue Depressor no longer share a recipe with torches and wooden shovels.
+
+## 1.7.0 (23 December 2026)
+
+- **Real models** for all desks and room blocks. You can sit on the waiting bench.
+- **Spoedbord** is a big screen that shows live calls.
+- **Security guards** fight monsters and warn outsiders.
+- **Explosions** no longer break blocks inside your hospital.
+- **Doors** close by themselves and push monsters out.
+- **Building:** linoleum floors, Kleedkast, Hospital Bed, TL Lamps and hospital signs.
+- **Maps** remember the land you've explored.
+
+## 1.6.0 (23 December 2026)
+
+- **Two new Lecture Hall courses:** Evidence-Based Damage for weapons, up to V, and Protection for armor, up to III.
+- **Exams:** only you can hurt your examiner. Friends and pets can't do it for you.
+- **Internist and Anesthesist** got stronger.
+- **Survival Guide** and wiki rewritten.
+
+## 1.5.0 (23 December 2026)
+
+- **Med-bro Survival Guide:** the in-game book now tells you what to do next.
+- **Advancements:** the mod has its own tab, with 51 of them.
+- **Supply crates** in three rarities, hidden in structures. You can't craft them anymore.
+- **Receptionist:** stands behind the desk, with a name and look you pick, and buys klevertjes in every hospital.
+- **New gear:** Epic weapons and armor for ASO, HAIO and ANIOS, the Dialysis Filter, Wachtbroek and Loopgips. Rare tier 5 weapons are stronger.
+- **Sell old weapons** at Facturation.
+- **Wachtdienst** comes half as often, never in the first 7 nights, and is a lighter fight.
+- **Clearer descriptions** on all weapons and armor.
+
+## 1.4.0 (23 December 2026)
+
+- **MUG ride** to a call, and a free helicopter once a day with a level III Helipad.
+- **Bosses:** all of them have their own look, and a special attack that you can see coming and dodge.
+
+## 1.3.0 (22 December 2026)
+
+- **Helpers:** hire a Co-assistent, Verpleegkundige or Ambulancier for a call when you're with one or two.
+- **Hospital kas:** a shared pot of euros for tiers and rooms.
+- **Doors:** SPOED, Hospital and Entrance Doors that only open for your staff.
+- **Apotheker** in the Pharmacy, and a look of their own for all department staff.
+- **Prices and call unlocks** of the hospital tiers rebalanced.
+
+## 1.2.0 (22 December 2026)
+
+- **Boron & Boulpaep** is Legendary, very rare and stronger, and confuses everyone around the target.
+- **Anesthesist** hits harder, and the Huisarts is retuned.
+- **Hospital settings** in the U menu, such as who can take calls and an intruder alert.
+- **Fixed:** thrown weapons and darts now hurt other players.
+
+## 1.1.1 (22 December 2026)
+
+- **Huisarts and Radioloog** balanced for duels.
+
+## 1.1.0 (22 December 2026)
+
+- **Calls grow with your team:** more colleagues means more patients.
+- **Hand over your hospital** to a colleague.
+- **Settings button** in the Y menu.
+- **Reset commands** for operators.
+
+## 1.0.1 (22 December 2026)
+
+- **Sub-specialties** rebalanced, so each one is a useful first pick.
+- **Fellowship:** a second sub-specialty from tier 6.
+
+## 1.0.0 (22 December 2026)
+
+- **The first full version:** careers with boss fight exams, hospitals with rooms, calls, class weapons and armor, trinkets, backpacks and a map.
+- **Rarity and durability** for all gear, with repairs on an anvil.
+- **PAAZ and burnout**, hospital roles, and Lecture Hall enchanting.

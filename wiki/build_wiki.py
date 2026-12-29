@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the Med-bro Simulator wiki page (index.html).
 
-The page text comes from wiki/content.md (hand-written, kept short for new players). The item cards and recipe
+The page text comes from wiki/content.md (hand-written, kept short for new players). The Download section comes
+from CHANGELOG.md: its button points to the jar in download/ on main, so run tools/download_page.py and merge that first. The item cards and recipe
 grids come from the mod itself: recipes, lang file and textures, plus the README's tables for where to find things.
 
 Usage: python3 -I wiki/build_wiki.py [repo_dir] [out.html]
@@ -22,7 +23,7 @@ if not os.path.isdir(RES): RES = os.path.join(ROOT, 'source/src/main/resources')
 TEX = os.path.join(RES, 'assets/hospimc/textures')
 EQ = os.path.join(TEX, 'entity/equipment')
 MC = os.path.join(RES, 'assets/minecraft/textures/entity')
-SKIP = {'Building', 'Pacing (how long things take)', 'Config'}
+SKIP = {'About', 'Building', 'Pacing (how long things take)', 'Config'}
 NAME = 'Med-bro Simulator'
 
 readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
@@ -296,6 +297,24 @@ hero_figs = ''.join(f'<img src="{fig(F.humanoid(EQ, n))}" alt="{esc(s)}" title="
 
 BLOCKS = {'fig:sets': '<div class="figs">' + ''.join(figcard(F.humanoid(EQ, n), s, t) for n, t, s in CLASS_SETS) + '</div>',
           'fig:rooms': room_html, 'fig:exams': exam_html, 'fig:mobs': mobs_html, 'items': '<div id="items-app"></div>'}
+# ---------- download section, from CHANGELOG.md ----------
+GH = 'https://github.com/etukanov/med-bro-simulator'
+log = re.sub(r'<!--.*?-->', '', open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8').read(), flags=re.S)
+versions = [(v, date, '<ul>' + ''.join(f'<li>{inline(b)}</li>' for b in re.findall(r'^- (.+)$', text, re.M)) + '</ul>')
+            for v, date, text in re.findall(r'^## (\d[\w.]*) \((.+?)\)$(.*?)(?=^## |\Z)', log, re.M | re.S)]
+NEWEST, newest_date, newest_html = versions[0]
+if not os.path.exists(os.path.join(ROOT, f'download/med-bro-simulator-{NEWEST}.jar')): sys.exit(f'No {NEWEST} jar in download/: run tools/download_page.py first.')
+mc = re.search(r'^minecraft_version=(.+)$', open(os.path.join(ROOT, 'gradle.properties'), encoding='utf-8').read(), re.M).group(1).strip()
+ext = lambda url, t, cls='': f'<a{cls} href="{url}" target="_blank" rel="noopener">{t}</a>'
+BLOCKS['download'] = (
+    f'<div class="dl"><div>{ext(f"{GH}/raw/main/download/med-bro-simulator-{NEWEST}.jar", f"Download {NEWEST}", " class=btn")}'
+    f'<p>For Minecraft {mc}, {esc(newest_date)}. Button not working? Get the jar from the {ext(GH + "/tree/main/download", "download page on GitHub")}.</p></div>'
+    f'<ol><li>Install {ext("https://fabricmc.net/use/installer/", "Fabric")} for Minecraft {mc}.</li>'
+    f'<li>Put the Med-bro jar and {ext("https://modrinth.com/mod/fabric-api", "Fabric API")} in your <code>mods</code> folder.</li>'
+    '<li>Updating? Take the old Med-bro jar out first.</li><li>The server and every player need the same version.</li></ol></div>'
+    f'<h3 id="new-in-this-version">New in {NEWEST}</h3>{newest_html}<h3 id="older-versions">Older versions</h3>'
+    + ''.join(f'<details class="ver"><summary><b>{v}</b> <span>{esc(d)}</span></summary>{h}</details>' for v, d, h in versions[1:]))
+
 content = open(os.path.join(HERE, 'content.md'), encoding='utf-8').read()
 intro, sections = parse(content)
 fill = lambda h: re.sub(r'@@([\w:]+)@@', lambda m: BLOCKS.get(m.group(1), ''), h)
@@ -315,7 +334,7 @@ body += '</section>'
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'template.html'), encoding='utf-8').read()
 page = (tpl.replace('{{INTRO}}', ''.join(intro)).replace('{{NAV}}', nav).replace('{{BODY}}', body)
         .replace('{{HERO}}', hero_figs).replace('{{ITEMS}}', json.dumps(ITEMS).replace('</', '<\\/'))
-        .replace('{{ICONS}}', json.dumps(icons)).replace('{{KINDS}}', json.dumps(KINDS)).replace('{{NAME}}', esc(NAME)))
+        .replace('{{ICONS}}', json.dumps(icons)).replace('{{KINDS}}', json.dumps(KINDS)).replace('{{VERSION}}', NEWEST).replace('{{NAME}}', esc(NAME)))
 open(OUT, 'w', encoding='utf-8').write(page)
 print('wrote', OUT, len(page) // 1024, 'KB;', len(ITEMS), 'items;', sum(len(v) for v in recipes.values()), 'recipes;', len(icons), 'icons')
 print('no source:', [it['n'] for it in ITEMS if not it['src']])
