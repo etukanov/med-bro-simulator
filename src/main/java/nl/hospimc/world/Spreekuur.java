@@ -65,11 +65,11 @@ import java.util.UUID;
 public final class Spreekuur {
     private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("patient"));
     public static final EntityType<PatientEntity> PATIENT = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
-            EntityType.Builder.<PatientEntity>of(PatientEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
+            EntityType.Builder.<PatientEntity>of(PatientEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).ridingOffset(StaffLook.SIT).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
 
     private static final ResourceKey<EntityType<?>> ANGRY_KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("angry_patient"));
     public static final EntityType<AngryPatient> ANGRY = Registry.register(BuiltInRegistries.ENTITY_TYPE, ANGRY_KEY,
-            EntityType.Builder.<AngryPatient>of(AngryPatient::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(ANGRY_KEY));
+            EntityType.Builder.<AngryPatient>of(AngryPatient::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.7f).ridingOffset(StaffLook.SIT).clientTrackingRange(10).noSave().noSummon().noLootTable().build(ANGRY_KEY));
 
     /** Hospital → the day (shifted up by {@link #MASK_BITS}) and one bit for every patient of that day who is done. */
     private static final Codec<Map<UUID, Long>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG);
