@@ -35,6 +35,10 @@ public class BackpackItem extends Item {
 
     public int size() { return rows * 9; }
 
+    public static boolean isEmpty(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItemCopyStream().findAny().isEmpty();
+    }
+
     /** No bags in bags (also keeps them out of shulker boxes and bundles). */
     @Override
     public boolean canFitInsideContainerItems() { return false; }

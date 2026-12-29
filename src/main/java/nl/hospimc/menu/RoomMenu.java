@@ -63,7 +63,7 @@ public class RoomMenu extends ButtonMenu {
         };
     }
 
-    /** Facturation: the button that sells the chosen weapon, armor, trinket or medication, right after the trade-ins. */
+    /** Facturation: the button that sells the chosen weapon, armor, trinket, backpack or medication, right after the trade-ins. */
     private static final int SELL = 17;
     /** Slot of the first trade-in (Facturation row 2) and of the first offer, after the row's label. */
     private static final int TRADE_IN_START = 10;
@@ -288,12 +288,12 @@ public class RoomMenu extends ButtonMenu {
         return st;
     }
 
-    /** "Second-hand goods": how it works, or the chosen weapon, armor, trinket or medication with its price. */
+    /** "Second-hand goods": how it works, or the chosen weapon, armor, trinket, backpack or medication with its price. */
     private net.minecraft.world.item.ItemStack sellIcon() {
         net.minecraft.world.item.ItemStack chosen = chosen();
         List<Component> lore = new ArrayList<>();
         if (chosen.isEmpty()) {
-            lore.add(line("Click an old weapon, armor, a trinket or medication", ChatFormatting.YELLOW));
+            lore.add(line("Click an old weapon, armor, trinket, backpack or medication", ChatFormatting.YELLOW));
             lore.add(line("in your inventory below to choose it.", ChatFormatting.YELLOW));
             for (nl.hospimc.item.GearTier t : nl.hospimc.item.GearTier.values()) {
                 int euros = nl.hospimc.world.Shop.gearPrice(t);
@@ -301,7 +301,8 @@ public class RoomMenu extends ButtonMenu {
             }
             lore.add(line("Damaged weapons and armor pay less, down to half.", ChatFormatting.GRAY));
             lore.add(line("Armor that is cheap to make: Uncommon " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.cheapPrice(nl.hospimc.item.GearTier.UNCOMMON))
-                    + ", Rare " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.cheapPrice(nl.hospimc.item.GearTier.RARE)) + ".", ChatFormatting.GRAY));
+                    + ", Rare " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.cheapPrice(nl.hospimc.item.GearTier.RARE))
+                    + ", Epic " + nl.hospimc.career.Wallet.format(nl.hospimc.world.Shop.cheapPrice(nl.hospimc.item.GearTier.EPIC)) + ".", ChatFormatting.GRAY));
             lore.add(line("Medication: about a quarter of the Pharmacy price.", ChatFormatting.GRAY));
             lore.add(line("Lightly used, mostly on patients.", ChatFormatting.DARK_GRAY));
             return icon(Items.CHEST, Component.literal("💶 Second-hand goods").withStyle(ChatFormatting.GOLD), lore, false);

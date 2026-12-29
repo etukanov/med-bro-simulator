@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import nl.hospimc.HospiMC;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.item.BackpackItem;
 import nl.hospimc.item.GearTier;
 import nl.hospimc.item.Medication;
 import nl.hospimc.item.TrinketItem;
@@ -35,7 +36,7 @@ import java.util.function.Supplier;
  *    emeralds, rotten flesh and second-hand goods together pay at most {@link #TRADE_LIMIT} per player per in-game day, because
  *    farms and villagers would otherwise earn far more than calls do.
  *    The receptionist takes the klevertjes too, in every hospital ({@link #tradeKlevertjes}), so a new Praktijk earns something.
- *  - Second-hand goods (same row): a Common, Uncommon or Rare mod weapon, armor piece or trinket, or medication, for a few euros, see {@link #salePrice}.
+ *  - Second-hand goods (same row): a Common to Epic mod weapon, armor piece, trinket or empty backpack, or medication, for euros, see {@link #salePrice}.
  *  - Kopen: XP items for euros. Prices keep the old exchange rate (1 gold = €10, 1 diamond = €30), and each hospital
  *    can make {@link #DAILY_LIMIT} purchases per in-game day (25 real minutes with the default day and night lengths), so buying can speed a career up but
  *    never replace looting. RIZIV Numbers are never sold.
@@ -286,25 +287,28 @@ public final class Shop {
                 + " (wallet: " + Wallet.format(Wallet.balance(p)) + ")").withStyle(ChatFormatting.GOLD));
     }
 
-    // ── Second-hand goods: instruments, armor, trinkets and medication ──
+    // ── Second-hand goods: instruments, armor, trinkets, backpacks and medication ──
 
-    /** What an unused weapon, an unused armor piece or a trinket of this tier pays, before the ereloonsupplement; 0: can't be sold. A Rare weapon stays below the €30 of the diamond in it. */
+    /** What an unused weapon, an unused armor piece, a trinket or a backpack of this tier pays, before the ereloonsupplement; 0: can't be sold.
+     * A Rare weapon stays below the €30 of the diamond in it, an Epic one below the €60 of its two diamonds. */
     public static int gearPrice(GearTier tier) {
         return switch (tier) {
             case COMMON -> 1;
             case UNCOMMON -> 5;
             case RARE -> 20;
-            case EPIC, LEGENDARY -> 0;
+            case EPIC -> 50;
+            case LEGENDARY -> 0;
         };
     }
 
     /**
-     * Armor that is mostly wool, leather or a little iron. It pays about half ({@link #cheapPrice}), or crafting it to sell would
+     * Armor that is mostly wool, leather or a little iron, or Epic with only one diamond in it. It pays about half ({@link #cheapPrice}), or crafting it to sell would
      * earn more than its materials are worth. Check new armor recipes against this list.
      */
     private static boolean isCheapToMake(Item item) {
         return List.of(ModItems.SURGICAL_CAP, ModItems.SURGICAL_GOWN, ModItems.SURGICAL_DRAPES, ModItems.SURGICAL_CLOGS,
-                ModItems.NAME_BADGE, ModItems.FESTIVAL_WELLIES, ModItems.HALSKRAAG, ModItems.LOOPGIPS).contains(item);
+                ModItems.NAME_BADGE, ModItems.FESTIVAL_WELLIES, ModItems.HALSKRAAG, ModItems.LOOPGIPS,
+                ModItems.SLAAPMASKER, ModItems.PYJAMABROEK, ModItems.ANTISLIPSOKKEN).contains(item);
     }
 
     /** What an unused piece of armor that {@link #isCheapToMake} pays. */
@@ -312,11 +316,12 @@ public final class Shop {
         return switch (tier) {
             case UNCOMMON -> 2;
             case RARE -> 12;
+            case EPIC -> 25;
             default -> gearPrice(tier);
         };
     }
 
-    /** What this weapon, armor piece or trinket pays when unused; 0: can't be sold. */
+    /** What this weapon, armor piece, trinket or backpack pays when unused; 0: can't be sold. */
     public static int unusedPrice(Item item) {
         GearTier tier = GearTier.of(item);
         return isCheapToMake(item) ? cheapPrice(tier) : gearPrice(tier);
@@ -349,15 +354,16 @@ public final class Shop {
 
     public static boolean isMedication(ItemStack stack) { return Medication.of(stack.getItem()) != null; }
 
-    /** What the second-hand button takes: mod weapons, mod armor, trinkets and medication (some tiers are still refused, see {@link #saleBlocker}). */
+    /** What the second-hand button takes: mod weapons, mod armor, trinkets, backpacks and medication (Legendary gear and full backpacks are still refused, see {@link #saleBlocker}). */
     public static boolean isSellable(ItemStack stack) {
-        return isWeapon(stack) || isArmor(stack) || stack.getItem() instanceof TrinketItem || isMedication(stack);
+        return isWeapon(stack) || isArmor(stack) || stack.getItem() instanceof TrinketItem || stack.getItem() instanceof BackpackItem || isMedication(stack);
     }
 
     /** Why this can't be sold right now, or null if at least one of the stack can. */
     public static String saleBlocker(ServerPlayer p, UUID owner, ItemStack stack) {
         if (!Rooms.active(owner, Rooms.Room.FACTURATIE)) return "The " + Rooms.Room.FACTURATIE.displayName + " isn't working.";
-        if (!isSellable(stack)) return "Only instruments (mod weapons), mod armor, trinkets and medication can be sold here.";
+        if (!isSellable(stack)) return "Only instruments (mod weapons), mod armor, trinkets, backpacks and medication can be sold here.";
+        if (stack.getItem() instanceof BackpackItem && !BackpackItem.isEmpty(stack)) return "There is still something in it. Empty it first.";
         int euros = salePrice(stack);
         if (euros == 0) return GearTier.of(stack.getItem()).label + (isWeapon(stack) ? " instruments" : isArmor(stack) ? " armor" : " trinkets") + " can't be sold. The ethics committee would like a word.";
         return tradeLeft(p) < euros ? limitText(p) : null;
