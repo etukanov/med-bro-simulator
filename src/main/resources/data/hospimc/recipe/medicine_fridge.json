@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:snowball",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "ISI",
+    "GCG",
+    "III"
+  ],
+  "result": {
+    "id": "hospimc:medicine_fridge"
+  }
+}

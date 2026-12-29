@@ -32,6 +32,8 @@ public class StaffClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, HospiMC.id("spoedbord"), (BlockEntityRendererProvider<SpoedbordBlockEntity, SpoedbordRenderer.State>) SpoedbordRenderer::new);
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, HospiMC.id("number"), (BlockEntityRendererProvider<nl.hospimc.block.NumberBlock.Entity, nl.hospimc.client.NumberRenderer.State>) nl.hospimc.client.NumberRenderer::new);
 
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, HospiMC.id("hospital_clock"), (BlockEntityRendererProvider<nl.hospimc.block.HospitalClockBlock.Entity, nl.hospimc.client.ClockRenderer.State>) nl.hospimc.client.ClockRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, HospiMC.id("teaching_skeleton"), (BlockEntityRendererProvider<nl.hospimc.block.TeachingSkeletonBlock.Entity, nl.hospimc.client.SkeletonRenderer.State>) nl.hospimc.client.SkeletonRenderer::new);
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(BenchSeat.TYPE), (EntityRendererProvider<BenchSeat>) NoopRenderer::new);   // nothing to see
 
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(Guards.GUARD), (EntityRendererProvider<GuardEntity>) GuardRenderer::new);
