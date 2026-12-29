@@ -96,6 +96,18 @@ public final class ArmorSets {
         }
     }
 
+    /** Full Surgeon set: 40% less knockback, as much as the Internist gets from the armor itself. Adds up with Orthopedie to 80%. */
+    private static final double SURGEON_KNOCKBACK_RESISTANCE = 0.4;
+    private static final net.minecraft.resources.Identifier SURGEON_KNOCKBACK = nl.hospimc.HospiMC.id("surgeon_set_knockback");
+
+    private static void surgeonKnockback(ServerPlayer p) {
+        var kb = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        if (kb == null) return;
+        if (!wearsAll(p, surgeon())) kb.removeModifier(SURGEON_KNOCKBACK);
+        else if (!kb.hasModifier(SURGEON_KNOCKBACK)) kb.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SURGEON_KNOCKBACK,
+                SURGEON_KNOCKBACK_RESISTANCE, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+    }
+
     /**
      * Puts the health and Resistance of the worn set on, and takes the others off. The modifier is saved with the player:
      * otherwise you would log back in with your extra hearts empty.
@@ -155,6 +167,7 @@ public final class ArmorSets {
                 buff(p, MobEffects.HASTE, 1);
             }
             setStats(p);
+            surgeonKnockback(p);
             if (wearsAll(p, consultant())) {
                 p.removeEffect(MobEffects.POISON);
                 p.removeEffect(ModEffects.BLEEDING);
