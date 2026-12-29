@@ -26,6 +26,9 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
     private static final int RED = 0xFFC81E20, WHITE = 0xFFF4F4F0, TEXT = 0xFFDCE8F0, DIM = 0xFF7F95A8, PANEL = 0xFF1B2C3F, TRACK = 0xFF35495E, INK = 0xFF10161E;
     /** Blocks between two layers of the picture: enough to keep them apart from afar, too little to see from the side. */
     private static final float LAYER = 0.003f;
+    /** How small the waiting calls may get so that they all fit, and how wide a column has to be for a readable name. */
+    private static final float SMALLEST = 0.4f;
+    private static final int COLUMN = 120, GAP = 6;
 
     private final Font font;
 
@@ -100,12 +103,13 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
             return;
         }
         int room = h - y;
+        if (calls.size() * LINE > room) {
+            waiting(c, calls, PAD, y, w - 2 * PAD, room);
+            return;
+        }
         boolean tall = calls.size() * 2 * (LINE + 1) <= room;
-        int fits = tall ? calls.size() : Math.min(calls.size(), room / LINE);
-        if (fits < calls.size()) fits = Math.max(0, fits - 1);   // the last line says how many more there are
-        int spare = tall || fits < calls.size() ? 0 : room / LINE - fits;   // lines left for calls that don't fit on one
-        for (int i = 0; i < fits; i++) {
-            Call call = calls.get(i);
+        int spare = tall ? 0 : room / LINE - calls.size();   // lines left for calls that don't fit on one
+        for (Call call : calls) {
             int x = chip(c, call, PAD, y), space = w - PAD - x;
             boolean two = tall || spare > 0 && font.width(call.name()) + 6 + font.width(call.place()) > space;
             if (two) {
@@ -113,13 +117,37 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
                 c.text(fit(call.place(), space), x, y + LINE, DIM);
                 if (!tall) spare--;
             } else {
-                String place = fit(call.place(), Math.max(space / 2, space - font.width(call.name()) - 6));
-                c.text(fit(call.name(), space - font.width(place) - 6), x, y, TEXT);
-                c.right(place, w - PAD, y, DIM);
+                line(c, call, x, y, space);
             }
             y += tall ? 2 * (LINE + 1) : two ? 2 * LINE : LINE;
         }
-        if (fits < calls.size()) c.text("+" + (calls.size() - fits) + " more", PAD, y, DIM);
+    }
+
+    /** A call's name on the left and its place on the right. */
+    private void line(Canvas c, Call call, int x, int y, int space) {
+        String place = fit(call.place(), Math.max(space / 2, space - font.width(call.name()) - 6));
+        c.text(fit(call.name(), space - font.width(place) - 6), x, y, TEXT);
+        c.right(place, x + space, y, DIM);
+    }
+
+    /** More waiting calls than lines: smaller, in one or two columns, whichever gives the biggest letters. */
+    private void waiting(Canvas c, List<Call> calls, int left, int top, int width, int room) {
+        float one = Math.min(1, (float) room / (calls.size() * LINE));
+        float two = Math.min((width - GAP) / 2f / COLUMN, (float) room / ((calls.size() + 1) / 2 * LINE));
+        int columns = two > one ? 2 : 1;
+        float scale = Math.max(SMALLEST, Math.max(one, two));
+        int rows = (int) (room / (LINE * scale) + 0.01f), all = calls.size();
+        // If even that is too small, the last place says how many more there are.
+        int fits = all <= rows * columns ? all : Math.max(0, rows * columns - 1), perColumn = all <= rows * columns ? (all + columns - 1) / columns : Math.max(1, rows);
+        int space = (int) ((width - GAP * (columns - 1)) / columns / scale), step = (int) ((width + GAP) / columns / scale);
+        c.scaled(left, top, scale, () -> {
+            for (int i = 0; i < fits; i++) {
+                int x = i / perColumn * step, y = i % perColumn * LINE, name = chip(c, calls.get(i), x, y), end = x + space;
+                if (columns == 1) line(c, calls.get(i), name, y, end - name);
+                else c.text(fit(calls.get(i).name(), end - name), name, y, TEXT);
+            }
+            if (fits < all) c.text("+" + (all - fits) + " more", fits / perColumn * step, fits % perColumn * LINE, DIM);
+        });
     }
 
     /** The running call's box. Returns where the rest of the screen starts. */
@@ -227,6 +255,15 @@ public class SpoedbordRenderer implements BlockEntityRenderer<SpoedbordBlockEnti
         void right(String text, int x, int y, int color) { text(text, x - font.width(text), y, color); }
 
         void centred(String text, int width, int y, int color) { text(text, (width - font.width(text)) / 2, y, color); }
+
+        /** Whatever draws does is this much smaller, counted from x and y. */
+        void scaled(int x, int y, float scale, Runnable draws) {
+            pose.pushPose();
+            pose.translate(x, y, 0);
+            pose.scale(scale, scale, 1);
+            draws.run();
+            pose.popPose();
+        }
 
         private void onLayer(int layer, Runnable draw) {
             pose.pushPose();

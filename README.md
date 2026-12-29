@@ -579,7 +579,7 @@ mini-boss's health, time left, how far away, who is on it) and the calls still w
 else it says NO SIGNAL. Today's calls appear by themselves as soon as a colleague is online. They fit the highest rank online, and are fixed for the
 day once somebody opens the board.
 
-1. **Take a call.** The board shows 3 calls (new ones every Minecraft day). Hospital members within 16 blocks
+1. **Take a call.** The board gets 3 to 6 calls every Minecraft day, more in a bigger hospital (see below), with Code Zwart on top; a new set also comes once every call is taken. Hospital members within 16 blocks
    come along; members who walk into the zone later join too, up to
    the moment the mini-boss is down. Colleagues elsewhere see the running call in their call tracker, with the way there.
 2. **Get to the smoke**, on foot or with the MUG (see below). The address is 150–800 blocks out (by triage). A smoke column marks it and a bar at
@@ -634,16 +634,18 @@ colleague in the zone when they appear, armor toughness, and from Oranje up perm
 
 **Several calls at once.** The bigger the hospital, the more calls it can run at the same time, each with its own team:
 
-| Tier | Calls at the same time |
-|---|---|
-| Praktijk, Kliniek | 1 |
-| Regionaal Ziekenhuis | 2 |
-| Ziekenhuisnetwerk | 3 |
-| UZ | 4 |
+| Tier | Calls at the same time | New calls a day (Code Zwart on top) |
+|---|---|---|
+| Praktijk, Kliniek | 1 | 3 |
+| Regionaal Ziekenhuis | 2 | 4 |
+| Ziekenhuisnetwerk | 3 | 5 |
+| UZ | 4 | 6 |
+
+A hospital that grows gets a new board with its extra calls right away.
 
 - **You are on one call at a time.** Whoever takes a call brings the colleagues within 16 blocks who aren't on one yet.
 - **Splitting up.** Already signed up for a colleague's call? You can still take another one from the board, or click a running call of your
-  colleagues in the third row of the Spoedbord to join it. You leave the first call, and your helper comes along. Not if you're the only one online on your
+  colleagues in the bottom row of the Spoedbord to join it. You leave the first call, and your helper comes along. Not if you're the only one online on your
   call, or if its mini-boss is down: then finish it (or `/call abandon`) first.
 - Walking through the zone of another team doesn't sign you up if you're on a call yourself. Click **[Join this call]** in the chat (or type `/call join` in the
   zone) to stay and help.
@@ -657,7 +659,7 @@ name also for rivals there). Teammates elsewhere read it in the chat.
 the structure a Code Zwart would send you to, you get the next one nearby; if there is none, the board says so and the call
 stays up. Zones aren't locked: rivals can still walk in, attack and loot. Only the Code Zwart buildings are (see below).
 
-**Hired helpers.** Short on colleagues? The second row of the Spoedbord hires one helper per player, for your next call only,
+**Hired helpers.** Short on colleagues? The third row of the Spoedbord hires one helper per player, for your next call only,
 paid from your own wallet. Booked helpers show up when the call starts and leave when you're home.
 
 | Helper | Price | Health | Armor | What they do |
@@ -692,7 +694,7 @@ then on they come along on every call you take or join, on top of a helper and w
 
 Logging off or a server restart loses nothing: the student and the bag come back with you.
 
-**A ride to the call: the MUG.** Once you've taken a call, the third row of the Spoedbord calls a ride. After 10 seconds it takes
+**A ride to the call: the MUG.** Once you've taken a call, the bottom row of the Spoedbord calls a ride. After 10 seconds it takes
 every colleague within 16 blocks of the board, with their helpers, to just outside the zone. Sneak (or walk away) to stay behind.
 
 | Ride | Price | |
@@ -1170,9 +1172,9 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 |---|---|---|---|---|
 | Praktijk | — | — | 25×25 | Pharmacy, Waiting Room |
 | Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ, Lecture Hall; level II of Praktijk rooms |
-| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | ICU, Operating Room, Radiology Dept., Pathology; 2 calls at the same time |
-| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | Helipad, +5% study XP; 3 calls at the same time |
-| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, a second Code Zwart call every day, 4 calls at the same time; the top tier |
+| Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | ICU, Operating Room, Radiology Dept., Pathology; 2 calls at the same time, 4 new ones a day |
+| Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | Helipad, +5% study XP; 3 calls at the same time, 5 new ones a day |
+| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, a second Code Zwart call every day, 4 calls at the same time, 6 new ones a day; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 
