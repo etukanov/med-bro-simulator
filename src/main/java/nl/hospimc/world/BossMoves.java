@@ -106,6 +106,8 @@ public final class BossMoves {
         BossLook look = BossLook.named(bossName);
         if (look == null) return;
         look.applyTo(boss);
+        // Evokers run from players, but these directors stay and fight. Done here, because a reload brings the goal back.
+        if (boss instanceof net.minecraft.world.entity.monster.illager.Evoker) boss.removeAllGoals(g -> g instanceof net.minecraft.world.entity.ai.goal.AvoidEntityGoal);
         boss.setNoAi(false);
         Fight old = FIGHTS.put(boss.getUUID(), new Fight(boss, look, boss.level().getGameTime() + FIRST));
         if (old != null && old.move != null) old.move.cleanUp();
