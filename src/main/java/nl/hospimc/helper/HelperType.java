@@ -56,8 +56,15 @@ public enum HelperType {
         this.lines = lines;
     }
 
-    /** Harder calls have tougher patients, so helpers bring better gear: +25% health and damage per triage colour, and three times as much on a Code Zwart. */
-    static double scale(int triage) { return isZwart(triage) ? 3 : 1 + 0.25 * triage; }
+    /** What a Code Zwart makes of them: how many times the health and damage, how much more armor, and the toughness that keeps it useful against big hits. */
+    static final double ZWART_HEALTH = 4, ZWART_DAMAGE = 4, ZWART_ARMOR = 6, ZWART_TOUGHNESS = 8;
+
+    /** Harder calls have tougher patients, so helpers bring better gear: +25% health and damage per triage colour, and a lot more on a Code Zwart. */
+    double health(int triage) { return Math.round(health * (isZwart(triage) ? ZWART_HEALTH : 1 + 0.25 * triage)); }
+
+    double damage(int triage) { return damage * (isZwart(triage) ? ZWART_DAMAGE : 1 + 0.25 * triage); }
+
+    double armor(int triage) { return armor + (isZwart(triage) ? ZWART_ARMOR : 0); }
 
     static boolean isZwart(int triage) { return triage == nl.hospimc.world.Calls.Triage.ZWART.ordinal(); }
 }

@@ -702,7 +702,7 @@ paid from your own wallet. Booked helpers show up when the call starts and leave
 | Verpleegkundige | €90 | 30 | 4 | stays behind you, heals the most wounded of the team 1 heart every 5 s; doesn't fight |
 | Ambulancier | €150, from Regionaal | 80 | 12 | 4 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
 
-Health and damage go up 25% per triage colour, and are three times as high on a Code Zwart (where the Verpleegkundige also heals 2 hearts at a time). Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
+Health and damage go up 25% per triage colour. On a Code Zwart both are four times as high, everyone gets +6 armor and 8 armor toughness, and the Verpleegkundige heals 3 hearts at a time. Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
 as yours, loot included. They never attack players, but rivals can attack them. If they die, or you do, the euros are gone.
 They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get helpers: with a third colleague at the start, or
 walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
@@ -869,8 +869,8 @@ You need your own portal to get to the Nether; the free ride home works from the
 
 **Made for a team.** A Code Zwart counts on a **team of 3**, or one doctor with helpers. With fewer colleagues you still get the patients and the
 mini-boss for three (38 patients); from the fourth colleague on it grows as usual. And it notices when it's **understaffed**: for every
-pair of hands short of three, everybody there hits 5% harder and walks 5% faster. Helpers count as hands for as long as they're standing,
-a Stagiair doesn't. Going alone isn't forbidden: the Spoedbord warns you and asks for a second click. Without courses on your weapon
+pair of hands short of three, everybody there hits 5% harder and walks 5% faster. That goes by the people you bring, helpers included: whoever dies or leaves
+afterwards still counts, and a colleague who walks in later makes up for a missing pair. A Stagiair doesn't count. Going alone isn't forbidden: the Spoedbord warns you and asks for a second click. Without courses on your weapon
 and armor (see [Bijscholing](#upgrades-and-room-blocks)) you'll most likely come home on a stretcher.
 
 Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.

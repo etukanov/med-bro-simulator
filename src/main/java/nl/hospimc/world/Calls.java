@@ -339,6 +339,8 @@ public final class Calls {
         boolean backupSaid;
         /** What the patients were last told about the size of the team. */
         int understaffed;
+        /** The most pairs of hands there were at once, helpers included. */
+        int mostHands;
         long offlineSince = -1;
         /** Only for Lawyers on Site. */
         long nextChaser;
@@ -370,8 +372,11 @@ public final class Calls {
         /** The colleagues who are really there. */
         int teamSize() { return Math.max(1, lastInZone.size()); }
 
-        /** How many pairs of hands this Code Zwart is short of. Helpers count for as long as they're standing. */
-        int missingHands() { return offer.dungeon == null ? 0 : Math.max(0, ZWART_CREW - teamSize() - Helpers.standing(id)); }
+        /** How many pairs of hands this Code Zwart is short of: only who never came counts, not who went down or left since. */
+        int missingHands() { return offer.dungeon == null ? 0 : Math.max(0, ZWART_CREW - mostHands); }
+
+        /** Remembers the most colleagues and helpers this call had together, from the moment it was taken. */
+        void countHands() { mostHands = Math.max(mostHands, teamSize() + Helpers.standing(id)); }
 
         /** Colleagues count from the moment they are in the zone until they have been gone for {@link #AWAY_LIMIT}. */
         void updateTeam(List<ServerPlayer> inZone, long now) {
@@ -1166,6 +1171,7 @@ public final class Calls {
         if (a.stage != Stage.EXTRACT) {
             Helpers.start(a.hospital, a.id, joined, a.offer.triage.ordinal());
             Students.start(joined, a.offer.triage.ordinal());
+            a.countHands();   // before anyone is sent home because a colleague walked in
             Helpers.team(a.id, a.teamSize());
         }
         if (a.stage == Stage.FIGHT && a.killsNeeded() != before) {
