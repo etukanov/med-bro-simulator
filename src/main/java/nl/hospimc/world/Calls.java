@@ -100,7 +100,6 @@ public final class Calls {
     public static final int ZWART_CREW = 3;
     private static final int AWAY_LIMIT = 20 * 60;                  // out of the zone for a minute = your share of the patients goes
     private static final int ZONE_GAP = 48;                         // blocks between the zones of two running calls, so patients don't mix
-    private static final int OFFER_COUNT = 3;
     public static final int NOTA_EUROS = 15;
 
     // ───────────────────────────── triage, modifiers, bosses ─────────────────────────────
@@ -428,7 +427,7 @@ public final class Calls {
 
     private static final Map<UUID, List<Offer>> OFFERS = new HashMap<>();
     private static final Map<UUID, Long> OFFER_DAY = new HashMap<>();
-    private static final Map<UUID, Integer> OFFER_ER = new HashMap<>();
+    private static final Map<UUID, Integer> OFFER_LEVEL = new HashMap<>();
     /** Calls the screen rolled that nobody has opened yet: the rank tier of the highest colleague online at the time. */
     private static final Map<UUID, Integer> OFFER_UNSEEN = new HashMap<>();
     /** Without a Spoedarts (Emergency Department) you only get routine Groen and Geel calls. */
@@ -474,7 +473,7 @@ public final class Calls {
         STRAGGLERS.clear();
         OFFERS.clear();
         OFFER_DAY.clear();
-        OFFER_ER.clear();
+        OFFER_LEVEL.clear();
         OFFER_UNSEEN.clear();
     }
 
@@ -511,6 +510,7 @@ public final class Calls {
     private static List<Offer> roll(UUID hospital) {
         boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
         boolean uz = Hospital.tier(hospital) == Hospital.Tier.UZ;
+        int count = Hospital.tier(hospital).dailyCalls;
         List<Offer> list = OFFERS.get(hospital);
         if (!offersCurrent(hospital)) {
             list = new ArrayList<>();
@@ -519,9 +519,9 @@ public final class Calls {
             // Every call in its own direction, away from where the last ones were.
             GlobalPos desk = Claims.coreOf(hospital);
             List<Integer> bearings = CallPlaces.directions(desk == null ? BlockPos.ZERO : desk.pos(), CallPlaces.last(server, hospital), r);
-            for (int i = 0; i < OFFER_COUNT; i++) {
+            for (int i = 0; i < count; i++) {
                 // Mostly calls you can take; sometimes one tier above, as a "not yet" teaser.
-                int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == OFFER_COUNT - 1 && r.nextBoolean() ? 1 : 0)));
+                int t = Math.max(0, Math.min(Triage.ROOD.ordinal(), r.nextInt(top + 1) + (i == count - 1 && r.nextBoolean() ? 1 : 0)));
                 t = Math.min(t, max + 1);   // the teaser shows what the next Emergency level would unlock
                 Triage triage = Triage.values()[t];
                 Modifier mod = !er || r.nextFloat() < 0.25f ? Modifier.NONE : Modifier.RANDOM.get(r.nextInt(Modifier.RANDOM.size()));
@@ -533,7 +533,7 @@ public final class Calls {
                 list.add(new Offer(triage, mod, bosses.get(r.nextInt(bosses.size())), bearings.get(i)));
             }
             // Takes the place of the last one, in the hardest colour somebody here can take.
-            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(OFFER_COUNT - 1, Kerstwacht.offer(Triage.values()[top], bearings.get(OFFER_COUNT - 1)));
+            if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(count - 1, Kerstwacht.offer(Triage.values()[top], bearings.get(count - 1)));
             if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
                 List<Dungeon> dungeons = new ArrayList<>(List.of(Dungeon.values()));
                 for (int i = 0; i < (uz ? UZ_DUNGEONS : 1); i++) {
@@ -543,7 +543,7 @@ public final class Calls {
             }
             OFFERS.put(hospital, list);
             OFFER_DAY.put(hospital, today());
-            OFFER_ER.put(hospital, erLevel(hospital));
+            OFFER_LEVEL.put(hospital, boardLevel(hospital));
         }
         return list;
     }
@@ -551,14 +551,14 @@ public final class Calls {
     private static long today() { return server == null ? 0 : DayLength.dayNumber(server.overworld()); }
 
     /** Anything that changes what the board may show. */
-    private static int erLevel(UUID hospital) {
-        return hasTraumaCenter(hospital) ? (Hospital.tier(hospital) == Hospital.Tier.UZ ? 4 : 3) : hasSpoedarts(hospital) ? 2 : 0;
+    private static int boardLevel(UUID hospital) {
+        return 10 * Hospital.tier(hospital).dailyCalls + (hasTraumaCenter(hospital) ? 3 : hasSpoedarts(hospital) ? 2 : 0);
     }
 
     /** True if the calls on the board are still today's, and there is one left. */
     private static boolean offersCurrent(UUID hospital) {
         List<Offer> list = OFFERS.get(hospital);
-        return list != null && !list.isEmpty() && OFFER_DAY.getOrDefault(hospital, -1L) == today() && OFFER_ER.getOrDefault(hospital, -1) == erLevel(hospital);
+        return list != null && !list.isEmpty() && OFFER_DAY.getOrDefault(hospital, -1L) == today() && OFFER_LEVEL.getOrDefault(hospital, -1) == boardLevel(hospital);
     }
 
     public static void rerollOffers(UUID hospital) { OFFERS.remove(hospital); }
@@ -926,7 +926,7 @@ public final class Calls {
         for (Active a : callsOf(hospital)) end(a, "📟 Call cancelled: your hospital doesn't exist any more.", ChatFormatting.GRAY);
         OFFERS.remove(hospital);
         OFFER_DAY.remove(hospital);
-        OFFER_ER.remove(hospital);
+        OFFER_LEVEL.remove(hospital);
         OFFER_UNSEEN.remove(hospital);
         CallPlaces.forget(server, hospital);
     }
