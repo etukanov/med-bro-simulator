@@ -662,6 +662,10 @@ ambulance chasers +1. No study bonuses apply, and you keep this XP if you die on
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
 colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
 
+**Tier 5 and up get tougher mini-bosses.** If anyone of tier 5 or higher is in the zone when an Oranje or Rood mini-boss appears, it has
++50% health and +25% damage, and every extra colleague adds 60% health instead of 25%. Lower ranks among themselves get the normal one.
+The Medical Director and the CEO of the Private Clinic are evokers, but they don't run from players: they stay and fight.
+
 **Several calls at once.** The bigger the hospital, the more calls it can run at the same time, each with its own team:
 
 | Tier | Calls at the same time | New calls a day (Code Zwart on top) |

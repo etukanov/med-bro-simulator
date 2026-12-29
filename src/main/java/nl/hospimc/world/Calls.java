@@ -1429,6 +1429,17 @@ public final class Calls {
         if (a != null) a.setBaseValue(v);
     }
 
+    /** What every colleague after the first adds to the mini-boss's health. */
+    private static final double HEALTH_PER_COLLEAGUE = 0.25;
+    /** From this rank tier on you have a Legendary set and weapon: the Oranje and Rood mini-bosses take that into account. */
+    private static final int SEASONED_TIER = 5;
+    private static final double SEASONED_HEALTH = 1.5, SEASONED_DAMAGE = 1.25, SEASONED_HEALTH_PER_COLLEAGUE = 0.6;
+
+    /** Whether this mini-boss is the tougher version. Lower ranks among themselves get the normal one. */
+    private static boolean seasoned(Triage triage, List<ServerPlayer> there) {
+        return (triage == Triage.ORANJE || triage == Triage.ROOD) && there.stream().anyMatch(p -> Career.rank(p).tier >= SEASONED_TIER);
+    }
+
     private static void spawnBoss(ServerLevel level, Active a, ServerPlayer near) {
         Boss spec = a.bossSpec();
         int headroom = headroom(spec.type.get());
@@ -1443,8 +1454,11 @@ public final class Calls {
             a.chimney.burst();
             a.chimney = null;
         }
-        int team = a.offer.crew((int) partyOnline(a).stream().filter(p -> inZone(p, a) && Claims.isMember(p, a.hospital)).count());
-        double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (1 + 0.25 * Math.max(0, team - 1));
+        List<ServerPlayer> there = partyOnline(a).stream().filter(p -> inZone(p, a) && Claims.isMember(p, a.hospital)).toList();
+        int team = a.offer.crew(there.size());
+        boolean seasoned = seasoned(a.offer.triage, there);
+        double hp = spec.hp * (a.offer.modifier == Modifier.RIZIV_AUDIT ? 1.5 : 1.0) * (seasoned ? SEASONED_HEALTH : 1)
+                * (1 + (seasoned ? SEASONED_HEALTH_PER_COLLEAGUE : HEALTH_PER_COLLEAGUE) * Math.max(0, team - 1));
         Mob boss = Spawning.spawn(level, spec.type.get(), pos, spec.name, hp, TAG);
         if (boss == null) return;
         if (boss instanceof Zombie z) z.setBaby(false);
@@ -1452,7 +1466,7 @@ public final class Calls {
         boss.addTag(a.tag());
         boss.setPersistenceRequired();
         boss.setCanPickUpLoot(false);
-        set(boss, Attributes.ATTACK_DAMAGE, spec.damage);
+        set(boss, Attributes.ATTACK_DAMAGE, spec.damage * (seasoned ? SEASONED_DAMAGE : 1));
         set(boss, Attributes.ARMOR, spec.armor);
         set(boss, Attributes.KNOCKBACK_RESISTANCE, 0.5);
         set(boss, Attributes.ARMOR_TOUGHNESS, 4 + 2 * a.offer.triage.ordinal());
