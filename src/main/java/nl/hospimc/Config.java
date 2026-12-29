@@ -72,6 +72,9 @@ public class Config {
     /** In-game days without a Rampenplan after a hospital has had one. */
     public int rampenplanRestDays = 3;
 
+    /** How often a hospital can swap the calls on its Spoedbord for new ones, per in-game day. 0 turns it off. */
+    public int callRefreshesPerDay = 2;
+
     /** The Spreekuur: patients who walk into a hospital once somebody there opens the doors. Set to false to turn it off for everyone. */
     public boolean spreekuurEnabled = true;
 

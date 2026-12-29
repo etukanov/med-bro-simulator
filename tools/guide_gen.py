@@ -146,7 +146,7 @@ LOOKUP = [
 ]),
 ("TIERS", "Hospital tiers", [
     ("Hospital tiers", "**Kliniek**: €1.000\n**Regionaal**: €4.000\n**Netwerk**: €12.000 + a tier 7 colleague\n**UZ**: €30.000 + a Professor\n\nPlus items. All your rooms must work first."),
-    ("More teams", "**Calls at once** / **new a day**:\nSmaller: 1 / 3\nRegionaal: 2 / 4\nNetwerk: 3 / 5\nUZ: 4 / 6\n\nSplit up: take another call, or click your colleagues' call on the **Spoedbord** to join it."),
+    ("More teams", "**Calls at once** / **new a day**:\nSmaller: 1 / 3\nRegionaal: 2 / 4\nNetwerk: 3 / 5\nUZ: 4 / 6\n\nSplit up? Take or click another call.\nDull calls? Click the **DECT**."),
     ("Who may what", "**Hoofdgeneesheer**: the owner. Everything.\n**Manager**: upgrades, invites.\n**Arts**: builds, takes calls, uses rooms.\n\nMoving? Break the desk: it packs the whole hospital."),
     ("Guards", "**Bewakingsagent**: €500, at the desk (**U**, Guards).\n\nFights monsters inside the border. Outsiders get 10 seconds to leave.\n\nFriends over? See **Settings**."),
     ("Annexes", "Only for a **UZ**: buy a **Bouwvergunning** at the desk, from €5.000.\n\nThe 65×65 blocks around it join your hospital. They must border it, or another annex."),
@@ -155,7 +155,7 @@ LOOKUP = [
 ("HELPERS", "Helpers and rides", [
     ("Helpers", "One each, for 1 or 2 players. Alone on a **Code Zwart**: all three.\n\n**Co-assistent** €40: fights, may faint\n**Verpleegkundige** €90: heals\n**Ambulancier** €150: tank, from Regionaal"),
     ("Stagiair", "From **ASO / HAIO / ANIOS**, free, at the Spoedbord.\n\nComes on every call with **18 extra stacks**. Right-click for the bag.\n\nFainted? Right-click and stay close."),
-    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNot to the Nether.\n\nRide home: free.\n**Helipad III**: one free flight a day."),
+    ("The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\n\nRide home: free.\n**Helipad III**: one free flight a day.\nBoth go to the Nether."),
 ]),
 ("WORLD", "Strange things", [
     ("At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."),

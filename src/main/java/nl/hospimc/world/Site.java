@@ -192,7 +192,7 @@ abstract class Site extends Building {
 
     String objective() { return step.objective(); }
 
-    /** Where the MUG and the helicopter can land in the building itself, or null. */
+    /** Where the helicopter can land at the building itself (in the Nether the MUG too), or null. */
     BlockPos landing() { return null; }
 
     /** Where the next patient comes from. Null: not now. */

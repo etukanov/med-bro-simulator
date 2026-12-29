@@ -677,6 +677,10 @@ The Medical Director and the CEO of the Private Clinic are evokers, but they don
 
 A hospital that grows gets a new board with its extra calls right away.
 
+**Don't like today's calls?** The DECT in the top row of the Spoedbord swaps all waiting calls for a full new set. It asks for a second click, and works twice per
+Minecraft day for the whole hospital, whoever clicks. Running calls and today's Code Zwart stay as they are. If only managers may take calls (hospital settings), only
+they can do this. It doesn't work during an IT-storing. Config: `callRefreshesPerDay` (2, 0 turns it off), also in the admin menu under Settings, Hospitals.
+
 - **You are on one call at a time.** Whoever takes a call brings the colleagues within 16 blocks who aren't on one yet.
 - **Splitting up.** Already signed up for a colleague's call? You can still take another one from the board, or click a running call of your
   colleagues in the bottom row of the Spoedbord to join it. You leave the first call, and your helper comes along. Not if you're the only one online on your
@@ -702,7 +706,7 @@ paid from your own wallet. Booked helpers show up when the call starts and leave
 | Verpleegkundige | €90 | 30 | 4 | stays behind you, heals the most wounded of the team 1 heart every 5 s; doesn't fight |
 | Ambulancier | €150, from Regionaal | 80 | 12 | 4 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
 
-Health and damage go up 25% per triage colour, and are three times as high on a Code Zwart (where the Verpleegkundige also heals 2 hearts at a time). Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
+Health and damage go up 25% per triage colour. On a Code Zwart both are four times as high, everyone gets +6 armor and 8 armor toughness, and the Verpleegkundige heals 3 hearts at a time. Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
 as yours, loot included. They never attack players, but rivals can attack them. If they die, or you do, the euros are gone.
 They don't count as colleagues, so no extra patients. Only teams of 1 or 2 get helpers: with a third colleague at the start, or
 walking into the zone later, all helpers go home and everyone gets their euros back. No hiring during a call. A server restart
@@ -738,7 +742,8 @@ every colleague within 16 blocks of the board, with their helpers, to just outsi
 
 Get hit while you wait and you miss the ride; if that happens to whoever called it, or they leave, the ride is cancelled and costs nothing.
 Only while the team is still on its way: once somebody is in the zone, latecomers walk. It stops on dry land at the surface, or on
-the water if there's nothing else. On the MS Norovirus the helicopter lands on the helideck. Neither goes to the Nether: you'd be stuck there without a portal.
+the water if there's nothing else. On the MS Norovirus the helicopter lands on the helideck.
+Both go to the Nether too, onto the square in front of De Mutualiteit. If you want to leave before the call is cleared, you need your own portal.
 The ride home, once the call is cleared, is free (see above).
 
 **Modifiers** (+% on invoices and the extraction bonus): Pediatric Ward Outbreak (fast baby zombies, +25%),
@@ -857,7 +862,7 @@ the mod's own buildings, the nearest of its kind. **One a day** for every hospit
 knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
-You need your own portal to get to the Nether; the free ride home works from there too.
+To get to the Nether you need your own portal, the MUG or the helicopter; the free ride home works from there too.
 
 | Call | Building | Where | Mini-boss | Bonus |
 |---|---|---|---|---|
@@ -869,8 +874,8 @@ You need your own portal to get to the Nether; the free ride home works from the
 
 **Made for a team.** A Code Zwart counts on a **team of 3**, or one doctor with helpers. With fewer colleagues you still get the patients and the
 mini-boss for three (38 patients); from the fourth colleague on it grows as usual. And it notices when it's **understaffed**: for every
-pair of hands short of three, everybody there hits 5% harder and walks 5% faster. Helpers count as hands for as long as they're standing,
-a Stagiair doesn't. Going alone isn't forbidden: the Spoedbord warns you and asks for a second click. Without courses on your weapon
+pair of hands short of three, everybody there hits 5% harder and walks 5% faster. That goes by the people you bring, helpers included: whoever dies or leaves
+afterwards still counts, and a colleague who walks in later makes up for a missing pair. A Stagiair doesn't count. Going alone isn't forbidden: the Spoedbord warns you and asks for a second click. Without courses on your weapon
 and armor (see [Bijscholing](#upgrades-and-room-blocks)) you'll most likely come home on a stretcher.
 
 Each call goes step by step, for the whole team together: see *The Code Zwart buildings*.

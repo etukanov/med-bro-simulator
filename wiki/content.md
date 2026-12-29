@@ -179,11 +179,13 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Two teams?** A Regionaal Ziekenhuis can run 2 calls at the same time, a Ziekenhuisnetwerk 3 and a UZ 4. They also get more new calls a day: 4, 5 and 6 instead of 3. Everyone is on one call at a time. To split up, take another call from the board, or click your colleagues' call in the bottom row of the Spoedbord to join it.
 
+**Nothing you like?** Click the DECT in the top row of the Spoedbord to swap the waiting calls for new ones. Your hospital can do that twice a day. Code Zwart stays.
+
 **Alone or with two?** Hire a helper for your next call in the third row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
 
-**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. Not to the Nether. The ride home, once the call is cleared, is free and works from everywhere.
+**Too far to walk?** After taking a call, call the **MUG** in the bottom row of the Spoedbord: €25 for the whole team, €100 for a Code Zwart. 10 seconds later everyone nearby is dropped just outside the zone. Sneak to stay behind. It goes to the Nether too, but to leave before the call is cleared you need your own portal. The ride home, once the call is cleared, is free and works from everywhere.
 
 **Rampenplan.** On some days the Spoedbord offers a siege on your own hospital: waves of patients storm the reception desk, with the Minister of Health, **Frank Vandenbroucke**, as the boss. It only starts when you click the goat horn twice. Keep them away from reception and beat the minister until he signs your budget: the kas gets a big subsidy (€400 for a Praktijk, €5.000 for a UZ). Losing costs nothing.
 
@@ -197,7 +199,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Special calls.** Many Oranje and Rood calls have their own patients, boss and twist. **Anatomy Night**: some skeletons get up again. **Diving Club Party**: you jump high and fall slowly. **Pharma Congress**: free samples with random side effects. **Private Clinic**: insured patients with extra hearts. **Burns Unit Overflow**: hits set you on fire. **Closed Ward Open Day**: don't sprint, they hear you.
 
-**Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short makes everybody there hit harder and walk faster. Alone, without Bijscholing courses on your gear? Bring a stretcher.
+**Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short at the start makes everybody there hit harder and walk faster. A helper who dies on the call still counts. Alone, without Bijscholing courses on your gear? Bring a stretcher.
 
 **Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 
