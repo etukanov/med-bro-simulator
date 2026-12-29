@@ -9,9 +9,11 @@ What changed in every version of the Med-bro Simulator, newest first. Download t
 
 ## 2.2.0 (29 December 2026)
 
+- **Refresh the calls:** the DECT on the Spoedbord swaps the waiting calls for new ones, twice a day per hospital. Code Zwart stays.
 - **Rides to the Nether:** the MUG and the helicopter also go to calls in the Nether, for the normal price. To leave before the call is cleared you still need your own portal.
 - **Stronger helpers on Code Zwart:** 4 times their normal health and damage (was 3 times), better armor, and the Verpleegkundige heals 3 hearts at a time instead of 2.
 - **Understaffed** now goes by who you bring: a helper or colleague who dies or leaves during a Code Zwart no longer makes the patients stronger.
+- **Fixed:** clicking a call that a colleague had just taken could take the next one in the row.
 
 ## 2.1.4 (29 December 2026)
 
