@@ -180,7 +180,7 @@ public final class Guide {
         Hospital.Tier tier = Hospital.tier(h), next = tier.next();
         MutableComponent page = title("Your " + shortName(tier));
         if (next == null) {
-            text(page, "The top. There is no \"UZ Plus\".\n\n**Do this now**\nTwo Code Zwart calls a day. Enjoy.\n");
+            text(page, "The top. There is no \"UZ Plus\".\n\n**Do this now**\nSix new calls a day, four at the same time. Enjoy.\n");
             return links(page, GuidePages.BIG, "The big calls");
         }
         List<String> todo = new ArrayList<>();

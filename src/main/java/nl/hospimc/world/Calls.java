@@ -88,6 +88,10 @@ import java.util.function.Supplier;
  */
 public final class Calls {
     public static final String TAG = "hospimc_call";
+    /** Called in by a mini-boss over and over: worth no loot and no XP, and gone when the mini-boss is down. */
+    static final String BACKUP_TAG = "hospimc_callbackup";
+    /** On the mini-boss of a Rood call or Code Zwart: its signature attack gives Poison or Wither, see {@link BossMoves}. */
+    static final String VENOM_TAG = "hospimc_venom";
     private static final String OF_TAG = "hospimc_callof_";
     public static final String BOSS_TAG = "hospimc_callboss";
     public static final String CHASER_TAG = "hospimc_chaser";
@@ -111,7 +115,7 @@ public final class Calls {
         ORANJE("Oranje", "Very urgent", ChatFormatting.GOLD, BossEvent.BossBarColor.RED, 3, 350, 600, 16, 3.2, 2.0, 8, 3, 7, 3, 120, 6, 75),
         ROOD("Rood", "Life-threatening", ChatFormatting.RED, BossEvent.BossBarColor.PURPLE, 4, 500, 800, 20, 4.7, 2.6, 12, 4, 12, 5, 250, 8, 100),
         /** Only for structure ("dungeon") calls: see {@link Dungeon}. Tuned to hurt even in full Legendary gear. */
-        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 6.0, 3.2, 16, 4, 20, 8, 600, 10, 150);
+        ZWART("Code Zwart", "Disaster plan", ChatFormatting.DARK_PURPLE, BossEvent.BossBarColor.PURPLE, 5, 0, 0, 24, 6.0, 4.0, 16, 4, 20, 8, 600, 10, 150);
 
         public final String displayName, meaning;
         public final ChatFormatting color;
@@ -190,22 +194,22 @@ public final class Calls {
     public enum Dungeon {
         LONGZIEKTEN("Longziekten", Site.Kind.BOUWWERF, "The lung department, on a building site that was nearly finished in 1953. Take a number.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.ZOMBIE_VILLAGER),
-                new Boss(() -> EntityTypes.HUSK, "Number 743", "\"Number 743! That's ME! Do you know how long I've been sitting here?\"", 1580, 18.5, 14, () -> Items.PAPER, 0)),
+                new Boss(() -> EntityTypes.HUSK, "Number 743", "\"Number 743! That's ME! Do you know how long I've been sitting here?\"", 1580, 28, 14, () -> Items.PAPER, 0)),
         INFECTIEZIEKTEN("Infectieziekten", Site.Kind.FERRY, "The Oostende-Dover ferry, in quarantine since the seafood buffet. Wash your hands.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.HUSK, EntityTypes.SKELETON, EntityTypes.VINDICATOR),
-                new Boss(() -> EntityTypes.VINDICATOR, "The Ship's Cook", "\"Nobody ever got sick from MY mussels.\"", 1580, 18.5, 14, () -> Items.IRON_SHOVEL, 0)
+                new Boss(() -> EntityTypes.VINDICATOR, "The Ship's Cook", "\"Nobody ever got sick from MY mussels.\"", 1580, 24, 14, () -> Items.IRON_SHOVEL, 0)
                         .carrying(() -> Items.GOLDEN_CARROT, 8, 12).carrying(() -> Items.GOLDEN_APPLE, 2, 3).carrying(() -> Items.DIAMOND, 1, 2)),
         VERZEKERINGSGENEESKUNDE("Verzekeringsgeneeskunde", Site.Kind.MUTUALITEIT, "The head office of the health insurance. Of course it's down there. Bring your papers.", 100,
                 () -> List.of(EntityTypes.WITHER_SKELETON, EntityTypes.SKELETON, EntityTypes.HUSK, EntityTypes.PIGLIN_BRUTE),
-                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Clerk of Loket 4", "\"I'm on my break.\"", 1580, 18.5, 16, () -> Items.PAPER, 0)
+                new Boss(() -> EntityTypes.WITHER_SKELETON, "The Clerk of Loket 4", "\"I'm on my break.\"", 1580, 20, 16, () -> Items.PAPER, 0)
                         .carrying(() -> Items.NETHERITE_SCRAP, 1, 1).carrying(() -> Items.GOLD_INGOT, 4, 8).carrying(() -> Items.EXPERIENCE_BOTTLE, 8, 12)),
         GERIATRIE("Geriatrie", Site.Kind.PARKING, "Three visitors went looking for their car in the hospital car park. In 2009.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.SKELETON, EntityTypes.CAVE_SPIDER),
-                new Boss(() -> EntityTypes.HUSK, "The Barrier", "\"PLEASE. INSERT. TICKET.\"", 1580, 18.5, 18, null, 0)
+                new Boss(() -> EntityTypes.HUSK, "The Barrier", "\"PLEASE. INSERT. TICKET.\"", 1580, 28, 18, null, 0)
                         .carrying(() -> Items.GOLD_INGOT, 5, 8).carrying(() -> Items.IRON_INGOT, 8, 12).carrying(() -> Items.DIAMOND, 2, 3)),
         STUDENTENGENEESKUNDE("Studentengeneeskunde", Site.Kind.UHASSELT, "The whole campus is sick. It has nothing to do with the exams, they say. Bring a pen.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.SKELETON, EntityTypes.STRAY),
-                new Boss(() -> EntityTypes.HUSK, "De Giscorrectie", "\"Wrong. Minus one. Next.\"", 1580, 18.5, 14, null, 0)
+                new Boss(() -> EntityTypes.HUSK, "De Giscorrectie", "\"Wrong. Minus one. Next.\"", 1580, 24, 14, null, 0)
                         .carrying(() -> Items.EXPERIENCE_BOTTLE, 10, 14).carrying(() -> Items.LAPIS_LAZULI, 12, 20).carrying(() -> Items.DIAMOND, 1, 2));
 
         public final String displayName, where, description;
@@ -330,6 +334,9 @@ public final class Calls {
         long fightStart;
         UUID boss;
         boolean bossEnraged;
+        /** When the mini-boss calls in the next ones; 0 before the first time. */
+        long nextBackup;
+        boolean backupSaid;
         /** What the patients were last told about the size of the team. */
         int understaffed;
         long offlineSince = -1;
@@ -411,14 +418,7 @@ public final class Calls {
 
         @Override
         public void friend(EntityType<? extends Mob> type, String name, BlockPos at, double health, Item held, Mob boss) {
-            Mob m = Spawning.spawn(site.level, type, at, name, health * offer.triage.hpMult, TAG);
-            if (m == null) return;
-            if (m instanceof Zombie z) z.setBaby(false);
-            if (held != null) m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(held));
-            scale(m, Attributes.ATTACK_DAMAGE, offer.triage.dmgMult);
-            m.addTag(tag());
-            m.setPersistenceRequired();
-            if (boss.getTarget() != null) m.setTarget(boss.getTarget());
+            Calls.friend(site.level, this, type, name, at, health, held, boss);
         }
 
         @Override
@@ -434,8 +434,6 @@ public final class Calls {
     public static final Triage MAX_BASIC = Triage.GEEL;
     /** With a Spoedarts (Emergency Department level II) also Oranje; Rood and Code Zwart need level III. */
     public static final Triage MAX_SPOEDARTS = Triage.ORANJE;
-    /** Structure calls on the board of a UZ, each to a different kind of structure; other hospitals get one. */
-    public static final int UZ_DUNGEONS = 2;
     /** Every running call by its own id, the oldest first. */
     private static final Map<UUID, Active> CALLS = new java.util.LinkedHashMap<>();
     /** How long the free ride home waits for whoever is still out when the call is finished. */
@@ -509,7 +507,6 @@ public final class Calls {
 
     private static List<Offer> roll(UUID hospital) {
         boolean er = hasSpoedarts(hospital), trauma = hasTraumaCenter(hospital);
-        boolean uz = Hospital.tier(hospital) == Hospital.Tier.UZ;
         int count = Hospital.tier(hospital).dailyCalls;
         List<Offer> list = OFFERS.get(hospital);
         if (!offersCurrent(hospital)) {
@@ -534,12 +531,10 @@ public final class Calls {
             }
             // Takes the place of the last one, in the hardest colour somebody here can take.
             if (Kerstwacht.isActive() && r.nextFloat() < Kerstwacht.CALL_CHANCE) list.set(count - 1, Kerstwacht.offer(Triage.values()[top], bearings.get(count - 1)));
-            if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER) {
-                List<Dungeon> dungeons = new ArrayList<>(List.of(Dungeon.values()));
-                for (int i = 0; i < (uz ? UZ_DUNGEONS : 1); i++) {
-                    Dungeon d = dungeons.remove(r.nextInt(dungeons.size()));
-                    list.add(new Offer(Triage.ZWART, Modifier.NONE, d.boss, 0, d));
-                }
+            // One a day for every hospital, however often the board is refilled.
+            if (trauma && topRankTier(hospital) >= DUNGEON_RANK_TIER && !CallPlaces.hadZwart(server, hospital, today())) {
+                Dungeon d = Dungeon.values()[r.nextInt(Dungeon.values().length)];
+                list.add(new Offer(Triage.ZWART, Modifier.NONE, d.boss, 0, d));
             }
             OFFERS.put(hospital, list);
             OFFER_DAY.put(hospital, today());
@@ -756,6 +751,7 @@ public final class Calls {
                 : "Your hospital already runs " + most + " calls at once" + (Hospital.tier(h).next() == null ? "." : ", the most for a " + Hospital.tier(h).prefix + ".");
         if (Rampenplan.isRunning(h)) return "Your own hospital is under siege. The patients come to you today.";
         if (o.dungeon != null && Career.rank(p).tier < DUNGEON_RANK_TIER) return "Code Zwart: only a huisarts or specialist can lead a structure call.";
+        if (o.dungeon != null && CallPlaces.hadZwart(server, h, today())) return "One Code Zwart a day is enough, says the Spoedarts. The next one comes tomorrow.";
         if (isSpecialised(o) && !hasSpoedarts(h)) return "Specialised call: only a Spoedarts hands these out. Expand the "
                 + Rooms.Room.EMERGENCY.displayName + " to level II (and keep it working).";
         if (needsLevel3(o) && !hasTraumaCenter(h)) return (o.dungeon != null ? "Code Zwart" : o.triage.displayName) + ": the Spoedarts won't send you without a trauma centre. Expand the "
@@ -805,6 +801,7 @@ public final class Calls {
         }
         CALLS.put(a.id, a);
         if (o.dungeon == null) CallPlaces.remember(server, h, zone);
+        else CallPlaces.rememberZwart(server, h, today());
         startHelpers(a);
         OFFERS.getOrDefault(h, new ArrayList<>()).remove(listed);
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1f, 0.8f);
@@ -952,7 +949,7 @@ public final class Calls {
                 if (a != null && entity.getUUID().equals(a.boss)) onBossDeath(level, a, entity, byPlayer);
                 return;
             }
-            if (!byPlayer) return;
+            if (!byPlayer || entity.entityTags().contains(BACKUP_TAG)) return;
             if (entity.entityTags().contains(CHASER_TAG)) { MobRewards.pay(killer, MobRewards.XP); chaserLoot(level, entity); return; }
             callMobLoot(level, entity, a == null ? Modifier.NONE : a.offer.modifier, killer,
                     a == null ? 0 : a.offer.extraPct(), a == null ? 0 : a.offer.triage.ordinal());
@@ -1229,7 +1226,7 @@ public final class Calls {
 
     private static final net.minecraft.resources.Identifier UNDERSTAFFED = HospiMC.id("understaffed");
     /** For every pair of hands missing on a Code Zwart: how much harder and faster everybody there is. */
-    public static final int UNDERSTAFFED_DAMAGE_PCT = 30, UNDERSTAFFED_SPEED_PCT = 5;
+    public static final int UNDERSTAFFED_DAMAGE_PCT = 5, UNDERSTAFFED_SPEED_PCT = 5;
 
     /** A Code Zwart with too few people: the patients and the mini-boss notice. */
     private static void understaffed(ServerLevel level, Active a, List<ServerPlayer> inZone) {
@@ -1319,11 +1316,17 @@ public final class Calls {
         return mob;
     }
 
+    /** Two Code Zwart buildings are full of monsters that already hit very hard (axes, brutes, wither skeletons), so those get a fifth less on top. */
+    private static double patientDamage(Active a) {
+        boolean brutes = a.offer.dungeon == Dungeon.INFECTIEZIEKTEN || a.offer.dungeon == Dungeon.VERZEKERINGSGENEESKUNDE;
+        return a.offer.triage.dmgMult * (brutes ? 0.8 : 1);
+    }
+
     /** The health, damage and armor of this call's colour, on top of what the monster has of its own. */
     private static void toughen(Mob mob, Active a) {
         double hp = a.offer.triage.hpMult * (a.offer.modifier == Modifier.HYPOCHONDRIAC_CONVENTION ? 0.6 : 1.0);
         scale(mob, Attributes.MAX_HEALTH, hp);
-        scale(mob, Attributes.ATTACK_DAMAGE, a.offer.triage.dmgMult);
+        scale(mob, Attributes.ATTACK_DAMAGE, patientDamage(a));
         add(mob, Attributes.ARMOR, a.offer.triage.armorBonus);
         add(mob, Attributes.ARMOR_TOUGHNESS, a.offer.triage.armorBonus / 3.0);
         if (a.offer.triage.ordinal() >= 2) add(mob, Attributes.KNOCKBACK_RESISTANCE, 0.3);
@@ -1339,6 +1342,74 @@ public final class Calls {
             return;
         }
     }
+
+    /** Somebody who comes to help the mini-boss of a Code Zwart. */
+    private static Mob friend(ServerLevel level, Active a, EntityType<? extends Mob> type, String name, BlockPos at, double health, Item held, Mob boss) {
+        Mob m = Spawning.spawn(level, type, at, name, health * a.offer.triage.hpMult, TAG);
+        if (m == null) return null;
+        if (m instanceof Zombie z) z.setBaby(false);
+        if (held != null) m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(held));
+        scale(m, Attributes.ATTACK_DAMAGE, patientDamage(a));
+        m.addTag(a.tag());
+        m.setPersistenceRequired();
+        if (boss.getTarget() != null) m.setTarget(boss.getTarget());
+        return m;
+    }
+
+    private static final int BACKUP_FIRST = 20 * 5, BACKUP_EVERY = 20 * 15, BACKUP_HEALTH = 10;
+    /** How many of them can be around at once, for every colleague there. */
+    private static final int BACKUP_MAX = 2;
+
+    /** The Barrier lets in a car now and then: for every colleague there, somebody gets out next to it. */
+    private static void backup(ServerLevel level, Active a, Mob boss, List<ServerPlayer> online) {
+        if (a.offer.dungeon != Dungeon.GERIATRIE) return;
+        long now = level.getGameTime();
+        boolean first = a.nextBackup == 0;
+        if (first) a.nextBackup = now + BACKUP_FIRST;
+        if (now < a.nextBackup) return;
+        a.nextBackup = now + BACKUP_EVERY;
+        int there = (int) online.stream().filter(p -> inZone(p, a) && p.distanceToSqr(boss) < 48 * 48).count();
+        int n = Math.min(there, there * BACKUP_MAX - mobsOf(level, a, m -> m.entityTags().contains(BACKUP_TAG)).size());
+        boolean came = false;
+        for (int i = 0; i < n; i++) {
+            BlockPos at = a.site == null ? spotNear(level, boss.blockPosition(), 2, 5) : a.site.inside(boss.blockPosition(), 2, 5);
+            if (at == null) continue;
+            Mob m = switch (level.getRandom().nextInt(3)) {
+                case 0 -> friend(level, a, EntityTypes.ZOMBIE, "Traffic Warden", at, BACKUP_HEALTH, Items.PAPER, boss);
+                case 1 -> friend(level, a, EntityTypes.HUSK, "Wheel Clamper", at, BACKUP_HEALTH, Items.IRON_CHAIN, boss);
+                default -> friend(level, a, EntityTypes.ZOMBIE_VILLAGER, "Double-Parked Visitor", at, BACKUP_HEALTH, null, boss);
+            };
+            if (m == null) continue;
+            m.addTag(BACKUP_TAG);
+            if (!(m instanceof net.minecraft.world.entity.monster.zombie.ZombieVillager)) {   // the staff wear a vest you can see from level -5
+                ItemStack vest = new ItemStack(Items.LEATHER_CHESTPLATE);
+                vest.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xFFE600));
+                m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, vest);
+            }
+            level.sendParticles(ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 12, 0.3, 0.5, 0.3, 0.02);
+            came = true;
+        }
+        if (!came) return;
+        level.playSound(null, boss.blockPosition(), SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), SoundSource.HOSTILE, 3f, 1.6f);
+        if (a.backupSaid) return;
+        a.backupSaid = true;
+        a.say("☠ The Barrier: \"NEXT. CAR. PLEASE.\" It keeps letting people in. They leave when it's down.", ChatFormatting.DARK_PURPLE);
+    }
+
+    /**
+     * Hostile mobs don't hurt a mini-boss and it doesn't hurt them, and on a Code Zwart the patients leave each other alone too.
+     * Otherwise a stray arrow is enough to make a mini-boss turn round and fight its own patients.
+     */
+    public static boolean sameSide(LivingEntity victim, net.minecraft.world.damagesource.DamageSource source) {
+        if (!(victim instanceof net.minecraft.world.entity.monster.Enemy) || !(source.getEntity() instanceof Mob by) || !(by instanceof net.minecraft.world.entity.monster.Enemy) || by == victim) return false;
+        if (isBoss(victim) || isBoss(by)) return true;
+        if (!victim.entityTags().contains(TAG) || !by.entityTags().contains(TAG)) return false;
+        UUID id = callIdOf(by);
+        Active a = id == null ? null : CALLS.get(id);
+        return a != null && a.offer.dungeon != null && victim.entityTags().contains(a.tag());
+    }
+
+    private static boolean isBoss(Entity e) { return e.entityTags().contains(BOSS_TAG) || e.entityTags().contains(Place.BOSS_TAG); }
 
     // ── our own buildings: steps instead of just waves ──
 
@@ -1464,6 +1535,7 @@ public final class Calls {
         if (boss instanceof Zombie z) z.setBaby(false);
         boss.addTag(BOSS_TAG);
         boss.addTag(a.tag());
+        if (a.offer.triage.ordinal() >= Triage.ROOD.ordinal()) boss.addTag(VENOM_TAG);
         boss.setPersistenceRequired();
         boss.setCanPickUpLoot(false);
         set(boss, Attributes.ATTACK_DAMAGE, spec.damage * (seasoned ? SEASONED_DAMAGE : 1));
@@ -1510,6 +1582,7 @@ public final class Calls {
         if (!(boss.getTarget() instanceof ServerPlayer) && !Helpers.holds(boss)) {
             online.stream().filter(p -> !p.isSpectator() && !p.isCreative() && p.distanceToSqr(boss) < 32 * 32).findFirst().ifPresent(boss::setTarget);
         }
+        backup(level, a, boss, online);
         Boss spec = a.bossSpec();
         if (a.site != null && !a.bossEnraged && boss.getHealth() < boss.getMaxHealth() / 2) {
             a.bossEnraged = true;
@@ -1575,9 +1648,9 @@ public final class Calls {
         }
     }
 
-    /** Ambulance chasers and Pharma Reps don't follow anyone home: they leave when the mini-boss is down. */
+    /** Ambulance chasers, Pharma Reps and whoever the mini-boss called in don't follow anyone home: they leave when the mini-boss is down. */
     private static boolean leavesWithBoss(Mob m) {
-        return m.entityTags().contains(CHASER_TAG) || m.getType() == EntityTypes.PILLAGER;
+        return m.entityTags().contains(CHASER_TAG) || m.entityTags().contains(BACKUP_TAG) || m.getType() == EntityTypes.PILLAGER;
     }
 
     /** The loaded mobs of this call, wherever they wandered off to. */

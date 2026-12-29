@@ -19,7 +19,7 @@ import java.util.UUID;
 /**
  * Where a hospital's calls take place. Dispatch remembers the last few addresses, so the next calls go somewhere else:
  * the board offers directions you haven't been to lately, and a new address stays away from the old ones.
- * Code Zwart calls have nothing to do with this: they are at a building.
+ * Code Zwart calls are at a building instead: of those it only remembers the day, because a hospital gets one a day.
  */
 final class CallPlaces {
     /** How many addresses are remembered. */
@@ -35,7 +35,23 @@ final class CallPlaces {
     private static final AttachmentType<Map<UUID, List<BlockPos>>> LAST = AttachmentRegistry.create(HospiMC.id("call_places"),
             b -> b.persistent(Codec.unboundedMap(UUIDUtil.STRING_CODEC, BlockPos.CODEC.listOf())).initializer(Map::of));
 
+    /** Hospital id → the Minecraft day it last took a Code Zwart. */
+    private static final AttachmentType<Map<UUID, Long>> ZWART = AttachmentRegistry.create(HospiMC.id("last_code_zwart"),
+            b -> b.persistent(Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG)).initializer(Map::of));
+
     private CallPlaces() {}
+
+    /** Whether this hospital already took its Code Zwart on this day. */
+    static boolean hadZwart(MinecraftServer server, UUID hospital, long day) {
+        Long last = server.overworld().getAttachedOrElse(ZWART, Map.of()).get(hospital);
+        return last != null && last == day;
+    }
+
+    static void rememberZwart(MinecraftServer server, UUID hospital, long day) {
+        Map<UUID, Long> m = new HashMap<>(server.overworld().getAttachedOrElse(ZWART, Map.of()));
+        m.put(hospital, day);
+        server.overworld().setAttached(ZWART, Map.copyOf(m));
+    }
 
     /** Makes sure the attachment type is registered. */
     static void init() {}
@@ -57,6 +73,8 @@ final class CallPlaces {
     static void forget(MinecraftServer server, UUID hospital) {
         Map<UUID, List<BlockPos>> m = new HashMap<>(all(server));
         if (m.remove(hospital) != null) server.overworld().setAttached(LAST, Map.copyOf(m));
+        Map<UUID, Long> z = new HashMap<>(server.overworld().getAttachedOrElse(ZWART, Map.of()));
+        if (z.remove(hospital) != null) server.overworld().setAttached(ZWART, Map.copyOf(z));
     }
 
     /** All eight directions in random order, those of the latest calls at the end. Give every call on the board its own. */

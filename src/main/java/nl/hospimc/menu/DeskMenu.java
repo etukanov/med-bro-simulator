@@ -71,7 +71,7 @@ public class DeskMenu extends ButtonMenu {
             if (why == null) why = Hospital.upgradeBlocker(viewer(), owner, storage);
             up.add(line("Next: " + next.prefix + " " + Hospital.baseName(owner), ChatFormatting.GRAY));
             up.add(line("+" + (next.extraRadius - tier.extraRadius) + " blocks base radius"
-                    + (next == Hospital.Tier.UZ ? ", +10% study XP and a second Code Zwart call a day" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP and the Helipad"
+                    + (next == Hospital.Tier.UZ ? ", +10% study XP" : next == Hospital.Tier.ZIEKENHUISNETWERK ? ", +5% study XP and the Helipad"
                     : ", unlocks new upgrades and room levels"), ChatFormatting.GRAY));
             if (next.calls > tier.calls) up.add(line(next.calls + " calls at the same time, each with its own team", ChatFormatting.GRAY));
             if (next.minRankTier > 0) up.add(line("Needs a member of rank tier " + next.minRankTier, Hospital.topMemberTier(owner, null) >= next.minRankTier ? ChatFormatting.GREEN : ChatFormatting.RED));

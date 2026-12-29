@@ -12,6 +12,7 @@ import nl.hospimc.gear.Gear;
 import nl.hospimc.item.TrinketItem;
 import nl.hospimc.item.ClassKit;
 import nl.hospimc.world.BossMoves;
+import nl.hospimc.world.Calls;
 import nl.hospimc.world.Exams;
 import nl.hospimc.world.ThemedMobs;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,12 +21,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The Lecture Hall's damage course, trinkets and sub-specialties that change damage, a boss's weak moment, the double damage of ★★ monsters (all before armor), or the length of bad effects. Also keeps everyone but the student away from an examiner. */
+/** The Lecture Hall's damage course, trinkets and sub-specialties that change damage, a boss's weak moment, the double damage of ★★ monsters (all before armor), or the length of bad effects. Also keeps everyone but the student away from an examiner, and mini-bosses and their patients off each other. */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
     private void hospimc$onlyTheStudentHurts(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (Exams.blocksDamage((LivingEntity) (Object) this, source)) cir.setReturnValue(false);
+        if (Exams.blocksDamage((LivingEntity) (Object) this, source) || Calls.sameSide((LivingEntity) (Object) this, source)) cir.setReturnValue(false);
     }
 
     @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)

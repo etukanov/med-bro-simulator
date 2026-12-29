@@ -668,7 +668,7 @@ The Medical Director and the CEO of the Private Clinic are evokers, but they don
 
 **Several calls at once.** The bigger the hospital, the more calls it can run at the same time, each with its own team:
 
-| Tier | Calls at the same time | New calls a day (Code Zwart on top) |
+| Tier | Calls at the same time | New calls a day (one Code Zwart on top) |
 |---|---|---|
 | Praktijk, Kliniek | 1 | 3 |
 | Regionaal Ziekenhuis | 2 | 4 |
@@ -793,6 +793,14 @@ After the holidays it all stops by itself; the config option `kerstwacht` can fo
 It always warns first with a pose, a line of text and particles where it will land, and the boss stands still meanwhile
 (except during the pop quiz). Damage is a multiple of the boss's normal hit; armor and a vanilla shield help, hired helpers take half.
 
+**On a Rood call and a Code Zwart a hit also poisons you**, and that goes straight through your armor: **Poison II** for 6 seconds from Professor Boulpaep,
+Professor Boron, the Head of the Burns Unit, De Kerstman, the Ship's Cook and De Giscorrectie, **Wither II** for 5 seconds from all the others. The Internist set and Kind & Gezin stop
+the Poison, Nefrologie the Wither, and the Antigif ampoule makes both shorter. The ordinary hits of these bosses don't do this. Below half health the five Code Zwart bosses
+wait only half as long between two attacks.
+
+**Mini-bosses and hostile mobs are on the same side.** They can't hurt each other, so a stray arrow no longer makes a boss turn round and fight its own patients.
+In a Code Zwart building the patients don't hurt each other either.
+
 | Boss | Attack | How to dodge | Damage without armor |
 |---|---|---|---|
 | The Hypochondriac | Sneezes in a cone; you catch a random symptom for 5 s | Leave the yellow cone | 4.5 |
@@ -811,11 +819,11 @@ It always warns first with a pose, a line of text and particles where it will la
 | The Head of the Burns Unit | Four turning jets of fire | Walk along with them, or stay 7 blocks away | 14, and you burn |
 | The Head Nurse of the Closed Ward | "SHHHHHH": a wave through the whole ward; Slowness II | Crouch until it has passed | 8.5 |
 | De Kerstman | Throws three presents, each at somebody; Slowness I | Leave the circles | 1.2 × a normal hit |
-| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 21 each |
-| The Ship's Cook | "Second helping!": two waves of soup across the whole deck; Nausea and Hunger III | Get up on something, or jump over them | 21 each |
-| The Clerk of Loket 4 | REFUSED: five giant stamps, each lands where you just stood; Slowness II | Don't stand still | 23 each |
-| The Barrier | Swings its arm all the way round, twice, the second time faster; Slowness II | Jump over it | 23 each |
-| De Giscorrectie | A multiple choice question: the floor around it is split in A, B, C and D, and the red pen comes down on the wrong ones; Weakness | Stand on the right answer (6 s). Off the sheet counts as blank, and hurts a little too | 26, blank 11 |
+| Number 743 | "I was here FIRST!": three rows of waiting patients shuffle across the room; Slowness II | Stand in the gap in each row, between the green lines | 31 each |
+| The Ship's Cook | "Second helping!": two waves of soup across the whole deck; Nausea and Hunger III | Get up on something, or jump over them | 26 each |
+| The Clerk of Loket 4 | REFUSED: five giant stamps, each lands where you just stood; Slowness II | Don't stand still | 24 each |
+| The Barrier | Swings its arm all the way round, twice, the second time faster; Slowness II | Jump over it | 34 each |
+| De Giscorrectie | A multiple choice question: the floor around it is split in A, B, C and D, and the red pen comes down on the wrong ones; Weakness | Stand on the right answer (6 s). Off the sheet counts as blank, and hurts a little too | 34, blank 14 |
 
 Examiners and the PhD jury do the same, but only ever hit their own candidate. They wait while you have Slowness, and the
 jury attacks one at a time.
@@ -844,8 +852,8 @@ calls (no modifiers). At **Emergency level II** a **Spoedarts** takes post at th
 with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your rank still decides what you may take).
 
 **Code Zwart.** The endgame: once the Emergency Department is at level III and a
-huisarts or specialist is online, the board adds a fourth call each day (a **UZ** gets two, to different buildings) that sends you into one of
-the mod's own buildings, the nearest of its kind. Code Zwart patients have ×6 health, ×3.2 damage, +16 armor (+5 toughness) and 30%
+huisarts or specialist is online, the board adds an extra call that sends you into one of
+the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×4 damage (×3.2 on the ferry and in the Mutualiteit, where they carry axes), +16 armor (+5 toughness) and 30%
 knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
@@ -861,7 +869,7 @@ You need your own portal to get to the Nether; the free ride home works from the
 
 **Made for a team.** A Code Zwart counts on a **team of 3**, or one doctor with helpers. With fewer colleagues you still get the patients and the
 mini-boss for three (38 patients); from the fourth colleague on it grows as usual. And it notices when it's **understaffed**: for every
-pair of hands short of three, everybody there hits 30% harder and walks 5% faster. Helpers count as hands for as long as they're standing,
+pair of hands short of three, everybody there hits 5% harder and walks 5% faster. Helpers count as hands for as long as they're standing,
 a Stagiair doesn't. Going alone isn't forbidden: the Spoedbord warns you and asks for a second click. Without courses on your weapon
 and armor (see [Bijscholing](#upgrades-and-room-blocks)) you'll most likely come home on a stretcher.
 
@@ -939,7 +947,8 @@ There is loot in the barrels and one supply crate per building. The buildings ar
 2. **Find the three lost visitors**: their car honks and its license plate flashes. Each one is further down than the last.
 3. **Pay** at the machine on level -5. Coins only, and the patients have the coins.
 4. The lights go out. **Get back up** to level -1.
-5. **The Barrier** doesn't accept your ticket. At half health every driver on level -1 gets out.
+5. **The Barrier** doesn't accept your ticket. Every 15 seconds it lets in a Traffic Warden, a Wheel Clamper or a Double-Parked Visitor for every colleague there
+   (two each at once at most). They're worth nothing and leave when it's down. At half health every driver on level -1 gets out as well.
 
 **UHasselt (Studentengeneeskunde).** A small version of the campus in Diepenbeek: the glass hall and the white Gebouw D in the west, the brick Gebouw E in the east, and
 "de straat" in between. The whole campus is sick, and it has nothing to do with the exams.
@@ -1208,7 +1217,7 @@ shulker-box style, so you can move it. Archives don't go inside archives, shulke
 | Kliniek | €1.000, 12 ECTS, 4 Patient Files | — | 37×37 | Cafeteria, Lab, Emergency Department, Facturation department, PAAZ, Lecture Hall; level II of Praktijk rooms |
 | Regionaal Ziekenhuis | €4.000, 24 ECTS, 8 Textbooks, 8 Patient Files | — | 49×49 | ICU, Operating Room, Radiology Dept., Pathology; 2 calls at the same time, 4 new ones a day |
 | Ziekenhuisnetwerk | €12.000, 32 ECTS, 12 Textbooks, 16 Patient Files, 4 Circuit Boards | rank tier 7 (Diensthoofd / Kringvoorzitter) | 57×57 | Helipad, +5% study XP; 3 calls at the same time, 5 new ones a day |
-| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, a second Code Zwart call every day, 4 calls at the same time, 6 new ones a day; the top tier |
+| UZ | €30.000, 1 RIZIV Number, 24 Patient Files, 48 ECTS, 16 Textbooks | rank tier 8 (Professor) | 65×65 | +10% study XP for all members, 4 calls at the same time, 6 new ones a day; the top tier |
 
 "Needs a member of" means the one who clicks, an online member or the owner. Only the tier counts, never a class.
 

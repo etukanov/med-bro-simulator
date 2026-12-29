@@ -158,7 +158,7 @@ public final class PvpRules {
             // Hostile mobs killed by a player can drop blood samples, bandages and (rarer) healing medication; zombies also drop klevertjes.
             // On a call, what your hired helper kills drops them too.
             ServerPlayer finder = nl.hospimc.helper.Helpers.killer(source, entity);
-            if (entity instanceof Enemy && finder != null) {
+            if (entity instanceof Enemy && finder != null && !entity.entityTags().contains(Calls.BACKUP_TAG)) {
                 var r = level.getRandom();
                 if (r.nextFloat() < 0.35f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BLOOD_SAMPLE));
                 if (r.nextFloat() < 0.12f) Block.popResource(level, entity.blockPosition(), new ItemStack(ModItems.BANDAGE));
