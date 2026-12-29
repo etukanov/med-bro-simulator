@@ -7,6 +7,12 @@ What changed in every version of the Med-bro Simulator, newest first. Download t
      So for a new version: add it on top here, run tools/download_page.py with the final jar, merge, then publish the wiki.
      Use "## <version> (<date>)", then one line per bullet. -->
 
+## 2.1.3 (29 December 2026)
+
+- **Red ★★ Therapy-Resistant monsters:** very rare (1 in 400), at night or underground. They have 5x the health, deal double damage and drop better loot.
+- **More calls a day for bigger hospitals:** 4 for a Regionaal Ziekenhuis, 5 for a Ziekenhuisnetwerk and 6 for a UZ. It was 3 for everyone.
+- **Fixed:** patients sit in their chair instead of floating above it.
+
 ## 2.1.2 (29 December 2026)
 
 - **A second Legendary for every class:** Da Vinci Arm (Chirurg), Crash Cart (Anesthesist), Fecal Transplant (Internist), Gamma Knife (Radioloog) and Praktijk-PC (Huisarts). Craft them, or get them from Code Zwart bosses.
