@@ -111,10 +111,10 @@ final class GuidePages {
             {"Places to explore", "**Rusthuis Avondrood** (taiga, birch forest, meadow): turn the **drum** and it's bingo night. Lit squares blow up; five in a row wakes everybody."},
             {"Places to explore (cont.)", "**Wachtzaal** (outer End): something **wrong**? Turn around. All fine? Walk on."},
             {"Supply crates", "Glowing boxes, at most one per structure.\n\n**Hard**, monument: always, Rare or **Legendary**\n**Temple, outpost, fortress**, camp, plague house: 60%\n**Others**: 25%, Common"},
-            {"Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** monster: 15%\nMedium chest: 8%\n**Crates**: 8 to 40%\n\nOr **Facturation**: €240 + 4 Patient Files."},
-            {"RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nLegendary crate: 20%\nHard chest: 12%\nRare crate: 7%\n**★** monster: 5%\n\nNo Emergency III yet? Then it's hard structures and **★** monsters. Good luck."},
+            {"Training Position", "Code Zwart boss: always\nOranje, Rood boss: 35%\nHard chest: 30%\n**★** 15%, **★★** 40%\nMedium chest: 8%\n**Crates**: 8 to 40%\n\nOr **Facturation**: €240 + 4 Patient Files."},
+            {"RIZIV Number", "Code Zwart boss: 40%\nRood boss: 20%\nLegendary crate: 20%\nHard chest: 12%\nRare crate: 7%\n**★** 5%, **★★** 20%\n\nNo Emergency III yet? Then it's hard structures and **★** monsters. Good luck."},
             {"Boron & Boulpaep", "Bosses who **throw** it:\nOranje 5%\nRood, Code Zwart 10%\n\nLegendary crate: 2%\nHard chest: 1%\nAny monster: 1 in 2000\n\nNever sold, never crafted."},
-            {"Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."},
+            {"Patient Files", "Cure a sick villager: 2\n**★** monster: 1 or 2, **★★** 3 to 5\nCall boss: 1 to 5\nAnother doctor: at least 1. We don't judge.\n\n**Facturation**: €60 each."},
             {"Gear", "**Legendary** weapon: Code Zwart boss 15%, or craft it.\n**Trinkets**: every call boss, 50% on Groen, always from Rood.\n**White Coat**: any chest, sometimes."},
             {"Backpacks", "**Eastpak**: Pharmacy, €40\n**Orgaankoelbox**: craft it, or bosses from Geel up, 15%\n**MUG-rugzak**: Rood boss 10%, Code Zwart boss 30%"},
             {"Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Director**: diamonds\n**Ship's Cook**: golden apples\n**Barrier**: diamonds\n**Loket 4**: netherite"},
@@ -167,7 +167,7 @@ final class GuidePages {
             {"The MUG", "**€25** for the team, Code Zwart **€100**. Leaves after 10 seconds with everyone nearby. Sneak to stay behind.\nNot to the Nether.\n\nRide home: free.\n**Helipad III**: one free flight a day."},
             {"At night", "**Night shift**: patients walk to your base. Kill them for XP.\n\n**Wachtdienst**: after the first week, one player is sometimes on call. No sleep, monsters come. Survive for a big reward."},
             {"Surprise events", "Now and then, by day, something odd happens at your hospital: inspectors, a strike, a lost minister...\n\nRead the chat, or ignore it. Nothing breaks and it passes by itself."},
-            {"Also strange", "**★** monsters: rare, big, worth it.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."},
+            {"Also strange", "**★** monsters: rare, big, worth it.\n**★★** in red: run first, loot later.\nNo **potions**: the Pharmacy sells **medication**.\n**PvP** is on, but not between colleagues, unless the owner likes drama."},
             {"Keys", "**Y** class tree, settings\n**U** hospital\n**M** map\n**N** minimap\n**B** backpack\n**L** advancements"},
             {"Commands", "**/medbro** your status\n**/medbro guide** this book\n**/medbro instrument** recipes\n**/medbro border** base edge\n**/medbro top** ranking\n**/call** your call\n**/medbro hospital** invite, accept, leave..."}
     };
