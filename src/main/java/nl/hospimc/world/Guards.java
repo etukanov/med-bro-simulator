@@ -63,7 +63,7 @@ public final class Guards {
 
     private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, HospiMC.id("guard"));
     public static final EntityType<GuardEntity> GUARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
-            EntityType.Builder.of(GuardEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
+            EntityType.Builder.of(GuardEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).ridingOffset(StaffLook.SIT).clientTrackingRange(10).noSave().noSummon().noLootTable().build(KEY));
 
     private static final class Outsider {
         /** Server ticks. warned: 0 = no guard has seen them yet. */

@@ -20,6 +20,9 @@ import java.util.Locale;
  * the client, which draws them with its own model and textures/entity/staff/&lt;look&gt;.png (painted by tools/staff_looks.py).
  */
 public final class StaffLook {
+    /** How far somebody with this model sinks into a seat (players: -0.6). Without it their feet stand on the seat and they float above the chair. */
+    public static final float SIT = -0.65f;
+
     /** Not saved: it follows from the NPC's tags, and is set again each time the NPC loads. */
     public static final AttachmentType<String> LOOK = AttachmentRegistry.create(HospiMC.id("staff_look"),
             b -> b.syncWith(ByteBufCodecs.STRING_UTF8, AttachmentSyncPredicate.all()));

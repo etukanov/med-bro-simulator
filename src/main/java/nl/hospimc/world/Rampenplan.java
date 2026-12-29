@@ -496,7 +496,7 @@ public final class Rampenplan {
         m.getNavigation().setCanOpenDoors(true);   // their way leads through the doors, see door()
         m.setPathfindingMalus(PathType.DOOR_IRON_CLOSED, 0);
         m.setPathfindingMalus(PathType.DOOR_WOOD_CLOSED, 0);
-        level.addFreshEntity(m);   // gets its hospital name here (ThemedMobs)
+        ThemedMobs.addEventPatient(level, m);   // gets its hospital name here
         m.addTag(TAG);
         m.addTag(OF_TAG + s.hospital);
         if (Rooms.working(s.hospital, Rooms.Room.RADIOLOGY) >= 2) glow(m, 20 * TIME_LIMIT);

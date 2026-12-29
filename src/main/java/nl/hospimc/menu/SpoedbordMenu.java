@@ -33,14 +33,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Spoedbord menu: how calls work, today's calls and your running call (click to abandon); below them, the helpers you can hire, the rides to a call and your colleagues' calls (click to join). */
+/** Spoedbord menu: how calls work, your running call (click to abandon); below that a row with today's calls, the helpers you can hire, the rides to a call and your colleagues' calls (click to join). */
 public class SpoedbordMenu extends ButtonMenu {
-    private static final int[] OFFER_COLS = {2, 3, 4, 6, 7};
-    private static final int RAMPENPLAN = 5;
-    private static final int HELPER_INFO = 9;
-    private static final int[] HELPER_COLS = {11, 13, 15, 17};
-    private static final int RIDE = 18, MUG = 20, HELICOPTER = 24;
-    private static final int[] JOIN_COLS = {21, 22, 23, 26};
+    private static final int[] OFFER_COLS = {9, 10, 11, 12, 13, 14, 15, 16, 17};
+    private static final int RAMPENPLAN = 4;
+    private static final int HELPER_INFO = 18;
+    private static final int[] HELPER_COLS = {20, 22, 24, 26};
+    private static final int RIDE = 27, MUG = 29, HELICOPTER = 33;
+    private static final int[] JOIN_COLS = {30, 31, 32, 35};
     private final ServerPlayer viewer;
     /** The Code Zwart they clicked on without a team. */
     private Calls.Offer confirmAlone;
@@ -54,14 +54,14 @@ public class SpoedbordMenu extends ButtonMenu {
     private String refusal;
 
     public SpoedbordMenu(int id, Inventory inv, ServerPlayer viewer, BlockPos pos) {
-        super(MenuType.GENERIC_9x3, id, inv, new SimpleContainer(0), 3, 0, 3, pos, ModBlocks.SPOEDBORD);
+        super(MenuType.GENERIC_9x4, id, inv, new SimpleContainer(0), 4, 0, 4, pos, ModBlocks.SPOEDBORD);
         this.viewer = viewer;
         refreshIcons();
     }
 
     @Override
     protected void refreshIcons() {
-        for (int i = 0; i < 27; i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
+        for (int i = 0; i < icons.getContainerSize(); i++) icons.setItem(i, icon(Items.STAINED_GLASS_PANE.gray(), Component.literal(" "), List.of(), false));
         List<Component> how = new ArrayList<>();
         how.add(line("1. Take a call. 2. Walk or ride to the smoke.", ChatFormatting.GRAY));
         how.add(line("3. Treat the patients, beat the mini-boss.", ChatFormatting.GRAY));
@@ -76,6 +76,7 @@ public class SpoedbordMenu extends ButtonMenu {
             int most = Hospital.tier(own).calls;
             how.add(Component.empty());
             how.add(line("Your " + Hospital.tier(own).prefix + " can run " + most + (most == 1 ? " call at a time." : " calls at the same time."), ChatFormatting.AQUA));
+            how.add(line("It gets " + Hospital.tier(own).dailyCalls + " new calls a day, plus Code Zwart.", ChatFormatting.AQUA));
         }
         icons.setItem(0, icon(Items.BELL, Component.literal("🚑 Spoedbord").withStyle(ChatFormatting.RED), how, false));
 
