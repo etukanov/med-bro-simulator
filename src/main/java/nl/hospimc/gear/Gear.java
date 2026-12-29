@@ -25,11 +25,16 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +44,9 @@ import nl.hospimc.HospiMC;
 import nl.hospimc.item.BackpackItem;
 import nl.hospimc.item.GearTier;
 import nl.hospimc.item.TrinketItem;
+import nl.hospimc.registry.ModEffects;
 import nl.hospimc.registry.ModItems;
+import nl.hospimc.world.Calls;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -63,9 +70,30 @@ public final class Gear {
     public static final int CHEAT_DEATH_COOLDOWN = 20 * 60 * 5;
     public static final float CALL_LOOT_BONUS = 0.25f;
 
-    private static final Map<UUID, Long> LAST_REVIVE = new HashMap<>();
+    /** Antigif ampoule: what Poison and Wither damage is multiplied by. */
+    public static final float VENOM_DAMAGE = 0.5f;
+    /** Oordopjes: what explosion damage is multiplied by. */
+    private static final float EXPLOSION_DAMAGE = 0.75f;
+    /** Vergeten Wattenstaafje: what damage to a call's mini-boss is multiplied by. */
+    private static final float BOSS_DAMAGE = 1.10f;
+    /** Tweede Paar Handschoenen: ticks until they block the next bad effect. */
+    public static final int GLOVES_COOLDOWN = 20 * 60;
+    /** Trouwring uit de Buik: every kill heals this much and adds this much damage, for STREAK_TICKS after the last kill. */
+    public static final float STREAK_HEAL = 1f, STREAK_DAMAGE = 0.03f;
+    public static final int STREAK_MAX = 5, STREAK_TICKS = 20 * 15;
 
-    public static void clear() { LAST_REVIVE.clear(); }
+    /** Kills that count for the Trouwring, and the server tick when they stop counting. */
+    private record Streak(int kills, long until) {}
+
+    private static final Map<UUID, Long> LAST_REVIVE = new HashMap<>();
+    private static final Map<UUID, Long> GLOVES_READY = new HashMap<>();
+    private static final Map<UUID, Streak> STREAKS = new HashMap<>();
+
+    public static void clear() {
+        LAST_REVIVE.clear();
+        GLOVES_READY.clear();
+        STREAKS.clear();
+    }
 
     private Gear() {}
 
@@ -138,6 +166,11 @@ public final class Gear {
             return false;
         });
 
+        ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
+            if (victim instanceof ServerPlayer dead) STREAKS.remove(dead.getUUID());
+            if (source.getEntity() instanceof ServerPlayer p && p != victim && (victim instanceof Enemy || victim instanceof Player)) onKill(p);
+        });
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTickCount() % 20 != 3) return;
             for (ServerPlayer p : server.getPlayerList().getPlayers()) tick(p);
@@ -168,6 +201,57 @@ public final class Gear {
     /** Extra loot chance on calls (Gelukspieper): 0.25 = +25%. */
     public static float callLootBonus(ServerPlayer killer) {
         return killer != null && has(killer, TrinketItem.Perk.CALL_LOOT) ? CALL_LOOT_BONUS : 0f;
+    }
+
+    /** The trinkets that change how hard a hit lands, before armor (LivingEntityMixin). */
+    public static float scaleDamage(LivingEntity victim, DamageSource source, float amount) {
+        if (amount <= 0 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
+        if (victim instanceof ServerPlayer p) {
+            if (source.is(DamageTypeTags.IS_EXPLOSION) && has(p, TrinketItem.Perk.EARPLUGS)) amount *= EXPLOSION_DAMAGE;
+            if (source.is(DamageTypes.WITHER) && has(p, TrinketItem.Perk.ANTIVENOM)) amount *= VENOM_DAMAGE;   // poison: PoisonMobEffectMixin
+        }
+        if (source.getEntity() instanceof ServerPlayer atk && atk != victim) {
+            if (victim.entityTags().contains(Calls.BOSS_TAG) && has(atk, TrinketItem.Perk.BOSS_DAMAGE)) amount *= BOSS_DAMAGE;
+            amount *= 1f + STREAK_DAMAGE * streak(atk);
+        }
+        return amount;
+    }
+
+    /** Antigif ampoule and Kersenpitkussen: their bad effects last half as long. */
+    public static MobEffectInstance filterEffect(ServerPlayer p, MobEffectInstance e) {
+        if (e.isInfiniteDuration() || e.getDuration() < 2) return e;
+        boolean shorter = (e.is(MobEffects.POISON) || e.is(MobEffects.WITHER)) && has(p, TrinketItem.Perk.ANTIVENOM)
+                || e.is(MobEffects.SLOWNESS) && has(p, TrinketItem.Perk.WARM);
+        return shorter ? new MobEffectInstance(e.getEffect(), e.getDuration() / 2, e.getAmplifier(), e.isAmbient(), e.isVisible(), e.showIcon()) : e;
+    }
+
+    /**
+     * Tweede Paar Handschoenen: true if they stop this effect. Only an effect the player doesn't have yet, or they would be
+     * used up on one that is already there; burnout has its own rules.
+     */
+    public static boolean blocksEffect(ServerPlayer p, MobEffectInstance e) {
+        if (e.isInfiniteDuration() || e.is(ModEffects.BURNOUT) || e.getEffect().value().getCategory() != MobEffectCategory.HARMFUL
+                || p.hasEffect(e.getEffect()) || !has(p, TrinketItem.Perk.DOUBLE_GLOVED)) return false;
+        long now = p.level().getServer().getTickCount();
+        if (now < GLOVES_READY.getOrDefault(p.getUUID(), 0L)) return false;
+        GLOVES_READY.put(p.getUUID(), now + GLOVES_COOLDOWN);
+        p.sendOverlayMessage(Component.literal("🧤 ").append(e.getEffect().value().getDisplayName())
+                .append(" only got the outer pair. New gloves in 60 s.").withStyle(ChatFormatting.AQUA));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 0.8f, 1.6f);
+        return true;
+    }
+
+    /** Trouwring uit de Buik: a kill heals a little and adds to the streak. */
+    private static void onKill(ServerPlayer p) {
+        if (!p.isAlive() || !has(p, TrinketItem.Perk.KILL_STREAK)) return;
+        STREAKS.put(p.getUUID(), new Streak(Math.min(STREAK_MAX, streak(p) + 1), p.level().getServer().getTickCount() + STREAK_TICKS));
+        p.heal(STREAK_HEAL);
+    }
+
+    /** How many kills count for the Trouwring right now (0 without it). */
+    public static int streak(ServerPlayer p) {
+        Streak s = STREAKS.get(p.getUUID());
+        return s == null || p.level().getServer().getTickCount() >= s.until || !has(p, TrinketItem.Perk.KILL_STREAK) ? 0 : s.kills;
     }
 
     private static Identifier modifierId(TrinketItem t, int i) {

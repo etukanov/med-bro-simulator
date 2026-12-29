@@ -22,7 +22,7 @@ public class TrinketItem extends Item {
     public record Bonus(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, String text) {}
 
     /** Special effects that need code instead of a stat. */
-    public enum Perk { NONE, NIGHT_VISION, CALL_LOOT, CHEAT_DEATH }
+    public enum Perk { NONE, NIGHT_VISION, CALL_LOOT, CHEAT_DEATH, ANTIVENOM, WARM, EARPLUGS, PARKING_CARD, BOSS_DAMAGE, DOUBLE_GLOVED, KILL_STREAK }
 
     public final List<Bonus> bonuses;
     public final Perk perk;

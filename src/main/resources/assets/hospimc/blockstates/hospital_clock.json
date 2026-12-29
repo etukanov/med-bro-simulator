@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "hospimc:block/hospital_clock_face"
+  },
+  "facing=east": {
+   "model": "hospimc:block/hospital_clock_face",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "hospimc:block/hospital_clock_face",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "hospimc:block/hospital_clock_face",
+   "y": 270
+  }
+ }
+}

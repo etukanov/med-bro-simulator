@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "blot=1,facing=north": {
+   "model": "hospimc:block/inkblot_painting_1"
+  },
+  "blot=2,facing=north": {
+   "model": "hospimc:block/inkblot_painting_2"
+  },
+  "blot=3,facing=north": {
+   "model": "hospimc:block/inkblot_painting_3"
+  },
+  "blot=4,facing=north": {
+   "model": "hospimc:block/inkblot_painting_4"
+  },
+  "blot=1,facing=east": {
+   "model": "hospimc:block/inkblot_painting_1",
+   "y": 90
+  },
+  "blot=2,facing=east": {
+   "model": "hospimc:block/inkblot_painting_2",
+   "y": 90
+  },
+  "blot=3,facing=east": {
+   "model": "hospimc:block/inkblot_painting_3",
+   "y": 90
+  },
+  "blot=4,facing=east": {
+   "model": "hospimc:block/inkblot_painting_4",
+   "y": 90
+  },
+  "blot=1,facing=south": {
+   "model": "hospimc:block/inkblot_painting_1",
+   "y": 180
+  },
+  "blot=2,facing=south": {
+   "model": "hospimc:block/inkblot_painting_2",
+   "y": 180
+  },
+  "blot=3,facing=south": {
+   "model": "hospimc:block/inkblot_painting_3",
+   "y": 180
+  },
+  "blot=4,facing=south": {
+   "model": "hospimc:block/inkblot_painting_4",
+   "y": 180
+  },
+  "blot=1,facing=west": {
+   "model": "hospimc:block/inkblot_painting_1",
+   "y": 270
+  },
+  "blot=2,facing=west": {
+   "model": "hospimc:block/inkblot_painting_2",
+   "y": 270
+  },
+  "blot=3,facing=west": {
+   "model": "hospimc:block/inkblot_painting_3",
+   "y": 270
+  },
+  "blot=4,facing=west": {
+   "model": "hospimc:block/inkblot_painting_4",
+   "y": 270
+  }
+ }
+}

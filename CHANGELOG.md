@@ -7,6 +7,17 @@ What changed in every version of the Med-bro Simulator, newest first. Download t
      So for a new version: add it on top here, run tools/download_page.py with the final jar, merge, then publish the wiki.
      Use "## <version> (<date>)", then one line per bullet. -->
 
+## 2.1.4 (29 December 2026)
+
+- **Ten pieces of furniture:** Magazine Table, Privacy Curtain, Lightbox, Microscope, Medicine Fridge, Microwave, Skeleton on a Stand, Organ Scale, Inkblot Painting and Hospital Clock. All craftable, and no upgrade needs them.
+- **Morgue Drawer:** now stores 9 stacks.
+- **Seven new trinkets:** Kersenpitkussen, Oordopjes, Antigif ampoule, Parkeerkaart Personeel, Vergeten Wattenstaafje, Tweede Paar Handschoenen and the Legendary Trouwring uit de Buik. They drop on calls like the others.
+- **Tougher Oranje and Rood mini-bosses for tier 5 and up:** +50% health, +25% damage, and 60% more health per extra colleague instead of 25%. Teams below tier 5 get the same mini-bosses as before.
+- **The Medical Director and the CEO of the Private Clinic** no longer run away: they stay and fight.
+- **Facturation:** also buys Epic gear (€50, or €25 for the cheaper pieces) and backpacks (€1 to €50, only when empty).
+- **Surgeon set:** the full set now gives 40% less knockback.
+- **Fixed:** menu icons no longer show the item's own rarity, abilities and stats.
+
 ## 2.1.3 (29 December 2026)
 
 - **Red ★★ Therapy-Resistant monsters:** very rare (1 in 400), at night or underground. They have 5x the health, deal double damage and drop better loot.

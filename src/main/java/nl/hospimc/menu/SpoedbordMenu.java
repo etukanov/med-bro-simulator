@@ -14,9 +14,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import nl.hospimc.career.Career;
 import nl.hospimc.career.Wallet;
+import nl.hospimc.gear.Gear;
 import nl.hospimc.helper.HelperType;
 import nl.hospimc.helper.Helpers;
 import nl.hospimc.helper.Students;
+import nl.hospimc.item.TrinketItem;
 import nl.hospimc.registry.ModBlocks;
 import nl.hospimc.registry.ModItems;
 import nl.hospimc.world.Calls;
@@ -219,6 +221,7 @@ public class SpoedbordMenu extends ButtonMenu {
             lore.add(line("Lights on, siren on, seatbelts optional.", ChatFormatting.GRAY));
             lore.add(line("Price: " + Wallet.format(MugRide.PRICE) + ", Code Zwart " + Wallet.format(MugRide.PRICE_ZWART), ChatFormatting.GOLD));
             lore.add(line("Once for the whole team, from the wallet of whoever calls it", ChatFormatting.GOLD));
+            if (Gear.has(viewer, TrinketItem.Perk.PARKING_CARD)) lore.add(line("Half price: your Parkeerkaart Personeel", ChatFormatting.GREEN));
         } else {
             lore.add(line("The pilot was bored anyway.", ChatFormatting.GRAY));
             lore.add(line("Free, one flight per in-game day for your hospital", ChatFormatting.GOLD));

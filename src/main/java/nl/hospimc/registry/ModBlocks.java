@@ -118,7 +118,8 @@ public final class ModBlocks {
 
     // Only in the Jessa Ziekenhuis bouwwerf, see tools/jessa_bouwwerf.py and world/Bouwwerf
     public static final Block MORGUE_DRAWER = register("morgue_drawer", nl.hospimc.block.MorgueDrawerBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     public static final Block WAITING_PATIENT = register("waiting_patient", p -> new nl.hospimc.block.WaitingPatientBlock(p,
                     "\"Is it my turn yet?\"", "He came in with a cough.", "She only needed a doctor's note.", "\"They said five minutes.\"", "His parking ticket expired in 1961."),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.8f).sound(BlockSoundSets.BONE_BLOCK).noOcclusion());
@@ -201,6 +202,47 @@ public final class ModBlocks {
     /** Looks like the Waiting Room Bench, but can't be taken home. */
     public static final Block OLD_BENCH = register("old_bench", p -> new nl.hospimc.block.SeatBlock(p, box(0, 0, 1, 16, 8, 15), "Your number is 98,214. They're at 12."),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2f, 6f).noOcclusion().noLootTable());
+
+    // One piece of decoration for every room, see tools/room_decor.py and world/RoomDecor
+    public static final Block MAGAZINE_TABLE = register("magazine_table", p -> new nl.hospimc.block.PlaceBlock(p, box(0, 0, 0, 16, 9, 16), nl.hospimc.world.RoomDecor::magazines),
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(BlockSoundSets.WOOD).noOcclusion());
+    public static final Block PRIVACY_CURTAIN = register("privacy_curtain", nl.hospimc.block.PrivacyCurtainBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.8f).sound(BlockSoundSets.WOOL).noOcclusion().noCollision()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final Block LIGHTBOX = register("lightbox", nl.hospimc.block.LightboxBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(1f).sound(BlockSoundSets.METAL).noOcclusion().noCollision()
+                    .lightLevel(s -> s.getValue(nl.hospimc.block.LightboxBlock.FILM) == 0 ? 0 : 11));
+    public static final Block MICROSCOPE = register("microscope", p -> new nl.hospimc.block.PlaceBlock(p, Shapes.or(box(1, 0, 2, 15, 10, 15), box(4.5, 10, 3.5, 11.5, 16, 13)), nl.hospimc.world.RoomDecor::microscope),
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(1.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block MEDICINE_FRIDGE = register("medicine_fridge", nl.hospimc.block.MedicineFridgeBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(2f, 6f).sound(BlockSoundSets.METAL).lightLevel(s -> 5).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final Block MICROWAVE = register("microwave", nl.hospimc.block.MicrowaveBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2f, 6f).sound(BlockSoundSets.METAL).lightLevel(s -> s.getValue(nl.hospimc.block.MicrowaveBlock.LIT) ? 9 : 0).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.MicrowaveBlock.Entity> MICROWAVE_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("microwave"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.MicrowaveBlock.Entity::new, java.util.Set.of(MICROWAVE)));
+    public static final Block TEACHING_SKELETON = register("teaching_skeleton", nl.hospimc.block.TeachingSkeletonBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1f).sound(BlockSoundSets.BONE_BLOCK).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.TeachingSkeletonBlock.Entity> TEACHING_SKELETON_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("teaching_skeleton"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.TeachingSkeletonBlock.Entity::new, java.util.Set.of(TEACHING_SKELETON)));
+    public static final Block ORGAN_SCALE = register("organ_scale", nl.hospimc.block.OrganScaleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5f, 6f).sound(BlockSoundSets.METAL).noOcclusion());
+    public static final Block INKBLOT_PAINTING = register("inkblot_painting", nl.hospimc.block.InkblotBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5f).sound(BlockSoundSets.WOOD).noOcclusion().noCollision());
+    /** Shows the time of the game. Not the WALL_CLOCK of the Wachtzaal, which stands still. */
+    public static final Block HOSPITAL_CLOCK = register("hospital_clock", nl.hospimc.block.HospitalClockBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5f).sound(BlockSoundSets.METAL).noOcclusion().noCollision());
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.HospitalClockBlock.Entity> HOSPITAL_CLOCK_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("hospital_clock"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.HospitalClockBlock.Entity::new, java.util.Set.of(HOSPITAL_CLOCK)));
+    /** The few slots of the Medicine Fridge and the Morgue Drawer. */
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<nl.hospimc.block.StorageFurnitureBlock.Entity> STORAGE_FURNITURE_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, HospiMC.id("storage_furniture"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(nl.hospimc.block.StorageFurnitureBlock.Entity::new, java.util.Set.of(MEDICINE_FRIDGE, MORGUE_DRAWER)));
 
     /** One sign for all special rooms: click it to pick the room and the arrow. */
     public static final Block HOSPITAL_SIGN = register("hospital_sign", nl.hospimc.block.HospitalSignBlock::new,

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "NNN",
+    "WWW",
+    "WWW"
+  ],
+  "result": {
+    "id": "hospimc:privacy_curtain",
+    "count": 3
+  }
+}

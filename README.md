@@ -296,6 +296,28 @@ crafted **components** (they have no XP value):
 | Surgical Kit | 2 Sterile Steel + 2 Bandages + Leather | Scalpel, Bone Saw, Doctor's Bag, surgeon set, Operating Room, Amputation Saw |
 | Medical Circuit Board | 2 Redstone + Gold Ingot + Sterile Steel | DECT, Defibrillator, ICU, Radiology Dept., Helipad, Legendary weapons |
 
+**Trinkets** (two at a time, in the slots next to your character; two of the same don't fit). Call patients (2%) and mini-bosses drop them, better ones
+on harder calls. Legendary trinkets only come from Code Zwart mini-bosses: two rolls of 8% each, split evenly between the two rings.
+
+| Trinket | Rarity | What it does |
+|---|---|---|
+| Klikpen | Common | +10% attack speed |
+| Penlampje | Common | night vision |
+| Farmalobby-lanyard | Uncommon | +10% speed |
+| Badeendje van de Spoed | Uncommon | +1 heart |
+| Kersenpitkussen | Uncommon | no freezing, and Slowness wears off twice as fast |
+| Oordopjes | Uncommon | 25% less damage from explosions |
+| Koffiekaart (10 beurten) | Rare | +25% mining speed, +5% speed |
+| Pocket-Harrison | Rare | +2 armor, +1 armor toughness |
+| Antigif ampoule | Rare | Poison and Wither hurt half as much and wear off twice as fast |
+| Parkeerkaart Personeel | Rare | the MUG ride costs half (€12, Code Zwart €50) when you call it |
+| Gelukspieper | Epic | +1 luck, +25% loot chance from call patients |
+| Bob sleutelhanger | Epic | survive a killing blow with 3 hearts, once per 5 minutes |
+| Vergeten Wattenstaafje | Epic | +10% damage to call mini-bosses, Rampenplan boss included |
+| Tweede Paar Handschoenen | Epic | blocks one bad effect completely, once per 60 seconds (not burnout, and not one you already have) |
+| Zegelring van de Decaan | Legendary | +3 attack damage, +2 hearts, +10% speed, +2 armor |
+| Trouwring uit de Buik | Legendary | every monster or player you kill heals half a heart and gives +3% damage for 15 s, up to +15%; each kill restarts the 15 s |
+
 **Backpacks** (worn in the backpack slot, opened with B):
 
 | Backpack | Slots | Recipe | Other ways to get it |
@@ -639,6 +661,10 @@ ambulance chasers +1. No study bonuses apply, and you keep this XP if you die on
 
 Call mobs also get armor toughness (a third of the extra armor). Mini-bosses get +25% health per extra
 colleague in the zone when they appear, armor toughness, and from Oranje up permanent Resistance I.
+
+**Tier 5 and up get tougher mini-bosses.** If anyone of tier 5 or higher is in the zone when an Oranje or Rood mini-boss appears, it has
++50% health and +25% damage, and every extra colleague adds 60% health instead of 25%. Lower ranks among themselves get the normal one.
+The Medical Director and the CEO of the Private Clinic are evokers, but they don't run from players: they stay and fight.
 
 **Several calls at once.** The bigger the hospital, the more calls it can run at the same time, each with its own team:
 
@@ -1459,7 +1485,7 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
 | **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next drawing: 4 of them, and an empty board. Boards next to or above each other, facing the same way, join into one big board; the Lecture Hall needs one |
 | **Course Notes** | 2 Books + 2 Paper, crosswise | right-click: study, briefly |
-| **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
+| **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer stores 9 stacks (sneak + right-click leaves it open or shuts it), the patient waits |
 | **Doorbells** | 8 Stone Buttons around a Copper Ingot | eight buttons; everybody of the hospital sees which one was rung |
 | **Bak Bier** | 3 Glass Bottles / Planks, Red Dye, Planks / 3 Planks | empty, like the student |
 | **Pizza Boxes** | 3 Paper / Wheat, Beetroot, Wheat / 3 Paper | one slice left. Nobody dares |
@@ -1468,6 +1494,16 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Wheelchair** | Iron Ingot / Iron Ingot, Blue Wool, Iron Ingot / Iron Nugget, empty, Iron Nugget | sit in it; the brakes are on |
 | **Bingo Drum** | 3 Iron Bars / Iron Bars, Paper, Iron Bars / Stick, empty, Stick | right-click draws a number for everybody within 24 blocks, sneak + right-click starts a new game |
 | **Vending Machine** | Iron, Glass Pane, Iron / Iron, Glass Pane, Redstone / Iron, Glass Pane, Iron | takes €1. Now and then you get a coffee for it |
+| **Magazine Table** | 3 Paper / 3 Planks / Stick, empty, Stick | right-click: a headline from 2009 |
+| **Privacy Curtain** | 3 Iron Nuggets / 3 Wool / 3 Wool (makes 3) | two blocks tall; curtains side by side open and close together. Everybody can walk through, and hears everything |
+| **Lightbox** | Iron Nugget, Glass Pane, Iron Nugget / Iron Nugget, TL Lamp, Iron Nugget / Iron Nugget, Glass Pane, Iron Nugget | hangs on a wall; right-click hangs up another X-ray and it glows, sneak + right-click turns it off. Some patients swallow keys |
+| **Microscope** | Glass Pane, Iron Nugget / Iron Ingot in the middle / 3 Iron Ingots | right-click: a finding |
+| **Medicine Fridge** | Iron Ingot, Snowball, Iron Ingot / Glass Pane, Chest, Glass Pane / 3 Iron Ingots | 18 slots, only for medication, bandages, pill strips and adrenaline; sneak + right-click leaves the door open or shuts it |
+| **Microwave** | 3 Iron Ingots / Glass Pane, Furnace, Redstone / 3 Iron Ingots | right-click with food: heats or cooks one in 10 seconds, no fuel. Everybody nearby smells the fish |
+| **Skeleton on a Stand** | Bone Block / 3 Bones / Bone, Iron Ingot, Bone | two blocks tall; right-click with a hat or helmet and he wears it. Rattles when you walk by, unless you sneak |
+| **Organ Scale** | Iron Ingot / Iron Nugget, Redstone, Iron Nugget / Iron Ingot, Bowl, Iron Ingot | right-click with anything: its weight in grams of liver |
+| **Inkblot Painting** | Stick, Paper, Stick / Paper, Ink Sac, Paper / Stick, Paper, Stick | hangs on a wall; right-click: what you really see, sneak + right-click: the next one of 4 |
+| **Hospital Clock** | Clock with 4 Iron Nuggets around it | hangs on a wall and shows the real time in the game; right-click reads it to you |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the

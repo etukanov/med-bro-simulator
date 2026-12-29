@@ -270,6 +270,10 @@ public final class ModItems {
     public static final Item BADEENDJE = trinket("badeendje", Rarity.UNCOMMON, null, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 2, false, "+1 ♥ max health")),
             nl.hospimc.item.TrinketItem.Perk.NONE, null, "The emergency department's rubber duck. Explain your diagnosis to it first.");
+    public static final Item KERSENPITKUSSEN = trinket("kersenpitkussen", Rarity.UNCOMMON, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.WARM, "No freezing, and Slowness wears off twice as fast", "Two minutes in the microwave. Smells like your grandmother's living room.");
+    public static final Item OORDOPJES = trinket("oordopjes", Rarity.UNCOMMON, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.EARPLUGS, "25% less damage from explosions", "For creepers, MRI scanners and the snoring in room 12.");
     public static final Item KOFFIEKAART = trinket("koffiekaart", Rarity.RARE, null, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_BREAK_SPEED, 0.25, true, "+25% mining speed"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.05, true, "+5% speed")),
@@ -278,17 +282,27 @@ public final class ModItems {
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2, false, "+2 armor"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 1, false, "+1 armor toughness")),
             nl.hospimc.item.TrinketItem.Perk.NONE, null, "The pocket edition. Still doesn't fit in any pocket.");
+    public static final Item ANTIGIF_AMPOULE = trinket("antigif_ampoule", Rarity.RARE, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.ANTIVENOM, "Poison and Wither hurt half as much and wear off twice as fast", "Works against snakes, spiders and the hospital cafeteria.");
+    public static final Item PARKEERKAART_PERSONEEL = trinket("parkeerkaart_personeel", Rarity.RARE, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.PARKING_CARD, "The MUG ride costs half when you call it", "Eleven years on the waiting list. The car park is still full.");
     public static final Item GELUKSPIEPER = trinket("gelukspieper", Rarity.EPIC, null, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.LUCK, 1, false, "+1 luck")),
             nl.hospimc.item.TrinketItem.Perk.CALL_LOOT, "+25% loot chance from patients on calls", "It has never once gone off during a quiet night shift.");
     public static final Item REANIMATIE_ANNIE = trinket("reanimatie_annie", Rarity.EPIC, null, List.of(),
             nl.hospimc.item.TrinketItem.Perk.CHEAT_DEATH, "Cheat death: survive a killing blow with 3 ♥ (once per 5 minutes)", "Keychain of the CPR doll. 30 compressions, 2 breaths, 0 complaints.");
+    public static final Item VERGETEN_WATTENSTAAFJE = trinket("vergeten_wattenstaafje", Rarity.EPIC, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.BOSS_DAMAGE, "+10% damage to call mini-bosses", "Found during a routine ear exam. It had been in there since 2009.");
+    public static final Item TWEEDE_PAAR_HANDSCHOENEN = trinket("tweede_paar_handschoenen", Rarity.EPIC, null, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.DOUBLE_GLOVED, "Blocks one bad effect completely (once per 60 s)", "Never trust the first pair. You know where it has been.");
     public static final Item DECAANSRING = trinket("decaansring", Rarity.EPIC, nl.hospimc.item.GearTier.LEGENDARY, List.of(
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, 3, false, "+3 attack damage"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 4, false, "+2 ♥ max health"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.10, true, "+10% speed"),
             bonus(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 2, false, "+2 armor")),
             nl.hospimc.item.TrinketItem.Perk.NONE, null, "The Dean's signet ring. Only drops from Code Zwart calls. Nobody asks how you got it.");
+    public static final Item TROUWRING_UIT_DE_BUIK = trinket("trouwring_uit_de_buik", Rarity.EPIC, nl.hospimc.item.GearTier.LEGENDARY, List.of(),
+            nl.hospimc.item.TrinketItem.Perk.KILL_STREAK, "Every kill: heal ½ ♥ and +3% damage for 15 s (up to +15%)", "Lost during an appendectomy in 2014. The patient has beeped at airports ever since.");
 
     // ── Backpacks: worn in the backpack slot, opened with B. Drop (full) when you die ──
     public static final Item EASTPAK = register("eastpak", p -> new nl.hospimc.item.BackpackItem(p, 1,
@@ -344,7 +358,7 @@ public final class ModItems {
             "Knows whose turn it is when a Number Display hangs within 16 blocks");
     public static final Item NUMBER_DISPLAY = furniture(ModBlocks.NUMBER_DISPLAY, Rarity.COMMON, "Skips your number the moment you go to the toilet.",
             "Hangs on a wall", "Right-click: call the next number", "Sneak + right-click: start over");
-    public static final Item MORGUE_DRAWER = furniture(ModBlocks.MORGUE_DRAWER, Rarity.UNCOMMON, "Room temperature: ideal.", "Right-click: open or shut");
+    public static final Item MORGUE_DRAWER = furniture(ModBlocks.MORGUE_DRAWER, Rarity.UNCOMMON, "Room temperature: ideal.", "Right-click: 9 slots, for whatever you don't want to explain", "Sneak + right-click: leave it open, or shut it");
     public static final Item WAITING_PATIENT = furniture(ModBlocks.WAITING_PATIENT, Rarity.UNCOMMON, "Average waiting time: yes.", "Decoration. Don't feed.");
     public static final Item HAND_GEL = furniture(ModBlocks.HAND_GEL, Rarity.COMMON, "Kills 99.9% of germs. The other 0.1% runs the hospital.", "Right-click: wash your hands");
     public static final Item BRISTOL_CHART = furniture(ModBlocks.BRISTOL_CHART, Rarity.COMMON, "Hang it where people eat.", "Hangs on a wall", "Right-click: next type");
@@ -359,6 +373,16 @@ public final class ModItems {
     public static final Item WHEELCHAIR = furniture(ModBlocks.WHEELCHAIR, Rarity.COMMON, "The good one is always on another ward.", "Right-click: sit down");
     public static final Item BINGO_DRUM = furniture(ModBlocks.BINGO_DRUM, Rarity.UNCOMMON, "The most exciting thing on the ward since the fire drill.", "Right-click: draw a number", "Sneak + right-click: start over");
     public static final Item VENDING_MACHINE = furniture(ModBlocks.VENDING_MACHINE, Rarity.UNCOMMON, "Has eaten more euros than the Mutualiteit.", "Right-click: insert €1", "Sometimes something falls out");
+    public static final Item MAGAZINE_TABLE = furniture(ModBlocks.MAGAZINE_TABLE, Rarity.COMMON, "The newest one is from 2009.", "For the Waiting Room", "Right-click: read the news");
+    public static final Item PRIVACY_CURTAIN = furniture(ModBlocks.PRIVACY_CURTAIN, Rarity.COMMON, "Stops everything, except sound.", "For the Emergency Department, two blocks tall", "Right-click: open or close, a whole row at once", "You can walk through it");
+    public static final Item LIGHTBOX = furniture(ModBlocks.LIGHTBOX, Rarity.COMMON, "Hold it up to the light and nod slowly.", "For Radiology, hangs on a wall", "Right-click: hang up another X-ray", "Sneak + right-click: light off");
+    public static final Item MICROSCOPE = furniture(ModBlocks.MICROSCOPE, Rarity.COMMON, "Makes small problems bigger.", "For the Lab", "Right-click: look at the sample");
+    public static final Item MEDICINE_FRIDGE = furniture(ModBlocks.MEDICINE_FRIDGE, Rarity.COMMON, "2 to 8 °C. Not for your lunch.", "For the Pharmacy", "Right-click: 18 slots, for medication only", "Sneak + right-click: leave the door open, or shut it");
+    public static final Item MICROWAVE = furniture(ModBlocks.MICROWAVE, Rarity.COMMON, "\"Whoever heats fish in here will be found.\"", "For the Cafeteria", "Right-click with food: heats one piece in 10 seconds, without fuel", "Right-click again: take it out");
+    public static final Item TEACHING_SKELETON = furniture(ModBlocks.TEACHING_SKELETON, Rarity.COMMON, "He used to be a student. He used to be on time.", "For the Lecture Hall, two blocks tall", "Right-click with a hat: he wears it for you", "Rattles when you walk by, unless you sneak");
+    public static final Item ORGAN_SCALE = furniture(ModBlocks.ORGAN_SCALE, Rarity.COMMON, "Please remove your lunch first.", "For the Morgue", "Right-click: weighs what you hold, in grams of liver");
+    public static final Item INKBLOT_PAINTING = furniture(ModBlocks.INKBLOT_PAINTING, Rarity.COMMON, "There are no wrong answers. We do write them down.", "For the PAAZ, hangs on a wall", "Right-click: what do you see?", "Sneak + right-click: another blot");
+    public static final Item HOSPITAL_CLOCK = furniture(ModBlocks.HOSPITAL_CLOCK, Rarity.COMMON, "Your shift ended five minutes ago.", "Hangs on a wall, in any room", "Shows the time of the game");
     public static final Item HOSPITAL_SIGN = register("hospital_sign", p -> new nl.hospimc.item.HospitalSignItem(ModBlocks.HOSPITAL_SIGN, p),
             new Item.Properties().useBlockDescriptionPrefix());
     public static final Item MEDICINE_CABINET = blockItem(ModBlocks.MEDICINE_CABINET, Rarity.UNCOMMON);
