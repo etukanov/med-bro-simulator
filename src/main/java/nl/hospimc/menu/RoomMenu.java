@@ -327,7 +327,7 @@ public class RoomMenu extends ButtonMenu {
         }
         lore.add(why != null ? line("✖ " + why, ChatFormatting.RED)
                 : line(stack ? "▶ Click: sell one   ⇧ Shift-click: sell the stack" : "▶ Click here to sell it. There is no way back.", ChatFormatting.YELLOW));
-        net.minecraft.world.item.ItemStack st = icon(chosen.getItem(), Component.literal("💶 Sell " + chosen.getHoverName().getString())
+        net.minecraft.world.item.ItemStack st = goods(chosen.getItem(), Component.literal("💶 Sell " + chosen.getHoverName().getString())
                 .withStyle(why == null ? ChatFormatting.GOLD : ChatFormatting.GRAY), lore, why == null);
         st.setCount(chosen.getCount());
         if (chosen.isDamageableItem()) st.setDamageValue(chosen.getDamageValue());
@@ -346,7 +346,7 @@ public class RoomMenu extends ButtonMenu {
         if (room == Room.FACTURATIE) lore.add(line("Purchases left for this hospital: " + nl.hospimc.world.Shop.left(viewer, owner) + "/" + nl.hospimc.world.Shop.dailyLimit(owner) + " per in-game day", ChatFormatting.GRAY));
         lore.add(Component.empty());
         lore.add(why == null ? line("▶ Click to buy", ChatFormatting.YELLOW) : line("✖ " + why, ChatFormatting.RED));
-        net.minecraft.world.item.ItemStack st = icon(o.item().get(), Component.literal("🛒 " + o.count() + "× " + o.result().getHoverName().getString())
+        net.minecraft.world.item.ItemStack st = goods(o.item().get(), Component.literal("🛒 " + o.count() + "× " + o.result().getHoverName().getString())
                 .withStyle(why == null ? ChatFormatting.GREEN : ChatFormatting.GRAY), lore, false);
         st.setCount(o.count());
         return st;
@@ -362,7 +362,7 @@ public class RoomMenu extends ButtonMenu {
         lore.add(Component.empty());
         lore.add(why != null ? line("✖ " + why, ChatFormatting.RED)
                 : line("▶ Click: buy 1" + (all > 1 ? "   ⇧ Shift-click: buy " + all + " for " + nl.hospimc.career.Wallet.format(all * m.euros()) : ""), ChatFormatting.YELLOW));
-        return icon(m.item(), Component.literal("🛒 " + m.name()).withStyle(why == null ? ChatFormatting.GREEN : ChatFormatting.GRAY), lore, false);
+        return goods(m.item(), Component.literal("🛒 " + m.name()).withStyle(why == null ? ChatFormatting.GREEN : ChatFormatting.GRAY), lore, false);
     }
 
     @Override
