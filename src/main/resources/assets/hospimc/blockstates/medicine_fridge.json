@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,filled=false,open=false": {
+   "model": "hospimc:block/medicine_fridge_empty"
+  },
+  "facing=north,filled=false,open=true": {
+   "model": "hospimc:block/medicine_fridge_open"
+  },
+  "facing=north,filled=true,open=false": {
+   "model": "hospimc:block/medicine_fridge_filled"
+  },
+  "facing=north,filled=true,open=true": {
+   "model": "hospimc:block/medicine_fridge_open_filled"
+  },
+  "facing=east,filled=false,open=false": {
+   "model": "hospimc:block/medicine_fridge_empty",
+   "y": 90
+  },
+  "facing=east,filled=false,open=true": {
+   "model": "hospimc:block/medicine_fridge_open",
+   "y": 90
+  },
+  "facing=east,filled=true,open=false": {
+   "model": "hospimc:block/medicine_fridge_filled",
+   "y": 90
+  },
+  "facing=east,filled=true,open=true": {
+   "model": "hospimc:block/medicine_fridge_open_filled",
+   "y": 90
+  },
+  "facing=south,filled=false,open=false": {
+   "model": "hospimc:block/medicine_fridge_empty",
+   "y": 180
+  },
+  "facing=south,filled=false,open=true": {
+   "model": "hospimc:block/medicine_fridge_open",
+   "y": 180
+  },
+  "facing=south,filled=true,open=false": {
+   "model": "hospimc:block/medicine_fridge_filled",
+   "y": 180
+  },
+  "facing=south,filled=true,open=true": {
+   "model": "hospimc:block/medicine_fridge_open_filled",
+   "y": 180
+  },
+  "facing=west,filled=false,open=false": {
+   "model": "hospimc:block/medicine_fridge_empty",
+   "y": 270
+  },
+  "facing=west,filled=false,open=true": {
+   "model": "hospimc:block/medicine_fridge_open",
+   "y": 270
+  },
+  "facing=west,filled=true,open=false": {
+   "model": "hospimc:block/medicine_fridge_filled",
+   "y": 270
+  },
+  "facing=west,filled=true,open=true": {
+   "model": "hospimc:block/medicine_fridge_open_filled",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "variants": {
+  "facing=north,film=0": {
+   "model": "hospimc:block/lightbox_0"
+  },
+  "facing=north,film=1": {
+   "model": "hospimc:block/lightbox_1"
+  },
+  "facing=north,film=2": {
+   "model": "hospimc:block/lightbox_2"
+  },
+  "facing=north,film=3": {
+   "model": "hospimc:block/lightbox_3"
+  },
+  "facing=north,film=4": {
+   "model": "hospimc:block/lightbox_4"
+  },
+  "facing=north,film=5": {
+   "model": "hospimc:block/lightbox_5"
+  },
+  "facing=north,film=6": {
+   "model": "hospimc:block/lightbox_6"
+  },
+  "facing=east,film=0": {
+   "model": "hospimc:block/lightbox_0",
+   "y": 90
+  },
+  "facing=east,film=1": {
+   "model": "hospimc:block/lightbox_1",
+   "y": 90
+  },
+  "facing=east,film=2": {
+   "model": "hospimc:block/lightbox_2",
+   "y": 90
+  },
+  "facing=east,film=3": {
+   "model": "hospimc:block/lightbox_3",
+   "y": 90
+  },
+  "facing=east,film=4": {
+   "model": "hospimc:block/lightbox_4",
+   "y": 90
+  },
+  "facing=east,film=5": {
+   "model": "hospimc:block/lightbox_5",
+   "y": 90
+  },
+  "facing=east,film=6": {
+   "model": "hospimc:block/lightbox_6",
+   "y": 90
+  },
+  "facing=south,film=0": {
+   "model": "hospimc:block/lightbox_0",
+   "y": 180
+  },
+  "facing=south,film=1": {
+   "model": "hospimc:block/lightbox_1",
+   "y": 180
+  },
+  "facing=south,film=2": {
+   "model": "hospimc:block/lightbox_2",
+   "y": 180
+  },
+  "facing=south,film=3": {
+   "model": "hospimc:block/lightbox_3",
+   "y": 180
+  },
+  "facing=south,film=4": {
+   "model": "hospimc:block/lightbox_4",
+   "y": 180
+  },
+  "facing=south,film=5": {
+   "model": "hospimc:block/lightbox_5",
+   "y": 180
+  },
+  "facing=south,film=6": {
+   "model": "hospimc:block/lightbox_6",
+   "y": 180
+  },
+  "facing=west,film=0": {
+   "model": "hospimc:block/lightbox_0",
+   "y": 270
+  },
+  "facing=west,film=1": {
+   "model": "hospimc:block/lightbox_1",
+   "y": 270
+  },
+  "facing=west,film=2": {
+   "model": "hospimc:block/lightbox_2",
+   "y": 270
+  },
+  "facing=west,film=3": {
+   "model": "hospimc:block/lightbox_3",
+   "y": 270
+  },
+  "facing=west,film=4": {
+   "model": "hospimc:block/lightbox_4",
+   "y": 270
+  },
+  "facing=west,film=5": {
+   "model": "hospimc:block/lightbox_5",
+   "y": 270
+  },
+  "facing=west,film=6": {
+   "model": "hospimc:block/lightbox_6",
+   "y": 270
+  }
+ }
+}

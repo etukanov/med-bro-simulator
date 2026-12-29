@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "minecraft:stick",
+    "P": "minecraft:paper",
+    "K": "minecraft:ink_sac"
+  },
+  "pattern": [
+    "SPS",
+    "PKP",
+    "SPS"
+  ],
+  "result": {
+    "id": "hospimc:inkblot_painting"
+  }
+}

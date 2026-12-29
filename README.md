@@ -1458,7 +1458,7 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Bristol Stool Chart** | 8 Paper around Cocoa Beans | hangs on a wall; right-click for the next type, 1 to 7 |
 | **Blackboard** | 5 planks and Bone Meal around 3 Green Terracotta (planks on top, planks and Bone Meal below) | hangs on a wall; right-click for the next drawing: 4 of them, and an empty board. Boards next to or above each other, facing the same way, join into one big board; the Lecture Hall needs one |
 | **Course Notes** | 2 Books + 2 Paper, crosswise | right-click: study, briefly |
-| **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer opens and shuts, the patient waits |
+| **Morgue Drawer**, **Waiting Patient** | no recipe: take them home from the Jessa Ziekenhuis bouwwerf | the drawer stores 9 stacks (sneak + right-click leaves it open or shuts it), the patient waits |
 | **Doorbells** | 8 Stone Buttons around a Copper Ingot | eight buttons; everybody of the hospital sees which one was rung |
 | **Bak Bier** | 3 Glass Bottles / Planks, Red Dye, Planks / 3 Planks | empty, like the student |
 | **Pizza Boxes** | 3 Paper / Wheat, Beetroot, Wheat / 3 Paper | one slice left. Nobody dares |
@@ -1467,6 +1467,16 @@ Cheap linoleum for the hospital itself. It does nothing special, except look ste
 | **Wheelchair** | Iron Ingot / Iron Ingot, Blue Wool, Iron Ingot / Iron Nugget, empty, Iron Nugget | sit in it; the brakes are on |
 | **Bingo Drum** | 3 Iron Bars / Iron Bars, Paper, Iron Bars / Stick, empty, Stick | right-click draws a number for everybody within 24 blocks, sneak + right-click starts a new game |
 | **Vending Machine** | Iron, Glass Pane, Iron / Iron, Glass Pane, Redstone / Iron, Glass Pane, Iron | takes €1. Now and then you get a coffee for it |
+| **Magazine Table** | 3 Paper / 3 Planks / Stick, empty, Stick | right-click: a headline from 2009 |
+| **Privacy Curtain** | 3 Iron Nuggets / 3 Wool / 3 Wool (makes 3) | two blocks tall; curtains side by side open and close together. Everybody can walk through, and hears everything |
+| **Lightbox** | Iron Nugget, Glass Pane, Iron Nugget / Iron Nugget, TL Lamp, Iron Nugget / Iron Nugget, Glass Pane, Iron Nugget | hangs on a wall; right-click hangs up another X-ray and it glows, sneak + right-click turns it off. Some patients swallow keys |
+| **Microscope** | Glass Pane, Iron Nugget / Iron Ingot in the middle / 3 Iron Ingots | right-click: a finding |
+| **Medicine Fridge** | Iron Ingot, Snowball, Iron Ingot / Glass Pane, Chest, Glass Pane / 3 Iron Ingots | 18 slots, only for medication, bandages, pill strips and adrenaline; sneak + right-click leaves the door open or shuts it |
+| **Microwave** | 3 Iron Ingots / Glass Pane, Furnace, Redstone / 3 Iron Ingots | right-click with food: heats or cooks one in 10 seconds, no fuel. Everybody nearby smells the fish |
+| **Skeleton on a Stand** | Bone Block / 3 Bones / Bone, Iron Ingot, Bone | two blocks tall; right-click with a hat or helmet and he wears it. Rattles when you walk by, unless you sneak |
+| **Organ Scale** | Iron Ingot / Iron Nugget, Redstone, Iron Nugget / Iron Ingot, Bowl, Iron Ingot | right-click with anything: its weight in grams of liver |
+| **Inkblot Painting** | Stick, Paper, Stick / Paper, Ink Sac, Paper / Stick, Paper, Stick | hangs on a wall; right-click: what you really see, sneak + right-click: the next one of 4 |
+| **Hospital Clock** | Clock with 4 Iron Nuggets around it | hangs on a wall and shows the real time in the game; right-click reads it to you |
 
 A Kleedkast is yours while your clothes are in it (the little sign turns red); nobody else can open it. Take everything out and
 it's free for anyone. Your backpack, off hand and pockets stay with you, and a piece with Curse of Binding stays on. Breaking the locker drops the

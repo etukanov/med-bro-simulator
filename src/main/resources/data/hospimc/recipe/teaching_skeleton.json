@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "K": "minecraft:bone_block",
+    "B": "minecraft:bone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " K ",
+    "BBB",
+    "BIB"
+  ],
+  "result": {
+    "id": "hospimc:teaching_skeleton"
+  }
+}

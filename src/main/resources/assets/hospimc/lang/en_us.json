@@ -279,5 +279,15 @@
   "block.hospimc.projector": "Projector",
   "block.hospimc.answer_box": "Answer Box",
   "block.hospimc.hand_in_tray": "Dean's Tray",
-  "block.hospimc.rma_vat": "RMA-vat"
+  "block.hospimc.rma_vat": "RMA-vat",
+  "block.hospimc.magazine_table": "Magazine Table",
+  "block.hospimc.privacy_curtain": "Privacy Curtain",
+  "block.hospimc.lightbox": "Lightbox",
+  "block.hospimc.microscope": "Microscope",
+  "block.hospimc.medicine_fridge": "Medicine Fridge",
+  "block.hospimc.microwave": "Microwave",
+  "block.hospimc.teaching_skeleton": "Skeleton on a Stand",
+  "block.hospimc.organ_scale": "Organ Scale",
+  "block.hospimc.inkblot_painting": "Inkblot Painting",
+  "block.hospimc.hospital_clock": "Hospital Clock"
 }
