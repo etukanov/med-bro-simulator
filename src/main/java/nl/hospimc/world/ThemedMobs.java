@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.ConversionType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -121,6 +122,11 @@ public final class ThemedMobs {
             Kerstwacht.maybeGiveHat(mob);
         });
 
+        // A slime that splits copies its tags and name to the small ones. Only the big one is a ★; keepTough does this for ★★.
+        ServerLivingEntityEvents.MOB_CONVERSION.register((previous, converted, params) -> {
+            if (params.type() == ConversionType.SPLIT_ON_DEATH && converted.entityTags().contains(RARE)) cure(converted, normalName(converted));
+        });
+
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity instanceof Enemy && entity.entityTags().contains(TOUGH) && entity.level() instanceof ServerLevel level
                     && nl.hospimc.helper.Helpers.killer(source, entity) != null) toughLoot(level, entity.blockPosition());
@@ -198,13 +204,18 @@ public final class ThemedMobs {
     private static void keepTough(ServerLevel level, Mob mob) {
         AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
         if (hp == null || hp.hasModifier(TOUGH_MODIFIER)) return;
-        String[] names = NAMES.get(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath());
-        if (mob instanceof AbstractCubeMob && mob.entityTags().contains(ROLLED)) cure(mob, names == null ? null : names[0]);
+        if (mob instanceof AbstractCubeMob && mob.entityTags().contains(ROLLED)) cure(mob, normalName(mob));
         else toughen(level, mob);
     }
 
-    /** Takes the ★★ off a mob that got it from the one it was made from. */
+    private static String normalName(Mob mob) {
+        String[] names = NAMES.get(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath());
+        return names == null ? null : names[0];
+    }
+
+    /** Takes the ★ or ★★ off a mob that got it from the one it was made from. */
     private static void cure(Mob mob, String name) {
+        mob.removeTag(RARE);
         mob.removeTag(TOUGH);
         mob.setCustomName(name == null ? null : Component.literal(name));
         mob.setCustomNameVisible(false);
