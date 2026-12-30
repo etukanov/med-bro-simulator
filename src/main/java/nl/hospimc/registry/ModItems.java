@@ -245,9 +245,6 @@ public final class ModItems {
     /** Medication: replaces vanilla potions (see nl.hospimc.world.PotionBan). */
     public static final List<Item> MEDICATION = nl.hospimc.item.Medication.registerAll(ModItems::register);
     /** Currency drop: zombies drop these, the billing counter turns them into euros. */
-    /** Christmas: patients wear it, De Kerstman always drops his. Only for show, no armor. */
-    public static final Item KERSTMUTS = register("kerstmuts", p -> new KeyItem(p, "Wear it. No armor, no excuses."),
-            new Item.Properties().stacksTo(1).equippable(net.minecraft.world.entity.EquipmentSlot.HEAD).rarity(Rarity.UNCOMMON));
     /** Only used for what De Kerstman throws. */
     public static final Item KERSTCADEAU = hidden("kerstcadeau", p -> new KeyItem(p, "It ticks. It does nothing on its own."));
     public static final Item KLEVERTJE = register("klevertje", nl.hospimc.item.KlevertjeItem::new, new Item.Properties().stacksTo(64));
@@ -638,5 +635,8 @@ public final class ModItems {
                 new Item.Properties().useBlockDescriptionPrefix());
     }
 
-    public static void init() {}
+    public static void init() {
+        // The Santa hat is gone since 2.3.0. Without this, a saved backpack with one in it would not load.
+        BuiltInRegistries.ITEM.addAlias(HospiMC.id("kerstmuts"), net.minecraft.resources.Identifier.withDefaultNamespace("cookie"));
+    }
 }

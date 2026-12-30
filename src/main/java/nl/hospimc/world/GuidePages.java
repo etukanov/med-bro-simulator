@@ -23,17 +23,17 @@ final class GuidePages {
     static final int BIG = 32;
     static final int END = 41;
     static final int TREASURE = 44;
-    static final int LOOT = 61;
-    static final int RANKS = 67;
-    static final int CLASSES = 70;
-    static final int ITEMS = 79;
-    static final int RECIPES = 80;
-    static final int ROOMS = 98;
-    static final int SPREEKUUR = 102;
-    static final int TIERS = 106;
-    static final int HELPERS = 112;
-    static final int WORLD = 115;
-    static final int COMMANDS = 118;
+    static final int LOOT = 62;
+    static final int RANKS = 68;
+    static final int CLASSES = 71;
+    static final int ITEMS = 80;
+    static final int RECIPES = 81;
+    static final int ROOMS = 99;
+    static final int SPREEKUUR = 103;
+    static final int TIERS = 107;
+    static final int HELPERS = 113;
+    static final int WORLD = 116;
+    static final int COMMANDS = 119;
 
     static final Entry[] STEPS = {
             new Entry("What is this?", START),
@@ -70,7 +70,7 @@ final class GuidePages {
             {"The short version", "You are a doctor in training.\n\n1. Loot medical stuff\n2. Bring it home **alive**\n3. Study it for **XP**\n4. Beat your **examiner**\n5. Repeat, become Professor"},
             {"The one rule", "What you carry is **gone when you die**. Loot only counts once it's home.\n\nSo: full pockets? Go home. Greed is the main cause of death in this hospital."},
             {"Two menus", "**Y**: you. Class tree, sub-specialty, settings.\n**U**: your hospital.\n**M**: the big map.\n\nPage 1 of this book always knows your next step. Reopen it when you're lost."},
-            {"1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[61|What is it worth?]]"},
+            {"1. Get loot", "Kill monsters and open every chest you see: villages, dungeons, shipwrecks.\n\nKeep the medical stuff: bandages, pills, blood samples, **ECTS**, textbooks, Patient Files.\n[[62|What is it worth?]]"},
             {"1. Study it", "Craft a **Study Desk**:\n1 Book on top, 5 Planks as a table.\n\nRight-click it, click **Study**, put your loot in the top rows and close it. That's **career XP**, and it's never spent."},
             {"2. First exam", "At **100 XP** you can become a Student. That's 10 ECTS.\n\nRight-click the Study Desk, click the **exam**. An angry examiner appears.\n\n**Only you** can hurt them. Eat first."},
             {"2. How to pass", "You have **5 minutes**.\n\nExaminers have a special attack, but **warn you first**: look at the floor and move.\n\nFailed? Try again. But if you die you drop your stuff: empty your pockets first."},
@@ -81,19 +81,19 @@ final class GuidePages {
             {"4. Or be the boss", "Nobody hiring? Open your own hospital. **Any rank** can, no diploma needed.\n\nThe first boss always gets the parking spot.\n[[17|How to open one]]"},
             {"5. Open it", "Any rank can. Craft a **Reception Desk**:\n3 White Wool\nPlank, Bandage, Plank\n3 Planks\n\nPlace it, right-click, **Yes**. Then invite friends: **U**, Members."},
             {"5. First week", "1. Craft a **Spoedbord** and take calls: your only euros for now.\n2. Craft an **Archiefkast** for storage.\n3. Buy the **Pharmacy** (it needs a **Medicine Fridge**) and the **Waiting Room** (U)."},
-            {"5. First week (cont.)", "[[80|Recipes]]"},
-            {"5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[98|All rooms]]"},
+            {"5. First week (cont.)", "[[81|Recipes]]"},
+            {"5. Placing rooms", "A room is a **block** you place in your base. It needs other blocks within 8 blocks of it.\n\nNot working? **Right-click it**: it says what's missing.\n[[99|All rooms]]"},
             {"6. Take a call", "Calls are raids, and your main job for **euros**.\n\nRight-click the **Spoedbord** in your hospital and pick **Groen**. Colleagues nearby come along.\n\nAlone? Hire a **helper**."},
             {"6. Fight", "Follow the **smoke** and treat the patients (with violence).\n\nThen the **mini-boss** comes. Same trick as the exam: it warns you, you move.\n\nBoth give **career XP** right away."},
             {"6. Get out", "Empty the boss's **chest** and type **/call home**: a free ride.\n\nFirst one home? **Everyone** is paid. The ride waits 3 more minutes.\n**Casusverslag**? Study it: 40 XP."},
             {"7. Tier 4: choose", "From **Co-assistent** you pick:\n\n**ASO**: to specialist\n**HAIO**: to huisarts\n(2000 XP + a Training Position)\n\n**ANIOS**: 1500 XP, no paper needed. You can still apply later."},
             {"7. The paper", "You need a **Training Position**. Search structures, hunt rare **★** monsters, or buy it at Facturation.\n[[44|Where to find it]]"},
             {"8. Tier 5", "**4500 XP** and a **RIZIV Number**. Never for sale: search the hardest structures and hunt rare **★** monsters.\n[[44|Where to find it]]"},
-            {"8. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[70|Compare them]]"},
+            {"8. Which class?", "Hit hard: **Chirurg**\nSurvive: **Anesthesist**\nHeal: **Internist**\nShoot: **Radioloog**\nA bit of all: **Huisarts**\n\nRegret it? You can retrain without an exam.\n[[71|Compare them]]"},
             {"8. Then do this", "1. Craft your class's armor. The **full set** makes you strong.\n2. Craft its weapons.\n3. Pick a **sub-specialty** at your Study Desk. One small perk. Switching it later costs **€500**."},
             {"9. Kliniek", "**€1.000**, 12 ECTS and 4 Patient Files. Items go in the desk's own storage.\n\nEuros: do calls, and right-click your receptionist holding **klevertjes** (from zombies)."},
-            {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[106|Next tiers]]"},
-            {"9. No fighting?", "Tired of blood? Open the doors for the **Spreekuur**: patients walk in, you find out what they have.\n\nEuros and XP, and it's completely optional.\n[[102|How it works]]"},
+            {"9. Then", "**Emergency**: level II gives Oranje calls, III Rood.\n**Lecture Hall** II: damage and Protection for your gear.\n**PAAZ**: cures burnout.\n\nPay together: put euros in the **Kas** (U).\n[[107|Next tiers]]"},
+            {"9. No fighting?", "Tired of blood? Open the doors for the **Spreekuur**: patients walk in, you find out what they have.\n\nEuros and XP, and it's completely optional.\n[[103|How it works]]"},
             {"10. Go harder", "**Geel**: Student\n**Oranje**: Co-assistent, Emergency II\n**Rood**: tier 4, Emergency III\n**Code Zwart**: tier 5, Emergency III\n\nFrom Rood on, bosses **poison** you."},
             {"10. Travel light", "Too far? The **MUG** (Spoedbord) drives your team there for €25. The ride home is free.\n\nBefore you leave: full food, bandages, and **nothing** you can't lose."},
             {"10. Burnout", "Every call adds burnout. From **45** you get slower and weaker.\n\nTake a break, sleep, or lie on the **PAAZ** couch.\n\nYes, resting is allowed."},
@@ -122,6 +122,7 @@ final class GuidePages {
             {"Rich bosses", "Three extras each, like:\n\n**Angry Mother**: gold\n**Pharma Rep**: XP bottles\n**Director**: diamonds\n**Ship's Cook**: golden apples\n**Barrier**: diamonds\n**Loket 4**: netherite"},
             {"Special calls", "Oranje and Rood, with a twist:\n\n**Anatomy**: some get up again\n**Diving**: slow falling\n**Pharma**: side effects\n**Clinic**: extra hearts\n**Burns**: you burn\n**Closed Ward**: don't run"},
             {"More special calls", "**Springkasteel** (Groen, Geel): toddlers on a bouncy castle.\n\n**Krot** (Oranje): a haunted house call. The lights keep going out."},
+            {"More special calls (cont.)", "Every call has its own building, gone again after the call."},
             {"Everyday loot", "**Klevertjes**: zombies\n**Blood Sample**: monsters\n**Dafalgan**, **Baxter**: monsters, rarely\n**Bandage**, **Pill Strip**, **ECTS**, **Textbook**: any chest\n**Adrenaline**: medium and hard chests"},
             {"Loot: study XP", "**Bandage** 2\n**Pill Strip** 3\n**Blood Sample** 5\n**ECTS** 10\n**Textbook** 15\n**Adrenaline** 20\n**Patient File** 25\n**Casusverslag** 40"},
             {"Three points", "**Career XP**: your rank.\n**Euros**: your hospital and shops. Safe when you die.\n**Minecraft XP**: your gear (anvil, enchanting)."},

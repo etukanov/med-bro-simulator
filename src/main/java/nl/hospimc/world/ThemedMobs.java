@@ -104,7 +104,6 @@ public final class ThemedMobs {
             boolean rare = roll < RARE_CHANCE;
             if (!rare && roll < RARE_CHANCE + TOUGH_CHANCE && !eventPatient && inTheDark(level, mob)) {
                 toughen(level, mob);
-                Kerstwacht.maybeGiveHat(mob);
                 return;
             }
             if (rare) {
@@ -120,7 +119,6 @@ public final class ThemedMobs {
                 mob.setCustomNameVisible(false);
             }
             dress(mob, rare);
-            Kerstwacht.maybeGiveHat(mob);
         });
 
         // A slime that splits copies its tags and name to the small ones. Only the big one is a ★; keepTough does this for ★★.

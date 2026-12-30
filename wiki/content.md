@@ -173,7 +173,7 @@ For days without fighting. Nobody comes until somebody opens the doors, and if y
 The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running calls and the ones still waiting.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank. Everyone else in the hospital sees the call at the top right of their screen and joins by walking into the zone, until the mini-boss is down.
-2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. On Rood and Code Zwart a hit also gives **Poison** or **Wither**, straight through your armor, and some Code Zwart bosses ignore part of your armor with every hit. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
+2. **Go to the smoke** 150–800 blocks away. Every kind of call has its own building there, from a frituur to a courthouse, and it's gone again after the call. Kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. On Rood and Code Zwart a hit also gives **Poison** or **Wither**, straight through your armor, and some Code Zwart bosses ignore part of your armor with every hit. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
 3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. If you die, the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.
 
@@ -222,7 +222,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 - **Wachtdienst:** from the second week on, some nights one player is on call. No sleeping, monsters come to you, good XP if you survive.
 - **Night shift:** every night patients walk to the bases of players at home. Defend for XP.
 - **Surprise events:** every few days something odd happens at a hospital where somebody is home, like an inspection, a strike of your own staff or a lost minister. The chat says what to do. Ignore it and it passes, nothing breaks.
-- **Kerstwacht (24 December to 6 January):** patients wear Santa hats, and on some days the Spoedbord has a **Man Stuck in a Chimney** call (+50% loot). Get him out and he turns out to be **De Kerstman**, who drops his **Kerstmuts**.
+- **Kerstwacht (24 December to 6 January):** on some days the Spoedbord has a **Man Stuck in a Chimney** call (+50% loot). Get him out and he turns out to be **De Kerstman**.
 - **Clocking in:** the first visit to your hospital each day.
 - **Days are longer** (15 minutes of daylight); nights are normal.
 - **Medication replaces potions.** Brewing stands are closed; buy pills at the Pharmacy.

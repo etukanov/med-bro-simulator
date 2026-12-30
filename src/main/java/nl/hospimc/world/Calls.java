@@ -359,7 +359,7 @@ public final class Calls {
         net.minecraft.world.phys.Vec3 bossInRoom;
         /** Only on the Christmas call, until he's out. */
         Chimney chimney;
-        /** What was put up at the address for a special call; null for most of them, or if there was no room. */
+        /** What was put up at the address; null for a Code Zwart, or if there was no room. */
         CallBuilding building;
         boolean builtUp;
         /** The building of a Code Zwart call; null for every other call. */
@@ -1227,17 +1227,16 @@ public final class Calls {
         }
 
         List<ServerPlayer> inZone = online.stream().filter(p -> inZone(p, a)).toList();
-        if (a.offer.modifier == Modifier.CHIMNEY && (a.stage == Stage.TRAVEL || a.stage == Stage.FIGHT) && level.isPositionEntityTicking(a.zone)) {
-            if (a.chimney == null) a.chimney = new Chimney(level, a.zone);
-            a.chimney.tick(inZone);
-        }
         if (!a.builtUp && a.stage == Stage.TRAVEL) {
-            SpecialCall special = SpecialCall.of(a.offer.modifier);
-            if (special == null || special.building() == null) a.builtUp = true;
+            if (a.offer.dungeon != null) a.builtUp = true;
             else if (!inZone.isEmpty() || CallBuilding.isReady(level, a.zone)) {
                 a.builtUp = true;
-                a.building = CallBuilding.putUp(level, a.zone, special.building());
+                a.building = CallBuilding.putUp(level, a.zone, CallBuilding.Kind.of(a.offer.modifier, level.getRandom()));
             }
+        }
+        if (a.offer.modifier == Modifier.CHIMNEY && a.builtUp && (a.stage == Stage.TRAVEL || a.stage == Stage.FIGHT) && level.isPositionEntityTicking(a.zone)) {
+            if (a.chimney == null) a.chimney = new Chimney(level, a.building == null ? a.zone : a.building.chimney());
+            a.chimney.tick(inZone);
         }
         if (a.stage != Stage.EXTRACT) for (ServerPlayer p : inZone) if (a.showedUp.add(p.getUUID())) Burnout.onCallStarted(p);
         int before = a.killsNeeded();
@@ -1424,7 +1423,8 @@ public final class Calls {
 
     /** One patient of this call, as tough as its triage colour says. */
     private static Mob patient(ServerLevel level, Active a, ServerPlayer target, BlockPos pos) {
-        List<EntityType<? extends Mob>> pool = pool(a), fitting = pool.stream().filter(t -> hasHeadroom(level, pos, headroom(t))).toList();
+        List<EntityType<? extends Mob>> pool = pool(a), fitting = pool.stream().filter(t -> hasHeadroom(level, pos, headroom(t))
+                && (a.building == null || level.noCollision(t.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5)))).toList();   // a spider next to a wall sticks in it
         if (!fitting.isEmpty()) pool = fitting;
         Mob mob = pool.get(level.getRandom().nextInt(pool.size())).create(level, EntitySpawnReason.EVENT);
         if (mob == null) return null;
@@ -1443,7 +1443,6 @@ public final class Calls {
         mob.addTag(a.tag());
         mob.setPersistenceRequired();
         mob.setTarget(target);
-        if (Kerstwacht.isActive() || a.offer.modifier == Modifier.CHIMNEY) Kerstwacht.giveHat(mob);
         if (special != null) special.prepare(mob);
         xray(mob, a);
         return mob;
@@ -1672,12 +1671,12 @@ public final class Calls {
         int headroom = headroom(spec.type.get());
         BlockPos pos = a.site == null ? Spawning.surfaceNear(level, near.blockPosition(), 6, 12) : a.site.inside(near.blockPosition(), 5, 10, headroom);
         if (pos == null && a.site == null) pos = spotNear(level, near.blockPosition(), 2, 12, headroom);   // the player is underground
-        BlockPos seat = a.site != null ? a.site.bossSpot() : a.building != null ? a.building.spot(near.position(), 4, headroom) : null;
+        BlockPos seat = a.site != null ? a.site.bossSpot() : a.building != null ? a.building.spot(near.position(), 4, headroom, spec.type.get().getWidth() > 1) : null;
         if (seat != null) pos = seat;
         if (pos == null) pos = near.blockPosition();
         if (a.site == null && !hasHeadroom(level, pos, headroom)) pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos);   // no room at all down there: he waits upstairs
         if (a.chimney != null) {   // that's where he has been all along
-            pos = a.zone;
+            if (a.building == null) pos = a.zone;   // otherwise he comes out of the fireplace downstairs
             a.chimney.burst();
             a.chimney = null;
         }
@@ -1778,10 +1777,8 @@ public final class Calls {
                 Mob intern = Spawning.spawn(level, EntityTypes.ZOMBIE, pos, elves ? "Overworked Elf" : family != null ? family : "Overworked Intern", 16 * a.offer.triage.hpMult, TAG);
                 if (intern == null) continue;
                 if (intern instanceof Zombie z) z.setBaby(false);
-                if (elves) {
-                    scale(intern, Attributes.SCALE, 0.65);
-                    intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(ModItems.KERSTMUTS));
-                } else if (family == null) intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(ModItems.WHITE_COAT));
+                if (elves) scale(intern, Attributes.SCALE, 0.65);
+                else if (family == null) intern.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(ModItems.WHITE_COAT));
                 intern.addTag(a.tag());
                 if (boss.getTarget() != null) intern.setTarget(boss.getTarget());
             }
@@ -2340,6 +2337,11 @@ public final class Calls {
         for (Triage t : Triage.values()) {
             var colour = Commands.literal(t.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t, null) ? 1 : 0)
                     .then(Commands.literal("chimney").executes(c -> testCall(c.getSource().getPlayerOrException(), t, Kerstwacht.offer(t == Triage.ZWART ? Triage.ROOD : t, 0)) ? 1 : 0));
+            if (t != Triage.ZWART) for (Modifier m : Modifier.values()) if (m == Modifier.NONE || Modifier.RANDOM.contains(m))
+                colour.then(Commands.literal(m.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> {
+                    List<Boss> bosses = BOSSES.get(t);
+                    return testCall(c.getSource().getPlayerOrException(), t, new Offer(t, m, bosses.get(c.getSource().getLevel().getRandom().nextInt(bosses.size())), 0)) ? 1 : 0;
+                }));
             for (SpecialCall s : SpecialCall.values()) if (s.bosses.containsKey(t))
                 colour.then(Commands.literal(s.name().toLowerCase(java.util.Locale.ROOT)).executes(c -> testCall(c.getSource().getPlayerOrException(), t, s.offer(t, 0)) ? 1 : 0));
             here.then(colour);

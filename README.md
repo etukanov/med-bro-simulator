@@ -767,9 +767,31 @@ The mini-bosses are as tough as the others of that colour. They need a Spoedarts
 | Burns Unit Overflow | Rood | husks, zombies, magma cubes (the small ones they split into are just as tough for their size), wither skeletons | 40% of their hits set you on fire for 3 s; Fire Resistance helps | The Head of the Burns Unit (470) | +65% |
 | Closed Ward Open Day | Rood | zombies, skeletons, strays, cave spiders | Sprinting brings an extra patient, at most every 8 s | The Head Nurse of the Closed Ward (490) | +60% |
 
-**The krot and the springkasteel are really there.** `tools/call_buildings.py` draws them, `world/CallBuilding.java` puts them up within 24 blocks of the address when the team gets close,
-on natural ground only: never where somebody has built or on hospital grounds. Without room for one the call goes on without it. Nobody can break, build or blow up anything there.
-Once the call is over and nobody is within 24 blocks, the world gets back exactly what was there, trees included, also after a restart. A chest with loot in it stays.
+**Every call has its own building**, and most of the patients and the mini-boss are in it. Code Zwart has its own permanent ones. `tools/call_buildings.py` draws them, `world/CallBuilding.java` puts them up
+within 24 blocks of the address when the team gets close, on natural ground only: never where somebody has built or on hospital grounds. Without room for one (steep hills, water) the call goes on without it.
+Nobody can break, build or blow up anything there. Once the call is over and nobody is within 24 blocks, the world gets back exactly what was there, trees included, also after a restart. A chest with loot in it stays.
+
+| Call | Building |
+|---|---|
+| Routine Call | an ordinary Flemish house, or frituur 't Infarctje |
+| Pediatric Ward Outbreak | daycare De Bijtertjes, with a ball pit |
+| Flu Season | the vaccination tent |
+| Strike Day | the picket line: three union tents and burning barrels (outdoors) |
+| Full Moon | the observatory |
+| Power Outage | the emergency generator, which is being looked at |
+| Boron & Boulpaep Exam Week | the study library |
+| RIZIV Audit | the RIZIV office, four counters, none of them open |
+| Hypochondriac Convention | the parish hall |
+| Lawyers on Site | the courthouse |
+| Anatomy Night | the anatomical theatre |
+| Diving Club Party | the pool, with the decompression chamber |
+| Pharma Congress | the congress hall |
+| Private Clinic | Kliniek De Gouden Heup, two floors |
+| Burns Unit Overflow | the burnt-out wing |
+| Closed Ward Open Day | the closed ward |
+| House Call in a Krot | the krot |
+| Fall on the Springkasteel | the springkasteel |
+| Man Stuck in a Chimney | the house under the chimney |
 
 **Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
 Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Director, Professor Boulpaep
@@ -794,13 +816,11 @@ change the amount). When Professor Boron takes over a call, there is none.
 | The Barrier | Code Zwart, Geriatrie | 5–8 gold ingots, 8–12 iron ingots, 2–3 diamonds |
 | De Giscorrectie | Code Zwart, Studentengeneeskunde | 10–14 Bottles o' Enchanting, 12–20 lapis lazuli, 1–2 diamonds |
 
-**Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar, a third of the zombies,
-skeletons and illagers that spawn in the overworld wear a Santa hat, and on a call all of them do (only for show: no armor, and no shade from the sun).
+**Kerstwacht (24 December to 6 January).** Somebody has to work over Christmas. By the server's own calendar:
 One day in four, one of the calls on the board is a **Man Stuck in a Chimney** (+50%), in the hardest colour somebody in the hospital
 can take right now, with or without a Spoedarts. Once the patients are treated he gets out: **De Kerstman** (BMI 41, refuses his statins), about as tough as the other
-mini-bosses of that colour, with Overworked Elves instead of interns. He drops his **Kerstmuts** (a hat for show, also 5% from patients who
-wear one), cookies and a lump of coal, on top of the normal loot. The chimney is made of display entities, so it leaves no blocks behind.
-After the holidays it all stops by itself; the config option `kerstwacht` can force it `"on"` or `"off"`. `tools/kerst_assets.py` makes the hat and the present.
+mini-bosses of that colour, with Overworked Elves instead of interns. He drops cookies and a lump of coal, on top of the normal loot. The chimney's top is made of display entities,
+so it leaves no blocks behind. After the holidays it all stops by itself; the config option `kerstwacht` can force it `"on"` or `"off"`. `tools/kerst_assets.py` makes the present.
 
 **Signature attacks.** Every boss (calls, Code Zwart, exams and the PhD) has its own look and one attack of its own, about every 10 seconds.
 It always warns first with a pose, a line of text and particles where it will land, and the boss stands still meanwhile
@@ -915,7 +935,7 @@ on top of their usual drops. Night-shift patients who are still around after daw
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call home` (the free ride after a cleared call), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
-call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin here <colour> <name>` (a special call, such as `rood burns_unit`, `oranje krot` or `groen springkasteel`), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin here <colour> <name>` (a special call or a modifier, such as `rood burns_unit`, `groen springkasteel`, `geel flu_season` or `groen none`), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at

@@ -98,15 +98,6 @@ enum SpecialCall {
     /** triage: one of the colours in {@link #bosses}. */
     Calls.Offer offer(Triage triage, int bearing) { return new Calls.Offer(triage, modifier, bosses.get(triage), bearing); }
 
-    /** What stands at the address, or null for most calls. */
-    CallBuilding.Kind building() {
-        return switch (this) {
-            case KROT -> CallBuilding.Kind.KROT;
-            case SPRINGKASTEEL -> CallBuilding.Kind.SPRINGKASTEEL;
-            default -> null;
-        };
-    }
-
     // ── the twists ──
 
     /** Once a second, while there are still patients. building: null if there is none (or no room for it). Returns whom an extra patient goes for, or null. */
