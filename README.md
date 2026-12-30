@@ -546,7 +546,7 @@ Spiders*, witches *Quack Doctors*, endermen *Sleepwalkers*, pillagers *Pharma
 Reps*, and so on. Zombies wear patient gowns, some skeletons too. Creepers, spiders and witches have new
 skins (a creeper in a gown, a spider with a red cross, a witch in a white nurse's outfit).
 
-**Rare variants (about 1 in 60):** a gold ★ name that shows from a distance, also through walls, twice the health and 30% bigger (normal size where there is no room, like a low cave):
+**Rare variants (about 1 in 60):** a gold ★ name that shows from a distance, also through walls, twice the health and 30% bigger (normal size where there is no room, like a low cave, and on calls and other events, where they have to fit through doors):
 *Escaped Patient*, *Anatomy Lab Skeleton* (white coat and scrub cap), *Mass Casualty Event*, *Escaped Lab
 Specimen*, *Homeopath*, *Night-Shift Ghost*, *Big Pharma* and more. Killed by a player, they drop 1–2
 Patient Files, with a 15% chance of a Training Position and a 5% chance of a RIZIV Number. An Escaped
@@ -942,6 +942,8 @@ spread over the steps: once you've treated your share for a step, at most 6 are 
 the ramps, the agora) can't leave it until the boss is down: you're put back where you last stood. Not inside yet? Then you can still walk in, late colleagues too, but not out
 again, and from outside you can't hurt the boss. If you die you're out, and you may walk back in. Log out and you're still in there when you come back. The boss can't leave either. Giving up the
 call opens the room.
+
+**Doors don't stop the patients.** Nobody on a Code Zwart is taller than 2 blocks (wither skeletons are a bit shorter there), only the mini-boss can be, and they walk through open cabin doors, gates and tape.
 
 **They repair themselves.** When a team arrives for a new Code Zwart, the whole building is put back the way it was: walls, furniture, patients, the loot in
 the barrels and a new supply crate. So it doesn't matter if the last visitors looted it and took the walls home. Anything players built or
