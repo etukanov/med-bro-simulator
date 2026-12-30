@@ -11,6 +11,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import nl.hospimc.Config;
 import nl.hospimc.block.BouwhekBlock;
 import nl.hospimc.worldgen.BouwwerfStructure;
@@ -78,8 +81,10 @@ abstract class Site extends Building {
         List<ServerPlayer> team();
         int kills();
         int killsNeeded();
-        /** Lets patients come, up to the number the call allows at once. */
-        void waves(List<ServerPlayer> inZone);
+        /** Lets patients come, up to the number the call allows at once. Nobody comes any more when all of them are treated. */
+        default void waves(List<ServerPlayer> inZone) { waves(inZone, 1); }
+        /** The same, but only a few at a time once this share (0 to 1) of all patients is treated: the others are waiting further on in the building. */
+        void waves(List<ServerPlayer> inZone, double share);
         void patient(ServerPlayer target, BlockPos at);
         /** Patients around p, a bit out of reach. */
         void ambush(ServerPlayer p, int count);
@@ -187,6 +192,19 @@ abstract class Site extends Building {
     /** Where the boss comes from. Null: near the team. */
     BlockPos bossSpot() { return null; }
 
+    /** The room of the boss, as boxes in the coordinates of the drawing: x, y, z of one corner and of the other. It is locked while the boss is alive. */
+    abstract int[][] bossRoom();
+
+    private List<BoundingBox> room;
+
+    /** The same, in the world. */
+    List<BoundingBox> room() {
+        if (room == null) room = java.util.Arrays.stream(bossRoom()).map(b -> BoundingBox.fromCorners(at(b[0], b[1], b[2]), at(b[3], b[4], b[5]))).toList();
+        return room;
+    }
+
+    boolean inRoom(BlockPos pos) { return room().stream().anyMatch(b -> b.isInside(pos)); }
+
     /** Once a second while the boss is alive: true if it is somewhere it can't come back from by itself. It then returns to {@link #bossSpot}. */
     boolean lost(Mob boss) { return false; }
 
@@ -203,6 +221,17 @@ abstract class Site extends Building {
 
     /** Where the next patient comes from. Null: not now. */
     BlockPos patientSpot(ServerPlayer target, RandomSource r) { return inside(target.blockPosition(), 8, 16); }
+
+    /** A free spot in the building that target can see, not right next to them, for a mob this high. Null: not now. */
+    BlockPos sameRoom(ServerPlayer target, int headroom) {
+        for (int i = 0; i < 8; i++) {
+            BlockPos p = i < 4 ? inside(target.blockPosition(), 7, 14, headroom) : inside(target.blockPosition(), 4, 8, headroom);
+            if (p == null) continue;
+            Vec3 head = new Vec3(p.getX() + 0.5, p.getY() + 1.5, p.getZ() + 0.5);
+            if (level.clip(new ClipContext(target.getEyePosition(), head, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, target)).getType() == HitResult.Type.MISS) return p;
+        }
+        return null;
+    }
 
     /** A free spot around center that is in the building, and dry. */
     BlockPos inside(BlockPos center, int min, int max) { return inside(center, min, max, 2); }

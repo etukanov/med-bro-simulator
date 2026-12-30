@@ -82,7 +82,8 @@ final class Ferry extends Site {
                 keep(ModBlocks.HAND_GEL);
                 washed(raid);
             }
-            case BUFFETS, CABINS, HORN -> { if (raid.kills() < raid.killsNeeded()) raid.waves(inZone); }
+            case BUFFETS -> raid.waves(inZone, (closed.size() + 1) / (BUFFETS + 1.0));   // some for every deck
+            case CABINS, HORN -> raid.waves(inZone);
             case CALLED -> { if (now - calledAt >= CALL_TICKS) raid.boss(inZone.getFirst()); }
         }
     }
@@ -176,6 +177,10 @@ final class Ferry extends Site {
         calledAt = now - CALL_TICKS;
         step = Steps.CALLED;
     }
+
+    /** The pool deck. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{14, POOL_DECK, 12, 67, 27, 28}}; }
 
     @Override
     BlockPos bossSpot() { return at(BAR); }

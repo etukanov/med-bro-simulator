@@ -91,10 +91,10 @@ final class Mutualiteit extends Site {
         switch ((Steps) step) {
             case FORM -> keep(ModBlocks.TICKET_MACHINE);
             case STAMPS -> {
-                if (raid.kills() < raid.killsNeeded()) raid.waves(inZone);
+                raid.waves(inZone, (stamps + 1) / (STAMPS + 1.0));   // some for every floor
                 if (stamping) stamp(raid, inZone);
             }
-            case BELL -> { if (raid.kills() < raid.killsNeeded()) raid.waves(inZone); }
+            case BELL -> raid.waves(inZone);
             case BREAK -> { if (now - rang >= BREAK_TICKS) raid.boss(inZone.getFirst()); }
         }
     }
@@ -165,6 +165,10 @@ final class Mutualiteit extends Site {
         rang = now - BREAK_TICKS;
         step = Steps.BREAK;
     }
+
+    /** The top floor. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{14, 15, 14, 38, 20, 33}}; }
 
     @Override
     BlockPos bossSpot() {

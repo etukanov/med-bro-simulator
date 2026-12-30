@@ -125,6 +125,10 @@ final class Bouwwerf extends Site {
     }
 
     /** Number 743 gets up: his seat is a normal bench from now on. Null if he has left it already. */
+    /** The waiting hall; its window side is round. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{38, 0, 11, 49, 6, 23}, {50, 0, 12, 51, 6, 22}, {52, 0, 13, 52, 6, 21}, {53, 0, 15, 53, 6, 19}}; }
+
     @Override
     BlockPos bossSpot() {
         for (StructureBlockInfo i : all(ModBlocks.NUMBER_743)) {

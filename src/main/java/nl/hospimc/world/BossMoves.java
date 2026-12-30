@@ -152,6 +152,16 @@ public final class BossMoves {
             if (!level.isPositionEntityTicking(f.boss.blockPosition())) continue;   // nobody near: it waits
             if (f.move == null) {
                 if (level.getGameTime() < f.next || !f.boss.onGround() && !f.boss.isInWater() || f.boss.isPassenger()) continue;
+                Site room = ZWART.contains(f.look) ? Calls.roomOf(f.boss) : null;
+                if (room != null && f.attacks % (f.boss.getHealth() < f.boss.getMaxHealth() / 2 ? 2 : 3) == 1) {   // in turns with its own attack
+                    Move m = new WholeRoom(level, f.boss, f.look, room.room());
+                    f.attacks++;
+                    if (m.begin()) {
+                        f.move = m;
+                        f.boss.setNoAi(true);
+                        continue;
+                    }
+                }
                 Move m = f.look == BossLook.MINISTER_OF_HEALTH ? ministerMove(f.attacks, level, f.boss) : move(f.look, level, f.boss);
                 LivingEntity target = f.boss.getTarget();
                 if (target == null || !canBeHit(target) || f.boss.distanceTo(target) > m.range || !f.boss.hasLineOfSight(target)) continue;
@@ -170,6 +180,231 @@ public final class BossMoves {
                 f.next = level.getGameTime() + (ZWART.contains(f.look) && f.boss.getHealth() < f.boss.getMaxHealth() / 2 ? f.move.pause / 2 : f.move.pause);
                 f.move = null;
             }
+        }
+    }
+
+    /**
+     * What every boss of a Code Zwart building does in turns with its own attack: it jumps to a corner of its room and hits the whole room at once.
+     * Running away doesn't help, and the room is locked. The only safe places are the green circles, which are always within a short walk for everybody.
+     */
+    private static final class WholeRoom extends Move {
+        static final double RADIUS = 2.2, TIMES = 1.3;
+        static final int WARNING = 110, REST = 40;
+        /** How far everybody has to walk to a circle, at least and at most, in blocks. */
+        static final int NEAREST = 5, FURTHEST = 14;
+        private static final int GREEN_GLASS = 0x35FF6A;
+        final List<net.minecraft.world.level.levelgen.structure.BoundingBox> room;
+        final BossLook look;
+        final List<Vec3> safe = new ArrayList<>();
+        /** Where the floor is: that's where everything happens. */
+        final List<BlockPos> ground = new ArrayList<>();
+
+        WholeRoom(ServerLevel l, Mob b, BossLook look, List<net.minecraft.world.level.levelgen.structure.BoundingBox> room) {
+            super(l, b, 64, 8);
+            this.look = look;
+            this.room = room;
+        }
+
+        private List<LivingEntity> inside() {
+            List<LivingEntity> in = new ArrayList<>();
+            for (var box : room) in.addAll(level.getEntitiesOfClass(LivingEntity.class, AABB.of(box).inflate(0, 1, 0), e -> mayHit(e) && !in.contains(e) && inRoom(e.blockPosition())));
+            return in;
+        }
+
+        private boolean inRoom(BlockPos p) { return room.stream().anyMatch(b -> b.isInside(p)); }
+
+        private boolean open(BlockPos p) {
+            var shape = level.getBlockState(p).getCollisionShape(level, p);
+            return shape.isEmpty() || shape.max(net.minecraft.core.Direction.Axis.Y) <= 0.51 && shape.max(net.minecraft.core.Direction.Axis.Y) >= 0;
+        }
+
+        private boolean canStand(BlockPos p) {
+            if (!inRoom(p) || !open(p) || !level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()) return false;
+            return !level.getFluidState(p).isEmpty() || !level.getBlockState(p.below()).getCollisionShape(level, p.below()).isEmpty();
+        }
+
+        /** Where your feet are when you stand here: on a carpet or half a block a bit higher or lower. */
+        private Vec3 feet(BlockPos p) {
+            var in = level.getBlockState(p).getCollisionShape(level, p);
+            var under = level.getBlockState(p.below()).getCollisionShape(level, p.below());
+            double up = !in.isEmpty() ? in.max(net.minecraft.core.Direction.Axis.Y) : under.isEmpty() ? 0 : under.max(net.minecraft.core.Direction.Axis.Y) - 1;
+            return Vec3.atBottomCenterOf(p).add(0, up, 0);
+        }
+
+        /** Everywhere in the room you can walk to from here, and how many steps that is. */
+        private Map<BlockPos, Integer> walk(BlockPos from) {
+            Map<BlockPos, Integer> steps = new java.util.LinkedHashMap<>();
+            BlockPos start = null;
+            for (int dy = 0; dy >= -4 && start == null; dy--) if (canStand(from.offset(0, dy, 0))) start = from.offset(0, dy, 0);
+            for (BlockPos p : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(1, 1, 1))) if (start == null && canStand(p)) start = p.immutable();
+            if (start == null) return steps;
+            java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>(List.of(start));
+            steps.put(start, 0);
+            while (!todo.isEmpty()) {
+                BlockPos p = todo.poll();
+                for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) for (int dy = 1; dy >= -3; dy--) {
+                    BlockPos q = p.relative(d).above(dy);
+                    if (!canStand(q)) continue;
+                    if (dy == 1 && !open(p.above(2))) continue;
+                    boolean clear = true;
+                    for (int y = q.getY() + 1; y <= p.getY() + 1; y++) clear &= open(q.atY(y));
+                    if (clear && steps.putIfAbsent(q, steps.get(p) + 1) == null) todo.add(q);
+                    break;
+                }
+            }
+            return steps;
+        }
+
+        /** Dry, and with floor on every side, at most this much higher or lower (benches). */
+        private boolean fits(BlockPos p, Set<BlockPos> floor, int uneven) {
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+                boolean found = false;
+                for (int y = -uneven; y <= uneven; y++) found |= floor.contains(p.offset(x, y, z)) && level.getFluidState(p.offset(x, y, z)).isEmpty();
+                if (!found) return false;
+            }
+            return true;
+        }
+
+        /** Adds a safe circle at a random place this far away: on a flat piece of floor if there is one, else wherever it fits. */
+        private boolean circle(Map<BlockPos, Integer> steps, List<LivingEntity> players, int min, int max, double apart) {
+            for (int uneven = 0; uneven <= 2; uneven++) if (circle(steps, players, min, max, apart, uneven)) return true;
+            return false;
+        }
+
+        private boolean circle(Map<BlockPos, Integer> steps, List<LivingEntity> players, int min, int max, double apart, int uneven) {
+            List<BlockPos> spots = new ArrayList<>();
+            steps.forEach((p, n) -> {
+                Vec3 at = Vec3.atBottomCenterOf(p);
+                if (n >= min && n <= max && (uneven == 2 ? level.getFluidState(p).isEmpty() : fits(p, steps.keySet(), uneven)) && safe.stream().allMatch(s -> s.distanceTo(at) >= apart)
+                        && (min == 0 || players.stream().allMatch(v -> flat(v.position().subtract(at)) > RADIUS + 0.5))) spots.add(p);
+            });
+            return !spots.isEmpty() && safe.add(feet(spots.get(level.getRandom().nextInt(spots.size()))));
+        }
+
+        @Override
+        boolean begin() {
+            List<LivingEntity> players = inside().stream().filter(v -> v instanceof ServerPlayer).toList();
+            if (players.isEmpty()) return false;
+            List<Map<BlockPos, Integer>> walks = players.stream().map(v -> walk(v.blockPosition())).toList();
+            // One within reach of everybody, and then some more, so there is a choice.
+            for (Map<BlockPos, Integer> w : walks) {
+                if (w.entrySet().stream().anyMatch(e -> e.getValue() <= FURTHEST && safe.contains(feet(e.getKey())))) continue;
+                if (!circle(w, players, NEAREST, FURTHEST, 0)) circle(w, players, 0, FURTHEST, 0);
+            }
+            if (safe.isEmpty()) return false;
+            for (int i = safe.size(); i < 2 + Math.max(0, players.size() - 2) / 2; i++) circle(walks.get(level.getRandom().nextInt(walks.size())), players, NEAREST, FURTHEST, 6);
+            Set<BlockPos> all = new HashSet<>();
+            walks.forEach(w -> all.addAll(w.keySet()));
+            ground.addAll(all);
+            Vec3 corner = corner(all);
+            if (corner != null) {
+                puff();
+                boss.stopRiding();
+                boss.getNavigation().stop();
+                boss.setDeltaMovement(Vec3.ZERO);
+                boss.teleportTo(corner.x, corner.y, corner.z);
+                boss.resetFallDistance();
+                puff();
+            }
+            sound(boss.position(), SoundEvents.ENDERMAN_TELEPORT, 3f, 0.6f);
+            sound(boss.position(), SoundEvents.RAID_HORN.value(), 6f, 0.8f);
+            aim(safe.getFirst());
+            pose(BossLook.Cast.RAISE);
+            for (Vec3 s : safe) textProp(Component.literal("SAFE\n▼").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD), s.add(0, 2.6, 0), 2f);
+            for (LivingEntity v : players) {
+                ServerPlayer p = (ServerPlayer) v;
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(3, 60, 10));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Get in a green circle!").withStyle(ChatFormatting.GREEN)));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("⚠ THE WHOLE ROOM ⚠").withStyle(ChatFormatting.RED, ChatFormatting.BOLD)));
+                p.sendSystemMessage(Component.literal("☠ " + boss.getName().getString().replace("☠ ", "") + ": " + line()).withStyle(ChatFormatting.DARK_PURPLE));
+            }
+            return true;
+        }
+
+        private String line() {
+            return switch (look) {
+                case NUMBER_743 -> "\"NOW SERVING: ALL NUMBERS. AT ONCE.\"";
+                case SHIPS_COOK -> "\"All you can eat? ALL OF YOU WILL EAT!\"";
+                case CLERK_LOKET_4 -> "\"Wrong form. Wrong floor. EVERYBODY: REFUSED!\"";
+                case BARRIER -> "\"LEVEL -1 IS FULL. PLEASE LEAVE. YOU CAN'T.\"";
+                default -> "\"The average was too high. Minus points for the WHOLE ROOM!\"";
+            };
+        }
+
+        private void puff() { particle(ParticleTypes.PORTAL, boss.getX(), boss.getY() + 1, boss.getZ(), 60, 0.6, 0.6); }
+
+        /** The corner furthest away from the safe circles where it fits. */
+        private Vec3 corner(Set<BlockPos> floor) {
+            int x0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z0 = Integer.MAX_VALUE, z1 = Integer.MIN_VALUE;
+            for (BlockPos p : floor) {
+                x0 = Math.min(x0, p.getX());
+                x1 = Math.max(x1, p.getX());
+                z0 = Math.min(z0, p.getZ());
+                z1 = Math.max(z1, p.getZ());
+            }
+            Vec3 best = null;
+            double furthest = -1;
+            for (int[] c : new int[][]{{x0, z0}, {x0, z1}, {x1, z0}, {x1, z1}}) {
+                List<BlockPos> nearby = floor.stream().sorted(java.util.Comparator.comparingInt((BlockPos p) -> Math.abs(p.getX() - c[0]) + Math.abs(p.getZ() - c[1]))).toList();
+                BlockPos spot = nearby.stream().limit(80).filter(p -> fits(p, floor, 0) && bossFits(p)).findFirst()   // not on a railing or a bench
+                        .orElseGet(() -> nearby.stream().filter(this::bossFits).findFirst().orElse(null));
+                if (spot == null) continue;
+                Vec3 at = feet(spot);
+                double away = safe.stream().mapToDouble(s -> s.distanceTo(at)).min().orElse(0);
+                if (away > furthest) {
+                    furthest = away;
+                    best = at;
+                }
+            }
+            return best;
+        }
+
+        private boolean bossFits(BlockPos p) {
+            if (!level.getFluidState(p).isEmpty()) return false;
+            Vec3 at = feet(p);
+            return level.noCollision(boss, boss.getBoundingBox().move(at.subtract(boss.position())).deflate(0.01));
+        }
+
+        private boolean isSafe(LivingEntity v) { return safe.stream().anyMatch(s -> flat(v.position().subtract(s)) <= RADIUS + 0.3 && Math.abs(v.getY() - s.y) < 2.5); }
+
+        @Override
+        boolean tick(int t) {
+            if (t < WARNING) {
+                if (t % 4 == 0) for (Vec3 s : safe) {
+                    ring(s, RADIUS, GREEN_GLASS);
+                    for (double y = 0.4; y < 2.4; y += 0.4) dust(GREEN_GLASS, s.x, s.y + y, s.z);
+                }
+                // The floor turns red, more and more.
+                for (int i = 0; i < 3 + t / 8; i++) {
+                    BlockPos p = ground.get(level.getRandom().nextInt(ground.size()));
+                    Vec3 at = Vec3.atBottomCenterOf(p);
+                    if (safe.stream().allMatch(s -> flat(at.subtract(s)) > RADIUS + 0.5)) dust(RED, at.x, at.y + 0.2, at.z);
+                }
+                if (t % 20 == 10) {
+                    Component left = Component.literal("⚠ Get in a green circle! " + ((WARNING - t) / 20)).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD);
+                    for (LivingEntity v : inside()) if (v instanceof ServerPlayer p) {
+                        p.sendOverlayMessage(isSafe(v) ? Component.literal("✔ Safe. Stay here! " + ((WARNING - t) / 20)).withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD) : left);
+                        level.playSound(null, v.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 1.5f, 0.7f + t / 100f);
+                    }
+                }
+                return false;
+            }
+            if (t > WARNING) return t >= WARNING + REST;   // out of breath: come and get it
+            pose(BossLook.Cast.SWING);
+            for (int i = 0; i < Math.min(60, ground.size()); i++) {
+                BlockPos p = ground.get(level.getRandom().nextInt(ground.size()));
+                Vec3 at = Vec3.atBottomCenterOf(p);
+                if (safe.stream().allMatch(s -> flat(at.subtract(s)) > RADIUS + 1)) particle(i % 3 == 0 ? ParticleTypes.EXPLOSION : ParticleTypes.LARGE_SMOKE, at.x, at.y + 0.6, at.z, 2, 0.4, 0.05);
+            }
+            for (LivingEntity v : inside()) {
+                if (isSafe(v)) {
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("✔ Missed you.").withStyle(ChatFormatting.GREEN));
+                    continue;
+                }
+                level.playSound(null, v.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2f, 0.7f);
+                if (hit(v, TIMES) && v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("✘ That was the whole room. The green circle wasn't.").withStyle(ChatFormatting.RED));
+            }
+            return false;
         }
     }
 
