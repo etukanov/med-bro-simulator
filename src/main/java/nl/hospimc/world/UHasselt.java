@@ -261,6 +261,10 @@ final class UHasselt extends Site {
         step = Steps.CORRECTING;
     }
 
+    /** The agora. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{52, -1, 13, 74, 4, 35}}; }
+
     @Override
     BlockPos bossSpot() { return at(AGORA); }
 

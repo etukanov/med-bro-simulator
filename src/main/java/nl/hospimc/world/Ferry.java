@@ -178,6 +178,10 @@ final class Ferry extends Site {
         step = Steps.CALLED;
     }
 
+    /** The pool deck. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{14, POOL_DECK, 12, 67, 27, 28}}; }
+
     @Override
     BlockPos bossSpot() { return at(BAR); }
 

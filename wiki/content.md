@@ -199,7 +199,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Special calls.** Many Oranje and Rood calls have their own patients, boss and twist. **Anatomy Night**: some skeletons get up again. **Diving Club Party**: you jump high and fall slowly. **Pharma Congress**: free samples with random side effects. **Private Clinic**: insured patients with extra hearts. **Burns Unit Overflow**: hits set you on fire. **Closed Ward Open Day**: don't sprint, they hear you.
 
-**Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short at the start makes everybody there hit harder and walk faster. A helper who dies on the call still counts. Alone, without Bijscholing courses on your gear? Bring a stretcher. Patients you leave behind in another room come after you.
+**Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short at the start makes everybody there hit harder and walk faster. A helper who dies on the call still counts. Alone, without Bijscholing courses on your gear? Bring a stretcher. Patients you leave behind in another room come after you. The **boss room locks** behind you until the boss is down. When the boss jumps to a corner and the floor turns red, run to a **green circle**: it hits the whole room.
 
 **Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Until then nobody can break or place blocks in it. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 

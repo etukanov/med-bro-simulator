@@ -192,6 +192,19 @@ abstract class Site extends Building {
     /** Where the boss comes from. Null: near the team. */
     BlockPos bossSpot() { return null; }
 
+    /** The room of the boss, as boxes in the coordinates of the drawing: x, y, z of one corner and of the other. It is locked while the boss is alive. */
+    abstract int[][] bossRoom();
+
+    private List<BoundingBox> room;
+
+    /** The same, in the world. */
+    List<BoundingBox> room() {
+        if (room == null) room = java.util.Arrays.stream(bossRoom()).map(b -> BoundingBox.fromCorners(at(b[0], b[1], b[2]), at(b[3], b[4], b[5]))).toList();
+        return room;
+    }
+
+    boolean inRoom(BlockPos pos) { return room().stream().anyMatch(b -> b.isInside(pos)); }
+
     /** Once a second while the boss is alive: true if it is somewhere it can't come back from by itself. It then returns to {@link #bossSpot}. */
     boolean lost(Mob boss) { return false; }
 

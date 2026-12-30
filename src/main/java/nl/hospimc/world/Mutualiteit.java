@@ -166,6 +166,10 @@ final class Mutualiteit extends Site {
         step = Steps.BREAK;
     }
 
+    /** The top floor. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{14, 15, 14, 38, 20, 33}}; }
+
     @Override
     BlockPos bossSpot() {
         light(STAMPS + 1, true);

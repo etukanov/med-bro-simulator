@@ -157,6 +157,10 @@ final class Parking extends Site {
     }
 
     /** Right in front of the exit. The lights come back on: this one wants you to see it. */
+    /** Level -1, without the ramps. */
+    @Override
+    int[][] bossRoom() { return new int[][] {{10, -6, 5, 39, -2, 38}, {1, -6, 20, 9, -2, 38}, {40, -6, 23, 46, -2, 38}, {40, -6, 5, 46, -2, 11}}; }
+
     @Override
     BlockPos bossSpot() {
         lights(true);

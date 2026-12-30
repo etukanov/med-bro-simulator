@@ -803,6 +803,10 @@ Professor Boron, the Head of the Burns Unit, De Kerstman, the Ship's Cook and De
 the Poison, Nefrologie the Wither, and the Antigif ampoule makes both shorter. The ordinary hits of these bosses don't do this. Below half health the five Code Zwart bosses
 wait only half as long between two attacks.
 
+**The whole room.** Every Code Zwart boss takes turns with a second attack: every third one, and every second one below half health. It jumps to a corner of its
+room, the floor turns red, and 5.5 seconds later it hits **everybody in the room** for 1.3× its normal damage (helpers half), however far away you are. The only safe
+places are the **green circles** marked SAFE: at least one within 14 blocks' walk of everybody, usually two to choose from, and more for a big team. Afterwards the boss is out of breath for 2 seconds.
+
 **Three Code Zwart bosses hit through your armor**: Number 743, the Barrier and De Giscorrectie ignore 30% of it with every hit, helpers' armor included. They say so when they show up.
 
 **Mini-bosses and hostile mobs are on the same side.** They can't hurt each other, so a stray arrow no longer makes a boss turn round and fight its own patients.
@@ -923,6 +927,11 @@ the square in front of De Mutualiteit are open to everybody. Creative and specta
 **The patients come with you.** Whoever is left behind more than 18 blocks away or on another floor, or is stuck where nobody can reach them, turns up in the room
 you're in after a few seconds, as wounded as they were (at most 4 a second, not while you or a helper are fighting them). The 38 patients are also
 spread over the steps: once you've treated your share for a step, at most 6 are around until you get on with it.
+
+**The room of the boss locks too.** Once the mini-boss is there, whoever is in its room (the waiting hall, the pool deck, the top floor, level -1 without
+the ramps, the agora) can't leave it until the boss is down: you're put back where you last stood. Not inside yet? Then you can still walk in, late colleagues too, but not out
+again, and from outside you can't hurt the boss. If you die you're out, and you may walk back in. Log out and you're still in there when you come back. The boss can't leave either. Giving up the
+call opens the room.
 
 **They repair themselves.** When a team arrives for a new Code Zwart, the whole building is put back the way it was: walls, furniture, patients, the loot in
 the barrels and a new supply crate. So it doesn't matter if the last visitors looted it and took the walls home. Anything players built or

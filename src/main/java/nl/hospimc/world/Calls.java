@@ -352,6 +352,9 @@ public final class Calls {
         ServerBossEvent bossBar;
         /** Patients who don't get to the team: in another room, or somewhere they can't get away from. */
         Map<UUID, Behind> leftBehind = Map.of();
+        /** Who is locked in with the boss, and where in the room they last stood; and the boss itself. */
+        final Map<UUID, net.minecraft.world.phys.Vec3> inRoom = new HashMap<>();
+        net.minecraft.world.phys.Vec3 bossInRoom;
         /** Only on the Christmas call, until he's out. */
         Chimney chimney;
         /** The building of a Code Zwart call; null for every other call. */
@@ -991,6 +994,7 @@ public final class Calls {
         CallPlaces.init();
         CommandRegistrationCallback.EVENT.register((d, ctx, sel) -> registerCommand(d));
 
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> !fromOutside(victim, source));
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity.level() instanceof ServerLevel level)) return;
             if (entity instanceof ServerPlayer p) { onPartyDeath(p); return; }
@@ -1172,6 +1176,7 @@ public final class Calls {
     public static void tick(MinecraftServer s) {
         Chimney.tickStray();
         LootChest.tick(s);
+        if (s.getTickCount() % 5 == 0) for (Active a : List.copyOf(CALLS.values())) lockRoom(a);
         if (s.getTickCount() % 20 != 0) return;
         tickStragglers();
         for (Active a : List.copyOf(CALLS.values())) {
@@ -1763,6 +1768,78 @@ public final class Calls {
             level.addFreshEntity(book);
             level.playSound(null, boss.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 1f, 0.5f);
         }
+    }
+
+    // ── the locked room of the boss ──
+
+    /** Further away than this from where they were in the room, somebody was taken out of it by something else (an operator): let them go. */
+    private static final int ROOM_LEASH = 64;
+
+    /** Where the boss of this call has to stay, or null if it goes where it likes. */
+    static Site roomOf(Mob boss) {
+        UUID id = callIdOf(boss);
+        Active a = id == null ? null : CALLS.get(id);
+        return a == null || a.stage != Stage.BOSS || !boss.getUUID().equals(a.boss) ? null : a.site;
+    }
+
+    /**
+     * Until the boss is down nobody of the team gets out of its room any more. Whoever is outside can walk in, and then stays too. Dying, logging out
+     * and the end of the call get you out. The boss stays in there as well.
+     */
+    private static void lockRoom(Active a) {
+        if (a.site == null || a.stage != Stage.BOSS) {
+            a.inRoom.clear();
+            a.bossInRoom = null;
+            return;
+        }
+        ServerLevel level = a.site.level;
+        List<ServerPlayer> online = partyOnline(a);
+        a.inRoom.keySet().removeIf(id -> online.stream().noneMatch(p -> p.getUUID().equals(id)));
+        for (ServerPlayer p : online) {
+            if (!p.isAlive() || p.isCreative() || p.isSpectator() || p.level() != level) {
+                a.inRoom.remove(p.getUUID());
+                continue;
+            }
+            net.minecraft.world.phys.Vec3 last = a.inRoom.get(p.getUUID());
+            if (a.site.inRoom(p.blockPosition())) {
+                if (last == null) {
+                    p.sendSystemMessage(Component.literal("🔒 The room locks behind you. Nobody leaves until " + a.bossSpec().name + " is down.").withStyle(ChatFormatting.RED));
+                    level.playSound(null, p.blockPosition(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.HOSTILE, 1.5f, 0.6f);
+                }
+                if (last == null || p.onGround() || p.isInWater()) a.inRoom.put(p.getUUID(), p.position());
+            } else if (last != null) {
+                if (last.distanceToSqr(p.position()) > ROOM_LEASH * ROOM_LEASH) {
+                    a.inRoom.remove(p.getUUID());
+                    continue;
+                }
+                p.stopRiding();
+                p.teleportTo(level, last.x, last.y, last.z, Set.of(), p.getYRot(), p.getXRot(), true);
+                p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                p.syncVelocity = true;
+                p.resetFallDistance();
+                level.playSound(null, p.blockPosition(), SoundEvents.CHEST_LOCKED, SoundSource.PLAYERS, 1f, 0.8f);
+                p.sendOverlayMessage(Component.literal("🔒 Locked until " + a.bossSpec().name + " is down.").withStyle(ChatFormatting.RED));
+            }
+        }
+        if (!(level.getEntity(a.boss) instanceof Mob boss) || !boss.isAlive()) return;
+        if (a.site.inRoom(boss.blockPosition())) {
+            if (boss.onGround()) a.bossInRoom = boss.position();
+        } else if (a.bossInRoom != null && !BossMoves.isBusy(boss) && !a.site.lost(boss)) {   // lost: see tickBoss
+            boss.stopRiding();
+            boss.getNavigation().stop();
+            boss.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            boss.teleportTo(a.bossInRoom.x, a.bossInRoom.y, a.bossInRoom.z);
+            boss.resetFallDistance();
+        }
+    }
+
+    /** Shooting the boss from outside its room does nothing. */
+    private static boolean fromOutside(LivingEntity victim, net.minecraft.world.damagesource.DamageSource source) {
+        if (!(victim instanceof Mob boss) || !boss.entityTags().contains(BOSS_TAG) || !(source.getEntity() instanceof ServerPlayer p) || p.isCreative()) return false;
+        Site site = roomOf(boss);
+        if (site == null || site.inRoom(p.blockPosition())) return false;
+        p.sendOverlayMessage(Component.literal("🔒 You can't hurt it from out here. Go in: the door only locks behind you.").withStyle(ChatFormatting.RED));
+        return true;
     }
 
     /** The mini-boss fell out of the building: back to where it came from, as healthy as it was. */
