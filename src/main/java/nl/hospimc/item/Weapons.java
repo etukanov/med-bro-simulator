@@ -1160,14 +1160,14 @@ public final class Weapons {
     public static class PraktijkPc extends MedicalWeapon {
         private static final int MELEE_COOLDOWN = 300, RANGED_COOLDOWN = 20;
         private static final double RADIUS = 5;
-        private static final int DISKS = 3;
-        private static final float DISK_DAMAGE = 8f, FAN = 5f;
+        /** One hard hit instead of a fan of three light ones (Eldar, 2026-12-30). */
+        private static final float DISK_DAMAGE = 16f;
 
         public PraktijkPc(Properties props) {
             super(props, EnumSet.of(Rank.HUISARTS), "Huisarts", MELEE_COOLDOWN, "Windows XP. The practice software runs on nothing else.",
                     hit("+0.5 ♥ for you, 25% chance they get a pop-up: Slowness II + Blindness for 2s"),
                     melee(MELEE_COOLDOWN, "\"updating, please wait\", Slowness IV for 3s to enemies within " + (int) RADIUS + " blocks, and mobs forget about you. +4 ♥ for you"),
-                    ranged(RANGED_COOLDOWN, "throw a fan of " + DISKS + " floppy disks, " + (int) DISK_DAMAGE + " damage each"),
+                    ranged(RANGED_COOLDOWN, "throw a floppy disk, " + (int) DISK_DAMAGE + " damage"),
                     SWITCH_STANCE);
         }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
@@ -1187,8 +1187,7 @@ public final class Weapons {
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }
             if (ClassKit.ranged(stack)) {
-                for (int i = 0; i < DISKS; i++)
-                    ClassKit.dart(level, p, stack, floppy(), DISK_DAMAGE, 1.8f, (i - (DISKS - 1) / 2f) * FAN);
+                ClassKit.dart(level, p, stack, floppy(), DISK_DAMAGE, 1.8f);
                 level.playSound(null, p.blockPosition(), SoundEvents.DISPENSER_LAUNCH, SoundSource.PLAYERS, 1f, 1.4f);
                 return true;
             }
