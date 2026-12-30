@@ -36,7 +36,8 @@ def nbt(v):
 
 
 class Build:
-    def __init__(self, id, w, h, d):
+    def __init__(self, id, w, h, d, folder='small'):
+        self.folder = folder
         self.id, self.w, self.h, self.d = id, w, h, d
         self.b, self.data, self.entities, self.r = {}, {}, [], random.Random(id)
 
@@ -127,7 +128,7 @@ class Build:
             return e
         root = {'DataVersion': 5141, 'size': [self.w, self.h, self.d], 'palette': [entry(s) for s in palette], 'blocks': blocks,
                 'entities': [{'pos': [float(i) for i in p], 'blockPos': [int(i) for i in p], 'nbt': e} for p, e in self.entities]}
-        path = os.path.join(DATA, 'structure/small', self.id + '.nbt')
+        path = os.path.join(DATA, 'structure', self.folder, self.id + '.nbt')
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as f: f.write(gzip.compress(b'\x0a\0\0' + nbt(root)[1], 9, mtime=0))
         print(f'{self.id}: {self.w}x{self.h}x{self.d}, {len(self.b)} blocks, {os.path.getsize(path)} bytes')

@@ -753,29 +753,37 @@ RIZIV Audit (boss +50% health, +60%), Hypochondriac Convention (50% more but wea
 Lawyers on Site (**ambulance chasers**: Malpractice Lawyers, Debt Collectors, Rival Hospital Interns... join the mini-boss after 3 s, a new
 group every 25–45 s once the last one is beaten; they leave when the mini-boss is down, +75%).
 
-**Special calls.** Nearly half of the Oranje and Rood calls have a story of their own: always the same colour, with their own patients, twist and mini-boss, at a normal address.
-The mini-bosses are as tough as the others of that colour. They need a Spoedarts, like every call with a modifier (`world/SpecialCall.java`).
+**Special calls.** Nearly half of the Oranje and Rood calls have a story of their own, and one in five Groen and Geel calls: always the same colour, with their own patients, twist and mini-boss, at a normal address.
+The mini-bosses are as tough as the others of that colour. They need a Spoedarts, like every call with a modifier, except the springkasteel (`world/SpecialCall.java`).
 
 | Call | Colour | Patients | Twist | Mini-boss | Bonus |
 |---|---|---|---|---|---|
+| Fall on the Springkasteel | Groen or Geel | zombies and husks, 60% of them toddlers; most of them on the castle | Everybody bounces | Het Feestvarken (80 on Groen, 150 on Geel) | +25% |
 | Anatomy Night | Oranje | skeletons, strays, bogged | One in four gets up again after you treated it, once | Skelet van de anatomieles (270 health) | +40% |
 | Diving Club Party | Oranje | drowned, zombies | Everything moves as if under water: you jump high and fall slowly | The Decompression Chamber (280) | +40% |
 | Pharma Congress | Oranje | pillagers, vindicators, witches | A free sample every 20 s: a random side effect for 8 s, good or bad | The Big Pharma CEO (270) | +45% |
+| House Call in a Krot | Oranje | zombie villagers, skeletons, cave spiders, vindicators; most of them in the house | Every 20 s the lights go out for 4 s and an extra patient turns up | Bomma Germaine (280) | +45% |
 | Private Clinic | Rood | vindicators, pillagers, witches, zombie villagers | They are insured: 6 extra hearts each | The CEO of the Private Clinic (455) | +80% |
 | Burns Unit Overflow | Rood | husks, zombies, magma cubes (the small ones they split into are just as tough for their size), wither skeletons | 40% of their hits set you on fire for 3 s; Fire Resistance helps | The Head of the Burns Unit (470) | +65% |
 | Closed Ward Open Day | Rood | zombies, skeletons, strays, cave spiders | Sprinting brings an extra patient, at most every 8 s | The Head Nurse of the Closed Ward (490) | +60% |
+
+**The krot and the springkasteel are really there.** `tools/call_buildings.py` draws them, `world/CallBuilding.java` puts them up within 24 blocks of the address when the team gets close,
+on natural ground only: never where somebody has built or on hospital grounds. Without room for one the call goes on without it. Nobody can break, build or blow up anything there.
+Once the call is over and nobody is within 24 blocks, the world gets back exactly what was there, trees included, also after a restart. A chest with loot in it stays.
 
 **Mini-bosses:** Groen: The Hypochondriac, Drunk Student at the ER. Geel: The Chief Resident, The Patient's
 Angry Mother. Oranje: Head Nurse Godelieve, Big Pharma Rep. Rood: The Medical Director, Professor Boulpaep
 (throws de Boron). From Geel up they call in their Overworked Interns at half health. During Exam Week **Professor Boron**
 takes over, exactly as tough as the boss that would have come (Professor Boulpaep stays).
 
-**Vanilla loot.** Ten mini-bosses are rich enough to always leave three kinds of it behind, on top of the normal loot (the call's bonus and extra colleagues don't
+**Vanilla loot.** Twelve mini-bosses are rich enough to always leave some of it behind, mostly three kinds, on top of the normal loot (the call's bonus and extra colleagues don't
 change the amount). When Professor Boron takes over a call, there is none.
 
 | Mini-boss | Call | Drops |
 |---|---|---|
 | The Patient's Angry Mother | Geel | 3–5 gold ingots, 4–6 iron ingots, 2–4 golden carrots (her packed lunch) |
+| Het Feestvarken | Groen and Geel, Fall on the Springkasteel | 1 cake |
+| Bomma Germaine | Oranje, House Call in a Krot | 4–6 iron ingots (the silverware), 8–12 cookies |
 | Big Pharma Rep | Oranje | 5–8 Bottles o' Enchanting (free samples), 4–8 lapis lazuli, 1 golden apple |
 | The Medical Director | Rood | 2–3 diamonds, 4–6 gold ingots, 4–6 Bottles o' Enchanting |
 | The Big Pharma CEO | Oranje, Pharma Congress | 5–8 Bottles o' Enchanting, 3–5 gold ingots, 1 golden apple |
@@ -818,12 +826,14 @@ In a Code Zwart building the patients don't hurt each other either.
 | Drunk Student at the ER | Charges in a line, then naps for 2 s | Step aside, then hit back | 5 |
 | The Chief Resident | Ward round: spins with discharge letters, Slowness I | Stay 4 blocks away | 10 |
 | The Patient's Angry Mother | Jumps to where you stood, handbag first; Weakness I | Leave the circle | 10.5 |
+| Het Feestvarken | Belly flop: jumps to where you stood; Nausea | Leave the circle | 1.5 × a normal hit |
 | Head Nurse Godelieve | Throws three IV poles, each aimed anew; Slowness II | Keep sidestepping the red line | 13 each |
 | Big Pharma Rep | Five free pens in a fan; patients within 10 blocks get Speed I and Strength I for 8 s | Stand between the lines | 11.5 |
 | The Medical Director | Budget cuts: two rings along the ground, Slowness II | Jump over them | 15 each |
 | Professor Boulpaep | Drops a giant Boron & Boulpaep on you | Leave the circle | 22 |
 | Professor Boron | Pop quiz: true or false, 5 seconds | Stand in the right circle (a right answer gives Regeneration I) | 1.5 × a normal hit |
 | Skelet van de anatomieles | "I need a VOLUNTEER": a circle follows you and stops, the skeleton appears there and strikes; Wither II | Run when the circle turns red | 16 |
+| Bomma Germaine | "Give bomma a KISS": a circle follows you and stops, and there she is; Slowness II | Run when the circle turns red | 16 |
 | The Decompression Chamber | Decompression stop, 2.5 s; Nausea | When the bell rings, stay inside the ring around you | 17 |
 | The Big Pharma CEO | Two walls of pills | Stand between the green lines, they move for the second wall | 11.55 each |
 | The CEO of the Private Clinic | Two invoices fly after you | Keep walking | 17 |
@@ -905,7 +915,7 @@ on top of their usual drops. Night-shift patients who are still around after daw
 
 Running calls are kept in memory: a server restart cancels them (what you carry stays in your inventory).
 Commands: `/call` (status), `/call home` (the free ride after a cleared call), `/call abandon`. Operators: `/call admin here <groen|geel|oranje|rood|zwart>` (a test
-call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin here <oranje|rood> <name>` (a special call, such as `rood burns_unit`), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
+call 30 blocks away; zwart only works at one of its own buildings, stand at the door), `/call admin here <colour> chimney` (the Christmas call, also outside the season), `/call admin here <colour> <name>` (a special call, such as `rood burns_unit`, `oranje krot` or `groen springkasteel`), `/call admin boss` (skip to the mini-boss), `/call admin reroll` (new calls on the board).
 
 **Voorschrift Liggend Vervoer** (teleport home). Shapeless: paper + Mutualiteit klevertje + redstone gives 2. Right-click
 it, then stand still for 10 seconds while the ambulance comes; moving or taking damage cancels it. It drops you at

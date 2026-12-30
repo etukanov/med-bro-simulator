@@ -1011,10 +1011,53 @@ def external_jury_member():
     s.save()
 
 
+def feestvarken():
+    """The birthday kid. In Flanders that is the party pig, and this one took it literally."""
+    s = Boss('feestvarken', 227)
+    s.person('f4b6b0', 'e88f92', 'c98a5a', '2a5a9a', 'a83a4a')
+    s.art('nose', 'front', 0, 0, ['pppp', 'pkkp', 'pppp'], {'p': 'f08f9c', 'k': '7a2a3a'}); s.art('nose', 'front', 0, 1, ['kppk'], {'k': '7a2a3a', 'p': 'f08f9c'})
+    s.rect('head', 'front', 0, 6, 1, 2, 'e8707c', 3); s.rect('head', 'front', 7, 6, 1, 2, 'e8707c', 3)
+    s.fills('ear_r ear_l', 'f08f9c')
+    s.fill('cake_mouth', 'fff4e8', noise=3); s.speckle('cake_mouth', ['7a4424', 'e0303a'], .35)
+    for b, c in (('hat_1', '3f7fe0'), ('hat_2', 'f2d23a'), ('hat_3', 'e0303a')): s.fill(b, c); s.speckle(b, ['ffffff'], .15)
+    s.fill('pompom', 'ffffff', noise=12)
+    s.clothes('62c4e8', '3f9cc4', '3a5a9a', 'e0303a', 5); s.stripes('body', 'ffffff', 3, vertical=False)
+    for b in ('belly', 'belly_side'): s.fill(b, '62c4e8'); s.stripes(b, 'ffffff', 3, vertical=False)
+    s.speckle('belly', ['7a4424', 'fff4c8'], .08)
+    s.fill('sash', 'e84a9a')
+    for side in ('top', 'bottom'): s.fill('sash', None, (side,))
+    s.art('sash', 'front', 2, 0, ['y..y.yy.y', 'yy.y.yy.y', 'y.yy.y.yy'], {'y': 'ffe680'})
+    s.fill('plate', 'f4f6f8', noise=2); s.fill('cake', '7a4424'); s.fill('cake', 'fff0f4', ('top',)); s.shade('cake', 'fff0f4', 0); s.speckle('cake', ['e0303a', 'f2d23a', '3f7fe0'], .2, ('top',))
+    for b, c in (('candle_1', 'e0303a'), ('candle_2', '3f7fe0')): s.fill(b, c); s.shade(b, 'ffd040', 0); s.fill(b, 'ffd040', ('top',))
+    s.fill('string', 'e8e8e8'); s.fill('balloon', 'e0303a', noise=3); s.rect('balloon', 'front', 1, 1, 2, 2, 'ff9aa0', 0); s.rect('balloon', 'right', 4, 1, 2, 2, 'ff9aa0', 0)
+    s.save()
+
+
+def bomma_germaine():
+    """She has been dead since 1987, but she has never been to the rusthuis."""
+    s = Boss('bomma_germaine', 228)
+    s.person('b8d4dc', '94b4c0', 'e4ecf0', '7ff0ff', '5a7a8a')
+    for x, y in ((1, 6), (6, 6), (0, 8), (7, 8)): s.rect('head', 'front', x, y, 1, 1, '88a8b4', 0)              # wrinkles
+    s.hair('dfe8ec', 2, 6, 9); s.fill('bun', 'dfe8ec', noise=10); s.stripes('bun', 'b4c4cc', 2)
+    s.fill('curlers', 'e89ab8'); s.stripes('curlers', 'f8d0e0', 2); s.stripes('curlers', 'c87898', 3, ('top',))
+    s.spectacles('8a6a3a')
+    s.clothes('d4dce8', 'a8b4c8', 'b8d4dc', '94b4c0', 12); s.fill('r_leg', None); s.fill('l_leg', None)          # a ghost has no legs
+    s.fill('shawl', '6a4a8a'); s.stripes('shawl', '8a6aac', 2, vertical=False); s.speckle('shawl', ['e8d8f0'], .1); s.fill('shawl_tip', '6a4a8a'); s.stripes('shawl_tip', '8a6aac', 2, vertical=False)
+    s.fill('gown', 'd4dce8'); s.speckle('gown', ['e89ab8', '9ac8a0'], .1); s.shade('gown', 'a8c0d4', 9); s.shade('gown', '8ab0c8', 11, 2)
+    for side in SIDES:                                                                                          # torn at the bottom
+        _, _, w, _ = s.face('gown', side)
+        for x in range(0, w, 2): s.rect('gown', side, x, 12 - s.rnd.randint(0, 2), 1, 3, None)
+    s.fill('gown', None, ('bottom',))
+    s.fill('apron', 'f4efe0'); s.stripes('apron', 'd06a6a', 3, ('front',)); s.speckle('apron', ['8a4a24', 'c8a060'], .12, ('front',))
+    s.fill('pin', 'c89a5c', noise=8); s.fills('grip_f grip_b', '8a5a30')
+    s.fill('slipper', 'b04a5a'); s.stripes('slipper', 'd87a88', 2); s.fill('slipper', 'f0d8c0', ('top',))
+    s.save()
+
+
 if __name__ == '__main__':
     for paint in (hypochondriac, drunk_student, chief_resident, angry_mother, head_nurse_godelieve, big_pharma_rep,
                   medical_director, professor_boulpaep, professor_boron, anatomy_skeleton,
-                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, giscorrectie, landlord, bingo_caller, kerstman,
+                  private_clinic_ceo, burns_unit_head, closed_ward_nurse, decompression_chamber, big_pharma_ceo, minister_of_health, number_743, ships_cook, clerk_loket_4, barrier, giscorrectie, landlord, bingo_caller, kerstman, feestvarken, bomma_germaine,
                   exam_proctor, anatomy_professor, clinical_examiner, head_of_department, riziv_examiner, hoofdgeneesheer,
                   accreditation_inspector, chairman, controlearts, statistician,
                   reviewer_2, promotor, co_promotor, external_jury_member): paint()

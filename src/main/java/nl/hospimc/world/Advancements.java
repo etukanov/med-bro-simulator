@@ -31,7 +31,8 @@ public final class Advancements {
             "Head Nurse Godelieve", "godelieve", "Big Pharma Rep", "pharma_rep",
             "The Medical Director", "medical_director", "Professor Boulpaep", "boulpaep", "Professor Boron", "boron",
             "Skelet van de anatomieles", "anatomy_skeleton", "The Decompression Chamber", "decompression_chamber", "The Big Pharma CEO", "pharma_ceo",
-            "The CEO of the Private Clinic", "clinic_ceo", "The Head of the Burns Unit", "burns_unit", "The Head Nurse of the Closed Ward", "closed_ward");
+            "The CEO of the Private Clinic", "clinic_ceo", "The Head of the Burns Unit", "burns_unit", "The Head Nurse of the Closed Ward", "closed_ward",
+            "Het Feestvarken", "feestvarken", "Bomma Germaine", "bomma_germaine");
 
     private static Map<String, String> bosses(String... namesAndParts) {
         Map<String, String> m = new java.util.HashMap<>();

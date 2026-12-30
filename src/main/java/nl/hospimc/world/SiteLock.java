@@ -136,12 +136,14 @@ public final class SiteLock {
     /** Without a player, for explosions and fire: a call is going on here, or nobody has ever cleared it. */
     static boolean isSealed(ServerLevel level, BlockPos pos) {
         Site site = Site.around(level, pos);
+        if (CallBuilding.isAt(level, pos)) return true;
         if (site == null || !site.closed().isInside(pos)) return false;
         String key = key(site);
         return Calls.busyAt(site) || cleared(level.getServer()).values().stream().noneMatch(l -> l.contains(key));
     }
 
     private static boolean stopsBreaking(ServerPlayer p, BlockPos pos) {
+        if (rented(p, pos)) { tellRented(p); return true; }
         if (sealed(p, pos) == null) return false;
         tellSealed(p);
         return true;
@@ -149,12 +151,20 @@ public final class SiteLock {
 
     /** Whether p can't use this item on that side of a block. The game on their own computer has already placed it, so they get the real inventory back. */
     public static boolean stopsBuilding(ServerPlayer p, BlockPos pos, Direction side, ItemStack stack) {
-        if (sealed(p, pos) == null && sealed(p, pos.relative(side)) == null) return false;
+        boolean rented = rented(p, pos) || rented(p, pos.relative(side));
+        if (!rented && sealed(p, pos) == null && sealed(p, pos.relative(side)) == null) return false;
         if ((stack.getItem() instanceof BlockItem || stack.getItem() instanceof BucketItem) && !stack.has(DataComponents.CONSUMABLE)) {
-            tellSealed(p);
+            if (rented) tellRented(p); else tellSealed(p);
             p.containerMenu.sendAllDataToRemote();
         }
         return true;
+    }
+
+    /** What was put up for a special call is gone again afterwards, so nobody takes it apart. */
+    private static boolean rented(ServerPlayer p, BlockPos pos) { return !p.isCreative() && CallBuilding.isAt(p.level(), pos); }
+
+    private static void tellRented(ServerPlayer p) {
+        p.sendOverlayMessage(Component.literal("🚧 This is only here for the call. No breaking or building.").withStyle(ChatFormatting.RED));
     }
 
     private static void tellSealed(ServerPlayer p) {

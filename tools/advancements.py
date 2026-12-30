@@ -9,7 +9,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/r
 BACKGROUND = "minecraft:block/white_concrete"
 
 BOSSES = ["hypochondriac", "drunk_student", "chief_resident", "angry_mother", "godelieve", "pharma_rep", "medical_director", "boulpaep", "boron",
-          "anatomy_skeleton", "decompression_chamber", "pharma_ceo", "clinic_ceo", "burns_unit", "closed_ward"]
+          "anatomy_skeleton", "decompression_chamber", "pharma_ceo", "clinic_ceo", "burns_unit", "closed_ward", "feestvarken", "bomma_germaine"]
 DUNGEONS = ["longziekten", "infectieziekten", "verzekeringsgeneeskunde", "geriatrie", "studentengeneeskunde"]
 # the small structures of tools/small_structures.py
 PLACES = ["wachtapotheek", "frituur_de_bypass", "mug_crash", "quarantainekamp", "pesthuis", "bloedmobiel", "boomhut", "strandpost", "gipskamer", "thermen"]
