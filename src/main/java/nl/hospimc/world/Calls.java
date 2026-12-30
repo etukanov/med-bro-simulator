@@ -1414,7 +1414,10 @@ public final class Calls {
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
         if (mob instanceof Zombie z) z.setBaby(a.offer.modifier == Modifier.PEDIATRIC_OUTBREAK);
         toughen(mob, a);
-        if (a.site != null) set(mob, Attributes.FOLLOW_RANGE, 48);   // the building is bigger than they can normally see
+        if (a.site != null) {
+            set(mob, Attributes.FOLLOW_RANGE, 48);   // the building is bigger than they can normally see
+            fitDoors(mob);
+        }
         mob.setHealth(mob.getMaxHealth());
         ThemedMobs.addEventPatient(level, mob);   // gets its hospital name here
         mob.addTag(TAG);
@@ -1426,6 +1429,12 @@ public final class Calls {
         if (special != null) special.prepare(mob);
         xray(mob, a);
         return mob;
+    }
+
+    /** The doors in our buildings are 2 blocks high: whoever is taller by nature (wither skeletons) is made to fit, or they'd be stuck in the first room. */
+    private static void fitDoors(Mob mob) {
+        double height = mob.getType().getHeight();
+        if (height > 2) scale(mob, Attributes.SCALE, 1.99 / height);
     }
 
     /**
@@ -1472,6 +1481,7 @@ public final class Calls {
         if (m instanceof Zombie z) z.setBaby(false);
         if (held != null) m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(held));
         scale(m, Attributes.ATTACK_DAMAGE, patientDamage(a));
+        fitDoors(m);
         m.addTag(a.tag());
         m.setPersistenceRequired();
         if (boss.getTarget() != null) m.setTarget(boss.getTarget());
