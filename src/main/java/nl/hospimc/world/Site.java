@@ -192,6 +192,12 @@ abstract class Site extends Building {
     /** Where the boss comes from. Null: near the team. */
     BlockPos bossSpot() { return null; }
 
+    /** Once a second while the boss is alive: true if it is somewhere it can't come back from by itself. It then returns to {@link #bossSpot}. */
+    boolean lost(Mob boss) { return false; }
+
+    /** What the team reads when that happens. */
+    String backAgain() { return null; }
+
     /** The boss is at half health. */
     abstract void halfHealth(Raid raid, Mob boss);
 

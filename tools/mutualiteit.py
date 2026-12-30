@@ -58,8 +58,9 @@ def flight(fy, lane, up):
             s(x, fy+1+i, z, 'stairs_'+up)
             if i: s(x, fy+i, z, 'gray_concrete')
 flight(0, 'A', 'e'); flight(5, 'B', 'w'); flight(10, 'A', 'e')
-for fy, z in ((5, 17), (10, 16), (15, 17)):                # railings along the holes
-    for x in range(24, 29): s(x, fy+1, z if fy != 10 else 19, 'iron_bars')
+for fy, z in ((5, 17), (10, 19), (15, 17)):                # railings along the holes, but not through the next flight
+    for x in range(24, 29):
+        if not g(x, fy+1, z): s(x, fy+1, z, 'iron_bars')
 for fy in (0, 5, 10, 15):                                  # the stairwell is behind a wall with a wide opening on each side
     for x in range(18, 35):
         for y in range(fy+1, fy+5): s(x, y, 20, None if x in (19, 20, 21, 31, 32, 33) and y < fy+4 else 'white_terracotta')
@@ -118,7 +119,9 @@ for x in (26, 31): fill(x, x, 16, 19, 27, 27, 'light_gray_concrete')
 for fy in (0, 5, 10, 15):
     for x in (20, 26, 32):
         for z in (17, 22, 26, 30):
-            if not g(x, fy+4, z): s(x, fy+4, z, 'tl_lamp_on' if R.random() < .75 else 'tl_lamp_off')
+            if not g(x, fy+4, z):
+                lamp = 'tl_lamp_on' if R.random() < .75 else 'tl_lamp_off'
+                if g(x, fy+5, z): s(x, fy+4, z, lamp)      # not in the stairwell, where there is no ceiling to hang it on
     for x in (16, 36): s(x, fy+4, 26, 'tl_lamp_on')
 
 # ---- the square: lamp posts, dead trees, a bike rack for people who gave up
@@ -162,5 +165,7 @@ for n in range(1, 5):
 ENTITIES.append(text(19.12, 18.2, 26.5, 1., [line('Back in 5 minutes', '#b02020', bold=True)], Y0, background=-1, yaw=270.))
 
 if __name__ == '__main__':
+    steps = {q: b for q, b in B.items() if b in ('stairs_e', 'stairs_w')}
+    assert len(steps) == 3*5*2 and not [q for (x, y, z) in steps for q in ((x, y+1, z), (x, y+2, z)) if g(*q)], 'something in the stairs'
     draw.check((26, 1, 44), SOFT, {'form machine': (24, 1, 31), 'loket 1': (33, 1, 26), 'loket 2': (19, 6, 26), 'loket 3': (33, 11, 26), 'loket 4': (19, 16, 26), 'boss': (28, 16, 25), 'behind loket 4': (16, 16, 27), 'crate': (35, 16, 16)})
     save('mutualiteit', draw.size, B, state, is_air, ENTITIES)

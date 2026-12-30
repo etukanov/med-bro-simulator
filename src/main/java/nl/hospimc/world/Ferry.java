@@ -49,6 +49,8 @@ final class Ferry extends Site {
     /** In the drawing: behind the pool bar, the top of the last stairs, and the helideck. */
     private static final BlockPos BAR = new BlockPos(36, 14, 20), STAIRS = new BlockPos(45, 14, 17), HELIDECK = new BlockPos(72, 6, 20);
 
+    private static final int POOL_DECK = BAR.getY() - 2;
+
     private final Set<UUID> clean = new HashSet<>();
     private final Set<BlockPos> closed = new HashSet<>();
     private BlockPos patientZero;
@@ -178,6 +180,13 @@ final class Ferry extends Site {
 
     @Override
     BlockPos bossSpot() { return at(BAR); }
+
+    /** Overboard: in the sea or next to the ship. The pool is higher up and doesn't count. */
+    @Override
+    boolean lost(Mob boss) { return !closed().isInside(boss.blockPosition()) || boss.isInWater() && height(boss.blockPosition().getY()) < POOL_DECK; }
+
+    @Override
+    String backAgain() { return "☠ The Ship's Cook: \"MAN OVERBOARD! ... Oh. That was me.\" He's back at the pool bar, and he smells of shrimp."; }
 
     @Override
     BlockPos landing() { return at(HELIDECK); }

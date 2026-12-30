@@ -232,7 +232,7 @@ their class's. Damage is per hit (without the tier-1 +0.5).
 | Prescription Pad | Huisarts | Epic | 11 | 1.6 | 17.6 | — | throw a prescription: 7 damage, Weakness + Slowness II 8s (players 3s); teammates a little Speed (1.5s) |
 | House-call Coffee Thermos | Huisarts | Epic | 15 | 1.2 | 18 | — | melee: +4 ♥, shake off slowness/weakness/mining fatigue (20s). Ranged: hot coffee, 8 damage + fire 2s (1s) |
 | Prescription Pen | Huisarts | Legendary | 13 | 1.6 | 20.8 | +4 from behind; life-steal 1 HP (2 from behind) | melee: +4 ♥ and Speed I (15s). Ranged: throw the pen, 12 damage + 1 HP (0.75s) |
-| Praktijk-PC | Huisarts | Legendary | 16 | 1.4 | 22.4 | life-steal 1 HP; 25% Slowness II + blindness 2s | melee: "updating, please wait", everyone within 5 blocks Slowness IV 3s, mobs forget you, +4 ♥ (15s). Ranged: a fan of 3 floppy disks, 8 damage each (1s) |
+| Praktijk-PC | Huisarts | Legendary | 16 | 1.4 | 22.4 | life-steal 1 HP; 25% Slowness II + blindness 2s | melee: "updating, please wait", everyone within 5 blocks Slowness IV 3s, mobs forget you, +4 ♥ (15s). Ranged: throw a floppy disk, 16 damage (1s) |
 
 ### Ultimate weapons (two per final class, Legendary)
 
@@ -251,7 +251,7 @@ expensive, and like everything else you drop them when you die. Code Zwart (stru
 | Crash Cart | Anesthesist | Circuit Board, Minecart | 21 | 1.1 | 23.1 | **heavy hit**: Slowness II + Weakness I 3s. Right-click (12s): **ram** 6 blocks forward, 8 damage, a shove and Slowness II + Weakness II for 3s to every enemy in the way, Absorption I for you |
 | Fecal Transplant | Internist | Glass Bottle, Cocoa Beans | 17 | 1.6 | 27.2 | **life-steal** 3 HP per hit, 25% nausea. Right-click (12s): **transplant**, 12 damage + Weakness II + nausea 5s to the enemy you look at and those within 4 blocks of it; you and teammates within 8 blocks heal 8 HP and lose all bad effects, except Burnout |
 | Gamma Knife | Radioloog | Circuit Board, Block of Amethyst | 11 | 1.6 | 17.6 | glow on hit. Right-click (1.75s): **all beams meet** on the first enemy in line (36 blocks), 18 damage, and 10 to enemies within 3 blocks of it. Sneak + right-click: fluoroscopy |
-| Praktijk-PC | Huisarts | Circuit Board, Hospital Coffee | 16 | 1.4 | 22.4 | **lifesteal** 1 HP, 25% Slowness II + blindness 2s. Melee stance right-click (15s): **updating, please wait**, Slowness IV for 3s within 5 blocks, mobs forget you, +4 ♥. **Ranged stance**: a fan of 3 floppy disks, 8 damage each (1s) |
+| Praktijk-PC | Huisarts | Circuit Board, Hospital Coffee | 16 | 1.4 | 22.4 | **lifesteal** 1 HP, 25% Slowness II + blindness 2s. Melee stance right-click (15s): **updating, please wait**, Slowness IV for 3s within 5 blocks, mobs forget you, +4 ♥. **Ranged stance**: throw a floppy disk, 16 damage (1s) |
 
 ## Class balance overview
 
@@ -915,7 +915,9 @@ Five buildings of our own, in land that nobody has explored yet. `/locate struct
 
 **They are locked.** Nobody gets in without a Code Zwart at that very building: whoever tries is put back outside, and can't break, place or
 open anything in there either. Once your hospital has cleared a building, all of its members can come and go there **for good** (that one, not
-the others of its kind). Rivals stay out until they clear it themselves. Give up halfway and you have 3 minutes to leave. The bouwwerf's garden and
+the others of its kind). Rivals stay out until they clear it themselves. **No breaking or placing blocks** in there until the building is cleared, also
+not for the team on the call: no blocks, buckets or fire, and explosions leave the walls alone. Buttons, lokets, barrels and crates work as always. On a
+new Code Zwart in a building you cleared before, that counts again until the mini-boss is down. Give up halfway and you have 3 minutes to leave. The bouwwerf's garden and
 the square in front of De Mutualiteit are open to everybody. Creative and spectator mode ignore the lock.
 
 **The patients come with you.** Whoever is left behind more than 18 blocks away or on another floor, or is stuck where nobody can reach them, turns up in the room
@@ -943,12 +945,12 @@ There is loot in the barrels and one supply crate per building. The buildings ar
 2. **Close the three seafood buffets.** The guests don't let you while they're still eating: treat them first.
 3. **Find Patient Zero** in the cabins upstairs. Every cabin has a Bristol stool chart next to the door, and you want a **type 7**. Knock on a wrong door and you wake two patients.
 4. **Sound the horn** on the bridge, all the way up.
-5. **The Ship's Cook** is waiting at the pool bar. At half health he rings the dinner bell and the guests come up for seconds.
+5. **The Ship's Cook** is waiting at the pool bar. At half health he rings the dinner bell and the guests come up for seconds. Fall overboard with him if you like: a second later he's back at the bar.
 
 **De Mutualiteit (Verzekeringsgeneeskunde).** The head office of the health insurance, on a rock over the lava. Of course it's down there.
 
 1. **Take a form** at the machine by the front door. Nobody goes upstairs without one.
-2. **Get three stamps**, at Lokets 1, 2 and 3, in whatever order they feel like today. Click the loket and stay within 8 blocks for 25 seconds while the queue behind you gets impatient.
+2. **Get three stamps**, at Lokets 1, 2 and 3, in whatever order they feel like today. Click the loket and stay within 8 blocks for 25 seconds while the queue behind you gets impatient. The stamp comes after those 25 seconds, however many patients are left; Loket 4 does want everybody treated first.
 3. **Ring the bell** at Loket 4, on the top floor, once everybody has been treated.
 4. **The Clerk of Loket 4** comes back from her break. At half health her three colleagues are open after all.
 

@@ -7,7 +7,9 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -17,6 +19,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import nl.hospimc.HospiMC;
@@ -33,6 +38,9 @@ import java.util.UUID;
  * The Code Zwart buildings ({@link Site}) are locked. A hospital gets in while it is on a call at that very building, and for good once it has
  * cleared one there. Everybody else is put back outside, and can't break, place or open anything in it either. When a call ends without
  * being cleared, whoever was on it has {@link #LEAVE_TICKS} to walk out. Creative and spectator mode go anywhere.
+ *
+ * <p>Being let in is not enough to break or place blocks: that has to wait until the hospital has cleared the building, and also after that nobody
+ * does it while a call is going on there, see {@link #sealed}.
  */
 public final class SiteLock {
     public static final int LEAVE_TICKS = 20 * 60 * 3;
@@ -53,7 +61,7 @@ public final class SiteLock {
     private SiteLock() {}
 
     public static void init() {
-        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> !(player instanceof ServerPlayer p) || !deny(p, pos));
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> !(player instanceof ServerPlayer p) || !deny(p, pos) && !stopsBreaking(p, pos));
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> player instanceof ServerPlayer p
                 && (deny(p, hit.getBlockPos()) || deny(p, hit.getBlockPos().relative(hit.getDirection()))) ? InteractionResult.FAIL : InteractionResult.PASS);
     }
@@ -113,6 +121,44 @@ public final class SiteLock {
         if (site == null) return false;
         tell(p, site);
         return true;
+    }
+
+    // ── no digging, no building ──
+
+    /** The building pos is in, or null when p may break and place blocks there. */
+    private static Site sealed(ServerPlayer p, BlockPos pos) {
+        if (p.isCreative()) return null;
+        Site site = Site.around(p.level(), pos);
+        if (site == null || !site.closed().isInside(pos)) return null;
+        return Calls.busyAt(site) || !hasCleared(p.level().getServer(), Claims.hospitalOf(p), site) ? site : null;
+    }
+
+    /** Without a player, for explosions and fire: a call is going on here, or nobody has ever cleared it. */
+    static boolean isSealed(ServerLevel level, BlockPos pos) {
+        Site site = Site.around(level, pos);
+        if (site == null || !site.closed().isInside(pos)) return false;
+        String key = key(site);
+        return Calls.busyAt(site) || cleared(level.getServer()).values().stream().noneMatch(l -> l.contains(key));
+    }
+
+    private static boolean stopsBreaking(ServerPlayer p, BlockPos pos) {
+        if (sealed(p, pos) == null) return false;
+        tellSealed(p);
+        return true;
+    }
+
+    /** Whether p can't use this item on that side of a block. The game on their own computer has already placed it, so they get the real inventory back. */
+    public static boolean stopsBuilding(ServerPlayer p, BlockPos pos, Direction side, ItemStack stack) {
+        if (sealed(p, pos) == null && sealed(p, pos.relative(side)) == null) return false;
+        if ((stack.getItem() instanceof BlockItem || stack.getItem() instanceof BucketItem) && !stack.has(DataComponents.CONSUMABLE)) {
+            tellSealed(p);
+            p.containerMenu.sendAllDataToRemote();
+        }
+        return true;
+    }
+
+    private static void tellSealed(ServerPlayer p) {
+        p.sendOverlayMessage(Component.literal("🚧 No breaking or building here until this Code Zwart is cleared.").withStyle(ChatFormatting.RED));
     }
 
     private static void tell(ServerPlayer p, Site site) {
