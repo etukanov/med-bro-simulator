@@ -251,8 +251,6 @@ look decompression_chamber hide scale=1.2
   drop hair
   drop nose
   drop coat
-  drop r_leg
-  drop l_leg
 
 # Wears the product.
 look big_pharma_ceo hide scale=1.1
@@ -435,6 +433,42 @@ look kerstman hide scale=1.2
   right_leg r_toe -2.5 9.5 -5 5 2 3
   left_leg l_toe -2.5 9.5 -5 5 2 3
   drop hair
+  drop coat
+
+look feestvarken hide scale=1.15
+  drop hair
+  head nose -2 -4.4 -6 4 3 2
+  head ear_r -5.4 -11 -2 3 3 1 at=0,0,0,0,0,-8
+  head ear_l 2.4 -11 -2 3 3 1 at=0,0,0,0,0,8
+  head hat_1 -3 -12.5 -3 6 3 6 at=0,0,0,-6,0,5
+  head hat_2 -2 -15.5 -2 4 3 4 at=0,0,0,-6,0,5
+  head hat_3 -1 -18.5 -1 2 3 2 at=0,0,0,-6,0,5
+  head pompom -1.5 -20.5 -1.5 3 2 3 at=0,0,0,-6,0,5
+  head cake_mouth -3 -1.6 -4.6 6 1 1
+  body belly -5.5 2 -6.5 11 9 5
+  body belly_side -6 2 -4 12 10 8
+  body sash -6.4 3 -7 13 3 12 at=0,0,0,0,0,9
+  left_arm plate -4 10 -8 8 1 8
+  left_arm cake -3 7 -7 6 3 6
+  left_arm candle_1 -2 4 -5 1 3 1
+  left_arm candle_2 1 4 -3 1 3 1
+  right_arm string -1 -14 -1 1 24 1
+  right_arm balloon -4 -23 -4 7 9 7
+  drop coat
+
+# She died in 1987 and hasn't stopped cooking. No feet: under the nightgown it just ends.
+look bomma_germaine hide scale=1.2
+  head bun -3 -15 -1 6 5 6
+  head curlers -5 -11.4 -4 10 3 7
+  head glasses -4.5 -6 -5.3 9 3 1
+  body shawl -5.5 -1 -4 11 6 8
+  body shawl_tip -2 5 3 4 5 1
+  body gown -5 9 -4 10 13 8
+  body apron -4 5 -4.4 8 14 1
+  right_arm pin -1.5 9 -13 3 3 12
+  right_arm grip_f -0.5 10 -15 1 1 2
+  right_arm grip_b -0.5 10 -1 1 1 3
+  left_arm slipper -2 9 -6 4 3 8
   drop coat
 
 # ── exams ──

@@ -429,13 +429,15 @@ public final class BossMoves {
             case HYPOCHONDRIAC -> new Sneeze(level, boss);
             case DRUNK_STUDENT -> new Stagger(level, boss);
             case CHIEF_RESIDENT -> new WardRound(level, boss);
-            case ANGRY_MOTHER -> new Handbag(level, boss);
+            case ANGRY_MOTHER -> new Handbag(level, boss, "\"I KNOW THE HEAD OF DEPARTMENT!\"", MobEffects.WEAKNESS);
+            case FEESTVARKEN -> new Handbag(level, boss, "\"BELLY FLOP!\"", MobEffects.NAUSEA);
             case HEAD_NURSE_GODELIEVE -> new IvPoles(level, boss);
             case BIG_PHARMA_REP -> new FreePens(level, boss);
             case MEDICAL_DIRECTOR -> new BudgetCuts(level, boss);
             case PROFESSOR_BOULPAEP -> new Chapter37(level, boss);
             case PROFESSOR_BORON -> new PopQuiz(level, boss);
-            case ANATOMY_SKELETON -> new Volunteer(level, boss);
+            case ANATOMY_SKELETON -> new Volunteer(level, boss, Volunteer.SKELETON);
+            case BOMMA_GERMAINE -> new Volunteer(level, boss, Volunteer.BOMMA);
             case PRIVATE_CLINIC_CEO -> new Invoices(level, boss);
             case BURNS_UNIT_HEAD -> new Sterilisation(level, boss);
             case CLOSED_WARD_NURSE -> new Hush(level, boss);
@@ -1020,19 +1022,26 @@ public final class BossMoves {
     }
 
     /** The Angry Mother jumps to where you stood and lands handbag first. */
+    /** Het Feestvarken does the same without a handbag. */
     private static final class Handbag extends Move {
         static final double RADIUS = 2.7;
         static final int WARNING = 24, FLIGHT = 12, REST = 14;
+        final String shout;
+        final Holder<MobEffect> after;
         Vec3 from, to;
 
-        Handbag(ServerLevel l, Mob b) { super(l, b, 13, 9); }
+        Handbag(ServerLevel l, Mob b, String shout, Holder<MobEffect> after) {
+            super(l, b, 13, 9);
+            this.shout = shout;
+            this.after = after;
+        }
 
         @Override
         boolean begin() {
             to = onFloor(target.position());
             aim(to);
             pose(BossLook.Cast.RAISE);
-            warn("\"I KNOW THE HEAD OF DEPARTMENT!\" Get out of the circle!");
+            warn(shout + " Get out of the circle!");
             sound(boss.position(), SoundEvents.GOAT_SCREAMING_PREPARE_RAM, 2f, 1.2f);
             return true;
         }
@@ -1057,7 +1066,7 @@ public final class BossMoves {
                 particle(ParticleTypes.CRIT, to.x, to.y + 0.4, to.z, 30, 1.6, 0.3);
                 for (LivingEntity v : near(to, RADIUS)) if (hit(v, 1.5)) {
                     shove(v, v.position().subtract(to), 0.6, 0.5);
-                    effect(v, MobEffects.WEAKNESS, 5, 0);
+                    effect(v, after, 5, 0);
                 }
             }
             return t >= WARNING + FLIGHT + REST;
@@ -1505,17 +1514,27 @@ public final class BossMoves {
     private static final class Volunteer extends Move {
         static final double RADIUS = 3.2;
         static final int FOLLOW = 40, STRIKE = 26, REST = 16;
+        /** Who does it: what they shout, the crumbs they leave, and what is left of you. */
+        record Style(String shout, Item crumbs, SoundEvent start, SoundEvent arrive, SoundEvent strike, Holder<MobEffect> after, String hitLine) {}
+        static final Style SKELETON = new Style("\"I need a VOLUNTEER. You there!\"", Items.BONE, SoundEvents.SKELETON_AMBIENT, SoundEvents.SKELETON_HORSE_AMBIENT, SoundEvents.SKELETON_DEATH,
+                MobEffects.WITHER, "🦴 You are now a teaching aid.");
+        static final Style BOMMA = new Style("\"Come here, give bomma a KISS!\"", Items.COOKIE, SoundEvents.WITCH_AMBIENT, SoundEvents.WITCH_CELEBRATE, SoundEvents.WITCH_HURT,
+                MobEffects.SLOWNESS, "💋 She says you've lost weight. You have: about eight hearts.");
+        final Style style;
         Vec3 spot;
 
-        Volunteer(ServerLevel l, Mob b) { super(l, b, 24, 8); }
+        Volunteer(ServerLevel l, Mob b, Style style) {
+            super(l, b, 24, 8);
+            this.style = style;
+        }
 
         @Override
         boolean begin() {
             aim(target.position());
             spot = onFloor(target.position());
             pose(BossLook.Cast.SPREAD);
-            warn("\"I need a VOLUNTEER. You there!\" Run when the circle stops!");
-            sound(boss.position(), SoundEvents.SKELETON_AMBIENT, 3f, 0.5f);
+            warn(style.shout + " Run when the circle stops!");
+            sound(boss.position(), style.start, 3f, 0.5f);
             return true;
         }
 
@@ -1538,10 +1557,10 @@ public final class BossMoves {
                 boss.setPos(to.x, to.y, to.z);
                 boss.resetFallDistance();
                 aim(target.position());
-                particle(new ItemParticleOption(ParticleTypes.ITEM, Items.BONE), to.x, to.y + 1, to.z, 30, 0.5, 0.1);
+                particle(new ItemParticleOption(ParticleTypes.ITEM, style.crumbs), to.x, to.y + 1, to.z, 30, 0.5, 0.1);
                 pose(BossLook.Cast.RAISE);
                 warn("NOW!");
-                sound(spot, SoundEvents.SKELETON_HORSE_AMBIENT, 2f, 1.4f);
+                sound(spot, style.arrive, 2f, 1.4f);
             }
             if (t < FOLLOW + STRIKE) {
                 if (t % 4 == 0) { ring(spot, RADIUS, RED); ring(spot, RADIUS / 2, RED); }
@@ -1551,15 +1570,15 @@ public final class BossMoves {
                 pose(BossLook.Cast.NONE);
                 boss.swing(net.minecraft.world.InteractionHand.MAIN_HAND, boss.getMainHandItem().getInteractAnimation(), true);
                 sound(spot, SoundEvents.PLAYER_ATTACK_SWEEP, 3f, 0.5f);
-                sound(spot, SoundEvents.SKELETON_DEATH, 3f, 0.6f);
+                sound(spot, style.strike, 3f, 0.6f);
                 for (int i = 0; i < 16; i++) {
                     double a = i * Math.PI / 8;
                     particle(ParticleTypes.SWEEP_ATTACK, spot.x + Math.cos(a) * 2.4, spot.y + 1, spot.z + Math.sin(a) * 2.4, 1, 0, 0);
-                    particle(new ItemParticleOption(ParticleTypes.ITEM, Items.BONE), spot.x + Math.cos(a) * 2, spot.y + 0.8, spot.z + Math.sin(a) * 2, 5, 0.4, 0.2);
+                    particle(new ItemParticleOption(ParticleTypes.ITEM, style.crumbs), spot.x + Math.cos(a) * 2, spot.y + 0.8, spot.z + Math.sin(a) * 2, 5, 0.4, 0.2);
                 }
                 for (LivingEntity v : near(spot, RADIUS)) if (hit(v, 1.5)) {
-                    effect(v, MobEffects.WITHER, 4, 1);
-                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("🦴 You are now a teaching aid.").withStyle(ChatFormatting.RED));
+                    effect(v, style.after, 4, 1);
+                    if (v instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal(style.hitLine).withStyle(ChatFormatting.RED));
                     shove(v, v.position().subtract(spot), 0.5, 0.3);
                 }
             }

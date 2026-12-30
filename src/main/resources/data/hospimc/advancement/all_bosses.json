@@ -53,6 +53,12 @@
     },
     "closed_ward": {
       "trigger": "minecraft:impossible"
+    },
+    "feestvarken": {
+      "trigger": "minecraft:impossible"
+    },
+    "bomma_germaine": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

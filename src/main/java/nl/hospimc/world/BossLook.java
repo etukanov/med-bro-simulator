@@ -39,6 +39,8 @@ public enum BossLook {
     LANDLORD(Kot.LANDLORD),
     BINGO_CALLER(Rusthuis.CALLER),
     KERSTMAN(Kerstwacht.BOSS),
+    FEESTVARKEN("Het Feestvarken"),
+    BOMMA_GERMAINE("Bomma Germaine"),
     // exams, see Exams
     EXAM_PROCTOR("Admission Exam Proctor"),
     ANATOMY_PROFESSOR("Professor of Anatomy"),

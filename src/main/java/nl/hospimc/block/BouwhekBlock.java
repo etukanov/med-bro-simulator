@@ -48,6 +48,10 @@ public class BouwhekBlock extends FurnitureBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) { return state.getValue(OPEN) ? RenderShape.INVISIBLE : super.getRenderShape(state); }
 
+    /** Monsters find their way through it when it's open; furniture is in their way. */
+    @Override
+    protected boolean isPathfindable(BlockState state, net.minecraft.world.level.pathfinder.PathComputationType type) { return state.getValue(OPEN); }
+
     @Override
     protected boolean canBeReplaced(BlockState state, BlockPlaceContext ctx) { return state.getValue(OPEN) || super.canBeReplaced(state, ctx); }
 

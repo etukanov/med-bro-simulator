@@ -111,7 +111,8 @@ public final class ThemedMobs {
                 mob.addTag(RARE);
                 mob.setCustomName(Component.literal(STAR + names[1]).withStyle(ChatFormatting.GOLD));
                 mob.setCustomNameVisible(true);
-                if (fitsAt(level, mob, RARE_SCALE)) scale(mob, Attributes.SCALE, RARE_SCALE);
+                // Patients of an event fight in buildings, and doors are 2 high: those don't grow past that.
+                if (fitsAt(level, mob, RARE_SCALE) && !(eventPatient && mob.getBbHeight() * RARE_SCALE > 2)) scale(mob, Attributes.SCALE, RARE_SCALE);
                 scale(mob, Attributes.MAX_HEALTH, 2.0);
                 mob.setHealth(mob.getMaxHealth());
             } else {
