@@ -696,8 +696,8 @@ public final class Weapons {
                     precisionCut(5),
                     rightClick(300, "+2 ♥ for you, stops your Bleeding and Infection"));
         }
+        @Override protected float fireSeconds() { return 3f; }
         @Override protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {
-            nl.hospimc.world.Exams.ignite(attacker, target, 3f);
             ClassKit.surgicalCrit(level, attacker, target, 5f);
             level.sendParticles(ParticleTypes.SMOKE, target.getX(), target.getY() + 1, target.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
         }
@@ -946,7 +946,7 @@ public final class Weapons {
                     ranged(20, "throw hot coffee, 8 damage + Fire for 2s"),
                     SWITCH_STANCE);
         }
-        @Override public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { nl.hospimc.world.Exams.ignite(shooter, target, 2f); }
+        @Override public void beforeDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) { nl.hospimc.world.Exams.ignite(shooter, target, 2f); }
         @Override protected boolean hasStances() { return true; }
         @Override protected boolean ability(ServerLevel level, ServerPlayer p, ItemStack stack) {
             if (p.isShiftKeyDown()) { ClassKit.switchStance(p, stack); return true; }

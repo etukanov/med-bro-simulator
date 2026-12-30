@@ -91,6 +91,14 @@ public final class ClassKit {
             if (!blocked && taken > 0 && !BONUS_HIT.get() && !SWEEP_HIT.get() && source.getEntity() instanceof ServerPlayer p && source.getDirectEntity() == p
                     && source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && heavy(p)) nl.hospimc.career.SubSpecialty.onChargedHit(p, victim);
         });
+        // A killing blow drops the loot before the weapon's own hit effects run, so a fire weapon lights its victim here: cooked meat.
+        ServerLivingEntityEvents.ALLOW_DEATH.register((victim, source, amount) -> {
+            if (!BONUS_HIT.get() && !SWEEP_HIT.get() && source.getEntity() instanceof ServerPlayer p && source.getDirectEntity() == p
+                    && source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+                    && p.getMainHandItem().getItem() instanceof MedicalWeapon w && w.fireSeconds() > 0 && w.canUse(p))
+                nl.hospimc.world.Exams.ignite(p, victim, w.fireSeconds());
+            return true;
+        });
         // Huisarts darts: a tagged snowball that shows the weapon; the tag carries the damage.
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> {
             Entity proj = source.getDirectEntity();
@@ -100,10 +108,12 @@ public final class ClassKit {
             proj.removeTag(tag);
             if (!(source.getEntity() instanceof ServerPlayer shooter) || !mayHurt(shooter, victim)) return false;
             float dmg = Float.parseFloat(tag.substring(DART_TAG.length() + 1));
-            with(thrownFactor(proj), () -> { bonusDamage(sl, shooter, victim, dmg); return true; });
             String by = proj.entityTags().stream().filter(t -> t.startsWith(DART_WEAPON_TAG + ":")).findFirst().orElse(null);
-            if (by != null && net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.hospimc.HospiMC.id(by.substring(DART_WEAPON_TAG.length() + 1)))
-                    instanceof MedicalWeapon w) w.onDartHit(sl, shooter, victim);
+            MedicalWeapon weapon = by != null && net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(nl.hospimc.HospiMC.id(by.substring(DART_WEAPON_TAG.length() + 1)))
+                    instanceof MedicalWeapon w ? w : null;
+            if (weapon != null) weapon.beforeDartHit(sl, shooter, victim);
+            with(thrownFactor(proj), () -> { bonusDamage(sl, shooter, victim, dmg); return true; });
+            if (weapon != null) weapon.onDartHit(sl, shooter, victim);
             sl.sendParticles(ParticleTypes.CRIT, victim.getX(), victim.getY() + 1, victim.getZ(), 6, 0.2, 0.3, 0.2, 0.1);
             return false;
         });
