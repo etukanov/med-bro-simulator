@@ -54,10 +54,12 @@ public class HelperEntity extends PathfinderMob {
     /** A little further than you can click them from, or helping would stop the moment it starts. */
     private static final double HELP_RANGE = 4.5;
     private static final float HEAL = 2f, ZWART_HEAL = 6f, FAINT_CHANCE = 0.2f, STUDENT_FAINT_CHANCE = 0.12f;
-    private static final int HEAL_EVERY = 100, HEAL_RANGE = 10, FAINT_TICKS = 80, FAINT_PAUSE = 400, STUDENT_FAINT_PAUSE = 1200,
+    private static final int HEAL_EVERY = 100, HEAL_RANGE = 10, HELPER_HEAL_RANGE = 16, FAINT_TICKS = 80, FAINT_PAUSE = 400, STUDENT_FAINT_PAUSE = 1200,
             TAUNT_EVERY = 60, TAUNT_RANGE = 8, TAUNT_MAX = 4, BOSS_TAUNT_EVERY = 200, BOSS_TAUNT_TICKS = 80, LEAVE_TICKS = 80, HELP_TICKS = 50, CATCH_BREATH = 100, LOST_SECONDS = 8;
 
     private UUID employer, hospital;
+    /** A helper has a lot more health than a doctor, so a treatment gives them at least this part of it. */
+    private static final float HELPER_HEAL = 0.08f;
     /** What one treatment by the Verpleegkundige gives back. */
     private float heals = HEAL;
     private long lastHurt, healReady, tauntReady, bossTauntReady, bossTauntUntil, faintUntil, faintReady;
@@ -227,18 +229,28 @@ public class HelperEntity extends PathfinderMob {
         teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
     }
 
-    /** The most wounded one of the team nearby, helpers included. */
+    /** The most wounded doctor nearby, and the most wounded helper (or herself) too: they don't have to wait for each other. */
     private void heal(ServerLevel level, long now) {
-        LivingEntity worst = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(HEAL_RANGE),
-                        e -> e.isAlive() && e.getHealth() < e.getMaxHealth() && (e == this || isColleague(e) && !e.isSpectator() || e instanceof HelperEntity h && isAlliedTo(h)))
-                .stream().min(Comparator.comparingDouble(e -> e.getHealth() / e.getMaxHealth())).orElse(null);
-        if (worst == null) return;
+        boolean doctor = treat(level, worst(level, HEAL_RANGE, this::isColleague), heals);
+        LivingEntity helper = worst(level, HELPER_HEAL_RANGE, e -> e == this || e instanceof HelperEntity h && isAlliedTo(h));
+        boolean any = treat(level, helper, helper == null ? 0 : Math.max(heals, helper.getMaxHealth() * HELPER_HEAL)) || doctor;
+        if (!any) return;
         healReady = now + HEAL_EVERY;
-        worst.heal(heals);
-        if (worst instanceof HelperEntity h) h.updateName();
         swing(InteractionHand.MAIN_HAND, getMainHandItem().getInteractAnimation(), false);
+    }
+
+    private LivingEntity worst(ServerLevel level, int range, java.util.function.Predicate<LivingEntity> who) {
+        return level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(range), e -> e.isAlive() && !e.isSpectator() && e.getHealth() < e.getMaxHealth() && who.test(e))
+                .stream().min(Comparator.comparingDouble(e -> e.getHealth() / e.getMaxHealth())).orElse(null);
+    }
+
+    private boolean treat(ServerLevel level, LivingEntity worst, float amount) {
+        if (worst == null) return false;
+        worst.heal(amount);
+        if (worst instanceof HelperEntity h) h.updateName();
         level.sendParticles(ParticleTypes.HEART, worst.getX(), worst.getY() + worst.getBbHeight() + 0.2, worst.getZ(), 2, 0.3, 0.1, 0.3, 0);
         if (worst instanceof ServerPlayer sp && getRandom().nextFloat() < 0.2f) say(sp);
+        return true;
     }
 
     private void taunt(ServerLevel level, long now) {

@@ -173,7 +173,7 @@ For days without fighting. Nobody comes until somebody opens the doors, and if y
 The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks wide and 2 high. Hang it on a wall in your hospital (or put it on the floor, on legs) and right-click it. The screen shows everyone the running calls and the ones still waiting.
 
 1. **Pick a call.** Colleagues within 16 blocks come along. Harder triage colours need a higher rank. Everyone else in the hospital sees the call at the top right of their screen and joins by walking into the zone, until the mini-boss is down.
-2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. On Rood and Code Zwart a hit also gives **Poison** or **Wither**, straight through your armor. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
+2. **Go to the smoke** 150–800 blocks away and kill patients until the **mini-boss** shows up. Each one has its own special attack: when it warns you, look at the floor and get out of the way. On Rood and Code Zwart a hit also gives **Poison** or **Wither**, straight through your armor, and some Code Zwart bosses ignore part of your armor with every hit. Each extra colleague in the zone brings 30% more patients. Every patient you treat gives Career XP, and beating the mini-boss gives the whole team more.
 3. **Grab the loot and ride home.** The mini-boss leaves a **loot chest**. Empty it, then click **[Ride home]** in the chat or type `/call home`: stand still for 10 seconds and the ambulance takes you home for free. Moving or getting hit cancels it. *Ereloonnota's* become euros, *Casusverslagen* are 40 XP each. Some rich bosses also drop gold, XP bottles, golden apples, diamonds or netherite scrap. If you die, the loot stays on the ground for anyone.
 4. **Get home.** The first one inside your hospital finishes the call: everyone gets the extraction bonus. Whoever is still out keeps the free ride for 3 minutes.
 
@@ -181,7 +181,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Nothing you like?** Click the DECT in the top row of the Spoedbord to swap the waiting calls for new ones. Your hospital can do that twice a day. Code Zwart stays.
 
-**Alone or with two?** Hire a helper for your next call in the third row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
+**Alone or with two?** Hire a helper for your next call in the third row of the Spoedbord, one each: **Co-assistent** (€40, fights, sometimes faints), **Verpleegkundige** (€90, heals you and your other helpers) or **Ambulancier** (€150, keeps patients busy, needs a Regionaal Ziekenhuis). If they die, your euros are gone. If a third colleague joins, they go home and you get your euros back. Alone on a **Code Zwart** you can bring all three.
 
 **Too much loot?** From ASO, HAIO or ANIOS you can take a **Stagiair** along, free, next to the helpers on the Spoedbord. This student follows you on every call and carries 18 extra stacks (right-click for the bag). Sometimes they faint at the sight of blood: right-click and stay close to pick them up, or the bag stays there too.
 
@@ -199,7 +199,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Special calls.** Many Oranje and Rood calls have their own patients, boss and twist. **Anatomy Night**: some skeletons get up again. **Diving Club Party**: you jump high and fall slowly. **Pharma Congress**: free samples with random side effects. **Private Clinic**: insured patients with extra hearts. **Burns Unit Overflow**: hits set you on fire. **Closed Ward Open Day**: don't sprint, they hear you.
 
-**Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short at the start makes everybody there hit harder and walk faster. A helper who dies on the call still counts. Alone, without Bijscholing courses on your gear? Bring a stretcher.
+**Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short at the start makes everybody there hit harder and walk faster. A helper who dies on the call still counts. Alone, without Bijscholing courses on your gear? Bring a stretcher. Patients you leave behind in another room come after you.
 
 **Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 

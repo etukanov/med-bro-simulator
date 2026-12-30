@@ -353,6 +353,13 @@ public final class Helpers {
         return (int) SHIFTS.values().stream().flatMap(List::stream).filter(s -> s.call.equals(call)).count();
     }
 
+    /** Whether a helper on this call is close to this patient: then it's their fight. */
+    public static boolean near(Entity patient, UUID call) {
+        for (List<Shift> shifts : SHIFTS.values()) for (Shift s : shifts)
+            if (s.call.equals(call) && s.entity != null && s.entity.isAlive() && s.entity.level() == patient.level() && s.entity.distanceToSqr(patient) < 64 && s.entity.hasLineOfSight(patient)) return true;
+        return false;
+    }
+
     // ── for the call and loot rules ──
 
     /** The player a kill belongs to: the killer, or on call mobs also the employer of the helper who did it. */

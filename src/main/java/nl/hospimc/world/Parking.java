@@ -89,7 +89,7 @@ final class Parking extends Site {
         switch ((Steps) step) {
             case TICKET -> keep(ModBlocks.TICKET_MACHINE);
             case CARS -> {
-                if (raid.kills() < raid.killsNeeded()) raid.waves(inZone);
+                raid.waves(inZone, (found + 1) / (CARS + 1.0));   // some for every level
                 BlockPos car = cars.get(found);
                 boolean loud = now / 20 % 3 != 2;   // honk, honk, breathe
                 honk(car, loud);
@@ -97,7 +97,7 @@ final class Parking extends Site {
                 level.playSound(null, car, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), SoundSource.BLOCKS, 3f, 1.6f);
                 level.sendParticles(ParticleTypes.NOTE, car.getX() + 0.5, car.getY() + 1.5, car.getZ() + 0.5, 1, 0.3, 0.2, 0.3, 1);
             }
-            case PAY -> { if (raid.kills() < raid.killsNeeded()) raid.waves(inZone); }
+            case PAY -> raid.waves(inZone);
             case UP -> {
                 ServerPlayer up = inZone.stream().filter(p -> closed().isInside(p.blockPosition()) && storey(p.blockPosition().getY()) == 1).findFirst().orElse(null);
                 if (up != null) {

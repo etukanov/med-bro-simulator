@@ -63,6 +63,9 @@ final class UHasselt extends Site {
     /** In the drawing: the middle of the agora, the floor of the aula from corner to corner, and the exam hall's board. */
     private static final BlockPos AGORA = new BlockPos(63, 1, 24), AULA_FROM = new BlockPos(3, 0, 3), AULA_TO = new BlockPos(25, 9, 21), BOARD = new BlockPos(36, 5, 5);
 
+    /** How many of the patients turn up before the exam, and before the walk to the dean: the others are waiting further on. */
+    private static final double LECTURE_SHARE = 0.4, EXAM_SHARE = 0.7;
+
     private boolean lecturing, deserted;
     private int sat, score;
     private long answeredAt, handedInAt;
@@ -101,17 +104,17 @@ final class UHasselt extends Site {
             case CARD -> keep(ModBlocks.INFO_DESK);
             case LECTURE -> {
                 keep(ModBlocks.PROJECTOR);
-                if (raid.kills() < raid.killsNeeded()) raid.waves(inZone);
+                raid.waves(inZone, LECTURE_SHARE);
                 if (lecturing) lecture(raid, inZone);
             }
             case EXAM -> {
                 keep(ModBlocks.ANSWER_BOX);
-                if (raid.kills() < raid.killsNeeded()) raid.waves(inZone);
+                raid.waves(inZone, EXAM_SHARE);
                 if (question == null && now - answeredAt >= THINK_TICKS) ask(raid);
             }
             case HAND_IN -> {
                 keep(ModBlocks.HAND_IN_TRAY);
-                if (raid.kills() < raid.killsNeeded()) raid.waves(inZone);
+                raid.waves(inZone);
             }
             case CORRECTING -> { if (now - handedInAt >= CORRECT_TICKS) raid.boss(inZone.getFirst()); }
         }

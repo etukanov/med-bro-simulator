@@ -703,7 +703,7 @@ paid from your own wallet. Booked helpers show up when the call starts and leave
 | Helper | Price | Health | Armor | What they do |
 |---|---|---|---|---|
 | Co-assistent | €40 | 40 | 4 | melee, 6.5 damage; 20% chance to faint for 4 s when a patient dies within 6 blocks (at most every 24 s) |
-| Verpleegkundige | €90 | 30 | 4 | stays behind you, heals the most wounded of the team 1 heart every 5 s; doesn't fight |
+| Verpleegkundige | €90 | 30 | 4 | stays behind you; every 5 s 1 heart for the most wounded doctor within 10 blocks, and at the same time at least 8% of their health for the most wounded helper within 16 (or themselves); doesn't fight |
 | Ambulancier | €150, from Regionaal | 80 | 12 | 4 damage; every 3 s up to 4 patients within 8 blocks turn on them, the mini-boss for 4 s out of 10 |
 
 Health and damage go up 25% per triage colour. On a Code Zwart both are four times as high, everyone gets +6 armor and 8 armor toughness, and the Verpleegkundige heals 3 hearts at a time. Nobody hits them for 5 s? Then they slowly patch themselves up. What they kill counts
@@ -803,6 +803,8 @@ Professor Boron, the Head of the Burns Unit, De Kerstman, the Ship's Cook and De
 the Poison, Nefrologie the Wither, and the Antigif ampoule makes both shorter. The ordinary hits of these bosses don't do this. Below half health the five Code Zwart bosses
 wait only half as long between two attacks.
 
+**Three Code Zwart bosses hit through your armor**: Number 743, the Barrier and De Giscorrectie ignore 30% of it with every hit, helpers' armor included. They say so when they show up.
+
 **Mini-bosses and hostile mobs are on the same side.** They can't hurt each other, so a stray arrow no longer makes a boss turn round and fight its own patients.
 In a Code Zwart building the patients don't hurt each other either.
 
@@ -858,7 +860,7 @@ with modifiers and Oranje calls; at **level III** also Rood and Code Zwart (your
 
 **Code Zwart.** The endgame: once the Emergency Department is at level III and a
 huisarts or specialist is online, the board adds an extra call that sends you into one of
-the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×4 damage (×3.2 on the ferry and in the Mutualiteit, and only ×2 for the vindicators and piglin brutes there, whose axes add their own damage: 18 and 20 a hit), +16 armor (+5 toughness) and 30%
+the mod's own buildings, the nearest of its kind. **One a day** for every hospital, whatever its tier: once you've taken it, a refilled board has no new one until tomorrow. Code Zwart patients have ×6 health, ×5 damage (×3.2 on the ferry and in the Mutualiteit, and only ×2 for the vindicators and piglin brutes there, whose axes add their own damage: 18 and 20 a hit), +16 armor (+5 toughness) and 30%
 knockback resistance; mini-bosses have 2370 health for up to three colleagues (+395 for every one after that), armor toughness and Resistance I. The zone is 64 blocks
 around the building, the fight has 30 minutes, and the mini-boss drops Patient Files, a Training Position,
 Adrenaline, a 40% chance at a RIZIV Number and a 15% chance at an ultimate weapon (still class-locked).
@@ -915,6 +917,10 @@ Five buildings of our own, in land that nobody has explored yet. `/locate struct
 open anything in there either. Once your hospital has cleared a building, all of its members can come and go there **for good** (that one, not
 the others of its kind). Rivals stay out until they clear it themselves. Give up halfway and you have 3 minutes to leave. The bouwwerf's garden and
 the square in front of De Mutualiteit are open to everybody. Creative and spectator mode ignore the lock.
+
+**The patients come with you.** Whoever is left behind more than 18 blocks away or on another floor, or is stuck where nobody can reach them, turns up in the room
+you're in after a few seconds, as wounded as they were (at most 4 a second, not while you or a helper are fighting them). The 38 patients are also
+spread over the steps: once you've treated your share for a step, at most 6 are around until you get on with it.
 
 **They repair themselves.** When a team arrives for a new Code Zwart, the whole building is put back the way it was: walls, furniture, patients, the loot in
 the barrels and a new supply crate. So it doesn't matter if the last visitors looted it and took the walls home. Anything players built or

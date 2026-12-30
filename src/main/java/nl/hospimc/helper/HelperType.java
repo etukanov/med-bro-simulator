@@ -16,7 +16,7 @@ public enum HelperType {
             List.of("\"Is this going to be on the exam?\"", "\"I've been here since six. Nobody knows my name.\"",
                     "\"Can you sign my internship booklet? Now is fine.\"", "\"I hit it with the file. Is that evidence-based?\"")),
     VERPLEEGKUNDIGE("Verpleegkundige", ChatFormatting.AQUA, 90, 30, 4, 0, Hospital.Tier.PRAKTIJK, () -> ModItems.BANDAGE, () -> Items.GOLDEN_APPLE,
-            List.of("Stays behind you and heals you and your colleagues:", "1 heart every 5 seconds. Doesn't fight."),
+            List.of("Stays behind you. Every 5 seconds: 1 heart for you or a", "colleague, and another helper gets patched up as well.", "Doesn't fight."),
             List.of("\"What does this say? Is this a 7 or a duck?\"", "\"I can't read this. I'll just give you a Dafalgan.\"",
                     "\"Your handwriting is a bigger emergency than this call.\"", "\"Hold still. No, still.\"")),
     AMBULANCIER("Ambulancier", ChatFormatting.GOLD, 150, 80, 12, 4, Hospital.Tier.REGIONAAL, () -> ModItems.ORGAANKOELBOX, () -> Items.SHIELD,

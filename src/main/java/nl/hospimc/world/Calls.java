@@ -93,6 +93,10 @@ public final class Calls {
     static final String BACKUP_TAG = "hospimc_callbackup";
     /** On the mini-boss of a Rood call or Code Zwart: its signature attack gives Poison or Wither, see {@link BossMoves}. */
     static final String VENOM_TAG = "hospimc_venom";
+    /** On a mini-boss that hits through part of your armor. */
+    private static final String PIERCE_TAG = "hospimc_pierce";
+    /** How much of your armor such a mini-boss ignores. */
+    private static final int PIERCE_PCT = 30;
     private static final String OF_TAG = "hospimc_callof_";
     public static final String BOSS_TAG = "hospimc_callboss";
     public static final String CHASER_TAG = "hospimc_chaser";
@@ -210,7 +214,7 @@ public final class Calls {
                         .carrying(() -> Items.GOLD_INGOT, 5, 8).carrying(() -> Items.IRON_INGOT, 8, 12).carrying(() -> Items.DIAMOND, 2, 3)),
         STUDENTENGENEESKUNDE("Studentengeneeskunde", Site.Kind.UHASSELT, "The whole campus is sick. It has nothing to do with the exams, they say. Bring a pen.", 80,
                 () -> List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.ZOMBIE_VILLAGER, EntityTypes.SKELETON, EntityTypes.STRAY),
-                new Boss(() -> EntityTypes.HUSK, "De Giscorrectie", "\"Wrong. Minus one. Next.\"", 1580, 24, 14, null, 0)
+                new Boss(() -> EntityTypes.HUSK, "De Giscorrectie", "\"Wrong. Minus one. Next.\"", 1580, 26, 14, null, 0)
                         .carrying(() -> Items.EXPERIENCE_BOTTLE, 10, 14).carrying(() -> Items.LAPIS_LAZULI, 12, 20).carrying(() -> Items.DIAMOND, 1, 2));
 
         public final String displayName, where, description;
@@ -346,6 +350,8 @@ public final class Calls {
         /** Only for Lawyers on Site. */
         long nextChaser;
         ServerBossEvent bossBar;
+        /** Patients who don't get to the team: in another room, or somewhere they can't get away from. */
+        Map<UUID, Behind> leftBehind = Map.of();
         /** Only on the Christmas call, until he's out. */
         Chimney chimney;
         /** The building of a Code Zwart call; null for every other call. */
@@ -399,7 +405,10 @@ public final class Calls {
         public int kills() { return kills; }
 
         @Override
-        public void waves(List<ServerPlayer> inZone) { Calls.waves(site.level, this, inZone); }
+        public void waves(List<ServerPlayer> inZone, double share) {
+            if (kills >= killsNeeded()) return;
+            Calls.waves(site.level, this, inZone, kills < killsNeeded() * share ? waveCap(this) : TRICKLE);
+        }
 
         @Override
         public void patient(ServerPlayer target, BlockPos at) { Calls.patient(site.level, this, target, at); }
@@ -1235,13 +1244,16 @@ public final class Calls {
                 zoneEffects(a, inZone);
                 understaffed(level, a, inZone);
                 if (!inZone.isEmpty()) {   // the mini-boss waits for somebody to come back too
-                    if (a.site != null) a.site.tick(a, inZone, now);
+                    if (a.site != null) {
+                        gather(level, a, inZone);
+                        a.site.tick(a, inZone, now);
+                    }
                     else if (a.kills >= a.killsNeeded()) spawnBoss(level, a, inZone.getFirst());
                     else {
                         SpecialCall special = SpecialCall.of(a.offer.modifier);
                         ServerPlayer noisy = special == null ? null : special.tick(inZone, now / 20);
                         if (noisy != null) patientNear(level, a, noisy);
-                        waves(level, a, inZone);
+                        waves(level, a, inZone, waveCap(a));
                     }
                 }
                 if (now - a.fightStart > a.timeLimit()) end(a, "📟 Call timed out. The patients went to the hospital across the street.", ChatFormatting.RED);
@@ -1320,10 +1332,15 @@ public final class Calls {
         return l;
     }
 
-    private static void waves(ServerLevel level, Active a, List<ServerPlayer> inZone) {
+    /** How many patients can be around at once. */
+    private static int waveCap(Active a) { return 5 + a.offer.triage.ordinal() * 2 + (a.offer.modifier == Modifier.FULL_MOON ? 4 : 0); }
+
+    /** The same, once the team has treated its share for this step of a Code Zwart: the rest waits for the next rooms, but it never gets quiet. */
+    private static final int TRICKLE = 6;
+
+    private static void waves(ServerLevel level, Active a, List<ServerPlayer> inZone, int cap) {
         int every = a.offer.modifier == Modifier.FULL_MOON ? 3 : 6;
         if ((level.getGameTime() / 20) % every != 0) return;
-        int cap = 5 + a.offer.triage.ordinal() * 2 + (a.offer.modifier == Modifier.FULL_MOON ? 4 : 0);
         int alive = level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(a.zone).inflate(a.radius() + 24, 256, a.radius() + 24),
                 m -> m.isAlive() && m.entityTags().contains(a.tag())).size();
         if (alive >= cap) return;
@@ -1333,6 +1350,48 @@ public final class Calls {
             patientNear(level, a, inZone.get(r.nextInt(inZone.size())));
         }
         if (n > 0) for (ServerPlayer p : inZone) p.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.6f, 1.8f);
+    }
+
+    /** A patient who doesn't get to the team: for how many seconds already, and where they were at the start. */
+    private record Behind(int seconds, net.minecraft.world.phys.Vec3 since) {}
+
+    /** Further than this from everybody, or on another floor, is another room. */
+    private static final int ROOM = 18, FLOOR = 4, REACH = 4;
+    /** Seconds before a patient follows: from another room, and from around the corner or a spot they don't move from (they may just be on their way). */
+    private static final int FOLLOW_FAR = 3, FOLLOW_NEAR = 12;
+    /** How many come after the team in one second, so a new room fills up but not all at once. */
+    private static final int FOLLOW_AT_ONCE = 4;
+
+    /**
+     * On a Code Zwart the patients move along with the team: whoever is left behind in another room, or stuck there, turns up in the room the team is in,
+     * just as healthy or wounded as they were. Otherwise they fill up the number of patients that can be around while the next rooms stay empty.
+     */
+    private static void gather(ServerLevel level, Active a, List<ServerPlayer> inZone) {
+        List<ServerPlayer> inside = inZone.stream().filter(p -> a.site.closed().isInside(p.blockPosition())).toList();
+        Map<UUID, Behind> behind = new HashMap<>();
+        List<Mob> follow = new ArrayList<>();
+        if (!inside.isEmpty()) for (Mob m : mobsOf(level, a, m -> !m.entityTags().contains(BOSS_TAG))) {
+            boolean fighting = m.getLastHurtByMob() != null && m.tickCount - m.getLastHurtByMobTimestamp() < 100;   // also through a wall, by a Radioloog
+            if (fighting || Helpers.near(m, a.id)) continue;
+            Behind was = a.leftBehind.getOrDefault(m.getUUID(), new Behind(0, m.position()));
+            boolean seen = inZone.stream().anyMatch(p -> p.distanceToSqr(m) < 48 * 48 && p.hasLineOfSight(m));
+            // In sight, but on a roof or behind a railing: nobody gets to them and they get to nobody.
+            if (seen && (m.position().distanceToSqr(was.since) > 2 || inZone.stream().anyMatch(p -> p.distanceToSqr(m) < REACH * REACH))) continue;
+            boolean near = seen || inZone.stream().anyMatch(p -> p.distanceToSqr(m) < ROOM * ROOM && Math.abs(p.getY() - m.getY()) < FLOOR);
+            behind.put(m.getUUID(), new Behind(was.seconds + 1, was.since));
+            if (was.seconds + 1 >= (near ? FOLLOW_NEAR : FOLLOW_FAR)) follow.add(m);
+        }
+        a.leftBehind = behind;
+        for (Mob m : follow.subList(0, Math.min(FOLLOW_AT_ONCE, follow.size()))) {
+            ServerPlayer to = inside.stream().min(java.util.Comparator.comparingInt(p -> mobsOf(level, a, o -> o.distanceToSqr(p) < ROOM * ROOM).size())).orElseThrow();
+            BlockPos at = a.site.sameRoom(to, headroom(m.getType()));
+            if (at == null) continue;
+            m.stopRiding();
+            m.getNavigation().stop();
+            m.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            m.setTarget(to);
+            level.sendParticles(ParticleTypes.CLOUD, m.getX(), m.getY() + 0.8, m.getZ(), 8, 0.3, 0.5, 0.3, 0.02);
+        }
     }
 
     private static void patientNear(ServerLevel level, Active a, ServerPlayer target) {
@@ -1370,10 +1429,13 @@ public final class Calls {
      */
     private static final double ZWART_AXE_DAMAGE = 2.0;
 
-    /** Two Code Zwart buildings are full of monsters that already hit very hard (axes, brutes, wither skeletons), so those get a fifth less on top. */
+    /**
+     * Two Code Zwart buildings are full of monsters that already hit very hard (axes, brutes, wither skeletons), so those get a fifth less on top.
+     * The other three have nobody like that, so everybody there hits a quarter harder.
+     */
     private static double patientDamage(Active a) {
         boolean brutes = a.offer.dungeon == Dungeon.INFECTIEZIEKTEN || a.offer.dungeon == Dungeon.VERZEKERINGSGENEESKUNDE;
-        return a.offer.triage.dmgMult * (brutes ? 0.8 : 1);
+        return a.offer.triage.dmgMult * (a.offer.dungeon == null ? 1 : brutes ? 0.8 : 1.25);
     }
 
     /** The health, damage and armor of this call's colour, on top of what the monster has of its own. */
@@ -1591,6 +1653,11 @@ public final class Calls {
         boss.addTag(BOSS_TAG);
         boss.addTag(a.tag());
         if (a.offer.triage.ordinal() >= Triage.ROOD.ordinal()) boss.addTag(VENOM_TAG);
+        String pierce = pierceLine(a.offer.dungeon);
+        if (pierce != null) {
+            boss.addTag(PIERCE_TAG);
+            a.say("☠ " + spec.name + ": " + pierce + " (ignores " + PIERCE_PCT + "% of your armor)", ChatFormatting.DARK_PURPLE);
+        }
         boss.setPersistenceRequired();
         boss.setCanPickUpLoot(false);
         set(boss, Attributes.ATTACK_DAMAGE, spec.damage * (seasoned ? SEASONED_DAMAGE : 1));
@@ -1614,6 +1681,21 @@ public final class Calls {
         for (ServerPlayer p : level.players()) if (inZone(p, a)) {   // rivals too: they'll want to know what that noise was
             title(p, Component.literal("☠ " + spec.name).withStyle(a.offer.triage.color, ChatFormatting.BOLD), Component.literal(spec.quote).withStyle(ChatFormatting.GRAY));
         }
+    }
+
+    /** What a mini-boss that hits through armor says about it; null for the others. These three have no patients with axes to do the damage for them. */
+    private static String pierceLine(Dungeon d) {
+        return switch (d) {
+            case LONGZIEKTEN -> "\"Seventy years in a waiting room. I know where the gaps in your coat are.\"";
+            case GERIATRIE -> "\"MAXIMUM HEIGHT: 2 METRES. ARMOR: NOT INCLUDED.\"";
+            case STUDENTENGENEESKUNDE -> "\"Armor? That wasn't in the course material. Minus points.\"";
+            case null, default -> null;
+        };
+    }
+
+    /** What is left of armor against this hit. */
+    public static float armorAgainst(net.minecraft.world.damagesource.DamageSource source, float armor) {
+        return source.getEntity() instanceof Mob by && by.entityTags().contains(PIERCE_TAG) ? armor * (100 - PIERCE_PCT) / 100f : armor;
     }
 
     private static void tickBoss(ServerLevel level, Active a, List<ServerPlayer> online) {
