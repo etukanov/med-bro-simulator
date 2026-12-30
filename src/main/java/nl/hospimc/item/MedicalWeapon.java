@@ -55,6 +55,12 @@ public abstract class MedicalWeapon extends Item {
     /** Extra effect on a melee hit. Runs on the server only. */
     protected void onHit(ServerLevel level, ServerPlayer attacker, LivingEntity target) {}
 
+    /** Seconds of fire that a melee hit gives. Also lit just before a killing blow, so the meat falls cooked like with Fire Aspect; {@link #onHit} comes after the loot. */
+    protected float fireSeconds() { return 0; }
+
+    /** What a dart does just before its damage, for fire: so an animal that dies of the dart drops cooked meat. Server only. */
+    public void beforeDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) {}
+
     /** Extra effect when a dart thrown with this weapon (ClassKit.dart showing this item) hits. Server only. */
     public void onDartHit(ServerLevel level, ServerPlayer shooter, LivingEntity target) {}
 
@@ -89,6 +95,7 @@ public abstract class MedicalWeapon extends Item {
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         super.hurtEnemy(stack, target, attacker);
         if (attacker instanceof ServerPlayer sp && target.level() instanceof ServerLevel sl && canUse(sp)) {
+            if (fireSeconds() > 0) nl.hospimc.world.Exams.ignite(sp, target, fireSeconds());
             onHit(sl, sp, target);
         }
     }
