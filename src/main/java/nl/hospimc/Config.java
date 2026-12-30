@@ -105,7 +105,7 @@ public class Config {
     public boolean disableVanillaPotions = true;
 
     /**
-     * The Christmas event (Santa hats, a man stuck in a chimney): "auto" = from 24 December to 6 January by the server's calendar,
+     * The Christmas event (a man stuck in a chimney): "auto" = from 24 December to 6 January by the server's calendar,
      * "on" = always, "off" = never.
      */
     public String kerstwacht = "auto";

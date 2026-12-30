@@ -11,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,29 +25,57 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import nl.hospimc.HospiMC;
+import nl.hospimc.world.Calls.Modifier;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 /**
- * What stands at the address of some special calls: drawn by tools/call_buildings.py, put up when the team gets close, and taken down again
+ * What stands at the address of every call but the Code Zwarts: drawn by tools/call_buildings.py, put up when the team gets close, and taken down again
  * once the call is over and nobody is around. The world gets back exactly what was there: that is saved, so also after a crash.
  * It only goes on natural ground, never where somebody has built. Until it's gone nobody can break or build there (see {@link SiteLock}).
  */
 final class CallBuilding {
     enum Kind {
-        KROT("krot", () -> Blocks.COBBLESTONE), SPRINGKASTEEL("springkasteel", () -> Blocks.DIRT);
+        KROT("krot", () -> Blocks.COBBLESTONE, Modifier.KROT), SPRINGKASTEEL("springkasteel", () -> Blocks.DIRT, Modifier.SPRINGKASTEEL),
+        // Two for the call that comes most.
+        RIJHUIS("rijhuis", () -> Blocks.STONE_BRICKS, Modifier.NONE), FRITUUR("frituur", () -> Blocks.SMOOTH_STONE, Modifier.NONE),
+        KINDERDAGVERBLIJF("kinderdagverblijf", () -> Blocks.DIRT, Modifier.PEDIATRIC_OUTBREAK),
+        VACCINATIECENTRUM("vaccinatiecentrum", () -> Blocks.SMOOTH_STONE, Modifier.FLU_SEASON),
+        STAKERSPOST("stakerspost", () -> Blocks.STONE, Modifier.STRIKE_DAY),
+        STERRENWACHT("sterrenwacht", () -> Blocks.STONE_BRICKS, Modifier.FULL_MOON),
+        ELEKTRICITEITSCENTRALE("elektriciteitscentrale", () -> Blocks.STONE, Modifier.POWER_OUTAGE),
+        BLOKBIB("blokbib", () -> Blocks.STONE_BRICKS, Modifier.EXAM_WEEK),
+        RIZIVKANTOOR("rizivkantoor", () -> Blocks.STONE, Modifier.RIZIV_AUDIT),
+        PAROCHIEZAAL("parochiezaal", () -> Blocks.STONE_BRICKS, Modifier.HYPOCHONDRIAC_CONVENTION),
+        GERECHTSGEBOUW("gerechtsgebouw", () -> Blocks.POLISHED_ANDESITE, Modifier.LAWYERS_ON_SITE),
+        SNIJZAAL("snijzaal", () -> Blocks.STONE_BRICKS, Modifier.ANATOMY_NIGHT),
+        DUIKCLUB("duikclub", () -> Blocks.PRISMARINE_BRICKS, Modifier.DIVING_CLUB),
+        CONGRESCENTRUM("congrescentrum", () -> Blocks.POLISHED_ANDESITE, Modifier.PHARMA_CONGRESS),
+        PRIVEKLINIEK("privekliniek", () -> Blocks.SMOOTH_QUARTZ, Modifier.PRIVATE_CLINIC),
+        BRANDWONDENCENTRUM("brandwondencentrum", () -> Blocks.BLACKSTONE, Modifier.BURNS_UNIT),
+        GESLOTEN_AFDELING("gesloten_afdeling", () -> Blocks.STONE_BRICKS, Modifier.CLOSED_WARD),
+        KERSTHUIS("kersthuis", () -> Blocks.COBBLESTONE, Modifier.CHIMNEY);
 
+        final Modifier modifier;
         final Identifier template;
         /** Fills the gap under it on a slope. */
         final java.util.function.Supplier<Block> foundation;
 
-        Kind(String file, java.util.function.Supplier<Block> foundation) {
+        Kind(String file, java.util.function.Supplier<Block> foundation, Modifier modifier) {
+            this.modifier = modifier;
             this.template = HospiMC.id("call/" + file);
             this.foundation = foundation;
+        }
+
+        /** What goes with this kind of call; one of them if there are more. */
+        static Kind of(Modifier modifier, RandomSource r) {
+            List<Kind> fit = Arrays.stream(values()).filter(k -> k.modifier == modifier).toList();
+            return fit.get(r.nextInt(fit.size()));
         }
     }
 
@@ -69,17 +98,20 @@ final class CallBuilding {
     /** How far from the address it may stand, and between the places that are looked at. The zone is {@link Calls#ZONE_RADIUS}. */
     private static final int SEARCH = 24, STEP = 6;
     /** How uneven the ground may be, and how deep the foundation goes at most. */
-    private static final int UNEVEN = 5, DEPTH = 6;
+    private static final int UNEVEN = 7, DEPTH = 7;
     /** It isn't taken down while somebody is this close. */
     private static final int GONE_AT = 24;
+    /** In the drawing of the kersthuis: the lowest block of the part of the chimney that {@link Chimney} makes. */
+    private static final BlockPos CHIMNEY = new BlockPos(9, 13, 3);
     /** Share of the patients who are inside, as long as the team is close to it. */
     private static final float INSIDE = 0.7f;
 
     private final ServerLevel level;
     private final Before before;
     private final BoundingBox box;
-    /** Everywhere somebody can stand inside. */
+    /** Everywhere somebody can stand inside, and walk to. */
     private final List<BlockPos> spots = new ArrayList<>();
+    private final BlockPos chimney;
 
     static void init() {}   // loads the class, so the attachment is known before a world is read
 
@@ -170,7 +202,9 @@ final class CallBuilding {
         for (BlockPos p : inOrder(min, max)) old.add(level.getBlockState(p));
 
         BlockPos corner = drawing.getZeroPositionWithTransform(new BlockPos(box.minX(), box.minY(), box.minZ()), Mirror.NONE, turn);
-        drawing.placeInWorld(level, corner, corner, new StructurePlaceSettings().setRotation(turn).setKnownShape(true), level.getRandom(), QUIET);
+        StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(turn).setKnownShape(true);
+        drawing.placeInWorld(level, corner, corner, settings, level.getRandom(), QUIET);
+        chimney = corner.offset(StructureTemplate.calculateRelativePosition(settings, CHIMNEY));
         BlockState foundation = kind.foundation.get().defaultBlockState();
         for (int x = box.minX(); x <= box.maxX(); x++) for (int z = box.minZ(); z <= box.maxZ(); z++) {
             if (!level.getBlockState(new BlockPos(x, box.minY(), z)).isSolidRender()) continue;
@@ -200,9 +234,43 @@ final class CallBuilding {
         all.add(before);
         level.setAttached(STANDING, List.copyOf(all));
 
+        Set<BlockPos> reach = reachable();
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY() + 1, box.minZ(), box.maxX(), box.maxY() - 1, box.maxZ()))
-            if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir() && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)
-                    && (kind == Kind.SPRINGKASTEEL ? level.getBlockState(p.below()).is(Blocks.SLIME_BLOCK) : hasRoof(p))) spots.add(p.immutable());
+            if (reach.contains(p) && level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir() && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)
+                    && switch (kind) {
+                        case SPRINGKASTEEL -> level.getBlockState(p.below()).is(Blocks.SLIME_BLOCK);
+                        case STAKERSPOST -> p.getY() == box.minY() + 1;   // outdoors
+                        default -> hasRoof(p);
+                    }) spots.add(p.immutable());
+    }
+
+    /** Where you can walk to from the edge of the box, a block up or a few down at a time: not on top of a cupboard, or in a roof. */
+    private Set<BlockPos> reachable() {
+        Set<BlockPos> seen = new HashSet<>();
+        java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
+        int floor = box.minY() + 1;
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), floor, box.minZ(), box.maxX(), floor, box.maxZ()))
+            if ((p.getX() == box.minX() || p.getX() == box.maxX() || p.getZ() == box.minZ() || p.getZ() == box.maxZ()) && canStand(p)) todo.add(p.immutable());
+        seen.addAll(todo);
+        while (!todo.isEmpty()) {
+            BlockPos p = todo.poll();
+            for (Direction d : Direction.Plane.HORIZONTAL) for (int up = 1; up >= -3; up--) {
+                BlockPos to = p.relative(d).above(up);
+                if (!box.isInside(to) || seen.contains(to) || !canStand(to)) continue;
+                boolean free = up <= 0 || isOpen(p.above(2));
+                for (int y = to.getY() + 2; y <= p.getY() + 1; y++) free &= isOpen(to.atY(y));
+                if (free) { seen.add(to); todo.add(to); }
+            }
+        }
+        return seen;
+    }
+
+    private boolean isOpen(BlockPos p) { return level.getBlockState(p).getCollisionShape(level, p).isEmpty(); }
+
+    private boolean canStand(BlockPos p) {
+        if (!isOpen(p) || !isOpen(p.above())) return false;
+        var under = level.getBlockState(p.below()).getCollisionShape(level, p.below());
+        return !under.isEmpty() && under.max(Direction.Axis.Y) <= 1;   // a fence is too high
     }
 
     private static List<BlockPos> inOrder(BlockPos min, BlockPos max) {
@@ -220,7 +288,18 @@ final class CallBuilding {
 
     boolean isInside(ServerPlayer p) { return p.level() == level && box.isInside(p.blockPosition()); }
 
+    /** Where the man in the chimney is stuck. Only for the {@link Kind#KERSTHUIS}. */
+    BlockPos chimney() { return chimney; }
+
     BlockPos top() { return new BlockPos(box.getCenter().getX(), box.maxY(), box.getCenter().getZ()); }
+
+    /** The same, for somebody who is wider than a block: with nothing right next to it, if there is such a place. */
+    BlockPos spot(Vec3 from, double min, int headroom, boolean wide) {
+        if (!wide) return spot(from, min, headroom);
+        List<BlockPos> fit = spots.stream().filter(p -> BlockPos.betweenClosedStream(p.offset(-1, 0, -1), p.offset(1, headroom - 1, 1)).allMatch(this::isOpen)
+                && Vec3.atBottomCenterOf(p).distanceToSqr(from) >= min * min).toList();
+        return fit.isEmpty() ? spot(from, min, headroom) : fit.get(level.getRandom().nextInt(fit.size()));
+    }
 
     /** A random place inside, at least this far from here and with this many free blocks above the floor; as far away as it gets if there is none. */
     BlockPos spot(Vec3 from, double min, int headroom) {

@@ -191,7 +191,6 @@ for sec, tl in tables.items():
             elif how is not None:
                 add(find_id(r[0]), r[how] if r[how] != 'loot only' else 'Loot only: call mini-bosses and supply crates')
 EXTRA = {
-    'kerstmuts': 'Dropped by De Kerstman, and now and then by patients who wear one (24 December to 6 January).',
     'ereloonnota': 'Call loot (unpaid invoice): filed as euros when you stand in your own hospital.',
     'casusverslag': 'Call loot (case report): study it for 40 XP. The Klinisch bioloog also makes them from 6 Blood Samples.',
     'klevertje': 'Dropped by zombies (50%). Right-click your hospital receptionist with them for €3 each.',

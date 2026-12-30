@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Kerstwacht's items: the Santa hat (a model, so it sits on a head like a carved pumpkin does) and De Kerstman's present.
+"""The Kerstwacht's item: De Kerstman's present.
 
 Run: python3 tools/kerst_assets.py
 """
@@ -51,16 +51,6 @@ def shown(scale, y):
             'fixed': {'translation': [0, y, 0], 'scale': [scale] * 3}, 'thirdperson_righthand': hand, 'firstperson_righthand': hand}
 
 
-# On a head, 1.6 to 14.4 of the model is the head itself: the brim goes around its upper edge, the rest on top.
-texture('kerstmuts', ['c8202a', 'f6f4ee', 'a01820', 'f6f4ee'])
-model('kerstmuts', [
-    box([.6, 11.6, .6], [15.4, 15, 15.4], 1),
-    box([1.6, 15, 1.6], [14.4, 19, 14.4], 0),
-    box([3.6, 18.6, 3.2], [13.6, 22.4, 12.8], 0, ([8, 19, 8], -8)),
-    box([6.4, 21.6, 4.6], [14, 25, 11.4], 0, ([10, 22, 8], -22.5)),
-    box([10.6, 22.4, 5.8], [18.2, 25.2, 10.2], 2, ([12, 24, 8], -45)),
-    box([15.6, 15.4, 5.9], [19.8, 19.6, 10.1], 1),
-], shown(.62, -5.5))
 texture('kerstcadeau', ['c8202a', 'f2c83a', '2f8a45', 'f2c83a'])
 model('kerstcadeau', [
     box([2, 0, 2], [14, 11, 14], 0), box([1.4, 9, 1.4], [14.6, 12.4, 14.6], 2),
