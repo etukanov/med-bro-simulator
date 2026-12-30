@@ -7,6 +7,12 @@ What changed in every version of the Med-bro Simulator, newest first. Download t
      So for a new version: add it on top here, run tools/download_page.py with the final jar, merge, then publish the wiki.
      Use "## <version> (<date>)", then one line per bullet. -->
 
+## 2.3.0 (30 December 2026)
+
+- **Every call has its own building:** 18 new ones, from frituur 't Infarctje and a daycare to a courthouse, a pool and a private clinic with two floors. Most patients and the mini-boss are inside. Like the springkasteel, they go up when you get close and disappear after the call. Without enough flat ground nearby, the call goes on without a building.
+- **Man Stuck in a Chimney:** there is a whole house under the chimney now, and De Kerstman comes out of the fireplace.
+- **No more Santa hats:** patients don't wear them and the Kerstmuts is gone. One you kept turns into a cookie. De Kerstman keeps his.
+
 ## 2.2.1 (30 December 2026)
 
 - **New call: Fall on the Springkasteel** (Groen and Geel, +25% pay). You fight on a real bouncy castle, mostly against toddlers. The mini-boss is Het Feestvarken, who belly flops on you. No Spoedarts needed, so new hospitals get it too.
