@@ -420,9 +420,9 @@ public final class Claims {
         return owner == null || isMember(sp, owner);
     }
 
-    /** Inside some hospital's border, with base protection on: nothing may blow up or burn down here. */
+    /** Inside some hospital's border, with base protection on, or in a Code Zwart building that isn't cleared: nothing may blow up or burn down here. */
     public static boolean isProtected(Level level, BlockPos pos) {
-        return Config.get().protectBases && ownerAt(level, pos) != null;
+        return Config.get().protectBases && ownerAt(level, pos) != null || level instanceof ServerLevel sl && SiteLock.isSealed(sl, pos);
     }
 
     public static boolean isInOwnClaim(ServerPlayer p) {

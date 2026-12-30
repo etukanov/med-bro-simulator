@@ -1,6 +1,8 @@
 package nl.hospimc.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemStackWithSlot;
@@ -15,11 +17,13 @@ import nl.hospimc.gear.Gear;
 import nl.hospimc.gear.GearHolder;
 import nl.hospimc.item.ClassKit;
 import nl.hospimc.world.Bijscholing;
+import nl.hospimc.world.SiteLock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Gives every player the trinket + backpack slots, saves them with the player, and drops them on death. Also the sweep course of the Lecture Hall. */
 @Mixin(Player.class)
@@ -38,6 +42,12 @@ public abstract class PlayerMixin implements GearHolder {
         if (share <= 0) return;
         if (self instanceof ServerPlayer p) ClassKit.sweep(p.level(), p, target, baseDamage * share);
         ci.cancel();
+    }
+
+    /** What buckets ask before they pour or scoop. */
+    @Inject(method = "mayUseItemAt", at = @At("HEAD"), cancellable = true)
+    private void hospimc$sealed(BlockPos pos, Direction side, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if ((Object) this instanceof ServerPlayer p && SiteLock.stopsBuilding(p, pos, side, stack)) cir.setReturnValue(false);
     }
 
     @Unique

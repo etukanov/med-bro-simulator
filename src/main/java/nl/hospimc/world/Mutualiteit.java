@@ -110,12 +110,7 @@ final class Mutualiteit extends Site {
         deserted = false;
         waited++;
         if (waited % 4 == 0) level.playSound(null, desk.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.5f, 0.8f);
-        int goal = (int) Math.ceil(raid.killsNeeded() * (stamps + 1) / (STAMPS + 1.0));
-        if (waited < WAIT) return;
-        if (raid.kills() < goal) {
-            waited = WAIT - 2;   // still busy with everybody else who's in here
-            return;
-        }
+        if (waited < WAIT) return;   // however many patients are left: those have to be treated before the bell, not before a stamp
         light(loket, false);
         level.playSound(null, desk.pos(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 1f, 1.4f);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, desk.pos().getX() + 0.5, desk.pos().getY() + 1.5, desk.pos().getZ() + 0.5, 12, 1, 0.3, 0.3, 0);

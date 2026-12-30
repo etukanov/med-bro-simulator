@@ -201,7 +201,7 @@ The main way to earn euros. Craft a **Spoedbord**, a digital screen of 3 blocks 
 
 **Code Zwart is for a team** of three, or one doctor with three helpers. Your hospital gets **one a day**. Every pair of hands you're short at the start makes everybody there hit harder and walk faster. A helper who dies on the call still counts. Alone, without Bijscholing courses on your gear? Bring a stretcher.
 
-**Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
+**Code Zwart buildings** are locked until you have a Code Zwart there. Clear it and your whole hospital can walk in for good. Until then nobody can break or place blocks in it. Each has its own steps: read the line at the top right of your screen. For every new Code Zwart the building repairs itself, loot included, so don't store anything there.
 
 **Burnout.** Each call adds burnout; at 45, 70 and 90 you get a bit slower and weaker. It fades by itself between calls; sleep or the PAAZ couch clears it.
 
