@@ -12,6 +12,7 @@
     "FoodPropertiesMixin",
     "IgniteMixin",
     "InventoryMenuMixin",
+    "ItemStackMixin",
     "LavaFluidMixin",
     "LightningBoltMixin",
     "LivingEntityAccessor",

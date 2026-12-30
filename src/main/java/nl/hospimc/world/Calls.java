@@ -1498,6 +1498,12 @@ public final class Calls {
         return false;
     }
 
+    /** True while a team is busy at this building and its boss isn't down yet. */
+    static boolean busyAt(Site site) {
+        for (Active a : CALLS.values()) if ((a.stage == Stage.FIGHT || a.stage == Stage.BOSS) && site.sameAs(a.site)) return true;
+        return false;
+    }
+
     /** Radiologisch technoloog perk: with a working Radiology department, call mobs and ambulance chasers show through walls. */
     private static void xray(Mob mob, Active a) {
         if (Rooms.working(a.hospital, Rooms.Room.RADIOLOGY) >= 2) mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 5, 0, false, false));
@@ -1637,6 +1643,7 @@ public final class Calls {
         if (!(boss.getTarget() instanceof ServerPlayer) && !Helpers.holds(boss)) {
             online.stream().filter(p -> !p.isSpectator() && !p.isCreative() && p.distanceToSqr(boss) < 32 * 32).findFirst().ifPresent(boss::setTarget);
         }
+        if (a.site != null && a.site.bossSpot() != null && !BossMoves.isBusy(boss) && a.site.lost(boss)) bringBack(level, a, boss);
         backup(level, a, boss, online);
         Boss spec = a.bossSpec();
         if (a.site != null && !a.bossEnraged && boss.getHealth() < boss.getMaxHealth() / 2) {
@@ -1674,6 +1681,18 @@ public final class Calls {
             level.addFreshEntity(book);
             level.playSound(null, boss.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 1f, 0.5f);
         }
+    }
+
+    /** The mini-boss fell out of the building: back to where it came from, as healthy as it was. */
+    private static void bringBack(ServerLevel level, Active a, Mob boss) {
+        BlockPos to = a.site.bossSpot();
+        boss.stopRiding();
+        boss.getNavigation().stop();
+        boss.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        boss.teleportTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+        boss.resetFallDistance();
+        level.playSound(null, to, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.HOSTILE, 2f, 0.8f);
+        a.say(a.site.backAgain(), ChatFormatting.DARK_PURPLE);
     }
 
     /** Lawyers on Site: ambulance chasers join the mini-boss, a new group once the last one is dealt with. They leave when it's down. */
